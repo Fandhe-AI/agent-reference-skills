@@ -78,6 +78,7 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
 
 - Adapted from the official docs: the source's A2A grant (`gcloud projects add-iam-policy-binding PROJECT_NUMBER --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID"`, with "`PROJECT_NUMBER`: Your project number.") uses one placeholder for two projects. When the parent agent runs in a member project and searches the registry of another governance project, the grant must be on the governance project while the principal names the parent agent's own project, so the example uses `GOVERNANCE_PROJECT_ID` and `PARENT_PROJECT_NUMBER`.
 - Token binding (not in the official docs): the source says bound access tokens "prevent token theft"; binding limits the reuse of a token that has leaked, not its exposure. For the path of each binding, per the source, agents "use mutual TLS (mTLS) with X.509 certificates when communicating directly with Google Cloud APIs" and "When agents interact across the Agent Gateway, they also use Demonstrating Proof of Possession (DPoP)".
+- Source: https://docs.cloud.google.com/logging/docs/audit/configure-data-access (Data Access audit logs "are disabled by default for all services except some BigQuery services")
 ## Related
 
 - [identity-delegation-architecture.md](./identity-delegation-architecture.md)

@@ -31,9 +31,11 @@ gcloud services enable agentregistry.googleapis.com \
 
 ### Enable the Resource Manager API (multiple projects with a management boundary)
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is written as `--project=CALLER_PROJECT_ID`, the project you use to run the configuration commands (the project your gcloud configuration uses as the caller or quota project); it is the same as `PROJECT_ID` only when you run the commands from the management project.
+
 ```bash
 gcloud services enable cloudresourcemanager.googleapis.com \
-    --project=PROJECT_ID
+    --project=CALLER_PROJECT_ID
 ```
 
 `PROJECT_ID` is the ID of your standalone governance project, or of the project you want to use as the management project for your management boundary.
@@ -86,6 +88,7 @@ gcloud services disable agentregistry.googleapis.com \
 
 - Required roles: the source lists three roles under Required roles: "Enable the Agent Registry API: Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`)", "Grant roles for using the Agent Registry API: Project IAM Admin (`roles/resourcemanager.projectIamAdmin`)" and "Get full access to Agent Registry API resources: Agent Registry API Admin (`roles/agentregistry.admin`)". The tables above keep the first two as the setup roles and list `roles/agentregistry.admin` separately (not in the official docs): it lets a principal "perform all actions on Agent Registry resources, including ... skill IAM policies", which setting up the API does not need, so grant it only to people who manage the whole registry.
 - Management boundary roles (not in the official docs): the source lists no roles or permissions for creating a management boundary or a `CapabilityConfig`; after the boundary exists it says to "Grant the required roles and permissions to users and service accounts on the management project" (https://docs.cloud.google.com/agent-registry/roles-permissions#boundary-roles). Before you start, check that you can create resources at the organization or folder that the boundary is defined on.
+- Adapted from the official docs: the source enables the Resource Manager API "on the project that you use for configuration" with `--project=PROJECT_ID`, and defines `PROJECT_ID` as "your standalone governance project, or the project that you want to use as the management project for your management boundary"; the Resource Manager example uses `CALLER_PROJECT_ID` for the project that runs the configuration commands.
 ## Related
 
 - [overview.md](./overview.md)
