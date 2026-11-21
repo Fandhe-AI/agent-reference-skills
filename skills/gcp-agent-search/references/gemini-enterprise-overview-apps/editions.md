@@ -45,36 +45,34 @@ curl -q --fail-with-body -X GET \
 
 ### Compare features
 
-The support marks of this table were lost when the page was retrieved; empty cells do not mean unsupported. See the official table: https://docs.cloud.google.com/gemini/enterprise/docs/editions
-
 | Feature | Gemini Enterprise Business | Gemini Enterprise Standard | Gemini Enterprise Plus | Gemini Enterprise Pay-as-you-go | Gemini Enterprise Frontline |
 |---|---|---|---|---|---|
 | Seats | 1-500 users | 1 or more users | 1 or more users | 1 minimum seat requirement to get started | 150 or more users of Standard or Plus editions |
 | Storage and data indexing per user (footnote 1) | 25 GiB, pooled | 30 GiB, pooled | 75 GiB, pooled | Pay-as-you-go | 2 GiB, pooled |
-| Access select, segment-relevant connectors | | | | | |
-| Access the full data connector ecosystem | | | | | |
-| Use permission-aware enterprise search | | | | | |
-| Ground based on enterprise data from Google data sources and third-party data sources | | | | | |
-| Get priority access to the latest Gemini models | | | | | |
-| Get answers incorporating blended search and text generation | | | | | |
-| Generate media (images and videos) | | | | | |
-| Use Ground with Google Search | | | | | |
-| Use Web Grounding | | | | | |
-| Use permission-aware prebuilt tasks and agent actions | | | | | |
-| Chat with published Gemini Notebook Enterprise notebooks | | | | | |
-| Create and publish Gemini Notebook Enterprise notebooks | | | | | |
-| Build and publish custom no-code agents using Gemini Enterprise no-code tools (preview) | | | | | |
-| Use custom no-code agents built using Gemini Enterprise no-code tools (preview) | | | | | |
-| Create and upload custom skills | | | | | |
-| Use Google-managed skills and user-created skills shared with you | | | | | footnote 2 |
-| Use Deep Research (Made by Google) | | | | | |
-| Use Data Insights (Made by Google) | | | | | |
-| Use your own full-code agents built outside of Gemini Enterprise | | | | | footnote 3 |
-| Access the Agent Marketplace | | | | | |
-| Access basic agent governance and administration | | | | | |
-| Enterprise-grade security and compliance | | | | | |
-| AI developer tools (footnote 4) | | | | | |
-| Google Cloud console access (footnote 5) | | | | | |
+| Access select, segment-relevant connectors | Yes | Yes | Yes | Yes | Yes |
+| Access the full data connector ecosystem | — | Yes | Yes | Yes | Yes |
+| Use permission-aware enterprise search | Yes | Yes | Yes | Yes | Yes |
+| Ground based on enterprise data from Google data sources and third-party data sources | Yes | Yes | Yes | Yes | Yes |
+| Get priority access to the latest Gemini models | — | Yes | Yes | Yes | — |
+| Get answers incorporating blended search and text generation | Yes | Yes | Yes | Yes | Yes |
+| Generate media (images and videos) | Yes | Yes | Yes | Yes | Yes |
+| Use Ground with Google Search | Yes | Yes | Yes | Yes | Yes |
+| Use Web Grounding | Yes | Yes | Yes | Yes | Yes |
+| Use permission-aware prebuilt tasks and agent actions | Yes | Yes | Yes | Yes | Yes |
+| Chat with published Gemini Notebook Enterprise notebooks | Yes | Yes | Yes | — | Yes |
+| Create and publish Gemini Notebook Enterprise notebooks | Yes | Yes | Yes | — | — |
+| Build and publish custom no-code agents using Gemini Enterprise no-code tools (preview) | Yes | Yes | Yes | Yes | — |
+| Use custom no-code agents built using Gemini Enterprise no-code tools (preview) | Yes | Yes | Yes | Yes | Yes |
+| Create and upload custom skills | Yes | Yes | Yes | Yes | — |
+| Use Google-managed skills and user-created skills shared with you | Yes | Yes | Yes | Yes | Yes (footnote 2) |
+| Use Deep Research (Made by Google) | Yes | Yes | Yes | Yes | Yes |
+| Use Data Insights (Made by Google) | — | Yes | Yes | Yes | Yes |
+| Use your own full-code agents built outside of Gemini Enterprise | — | Yes | Yes | Yes | Yes (footnote 3) |
+| Access the Agent Marketplace | — | Yes | Yes | Yes | Yes |
+| Access basic agent governance and administration | Yes | Yes | Yes | Yes | — |
+| Enterprise-grade security and compliance | — | Yes | Yes | Yes | Yes |
+| AI developer tools (footnote 4) | — | Yes | Yes | Yes | — |
+| Google Cloud console access (footnote 5) | — | Yes | Yes | Yes | Yes |
 
 ### Gemini Enterprise compared to consumer Gemini
 
@@ -100,7 +98,7 @@ The support marks of this table were lost when the page was retrieved; empty cel
 
 ## Notes
 
-- Source limitation: the editions twin keeps the feature rows of the comparison table but lost the per-edition availability marks (the cells are empty in the retrieved source), so availability per edition is not reproduced here; only the Frontline footnote marks survive. Check the official page for which edition includes each feature.
+- The per-edition marks of the comparison table were taken from the rendered HTML of https://docs.cloud.google.com/gemini/enterprise/docs/editions?hl=en on 2026-11-22, because the Markdown twin dropped the icons: "Yes" is a `check` icon, and "—" is a cell that is empty in the rendered table.
 - Billing: if your project is linked to a self-serve (online) Cloud Billing account, you pay for Pay-as-you-go usage with prepaid credits, and if prepaid credits aren't set up yet you must buy credits to subscribe. If the project is linked to an invoiced Cloud Billing account, usage is billed on your monthly invoice.
 - Footnote 1: storage and data indexing quotas are pooled across all users in a project and location, regardless of edition. Other feature quotas are pooled within each edition.
 - Footnote 2: Frontline users can install skills themselves from **Browse skills**. They can't create or upload custom skills.

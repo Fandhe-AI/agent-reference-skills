@@ -208,7 +208,7 @@ curl -q --fail-with-body --no-buffer -X POST \
 |---|---|---|
 | `agentsSpec` | object, optional | Specification of agents used to serve the request. |
 | `agentsSpec.agentSpecs[]` | array, optional | A list of agent specifications. You can specify multiple agents in this array. |
-| `agentsSpec.agentSpecs[].agentId` | string, required within the spec | The ID identifying the registered agent resource. Must conform to RFC-1034 with a maximum length of 63 characters. |
+| `agentsSpec.agentSpecs[].agentId` | string, required within the spec | The ID identifying the registered agent resource. Must conform to RFC-1034 with a maximum length of 63 characters. In this call, pass the numeric ID returned by the agents list call as a string, unchanged; the RFC-1034 wording is the schema's general description, so do not use it to validate these numeric IDs. |
 
 ### Response elements
 

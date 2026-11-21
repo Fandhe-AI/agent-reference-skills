@@ -100,7 +100,6 @@ Agent Gallery lets users discover, run and organize prebuilt and custom agents. 
 | Custom agents from your organization | ADK agents hosted on Agent Runtime on Gemini Enterprise Agent Platform | Admins can register custom agents built by your organization and hosted on Agent Runtime (formerly Vertex AI Agent Engine), making them available on the web app. |
 | Custom agents from your organization | Agent2Agent (A2A) | Admins can register custom agents built using the A2A Protocol. A2A agents in Agent Registry can also be discovered and added to apps (import A2A agents from Agent Registry). |
 | Custom agents from your organization | Dialogflow | Admins can register conversational agents built with Dialogflow, making them available on the web app. |
-| Custom agents from your organization | | |
 
 ### Management tasks (Agents page in the console)
 
@@ -134,7 +133,7 @@ Agent Gallery lets users discover, run and organize prebuilt and custom agents. 
 ## Notes
 
 - Agent identity: an administrator can view an agent's identity, typically its SPIFFE ID, which is visible only if the publisher made it available; otherwise the Agent Registry resource ID is displayed. For A2A agents that use an agent identity you can configure 3-legged OAuth (3LO) with Agent Identity auth manager so the agent can authenticate to downstream MCP servers and third-party APIs on behalf of the user.
-- Source inconsistency: the twin's agent-type table ends with a truncated row ("Custom agents from your organization" with no further cells); the row is kept empty as in the source.
+- The twin's agent-type table ended with an empty "Custom agents from your organization" row; the rendered HTML of https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview?hl=en (2026-11-22) gives that cell `rowspan="4"` over only three rows (ADK, A2A, Dialogflow), so the empty row is omitted.
 - API versions: the agents list call uses the `v1alpha` endpoint (`engines.assistants.agents.list` exists in the `discoveryengine` `v1alpha` Discovery document), while `streamAssist` is called on `v1`. For `LOCATION` = `global`, the Python sample of the same source page uses the default endpoint `discoveryengine.googleapis.com` and sets a regional `api_endpoint` only for other locations.
 - Corrected from the official docs: the borrowed streamAssist examples write the host as `"https://LOCATION-discoveryengine.googleapis.com/v1alpha/projects/PROJECT_ID/locations/LOCATION/..."` (and `/v1/` for `streamAssist`), with the same `LOCATION` in the host and the path. Substituting `global` gives `global-discoveryengine.googleapis.com`, which contradicts the source's instruction "If your app resides in the `global` location, omit the location prefix from the hostname (`discoveryengine.googleapis.com`)." The host prefix is the separate placeholder `ENDPOINT_LOCATION`.
 - Made by Google agents (Core Assistant, Deep Research and others) aren't available in the Gemini Enterprise Frontline edition. In Frontline, access to agents created by your organization is limited to agents provisioned by your administrator; full access needs Gemini Enterprise Standard or Gemini Enterprise Plus.

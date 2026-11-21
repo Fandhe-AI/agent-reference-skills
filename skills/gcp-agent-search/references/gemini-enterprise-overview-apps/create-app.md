@@ -39,7 +39,7 @@ curl -q --fail-with-body -X POST \
 
 ### Optional configuration in the JSON payload
 
-Company external name (omit suffixes such as Inc or LLC):
+`commonConfig.companyName` (see Options / Props):
 
 ```text
 "commonConfig": {
@@ -101,13 +101,16 @@ On the **Apps** page of the Gemini Enterprise console, click **Create app**, the
 
 Click **Create**.
 
-### Request placeholders
+## Options / Props
 
-- `PROJECT_ID`: the ID of your project.
-- `APP_ID`: the ID of the app that you want to create.
-- `APP_DISPLAY_NAME`: the display name of the app that you want to create.
-- `DATA_STORE_ENTITY_ID`: if your data store contains entities, use the specific entity IDs. If your data store does not contain entities, use the data store ID instead.
-- `COMPANY_NAME`: your company's external name, omitting suffixes such as Inc or LLC.
+| Name | Description |
+|---|---|
+| `PROJECT_ID` | The ID of your project. |
+| `APP_ID` | The ID of the app that you want to create. |
+| `APP_DISPLAY_NAME` | The display name of the app that you want to create. |
+| `DATA_STORE_ENTITY_ID` | If your data store contains entities, use the specific entity IDs. If your data store does not contain entities, use the data store ID instead. |
+| `COMPANY_NAME` | Your company's external name, omitting suffixes such as Inc or LLC. |
+| `commonConfig.companyName` | Optional. Company external name (omit suffixes such as Inc or LLC). |
 
 ## Notes
 
