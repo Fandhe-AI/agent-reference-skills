@@ -96,7 +96,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 |---|---|
 | `PROJECT_NUMBER` | The number of the project that you import the user events into, in the request URL (`projects/PROJECT_NUMBER/locations/global/userEvents:import`; the source's BigQuery example writes `[PROJECT_NUMBER]`, see Notes). |
 | `PROJECT_ID` | The project that contains the BigQuery source (`bigquerySource.projectId`), which can be another project than `PROJECT_NUMBER`. |
-| `INPUT_FILE` | A file in Cloud Storage containing your user event data. Each user event must be on its own single line, with no line breaks. Format: `gs://<bucket>/<path-to-file>/`. |
+| `INPUT_FILE` | A file in Cloud Storage containing your user event data. Each user event must be on its own single line, with no line breaks. Format: `gs://<bucket>/<path-to-file>` (see Notes). |
 | `ERROR_DIRECTORY` | Optional. A Cloud Storage directory for error information, for example `gs://<your-gcs-bucket>/directory/import_errors`. Google recommends leaving it empty so Agent Search creates a temporary directory automatically. |
 
 ## Notes
@@ -117,6 +117,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 - Not in the official docs: the step after the import examples (poll the returned operation, then check `error`, `metadata.failureCount` and `response.errorSamples`) is added here; the field descriptions are from `ImportUserEventsMetadata` and `ImportUserEventsResponse` in the `discoveryengine.v1` Discovery document.
 - Corrected from the official docs: the source's BigQuery import URL is `https://discoveryengine.googleapis.com/v1/projects/[PROJECT_NUMBER]/locations/global/userEvents:import`; the brackets would be read by curl as a URL glob, so the page uses `projects/PROJECT_NUMBER` as in its other import URLs.
 - Corrected from the official docs: the source's local JSON import sends `--data @[JSON_FILE]`; the example sets `JSON_FILE` first and sends `--data-binary "@${JSON_FILE}"`, so the path is quoted and the file is sent unchanged.
+- Corrected from the official docs: the source gives the `INPUT_FILE` format as `gs://<bucket>/<path-to-file>/`; a file URI has no trailing slash, so the row writes `gs://<bucket>/<path-to-file>`.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/import-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the source's `-v` option is removed from the two `userEvents:import` requests, because curl's verbose output shows each request header line, so `> Authorization: Bearer ...` with the token is printed to standard error (checked with curl 8.7.1 against a local 127.0.0.1 server).

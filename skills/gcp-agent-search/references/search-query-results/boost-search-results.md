@@ -152,7 +152,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 | `CUSTOM_ATTRIBUTE_FIELD_NAME` | Field name of the custom numerical attribute whose value decides the boost amount. |
 | `CUSTOM_ATTRIBUTE_VALUE` | Numerical value of the custom attribute for a control point, as a string, for example `"3.3"` or `"12"`. |
 | `DATETIME_FIELD_NAME` | Field name of a custom `DATETIME` attribute, or a predefined Google-inferred attribute such as `datePublished`. |
-| `DURATION_VALUE` | `dayTimeDuration` in ISO 8601 pattern `[nD][T[nH][nM][nS]]`: the duration between the search time and the document's datetime attribute. `59D` is January 1 to March 1, 2024; `2DT12H` is two and a half days. |
+| `DURATION_VALUE` | `dayTimeDuration` in ISO 8601 pattern `[nD][T[nH][nM][nS]]`: the duration between the search time and the document's datetime attribute. `60D` is January 1 to March 1, 2024 (31 days of January plus 29 days of February in the leap year 2024; the source writes `59D`, see Notes); `2DT12H` is two and a half days. |
 | `BOOST_AMOUNT` | Floating point number in the range \[-1,1\] mapped to a control point. |
 
 ### Boost amount by custom numerical attribute value
@@ -177,7 +177,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 
 | Star rating | Boost amount |
 |---|---|
-| less than or equal to 3.5 | 0.25 |
+| 3.0 or higher and less than or equal to 3.5 (ratings below 3.0 don't meet the condition `star_rating >= 3.0`, so they are not boosted) | 0.25 |
 | between 3.5 and 4.0 | between 0.25 and 0.30, calculated using linear interpolation |
 | equal to 4.0 | 0.30 |
 | between 4.0 and 4.5 | between 0.30 and 0.32, calculated using linear interpolation |
@@ -203,6 +203,8 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 - The source's two freshness examples (custom date `publication_date` and Google-inferred `dateModified`) use `"condition": true` (a boolean), but `condition` is a string in the Discovery document; they are left out rather than guessed. The source also says to set `fieldName` to `pageModified` in prose while its example uses `dateModified`.
 - Corrected from the official docs: the source writes `"conditionBoostSpecs": { ... }`; `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object).
 - The source links the `boostSpec` and `servingConfigs.search` reference to the `v1beta` REST pages; the REST `v1` search method also defines `boostSpec`.
+- Corrected from the official docs: the source says "the duration between January 1, 2024 and March 1, 2024 can be expressed as `59D`"; 2024 is a leap year, so the duration is 31 + 29 = 60 days, and the page writes `60D`.
+- Corrected from the official docs: the source's result table gives 0.25 for a star rating "less than or equal to 3.5", while its boost spec applies only to `star_rating >= 3.0`; the row says 3.0 or higher and less than or equal to 3.5.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/boost-search-results (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

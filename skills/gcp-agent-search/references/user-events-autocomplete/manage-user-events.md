@@ -60,7 +60,7 @@ Adapted (not in the official docs): added the comma after the `@type` member so 
 
 ### Filter example
 
-Delete all user events of type `add-to-cart` logged on or after February 1, 2023:
+Delete all user events of type `add-to-cart` logged on or after February 1, 2023 (the source's wording; the filter uses `>`, so an event logged exactly at `2023-02-01T00:00:00Z` is not deleted, see Notes):
 
 ```text
 eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart
@@ -90,6 +90,7 @@ eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` and `-H "Authorization: Bearer "$(gcloud auth application-default print-access-token)""` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Corrected from the official docs: the source's purge response and status example name the operation `projects/PROJECT_NUMBER/locations/global/catalogs/default_catalog/operations/...`, while its status request asks for `.../dataStores/DATA_STORE_ID/operations/OPERATION_ID`; no `operations.get` method in the `discoveryengine` `v1` Discovery document has a `catalogs` path (`projects.locations.dataStores.operations.get` takes `^projects/[^/]+/locations/[^/]+/dataStores/[^/]+/operations/[^/]+$`). The examples here use the `dataStores` path, and the status request uses the full `name` returned by the purge request.
 - Corrected from the official docs: the source's status example has no comma between `"@type"` and `"purgedEventsCount"`, so it is not valid JSON; the comma is added.
+- Corrected from the official docs: the source describes the filter `eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart` as deleting events "on or after February 1, 2023"; `>` excludes the start time itself, so only events after `2023-02-01T00:00:00Z` match. The filter is kept as the source writes it.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/manage-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
