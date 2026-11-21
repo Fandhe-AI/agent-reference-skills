@@ -167,6 +167,9 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 - Adapted from the official docs: the Configuration fields table gives the source's descriptions of the console steps 7, 9 and 11-14 (with the note of step 7, its two scenario bullets and its engine-name format block joined into the cells, and without the links), and the Tool annotations table its two annotation bullets; the `POLICY_*` names in the policy format are this page's, the source writes `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID`.
 - Not in the official docs: the `Authorization` header line limits the user's OAuth token to the **OAuth 2.0** option and separates it from the service agent's `X-Serverless-Authorization` ID token; the source's header descriptions are kept as written.
 - Not in the official docs: the sentence after the `engines.list` command says that one call returns all engines, because the `discoveryengine` Discovery documents (`v1`, `v1beta`, `v1alpha`) mark its paging fields "Not supported."; the source does not mention paging.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta (revision 20261106; retrieved 2026-11-14)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/docs/quotas/set-quota-project (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

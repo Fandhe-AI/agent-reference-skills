@@ -40,7 +40,7 @@ curl -q --fail-with-body -X POST \
 --data @- )
 ```
 
-Not in the official docs: `dataStores.create` returns a long-running operation. Before you use the data store, use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`) until the response shows `"done": true`; go on only if that response has no `error` field.
+Not in the official docs: `dataStores.create` returns a long-running operation. Before you use the data store, use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`), adding `-H "X-Goog-User-Project: PROJECT_ID"` to that `curl` request as in the commands on this page (the poll example there sends no quota project header), until the response shows `"done": true`; go on only if that response has no `error` field.
 
 ### Sync types
 
@@ -290,6 +290,7 @@ To connect data sources that are in private preview, contact your Google account
 - Connector tables (Options / Props): These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive and Google Mail as generally available; Google Chat, Compute Engine and Google Stitch in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
 - Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine and Google Stitch in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the Connector tables line above states this scope.
 - Not in the official docs: the third-party checklist item on the ingestion credential is kept as the source writes it ("make sure that resources aren't restricted for the user credential that you use to ingest data into the data source"); the added sentence limits it to read access for the selected entities and their ACL information, as Gemini Enterprise reads from the data source.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
