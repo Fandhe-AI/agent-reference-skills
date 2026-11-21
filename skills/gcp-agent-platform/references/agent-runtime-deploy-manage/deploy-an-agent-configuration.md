@@ -14,13 +14,13 @@ The `client.runtimes.create` / `client.runtimes.update` examples on this page th
 
 Pin versions for reproducible builds (track `google-cloud-aiplatform`, `cloudpickle`, `langchain`, `langchain-core`, `langchain-google-vertexai`, `pydantic`) and keep dependencies minimal. For deployments from source files use a `requirements.txt` in the package (`requirements_file`) instead of `requirements`.
 
-Adapted (not in the official docs): `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime; this replaces the source's second example, which pinned `==1.112.0`. The extra is written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+Adapted (not in the official docs): `requirements` pins `google-cloud-agentplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The pinned distribution is `google-cloud-agentplatform`, because the examples on this page use `agentplatform.Client` and `agentplatform.frameworks.AdkApp` (setup.md in agent-runtime-develop installs it for the `agentplatform.*` examples), and its `adk` extra installs `google-adk`; with only google-cloud-aiplatform installed, `version('google-cloud-agentplatform')` raises `PackageNotFoundError`; this replaces the source's second example, which pinned `==1.112.0`. The extra is written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```python
 from importlib.metadata import version
 
 requirements = [
-    f"google-cloud-aiplatform[agent-engines,adk]=={version('google-cloud-aiplatform')}",
+    f"google-cloud-agentplatform[adk,agent-engines]=={version('google-cloud-agentplatform')}",
     f"google-adk=={version('google-adk')}",
     f"cloudpickle=={version('cloudpickle')}",
     # any other dependencies
@@ -113,9 +113,9 @@ remote_agent = client.runtimes.create(
 )
 ```
 
-Managed ADK agent (`AdkApp`, `agent_framework="google-adk"`). Only `AdkApp` supports the default probe. In this agent-object example, `agent_framework` is detected from the object (`AdkApp` sets the class attribute `agent_framework = "google-adk"` in google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0). When the agent is not passed as an object, set `"agent_framework": "google-adk"` in `config` explicitly, because for source files it "defaults to `custom`" (not in the official docs for this example): `requirements` must install the package that provides the deployed object's class: for `vertexai.agent_engines.AdkApp`, `google-cloud-aiplatform[agent-engines,adk]` (as here); for `agentplatform.frameworks.AdkApp`, `google-cloud-agentplatform[adk,agent-engines]` (in the 2.10.0 metadata the `adk` extra requires `google-cloud-agentplatform[agent_engines]` and `google-adk<3.0.0,>=1.27.0`; the source's agent identity example writes `[adk,runtimes]`, an extra 2.10.0 does not declare). The google-cloud-aiplatform 2.10.0 wheel also contains the `agentplatform` package (`agentplatform/frameworks/adk.py` has the same sha256 in the RECORD of both wheels), so the requirement shown also provides `agentplatform.frameworks.AdkApp` at that version. List only one of the two distributions, because both install the same `agentplatform/` files (see setup.md in the agent-runtime-develop category), and pin the version you deploy with.
+Managed ADK agent (`AdkApp`, `agent_framework="google-adk"`). Only `AdkApp` supports the default probe. In this agent-object example, `agent_framework` is detected from the object (`AdkApp` sets the class attribute `agent_framework = "google-adk"` in google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0). When the agent is not passed as an object, set `"agent_framework": "google-adk"` in `config` explicitly, because for source files it "defaults to `custom`" (not in the official docs for this example): `requirements` must install the package that provides the deployed object's class: for `vertexai.agent_engines.AdkApp`, `google-cloud-aiplatform[agent-engines,adk]`; for `agentplatform.frameworks.AdkApp`, `google-cloud-agentplatform[adk,agent-engines]` (as here; in the 2.10.0 metadata the `adk` extra requires `google-cloud-agentplatform[agent_engines]` and `google-adk<3.0.0,>=1.27.0`; the source's agent identity example writes `[adk,runtimes]`, an extra 2.10.0 does not declare). The google-cloud-aiplatform 2.10.0 wheel also contains the `agentplatform` package (`agentplatform/frameworks/adk.py` has the same sha256 in the RECORD of both wheels), so `google-cloud-aiplatform[agent-engines,adk]` also provides `agentplatform.frameworks.AdkApp` at that version. List only one of the two distributions, because both install the same `agentplatform/` files (see setup.md in the agent-runtime-develop category), and pin the version you deploy with.
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage). Also, `requirements` pins `google-cloud-agentplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The pinned distribution is `google-cloud-agentplatform`, because the examples on this page use `agentplatform.Client` and `agentplatform.frameworks.AdkApp` (setup.md in agent-runtime-develop installs it for the `agentplatform.*` examples), and its `adk` extra installs `google-adk`; with only google-cloud-aiplatform installed, `version('google-cloud-agentplatform')` raises `PackageNotFoundError`. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```text
 from importlib.metadata import version
@@ -126,7 +126,7 @@ remote_agent = client.runtimes.create(
         "staging_bucket": "gs://BUCKET_NAME",
         "gcs_dir_name": "GCS_DIR_NAME_KEEP_ALIVE",
         "requirements": [
-            f"google-cloud-aiplatform[agent-engines,adk]=={version('google-cloud-aiplatform')}",
+            f"google-cloud-agentplatform[adk,agent-engines]=={version('google-cloud-agentplatform')}",
             f"google-adk=={version('google-adk')}",
             f"cloudpickle=={version('cloudpickle')}",
         ],
@@ -290,7 +290,7 @@ remote_agent = client.runtimes.create(
 - Adapted from the official docs: the service account update example set `resource_name = "projects/{project_id}/locations/{location}/reasoningEngines/{reasoning_engine_id}"` (not an f-string).
 
 - Adapted from the official docs: the extras are written `agent-engines` and `llama-index`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines` and `llama_index`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
-- Adapted from the official docs: the source's two `requirements` lists, `["google-cloud-aiplatform[agent_engines,adk]", ...]` without a version and `["google-cloud-aiplatform[agent_engines,adk]==1.112.0"]` (with the comment "See https://pypi.org/project/google-cloud-aiplatform for the latest version."), are merged into one, and the keep-alive example's `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]`; both now pin `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the local versions, as quickstart-adk.md in agent-runtime-develop does.
+- Adapted from the official docs: the source's two `requirements` lists, `["google-cloud-aiplatform[agent_engines,adk]", ...]` without a version and `["google-cloud-aiplatform[agent_engines,adk]==1.112.0"]` (with the comment "See https://pypi.org/project/google-cloud-aiplatform for the latest version."), are merged into one, and the keep-alive example's `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]`; both now pin `google-cloud-agentplatform` (the distribution of the `agentplatform` SDK these examples use, instead of the source's `google-cloud-aiplatform`), `google-adk` and `cloudpickle` to the local versions, in the same form as quickstart-adk.md in agent-runtime-develop does.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)
