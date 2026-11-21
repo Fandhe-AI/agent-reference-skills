@@ -16,6 +16,8 @@ How to capture data parameters from inbound SIP headers and pass them to virtual
 4. Select **Include SIP header data in session CRM records** and/or **Include SIP header data in session metadata files**.
 5. Click **Save Data Parameters**.
 
+Not in the official docs: a SIP header value is whatever the party that set it sent, and the official docs do not say that CCAI Platform verifies it. Use a header for **Use SIP header data for Caller ID** only if a trusted carrier or session border controller (SBC) verifies and sets it, and removes or overwrites a header of that name that arrives from the caller. Do not treat a caller ID from a SIP header as proof of identity: for identity verification or authorization in the CRM or the virtual agent, use information that you verify separately.
+
 CRM record (Salesforce, Zendesk, Kustomer and Custom CRM are supported):
 
 ```text
@@ -172,6 +174,7 @@ Adapted (not in the official docs): removed the `reserved_verified_customer`, `r
 - The signed-data request body and the claims object are two consecutive parts of one source block; the source does not label them further.
 - Corrected from the official docs: the source's unsigned example (`"signed": false`) starts its `data` object with `"reserved_verified_customer": { "value": true },`, `"reserved_bad_actor": { "value": false },` and `"reserved_repeat_customer": { "value": true },`, the same reserved keys as the signed example. Unsigned data is sent with only the Apps API key, and the custom data is merged with the chat's existing data and passed to the virtual agent, so unsigned values for these keys would be claims from the caller under the same keys as server-signed states. The page removes the three entries and keeps `field1` and `field2`; the source does not say which keys must be signed.
 - The signed example's `exp` / `iat` values are kept as the source writes them; they are example values, explained before the block.
+- Not in the official docs: the caller ID taken from a SIP header is only as trustworthy as the party that sets the header. Limit **Use SIP header data for Caller ID** to a header that a trusted carrier or SBC verifies and sets, and use separately verified information for identity verification and authorization.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/sdk-end-user-auth (retrieved 2026-11-21; server-side `iat` / `exp` in the signing example)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/web-sdk-v3-authenticate (retrieved 2026-11-21; server-side `iat` / `exp` in the Express example)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-pass-data-parameters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
