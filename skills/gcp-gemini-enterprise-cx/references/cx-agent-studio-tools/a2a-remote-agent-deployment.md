@@ -12,6 +12,8 @@ Custom remote agents can be deployed on Google Cloud services to act as sub-agen
 
 Create a `Dockerfile` in your agent project directory:
 
+Adapted (not in the official docs): `COPY . .` became `COPY app ./app`, so the image gets only the `app` package that `CMD` runs (`python -m app.a2a_rest_server`) besides `pyproject.toml` and `requirements.txt`, and not other files in the build context, such as a local `.env` or service account key.
+
 ```dockerfile
 FROM python:3.11-slim
 
@@ -21,7 +23,7 @@ COPY pyproject.toml requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 RUN pip install --no-cache-dir "google-adk[a2a]==1.32.0" "a2a-sdk[all]==0.3.26"
 
-COPY . .
+COPY app ./app
 
 ENV PORT=8080
 ENV PYTHONUNBUFFERED=1
@@ -29,6 +31,19 @@ ENV PYTHONUNBUFFERED=1
 EXPOSE 8080
 
 CMD ["python", "-m", "app.a2a_rest_server"]
+```
+
+Not in the official docs: `gcloud run deploy --source=.` uploads the directory to build it. The GA help says that for a local directory it "skips the files specified in the --ignore-file. If --ignore-file is not specified, use .gcloudignore file", and `gcloud topic gcloudignore` says "If multiple patterns match the file name, the last matching pattern takes precedence." Before you deploy, add a `.gcloudignore` in the same directory that uploads only the files the build needs, and check the list by running `gcloud meta list-files-for-upload .` in that directory (`gcloud topic gcloudignore`: "To display files that will be uploaded run: gcloud meta list-files-for-upload").
+
+Adapted (not in the official docs): an allowlist `.gcloudignore` in the gitignore syntax that `gcloud topic gcloudignore` describes, for the files this page's Dockerfile uses. Checked with gcloud 593.0.0 `gcloud meta list-files-for-upload .` in a test directory: it listed only `Dockerfile`, `pyproject.toml`, `requirements.txt` and the files under `app/`, and left out `.env`, `app/.env`, `key.json`, `README.md` and `.git/`.
+
+```text
+/*
+!/Dockerfile
+!/pyproject.toml
+!/requirements.txt
+!/app/
+**/.env
 ```
 
 Deploy the container to Cloud Run:
@@ -78,6 +93,17 @@ gcloud run services remove-iam-policy-binding my-adk-agent \
   --member=allUsers \
   --role=roles/run.invoker \
   --all
+```
+
+Not in the official docs: the service's IAM policy does not show roles granted on the project, folder or organization, and those are inherited. In the IAM roles and permissions reference for Cloud Run, `run.routes.invoke` (the permission behind `roles/run.invoker`) is also in `roles/run.admin`, `roles/run.developer`, `roles/run.servicesInvoker`, `roles/owner`, `roles/editor` and other roles. Check who has `run.routes.invoke` on the service, including inherited grants, and review grants on the project or above that you do not want. The GA `gcloud asset analyze-iam-policy` help says for `--organization` "Only policies defined at or below this organization will be targeted in the analysis"; with `--project` only policies at or below the project are analyzed, so inherited grants from a folder or the organization are not shown.
+
+Adapted (not in the official docs): the first GA `gcloud asset analyze-iam-policy` help example ("To find out which users have been granted the iam.serviceAccounts.actAs permission on a service account") with the Cloud Run service's full resource name (format `//run.googleapis.com/projects/PROJECT_ID/locations/LOCATION/services/SERVICE` from the Cloud Asset Inventory resource names page) and `run.routes.invoke` instead of `iam.serviceAccounts.actAs`.
+
+```bash
+gcloud asset analyze-iam-policy \
+  --organization=ORGANIZATION_ID \
+  --full-resource-name=//run.googleapis.com/projects/PROJECT_ID/locations/us-central1/services/my-adk-agent \
+  --permissions='run.routes.invoke'
 ```
 
 ### Deploy to Agent Runtime (Vertex AI Agent Engine)
@@ -137,6 +163,15 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 ## Notes
 
 - Adapted from the official docs: the source's `gcloud run deploy` command has no `--allow-unauthenticated`, and leaving that flag out is not documented to remove an existing unauthenticated binding on a redeploy; the page adds `--no-allow-unauthenticated` and `--invoker-iam-check`. Grant `roles/run.invoker` on the service only to the calling project's CX Agent Studio service agent, `service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com` (the outbound identity on the A2A Protocol tools page; `PROJECT_NUMBER` is the calling project's number), and not to `allUsers`, `allAuthenticatedUsers` or other principals. Do not make the service public. `--no-allow-unauthenticated` removes only the `allUsers` binding, so for an existing service the page also checks the policy with `gcloud run services get-iam-policy` and removes `allAuthenticatedUsers` and `allUsers` bindings for `roles/run.invoker` with `gcloud run services remove-iam-policy-binding ... --all` (commands adapted from the GA help examples; not in the official docs). `--no-cpu-throttling`, `--memory` and `--source` exist in GA `gcloud run deploy` (gcloud 593.0.0).
+- Adapted from the official docs: the source's Dockerfile copies the whole build context (`COPY . .`) and deploys with `--source=.`; the page copies only `app` and adds an allowlist `.gcloudignore`, checked with `gcloud meta list-files-for-upload`. A `.dockerignore` is not added: with that `.gcloudignore`, only the listed files are uploaded, and the Dockerfile copies only named files. Keep secrets out of `app/`, because everything under it is uploaded and copied except `.env`.
+- Adapted from the official docs: for an existing service, the page also checks inherited `run.routes.invoke` grants with `gcloud asset analyze-iam-policy` (organization scope), because `gcloud run services get-iam-policy` shows only the service's own policy.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/get-iam-policy (example; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/remove-iam-policy-binding (example, `--all`, `allUsers` / `allAuthenticatedUsers`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/asset/analyze-iam-policy (examples, `--organization` / `--project` scope; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/gcloudignore (syntax, `gcloud meta list-files-for-upload`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/run (roles that contain `run.routes.invoke`; retrieved 2026-11-14)
+- Source: https://docs.cloud.google.com/asset-inventory/docs/asset-names (`run.googleapis.com/Service` full resource name; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
 - Creating an engine deploys a billable service with `min_instances` 1 and `max_instances` 10 and resource limits `cpu` 4 / `memory` 8Gi; try it in a disposable project first. `client.agent_engines.create` waits for the create operation to finish before returning (in the `google-cloud-aiplatform` 2.10.0 source, `vertexai/_genai/agent_engines.py` polls the operation with `_await_operation`). The private helper `_generate_class_methods_spec_or_raise` exists in `vertexai/agent_engines/_agent_engines.py` of the same release.
 - Pinned versions in the source: `google-adk[a2a]==1.32.0` and `a2a-sdk[all]==0.3.26` in the Dockerfile; `a2a-sdk==0.3.26` and `google-adk[a2a]>=1.15.0,<2.0.0` in `requirements.txt` for Agent Runtime.

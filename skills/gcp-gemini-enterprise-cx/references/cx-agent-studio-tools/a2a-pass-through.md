@@ -12,7 +12,9 @@ Preview. An `Agent.RemoteA2aAgent` resource forwards each user message directly 
 
 `agent_type` is immutable on an existing `Agent` resource, so an `LlmAgent` can't be converted in place; create a `RemoteA2aAgent` resource and attach it as `rootAgent` or in `childAgents`.
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Not in the official docs: set `protocolVersion` to match the `a2a-sdk` of the remote agent: `"0.3"` for `a2a-sdk` 0.3.x, such as the Cloud Run Dockerfile on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md) (`a2a-sdk[all]==0.3.26`), and `"1.0"` for `a2a-sdk` 1.0 or later. The example below uses `"0.3"`.
+
+Adapted (not in the official docs): `"protocolVersion": "1.0"` became `"0.3"`, to match the `a2a-sdk[all]==0.3.26` Dockerfile on the same source page. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -43,7 +45,7 @@ curl -q --fail-with-body -X POST \
             {
               "url": "REMOTE_AGENT_URL",
               "protocolBinding": "JSONRPC",
-              "protocolVersion": "1.0"
+              "protocolVersion": "0.3"
             }
           ],
           "skills": [
@@ -79,7 +81,28 @@ curl -q --fail-with-body -X PATCH \
 
 ### Attach in `childAgents` (sub-agent pass-through)
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Not in the official docs: the source sends a `childAgents` list with only the new agent. Neither the source nor the `ces` v1 Discovery document says whether `updateMask=childAgents` replaces the list or appends to it. If it replaces it, the parent's existing child agents are removed. So read the parent agent first, append the new reference to its current list, send the whole list, and then run the first command again and check that `childAgents` lists every child agent exactly once. The second step uses `jq` (checked with jq 1.7.1); `parent-agent.json` and `child-agents.json` hold the parent agent's configuration, so delete them afterwards.
+
+Adapted (not in the official docs): reads the parent agent with `projects.locations.apps.agents.get` (`GET v1/{+name}`) into `parent-agent.json`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -sS \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -o parent-agent.json \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/PARENT_AGENT_ID" )
+```
+
+Adapted (not in the official docs): builds the PATCH body from the current list. The new reference is appended only if it is not already in the list, and the agent's `etag` is carried over when present (Discovery: "Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes.").
+
+```bash
+jq --arg new 'projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/adk_chat_agent' \
+  '(.childAgents // []) as $c | {childAgents: (if any($c[]; . == $new) then $c else $c + [$new] end)} + (if .etag then {etag: .etag} else {} end)' \
+  parent-agent.json > child-agents.json
+```
+
+Adapted (not in the official docs): sends `child-agents.json` (the full list) instead of a list with only the new agent. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -87,11 +110,7 @@ curl -q --fail-with-body -X PATCH \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "X-Goog-User-Project: PROJECT_ID" \
   -H "Content-Type: application/json" \
-  -d '{
-    "childAgents": [
-      "projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/adk_chat_agent"
-    ]
-  }' \
+  -d @child-agents.json \
   "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/PARENT_AGENT_ID?updateMask=childAgents" )
 ```
 
@@ -223,6 +242,10 @@ app = to_a2a(
 - ADK `to_a2a()`: set `"protocolBinding": "JSONRPC"` in the CX Agent Studio `AgentCard` because `to_a2a()` mounts JSON-RPC routes by default; `"protocolVersion": "1.0"` with `a2a-sdk` 1.0 or later, `"0.3"` for `a2a-sdk` 0.3.x; `"HTTP+JSON"` if mounting REST routes, and set `capabilities.streaming=True` if providing a custom `AgentCard`.
 - The `to_a2a()` sample binds `host="0.0.0.0"` and `protocol="https"` and exposes the agent over the network; keep Cloud Run authentication enabled and grant invoker access only to the CX Agent Studio service agent.
 - The ADK names in the Python sample exist in `google-adk` 2.15.0: `convert_a2a_request_to_agent_run_request` (`google/adk/a2a/converters/request_converter.py`), `A2aAgentExecutor` with `force_new_version` (`google/adk/a2a/executor/a2a_agent_executor.py`), `A2aAgentExecutorConfig` with `request_converter` and `ExecuteInterceptor` with the `after_event` and `after_agent` hooks (`google/adk/a2a/executor/config.py`), and `to_a2a(..., host, protocol, agent_executor_factory)` (`google/adk/a2a/utils/agent_to_a2a.py`). `a2a.types.TaskArtifactUpdateEvent` comes from `a2a-sdk` and was not checked.
+- Corrected from the official docs: the source's create example sets `"protocolVersion": "1.0"`, while its Cloud Run Dockerfile pins `a2a-sdk[all]==0.3.26` and its `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x"; the page uses `"0.3"` to match that Dockerfile.
+- Adapted from the official docs: the source's `childAgents` example PATCHes a list with only the new agent and `updateMask=childAgents`, which removes the parent's existing child agents if the update replaces the list. Whether it replaces or appends is not stated in the official docs: the `ces` v1 Discovery document describes `updateMask` only as "Field mask is used to control which fields get updated", AIP-161 says field masks "must permit specifying a repeated field as a whole", and the protobuf `field_mask.proto` comment says "If a repeated field is specified for an update operation, new values will be appended to the existing repeated field in the target resource." The page reads the parent agent (`projects.locations.apps.agents.get`), builds the full list with `jq` (keeping the `etag`), and PATCHes it. Field names and paths are from the `ces` v1 Discovery document (`Agent.childAgents`, `Agent.etag`, `projects.locations.apps.agents.get` / `patch`). The `jq` expression was checked with jq 1.7.1 on a list with an existing child, an agent with no `childAgents`, and a list that already holds the new agent. After the PATCH, the page reads the parent agent again to check the list.
+- Source: https://google.aip.dev/161 (repeated fields in field masks; retrieved 2026-11-22 JST)
+- Source: https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto (comment on repeated fields in update operations)
 - This is Google's ADK and CX Agent Studio; it is unrelated to Claude Code or the Claude Agent SDK.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
