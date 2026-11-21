@@ -46,6 +46,8 @@ class CLASS_NAME:
 
 The template imports `langchain_google_vertexai` (PyPI `langchain-google-vertexai`, which no Agent Platform SDK extra installs) and `langgraph.prebuilt` (from `langgraph`, pulled in by the `langchain` extra in [setup.md](./setup.md)); install them and list them in the deployment `requirements` as well.
 
+The `tools` parameter of `CLASS_NAME.__init__` (and of the `AsyncAgent` and `StreamingAgent` classes below, which inherit it) has no default, so the `# Optional.` comment on `tools` in the examples means the list may be empty, not that the argument can be left out: pass `tools=[]` for an agent without tools; leaving it out raises `TypeError` (not in the official docs).
+
 Instantiate and test locally (`model` is the model name string and `get_exchange_rate` is a tool function you define, for example the one in [quickstart-adk.md](./quickstart-adk.md); the source does not define either in this snippet or in the async and streaming examples below):
 
 ```python
@@ -284,6 +286,7 @@ if "error" in error_result:
 
 - Deploying a separate instance (not in the official docs): in google-cloud-aiplatform 2.10.0 `vertexai/_genai/_agent_engines_utils.py`, `_validate_agent_or_raise` returns `agent.clone()` only `if isinstance(agent, Cloneable)` (a `runtime_checkable` protocol with a `clone` method; `AdkApp.clone` builds a new `AdkApp` from `copy.deepcopy` of the app), and `_upload_agent_engine` writes the result with `cloudpickle.dump(agent, f)`; `create` passes the object through both (`vertexai/_genai/agent_engines.py`). google-cloud-agentplatform 2.10.0 `agentplatform/_genai/_runtimes_utils.py` and `runtimes.py` are the same. A class without `clone()` is therefore pickled with the attributes that local `set_up()` calls created.
 - `ChatVertexAI` in the basic template (and the async and streaming examples that reuse it) comes from `langchain-google-vertexai` (3.3.0, wheel checked on PyPI 2026-11-21), whose `__init__.py` exports `ChatVertexAI` and marks it `# Deprecated` in `__all__` (see custom-agent-integrations.md).
+- `tools` (not in the official docs): the source's `__init__(self, model: str, tools: Sequence[Callable], project: str, location: str)` gives `tools` no default, while its instantiation examples mark `tools=[get_exchange_rate]` `# Optional.`; both are kept as the source writes them. Omitting `tools` raises `TypeError` (a missing required positional argument), so pass `tools=[]` when the agent has no tools.
 ## Related
 
 - [custom-agent-integrations.md](./custom-agent-integrations.md)

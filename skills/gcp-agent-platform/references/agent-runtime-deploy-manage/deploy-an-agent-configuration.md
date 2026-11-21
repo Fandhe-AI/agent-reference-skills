@@ -31,6 +31,8 @@ requirements = [
 
 ### Extra packages (agent-object deployments only)
 
+Every file under a listed path is packaged and uploaded to the staging bucket (not in the official docs): google-cloud-agentplatform 2.10.0 `_upload_extra_packages` (`agentplatform/_genai/_runtimes_utils.py`) calls `tar.add(file)` for each entry, which adds a directory with everything in it, and uploads the archive as `dependencies.tar.gz` under `gcs_dir_name`. List only the files the agent needs (entries can be single files, such as `"agents/agent.py"`, or a wheel you reviewed), and check a listed directory for `.env` files, keys and other local files before you deploy.
+
 ```python
 extra_packages = ["agents"] # directory that includes agents/agent.py
 ```
@@ -265,7 +267,7 @@ remote_agent = client.runtimes.create(
 | `keep_alive_probe` | — | — | `{}` selects the managed default probe (`max_seconds=3600`); only `AdkApp` supports it (Preview). |
 | `agent_framework` | — | Auto-detected for agent-object deployments; `custom` for source files | `google-adk`, `langchain`, `langgraph`, `ag2`, `llama-index`, `custom`. |
 | `gcs_dir_name` | — | — | Cloud Storage folder for staging artifacts (agent-object deployments only); existing artifacts in the folder are overwritten. |
-| `extra_packages` | — | — | Local files, directories or wheels bundled with the agent (agent-object deployments only). |
+| `extra_packages` | — | — | Local files, directories or wheels bundled with the agent (agent-object deployments only); a directory is uploaded with every file in it. |
 | `env_vars` | Dictionary or list | — | Dictionary (supports Secret Manager) or list (no Secret Manager). |
 | `service_account` | — | — | Custom service account email instead of agent identity / default identity. |
 | `encryption_spec.kms_key_name` | — | — | CMEK key resource name. |
@@ -293,6 +295,7 @@ remote_agent = client.runtimes.create(
 
 - Adapted from the official docs: the extras are written `agent-engines` and `llama-index`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines` and `llama_index`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
 - Adapted from the official docs: the source's two `requirements` lists, `["google-cloud-aiplatform[agent_engines,adk]", ...]` without a version and `["google-cloud-aiplatform[agent_engines,adk]==1.112.0"]` (with the comment "See https://pypi.org/project/google-cloud-aiplatform for the latest version."), are merged into one, and the keep-alive example's `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]`; both now pin `google-cloud-agentplatform` (the distribution of the `agentplatform` SDK these examples use, instead of the source's `google-cloud-aiplatform`), `google-adk` and `cloudpickle` to the local versions, in the same form as quickstart-adk.md in agent-runtime-develop does.
+- `extra_packages` (not in the official docs): in google-cloud-agentplatform 2.10.0, `_upload_extra_packages` writes an in-memory `tarfile` with `tar.add(file)` for each entry (the SDK comment: "tar.add(file) preserves each path relative to the current working directory in the archive (extracted into /code)") and uploads it as `dependencies.tar.gz` (`_EXTRA_PACKAGES_FILE`); Python's `TarFile.add` adds directories recursively by default, so local secrets in a listed directory end up in the staging bucket and in the runtime's `/code`.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)
