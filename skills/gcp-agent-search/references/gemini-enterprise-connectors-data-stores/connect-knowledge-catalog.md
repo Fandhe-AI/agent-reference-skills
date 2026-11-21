@@ -60,6 +60,7 @@ In the console Gemini Enterprise page, click the app, click **Configurations**, 
 - Knowledge Catalog itself is covered by the `gcp-knowledge-catalog` skill (formerly Dataplex Universal Catalog).
 - The source also shows a diagram and Console steps.
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
+- Not in the official docs: the query counts `order_id` values with `COUNT(order_id)` as the source writes it; it gives the number of orders only if each order has one row in `my-project.ecomm.orders`. If an order can have several rows (for example one per product), use `COUNT(DISTINCT order_id)` to count orders.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
