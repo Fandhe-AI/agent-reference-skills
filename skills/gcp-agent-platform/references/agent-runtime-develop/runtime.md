@@ -34,6 +34,8 @@ remote_agent = client.agent_engines.create(
 )
 ```
 
+Not in the official docs: the agent object is pickled with your local Python, so run the deployment from a supported Python minor version; the SDK sets the runtime's Python from `python_version` in `config`, which defaults to the local minor version (google-cloud-aiplatform 2.10.0 `CreateAgentEngineConfig.python_version`: "If not specified, it will use the current Python version of the environment. Supported versions: "3.10", "3.11", "3.12", "3.13", "3.14"."), so do not set it to a different version.
+
 ### Workflow
 
 1. Set up the environment (Google Cloud project, latest Agent Platform SDK for Python).
