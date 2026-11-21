@@ -101,7 +101,7 @@ pip install google-cloud-secret-manager
 
 The class below also imports `langchain_anthropic` and `langgraph.prebuilt`: install `langchain-anthropic` and `langgraph` as well. List them and `google-cloud-secret-manager` (installed above) in the deployment `requirements` (see deploy-an-agent-configuration.md in the agent-runtime-deploy-manage category) so that `set_up` can import them in Agent Runtime.
 
-Adapted (not in the official docs): removed `self.secret_id = secret_id` because `secret_id` is not a parameter of `__init__` (it raises `NameError`) and the secret name is written out in `set_up`. Moved the key from `model_kwargs={"api_key": ...}` to the `api_key=` constructor argument, because langchain-anthropic 1.7.12 reads the client key from the `anthropic_api_key` field (alias `api_key`) and sends `model_kwargs` as request parameters. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable.
+Adapted (not in the official docs): the secret name is built from `self.project` instead of a fixed `PROJECT_ID`; removed `self.secret_id = secret_id` because `secret_id` is not a parameter of `__init__` (it raises `NameError`) and the secret name is written out in `set_up`. Moved the key from `model_kwargs={"api_key": ...}` to the `api_key=` constructor argument, because langchain-anthropic 1.7.12 reads the client key from the `anthropic_api_key` field (alias `api_key`) and sends `model_kwargs` as request parameters. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable.
 
 ```python
 from typing import Callable, Sequence
@@ -125,7 +125,7 @@ class CLASS_NAME:
         # Get the API Key from Secret Manager here.
         self.secret_manager_client = secretmanager.SecretManagerServiceClient()
         secret_version = self.secret_manager_client.access_secret_version(request={
-            "name": "projects/PROJECT_ID/secrets/SECRET_ID/versions/SECRET_VERSION",
+            "name": f"projects/{self.project}/secrets/SECRET_ID/versions/SECRET_VERSION",
         })
         # Use the API Key from Secret Manager here.
         model = ChatAnthropic(
@@ -236,6 +236,7 @@ An access token alone works until it expires; to refresh it after expiry, set al
 - Packages for the framework imports (wheels checked on PyPI 2026-11-21): `langchain_google_vertexai` is in `langchain-google-vertexai` (3.3.0; its `__init__.py` exports `ChatVertexAI` and marks it `# Deprecated` in `__all__`), `langchain_anthropic` in `langchain-anthropic` (1.7.12), `langchain_openai` in `langchain-openai` (1.8.5), and `langgraph.prebuilt` in `langgraph-prebuilt`, which `langgraph` 1.2.24 requires (`langgraph-prebuilt<1.2.0,>=1.1.3`). `google.cloud.secretmanager` is in `google-cloud-secret-manager` (2.32.0) and `google.cloud.trace_v2` in `google-cloud-trace` (1.21.0). Of these, only `langgraph` is pulled in by an SDK extra (the `langchain` extra of google-cloud-aiplatform 2.10.0); the official page installs none of the framework packages.
 - Quota project permission: a principal needs `serviceusage.services.use` (in `roles/serviceusage.serviceUsageConsumer`) on a quota project it did not create (Google Cloud authentication docs, https://docs.cloud.google.com/docs/authentication/client-libraries; role contents from https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the Secret Manager example used `"projects/PROJECT_ID/secrets/SECRET_ID/versions/SECRET_VERSION"` although `__init__` stores `self.project`; the name is now an f-string with `self.project`.
 - Adapted from the official docs: the OAuth example had no `expiry`; `expiry=EXPIRY` was added (google-auth 2.62.0 `google/oauth2/credentials.py` takes `expiry=None` in `Credentials.__init__`).
 - Scope (not in the official docs): the tracing example masks inputs and outputs and drops `llm.invocation_parameters` only; run metadata (`metadata`), `session.id` and exception events still reach Cloud Trace, and neither the source nor the SDKs give an allowlist exporter, so this reference does not add one. In openinference-instrumentation 0.1.82 `TraceConfig.mask` returns `None` (the attribute is not set) for `llm.invocation_parameters` when `hide_llm_invocation_parameters` is true (`openinference/instrumentation/config.py`).
 - Adapted from the official docs: the OpenInference, Secret Manager and ADC examples returned `self.graph.invoke(**kwargs)` / `graph.invoke(**kwargs)` unconverted; they use `dumpd` from `langchain_core.load` (langchain-core 1.0.0 and 1.8.4).
