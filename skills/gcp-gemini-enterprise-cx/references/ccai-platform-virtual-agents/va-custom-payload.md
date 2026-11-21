@@ -205,6 +205,8 @@ Replace the following:
 - `INVISIBLE_TO_AGENT`: An array of properties that you don't want to be visible in the agent adapter. For example, a value of `"personal_id"` here would prevent the `personal_id` property from displaying in the agent adapter.
 - `DISPLAY_ORDER_IN_ADAPTER`: An array of properties for specifying the order that session variables should appear in the agent adapter and in CRM records.
 
+Not in the official docs: the source describes `invisible_to_agent` only as hiding properties "in the agent adapter"; it does not say that it keeps a property out of the CRM comment that `capture_type` `comment` writes, so treat it as not doing so. Choose separately which properties go to the CRM, and do not send personal identifiers such as `personal_id` in a payload captured as `comment`.
+
 ### Content card payload
 
 Adapted (not in the official docs): removed the `# for deep-link click event` comment from the `event_params` line, because comments are not valid in JSON.
@@ -279,6 +281,7 @@ Adapted (not in the official docs): removed the `## optional` comment after `end
 - Session variables are gathered per chat session and posted to the CRM as a comment when the virtual agent leaves the chat. In the source's example scenario the final payload uses `"type": "escalation"` while the other escalation examples use `"type": "action"` with `"action": "escalation"`; the source does not explain the difference.
 - Left out of this page: the complete JSON schema block with `|`-separated placeholder values, sticky button, image, video, document and complex view examples, the example scenario (one of its payloads is not valid JSON), and the CRM comment text examples.
 - Corrected from the official docs: the phone transfer example writes `"phone_number": "+16509424879"`, a dialable number in E.164 form that is not one of the numbers reserved for fiction or documentation; the page uses the placeholder `+1XXXXXXXXXX`.
+- Not in the official docs: `invisible_to_agent` is documented only for the agent adapter ("An array of properties that you don't want to be visible in the agent adapter"); the source says nothing about the CRM comment, so the page tells readers not to rely on it to keep `personal_id` out of a `comment` capture.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-custom-payload (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

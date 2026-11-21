@@ -21,11 +21,11 @@ The source describes the result as: "This means that no user can create or edit 
 
 The gcloud equivalent of creating a perimeter that restricts the CCAI Platform API (service name `contactcenteraiplatform.googleapis.com`, see the audit logging page):
 
-Adapted (not in the official docs): added the `PERIMETER` positional argument, which the help example omits although the SYNOPSIS requires it, and replaced the help example's `--restricted-services="storage.googleapis.com"` with `contactcenteraiplatform.googleapis.com`, the CCAI Platform API that the steps above restrict.
+Adapted (not in the official docs): added the `PERIMETER` positional argument, which the help example omits although the SYNOPSIS requires it, replaced the help example's `--restricted-services="storage.googleapis.com"` with `contactcenteraiplatform.googleapis.com`, the CCAI Platform API that the steps above restrict, and replaced the help example's `--resources=projects/12345` with `projects/PROJECT_NUMBER`. `PROJECT_NUMBER` is the number of the project that contains the CCAI Platform instance; use the same number here and in the ingress rule below.
 
 ```bash
 gcloud access-context-manager perimeters create PERIMETER \
-    --title=my_perimeter_title --resources=projects/12345 \
+    --title=my_perimeter_title --resources=projects/PROJECT_NUMBER \
     --restricted-services="contactcenteraiplatform.googleapis.com" --policy=9876543
 ```
 
@@ -89,6 +89,7 @@ With Private Service Connect you can set up private ingress into your instance, 
 - Source inconsistency: the CCAI Platform page says that after the perimeter is created "no user can create or edit a CCAI Platform instance within your perimeter unless you use an access level to explicitly grant them access to do so"; the VPC Service Controls overview says "A service perimeter allows free communication within the perimeter" and uses ingress rules or access levels for access from outside it (from the internet, and for the Google Cloud console). The source sentence is quoted as written; the page follows the overview for requests from inside the perimeter. The role permissions are from the IAM roles and permissions reference for `contactcenteraiplatform`.
 - The intro's advice to add Cloud Storage, Dialogflow CX and other services to the restricted services is not stated on the CCAI Platform page, which selects only **CCAI Platform API**. The CX Agent Studio VPC Service Controls page says: "Include any services that you want to restrict (for example, `storage.googleapis.com`, `bigquery.googleapis.com`) under the **Restricted services** pane." The service names `storage.googleapis.com` and `dialogflow.googleapis.com` are the `rootUrl` hosts of the `storage.v1` and `dialogflow.v3` Discovery documents.
 - The source shows the Console only; screenshots are omitted.
+- Adapted from the official docs: the perimeter-create example's `--resources=projects/12345` (from the GA `gcloud access-context-manager perimeters create` help example) is replaced with `projects/PROJECT_NUMBER`, the same placeholder as in the ingress rule, for the project that contains the CCAI Platform instance.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/overview (perimeter and access level behavior; retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/private-connectivity (Private Google Access as private connectivity; retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
