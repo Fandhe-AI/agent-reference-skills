@@ -98,7 +98,7 @@ async for event in app.async_stream_query(
 
 ### Deploy
 
-Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)).
+Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)). `AdkApp` is pickled locally and restored in Agent Runtime, so use the same pinned versions in both environments (not in the official docs); the deploy configuration page says "Pin your package versions for reproducible builds. Common packages to keep track of include the following: `google-cloud-aiplatform`, `cloudpickle`, ...". For example, install `google-cloud-aiplatform[agent_engines,adk]==VERSION` and `cloudpickle==VERSION` locally and list the same pins in `requirements`, with the versions that `pip freeze` shows locally.
 
 Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes).
 
@@ -135,6 +135,15 @@ This deletes the Agent Runtime instance created by the quickstart. `force=True` 
 remote_agent.delete(force=True)
 ```
 
+`delete` does not remove the staging bucket or the uploaded artifacts. `GCS_DIR_NAME` is `agent_engine` when `gcs_dir_name` is not set, as here; in a shared bucket, delete that folder only if no other deployment writes to it. The first command is for a shared bucket, the second deletes a bucket created only for this quickstart, with its contents (`--recursive`: "If the path is set to a bucket, like gs://bucket, the bucket is also deleted.", gcloud 593.0.0 help).
+
+Adapted (not in the official docs): the source has no command to delete the staging artifacts.
+
+```bash
+gcloud storage rm --recursive gs://BUCKET_NAME/GCS_DIR_NAME/
+gcloud storage rm --recursive gs://BUCKET_NAME
+```
+
 ## Notes
 
 - `PROJECT_ID`: Google Cloud project ID under which you develop and deploy agents.
@@ -147,6 +156,7 @@ remote_agent.delete(force=True)
   - `roles/serviceusage.serviceUsageAdmin`: Only if you lack `serviceusage.services.enable` to enable APIs.
 - Top-level `async for` (as the source writes it) runs in a notebook such as Colab, which the source covers for authentication; in a plain Python script, put them inside an `async def` function and run it with `asyncio.run(...)`.
 - Deploying an ADK agent automatically generates a managed session resource; it is deleted together with the agent in the clean-up step.
+- Adapted from the official docs: added the `gcloud storage rm --recursive` cleanup of the staging artifacts and bucket, which the source omits.
 - `delete(force=True)` is destructive and irreversible; try the quickstart in a disposable project first.
 - `roles/storage.admin` grants full control of Cloud Storage buckets and objects in the project. The source says "ask your administrator to grant you the following IAM roles on your project" and lists Agent Platform User (`roles/aiplatform.user`) and Storage Admin (`roles/storage.admin`); the bucket-level alternative is not in the source (see setup.md for the SDK staging operations it is based on).
 - Adapted from the official docs: the source writes `pip install --upgrade --quiet google-cloud-aiplatform[agent_engines,adk]>=1.112` unquoted.

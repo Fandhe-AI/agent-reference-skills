@@ -8,7 +8,7 @@ Optional `config` fields for `client.runtimes.create` / `client.runtimes.update`
 
 ## Signature / Usage
 
-The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic. Their `config` also needs `"staging_bucket": "gs://BUCKET_NAME"`: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md). These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (not in the official docs).
+The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic. Their `config` also needs `"staging_bucket": "gs://BUCKET_NAME"`: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md). Every agent-object example on this page, including the Private Service Connect interface example, sets only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (not in the official docs).
 
 ### Package requirements
 
@@ -192,6 +192,8 @@ client.runtimes.update(
 ### Private Service Connect interface
 
 In this and the other `client.runtimes.create` / `client.runtimes.update` examples on this page, `client` is an `agentplatform.Client` (created as in [manage-deployed-agents.md](./manage-deployed-agents.md)) and `local_agent` is the agent object you built (see Create an agent, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent); the official page does not define either.
+
+This example also sets only `staging_bucket`: use a unique `gcs_dir_name` per deployment, or a dedicated bucket (see the first paragraph of Signature / Usage).
 
 Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` to `config`, because this complete call deploys an agent object, which needs a staging bucket (see the first paragraph of this section).
 

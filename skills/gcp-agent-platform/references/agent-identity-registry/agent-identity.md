@@ -43,7 +43,7 @@ agent = Agent(
 )
 ```
 
-This example sets only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (Create a staging bucket in setup.md, agent-runtime-develop category).
+This example sets only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (Create a staging bucket in setup.md, agent-runtime-develop category). The agent object is pickled locally and restored in Agent Runtime, so pin the same versions of `google-cloud-aiplatform` (or `google-cloud-agentplatform`) and `cloudpickle` locally and in `requirements`, as `pip freeze` shows them locally (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
 
 Adapted (not in the official docs): the staging bucket line was written as `f"gs://"BUCKET_NAME",` (a syntax error); it is now the string `"gs://BUCKET_NAME"`, where `BUCKET_NAME` is the name of your Cloud Storage bucket. The requirement `google-cloud-agentplatform[adk,runtimes]` is now `google-cloud-agentplatform[adk,agent_engines]`, because 2.10.0 has no `runtimes` extra and `client.runtimes` needs the `agent-engines` extra.
 
@@ -94,6 +94,8 @@ principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatfor
 
 ### Grant a role to the parent agent for A2A delegation
 
+Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
+
 ```bash
 gcloud projects add-iam-policy-binding PROJECT_NUMBER \
     --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
@@ -130,7 +132,7 @@ gcloud iam roles create agentInvoker --project=PROJECT_ID \
   --stage=GA
 ```
 
-Prevent agent identities from performing management operations on other agents. The YAML below is the content of one deny rule, not a complete policy: in an IAM v2 deny policy, `deniedPrincipals` and `deniedPermissions` are fields of `rules[].denyRule` (Discovery `iam.v2`: `GoogleIamV2Policy.rules` is a list of `GoogleIamV2PolicyRule`, whose `denyRule` field is a `GoogleIamV2DenyRule` with `deniedPrincipals` and `deniedPermissions`), as the full deny policy JSON on the agent identity page also shows (`rules` → `denyRule` → `deniedPrincipals` / `deniedPermissions`). Put these two fields under `rules[].denyRule` in a policy file (JSON or YAML) and create the policy on an attachment point with `gcloud iam policies create POLICY_ID --attachment-point=ATTACHMENT_POINT --kind=denypolicies --policy-file=POLICY_FILE` (gcloud 593.0.0 help; its example attachment point is `cloudresourcemanager.googleapis.com/projects/123`). The attachment point is the full resource name of the resource the policy is attached to; for organizations and folders, use the numeric ID in the full resource name (Discovery `iam.v2`, `policies.createPolicy` `parent`).
+Prevent agent identities from performing management operations on other agents. The YAML below is a `denyRule` fragment (the content of one deny rule), not a complete policy: in an IAM v2 deny policy, `deniedPrincipals` and `deniedPermissions` are fields of `rules[].denyRule` (Discovery `iam.v2`: `GoogleIamV2Policy.rules` is a list of `GoogleIamV2PolicyRule`, whose `denyRule` field is a `GoogleIamV2DenyRule` with `deniedPrincipals` and `deniedPermissions`), as the deny policy JSON example on the official agent identity page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity; not reproduced here) shows (`rules` → `denyRule` → `deniedPrincipals` / `deniedPermissions`); see IAM deny policies (https://docs.cloud.google.com/iam/docs/deny-overview). Put these two fields under `rules[].denyRule` in a policy file (JSON or YAML) and create the policy on an attachment point with `gcloud iam policies create POLICY_ID --attachment-point=ATTACHMENT_POINT --kind=denypolicies --policy-file=POLICY_FILE` (gcloud 593.0.0 help; its example attachment point is `cloudresourcemanager.googleapis.com/projects/123`). The attachment point is the full resource name of the resource the policy is attached to; for organizations and folders, use the numeric ID in the full resource name (Discovery `iam.v2`, `policies.createPolicy` `parent`).
 
 ```yaml
 deniedPrincipals:
@@ -206,7 +208,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Corrected from the official docs: the `effectiveIdentity` example used `projects/PROJECT_ID`, while the same page builds agent principals as `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/...` (the `add-iam-policy-binding` examples above).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - `reasoningEngines.getIamPolicy` is `POST` in the Discovery documents (`aiplatform.v1`: `httpMethod: POST`, path `v1/{+resource}:getIamPolicy`; `aiplatform.v1beta1`: `httpMethod: POST`, path `v1beta1/{+resource}:getIamPolicy`; query parameter `options.requestedPolicyVersion` in both), method `projects.locations.reasoningEngines.getIamPolicy` (https://aiplatform.googleapis.com/$discovery/rest?version=v1 and https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1).
-- Role scope (not in the official docs): the `gcloud projects add-iam-policy-binding` examples grant on the whole project, and project-level grants apply to all resources in the project. The A2A delegation table above lists "Parent project or registry resource" for `roles/agentregistry.viewer`, so grant it on the registry resource when the agent needs only that registry.
+- Role scope (not in the official docs): the `gcloud projects add-iam-policy-binding` examples grant on the whole project, and project-level grants apply to all resources in the project. For `roles/agentregistry.viewer`, see the sentence before the A2A delegation example.
 
 ## Related
 

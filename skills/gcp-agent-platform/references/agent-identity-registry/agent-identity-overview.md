@@ -16,6 +16,8 @@ Services that support Agent Identity: Gemini Enterprise Agent Platform Runtime (
 
 ### Grant a role to an agent identity (Agent Runtime example)
 
+Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
+
 ```bash
 gcloud projects add-iam-policy-binding PROJECT_NUMBER \
     --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
@@ -70,7 +72,7 @@ gcloud projects add-iam-policy-binding PROJECT_NUMBER \
 - The Agent Identity API REST reference is in `gcp-foundation`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Role scope (not in the official docs): the example grants on the whole project, and project-level grants apply to all resources in the project. The A2A delegation table in [agent-identity.md](./agent-identity.md) lists "Parent project or registry resource" for `roles/agentregistry.viewer`, so grant it on the registry resource when the agent needs only that registry.
+- Role scope (not in the official docs): the example grants on the whole project, and project-level grants apply to all resources in the project. For `roles/agentregistry.viewer`, see the sentence before the example.
 
 ## Related
 
