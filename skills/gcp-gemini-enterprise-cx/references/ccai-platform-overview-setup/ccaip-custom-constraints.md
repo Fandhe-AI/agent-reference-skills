@@ -34,6 +34,15 @@ description: "DESCRIPTION"
 
 ### Set up a custom constraint
 
+Not in the official docs: the GA `gcloud org-policies set-custom-constraint` help says "The custom constraint will be created if it does not exist, or updated if it already exists." Before you set it, check that no custom constraint with this name exists in the organization: run the next command and go on only if it fails because the constraint is not found. If it returns a constraint, or fails for any other reason, stop and do not run `set-custom-constraint`; choose a new name.
+
+Adapted (not in the official docs): the GA `gcloud org-policies describe-custom-constraint` help example (`gcloud org-policies describe-custom-constraint custom.myCustomConstraint --organization=1234`) with this page's constraint name and organization.
+
+```bash
+gcloud org-policies describe-custom-constraint CONSTRAINT_NAME \
+    --organization=ORGANIZATION_ID
+```
+
 Adapted (not in the official docs): `CONSTRAINT_PATH` is in double quotes, so a path that contains spaces stays one argument.
 
 ```bash
@@ -59,7 +68,7 @@ spec:
 
 `PROJECT_ID` is the project on which you enforce the constraint and `CONSTRAINT_NAME` the name you defined, for example `custom.requirePrivateAccess`. Then run the following; the policy takes up to 15 minutes to take effect.
 
-Not in the official docs: before `set-policy`, check whether the project already has a policy for this constraint. The GA `gcloud org-policies set-policy` help says "The policy will be created if it does not exist, or updated if it already exists.", and the file above contains only the rule `enforce: true`, so an existing policy for the constraint would be updated from it as is. If the command below returns a policy, do not apply the file as is; this page gives no procedure for combining it with the existing rules.
+Not in the official docs: before `set-policy`, check whether the project already has a policy for this constraint. The GA `gcloud org-policies set-policy` help says "The policy will be created if it does not exist, or updated if it already exists.", and the file above contains only the rule `enforce: true`, so an existing policy for the constraint would be updated from it as is. Apply the file only if the command below fails with `NOT_FOUND` (no policy for the constraint is set on the project). If it returns a policy, or fails with any other error, stop; this page gives no procedure for combining the file with existing rules.
 
 Adapted (not in the official docs): the GA `gcloud org-policies describe` help example (`gcloud org-policies describe gcp.resourceLocations --project=foo-project`, "To describe the policy associated with the constraint") with this page's constraint and project.
 
@@ -118,6 +127,9 @@ With the `AGENT` example condition enforced on `CREATE`, creating an instance co
 - Corrected from the official docs: the table writes the `matches` example as `resource.name.matches("projects/my-project/locations/us-central1/contactCenters/myContactCenter")`. CEL regular expressions are RE2 and "Regular expression matches succeed if they match a substring of the argument. Use explicit anchors (`^` and `$`) in the pattern to force full-string matching, if desired." (CEL language definition), so that pattern also matches `.../contactCenters/myContactCenter2` and other names that contain it, and an `ALLOW` constraint with it would also allow those instances. The table anchors the pattern with `^` and `$` so it matches only that full resource name; `resource.name == "projects/my-project/locations/us-central1/contactCenters/myContactCenter"` is equivalent.
 - Adapted from the official docs: the source writes `gcloud org-policies set-custom-constraint CONSTRAINT_PATH` and `gcloud org-policies set-policy POLICY_PATH` without quotes; the page quotes both placeholders, so a replaced path with spaces is passed as one argument.
 - Adapted from the official docs: a `gcloud org-policies describe` check comes before `set-policy`; if the project already has a policy for the constraint, the page stops instead of applying the file, because `set-policy` updates an existing policy (GA help) and the file holds only `enforce: true`.
+- Adapted from the official docs: a `gcloud org-policies describe-custom-constraint` check comes before `set-custom-constraint`, because that command updates a constraint that already has the name (GA help); the page stops unless the constraint is not found. The `set-policy` step runs only after `describe` fails with `NOT_FOUND`.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/describe-custom-constraint (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint ("created if it does not exist, or updated if it already exists"; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/describe (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy ("created if it does not exist, or updated if it already exists"; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/ccaip-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

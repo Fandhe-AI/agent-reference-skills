@@ -46,6 +46,8 @@ Not in the official docs: the key is long-lived, is entered in the CCAI Platform
 5. Click **Create**.
 6. Toggle the virtual agent platform to **On** in the platforms list.
 
+Then check the platform's status in the platforms list (from the source's "Virtual agent platform statuses"): "A Dialogflow CX virtual agent is fully authenticated only when its key is in the **Valid** state". If the status is **Invalid** or **Needs Attention**, generate new service account keys and replace the invalid ones. Not in the official docs: the source's steps do not show where in the portal the service account key is entered; they only say "you must enter a service key into the CCAI Platform Portal to link a Dialogflow CX virtual agent."
+
 Virtual agents onboarded using Dialogflow CX use the `StreamingAnalyzeContent` API, which best supports DTMF inputs and future virtual agent upgrades.
 
 ### Partial response in Dialogflow CX
