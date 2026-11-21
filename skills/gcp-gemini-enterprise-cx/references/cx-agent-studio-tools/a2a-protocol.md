@@ -67,7 +67,7 @@ The sample JSON defines an agent card for a remote weather agent. Not in the off
 }
 ```
 
-Not in the official docs: a card for the Cloud Run sample on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md), which pins `a2a-sdk[all]==0.3.26`. With `"protocolVersion": "0.3"` and `HTTP+JSON`, requests go to `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), as in [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping); if your server mounts JSON-RPC routes instead, use `"protocolBinding": "JSONRPC"` (see that table). `REMOTE_AGENT_URL` is the Cloud Run service URL.
+Not in the official docs: a card for the Cloud Run sample on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md), which pins `a2a-sdk[all]==0.3.26`. With `"protocolVersion": "0.3"` and `HTTP+JSON`, requests go to `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), as in [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping); if your server mounts JSON-RPC routes instead, such as the token-streaming example built with `to_a2a()`, which "mounts JSON-RPC routes by default" (source), use `"protocolBinding": "JSONRPC"` with `"protocolVersion": "0.3"` (see that table and the create example on `a2a-pass-through.md`). `REMOTE_AGENT_URL` is the Cloud Run service URL.
 
 Adapted (not in the official docs): the source's card with `"url": "REMOTE_AGENT_URL"` (the Cloud Run service URL) instead of the CX Agent Studio endpoint, and `"protocolVersion": "0.3"` instead of `"1.0"`, to match `a2a-sdk[all]==0.3.26`. The source's `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x".
 
