@@ -56,6 +56,8 @@ agent = Agent(
 app = AdkApp(agent=agent)
 ```
 
+The agent created above has no tools, so the answer to the query below is not a fetched exchange rate (not in the official docs); check the rate only after `get_exchange_rate` is registered in the next step.
+
 ```python
 async for event in app.async_stream_query(
    user_id="USER_ID",  # Required
@@ -298,6 +300,7 @@ print(response)
 - `user_id` and sessions: in google-adk 2.15.0, `BaseSessionService.get_session` takes `app_name`, `user_id` and `session_id`, and `VertexAiSessionService.get_session` (`google/adk/sessions/vertex_ai_session_service.py`, the service the deployed `AdkApp` uses) raises `ValueError` "Session {session_id} does not belong to user {user_id}." when they do not match; it does not check who the caller is, so `user_id` must come from the authenticated principal.
 - Corrected from the official docs: `get_exchange_rate` passed the model-supplied `currency_from` and `currency_to` to the request unchecked, although the create-an-adk-agent docstring describes each as "(3-letter currency code)"; the example normalizes them with `.strip().upper()` and raises `ValueError` unless each is three ASCII letters.
 
+- The first local query (`"What is the exchange rate from US dollars to Swedish currency?"`) is kept as the source writes it, but the agent it runs has no tools (`Agent(model=..., name=..., generate_content_config=...)`), so the model answers without a fetched rate; the tool-backed query follows after `tools=[get_exchange_rate]` (not in the official docs).
 ## Related
 
 - [quickstart-adk.md](./quickstart-adk.md)
