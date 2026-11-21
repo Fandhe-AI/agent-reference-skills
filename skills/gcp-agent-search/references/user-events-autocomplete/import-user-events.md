@@ -77,14 +77,14 @@ Adapted (not in the official docs): each placeholder stands for a whole user eve
 }
 ```
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): the file is passed as `--data-binary "@${JSON_FILE}"`, with `JSON_FILE` set at the start, instead of the source's `--data @[JSON_FILE]`: the quoted expansion keeps a path with spaces or shell characters as one argument, and `--data-binary` "posts data exactly as specified with no extra processing whatsoever" (`man curl`). Replace `JSON_FILE` in the first line with the path of the JSON file. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN JSON_FILE; JSON_FILE="JSON_FILE"; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
     -H "Content-Type: application/json; charset=utf-8" \
-    --data @[JSON_FILE] \
+    --data-binary "@${JSON_FILE}" \
   "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:import" )
 ```
 
@@ -94,7 +94,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 
 | Placeholder | Description |
 |---|---|
-| `PROJECT_NUMBER` | The number of the project that you import the user events into, in the request URL (`projects/PROJECT_NUMBER/locations/global/userEvents:import`; the BigQuery example writes `[PROJECT_NUMBER]`). |
+| `PROJECT_NUMBER` | The number of the project that you import the user events into, in the request URL (`projects/PROJECT_NUMBER/locations/global/userEvents:import`; the source's BigQuery example writes `[PROJECT_NUMBER]`, see Notes). |
 | `PROJECT_ID` | The project that contains the BigQuery source (`bigquerySource.projectId`), which can be another project than `PROJECT_NUMBER`. |
 | `INPUT_FILE` | A file in Cloud Storage containing your user event data. Each user event must be on its own single line, with no line breaks. Format: `gs://<bucket>/<path-to-file>/`. |
 | `ERROR_DIRECTORY` | Optional. A Cloud Storage directory for error information, for example `gs://<your-gcs-bucket>/directory/import_errors`. Google recommends leaving it empty so Agent Search creates a temporary directory automatically. |
@@ -116,6 +116,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 - Not in the official docs: `userEvents:import` returns a long-running operation, not the import result (its response is `GoogleLongrunningOperation` in the `discoveryengine` `v1` Discovery document). Poll the operation in the `name` field of the response as on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`) until `done` is `true`, and check its `error` before you rely on the imported events; the method description also says "Note that it is possible for a subset of the items to be successfully inserted."
 - Not in the official docs: the step after the import examples (poll the returned operation, then check `error`, `metadata.failureCount` and `response.errorSamples`) is added here; the field descriptions are from `ImportUserEventsMetadata` and `ImportUserEventsResponse` in the `discoveryengine.v1` Discovery document.
 - Corrected from the official docs: the source's BigQuery import URL is `https://discoveryengine.googleapis.com/v1/projects/[PROJECT_NUMBER]/locations/global/userEvents:import`; the brackets would be read by curl as a URL glob, so the page uses `projects/PROJECT_NUMBER` as in its other import URLs.
+- Corrected from the official docs: the source's local JSON import sends `--data @[JSON_FILE]`; the example sets `JSON_FILE` first and sends `--data-binary "@${JSON_FILE}"`, so the path is quoted and the file is sent unchanged.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/import-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the source's `-v` option is removed from the two `userEvents:import` requests, because curl's verbose output shows each request header line, so `> Authorization: Bearer ...` with the token is printed to standard error (checked with curl 8.7.1 against a local 127.0.0.1 server).
