@@ -144,10 +144,11 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in step 1a, step 1b and step 2. Step 1a sets `runtime_deleted = False`, reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, sends the delete request once with `client.agent_engines.delete`, which returns the operation, and keeps and prints its name as `operation_name`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in step 1a, step 1b and step 2. Step 1a sets `runtime_deleted = False` and `operation_name = None`, reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, sends the delete request once with `client.agent_engines.delete`, which returns the operation, and only then keeps and prints its name as `operation_name`, so a rerun whose delete request fails leaves `operation_name` unset instead of keeping the previous run's operation. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
 
 ```python
 runtime_deleted = False
+operation_name = None
 
 # This deployment's staged pickle: gs://BUCKET_NAME/GCS_DIR_NAME/agent_engine.pkl
 pickle_uri = remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri
@@ -163,13 +164,16 @@ print(operation_name)
 
 Step 1b waits for that operation: it requests `operation_name` from `LOCATION`-aiplatform.googleapis.com (the `LOCATION` set for this quickstart) until it is done, as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage, stopping if it has `error`, or with the operation name if it is not done after 10 minutes (`deadline`). Only when the operation is done without `error` does it set `runtime_deleted = True`, which step 2 checks. If step 1b times out or a request fails transiently, run step 1b again in the same session, not step 1a: the delete request has already been sent.
 
-Adapted (not in the official docs): waits for the delete operation that step 1a started (Notes).
+Adapted (not in the official docs): waits for the delete operation that step 1a started, and stops if step 1a did not set `operation_name` (Notes).
 
 ```python
 import time
 
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
+
+if not globals().get("operation_name"):
+    raise RuntimeError("Step 1a did not send a delete request; run step 1a first")
 
 credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
 session = AuthorizedSession(credentials)
