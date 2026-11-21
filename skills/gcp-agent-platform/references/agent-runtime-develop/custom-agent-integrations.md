@@ -195,24 +195,24 @@ class CLASS_NAME:
 
 ### OAuth
 
-Adapted (not in the official docs): added `import google.oauth2.credentials`, because the source uses `google.oauth2.credentials.Credentials` without importing it, and `expiry=EXPIRY`, so that the credentials are refreshed before a request once the token expires.
+Adapted (not in the official docs): added `import google.oauth2.credentials`, because the source uses `google.oauth2.credentials.Credentials` without importing it, and `expiry=EXPIRY`, so that the credentials are refreshed before a request once the token expires; the `# Optional` comments now add "needed for refresh".
 
 ```python
 import google.oauth2.credentials
 
 credentials = google.oauth2.credentials.Credentials(
     token="ACCESS_TOKEN",
-    refresh_token="REFRESH_TOKEN",  # Optional
+    refresh_token="REFRESH_TOKEN",  # Optional; needed for refresh
     token_uri="TOKEN_URI",          # E.g. "https://oauth2.googleapis.com/token"
-    client_id="CLIENT_ID",          # Optional
-    client_secret="CLIENT_SECRET",  # Optional
+    client_id="CLIENT_ID",          # Optional; needed for refresh
+    client_secret="CLIENT_SECRET",  # Optional; needed for refresh
     expiry=EXPIRY,
 )
 ```
 
 Set `EXPIRY` to the time the access token expires, as a naive UTC `datetime` (the issue time plus the token response's `expires_in` seconds). In google-auth 2.62.0, "Credentials with :attr:`expiry` set to None is considered to never expire." (`google/auth/credentials.py`, `expired`), so without it the credentials are never refreshed before a request, and `_helpers.utcnow()`, which `expired` compares against, is "offset-native (no timezone info)".
 
-An access token alone works until it expires; to refresh it after expiry, set all four of `refresh_token`, `token_uri`, `client_id` and `client_secret` (not in the official docs): without a `refresh_handler`, `Credentials.refresh` raises `RefreshError` "The credentials do not contain the necessary fields need to refresh the access token. You must specify refresh_token, token_uri, client_id, and client_secret." (google-auth 2.62.0 as bundled with gcloud 593.0.0, `google/oauth2/credentials.py`, `_perform_refresh_token`).
+Automatic refresh needs all four of `refresh_token`, `token_uri`, `client_id` and `client_secret` (not in the official docs). With only the access token, the credentials work until `expiry`; after that, the refresh before the next request raises `RefreshError`, because without a `refresh_handler`, `Credentials.refresh` raises it with "The credentials do not contain the necessary fields need to refresh the access token. You must specify refresh_token, token_uri, client_id, and client_secret." (google-auth 2.62.0 as bundled with gcloud 593.0.0, `google/oauth2/credentials.py`, `_perform_refresh_token`).
 
 ## Notes
 
@@ -236,6 +236,7 @@ An access token alone works until it expires; to refresh it after expiry, set al
 - Packages for the framework imports (wheels checked on PyPI 2026-11-21): `langchain_google_vertexai` is in `langchain-google-vertexai` (3.3.0; its `__init__.py` exports `ChatVertexAI` and marks it `# Deprecated` in `__all__`), `langchain_anthropic` in `langchain-anthropic` (1.7.12), `langchain_openai` in `langchain-openai` (1.8.5), and `langgraph.prebuilt` in `langgraph-prebuilt`, which `langgraph` 1.2.24 requires (`langgraph-prebuilt<1.2.0,>=1.1.3`). `google.cloud.secretmanager` is in `google-cloud-secret-manager` (2.32.0) and `google.cloud.trace_v2` in `google-cloud-trace` (1.21.0). Of these, only `langgraph` is pulled in by an SDK extra (the `langchain` extra of google-cloud-aiplatform 2.10.0); the official page installs none of the framework packages.
 - Quota project permission: a principal needs `serviceusage.services.use` (in `roles/serviceusage.serviceUsageConsumer`) on a quota project it did not create (Google Cloud authentication docs, https://docs.cloud.google.com/docs/authentication/client-libraries; role contents from https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the `# Optional` comments on `refresh_token`, `client_id` and `client_secret` now say "needed for refresh", since refresh fails without all four refresh fields.
 - Adapted from the official docs: the Secret Manager example used `"projects/PROJECT_ID/secrets/SECRET_ID/versions/SECRET_VERSION"` although `__init__` stores `self.project`; the name is now an f-string with `self.project`.
 - Adapted from the official docs: the OAuth example had no `expiry`; `expiry=EXPIRY` was added (google-auth 2.62.0 `google/oauth2/credentials.py` takes `expiry=None` in `Credentials.__init__`).
 - Scope (not in the official docs): the tracing example masks inputs and outputs and drops `llm.invocation_parameters` only; run metadata (`metadata`), `session.id` and exception events still reach Cloud Trace, and neither the source nor the SDKs give an allowlist exporter, so this reference does not add one. In openinference-instrumentation 0.1.82 `TraceConfig.mask` returns `None` (the attribute is not set) for `llm.invocation_parameters` when `hide_llm_invocation_parameters` is true (`openinference/instrumentation/config.py`).

@@ -154,12 +154,12 @@ Adapted (not in the official docs): the source has no command to delete the stag
 gcloud storage rm --recursive gs://BUCKET_NAME/GCS_DIR_NAME/
 ```
 
-Only if you created the bucket for this quickstart and nothing else uses it: delete the bucket with its contents (`--recursive`: "If the path is set to a bucket, like gs://bucket, the bucket is also deleted.", gcloud 593.0.0 help).
+Only if you created the bucket for this quickstart and nothing else uses it: after the folder above is deleted, delete the bucket. `buckets.delete` "Deletes an empty bucket." (Discovery `storage.v1`), so the command fails if any object is left, instead of deleting it; the gcloud 593.0.0 help of `gcloud storage buckets delete` does not state this.
 
 Adapted (not in the official docs): the source has no command to delete the staging bucket.
 
 ```bash
-gcloud storage rm --recursive gs://BUCKET_NAME
+gcloud storage buckets delete gs://BUCKET_NAME
 ```
 
 ## Notes
@@ -174,7 +174,7 @@ gcloud storage rm --recursive gs://BUCKET_NAME
   - `roles/serviceusage.serviceUsageAdmin`: Only if you lack `serviceusage.services.enable` to enable APIs.
 - Top-level `async for` (as the source writes it) runs in a notebook such as Colab, which the source covers for authentication; in a plain Python script, put them inside an `async def` function and run it with `asyncio.run(...)`.
 - Deploying an ADK agent automatically generates a managed session resource; it is deleted together with the agent in the clean-up step.
-- Adapted from the official docs: added two `gcloud storage rm --recursive` cleanups, which the source omits: one for this deployment's folder in a shared bucket, one for a bucket created only for this quickstart.
+- Adapted from the official docs: added two cleanups, which the source omits: `gcloud storage rm --recursive` for this deployment's folder, then `gcloud storage buckets delete`, which deletes only an empty bucket, for a bucket created only for this quickstart.
 - `delete(force=True)` is destructive and irreversible; try the quickstart in a disposable project first.
 - `roles/storage.admin` grants full control of Cloud Storage buckets and objects in the project. The source says "ask your administrator to grant you the following IAM roles on your project" and lists Agent Platform User (`roles/aiplatform.user`) and Storage Admin (`roles/storage.admin`); the bucket-level alternative is not in the source (see setup.md for the SDK staging operations it is based on).
 - Adapted from the official docs: the source writes `pip install --upgrade --quiet google-cloud-aiplatform[agent_engines,adk]>=1.112` unquoted.

@@ -80,9 +80,9 @@ curl -q --fail-with-body -X GET \
 
 Update one or more fields (at least one). Updating versioned fields creates a new revision. Takes a few seconds to a few minutes.
 
-With `agent=UPDATED_AGENT`, the SDK packages the new agent object again, so `config` needs a staging bucket as for deploying an agent object. The example sets only `staging_bucket`, so the SDK writes the artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where another deployment or update to the same bucket overwrites them: use a bucket dedicated to this agent, or add a unique `"gcs_dir_name"` to `config` for each deployment or update (Create a staging bucket in setup.md, agent-runtime-develop category). For a metadata-only update (for example `display_name` or `description`), omit `agent`: the existing instance is then used (google-cloud-agentplatform 2.10.0 `Runtimes.update` docstring: "If it is not specified, the existing instance will be used."), and `requirements` and `extra_packages` must be left out too ("requirements must be None if agent is None.", "extra_packages must be None if agent is None."). The agent object is pickled locally and restored in Agent Runtime, so pin the same versions of `google-cloud-aiplatform` (or `google-cloud-agentplatform`) and `cloudpickle` locally and in `requirements`, as `pip freeze` shows them locally (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
+With `agent=UPDATED_AGENT`, the SDK packages the new agent object again, so `config` needs a staging bucket as for deploying an agent object. The example sets `gcs_dir_name` to `GCS_DIR_NAME`: replace it with a value unique to this update, because without `gcs_dir_name` the SDK writes the artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where another deployment or update to the same bucket overwrites them (Create a staging bucket in setup.md, agent-runtime-develop category). For a metadata-only update (for example `display_name` or `description`), omit `agent`: the existing instance is then used (google-cloud-agentplatform 2.10.0 `Runtimes.update` docstring: "If it is not specified, the existing instance will be used."), and `requirements` and `extra_packages` must be left out too ("requirements must be None if agent is None.", "extra_packages must be None if agent is None."). The agent object is pickled locally and restored in Agent Runtime, so pin the same versions of `google-cloud-aiplatform` (or `google-cloud-agentplatform`) and `cloudpickle` locally and in `requirements`, as `pip freeze` shows them locally (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
 
-Adapted (not in the official docs): added `"staging_bucket": STAGING_BUCKET,` (a `gs://BUCKET_NAME` URI) to `config`, because an update that passes `agent` requires it.
+Adapted (not in the official docs): added `"staging_bucket": STAGING_BUCKET,` (a `gs://BUCKET_NAME` URI) and `"gcs_dir_name": "GCS_DIR_NAME",` to `config`, because an update that passes `agent` requires a staging bucket and would otherwise overwrite the artifacts under `agent_engine/`.
 
 ```python
 import agentplatform
@@ -97,6 +97,7 @@ client.runtimes.update(
     agent=UPDATED_AGENT,                   # Optional.
     config={                                                # Optional.
         "staging_bucket": STAGING_BUCKET,
+        "gcs_dir_name": "GCS_DIR_NAME",
         "requirements": REQUIREMENTS,      # Optional.
         "display_name": "DISPLAY_NAME",    # Optional.
         "description": "DESCRIPTION",      # Optional.
@@ -202,6 +203,7 @@ curl -q --fail-with-body -X DELETE \
 - The Python `update` / `delete` templates use `RESOURCE_NAME`, `UPDATED_AGENT`, `REQUIREMENTS` and `EXTRA_PACKAGES` as variables for your own values (for example `RESOURCE_NAME = "projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID"`).
 - The source also shows Console steps and PowerShell variants.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-revisions-and-traffic (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the update `config` had no `gcs_dir_name`; the `GCS_DIR_NAME` placeholder was added.
 - Corrected from the official docs: the emergency-stop table and step (2) give `iamEnforcementMode: "ENFORCE"`; the IAM policy guide (iam-overview-uap.md) says to enforce by removing `iamEnforcementMode` from the authorization extension metadata (the console writes `iamEnforcementMode: "ENFORCED"` when creating a gateway). `"ENFORCE"` is the value the governance guide gives for `sgpEnforcementMode`. The table cell about `agent_gateway_config` adds the archive side effect described in the Notes below.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/manage-deployed-agents (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: both list examples used `print(agent)` and the REST list returned full resources. In google-cloud-agentplatform 2.10.0, `client.runtimes.list()` yields `types.Runtime`, whose `api_resource` is a `ReasoningEngine` with `name`, `display_name` and `spec` (`agentplatform/_genai/types/common.py`).
