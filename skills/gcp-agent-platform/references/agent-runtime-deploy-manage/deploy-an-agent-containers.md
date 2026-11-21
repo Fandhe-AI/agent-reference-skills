@@ -153,6 +153,8 @@ curl -q --fail-with-body -X POST \
   }' )
 ```
 
+The response is a long-running operation; the agent is deployed only when that operation is done without `error`. Poll its `name` as in [manage-deployed-agents.md](./manage-deployed-agents.md#wait-for-the-operation) (not in the official docs).
+
 ## Options / Props
 
 | Name | Type | Default | Description |

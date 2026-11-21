@@ -126,6 +126,8 @@ curl -q --fail-with-body -X PATCH \
      "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?updateMask=displayName,description" )
 ```
 
+The response is a long-running operation; the update has succeeded only when that operation is done without `error` (see Wait for the operation below; not in the official docs).
+
 ### Delete a deployed agent
 
 Without `force`, the delete request fails with `FAILED_PRECONDITION` while the agent still has child resources such as sessions and memory, which protects them. Passing `force=True` (`remote_agent.delete(force=True)` or `client.runtimes.delete(name=RESOURCE_NAME, force=True)`, as the source writes it) also deletes those child resources; this cannot be undone, so use it only for an agent whose sessions and memories you intend to delete.
@@ -160,6 +162,21 @@ curl -q --fail-with-body -X DELETE \
      "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID" )
 ```
 
+Then wait for the returned operation as shown below; while it has not finished, or if it ends with `error`, the agent may still be running.
+
+### Wait for the operation
+
+Not in the official docs: `reasoningEngines.patch` and `reasoningEngines.delete` return a long-running `Operation`, so a successful HTTP status means only that the operation started; a later failed update, or a delete that has not finished, is not visible in that response. Take the operation's `name` from the response (`projects/.../reasoningEngines/RESOURCE_ID/operations/OPERATION_ID`) and request it with `operations.get` until the response has `"done": true`; then go on only if it has no `error` ("If `true`, the operation is completed, and either `error` or `response` is available."). The SDK's `create` and `update` already wait this way, but `client.runtimes.delete` and `remote_agent.delete()` do not (Notes); `client.runtimes.delete` returns the operation, whose `name` you can poll here.
+
+Adapted (not in the official docs): this polling request is not in the source. It uses the same `--fail-with-body`, `TOKEN`, `-H @<(printf ...)`, `-q` and subshell handling as the update and delete requests above; `OPERATION_NAME` is the operation's `name` as returned.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1/OPERATION_NAME" )
+```
+
 ## Options / Props
 
 ### Emergency stop mechanisms and propagation times
@@ -187,7 +204,7 @@ curl -q --fail-with-body -X DELETE \
   - Tools: Tool calls, tool error rate, tool latency.
   - Usage: Token usage by input and output, container CPU and memory allocation.
   - Logs: Agent logs, if Cloud Logging is enabled for the agent.
-- Emergency stop steps: (1) halt runtime execution (delete the agent with `client.runtimes.delete(name="RESOURCE_NAME", force=True)`, the console, or `reasoningEngines.delete`; with REST, add the query parameter `force=true` (`DELETE https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?force=true`) when the agent has sessions or memories, because without it the request "will fail with FAILED_PRECONDITION error when the reasoning engine has undeleted child resources" (Discovery `aiplatform.v1`, `reasoningEngines.delete` parameter `force`, location `query`) and the runtime keeps running; `force` deletes those sessions and memories irreversibly), or keep the agent and stop traffic to a faulty revision. These are separate operations:
+- Emergency stop steps: (1) halt runtime execution (treat the agent as stopped only after the delete operation is done without `error`, see Wait for the operation; delete the agent with `client.runtimes.delete(name="RESOURCE_NAME", force=True)`, the console, or `reasoningEngines.delete`; with REST, add the query parameter `force=true` (`DELETE https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?force=true`) when the agent has sessions or memories, because without it the request "will fail with FAILED_PRECONDITION error when the reasoning engine has undeleted child resources" (Discovery `aiplatform.v1`, `reasoningEngines.delete` parameter `force`, location `query`) and the runtime keeps running; `force` deletes those sessions and memories irreversibly), or keep the agent and stop traffic to a faulty revision. These are separate operations:
   - Reroute traffic: update the agent with `trafficSplitManual` to route 100% of root-endpoint traffic to a known-good revision. This changes only traffic sent to the root agent endpoint; direct requests to a specific active revision resource path continue.
   - Stop direct calls to a specific revision: delete that revision (`client.runtimes.revisions.delete(name=".../reasoningEngines/RESOURCE_ID/runtimeRevisions/REVISION_ID")` with `api_version` `v1beta1`, or the REST method the source calls `reasoningEngineRuntimeRevisions.delete`: `DELETE https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/runtimeRevisions/REVISION_ID`, present only in the `aiplatform.v1beta1` Discovery document). Only revisions that are not configured to receive traffic can be deleted, so reroute traffic first. Deleted revisions cannot be restored. The manage-revisions page (sections "Manual deletion" and "Agent Gateway and revisions") documents no separate operation that archives one chosen revision.
   - Updating `spec.deployment_spec.agent_gateway_config` is a change of the agent's Agent Gateway binding, not a revision-archive operation. As a side effect, attaching, changing or detaching the binding creates a new revision and irreversibly archives every revision that existed before the change; it is rejected with `FAILED_PRECONDITION` while any manual traffic split is set. The emergency-stop table above and the source's "Traffic rollback without deleting the agent" step present it as a way to archive pre-existing revisions; use it for that only if changing the gateway association is intended.
@@ -211,6 +228,7 @@ curl -q --fail-with-body -X DELETE \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 
+- Long-running operations (not in the official docs): in the `aiplatform.v1` Discovery document, `reasoningEngines.create`, `reasoningEngines.patch` and `reasoningEngines.delete` return `GoogleLongrunningOperation`, and `projects.locations.reasoningEngines.operations.get` is `GET v1/{+name}` (flat path `v1/projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/operations/{operationsId}`), also returning `GoogleLongrunningOperation`; its `done` field: "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available." In google-cloud-agentplatform 2.10.0 (`agentplatform/_genai/runtimes.py`), `create` and `update` call `_runtimes_utils._await_operation`, which loops `while not operation.done`; `delete` logs "Started Runtime delete operation" and returns the `DeleteRuntimeOperation` (fields `name`, `done`, `error`) without waiting, and the agent object's `delete` (`types/common.py`) returns `None`.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)

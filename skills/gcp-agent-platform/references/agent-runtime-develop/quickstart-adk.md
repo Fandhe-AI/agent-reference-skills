@@ -148,6 +148,8 @@ This deletes the Agent Runtime instance created by the quickstart. `force=True` 
 remote_agent.delete(force=True)
 ```
 
+`remote_agent.delete` returns `None` once the delete operation has started and does not wait for it (google-cloud-aiplatform 2.10.0: `AgentEngines.delete` logs "Started AgentEngine delete operation" and returns the operation). To confirm that the delete finished, call `client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)` instead, which returns that operation, and poll its `name` as on manage-deployed-agents.md in agent-runtime-deploy-manage (not in the official docs).
+
 `delete` does not remove the staging bucket or the uploaded artifacts. Shared bucket: delete only this deployment's folder, where `GCS_DIR_NAME` is the value printed by the deploy step.
 
 Adapted (not in the official docs): the source has no command to delete the staging artifacts.
