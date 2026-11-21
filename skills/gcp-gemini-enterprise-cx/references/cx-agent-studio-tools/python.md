@@ -103,7 +103,7 @@ def get_last_user_utterance() -> Optional[str]:
 
 ### Get and update variables
 
-Language models cannot directly modify session state; state can only be modified by Python tools or callbacks. This tool reads `customer_profile` from `context.state`, adds points, and writes the profile back.
+Language models cannot directly modify session state; state can only be modified by Python tools or callbacks. This tool reads `customer_profile` from `context.state`, adds points, and writes the profile back. Not in the official docs: the example only shows how session state is read and written; `points_to_add` comes from the model, so in production the tool should work out the amount from a verified transaction and the caller's permission, not from a model argument.
 
 Adapted (not in the official docs): the new balance is checked before it is assigned and saved. `Field(ge=0)` is checked only when `CustomerProfile` is built, and `profile.loyalty_points += points_to_add` is not validated on assignment, so a negative `points_to_add` would save a negative balance that fails validation on the next load. Also, the tool returns only `{"loyalty_points": ...}` instead of the whole saved profile (`return context.state["customer_profile"]`), so `email` and `plan` are not passed back to the model; the docstring says so. The whole profile is still saved to `context.state["customer_profile"]`. Also, only the validated `loyalty_points` is written back into the stored dictionary (`current_profile_data["loyalty_points"] = profile.loyalty_points`) instead of replacing it with `profile.model_dump()`, which keeps only the fields `CustomerProfile` defines and so drops keys that other tools added.
 
