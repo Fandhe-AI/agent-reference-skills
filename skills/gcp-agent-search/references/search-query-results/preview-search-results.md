@@ -94,6 +94,8 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 
 ### Python client library
 
+Adapted (not in the official docs): the serving config ID is `default_search` instead of the source's `default_config`, because the official serving configs page says "For search apps, the default serving config's ID is `default_search`." and the REST examples above use it; if your app uses another serving config, use its actual ID.
+
 ```python
 from google.api_core.client_options import ClientOptions
 from google.cloud import discoveryengine_v1 as discoveryengine
@@ -123,7 +125,7 @@ def search_sample(
     client = discoveryengine.SearchServiceClient(client_options=client_options)
 
     # The full resource name of the search app serving config
-    serving_config = f"projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/servingConfigs/default_config"
+    serving_config = f"projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/servingConfigs/default_search"
 
     # Optional - only supported for unstructured data: Configuration options for search.
     # Refer to the `ContentSearchSpec` reference for all supported fields:
@@ -199,6 +201,7 @@ def search_sample(
   - `orderBy`: Attribute to sort on must have a numerical interpretation, for example `date`.
   - `params.user_country_code`: Only supported entry for the `params` map. Default empty.
   - `params.searchType`: `0` for document search (default), `1` for image search.
+  - The sources disagree on `params`: the guide calls `user_country_code` "the only supported entry for the `params` map field" and also lists `searchType`, while `SearchRequest.params` in the `discoveryengine` `v1` Discovery document says "For public website search only, supported values are:" `user_country_code` and `search_type` (the guide's request writes `searchType`). So both keys are for public website search; check the key name and behavior before relying on them.
   - `contentSearchSpec.searchResultMode`: `documents` or `chunks`. Default is `chunks` when document chunking is turned on for the data store, otherwise `documents`. Public preview: the source says to change `v1` to `v1alpha` in the curl command. Not in the official docs: in the `v1` REST API the field takes the enum values `DOCUMENTS` or `CHUNKS` (`ContentSearchSpec.searchResultMode` in the `discoveryengine` `v1` Discovery document, see the Discovery document check below), so `v1` requests can set it without switching to `v1alpha`.
   - `userPseudoId`: UTF-8 string, maximum 128 characters, pseudonymized visitor identifier (for example an HTTP cookie).
   - `queryExpansionSpec`: Default `DISABLED`.
@@ -213,7 +216,8 @@ def search_sample(
 - API key header: the Agent Platform express mode page says "Passing your API key as a query parameter isn't required. Pass your API key in the `x-goog-api-key` HTTP header (for example, `-H "x-goog-api-key: API_KEY"`). If your client environment doesn't let you set HTTP headers, you can pass the `key` system query parameter instead (`?key=API_KEY`)." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview, retrieved 2026-11-21), and the Google Cloud system parameters page maps the `key` URL query parameter to the `X-Goog-Api-Key` HTTP header for Google APIs (https://docs.cloud.google.com/apis/docs/system-parameters; retrieved 2026-11-16 as recorded in the gcp-client-libraries skill). The Agent Search pages themselves show only `?key=API_KEY`. The example passes the header to `curl` as `-H @<(printf 'X-Goog-Api-Key: %s\n' "$API_KEY")`, so the key is not in the request URL, the shell history or any process's arguments: the curl 8.7.1 manual page (`man curl`, `-H, --header`) says "This option can take an argument in @filename style, which then adds a header for each line in the input file. Using @- makes curl read the header file from stdin. Added in 7.55.0.", `type printf` reports "printf is a shell builtin" in bash, and process substitution hands curl only a `/dev/fd/N` file name. It needs curl 7.55.0 or later and bash or zsh. The source's command reports success whatever the HTTP status, and a trailing `unset` would make the variable's removal the command's status; the example adds `--fail-with-body` (same manual page: "(HTTP) Return an error on server errors where the HTTP response code is 400 or greater)." ... "This option is mutually exclusive to -f, --fail. Added in 7.76.0.") and ends with a non-zero status after `unset` when the request failed, so it needs curl 7.76.0 or later.
 - Naming: the source (Agent Search) was formerly Vertex AI Search; the API stays Discovery Engine. In the API, "app" and "engine" are interchangeable. Searching a data store directly uses `dataStores.servingConfigs.search`; Google recommends `engines.servingConfigs.search`.
 - Discovery document check: `contentSearchSpec.searchResultMode` already exists in `discoveryengine.v1` with enum values `DOCUMENTS` and `CHUNKS`; the source text uses lowercase values and the `v1alpha` instruction.
-- The Python sample builds the serving config with `servingConfigs/default_config` while the REST examples use `default_search`; both are kept as in the source.
+- Corrected from the official docs: the source's Python sample builds the serving config with `servingConfigs/default_config`, while its REST examples use `default_search` and the official serving configs page says "For search apps, the default serving config's ID is `default_search`."; the Python sample here uses `default_search`.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/serving-configs (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the structured-data curl in the source ends with `"dataStoreSpecs": [{"DATA_STORE_SPEC"}],` (trailing comma and invalid element); see the Adapted line above.
 - The source also shows Console steps, website-data curl, the `searchLite` Python sample, and C#, Java, Node.js (identifiers replaced by documentation URLs in the twin, left out), PHP and Ruby samples.
 - Corrected from the official docs: the source's `v1` `search` request body includes `"servingConfig": "projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search",`; the `discoveryengine.v1` Discovery document defines no `servingConfig` property in `GoogleCloudDiscoveryengineV1SearchRequest` (the `v1beta` and `v1alpha` `SearchRequest` schemas do) and the method path `v1/{+servingConfig}:search` carries the value, so the field is removed.

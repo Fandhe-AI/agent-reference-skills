@@ -53,7 +53,7 @@ _gre.dataStoreId = 'DATA_STORE_ID';
 
 Send a POST request to `userEvents:write` from your backend. For location-level recording use `https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION/userEvents:write`.
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): `documents[]` also sends the full document resource `name` (`projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`, `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document), because this request writes at location level, where the source's user events page says "you must supply the document's resource name (`name`)"; the source example sends only `"id": "abc"`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -77,6 +77,7 @@ curl -q --fail-with-body -X POST \
             }
           },
          "documents": [{
+            "name": "projects/PROJECT_NUMBER/locations/global/collections/default_collection/dataStores/DATA_STORE_ID/branches/0/documents/abc",
             "id": "abc"
           }],
          "userInfo": {
@@ -97,7 +98,8 @@ curl -q --fail-with-body -X POST \
 |---|---|
 | `PROJECT_ID` | In the JavaScript pixel, the ID of the project that hosts the app (`APP_ID`) in the `engine` name; the pixel also sets it as `_gre.projectId`. |
 | `LOCATION_ID` | In the JavaScript pixel, the location of the app in the `engine` name; the pixel also sets it as `_gre.locationId`. |
-| `PROJECT_NUMBER` | In the REST examples, the number of the project that hosts the app: in the `userEvents:write` URL and in the `engine` name. |
+| `PROJECT_NUMBER` | In the REST examples, the number of the project that hosts the app: in the `userEvents:write` URL, in the `engine` name and in the document `name`. |
+| `DATA_STORE_ID` | In the REST example, the ID of the data store that contains the document `abc`, in `documents[].name`. |
 | `LOCATION` | The location in the location-level `userEvents:write` URL. |
 
 ## Notes
@@ -118,6 +120,9 @@ curl -q --fail-with-body -X POST \
 - The source also shows Console steps for creating the API key and generated client-library templates in C#, Go, Java, Python and Ruby for `WriteUserEvent`; they are omitted here.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the source does not define `PROJECT_ID`, `LOCATION_ID`, `PROJECT_NUMBER` or `LOCATION`; the table names the resource each one belongs to. The `discoveryengine.v1` Discovery document describes `UserEvent.engine` as "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`." and the `userEvents.write` parent for location-level recording as `projects/{project}/locations/{location}`.
+- Corrected from the official docs: the source's location-level `userEvents:write` example sends `"documents": [{"id": "abc"}]`, while the source's user events page says "When you ingest or record events at a location level, you must supply the document's resource name (`name`)"; the example here adds the full `name` (form from `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document) and keeps `id`.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/record-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/docs/authentication/api-keys (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).

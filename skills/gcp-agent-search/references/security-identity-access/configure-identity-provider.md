@@ -87,7 +87,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 |---|---|
 | Readers per document | 3000; each principal (group or user) counts as a reader |
 | Identity provider type | One per location (`global`, `us`, or `eu`); the workforce pool itself is created in `global` (`locations/global/workforcePools/WORKFORCE_POOL_ID`) |
-| Changed identity settings | Existing data stores don't update; delete and recreate them |
+| Changed identity provider type or workforce pool | Existing data stores don't update automatically; delete and recreate them, only for the changes marked **Yes** in the table above (editing attribute mapping or switching providers within the same pool needs no recreation) |
 | Access-controlled setting | Chosen at data store creation; can't be changed on an existing data store |
 | Preview | Sign in to the federated console or use the web app |
 

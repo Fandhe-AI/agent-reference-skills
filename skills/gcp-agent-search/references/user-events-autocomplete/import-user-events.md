@@ -64,16 +64,14 @@ curl -q --fail-with-body \
 
 Put the user event data into a JSON file (`USER_EVENT_1` and `USER_EVENT_2` stand for user event objects).
 
+Adapted (not in the official docs): each placeholder stands for a whole user event object (with its own braces), so the template lists them directly in `userEvents` instead of the source's `{ USER_EVENT_1 }, { USER_EVENT_2 }`, which gives doubled braces (invalid JSON) once whole objects are pasted in.
+
 ```text
 {
   "inlineSource": {
     "userEvents": [
-      {
-        USER_EVENT_1
-      },
-      {
-        USER_EVENT_2
-      }
+      USER_EVENT_1,
+      USER_EVENT_2
     ]
   }
 }
@@ -111,6 +109,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 - BigQuery in a different project than the data store: in IAM & Admin of the data store's project select **Include Google-provided role grants**, copy the **Discovery Engine Service Account** (looks like `service-525@gcp-sa-discoveryengine.iam.gserviceaccount.com`; if not listed, start an import, let it fail on permissions, then return), and grant it **BigQuery > BigQuery Data Viewer** on the BigQuery project.
 - Console import (Cloud Storage or BigQuery) is available for media apps only; other app types import with the API only.
 - The `inlineSource` request body is not valid JSON until `USER_EVENT_1` / `USER_EVENT_2` are replaced, so it is tagged `text`.
+- Corrected from the official docs: the source's template wraps each placeholder in its own braces (`{ USER_EVENT_1 }`); with whole user event objects pasted in, that is invalid JSON, so the template lists the objects directly.
 - Import runs against the `global` location in these examples (`locations/global/userEvents:import`).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` and `-H "Authorization: Bearer "$(gcloud auth print-access-token)""` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the source does not define `PROJECT_NUMBER` or `PROJECT_ID`. The `discoveryengine.v1` Discovery document describes `BigQuerySource.projectId` as "The project ID or the project number that contains the BigQuery source. Has a length limit of 128 characters. If not specified, inherits the project ID from the parent request.", and `userEvents.import` is on `v1/projects/{projectsId}/locations/{locationsId}/userEvents:import`.
