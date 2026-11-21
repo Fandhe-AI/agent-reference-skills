@@ -48,6 +48,8 @@ You represent General Customer Support.
 
 ### Loops
 
+Not in the official docs: the loop and macro examples expand `catalog` straight into the instruction text, so take `catalog` only from configuration that administrators control; never fill it from conversation input or externally fetched data, and handle those separately from instructions, for example as tool results.
+
 ```text
 Product Catalog:
 {% for category in catalog.categories %}
