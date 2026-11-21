@@ -10,13 +10,25 @@ How to query agents: through the Agent Platform SDK (same code locally or deploy
 
 ### Call a deployed ADK API server through the underlying API
 
-For an ADK API server deployed from a Dockerfile or container image, invoke `/api/run` (single response). Both calls below use an existing session: `"s_abc"` is a placeholder. First create a session with the ADK API server route `POST /apps/{app_name}/users/{user_id}/sessions` (called through the same `/api/` prefix, that is `.../reasoningEngines/RESOURCE_ID/api/apps/my_sample_agent/users/u_123/sessions`, with the same `appName` and `userId` as the run request), then replace `s_abc` with the `id` of the returned session:
+For an ADK API server deployed from a Dockerfile or container image, invoke `/api/run` (single response). Both run requests need an existing session (not in the official docs: the source passes a fixed `"s_abc"` that it never creates). First create one with the ADK API server route `POST /apps/{app_name}/users/{user_id}/sessions`, with the same `appName` and `userId` as the run requests; the `/api/` prefix on this route follows the source's `.../api/API_PATH` pattern, and the source does not show it for sessions (Notes). The response is the new session as JSON, and its `id` field holds the session ID (google-adk 2.15.0 returns `Session` with camelCase aliases: `id`, `appName`, `userId`). Use that value as `SESSION_ID` in both run requests.
 
 These calls are for single-user use (not in the official docs): the caller chooses `userId` in the session path and in the run request, and IAM permission to call the runtime does not prove that the caller is that user or owns the session. In an API that several users share, derive the user ID on the server side from the authenticated principal. When the server creates a session, it sets `userId` to that ID, so the new `sessionId` belongs to that user; before any operation on an existing `sessionId` (run, stream, get, delete or list its events), it checks that the session's `userId` is the caller's. Grant the permissions that call the runtime (such as `aiplatform.reasoningEngines.query`) and the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through the check; besides `roles/aiplatform.user`, `roles/aiplatform.viewer` and the basic `roles/viewer` also contain `aiplatform.reasoningEngines.query` (IAM roles-permissions page for `aiplatform`).
 
 These REST requests send the access token of the gcloud CLI's active account (`gcloud auth print-access-token` without `ACCOUNT`: "If not specified, the current active account will be used."), not the Application Default Credentials (ADC) that the SDK examples use. Run `gcloud auth login` and check the active account with `gcloud auth list` ("shows which account is active"), or use `gcloud auth application-default print-access-token` ("print an access token for your current Application Default Credentials") in its place to send the ADC token (gcloud 593.0.0 help).
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): this session-creation request is not in the source. It sends `-d '{}'`, an empty `CreateSessionRequest`, so the server generates "a random session ID", and it uses the same `--fail-with-body`, `TOKEN`, `-H @<(printf ...)`, `-q` and subshell handling as the run requests below.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/apps/my_sample_agent/users/u_123/sessions -d '{}' )
+```
+
+Then call `/api/run` with the returned `id` as `SESSION_ID`:
+
+Adapted (not in the official docs): `"sessionId": "s_abc"` is replaced with `"SESSION_ID"`, the `id` returned by the session-creation request. Added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -26,7 +38,7 @@ curl -q --fail-with-body \
 https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run -d '{
   "appName": "my_sample_agent",
   "userId": "u_123",
-  "sessionId": "s_abc",
+  "sessionId": "SESSION_ID",
   "newMessage": {
     "role": "user",
     "parts": [{"text": "What is the capital of France?"}]
@@ -36,7 +48,7 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 
 and `/api/run_sse` (streaming), which takes the same caller-chosen `userId` and `sessionId`; the same single-user limit and the same server-side checks apply:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `--no-buffer`, so the server-sent events are printed as they arrive. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): `"sessionId": "s_abc"` is replaced with `"SESSION_ID"`, the same session ID as for `/api/run`. Added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `--no-buffer`, so the server-sent events are printed as they arrive. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -46,7 +58,7 @@ curl -q --fail-with-body --no-buffer \
 https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run_sse -d '{
   "appName": "my_sample_agent",
   "userId": "u_123",
-  "sessionId": "s_abc",
+  "sessionId": "SESSION_ID",
   "newMessage": {
     "role": "user",
     "parts": [{"text": "What is the weather in New York?"}]
@@ -85,7 +97,7 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 - With the Agent Platform SDK, query code is the same whether the agent runs locally or deployed; the supported operations vary by framework.
 - The deployed endpoint is equivalent to replacing the localhost base URL with the deployed agent base URL. For custom containers, endpoints and request / response structures are defined by the runtime contract.
 - Source inconsistency: the source's generic endpoint pattern is `https://LOCATION-aiplatform.googleapis.com/reasoningEngines/v1/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/API_PATH` (an extra `/reasoningEngines` before `/v1`, and `PROJECT_NUMBER` while its variable list names `PROJECT_ID`), but its own `curl` examples call `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID/api/run`. The pattern above follows the `curl` examples, which use the same `v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID` prefix as the `reasoningEngines` methods of the `aiplatform.v1` Discovery document (the `/api/...` suffix itself is not in the Discovery document).
-- Sessions: the source's examples pass a fixed `sessionId` (`s_abc`) and do not show creating it. In google-adk 2.15.0 (`google/adk/cli/api_server.py`, `_register_production_endpoints`), `POST /apps/{app_name}/users/{user_id}/sessions` creates a session (the request body is optional; `session_id` defaults to "a random session ID") and returns it, and `/run` and `/run_sse` answer 404 "Session not found" for an unknown `session_id` unless the server was started with `auto_create_session` (default `False` in `google/adk/cli/fast_api.py`). The `POST /apps/{app_name}/users/{user_id}/sessions/{session_id}` variant is marked deprecated ("Please use create_session instead"). The `/api/` prefix for this route follows the source's `.../api/API_PATH` pattern; the source does not show it for sessions.
+- Sessions: the source's examples pass a fixed `sessionId` (`s_abc`) and do not show creating it. In google-adk 2.15.0 (`google/adk/cli/api_server.py`, `_register_production_endpoints`), `POST /apps/{app_name}/users/{user_id}/sessions` creates a session (the request body is optional; `session_id` defaults to "a random session ID") and returns it, and `/run` and `/run_sse` answer 404 "Session not found" for an unknown `session_id` unless the server was started with `auto_create_session` (default `False` in `google/adk/cli/fast_api.py`). The `POST /apps/{app_name}/users/{user_id}/sessions/{session_id}` variant is marked deprecated ("Please use create_session instead"). The `/api/` prefix for this route follows the source's `.../api/API_PATH` pattern; the source does not show it for sessions. Adapted from the official docs: the page adds a session-creation request and uses its result as `SESSION_ID` in both run requests. The response is `_redacted_session_response(session)`, which returns `public_session(session).model_dump(exclude_none=True, by_alias=True, mode="json")`, and `Session` (`google/adk/sessions/session.py`) sets `alias_generator=alias_generators.to_camel`, so the ID is the JSON field `id`.
 - `LOCATION` is the region where the agent is deployed (see the Agent Platform locations page).
 - Playground (console): open Agent Platform Deployments, select the runtime, open the **Playground** tab, type a message, or click **New Session**. If OpenTelemetry traces are enabled you can view **Trace**, **Event** (graph of invoked APIs), **State** and **Sessions**.
 - The source also shows the console steps in detail.
