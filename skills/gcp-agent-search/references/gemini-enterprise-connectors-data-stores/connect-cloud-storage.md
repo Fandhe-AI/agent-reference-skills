@@ -83,12 +83,12 @@ curl -q --fail-with-body -X POST \
 
 Not in the official docs: `documents:import` returns a long-running operation (`GoogleLongrunningOperation` in the `discoveryengine.v1` Discovery document). Use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`) until the response shows `"done": true`. Then check that it has no `error` field, check `metadata.failureCount` ("Count of entries that encountered errors while processing.") and `response.errorSamples` ("A sample of errors encountered while processing the request."), and, if you set `ERROR_DIRECTORY`, read the complete errors there (`response.errorConfig`: "Echoes the destination for the complete errors in the request if set."), before you use the imported documents.
 
-### Before you begin: source bucket in a different project
+### Before you begin: service agent access to the buckets
 
-To import data from a source Google Cloud project that's different from the project with the Gemini Enterprise data store, grant these IAM roles to the `service-PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com` service account, where `PROJECT_NUMBER` is the project that contains the data store:
+The source grants bucket access for the import to the service account `service-PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com`, where `PROJECT_NUMBER` is the project that contains the data store. Check its access to the input bucket and to the error output bucket separately:
 
-- Storage Object Viewer (`roles/storage.objectViewer`) on the input bucket (the bucket you choose with **Browse** or name in `INPUT_FILE_PATTERN_1` / `INPUT_FILE_PATTERN_2`).
-- Only if you set `ERROR_DIRECTORY` (the source recommends leaving it empty so that Gemini Enterprise creates a temporary directory): Storage Object Admin (`roles/storage.objectAdmin`) on the bucket of `ERROR_DIRECTORY`.
+- Input bucket (read): the bucket you choose with **Browse** or name in `INPUT_FILE_PATTERN_1` / `INPUT_FILE_PATTERN_2`. The source: "If `<your-gcs-bucket>` is not under `PROJECT_ID`, you need to give the service account `service-<project number>@gcp-sa-discoveryengine.iam.gserviceaccount.com` "Storage Object Viewer" permissions for the Cloud Storage bucket." Grant Storage Object Viewer (`roles/storage.objectViewer`) on that bucket (the source's "Before you begin" list for a source project different from the data store's project is in Notes).
+- Error output bucket (write), only if you set `ERROR_DIRECTORY` (the source recommends leaving it empty so that Gemini Enterprise creates a temporary directory): Not in the official docs: check that the service account can write to the bucket of `ERROR_DIRECTORY`, also when the input bucket is in the data store's project and only the error output bucket is in another project. The source names no role for this; this page uses Storage Object Admin (`roles/storage.objectAdmin`), the only write role in the source's list, on that bucket.
 
 ### Periodic ingestion: create a data connector (Console)
 
@@ -118,7 +118,7 @@ Data source access control is not supported for periodic ingestion (see the comp
 
 | Name | Description |
 |---|---|
-| `PROJECT_ID` | The ID of the project that hosts the data store (request URLs); the examples also send it as the `X-Goog-User-Project` quota project. The input bucket can be in another project (see the section on a source bucket in a different project). |
+| `PROJECT_ID` | The ID of the project that hosts the data store (request URLs); the examples also send it as the `X-Goog-User-Project` quota project. The input bucket can be in another project (see the section on service agent access to the buckets). |
 | `DATA_STORE_ID` | The ID of the data store (to create: only lowercase letters, digits, underscores, and hyphens). |
 | `DATA_STORE_DISPLAY_NAME` | The display name of the data store that you want to create. |
 | `INPUT_FILE_PATTERN` | A file pattern in Cloud Storage containing your documents. For structured data or unstructured data with metadata, for example `gs://<your-gcs-bucket>/directory/object.json`, or `gs://<your-gcs-bucket>/directory/*.json` to match one or more files; for unstructured documents, for example `gs://<your-gcs-bucket>/directory/*.pdf`; the source says "Each file that is matched by the pattern becomes a document." for unstructured documents only. Not in the official docs: how a matched file becomes documents depends on `DATA_SCHEMA`; the `discoveryengine.v1` `GcsSource.dataSchema` description says `document` is "One JSON Document per line.", `content` "Each file matched by `input_uris` becomes a document", `custom` "One custom data JSON per row", and for `csv` "Each entry after the header is imported as a Document." |
@@ -167,6 +167,7 @@ Data source access control is not supported for periodic ingestion (see the comp
 - Not in the official docs: the source describes `document` only as "unstructured data with metadata" with a `content` field; the `DATA_SCHEMA` row adds, from `GcsSource.dataSchema` and `Document.content` (`discoveryengine.v1` Discovery document), the `document` line without `content` (`id` plus `structData` or `jsonData`) for a `NO_CONTENT` data store, and when to choose `document` over `custom`.
 - Adapted from the official docs: the source sends `X-Goog-User-Project: PROJECT_ID` with the `dataStores.create` request only; the `documents:import` example sends it too, so that both requests use the same quota project when your credentials need one set.
 - Adapted from the official docs: the periodic-ingestion console steps are those of the source's "Connect to Cloud Storage with periodic syncing" section; step 13 shortens the parser and chunking sentences and names this skill's parse-chunk-documents page instead of the source's links, and step 15 joins the source's **Data** page > **Data ingestion activity** tab text that the source renders as a quote block.
+- Not in the official docs: the access to the error output bucket is listed separately from the input bucket; the source ties both roles to a source project that is different from the data store's project and does not discuss an error output bucket in another project.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

@@ -91,7 +91,7 @@ To connect data sources that are in private preview, contact your Google account
 
 | Concept | Description |
 |---|---|
-| Data stores | Each data source supports a set of entity types (for example Jira Cloud has issues, attachments, comments and worklogs, which are unique to the data source). Gemini Enterprise creates a separate data store for each entity, so creating a data store in the Google Cloud console gives a collection of data stores representing these ingested data entities. |
+| Data stores | Each data source supports a set of entity types (for example Jira Cloud has issues, attachments, comments and worklogs, which are unique to the data source). Gemini Enterprise creates a separate data store for each entity, so creating a data store in the Google Cloud console gives a collection of data stores representing these ingested data entities. An entity here is a kind of record that you select to sync (such as Jira issues), not each record: one data store is created for each selected entity and holds the records of that kind (see Notes). |
 | Data federation versus ingestion (indexing) | Data federation directly retrieves information from the data source; data isn't copied into the Gemini Enterprise index, so you don't need to worry about data storage, but because the data is not indexed search quality might be lower. Data ingestion (indexing) copies data into the Gemini Enterprise index, which can improve search quality but consumes more storage and time. If the connector supports both, select your preferred data connection method. |
 | Unstructured data | The supported data format is specific to the data source and the entity type. If the content of an entity is stored in an unstructured format, such as PDF, HTML, DOCX, PPTX, XLSX and XLSM, Gemini Enterprise creates an unstructured data store. |
 | Structured data | The supported data format is specific to the data source and the entity type. If the content of an entity is stored in a structured format, Gemini Enterprise creates a structured data store. |
@@ -110,8 +110,6 @@ To connect data sources that are in private preview, contact your Google account
 | 100 | 8.6M | 25.8M | 43M | 60.2M |
 
 ### Connectors by launch stage: generally available
-
-These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive and Google Mail as generally available; Google Chat, Compute Engine and Google Stitch in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
 
 | Data source | Value for `allowedDataSources` |
 |---|---|
@@ -184,8 +182,6 @@ These tables are the "Sources by launch stage" lists of the official Connect a t
 | Tavily | `tavily` |
 
 ### Connectors by launch stage: public preview
-
-See the generally available table above for the scope of these tables; the Google data sources in this table are Google Chat, Compute Engine and Google Stitch.
 
 | Data source | Value for `allowedDataSources` |
 |---|---|
@@ -290,11 +286,14 @@ See the generally available table above for the scope of these tables; the Googl
 - Not in the official docs: the paragraph that limits the `dataStores.create` example to unstructured documents with content and points structured data to a data store without `contentConfig` (default `NO_CONTENT`) is added here; the `contentConfig` description and enum values are from the `discoveryengine.v1` Discovery document, and the body without `contentConfig` is from https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema.
 - Not in the official docs: the step after the `dataStores.create` example (poll the returned operation until `"done": true` without `error`) is added here, as on connect-cloud-storage.md.
 - Not in the official docs: the access warning before the create example (no `aclEnabled`, so no per-document access; `aclEnabled` is immutable) is added here because the example is copied from connect-cloud-storage.md without its caution; the caution is quoted from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage and the `aclEnabled` description from the `discoveryengine.v1` Discovery document.
-- Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine and Google Stitch in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the paragraph before the first table states this scope.
+- Entity data stores: the Apps and data stores page states the unit: "When you set up a new connector, you select a synchronization frequency. You also select which entities to sync. Entities vary depending on the source, such as issues for Jira and content and spaces for Confluence. A unique data store is created for each entity. Entity data stores are grouped by connector instance." The Data stores row reads "for each entity" in that sense (one data store per selected entity, such as issues).
+- Connector tables (Options / Props): These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive and Google Mail as generally available; Google Chat, Compute Engine and Google Stitch in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
+- Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine and Google Stitch in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the Connector tables line above states this scope.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/apps-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
