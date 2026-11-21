@@ -98,17 +98,23 @@ async for event in app.async_stream_query(
 
 ### Deploy
 
-Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)). `AdkApp` is pickled locally and restored in Agent Runtime, so use the same pinned versions in both environments (not in the official docs); the deploy configuration page says "Pin your package versions for reproducible builds. Common packages to keep track of include the following: `google-cloud-aiplatform`, `cloudpickle`, ...". For example, install `google-cloud-aiplatform[agent_engines,adk]==VERSION` and `cloudpickle==VERSION` locally and list the same pins in `requirements`, with the versions that `pip freeze` shows locally.
+Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)).
 
-Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes).
+Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime.
 
 ```python
+from importlib.metadata import version
+
 from vertexai import types
 
 remote_agent = client.agent_engines.create(
     agent=app,
     config={
-        "requirements": ["google-cloud-aiplatform[agent_engines,adk]"],
+        "requirements": [
+            f"google-cloud-aiplatform[agent_engines,adk]=={version('google-cloud-aiplatform')}",
+            f"google-adk=={version('google-adk')}",
+            f"cloudpickle=={version('cloudpickle')}",
+        ],
         "staging_bucket": "gs://BUCKET_NAME",
         "identity_type": types.IdentityType.AGENT_IDENTITY,
     }
@@ -135,12 +141,19 @@ This deletes the Agent Runtime instance created by the quickstart. `force=True` 
 remote_agent.delete(force=True)
 ```
 
-`delete` does not remove the staging bucket or the uploaded artifacts. `GCS_DIR_NAME` is `agent_engine` when `gcs_dir_name` is not set, as here; in a shared bucket, delete that folder only if no other deployment writes to it. The first command is for a shared bucket, the second deletes a bucket created only for this quickstart, with its contents (`--recursive`: "If the path is set to a bucket, like gs://bucket, the bucket is also deleted.", gcloud 593.0.0 help).
+`delete` does not remove the staging bucket or the uploaded artifacts. `GCS_DIR_NAME` is `agent_engine` when `gcs_dir_name` is not set, as here; in a shared bucket, delete that folder only if no other deployment writes to it. Shared bucket: delete only this deployment's folder.
 
 Adapted (not in the official docs): the source has no command to delete the staging artifacts.
 
 ```bash
 gcloud storage rm --recursive gs://BUCKET_NAME/GCS_DIR_NAME/
+```
+
+Only if you created the bucket for this quickstart and nothing else uses it: delete the bucket with its contents (`--recursive`: "If the path is set to a bucket, like gs://bucket, the bucket is also deleted.", gcloud 593.0.0 help).
+
+Adapted (not in the official docs): the source has no command to delete the staging bucket.
+
+```bash
 gcloud storage rm --recursive gs://BUCKET_NAME
 ```
 
@@ -156,7 +169,7 @@ gcloud storage rm --recursive gs://BUCKET_NAME
   - `roles/serviceusage.serviceUsageAdmin`: Only if you lack `serviceusage.services.enable` to enable APIs.
 - Top-level `async for` (as the source writes it) runs in a notebook such as Colab, which the source covers for authentication; in a plain Python script, put them inside an `async def` function and run it with `asyncio.run(...)`.
 - Deploying an ADK agent automatically generates a managed session resource; it is deleted together with the agent in the clean-up step.
-- Adapted from the official docs: added the `gcloud storage rm --recursive` cleanup of the staging artifacts and bucket, which the source omits.
+- Adapted from the official docs: added two `gcloud storage rm --recursive` cleanups, which the source omits: one for this deployment's folder in a shared bucket, one for a bucket created only for this quickstart.
 - `delete(force=True)` is destructive and irreversible; try the quickstart in a disposable project first.
 - `roles/storage.admin` grants full control of Cloud Storage buckets and objects in the project. The source says "ask your administrator to grant you the following IAM roles on your project" and lists Agent Platform User (`roles/aiplatform.user`) and Storage Admin (`roles/storage.admin`); the bucket-level alternative is not in the source (see setup.md for the SDK staging operations it is based on).
 - Adapted from the official docs: the source writes `pip install --upgrade --quiet google-cloud-aiplatform[agent_engines,adk]>=1.112` unquoted.
@@ -168,6 +181,7 @@ gcloud storage rm --recursive gs://BUCKET_NAME
 - Corrected from the official docs: the client was `vertexai.Client(project="PROJECT_ID", location="LOCATION")` without `http_options`; `vertexai.Client` takes `http_options` in google-cloud-aiplatform 2.10.0 (`vertexai/_genai/client.py`).
 - Local `AdkApp` settings (google-cloud-aiplatform 2.10.0): `AdkApp.__init__` (`vertexai/agent_engines/templates/adk.py`) stores `initializer.global_config.project` and `.location`. Without `vertexai.init(project=..., location=...)`, `initializer.py` resolves the project from `GOOGLE_CLOUD_PROJECT` / `CLOUD_ML_PROJECT_ID` or `google.auth.default()` and the location from `GOOGLE_CLOUD_REGION` / `CLOUD_ML_REGION`, else `us-central1`; it does not read `GOOGLE_CLOUD_LOCATION`. `set_up` then sets `GOOGLE_CLOUD_PROJECT` to the stored project, sets `GOOGLE_CLOUD_LOCATION` to the stored location only if it is not set yet, and sets `GOOGLE_GENAI_USE_VERTEXAI` and `GOOGLE_GENAI_USE_ENTERPRISE` to `"1"`, so model calls go to Agent Platform. google-genai 3.6.1 reads those four variables (`_api_client.py`). `vertexai.init` is `google.cloud.aiplatform.init` (keyword arguments `project`, `location`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]` without versions; it now pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the local versions. The SDK accepts a list of strings (`requirements`: "an ordered list of strings corresponding to each line of the requirements file", `google-cloud-aiplatform` 2.10.0 `vertexai/_genai/types/common.py`), and the deploy configuration page says "Pin your package versions for reproducible builds."
 - Adapted from the official docs: the `AdkApp` example started at `from google.adk.agents import Agent` and did not call `vertexai.init`.
 - Adapted from the official docs: the source writes `"staging_bucket": "STAGING_BUCKET"` (defined as "Cloud Storage bucket prefixed by `gs://`"). In google-cloud-aiplatform 2.10.0, `client.agent_engines.create` calls `_validate_staging_bucket_or_raise` (`vertexai/_genai/_agent_engines_utils.py`), which raises `ValueError` unless the value starts with `gs://`.
 - Corrected from the official docs: `get_exchange_rate` passed the model-supplied `currency_from` and `currency_to` to the request unchecked, although the create-an-adk-agent docstring describes each as "(3-letter currency code)"; the example normalizes them with `.strip().upper()` and raises `ValueError` unless each is three ASCII letters.

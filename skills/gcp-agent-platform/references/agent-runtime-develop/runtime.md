@@ -10,17 +10,23 @@ Agent Runtime (formerly Vertex AI Agent Engine) is a fully managed, opinionated 
 
 ### Deploy an agent object (snippet)
 
-`client` is the `vertexai.Client` and `app` the `agent_engines.AdkApp` created in the Install and initialize and Develop the agent steps of [quickstart-adk.md](./quickstart-adk.md); the official quickstart defines them in earlier blocks. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)). The agent object is pickled locally and restored in Agent Runtime, so pin the same versions of `google-cloud-aiplatform` (or `google-cloud-agentplatform`) and `cloudpickle` locally and in `requirements`, as `pip freeze` shows them locally (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
+`client` is the `vertexai.Client` and `app` the `agent_engines.AdkApp` created in the Install and initialize and Develop the agent steps of [quickstart-adk.md](./quickstart-adk.md); the official quickstart defines them in earlier blocks. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)).
 
-Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes).
+Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime.
 
 ```python
+from importlib.metadata import version
+
 from vertexai import types
 
 remote_agent = client.agent_engines.create(
     agent=app,
     config={
-        "requirements": ["google-cloud-aiplatform[agent_engines,adk]"],
+        "requirements": [
+            f"google-cloud-aiplatform[agent_engines,adk]=={version('google-cloud-aiplatform')}",
+            f"google-adk=={version('google-adk')}",
+            f"cloudpickle=={version('cloudpickle')}",
+        ],
         "staging_bucket": "gs://BUCKET_NAME",
         "identity_type": types.IdentityType.AGENT_IDENTITY,
     }
@@ -61,6 +67,7 @@ remote_agent = client.agent_engines.create(
 - Migration guides: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/sdk-migration and https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/sdk-migration.
 - The source also lists an end-to-end use-case table (notebooks and blog posts) that is not reproduced here.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]` without versions; it now pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the local versions. The SDK accepts a list of strings (`requirements`: "an ordered list of strings corresponding to each line of the requirements file", `google-cloud-aiplatform` 2.10.0 `vertexai/_genai/types/common.py`), and the deploy configuration page says "Pin your package versions for reproducible builds."
 - Adapted from the official docs: the source writes `"staging_bucket": "STAGING_BUCKET"` (defined as "Cloud Storage bucket prefixed by `gs://`"). In google-cloud-aiplatform 2.10.0, `client.agent_engines.create` calls `_validate_staging_bucket_or_raise` (`vertexai/_genai/_agent_engines_utils.py`), which raises `ValueError` unless the value starts with `gs://`.
 
 ## Related
