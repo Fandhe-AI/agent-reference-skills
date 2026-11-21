@@ -44,7 +44,9 @@ Adapted (not in the official docs): the source's `"outputs": [...]` fragment is 
 
 The client application must populate these fields and put the same `id` and `tool` values as in the previous message.
 
-Adapted (not in the official docs): the source also lists `display_name` in the sentence above and sends `"displayName": "get_nearest_store"` in the request; the `ces` v1 Discovery document marks `ToolResponse.displayName` "Output only. Display name of the tool.", so the field is removed and the response is matched by `id` and `tool`. The `"inputs": [...]` fragment is wrapped in an object and the trailing comma after the `response` object is removed, so the example is valid JSON. It shows only `inputs`; a `RunSessionRequest` also has the field `config` ("Required. The configuration for the session."), which the source does not show.
+Not in the official docs: the example below is the `inputs` part of the request only, not a complete request body. `RunSessionRequest` in the `ces` v1 Discovery document has two fields, `config` ("Required. The configuration for the session.") and `inputs` ("Required. Inputs for the session."). Send it to the same session (`sessions/SESSION_ID:runSession`) in a body that keeps the `config` you use for that session and has this `inputs` array in place of the user's text input. For the layout of a full body, see the `runSession` request in `references/cx-agent-studio-deploy-evaluate-access/api-access.md` of this skill (`config` with `deployment`, then `inputs`).
+
+Adapted (not in the official docs): the source also lists `display_name` in the sentence above and sends `"displayName": "get_nearest_store"` in the request; the `ces` v1 Discovery document marks `ToolResponse.displayName` "Output only. Display name of the tool.", so the field is removed and the response is matched by `id` and `tool`. The `"inputs": [...]` fragment is wrapped in an object and the trailing comma after the `response` object is removed, so the example is valid JSON. The object holds only the `inputs` field, as the source's fragment does; the source does not show the `config` that a full `RunSessionRequest` needs.
 
 ```json
 {

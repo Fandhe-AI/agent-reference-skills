@@ -58,7 +58,7 @@ res = tools.crm_service_get_cart_information({})
 
 ### Get last user input
 
-Adapted (not in the official docs): the tool returns `None` when `context.user_content` is missing or has no parts, instead of iterating `context.user_content.parts` unconditionally.
+Adapted (not in the official docs): the tool returns `None` when `context.user_content` is missing or has no parts, instead of iterating `context.user_content.parts` unconditionally. The attribute list calls `user_content` a dictionary while the source's sample reads `.parts`, `.role` and `.text` as attributes, and the official docs do not settle which type the runtime passes, so the nested `field()` reads `parts`, `role` and `text` as dictionary keys from a `dict` and as attributes otherwise.
 
 ```python
 from typing import Optional
@@ -78,11 +78,18 @@ def get_last_user_utterance() -> Optional[str]:
   # The 'context.user_content' contains the last input data
   # provided by the user.
   # We can filter it to find only the text input from the user.
-  if context.user_content is None or not context.user_content.parts:
+  def field(value, name):
+    if isinstance(value, dict):
+      return value.get(name)
+    return getattr(value, name, None)
+
+  user_content = context.user_content
+  parts = field(user_content, "parts") if user_content is not None else None
+  if not parts:
     return None
   user_messages = [
-    part.text for part in context.user_content.parts
-    if context.user_content.role == "user"
+    field(part, "text") for part in parts
+    if field(user_content, "role") == "user"
   ]
 
   if user_messages:
@@ -195,7 +202,7 @@ def get_random_fact() -> Optional[str]:
 
 - Corrected from the official docs: the original call was `res = ces_requests.get(url=url, json=request_body, headers=headers)` followed by a commented-out `ces_requests.post(url=url, json=request_body, headers=headers)` example; `request_body` and `headers` are not defined anywhere in the sample, so the GET call now passes only `url=url`. The commented-out POST line is kept as in the source; define `request_body` and `headers` before using it.
 - Adapted from the official docs: the last-user-input sample iterates `for part in context.user_content.parts` without checking that `user_content` and its parts are set. In ADK, `user_content` is `types.Content | None` (`google-adk` 2.15.0 `readonly_context.py`) and `Content.parts` is optional (`google-genai` 3.6.1 `types.py`); this is an analogy not confirmed for the CX Agent Studio runtime, so the guard is defensive. The page returns `None` first in that case, as the docstring promises when no user message is found.
-- Source inconsistency: the attribute list describes `user_content` as "A dictionary containing the most recent message from the user, including the text and role", while the sample reads it with attribute access (`context.user_content.parts`, `context.user_content.role`); both are kept as written.
+- Source inconsistency: the attribute list describes `user_content` as "A dictionary containing the most recent message from the user, including the text and role", while the sample reads it with attribute access (`context.user_content.parts`, `context.user_content.role`); the attribute list is kept as written, and the sample reads the fields through a nested `field()` that accepts either form (dictionary keys or attributes). Which type the CX Agent Studio runtime passes is not stated in the official docs. Checked with Python 3 and a stub `context`: a `dict` (`{"role": "user", "parts": [{"text": "hi"}]}`), an object with the same attributes, `None`, and an empty `parts` list return `"hi"`, `"hi"`, `None` and `None`. `field()` is nested inside the tool function so that the sample adds no other top-level function.
 - Adapted from the official docs: the source updates the balance with `profile.loyalty_points += points_to_add` and saves it; Pydantic models do not validate assignment unless `validate_assignment` is set in the model config, so `Field(ge=0)` does not stop a negative result. The page computes `new_points`, raises `ValueError` if it is negative, and only then assigns and saves it. Checked with Python 3 and pydantic 2.13.4 using a stub `context`: an assigned negative value is kept without error and the next `CustomerProfile(**...)` raises `ValidationError`; with the page's code, `points_to_add=-100` raises `ValueError` and the saved profile is unchanged. How CX Agent Studio reports an exception raised by a Python tool is not stated in the official docs. The source also returns the whole saved profile (`return context.state["customer_profile"]`, docstring "returns the updated profile"), which includes `email`; the page returns only `{"loyalty_points": profile.loyalty_points}` and saves the full profile only to session state. Checked with the same stub `context`: the return value is `{'loyalty_points': 15}` and `context.state["customer_profile"]` still holds `email` and `plan`.
 - Limitations for Python code tools: no private network access (PNA): they cannot directly access private IP addresses or resolve private DNS domains, even if Service Directory is configured; use a tool type that supports private network access (such as OpenAPI or MCP tools) instead. They can only access endpoints that are publicly available on the internet.
 - The `before_model_callback` example refers to `hide_tool()` or `excluded_tools` on `llm_request.config`; the source describes both, but shows only `hide_tool()`. Telephony tools named in the source: `send_sms_link`, `transfer_call`, `dtmf_input`; chat/visual tools: `custom_actions`, `card_builder`, `rich_carousel`.

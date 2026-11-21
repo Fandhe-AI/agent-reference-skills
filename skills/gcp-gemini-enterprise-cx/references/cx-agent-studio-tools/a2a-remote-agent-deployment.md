@@ -46,7 +46,18 @@ Adapted (not in the official docs): an allowlist `.gcloudignore` in the gitignor
 **/.env
 ```
 
-Not in the official docs: if `my-adk-agent` already exists, check and fix who can call it before you deploy a new revision, so the new revision is not reachable through broad grants left from earlier. For a new service, skip to the deploy command. First check the service's own IAM policy for broad `roles/run.invoker` bindings. `--no-allow-unauthenticated` handles only `allUsers` (gcloud 593.0.0 `command_lib/run/serverless_operations.py`: `ALLOW_UNAUTH_POLICY_BINDING_MEMBER = 'allUsers'`); a binding for `allAuthenticatedUsers` ("anyone who is authenticated with a Google account or a service account", GA `gcloud run services remove-iam-policy-binding` help) stays, and lets any such principal call the service.
+Not in the official docs: before you deploy, for a new service and for an existing one, check grants on the project, folder and organization, because the service inherits them. In the IAM roles and permissions reference for Cloud Run, `run.routes.invoke` (the permission behind `roles/run.invoker`) is also in `roles/run.admin`, `roles/run.developer`, `roles/run.servicesInvoker`, `roles/owner`, `roles/editor` and other roles. The Policy Analyzer overview says "Policy Analyzer automatically analyzes all relevant allow policies within the specified scope, regardless of where they are in the resource hierarchy" and, for an organization scope, that it analyzes "the allow policies of any folders containing the project, and the allow policy of the organization"; with `--project`, only the project and the resources below it are analyzed. Review the grants that the analysis shows and remove the ones you do not want with the IAM commands for that resource; the official docs do not give those steps for this page.
+
+Adapted (not in the official docs): the Policy Analyzer gcloud example (`gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID --full-resource-name=FULL_RESOURCE_NAME --permissions='PERMISSIONS'`) with an organization scope, the project's full resource name (`//cloudresourcemanager.googleapis.com/projects/PROJECT_ID` from the Cloud Asset Inventory resource names page) and `run.routes.invoke`. The project is analyzed instead of the service, because a new service does not exist yet and grants on the project and above also apply to it.
+
+```bash
+gcloud asset analyze-iam-policy \
+  --organization=ORGANIZATION_ID \
+  --full-resource-name=//cloudresourcemanager.googleapis.com/projects/PROJECT_ID \
+  --permissions='run.routes.invoke'
+```
+
+Not in the official docs: if `my-adk-agent` already exists, also check the service's own IAM policy before the deploy, so the new revision is not reachable through broad grants left from earlier; for a new service, skip this and go to the deploy command. Look for broad `roles/run.invoker` bindings. `--no-allow-unauthenticated` handles only `allUsers` (gcloud 593.0.0 `command_lib/run/serverless_operations.py`: `ALLOW_UNAUTH_POLICY_BINDING_MEMBER = 'allUsers'`); a binding for `allAuthenticatedUsers` ("anyone who is authenticated with a Google account or a service account", GA `gcloud run services remove-iam-policy-binding` help) stays, and lets any such principal call the service.
 
 Adapted (not in the official docs): the GA `gcloud run services get-iam-policy` help example (`gcloud run services get-iam-policy --region=us-central1 my-service`) with this page's service name and project.
 
@@ -56,18 +67,7 @@ gcloud run services get-iam-policy my-adk-agent \
   --region=us-central1
 ```
 
-Not in the official docs: next, check inherited grants. The service's IAM policy does not show roles granted on the project, folder or organization, and those are inherited. In the IAM roles and permissions reference for Cloud Run, `run.routes.invoke` (the permission behind `roles/run.invoker`) is also in `roles/run.admin`, `roles/run.developer`, `roles/run.servicesInvoker`, `roles/owner`, `roles/editor` and other roles. Check who has `run.routes.invoke` on the service, including inherited grants, and review grants on the project or above that you do not want. The GA `gcloud asset analyze-iam-policy` help says for `--organization` "Only policies defined at or below this organization will be targeted in the analysis"; with `--project` only policies at or below the project are analyzed, so inherited grants from a folder or the organization are not shown.
-
-Adapted (not in the official docs): the first GA `gcloud asset analyze-iam-policy` help example ("To find out which users have been granted the iam.serviceAccounts.actAs permission on a service account") with the Cloud Run service's full resource name (format `//run.googleapis.com/projects/PROJECT_ID/locations/LOCATION/services/SERVICE` from the Cloud Asset Inventory resource names page) and `run.routes.invoke` instead of `iam.serviceAccounts.actAs`.
-
-```bash
-gcloud asset analyze-iam-policy \
-  --organization=ORGANIZATION_ID \
-  --full-resource-name=//run.googleapis.com/projects/PROJECT_ID/locations/us-central1/services/my-adk-agent \
-  --permissions='run.routes.invoke'
-```
-
-Not in the official docs: then remove the broad bindings that the service's own policy shows. Remove grants on the project, folder or organization that you do not want with the IAM commands for that resource; the official docs do not give those steps for this page.
+Not in the official docs: then remove the broad bindings that the service's own policy shows.
 
 Adapted (not in the official docs): the GA `gcloud run services remove-iam-policy-binding` help example, with this page's service name and project, the members `allAuthenticatedUsers` and `allUsers` instead of `user:test-user@gmail.com`, and `--all` ("Remove all bindings with this role and principal, irrespective of any conditions."). Run each command only if the policy shows that member with `roles/run.invoker`; a member that is not in the policy is not stated to be ignored.
 
@@ -166,14 +166,16 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 
 - Adapted from the official docs: the source's `gcloud run deploy` command has no `--allow-unauthenticated`, and leaving that flag out is not documented to remove an existing unauthenticated binding on a redeploy; the page adds `--no-allow-unauthenticated` and `--invoker-iam-check`. Grant `roles/run.invoker` on the service only to the calling project's CX Agent Studio service agent, `service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com` (the outbound identity on the A2A Protocol tools page; `PROJECT_NUMBER` is the calling project's number), and not to `allUsers`, `allAuthenticatedUsers` or other principals. Do not make the service public. `--no-allow-unauthenticated` removes only the `allUsers` binding, so for an existing service the page checks the policy with `gcloud run services get-iam-policy` before the deploy and removes `allAuthenticatedUsers` and `allUsers` bindings for `roles/run.invoker` with `gcloud run services remove-iam-policy-binding ... --all` (commands adapted from the GA help examples; not in the official docs). `--no-cpu-throttling`, `--memory` and `--source` exist in GA `gcloud run deploy` (gcloud 593.0.0).
 - Adapted from the official docs: the source's Dockerfile copies the whole build context (`COPY . .`) and deploys with `--source=.`; the page copies only `app` and adds an allowlist `.gcloudignore`, checked with `gcloud meta list-files-for-upload`. A `.dockerignore` is not added: with that `.gcloudignore`, only the listed files are uploaded, and the Dockerfile copies only named files. Keep secrets out of `app/`, because everything under it is uploaded and copied except `.env`.
-- Adapted from the official docs: for an existing service, the page also checks, before the deploy, inherited `run.routes.invoke` grants with `gcloud asset analyze-iam-policy` (organization scope), because `gcloud run services get-iam-policy` shows only the service's own policy.
+- Adapted from the official docs: before the deploy, for a new or an existing service, the page checks `run.routes.invoke` grants on the project and above with `gcloud asset analyze-iam-policy` (organization scope, the project's full resource name), because the service inherits them and `gcloud run services get-iam-policy` shows only the service's own policy; the service's own policy is checked only for an existing service.
+- Source: https://docs.cloud.google.com/policy-intelligence/docs/analyze-iam-policies (gcloud example in "Determine which principals can access a resource"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview ("Policy inheritance"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/get-iam-policy (example; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/remove-iam-policy-binding (example, `--all`, `allUsers` / `allAuthenticatedUsers`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/asset/analyze-iam-policy (examples, `--organization` / `--project` scope; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/gcloudignore (syntax, `gcloud meta list-files-for-upload`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/run (roles that contain `run.routes.invoke`; retrieved 2026-11-14)
-- Source: https://docs.cloud.google.com/asset-inventory/docs/asset-names (`run.googleapis.com/Service` full resource name; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/asset-inventory/docs/asset-names (`cloudresourcemanager.googleapis.com/Project` full resource name; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
 - Creating an engine deploys a billable service with `min_instances` 1 and `max_instances` 10 and resource limits `cpu` 4 / `memory` 8Gi; try it in a disposable project first. `client.agent_engines.create` waits for the create operation to finish before returning (in the `google-cloud-aiplatform` 2.10.0 source, `vertexai/_genai/agent_engines.py` polls the operation with `_await_operation`). The private helper `_generate_class_methods_spec_or_raise` exists in `vertexai/agent_engines/_agent_engines.py` of the same release.
 - Pinned versions in the source: `google-adk[a2a]==1.32.0` and `a2a-sdk[all]==0.3.26` in the Dockerfile; `a2a-sdk==0.3.26` and `google-adk[a2a]>=1.15.0,<2.0.0` in `requirements.txt` for Agent Runtime.
