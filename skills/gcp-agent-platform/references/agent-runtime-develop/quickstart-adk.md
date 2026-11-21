@@ -10,10 +10,10 @@ Create, deploy and test a currency exchange agent built with ADK on Agent Runtim
 
 ### Install and initialize
 
-Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112` is parsed by the shell as an output redirection to a file named `=1.112`.
+Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112` is parsed by the shell as an output redirection to a file named `=1.112`. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```bash
-pip install --upgrade --quiet "google-cloud-aiplatform[agent_engines,adk]>=1.112"
+pip install --upgrade --quiet "google-cloud-aiplatform[agent-engines,adk]>=1.112"
 ```
 
 ```bash
@@ -100,7 +100,7 @@ async for event in app.async_stream_query(
 
 Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. The example sets a unique `gcs_dir_name` per run (`GCS_DIR_NAME`, printed after the deploy), so each run writes its artifacts to `gs://BUCKET_NAME/GCS_DIR_NAME/` instead of the SDK's default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0), where a later deployment to the same bucket would overwrite them ([Create a staging bucket](setup.md#create-a-staging-bucket)).
 
-Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. Also added `"gcs_dir_name": GCS_DIR_NAME`, a unique folder per run, and `print(GCS_DIR_NAME)` for the clean-up step.
+Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. Also added `"gcs_dir_name": GCS_DIR_NAME`, a unique folder per run, and `print(GCS_DIR_NAME)` for the clean-up step. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```python
 import uuid
@@ -114,7 +114,7 @@ remote_agent = client.agent_engines.create(
     agent=app,
     config={
         "requirements": [
-            f"google-cloud-aiplatform[agent_engines,adk]=={version('google-cloud-aiplatform')}",
+            f"google-cloud-aiplatform[agent-engines,adk]=={version('google-cloud-aiplatform')}",
             f"google-adk=={version('google-adk')}",
             f"cloudpickle=={version('cloudpickle')}",
         ],
@@ -195,6 +195,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
 - Corrected from the official docs: `get_exchange_rate` passed the model-supplied `currency_from` and `currency_to` to the request unchecked, although the create-an-adk-agent docstring describes each as "(3-letter currency code)"; the example normalizes them with `.strip().upper()` and raises `ValueError` unless each is three ASCII letters.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
+- Adapted from the official docs: the extras are written `agent-engines`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
 ## Related
 
 - [setup.md](./setup.md)

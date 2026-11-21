@@ -14,17 +14,21 @@ The `client.runtimes.create` / `client.runtimes.update` examples on this page th
 
 Pin versions for reproducible builds (track `google-cloud-aiplatform`, `cloudpickle`, `langchain`, `langchain-core`, `langchain-google-vertexai`, `pydantic`) and keep dependencies minimal. For deployments from source files use a `requirements.txt` in the package (`requirements_file`) instead of `requirements`.
 
+Adapted (not in the official docs): the extra is written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+
 ```python
 requirements = [
-    "google-cloud-aiplatform[agent_engines,adk]",
+    "google-cloud-aiplatform[agent-engines,adk]",
     # any other dependencies
 ]
 ```
 
+Adapted (not in the official docs): the extra is written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+
 ```python
 requirements = [
     # See https://pypi.org/project/google-cloud-aiplatform for the latest version.
-    "google-cloud-aiplatform[agent_engines,adk]==1.112.0",
+    "google-cloud-aiplatform[agent-engines,adk]==1.112.0",
 ]
 ```
 
@@ -114,9 +118,9 @@ remote_agent = client.runtimes.create(
 )
 ```
 
-Managed ADK agent (`AdkApp`, `agent_framework="google-adk"`). Only `AdkApp` supports the default probe. In this agent-object example, `agent_framework` is detected from the object (`AdkApp` sets the class attribute `agent_framework = "google-adk"` in google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0). When the agent is not passed as an object, set `"agent_framework": "google-adk"` in `config` explicitly, because for source files it "defaults to `custom`" (not in the official docs for this example): `requirements` must install the package that provides the deployed object's class: for `vertexai.agent_engines.AdkApp`, `google-cloud-aiplatform[agent_engines,adk]` (as here); for `agentplatform.frameworks.AdkApp`, `google-cloud-agentplatform[adk,agent_engines]` (in the 2.10.0 metadata the `adk` extra requires `google-cloud-agentplatform[agent_engines]` and `google-adk<3.0.0,>=1.27.0`; the source's agent identity example writes `[adk,runtimes]`, an extra 2.10.0 does not declare). The google-cloud-aiplatform 2.10.0 wheel also contains the `agentplatform` package (`agentplatform/frameworks/adk.py` has the same sha256 in the RECORD of both wheels), so the requirement shown also provides `agentplatform.frameworks.AdkApp` at that version. List only one of the two distributions, because both install the same `agentplatform/` files (see setup.md in the agent-runtime-develop category), and pin the version you deploy with.
+Managed ADK agent (`AdkApp`, `agent_framework="google-adk"`). Only `AdkApp` supports the default probe. In this agent-object example, `agent_framework` is detected from the object (`AdkApp` sets the class attribute `agent_framework = "google-adk"` in google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0). When the agent is not passed as an object, set `"agent_framework": "google-adk"` in `config` explicitly, because for source files it "defaults to `custom`" (not in the official docs for this example): `requirements` must install the package that provides the deployed object's class: for `vertexai.agent_engines.AdkApp`, `google-cloud-aiplatform[agent-engines,adk]` (as here); for `agentplatform.frameworks.AdkApp`, `google-cloud-agentplatform[adk,agent-engines]` (in the 2.10.0 metadata the `adk` extra requires `google-cloud-agentplatform[agent_engines]` and `google-adk<3.0.0,>=1.27.0`; the source's agent identity example writes `[adk,runtimes]`, an extra 2.10.0 does not declare). The google-cloud-aiplatform 2.10.0 wheel also contains the `agentplatform` package (`agentplatform/frameworks/adk.py` has the same sha256 in the RECORD of both wheels), so the requirement shown also provides `agentplatform.frameworks.AdkApp` at that version. List only one of the two distributions, because both install the same `agentplatform/` files (see setup.md in the agent-runtime-develop category), and pin the version you deploy with.
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage). The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```text
 remote_agent = client.runtimes.create(
@@ -124,7 +128,7 @@ remote_agent = client.runtimes.create(
     config={
         "staging_bucket": "gs://BUCKET_NAME",
         "gcs_dir_name": "GCS_DIR_NAME_KEEP_ALIVE",
-        "requirements": ["google-cloud-aiplatform[agent_engines,adk]"],
+        "requirements": ["google-cloud-aiplatform[agent-engines,adk]"],
         "keep_alive_probe": {},
         # ... other configs
     }
@@ -267,7 +271,7 @@ remote_agent = client.runtimes.create(
 ## Notes
 
 - `keep_alive_probe.http_get.path`: The source writes "Required when specifying `http_get` (and always required for prebuilt container image deployments)." The default probe (`"keep_alive_probe": {}`) is described only for Dockerfile (`image_spec`) deployments that run the ADK `AdkApp` server on port `8080` and for managed ADK agents. The Discovery document (`aiplatform.v1`) marks `ReasoningEngineSpecDeploymentSpec.keepAliveProbe` and `KeepAliveProbe.httpGet` "Optional." and `KeepAliveProbeHttpGet.path` "Required."; that schema is shared by every deployment method and states no per-method conditions, so it does not settle the prebuilt-image case.
-- Agent-framework requirement extras: ADK `google-cloud-aiplatform[agent_engines,adk]`; A2A (Preview) `google-cloud-aiplatform[agent_engines]` plus `google-adk[a2a]`; LangChain `[agent_engines,langchain]`; LangGraph `[agent_engines,langchain]` (the source writes `[agent_engines,langgraph]`, see below); AG2 `[agent_engines,ag2]`; LlamaIndex Query Pipeline (Preview) `[agent_engines,llama_index]`. Specify the SDK version imported during development (such as `1.112.0`). Corrected from the official docs: the source gives `[agent_engines,langgraph]` for LangGraph, but the `langgraph` extra is not declared in the google-cloud-aiplatform 2.10.0 package metadata (pip ignores an unknown extra); there the `langchain` extra pulls in `langgraph<2.0.0,>=1.0.0`.
+- Agent-framework requirement extras: ADK `google-cloud-aiplatform[agent-engines,adk]`; A2A (Preview) `google-cloud-aiplatform[agent-engines]` plus `google-adk[a2a]`; LangChain `[agent-engines,langchain]`; LangGraph `[agent-engines,langchain]` (the source writes `[agent_engines,langgraph]`, see below); AG2 `[agent-engines,ag2]`; LlamaIndex Query Pipeline (Preview) `[agent-engines,llama-index]`. Specify the SDK version imported during development (such as `1.112.0`). Corrected from the official docs: the source gives `[agent_engines,langgraph]` for LangGraph, but the `langgraph` extra is not declared in the google-cloud-aiplatform 2.10.0 package metadata (pip ignores an unknown extra); there the `langchain` extra pulls in `langgraph<2.0.0,>=1.0.0`.
 - Do not set these environment variables: `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `PORT`, `K_SERVICE`, `K_REVISION`, `K_CONFIGURATION`, `GOOGLE_APPLICATION_CREDENTIALS`; avoid the prefix `GOOGLE_CLOUD_AGENT_ENGINE`.
 - With agent identity, grant `secretmanager.versions.access` (in `roles/secretmanager.secretAccessor`) to the Agent Platform Service Agent `service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com`: the configured agent identity is used at runtime, but the service agent fetches secrets during deployment. Without agent identity, grant the agent `roles/secretmanager.secretAccessor`. Grant the role on each secret, not on the project (`gcloud secrets add-iam-policy-binding SECRET`, "add IAM policy binding to a secret", gcloud 593.0.0 help): secrets referenced as environment variables to the principal named above, and secrets that the agent code reads at runtime to the agent's identity.
 - Resource controls and keep-alive probe are Preview (Pre-GA Offerings Terms). Keep-alive allocates CPU continuously (CPU throttling disabled); you are billed for allocated CPU and memory until the instance scales down. Idle instances scale down after 15 minutes (`900` seconds) by default. On non-container deployments, custom `http_get` or `max_seconds` are rejected with `400 FAILED_PRECONDITION`. The default probe reports busy for up to 1 hour after each query, streaming query or bidirectional streaming request.
@@ -284,6 +288,7 @@ remote_agent = client.runtimes.create(
 - Adapted from the official docs: the resource controls, keep-alive, custom service account and CMEK examples had no `staging_bucket`; it is added to each `config`, with a `gcs_dir_name` placeholder of its own. In google-cloud-agentplatform 2.10.0, `create` and `update` build the config with `_create_config`, which calls `_set_package_spec` for an agent object, and `_validate_staging_bucket_or_raise` (`agentplatform/_genai/_runtimes_utils.py`) raises `ValueError` without it.
 - Adapted from the official docs: the service account update example set `resource_name = "projects/{project_id}/locations/{location}/reasoningEngines/{reasoning_engine_id}"` (not an f-string).
 
+- Adapted from the official docs: the extras are written `agent-engines` and `llama-index`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines` and `llama_index`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)

@@ -10,10 +10,10 @@ Before using Agent Runtime you need a Google Cloud project with billing enabled,
 
 ### Install the SDK
 
-Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112.0` is parsed by the shell as an output redirection to a file named `=1.112.0`.
+Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112.0` is parsed by the shell as an output redirection to a file named `=1.112.0`. The extras are written `agent-engines` and `llama-index` (as the package metadata declares; the source writes `agent_engines` and `llama_index`).
 
 ```bash
-pip install "google-cloud-aiplatform[agent_engines,adk,langchain,ag2,llama_index]>=1.112.0"
+pip install "google-cloud-aiplatform[agent-engines,adk,langchain,ag2,llama-index]>=1.112.0"
 ```
 
 The client-based examples on the deploy and manage pages (`client = agentplatform.Client(...)`, `client.runtimes.*`) use a different package: the standalone `google-cloud-agentplatform` package (module `agentplatform`), into which version 2.0.1 of the Agent Platform SDK moved the `agent_engines` module as `runtimes`, `sessions`, `sandboxes` and `memory_banks` (Agent Runtime overview, "Migration to the client-based SDK"). The command above installs `google-cloud-aiplatform` (module `vertexai`), whose 2.10.0 wheel also contains the `agentplatform` package (each `agentplatform/` file of the google-cloud-agentplatform 2.10.0 wheel is in its RECORD with the same sha256). Installed in one environment, the two distributions share those files, and uninstalling either one deletes them for the other (checked with pip 25.0.1 and both 2.10.0 wheels). Install the package that matches the examples: `google-cloud-aiplatform` for the `vertexai.*` examples, and, as the source says for the client-based examples, `google-cloud-agentplatform[agent-engines]` for the `agentplatform.*` examples (2.10.0 on PyPI as of 2026-11-18; its extras include `agent-engines`, `adk`, `a2a`, `langchain`, `ag2` and `llama-index`). The `agent-engines` extra adds the packages that deploying an agent object and the runtime tooling use (`cloudpickle`, `google-cloud-storage`, `opentelemetry-sdk` and the OpenTelemetry exporters, per the 2.10.0 package metadata), and when the `runtimes` module cannot be imported, `client.runtimes` raises "The 'runtimes' module requires 'additional packages'. Please install them using pip install google-cloud-aiplatform[agent_engines]" (`agentplatform/_genai/client.py`). If you need both packages, use a separate virtual environment for each. Add the framework extra you use, for example `google-cloud-agentplatform[adk,agent-engines]`.
@@ -169,6 +169,7 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
 - Adapted from the official docs: the setup client was `vertexai.Client(project="PROJECT_ID", location="LOCATION")` without `http_options`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
+- Adapted from the official docs: the extras are written `agent-engines` and `llama-index`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines` and `llama_index`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
 ## Related
 
 - [runtime.md](./runtime.md)

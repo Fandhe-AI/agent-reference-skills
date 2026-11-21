@@ -12,7 +12,7 @@ Agent Runtime (formerly Vertex AI Agent Engine) is a fully managed, opinionated 
 
 `client` is the `vertexai.Client` and `app` the `agent_engines.AdkApp` created in the Install and initialize and Develop the agent steps of [quickstart-adk.md](./quickstart-adk.md); the official quickstart defines them in earlier blocks. The example sets `gcs_dir_name` to `GCS_DIR_NAME`: replace it with a value unique to this deployment, because without `gcs_dir_name` the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0), where a later deployment to the same bucket overwrites them ([Create a staging bucket](setup.md#create-a-staging-bucket)).
 
-Adapted (not in the official docs): added `"gcs_dir_name": "GCS_DIR_NAME"`. `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime.
+Adapted (not in the official docs): added `"gcs_dir_name": "GCS_DIR_NAME"`. `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```python
 from importlib.metadata import version
@@ -23,7 +23,7 @@ remote_agent = client.agent_engines.create(
     agent=app,
     config={
         "requirements": [
-            f"google-cloud-aiplatform[agent_engines,adk]=={version('google-cloud-aiplatform')}",
+            f"google-cloud-aiplatform[agent-engines,adk]=={version('google-cloud-aiplatform')}",
             f"google-adk=={version('google-adk')}",
             f"cloudpickle=={version('cloudpickle')}",
         ],
@@ -74,6 +74,7 @@ Not in the official docs: the agent object is pickled with your local Python, so
 - Adapted from the official docs: `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]` without versions; it now pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the local versions. The SDK accepts a list of strings (`requirements`: "an ordered list of strings corresponding to each line of the requirements file", `google-cloud-aiplatform` 2.10.0 `vertexai/_genai/types/common.py`), and the deploy configuration page says "Pin your package versions for reproducible builds."
 - Adapted from the official docs: the source writes `"staging_bucket": "STAGING_BUCKET"` (defined as "Cloud Storage bucket prefixed by `gs://`"). In google-cloud-aiplatform 2.10.0, `client.agent_engines.create` calls `_validate_staging_bucket_or_raise` (`vertexai/_genai/_agent_engines_utils.py`), which raises `ValueError` unless the value starts with `gs://`.
 
+- Adapted from the official docs: the extras are written `agent-engines`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
 ## Related
 
 - [setup.md](./setup.md)
