@@ -124,7 +124,7 @@ gcloud run deploy my-adk-agent \
   --ingress=internal
 ```
 
-Not in the official docs: after this deploy, run the service analysis and `gcloud run services get-iam-policy` above on the new service, check `fullyExplored` as above, and remove grants you do not intend as above. Do not continue while the analysis fails or is not fully explored. Then deploy the agent to the same service:
+Not in the official docs: after this deploy, run the service analysis and `gcloud run services get-iam-policy` above on the new service, check `fullyExplored` as above, and remove grants you do not intend as above. Do not continue while the analysis fails or is not fully explored. IAM changes are not effective at once: the IAM access change propagation page says access changes "are eventually consistent", that "principals might still be able to use a recently revoked role", and gives "Typically 2 minutes, potentially 7 minutes or longer" for a change to an allow policy. `fullyExplored` only tells you that the analysis is complete, not that a removal is in effect. If you removed any binding, wait at least 7 minutes and run `gcloud run services get-iam-policy` again before you deploy the agent. Then deploy the agent to the same service:
 
 Adapted (not in the official docs): for a new service, after the checks, the agent itself is deployed with `--no-allow-unauthenticated`, `--invoker-iam-check` and `--ingress=internal` added, and with `--service-account=AGENT_SA_EMAIL`, a runtime service account granted only the permissions the agent needs. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given. With `internal`, the help says "only inbound requests from VPC networks in the same project or VPC Service Controls perimeter, as well as Pub/Sub subscriptions and Eventarc events in the same project or VPC Service Controls perimeter are allowed. All other requests are rejected."
 
@@ -143,9 +143,9 @@ gcloud run deploy my-adk-agent \
 
 Not in the official docs: then skip the existing-service step below and continue with the grant.
 
-For an existing service that already serves traffic (not in the official docs): do not use the next command if `my-adk-agent` does not exist yet. Without `--ingress`, it would create the service with the default ingress (`--ingress=INGRESS; default="all"` in the GA help), reachable from all sources before any check; use the command above instead. Keep the existing service's ingress setting so current A2A calls are not interrupted. Run the service analysis and `gcloud run services get-iam-policy` above, check `fullyExplored`, and remove the grants you do not intend before you redeploy; then redeploy without `--ingress`. The help gives `--ingress=INGRESS; default="all"` and does not say whether a redeploy without `--ingress` keeps an existing service's setting, so check the service's ingress setting after the redeploy.
+For an existing service that already serves traffic (not in the official docs): do not use the next command if `my-adk-agent` does not exist yet. Without `--ingress`, it would create the service with the default ingress (`--ingress=INGRESS; default="all"` in the GA help), reachable from all sources before any check; use the command above instead. Keep the existing service's ingress setting so current A2A calls are not interrupted. Run the service analysis and `gcloud run services get-iam-policy` above, check `fullyExplored`, and remove the grants you do not intend before you redeploy; then redeploy without `--ingress` and with `--no-traffic`, so the new revision serves no requests while the removals propagate (see the new-service step above); wait at least 7 minutes, run `gcloud run services get-iam-policy` again, and only then send traffic to the new revision. The help gives `--ingress=INGRESS; default="all"` and does not say whether a redeploy without `--ingress` keeps an existing service's setting, so check the service's ingress setting after the redeploy.
 
-Adapted (not in the official docs): for an existing service, `--service-account=AGENT_SA_EMAIL` (a runtime service account granted only the permissions the agent needs), `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so the redeploy also turns off unauthenticated access and keeps the invoker IAM check on. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given.
+Adapted (not in the official docs): for an existing service, `--service-account=AGENT_SA_EMAIL` (a runtime service account granted only the permissions the agent needs), `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so the redeploy also turns off unauthenticated access and keeps the invoker IAM check on. `--no-traffic` is added too (GA help: "True to avoid sending traffic to the revision being deployed." and "After a deployment with this flag the LATEST revision will not receive traffic on future deployments. To restore sending traffic to the LATEST revision by default, run the gcloud run services update-traffic command with --to-latest."). GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given.
 
 ```bash
 gcloud run deploy my-adk-agent \
@@ -156,7 +156,17 @@ gcloud run deploy my-adk-agent \
   --memory=4Gi \
   --no-cpu-throttling \
   --no-allow-unauthenticated \
-  --invoker-iam-check
+  --invoker-iam-check \
+  --no-traffic
+```
+
+Adapted (not in the official docs): for an existing service, after the wait, the GA `gcloud run services update-traffic` help example (`gcloud run services update-traffic myservice --to-latest`, "To assign 100% of traffic to the current or future LATEST revision") with this page's service name, project and region.
+
+```bash
+gcloud run services update-traffic my-adk-agent \
+  --project=PROJECT_ID \
+  --region=us-central1 \
+  --to-latest
 ```
 
 Then, for both, grant the `roles/run.invoker` role on the Cloud Run service to your calling project's CX Agent Studio service agent (`service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com`; not in the official docs: grant it to that service agent only), and attach the Cloud Run service URL as described in Configure an A2A Protocol tool.
@@ -267,9 +277,12 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update (`--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Adapted from the official docs: a new service is first created from the placeholder image `us-docker.pkg.dev/cloudrun/container/hello:latest` (the `--image` example in the GA `gcloud run deploy` help) with `--ingress=internal`, and the agent is deployed only after the service-level IAM checks, because callers inside the VPC or perimeter and inherited bindings conditioned on the service can reach or match the service as soon as it exists.
 - Adapted from the official docs: the deploy commands pass `--service-account`: `PLACEHOLDER_SA_EMAIL` for the placeholder revision (a dedicated service account with no access to the agent's data) and `AGENT_SA_EMAIL` for the agent (granted only what the agent needs). Which permissions the agent itself needs is not stated in the official docs.
+- Adapted from the official docs: because IAM changes propagate "Typically 2 minutes, potentially 7 minutes or longer" (IAM access change propagation page), the page waits after removing bindings: for a new service before deploying the agent over the placeholder, and for an existing service by redeploying with `--no-traffic` and moving traffic with `gcloud run services update-traffic --to-latest` after the wait. Seven minutes is not a guarantee ("or longer").
+- Source: https://docs.cloud.google.com/iam/docs/access-change-propagation (propagation times; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update-traffic (`--to-latest`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/analyze-iam-policies (gcloud example in "Determine which principals can access a resource"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview ("Policy inheritance"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--image`, `--service-account`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`, `--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--image`, `--service-account`, `--no-traffic`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`, `--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/get-iam-policy (example; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/remove-iam-policy-binding (example, `--all`, `--condition`, `allUsers` / `allAuthenticatedUsers`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://cloudasset.googleapis.com/$discovery/rest?version=v1 (Discovery document `cloudasset.v1`, revision 20261017; `AnalyzeIamPolicyResponse.fullyExplored`, `IamPolicyAnalysis.fullyExplored`)
