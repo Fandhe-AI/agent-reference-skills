@@ -184,6 +184,8 @@ runtime_deleted = True
 
 Step 2 runs only after step 1 finished without an exception: step 1 sets `runtime_deleted = True` only after the delete operation is done without `error`, and step 2 stops before deleting anything if it is not set. It deletes the objects under `STAGING_PREFIX` in `STAGING_BUCKET`, the values step 1 keeps in memory, and does not use the runtime, so if it stops partway (for example, a missing permission or a transient error), run step 2 again in the same session; do not run step 1 again, because the runtime is already deleted. Each run lists only the objects that are left, so the objects of other deployments in a shared bucket, which are not under this folder, are not touched.
 
+Prerequisite for step 2 (not in the official docs): the staging bucket must not have Object Versioning enabled. Check it with `gcloud storage buckets describe gs://BUCKET_NAME --format="default(versioning_enabled)"` (the Cloud Storage "Use Object Versioning" page; the response is `null` when it is not enabled and shows `enabled: true` when it is). With Object Versioning, "each time a live object version is replaced or deleted, that version becomes a noncurrent version", and `list_blobs` returns noncurrent versions only with `versions=True` ("Whether object versions should be returned as separate blobs", google-cloud-storage 3.17.1), so step 2 would leave them in the bucket. This page does not remove noncurrent versions; use a staging bucket without Object Versioning (https://docs.cloud.google.com/storage/docs/using-object-versioning).
+
 Adapted (not in the official docs): deletes the staged files of this deployment with google-cloud-storage, only if step 1 set `runtime_deleted` (Notes).
 
 ```python

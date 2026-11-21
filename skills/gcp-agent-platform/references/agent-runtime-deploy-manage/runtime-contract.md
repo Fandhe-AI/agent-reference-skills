@@ -200,6 +200,8 @@ The streaming response declares `media_type="application/json"`, as in the sourc
 | `""` (empty string) or `"async"` | Unary (Request-Response) | `/api/reasoning_engine` |
 | `"stream"` or `"async_stream"` | Streaming | `/api/stream_reasoning_engine` |
 
+The example server above handles only `"async_stream"` methods (asynchronous generators) on `/api/stream_reasoning_engine`; a synchronous `"stream"` method needs an adapter that the example does not include (see the note before the example; not in the official docs).
+
 ### Request body fields (both endpoints, HTTP `POST` with a JSON body)
 
 | Name | Type | Default | Description |
