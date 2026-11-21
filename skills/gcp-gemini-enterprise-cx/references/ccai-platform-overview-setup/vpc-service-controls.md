@@ -21,14 +21,16 @@ The source describes the result as: "This means that no user can create or edit 
 
 Not in the official docs: on a project that is already in use, do not enforce the perimeter before the ingress rules it needs exist; either include those rules when you create it, or start with a dry-run perimeter (`gcloud access-context-manager perimeters dry-run create`, which in gcloud 593.0.0 creates a perimeter without an enforcement mode configuration so that "all policy violations will be logged") and enforce it (`gcloud access-context-manager perimeters dry-run enforce`) only after the dry-run shows that the existing access is allowed.
 
+Not in the official docs: in the commands and the ingress rule below, `ACCESS_POLICY_ID` is the numeric ID of the access policy that governs the target project; the help and source examples use `9876543`.
+
 The gcloud equivalent of creating a perimeter that restricts the CCAI Platform API (service name `contactcenteraiplatform.googleapis.com`, see the audit logging page):
 
-Adapted (not in the official docs): added the `PERIMETER` positional argument, which the help example omits although the SYNOPSIS requires it, replaced the help example's `--restricted-services="storage.googleapis.com"` with `contactcenteraiplatform.googleapis.com`, the CCAI Platform API that the steps above restrict, and replaced the help example's `--resources=projects/12345` with `projects/PROJECT_NUMBER`. `PROJECT_NUMBER` is the number of the project that contains the CCAI Platform instance; use the same number here and in the ingress rule below.
+Adapted (not in the official docs): added the `PERIMETER` positional argument, which the help example omits although the SYNOPSIS requires it, replaced the help example's `--restricted-services="storage.googleapis.com"` with `contactcenteraiplatform.googleapis.com`, the CCAI Platform API that the steps above restrict, and replaced the help example's `--resources=projects/12345` with `projects/PROJECT_NUMBER`. The help example's `--policy=9876543` is replaced with `--policy=ACCESS_POLICY_ID`. `PROJECT_NUMBER` is the number of the project that contains the CCAI Platform instance; use the same number here and in the ingress rule below.
 
 ```bash
 gcloud access-context-manager perimeters create PERIMETER \
     --title=my_perimeter_title --resources=projects/PROJECT_NUMBER \
-    --restricted-services="contactcenteraiplatform.googleapis.com" --policy=9876543
+    --restricted-services="contactcenteraiplatform.googleapis.com" --policy=ACCESS_POLICY_ID
 ```
 
 ### Allow access to your protected resources
@@ -46,7 +48,7 @@ Adapted (not in the official docs): the first rule of the context-aware access e
     identities:
     - user:ADMIN_EMAIL_ADDRESS
     sources:
-    - accessLevel: accessPolicies/9876543/accessLevels/ACCESS_LEVEL
+    - accessLevel: accessPolicies/ACCESS_POLICY_ID/accessLevels/ACCESS_LEVEL
   ingressTo:
     operations:
     - serviceName: contactcenteraiplatform.googleapis.com
@@ -61,7 +63,7 @@ Adapted (not in the official docs): the first rule of the context-aware access e
 Adapted (not in the official docs): a `describe` step that shows the perimeter's current ingress policies (`status.ingressPolicies`) before they are replaced.
 
 ```bash
-gcloud access-context-manager perimeters describe PERIMETER --policy=9876543 \
+gcloud access-context-manager perimeters describe PERIMETER --policy=ACCESS_POLICY_ID \
   --format="yaml(status.ingressPolicies)"
 ```
 
@@ -70,7 +72,7 @@ Before you apply the file, check that every rule in that output that you want to
 Adapted (not in the official docs): the source's `gcloud access-context-manager perimeters update Example --set-ingress-policies=ingress.yaml` has no `--policy` (the ingress and egress policies page says its gcloud commands "assume that a default access policy has been configured"); the page passes `--policy` and the policy ID of the create example above.
 
 ```bash
-gcloud access-context-manager perimeters update PERIMETER --policy=9876543 \
+gcloud access-context-manager perimeters update PERIMETER --policy=ACCESS_POLICY_ID \
     --set-ingress-policies=ingress.yaml
 ```
 
@@ -92,6 +94,7 @@ With Private Service Connect you can set up private ingress into your instance, 
 - The intro's advice to add Cloud Storage, Dialogflow CX and other services to the restricted services is not stated on the CCAI Platform page, which selects only **CCAI Platform API**. The CX Agent Studio VPC Service Controls page says: "Include any services that you want to restrict (for example, `storage.googleapis.com`, `bigquery.googleapis.com`) under the **Restricted services** pane." The service names `storage.googleapis.com` and `dialogflow.googleapis.com` are the `rootUrl` hosts of the `storage.v1` and `dialogflow.v3` Discovery documents.
 - The source shows the Console only; screenshots are omitted.
 - Adapted from the official docs: the perimeter-create example's `--resources=projects/12345` (from the GA `gcloud access-context-manager perimeters create` help example) is replaced with `projects/PROJECT_NUMBER`, the same placeholder as in the ingress rule, for the project that contains the CCAI Platform instance.
+- Adapted from the official docs: the access policy ID `9876543` of the help and source examples (in `perimeters create`, `describe`, `update` and in the ingress rule's `accessPolicies/.../accessLevels/...`) is replaced with the placeholder `ACCESS_POLICY_ID` everywhere on the page.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run (`dry-run create`, `dry-run enforce`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/overview (perimeter and access level behavior; retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
