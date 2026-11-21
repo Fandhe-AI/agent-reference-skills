@@ -8,7 +8,7 @@ Optional `config` fields for `client.runtimes.create` / `client.runtimes.update`
 
 ## Signature / Usage
 
-The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic. Their `config` also needs `"staging_bucket": "gs://BUCKET_NAME"`: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md).
+The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic. Their `config` also needs `"staging_bucket": "gs://BUCKET_NAME"`: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md). These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (not in the official docs).
 
 ### Package requirements
 
@@ -235,7 +235,7 @@ remote_agent = client.runtimes.create(
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `min_instances` | — | `1` | Minimum number of application instances kept running, in `[0, 75]` (Preview). |
+| `min_instances` | — | `1` | Minimum number of application instances kept running, in `[0, 75]` (Preview). While in Preview you aren't billed for idle time even with a higher minimum (billing behavior subject to change). |
 | `max_instances` | — | `100` | Maximum instances for increased traffic, in `[1, 1000]`; `[1, 100]` per Agent Platform resource if VPC-SC or PSC-I is enabled (Preview). |
 | `resource_limits` | — | `{"cpu": "4", "memory": "4Gi"}` | Only `cpu` and `memory` keys. `cpu` supports `1`, `2`, `4`, `6`, `8`; `memory` supports `1Gi`, `2Gi`, ... `32Gi` (required CPU per memory value: Cloud Run "Configure memory limits") (Preview). |
 | `container_concurrency` | — | `9` | Concurrency per container and agent server; recommended `2 * cpu + 1` (Preview). |
@@ -253,7 +253,6 @@ remote_agent = client.runtimes.create(
 
 ## Notes
 
-- `min_instances`: While in Preview you aren't billed for idle time even with a higher minimum (billing behavior subject to change).
 - `keep_alive_probe.http_get.path`: The source writes "Required when specifying `http_get` (and always required for prebuilt container image deployments)." The default probe (`"keep_alive_probe": {}`) is described only for Dockerfile (`image_spec`) deployments that run the ADK `AdkApp` server on port `8080` and for managed ADK agents. The Discovery document (`aiplatform.v1`) marks `ReasoningEngineSpecDeploymentSpec.keepAliveProbe` and `KeepAliveProbe.httpGet` "Optional." and `KeepAliveProbeHttpGet.path` "Required."; that schema is shared by every deployment method and states no per-method conditions, so it does not settle the prebuilt-image case.
 - Agent-framework requirement extras: ADK `google-cloud-aiplatform[agent_engines,adk]`; A2A (Preview) `google-cloud-aiplatform[agent_engines]` plus `google-adk[a2a]`; LangChain `[agent_engines,langchain]`; LangGraph `[agent_engines,langchain]` (the source writes `[agent_engines,langgraph]`, see below); AG2 `[agent_engines,ag2]`; LlamaIndex Query Pipeline (Preview) `[agent_engines,llama_index]`. Specify the SDK version imported during development (such as `1.112.0`). Corrected from the official docs: the source gives `[agent_engines,langgraph]` for LangGraph, but the `langgraph` extra is not declared in the google-cloud-aiplatform 2.10.0 package metadata (pip ignores an unknown extra); there the `langchain` extra pulls in `langgraph<2.0.0,>=1.0.0`.
 - Do not set these environment variables: `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `PORT`, `K_SERVICE`, `K_REVISION`, `K_CONFIGURATION`, `GOOGLE_APPLICATION_CREDENTIALS`; avoid the prefix `GOOGLE_CLOUD_AGENT_ENGINE`.

@@ -178,11 +178,15 @@ The streaming response declares `media_type="application/json"`, as in the sourc
 | `""` (empty string) or `"async"` | Unary (Request-Response) | `/api/reasoning_engine` |
 | `"stream"` or `"async_stream"` | Streaming | `/api/stream_reasoning_engine` |
 
+### Request body fields (both endpoints, HTTP `POST` with a JSON body)
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `class_method` | string | — | Method name of the underlying agent to invoke (for example `query` or `stream_query`). |
+| `input` | JSON object | — | Arguments passed to the class method. |
+
 ## Notes
 
-- Request fields (both endpoints, HTTP `POST` with a JSON body):
-  - `class_method` (string): Method name of the underlying agent to invoke (for example `query` or `stream_query`).
-  - `input` (JSON object): Arguments passed to the class method.
 - Endpoints:
   - `/api/reasoning_engine` (`reasoningEngines/query` REST API and the Python SDK's synchronous / asynchronous query methods): Body `{"class_method": "query", "input": {"message": "What is the capital of France?"}}`; returns a JSON object such as `{"output": "The capital of France is Paris."}`.
   - `/api/stream_reasoning_engine` (`reasoningEngines/streamQuery` REST API and the SDK's streaming query methods; required for Playground): Body `{"class_method": "stream_query", "input": {"message": "Tell me a short story."}}`; returns line-delimited JSON (ndjson), each line a chunk such as `{"output": "Once"}`.

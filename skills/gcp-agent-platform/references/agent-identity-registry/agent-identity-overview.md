@@ -70,6 +70,7 @@ gcloud projects add-iam-policy-binding PROJECT_NUMBER \
 - The Agent Identity API REST reference is in `gcp-foundation`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Role scope (not in the official docs): the example grants on the whole project, and project-level grants apply to all resources in the project. The A2A delegation table in [agent-identity.md](./agent-identity.md) lists "Parent project or registry resource" for `roles/agentregistry.viewer`, so grant it on the registry resource when the agent needs only that registry.
 
 ## Related
 

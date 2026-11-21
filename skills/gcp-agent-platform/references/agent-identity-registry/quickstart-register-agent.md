@@ -69,6 +69,7 @@ Delete the registered agent: on the **Agents** tab open the **More options** men
 - The mock agent URL `https://example.com/mock-travel-agent` is a placeholder; use a disposable project and delete the mock agent when done.
 - The source only shows the Console flow; for automatic registration of agents on managed runtimes see https://docs.cloud.google.com/agent-registry/automatic-registration and for management see https://docs.cloud.google.com/agent-registry/manage-agents.
 - Source: https://docs.cloud.google.com/agent-registry/quickstart-register-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related
 

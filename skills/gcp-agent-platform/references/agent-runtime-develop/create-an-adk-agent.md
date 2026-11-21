@@ -258,11 +258,18 @@ response = await app.async_search_memory(
 print(response)
 ```
 
+## Options / Props
+
+### `AdkApp` parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `agent` | — | — | The ADK `Agent` that `AdkApp(agent=...)` wraps for local testing and deployment. |
+| `session_service_builder` | — | — | Optional function returning a session service; overrides the managed session service. |
+| `memory_service_builder` | — | — | Optional function returning a `BaseMemoryService`; overrides the default memory service. |
+
 ## Notes
 
-- `AdkApp(agent=...)`: Wraps an ADK `Agent` for local testing and deployment.
-- `session_service_builder`: Optional function returning a session service; overrides the managed session service.
-- `memory_service_builder`: Optional function returning a `BaseMemoryService`; overrides the default memory service.
 - `async_stream_query(user_id, message, session_id)`: Streams events; `session_id` is optional.
 - `async_create_session` / `async_list_sessions` / `async_get_session`: Session management; the created session is the dictionary form of an ADK session object.
 - `async_add_session_to_memory` / `async_search_memory`: Generate and search memories.

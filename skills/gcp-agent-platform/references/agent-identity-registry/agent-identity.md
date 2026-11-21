@@ -206,6 +206,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Corrected from the official docs: the `effectiveIdentity` example used `projects/PROJECT_ID`, while the same page builds agent principals as `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/...` (the `add-iam-policy-binding` examples above).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - `reasoningEngines.getIamPolicy` is `POST` in the Discovery documents (`aiplatform.v1`: `httpMethod: POST`, path `v1/{+resource}:getIamPolicy`; `aiplatform.v1beta1`: `httpMethod: POST`, path `v1beta1/{+resource}:getIamPolicy`; query parameter `options.requestedPolicyVersion` in both), method `projects.locations.reasoningEngines.getIamPolicy` (https://aiplatform.googleapis.com/$discovery/rest?version=v1 and https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1).
+- Role scope (not in the official docs): the `gcloud projects add-iam-policy-binding` examples grant on the whole project, and project-level grants apply to all resources in the project. The A2A delegation table above lists "Parent project or registry resource" for `roles/agentregistry.viewer`, so grant it on the registry resource when the agent needs only that registry.
 
 ## Related
 

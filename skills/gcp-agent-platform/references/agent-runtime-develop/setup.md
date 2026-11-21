@@ -167,6 +167,7 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/setup (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `pip install google-adk[a2a]` unquoted.
 - Adapted from the official docs: the setup client was `vertexai.Client(project="PROJECT_ID", location="LOCATION")` without `http_options`.
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related
 

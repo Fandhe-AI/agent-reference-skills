@@ -75,6 +75,7 @@ gcloud services disable agentregistry.googleapis.com \
 - Changing project: disable the API in the old project, then enable it in another one. Your data isn't migrated and you must recreate your resources in the new project. Disabling the API on a project is a destructive step; try it in a disposable project first.
 - The source also shows Console steps (Cloud Shell activation, enable and disable API pages).
 - Source: https://docs.cloud.google.com/agent-registry/setup (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related
 
