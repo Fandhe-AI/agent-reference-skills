@@ -144,7 +144,7 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, and writes the runtime name, the operation name and that bucket and folder together to a local file that only you can read (`0o600`, not overwriting an existing file). It then requests the operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), stopping if it has `error`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, writes the runtime name and that bucket and folder to a new local file that only you can read (`0o600`; `O_EXCL` stops before the delete request if the file exists or cannot be created), deletes the runtime with `client.agent_engines.delete`, which returns the operation, and adds the operation name to the file. It then requests the operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), stopping if it has `error`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
 
 ```python
 import json
@@ -161,19 +161,22 @@ STAGING_PREFIX = object_name.rpartition("/")[0] + "/"
 if STAGING_PREFIX != f"{GCS_DIR_NAME}/":
     raise ValueError("The staged files are not in this run's GCS_DIR_NAME; nothing deleted")
 
-operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
-
-# Keep the runtime, its delete operation and its staged files together
+# Record the runtime and its staged files before the delete request
 STATE_FILE = f"{GCS_DIR_NAME}-cleanup.json"
+state = {
+    "runtime": remote_agent.api_resource.name,
+    "bucket": STAGING_BUCKET,
+    "prefix": STAGING_PREFIX,
+}
 fd = os.open(STATE_FILE, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
 with os.fdopen(fd, "w") as f:
-    json.dump({
-        "runtime": remote_agent.api_resource.name,
-        "operation": operation.name,
-        "bucket": STAGING_BUCKET,
-        "prefix": STAGING_PREFIX,
-    }, f)
+    json.dump(state, f)
 print(STATE_FILE)
+
+operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
+state["operation"] = operation.name
+with open(STATE_FILE, "w") as f:
+    json.dump(state, f)
 
 credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
 session = AuthorizedSession(credentials)
@@ -201,7 +204,7 @@ for blob in storage_client.list_blobs(STAGING_BUCKET, prefix=STAGING_PREFIX):
     blob.delete()
 ```
 
-If you lose the Python session after step 1 has written its file, resume from that file instead: the code below takes the bucket and folder only from the file, checks that the operation belongs to the runtime recorded with it, and deletes the files only if that operation is done without `error`; otherwise it stops and you can run it again later (not in the official docs). Replace `STATE_FILE` with the file name that step 1 printed. Do not choose the folder by hand.
+If you lose the Python session after step 1 has written its file, resume from that file instead: the code below takes the bucket and folder only from the file. If the file has the operation name, it checks that the operation belongs to the runtime recorded with it and deletes the files only if that operation is done without `error`. If step 1 stopped before it recorded the operation name, it gets the recorded runtime (`reasoningEngines.get`, `GET v1/{+name}` in the `aiplatform.v1` Discovery document) and deletes the files only if that returns `404` (the runtime no longer exists); if the runtime still exists, it stops: move the state file aside and run step 1 again. Otherwise it stops and you can run it again later (not in the official docs). Replace `STATE_FILE` with the file name that step 1 printed. Do not choose the folder by hand.
 
 Adapted (not in the official docs): resumes the clean-up from step 1's file, with the same requests as step 1 and step 2.
 
@@ -214,20 +217,27 @@ from google.cloud import storage
 
 with open("STATE_FILE") as f:
     state = json.load(f)
-if not state["operation"].startswith(state["runtime"] + "/operations/"):
-    raise ValueError("The operation does not belong to the recorded runtime; nothing deleted")
 if not state["prefix"].endswith("/") or state["prefix"] == "/":
     raise ValueError("The recorded folder is not a folder name; nothing deleted")
 location = state["runtime"].split("/")[3]
+base_url = f"https://{location}-aiplatform.googleapis.com/v1/"
 
 credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
 session = AuthorizedSession(credentials)
-url = f"https://{location}-aiplatform.googleapis.com/v1/{state['operation']}?fields=name,done,error"
-response = session.get(url, timeout=30)
-response.raise_for_status()
-op = response.json()
-if not op.get("done") or "error" in op:
-    raise RuntimeError(f"The delete operation is not done without error, staged files kept: {op}")
+if "operation" in state:
+    if not state["operation"].startswith(state["runtime"] + "/operations/"):
+        raise ValueError("The operation does not belong to the recorded runtime; nothing deleted")
+    response = session.get(f"{base_url}{state['operation']}?fields=name,done,error", timeout=30)
+    response.raise_for_status()
+    op = response.json()
+    if not op.get("done") or "error" in op:
+        raise RuntimeError(f"The delete operation is not done without error, staged files kept: {op}")
+else:
+    # Step 1 stopped before it recorded the operation: the runtime must be gone
+    response = session.get(f"{base_url}{state['runtime']}?fields=name", timeout=30)
+    if response.status_code != 404:
+        response.raise_for_status()
+        raise RuntimeError("The runtime still exists; staged files kept")
 
 storage_client = storage.Client(project="PROJECT_ID")
 for blob in storage_client.list_blobs(state["bucket"], prefix=state["prefix"]):
