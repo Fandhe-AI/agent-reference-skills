@@ -40,6 +40,8 @@ gcloud services enable cloudresourcemanager.googleapis.com \
 
 ### Disable the Agent Registry API
 
+Not in the official docs: run this only on a test project or a project you are retiring; on a management project in use, it stops registration and search for the clients that use it. When moving to another project, set up the new project and switch clients first (Notes).
+
 ```bash
 gcloud services disable agentregistry.googleapis.com \
     --project=PROJECT_ID
