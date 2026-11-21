@@ -149,7 +149,11 @@ curl -q --fail-with-body -N -X POST \
 
 Enable `StreamingMode.SSE` on `RunConfig`, pass `force_new_version=True` to `A2aAgentExecutor`, and attach an `after_event` `ExecuteInterceptor` that drops ADK's final non-partial aggregated `TaskArtifactUpdateEvent` snapshot after `partial=True` token chunks have streamed, which prevents duplicate text at the end of a turn.
 
+Adapted (not in the official docs): the set of streamed artifact IDs is created for each request and discarded when the request ends, also after an exception or a cancellation, instead of living in the executor's closure for every request. A `contextvars.ContextVar` holds it, and a subclass of `A2aAgentExecutor` sets a fresh set in `execute()` and resets it in `finally`. In `google-adk` 2.15.0, `A2aAgentExecutor.execute()` with `force_new_version=True` awaits the new implementation's `execute()`, which calls the `after_event` interceptors in the same task (`google/adk/a2a/executor/a2a_agent_executor.py`, `a2a_agent_executor_impl.py`).
+
 ```python
+import contextvars
+
 from a2a.types import TaskArtifactUpdateEvent
 from google.adk.a2a.converters.request_converter import (
     convert_a2a_request_to_agent_run_request,
@@ -163,9 +167,22 @@ from google.adk.a2a.utils.agent_to_a2a import to_a2a
 from google.adk.agents import LlmAgent
 from google.adk.agents.run_config import RunConfig, StreamingMode
 
-def create_streaming_executor(runner):
-  streamed_ids: set[str] = set()
+_streamed_ids: contextvars.ContextVar[set[str]] = contextvars.ContextVar(
+    "streamed_ids"
+)
 
+
+class StreamingA2aAgentExecutor(A2aAgentExecutor):
+
+  async def execute(self, context, event_queue):
+    token = _streamed_ids.set(set())
+    try:
+      await super().execute(context, event_queue)
+    finally:
+      _streamed_ids.reset(token)
+
+
+def create_streaming_executor(runner):
   def request_converter(req, part_converter):
     run_req = convert_a2a_request_to_agent_run_request(req, part_converter)
     run_req.run_config = run_req.run_config or RunConfig()
@@ -173,7 +190,8 @@ def create_streaming_executor(runner):
     return run_req
 
   async def dedupe_final_snapshot(ctx, a2a_event, adk_event):
-    if isinstance(a2a_event, TaskArtifactUpdateEvent):
+    streamed_ids = _streamed_ids.get(None)
+    if streamed_ids is not None and isinstance(a2a_event, TaskArtifactUpdateEvent):
       aid = a2a_event.artifact.artifact_id
       if adk_event.partial:
         streamed_ids.add(aid)
@@ -182,7 +200,7 @@ def create_streaming_executor(runner):
         return None
     return a2a_event
 
-  return A2aAgentExecutor(
+  return StreamingA2aAgentExecutor(
       runner=runner,
       force_new_version=True,
       config=A2aAgentExecutorConfig(
@@ -236,6 +254,7 @@ app = to_a2a(
 - Adapted from the official docs: the source's `childAgents` example PATCHes a list with only the new agent with `updateMask=childAgents`. AIP-144 says a standard Update method can "only ... update the entire list" of a repeated field, so the user "must read the resource, make modifications to the repeated field value as needed, and send it back"; whether the `ces` API follows AIP-144 is not stated in the CX Agent Studio docs. The page reads the parent agent (`projects.locations.apps.agents.get`), builds the full list with `jq`, requires a non-empty `etag` (Discovery `Agent.etag`), and PATCHes only if the read and the `jq` step succeeded. Field names and paths are from the `ces` v1 Discovery document (`Agent.childAgents`, `Agent.etag`, `projects.locations.apps.agents.get` / `patch`). Checked with jq 1.7.1 and stub `gcloud` / `curl` commands in bash: a parent with an `etag` produced the full list and a PATCH; a parent without an `etag`, or with `"etag": ""`, made `jq` exit non-zero and no PATCH was sent; a failed GET sent no PATCH. With an existing `parent-agent.json` and `child-agents.json` in the current directory, both files were unchanged after a successful run and after a failed one, and the temporary directory was removed in both cases (bash 3.2 and zsh 5.9).
 - Source: https://google.aip.dev/144 (Repeated fields, Update strategies; retrieved 2026-11-22 JST)
 - Source: https://google.aip.dev/161 (repeated fields in field masks; retrieved 2026-11-22 JST)
+- Adapted from the official docs: the source's `create_streaming_executor` keeps `streamed_ids` in the executor's closure, so an ID added by a partial event stays if the request ends with an error or a cancellation before the final snapshot, and the set is shared by every request that the executor handles. The page keeps the set in a `contextvars.ContextVar` that a subclass `StreamingA2aAgentExecutor` sets for each `execute()` call and resets in `finally`. Checked with Python 3 and stub `a2a` / `google.adk` modules whose `execute()` calls the interceptor in the same task: after a normal run, an exception and a cancellation, `_streamed_ids.get(None)` is `None` again, and two concurrent requests each saw only their own IDs. That `google-adk` itself runs the interceptors in the request's task was read from the 2.15.0 source, not run.
 - This is Google's ADK and CX Agent Studio; it is unrelated to Claude Code or the Claude Agent SDK.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

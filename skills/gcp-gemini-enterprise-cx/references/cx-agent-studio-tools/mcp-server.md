@@ -51,15 +51,14 @@ curl --fail-with-body -X POST "https://ces.googleapis.com/TOOLSET_ENDPOINT" \
 
 ### Model Armor: set the API endpoint
 
-```bash
-gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
-```
+The source sets the Model Armor endpoint with `gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"`. Not in the official docs: that writes the override to your active gcloud configuration, so it stays for later Model Armor commands and replaces an override you had set. The Model Armor commands below instead set it only for that command with the environment variable `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR`. `gcloud topic startup` says "each gcloud property has a corresponding environment variable. They take the form: CLOUDSDK_SECTION_PROPERTY."; with gcloud 593.0.0 and an empty configuration directory, `gcloud config get api_endpoint_overrides/modelarmor` printed the URL from that variable and `(unset)` without it, and the configuration file was not changed.
 
 ### Model Armor: protect MCP tool calls and responses with a floor setting
 
-Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; it is left out here, so this step turns on inspection and blocking and does not change the logging setting. Turning logging on and off are the separate steps below. The GA help does not say what happens to a field whose flag is left out; in gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), `google_mcp_server_floor_setting.enable_cloud_logging` is added to the update mask only when `--[no-]enable-google-mcp-server-cloud-logging` is given, and `--add-integrated-services` without that flag adds only the enforcement fields.
+Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; it is left out here, so this step turns on inspection and blocking and does not change the logging setting. The command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`. Turning logging on and off are the separate steps below. The GA help does not say what happens to a field whose flag is left out; in gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), `google_mcp_server_floor_setting.enable_cloud_logging` is added to the update mask only when `--[no-]enable-google-mcp-server-cloud-logging` is given, and `--add-integrated-services` without that flag adds only the enforcement fields.
 
 ```bash
+CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR="https://modelarmor.LOCATION.rep.googleapis.com/" \
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
@@ -73,9 +72,10 @@ gcloud model-armor floorsettings update \
 
 Not in the official docs: turn on Cloud Logging only after you have reviewed what is stored and who can read it; with logging enabled, Model Armor logs the entire payload (see Notes).
 
-Adapted (not in the official docs): the `--enable-google-mcp-server-cloud-logging` flag of the source's command, run as its own update. In gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), this flag adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask, so the other floor-setting fields are not changed.
+Adapted (not in the official docs): the `--enable-google-mcp-server-cloud-logging` flag of the source's command, run as its own update. In gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), this flag adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask, so the other floor-setting fields are not changed. The command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`.
 
 ```bash
+CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR="https://modelarmor.LOCATION.rep.googleapis.com/" \
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-google-mcp-server-cloud-logging
@@ -83,9 +83,10 @@ gcloud model-armor floorsettings update \
 
 ### Model Armor: stop logging MCP sanitization results
 
-Adapted (not in the official docs): the disabling form of the same flag, run as its own update (GA `gcloud model-armor floorsettings update` help, gcloud 593.0.0: "Use --enable-google-mcp-server-cloud-logging to enable and --no-enable-google-mcp-server-cloud-logging to disable."). Like the enabling form, it adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask.
+Adapted (not in the official docs): the disabling form of the same flag, run as its own update (GA `gcloud model-armor floorsettings update` help, gcloud 593.0.0: "Use --enable-google-mcp-server-cloud-logging to enable and --no-enable-google-mcp-server-cloud-logging to disable."). Like the enabling form, it adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask. The command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`.
 
 ```bash
+CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR="https://modelarmor.LOCATION.rep.googleapis.com/" \
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --no-enable-google-mcp-server-cloud-logging
@@ -93,7 +94,10 @@ gcloud model-armor floorsettings update \
 
 ### Model Armor: stop scanning MCP traffic
 
+Adapted (not in the official docs): the command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`.
+
 ```bash
+CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR="https://modelarmor.LOCATION.rep.googleapis.com/" \
 gcloud model-armor floorsettings update \
   --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
   --remove-integrated-services=GOOGLE_MCP_SERVER
@@ -111,6 +115,7 @@ gcloud model-armor floorsettings update \
 - Limitations: large agent configurations may exceed the context window of some coding models when retrieving full agent definitions; fetch specific sub-components (for example one tool) and restart the agent session periodically. Direct mutation (API calls) is generally faster for small changes; for massive refactors use the Export, Local Edit, Import workflow.
 - The MCP server can change and delete CX Agent Studio resources (for example agents, tools and instructions) on behalf of the connected AI application. Use a dedicated identity, and try it in a disposable project first.
 - Adapted from the official docs: the source enables MCP inspection and Cloud Logging in one `gcloud model-armor floorsettings update` command (`--enable-google-mcp-server-cloud-logging`); the page enables inspection and blocking without any logging flag (the existing logging setting is not changed), and turns logging on and off in separate updates with `--enable-google-mcp-server-cloud-logging` and `--no-enable-google-mcp-server-cloud-logging`.
+- Adapted from the official docs: the source sets the endpoint with `gcloud config set api_endpoint_overrides/modelarmor ...`, which persists in the active configuration; the page passes it per command as `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR=...` (`gcloud topic startup`: "CLOUDSDK_SECTION_PROPERTY"), checked with gcloud 593.0.0 `gcloud config get`.
 - Model Armor: when Model Armor is enabled with logging enabled, it logs the entire payload, which might expose sensitive information in your logs. Model Armor is available in certain regions; using an MCP server in a jurisdiction Model Armor doesn't support can change routing and might break data residency compliance for in-use and in-transit data.
 - Don't enable the prompt injection and jailbreak filter unless your MCP traffic carries natural language data. If the agent and the MCP server are in different projects you can create floor settings in both projects; Model Armor is then invoked twice.
 - Floor settings and general Model Armor configuration can affect more than MCP: because Model Armor integrates with services like Vertex AI, any change to floor settings can affect traffic scanning and safety behaviors across all integrated services. Floor setting changes apply to the whole project.
@@ -118,6 +123,7 @@ gcloud model-armor floorsettings update \
 - Enabling the Model Armor API requires `serviceusage.services.enable` (Service Usage Admin, `roles/serviceusage.serviceUsageAdmin`, or Owner). The source also shows Console and Cloud Shell steps, and IAM allow/deny policies that can restrict MCP use by principal, tool properties such as the read-only attribute, service or tool name, and OAuth client ID.
 - Distinct from MCP tools (on `open-api.md`): this page is the server coding assistants use to edit CX Agent Studio resources; MCP tools are how an agent calls an external MCP server. It is also not an Anthropic or OpenAI MCP host configuration.
 - Adapted from the official docs: `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The source's unquoted URL `https://ces.googleapis.com/TOOLSET_ENDPOINT` is double-quoted.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup (property environment variables; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
