@@ -66,11 +66,11 @@ Not in the official docs: `dataStores.create` returns a long-running operation. 
 - Sync from Google Groups (Preview)
 - Import people data from a custom source (Preview)
 - Enable Gemini Notebook Enterprise as a search source (Preview)
-- Connect to data from AlloyDB for PostgreSQL (Preview)
+- Connect to data from AlloyDB for PostgreSQL (Preview) (see Notes: Source inconsistency, AlloyDB for PostgreSQL)
 - Connect to data from BigQuery using federated query (Preview)
 - Connect to data from Spanner using federated query (Preview)
 - Connect to data from Cloud SQL using federated query (Preview)
-- Connect to data from AlloyDB for PostgreSQL using federated query (Preview)
+- Connect to data from AlloyDB for PostgreSQL using federated query (Preview) (see Notes: Source inconsistency, AlloyDB for PostgreSQL)
 - Use Knowledge Catalog with federated query connectors (Preview)
 
 ## Options / Props
