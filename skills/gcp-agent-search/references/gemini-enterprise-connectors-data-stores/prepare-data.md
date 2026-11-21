@@ -94,7 +94,7 @@ Adapted (not in the official docs): the `content.uri` of `doc-2` and `doc-3` is 
 
 ### Structured data: example NDJSON file (Cloud Storage)
 
-Each line represents a document made up of a set of fields. To import this file with `dataSchema` `custom`, set `AUTO_GENERATE_IDS` to `true` (IDs are then "generated based on the hash of the payload", so the numeric `id` is not the document ID), or give each record a string ID field for `idField` (default `_id`); `ImportDocumentsRequest.idField` (`discoveryengine.v1`) says "The JSON field or the table column must be of string type".
+Each line represents a document made up of a set of fields. To import this file with `dataSchema` `custom`, give each record a string ID field for `idField` (default `_id`), or set `AUTO_GENERATE_IDS` to `true` (IDs are then "generated based on the hash of the payload", so the numeric `id` is not the document ID). Not in the official docs: use `AUTO_GENERATE_IDS` `true` only for a one-time import; the payload hash "may not be consistent during multiple imports", so if you update records and import them again with `INCREMENTAL`, an updated record can get a new ID while the earlier copy stays, and records you will re-import need a persistent string ID field for `idField` (see the document ID paragraph before the import command on connect-cloud-storage.md); `ImportDocumentsRequest.idField` (`discoveryengine.v1`) says "The JSON field or the table column must be of string type".
 
 ```text
 {"id": 10001, "title": "Hotel 1", "location": {"address": "1600 Amphitheatre Parkway, Mountain View, CA 94043"}, "available_date": "2024-02-10", "non_smoking": true, "rating": 3.7, "room_types": ["Deluxe", "Single", "Suite"]}
