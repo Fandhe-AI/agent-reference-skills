@@ -74,6 +74,27 @@ Configure annotations in your MCP tool definitions before they are imported as a
 - `X-Serverless-Authorization`: Google-signed ID token that authenticates the Gemini Enterprise service agent; sent only for a default Cloud Run URL ending in `.run.app` (not for custom domains).
 - `Authorization`: Preserves the user's OAuth token intact.
 
+### Create the data store in your app (Console)
+
+Create the data store from the app that uses it: "You can't link a standalone Custom MCP server data store to a Gemini Enterprise app. Create the data store directly within your app under **Connected Data Stores**." (Limitations in the source). The source's steps:
+
+1. In the Google Cloud console, go to the **Gemini Enterprise** page.
+2. In the navigation menu, click **Apps**, and then select the app that requires custom MCP data store connectivity.
+3. Click **Connected Data Stores**.
+4. Click **New data store**.
+5. On the **Select a data source** page, enter *Custom MCP Server* into the **Search sources** field. The **Custom MCP Server** card displays.
+6. Click **Add MCP server**. The **MCP Server Configuration** page displays.
+7. Optional: select **Route egress through Agent Gateway** and enter the **Engine resource name** (see the configuration fields below and the engines list command above).
+8. In the **Authentication settings** section, select an option and fill in its fields (see OAuth 2.0 fields under Options / Props).
+9. Optional: In the **Advanced options** section, fill in **MCP Server Description**.
+10. Click **Continue**.
+11. In the **Configure your data connector** section, select the **Location of your data connector** from the **Multi-region** field list.
+12. In the **Your data connector name** field, enter a name for your data store.
+13. Optional: fill in **Tag** and **Sensitive data protection policy**.
+14. Click **Create**. Gemini Enterprise creates your data store and displays your data stores on the **Connected Data Stores** page.
+
+Then click your data store in the **Connected Data Stores** list and wait until its state changes from `Creating` to `Active`. "By default, no tools or actions from your custom MCP servers are enabled. You must enable the tools or actions." (the source).
+
 ### Other configuration fields
 
 - **Route egress through Agent Gateway**: Optional. For private network hosting in a VPC network or static IP egress. Routes only tool calls to your MCP server; AI model processing and document search traffic doesn't pass through the gateway. Unselected means a direct connection over the public internet.
@@ -132,6 +153,7 @@ Configure annotations in your MCP tool definitions before they are imported as a
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the source defines `PROJECT_NUMBER` as "Your Google Cloud project number." in the engine resource name and "the number of your Google Cloud project." in the list call, and for the service agent says "Replace `PROJECT_NUMBER` with the project number of the Google Cloud project that hosts your Gemini Enterprise app."; the table uses that last wording for all three. The source writes the content policy format as `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID` without defining those names; they are renamed `POLICY_PROJECT_ID` and `POLICY_LOCATION` because on this page `PROJECT_ID` is the quota project of the list call and `LOCATION` the app's location.
 - Adapted from the official docs: the source lists the engines with `curl -s ... | jq -r '.engines[]? | ...'`. On an HTTP error such as 403, `.engines[]?` yields nothing for the error body and `-s` hides curl's message, so nothing is printed. The command here formats the list only on success and otherwise prints the API error body to standard error and exits non-zero.
+- Adapted from the official docs: the console procedure keeps the source's steps 1-6, 10-12 and 15 as written (with the step-15 note) and shortens steps 7-9, 13 and 14 to the field names, whose details are in this page's configuration and OAuth 2.0 field lists; the source numbers the last step 15 because it lists Tag and the content policy as two steps (13 and 14).
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

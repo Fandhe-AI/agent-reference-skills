@@ -105,7 +105,7 @@ Each line represents a document made up of a set of fields. To import this file 
 ### Limits, formats and public sample data
 
 - Unstructured data: search over documents in TXT, PDF, HTML, DOCX, PPTX, XLSX and XLSM formats; you can import up to 100,000 files at a time (file size limits per type are in the table below). Sources: Cloud Storage, BigQuery, Google Drive.
-- Structured data sources: BigQuery, Cloud Storage, local JSON data. Structured data in Cloud Storage must be JSON Lines or NDJSON; each file must be less than 2 GB and each row less than 1 MB; you can import up to 1,000 files in a single import request.
+- Structured data sources: BigQuery, Cloud Storage, local JSON data. Structured data in Cloud Storage must be JSON Lines or NDJSON; each file must be less than 2 GB and each row less than 1 MB; you can import up to 1,000 files in a single import request. Not in the official docs: this applies to JSON imports (`dataSchema` `document` or `custom`); `GcsSource.dataSchema` (`discoveryengine.v1`) also has `csv`, "A CSV file with header conforming to the defined Schema of the data store. Each entry after the header is imported as a Document. This can only be used by the GENERIC Data Store vertical." (see `DATA_SCHEMA` on connect-cloud-storage.md).
 - Public Cloud Storage folders with PDFs for testing: `gs://cloud-samples-data/gen-app-builder/search/alphabet-investor-pdfs`, `gs://cloud-samples-data/gen-app-builder/search/CUAD_v1`, `gs://cloud-samples-data/gen-app-builder/search/kaiser-health-surveys`, `gs://cloud-samples-data/gen-app-builder/search/stanford-cs-224`.
 - Public Cloud Storage folders with NDJSON structured data: `gs://cloud-samples-data/gen-app-builder/search/kaggle_movies`, `gs://cloud-samples-data/gen-app-builder/search/austin_311`.
 
@@ -132,6 +132,7 @@ Each line represents a document made up of a set of fields. To import this file 
 - The source twin writes the JSON Lines examples as indented blocks; they are tagged `text` here because a JSON Lines file with several lines or placeholders is not one valid JSON document.
 - Corrected from the official docs: the source's `doc-2` line (title `test_doc_2`) has `"uri":"gs://test-bucket-12345678/test_doc_3.pdf"` and its `doc-3` line (title `test_doc_3`) has `"uri":"gs://test-bucket-12345678/test_doc_4.pdf"`.
 - Corrected from the official docs: the source's sentence that `structData` needs no escaping of quotation marks within quotation marks is kept as a quote; it applies to the extra escaping of the whole object as a JSON string in `jsonData`, not to quotation marks inside string values, which JSON (RFC 8259) always requires to be escaped.
+- Not in the official docs: the source requires JSON Lines or NDJSON for structured data in Cloud Storage, while connect-cloud-storage and `GcsSource.dataSchema` also allow a CSV file with a header (`csv`); the sentence is kept and limited to JSON imports.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
