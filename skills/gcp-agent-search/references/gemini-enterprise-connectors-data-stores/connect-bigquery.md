@@ -65,6 +65,7 @@ Click **Create**.
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
 - Not in the official docs: the two sentences on role scope in "Before you begin" (Job User at project level; Data Viewer / Data Editor also grantable on a dataset) quote the lowest-level resources from https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery (as recorded in the gcp-bigquery skill's IAM pages); the official connector page grants all roles at project level and does not discuss dataset-level grants.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 

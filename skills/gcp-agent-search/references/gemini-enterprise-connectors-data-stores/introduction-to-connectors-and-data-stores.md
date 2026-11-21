@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduc
 
 # Introduction to Connectors and Data Stores, and third-party data sources
 
-Connectors get data from Google and third-party data sources into Gemini Enterprise (formerly Agentspace), storing it in dedicated data stores. This page covers the core concepts (entity data stores, federation versus ingestion, schemas, regions, data syncs), the sync types and schedules, the checklists for Google and third-party data sources, and the list of supported third-party connectors by launch stage with the value used in the `discoveryengine.managed.allowedDataSources` organization policy. When you connect a third-party data source, Gemini Enterprise creates a data store and associates entity data stores with it for each specified entity; entity types are specific to the data source (for example Jira Cloud entities include issues, attachments, comments and worklogs).
+Connectors get data from Google and third-party data sources into Gemini Enterprise (formerly Agentspace), storing it in dedicated data stores. This page covers the core concepts (entity data stores, federation versus ingestion, schemas, regions, data syncs), the sync types and schedules, the checklists for Google and third-party data sources, and the official list of connectors by launch stage (third-party sources and some Google data sources) with the value used in the `discoveryengine.managed.allowedDataSources` organization policy. When you connect a third-party data source, Gemini Enterprise creates a data store and associates entity data stores with it for each specified entity; entity types are specific to the data source (for example Jira Cloud entities include issues, attachments, comments and worklogs).
 
 ## Signature / Usage
 
@@ -14,7 +14,7 @@ Snippet taken from https://docs.cloud.google.com/gemini/enterprise/docs/connecto
 
 The data store this example creates sets no `aclEnabled`, so it does not enforce source-bucket or per-document access. For Cloud Storage the source warns: "When you import data from Cloud Storage into a Gemini Enterprise data store, Cloud Storage permissions aren't imported with the data. After import, any user with sufficient Gemini Enterprise permissions can view the data, even if they don't have permission to view the data in Cloud Storage." The setting cannot be added later: `DataStore.aclEnabled` in the `discoveryengine.v1` Discovery document is "Immutable. Whether data in the DataStore has ACL information. If set to `true`, the source data must have ACL." Not in the official docs: for per-document access, create the data store with `aclEnabled` set to `true` and import `acl_info` metadata instead, as described in the access-control paragraph of [connect-cloud-storage.md](./connect-cloud-storage.md) and on the official Data source access control page (https://docs.cloud.google.com/gemini/enterprise/docs/identity; the skill's page on this is added in a later part).
 
-This `dataStores.create` body is for unstructured documents with content: `"contentConfig": "CONTENT_REQUIRED"` is "Only contains documents with Document.content." (`DataStore.contentConfig` in the `discoveryengine.v1` Discovery document). Not in the official docs: for structured data without content files (for example a `custom` or `csv` import such as the hotel NDJSON on prepare-data.md of this category), create the data store without `contentConfig`, as the `dataStores.create` example on the provide-schema page does (its source body has only `displayName` and `industryVertical`; in this skill `references/data-stores-ingestion/provide-schema.md`). Discovery says "If this field is unset, the server behavior defaults to ContentConfig.NO_CONTENT.", and `NO_CONTENT` is "Only contains documents without any Document.content.". The field is "Immutable.", so choose it when you create the data store.
+This `dataStores.create` body is for unstructured documents with content: `"contentConfig": "CONTENT_REQUIRED"` is "Only contains documents with Document.content." (`DataStore.contentConfig` in the `discoveryengine.v1` Discovery document). Not in the official docs: for structured data without content files (for example a `custom` or `csv` import such as the hotel NDJSON on prepare-data.md of this category, or a `document` import whose lines have no `content`, as described for `DATA_SCHEMA` on connect-cloud-storage.md), create the data store without `contentConfig`, as the `dataStores.create` example on the provide-schema page does (its source body has only `displayName` and `industryVertical`; in this skill `references/data-stores-ingestion/provide-schema.md`). Discovery says "If this field is unset, the server behavior defaults to ContentConfig.NO_CONTENT.", and `NO_CONTENT` is "Only contains documents without any Document.content.". The field is "Immutable.", so choose it when you create the data store.
 
 Run the command by itself and type `DATA_STORE_DISPLAY_NAME` on one line at the prompt; `jq` (required) encodes it as a JSON string, and nothing is sent if the input ends first or the line is empty. A line that follows the command in the same paste or script is read as the value.
 
@@ -109,7 +109,9 @@ To connect data sources that are in private preview, contact your Google account
 | 50 | 4.3M | 12.9M | 21.5M | 30.1M |
 | 100 | 8.6M | 25.8M | 43M | 60.2M |
 
-### Third-party connectors: generally available
+### Connectors by launch stage: generally available
+
+These tables are the "Sources by launch stage" lists of the official Connect a third-party data source page, with each source's value for `allowedDataSources`; rows are kept as written. Besides third-party sources they include Google data sources (Google Calendar, Google Drive and Google Mail as generally available; Google Chat, Compute Engine and Google Stitch in public preview), which the official Connect a Google data source page lists as Google data sources (see create-data-store.md in this category). For those, the checklist for Google data sources applies, not the checklist for third-party data sources.
 
 | Data source | Value for `allowedDataSources` |
 |---|---|
@@ -181,7 +183,9 @@ To connect data sources that are in private preview, contact your Google account
 | Stripe | `stripe` |
 | Tavily | `tavily` |
 
-### Third-party connectors: public preview
+### Connectors by launch stage: public preview
+
+See the generally available table above for the scope of these tables; the Google data sources in this table are Google Chat, Compute Engine and Google Stitch.
 
 | Data source | Value for `allowedDataSources` |
 |---|---|
@@ -286,8 +290,13 @@ To connect data sources that are in private preview, contact your Google account
 - Not in the official docs: the paragraph that limits the `dataStores.create` example to unstructured documents with content and points structured data to a data store without `contentConfig` (default `NO_CONTENT`) is added here; the `contentConfig` description and enum values are from the `discoveryengine.v1` Discovery document, and the body without `contentConfig` is from https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema.
 - Not in the official docs: the step after the `dataStores.create` example (poll the returned operation until `"done": true` without `error`) is added here, as on connect-cloud-storage.md.
 - Not in the official docs: the access warning before the create example (no `aclEnabled`, so no per-document access; `aclEnabled` is immutable) is added here because the example is copied from connect-cloud-storage.md without its caution; the caution is quoted from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage and the `aclEnabled` description from the `discoveryengine.v1` Discovery document.
+- Source inconsistency (connector tables): the official Connect a third-party data source page lists Google Calendar, Google Drive, Google Mail, Google Chat, Compute Engine and Google Stitch in its launch-stage tables, while the official Connect a Google data source page lists them as Google data sources; the table headings here say "Connectors by launch stage" (the source: "Sources by launch stage") and the paragraph before the first table states this scope.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/introduction-to-connectors-and-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-third-party-data-source (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/create-data-store (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-cloud-storage (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/provide-schema (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
 

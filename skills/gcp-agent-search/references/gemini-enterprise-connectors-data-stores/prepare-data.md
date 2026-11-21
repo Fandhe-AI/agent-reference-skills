@@ -122,7 +122,7 @@ Each line represents a document made up of a set of fields. To import this file 
 ## Notes
 
 - Non-searchable PDFs (scanned PDFs or text inside images): turn on the layout parser during data store creation. Searchable PDFs with mostly machine-readable text and many tables: consider OCR processing with the option for machine-readable text enabled. For RAG, turn on document chunking when you create the data store.
-- Cloud Storage import is recursive and can be done through the console, the `ImportDocuments` method, or streaming ingestion through CRUD methods (`DocumentService`, `documents` REST resource). Documents without metadata go directly into a bucket; the document ID is an example of metadata. With `structData` you don't need to escape quotation marks that appear within quotation marks.
+- Cloud Storage import is recursive and can be done through the console, the `ImportDocuments` method, or streaming ingestion through CRUD methods (`DocumentService`, `documents` REST resource). Documents without metadata go directly into a bucket; the document ID is an example of metadata. The source says: "With `structData` you don't need to escape quotation marks that appear within quotation marks." Not in the official docs: this refers to the quotation marks of the metadata object itself, which `jsonData` holds as one JSON string (so each of its quotes is written `\"`), while `structData` holds it as a JSON object; a quotation mark inside a string value of `structData` still has to be escaped as `\"` like in any JSON string.
 - Google Drive: syncing is supported for search; Google Identity must be set up as the identity provider in Gemini Enterprise.
 - Structured BigQuery import: the schema is auto-detected; after import Google recommends editing it to map key properties such as titles. With the API you can provide your own schema as a JSON object. Importing with metadata ("enhanced structured data") needs an `id` field and a `jsonData` field; without metadata the `id` is generated.
 - You can't import from BigQuery tables that have external data sources. Columns with flexible column names aren't imported.
@@ -131,6 +131,7 @@ Each line represents a document made up of a set of fields. To import this file 
 - Blended search limitations (several data stores connected to one app): see "About connecting multiple data stores".
 - The source twin writes the JSON Lines examples as indented blocks; they are tagged `text` here because a JSON Lines file with several lines or placeholders is not one valid JSON document.
 - Corrected from the official docs: the source's `doc-2` line (title `test_doc_2`) has `"uri":"gs://test-bucket-12345678/test_doc_3.pdf"` and its `doc-3` line (title `test_doc_3`) has `"uri":"gs://test-bucket-12345678/test_doc_4.pdf"`.
+- Corrected from the official docs: the source's sentence that `structData` needs no escaping of quotation marks within quotation marks is kept as a quote; it applies to the extra escaping of the whole object as a JSON string in `jsonData`, not to quotation marks inside string values, which JSON (RFC 8259) always requires to be escaped.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
