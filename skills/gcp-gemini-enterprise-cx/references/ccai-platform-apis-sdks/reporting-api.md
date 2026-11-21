@@ -8,7 +8,7 @@ CCAI Platform provides a set of APIs that can be used to gather reporting data. 
 
 ## Signature / Usage
 
-Reporting data comes from the Manager API and the Apps API; both use the basic authentication shown here.
+Snippet taken from https://docs.cloud.google.com/contact-center/ccai-platform/docs/chat-platform-api-guide: the request below fetches a single chat and only shows the request and authentication form. The reporting data itself comes from the endpoints under Available endpoints, in the Manager API and the Apps API, which use the same basic authentication ("Requests use basic authentication."): see https://docs.cloud.google.com/contact-center/ccai-platform/docs/reporting-api, https://docs.cloud.google.com/contact-center/ccai-platform/docs/manager-api and https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api.
 
 Adapted (not in the official docs): the `{chat_id}` placeholder was replaced with `CHAT_ID`; replace it with the real chat ID. curl itself expands `{...}` in a URL as a glob set, whether or not the shell quotes the URL, so `{chat_id}` would be sent as the literal text `chat_id`; to send braces literally, curl needs `--globoff` (`-g`). The URL is in double quotes, so the host and ID you substitute stay one argument. The `-u` value is only the user name `YOUR_SUBDOMAIN`; curl then prompts for the password (the API token), so the token is not stored in the shell history (the source passes `-u "YOUR_SUBDOMAIN:YOUR_API_TOKEN"`; `man curl`: "If you simply specify the user name, curl prompts for a password."). `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
