@@ -160,7 +160,7 @@ def update_customer_loyalty_points(points_to_add: int) -> Dict[str, Any]:
 
 ### External network requests
 
-Adapted (not in the official docs): the official sample passes `json=request_body, headers=headers` to a GET call, but `request_body` and `headers` are never defined in the sample (a `NameError` that the bare `except` would hide and report as `None`); the undefined arguments were removed from the GET call (the commented-out POST example is kept as in the source).
+Adapted (not in the official docs): the official sample passes `json=request_body, headers=headers` to a GET call, but `request_body` and `headers` are never defined in the sample (a `NameError` that the bare `except` would hide and report as `None`); the undefined arguments were removed from the GET call (the commented-out POST example is kept as in the source). The source's `try` / bare `except: return None` is also removed, so errors are raised instead of being returned as `None`: a bare `except` also catches `NameError` (for example a missing `ces_requests`), `KeyboardInterrupt` and `SystemExit`, and the official docs do not name the exceptions that `ces_requests` raises. The docstring's "or None if an error occurs" is changed to match.
 
 ```python
 from typing import Optional
@@ -174,35 +174,34 @@ def get_random_fact() -> Optional[str]:
   Fetches a random fact from a public API.
 
   Returns:
-      A string containing the fact on success, or None if an error occurs.
+      A string containing the fact, or None if the response has no text field.
+      Errors from the request are raised, not hidden.
   """
   # The 'ces_requests' library is inspired by 'requests', a  standard and powerful way in Python
   # to make HTTP network calls to any external API, just like you would with `curl` or a web browser.
   url = "https://uselessfacts.jsph.pl/api/v2/facts/random"
 
-  try:
-      # This example calls a public API that is completely open and requires no authentication
-      # (like an API key). Many other APIs for services like weather or e-commerce require you
-      # to send credentials, often as an API key in the request headers or parameters.
-      res = ces_requests.get(url=url)
+  # This example calls a public API that is completely open and requires no authentication
+  # (like an API key). Many other APIs for services like weather or e-commerce require you
+  # to send credentials, often as an API key in the request headers or parameters.
+  res = ces_requests.get(url=url)
 
-      # Example POST request
-      #res = ces_requests.post(url=url, json=request_body, headers=headers)
+  # Example POST request
+  #res = ces_requests.post(url=url, json=request_body, headers=headers)
 
-      # This is a standard practice with 'ces_requests' to check if the call was successful. It will
-      # raise an error for statuses like 404 or 500.
-      res.raise_for_status()
+  # This is a standard practice with 'ces_requests' to check if the call was successful. It will
+  # raise an error for statuses like 404 or 500.
+  res.raise_for_status()
 
-      fact_data = res.json()
-      return fact_data.get("text")
-
-  except:
-      return None
+  fact_data = res.json()
+  return fact_data.get("text")
 ```
 
 ## Notes
 
 - Corrected from the official docs: the original call was `res = ces_requests.get(url=url, json=request_body, headers=headers)` followed by a commented-out `ces_requests.post(url=url, json=request_body, headers=headers)` example; `request_body` and `headers` are not defined anywhere in the sample, so the GET call now passes only `url=url`. The commented-out POST line is kept as in the source; define `request_body` and `headers` before using it.
+- Adapted from the official docs: the network sample's `try:` / `except: return None` is removed and the docstring says that errors are raised. The Python language reference says an expression-less `except` clause "matches any exception", and the official docs do not list the exception types of `ces_requests`, so no narrower `except` can be backed. How CX Agent Studio reports an exception raised by a Python tool is not stated in the official docs.
+- Source: https://docs.python.org/3/reference/compound_stmts.html#except-clause (expression-less `except`; retrieved 2026-11-22 JST)
 - Adapted from the official docs: the last-user-input sample iterates `for part in context.user_content.parts` without checking that `user_content` and its parts are set. In ADK, `user_content` is `types.Content | None` (`google-adk` 2.15.0 `readonly_context.py`) and `Content.parts` is optional (`google-genai` 3.6.1 `types.py`); this is an analogy not confirmed for the CX Agent Studio runtime, so the guard is defensive. The page returns `None` first in that case, as the docstring promises when no user message is found.
 - Source inconsistency: the attribute list describes `user_content` as "A dictionary containing the most recent message from the user, including the text and role", while the sample reads it with attribute access (`context.user_content.parts`, `context.user_content.role`); the attribute list is kept as written, and the sample reads the fields through a nested `field()` that accepts either form (dictionary keys or attributes). Which type the CX Agent Studio runtime passes is not stated in the official docs. Checked with Python 3 and a stub `context`: a `dict` (`{"role": "user", "parts": [{"text": "hi"}]}`), an object with the same attributes, `None`, and an empty `parts` list return `"hi"`, `"hi"`, `None` and `None`; parts `[audio, text]` (a first part without `text`, as a `dict` and as an object) return the text of the second part, and a `role` other than `user` returns `None`; parts `["Hello, ", audio, "world"]` return `"Hello, world"`. The empty separator follows `google-genai` 3.6.1, whose response `text` property "Returns the concatenation of all text parts" (`text += part.text`), and `google-adk` 2.15.0's `_extract_text_from_event` (`"".join(part.text or "" for part in event.content.parts if part.text)`). `pyflakes` 4.1.0 reports nothing for the sample except the runtime-provided name `context` ("undefined name 'context'"). `field()` is nested inside the tool function so that the sample adds no other top-level function.
 - Adapted from the official docs: the source updates the balance with `profile.loyalty_points += points_to_add` and saves it; Pydantic models do not validate assignment unless `validate_assignment` is set in the model config, so `Field(ge=0)` does not stop a negative result. The page computes `new_points`, raises `ValueError` if it is negative, and only then assigns and saves it. Checked with Python 3 and pydantic 2.13.4 using a stub `context`: an assigned negative value is kept without error and the next `CustomerProfile(**...)` raises `ValidationError`; with the page's code, `points_to_add=-100` raises `ValueError` and the saved profile is unchanged. How CX Agent Studio reports an exception raised by a Python tool is not stated in the official docs. The source also returns the whole saved profile (`return context.state["customer_profile"]`, docstring "returns the updated profile"), which includes `email`; the page returns only `{"loyalty_points": profile.loyalty_points}` and saves the full profile only to session state. Checked with the same stub `context`: the return value is `{'loyalty_points': 15}` and `context.state["customer_profile"]` still holds `email` and `plan`.

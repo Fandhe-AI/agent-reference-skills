@@ -111,13 +111,14 @@ Deploy the container to Cloud Run. The steps differ for a new service and for an
 
 For a new service (not in the official docs): create it unreachable from outside and with a placeholder container first, check who can call it, then deploy the agent, and only then open it. `--ingress=internal` still accepts requests from inside the project's VPC networks or VPC Service Controls perimeter, and inherited IAM bindings whose conditions depend on the service name or resource type can only be checked once the service exists, so the first revision should not be the agent itself.
 
-Adapted (not in the official docs): the first deploy uses `--image=us-docker.pkg.dev/cloudrun/container/hello:latest`, the example image named in the GA `gcloud run deploy` help (`--image=IMAGE`: "Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest)"), instead of `--source=.`, with the same access flags as the agent's deploy below. It creates the service with a revision that has no access to your agent's tools or data.
+Adapted (not in the official docs): the first deploy uses `--image=us-docker.pkg.dev/cloudrun/container/hello:latest`, the example image named in the GA `gcloud run deploy` help (`--image=IMAGE`: "Name of the container image to deploy (e.g. us-docker.pkg.dev/cloudrun/container/hello:latest)"), instead of `--source=.`, with the same access flags as the agent's deploy below. It creates the service with a revision that has no access to your agent's tools or data. `--service-account=PLACEHOLDER_SA_EMAIL` runs it as a dedicated service account with no access to the agent's data, so it does not run as the default runtime identity (GA help: `--service-account` "represents the identity of the running revision, and determines what permissions the revision has.").
 
 ```bash
 gcloud run deploy my-adk-agent \
   --project=PROJECT_ID \
   --region=us-central1 \
   --image=us-docker.pkg.dev/cloudrun/container/hello:latest \
+  --service-account=PLACEHOLDER_SA_EMAIL \
   --no-allow-unauthenticated \
   --invoker-iam-check \
   --ingress=internal
@@ -125,13 +126,14 @@ gcloud run deploy my-adk-agent \
 
 Not in the official docs: after this deploy, run the service analysis and `gcloud run services get-iam-policy` above on the new service, check `fullyExplored` as above, and remove grants you do not intend as above. Do not continue while the analysis fails or is not fully explored. Then deploy the agent to the same service:
 
-Adapted (not in the official docs): for a new service, after the checks, the agent itself is deployed with `--no-allow-unauthenticated`, `--invoker-iam-check` and `--ingress=internal` added. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given. With `internal`, the help says "only inbound requests from VPC networks in the same project or VPC Service Controls perimeter, as well as Pub/Sub subscriptions and Eventarc events in the same project or VPC Service Controls perimeter are allowed. All other requests are rejected."
+Adapted (not in the official docs): for a new service, after the checks, the agent itself is deployed with `--no-allow-unauthenticated`, `--invoker-iam-check` and `--ingress=internal` added, and with `--service-account=AGENT_SA_EMAIL`, a runtime service account granted only the permissions the agent needs. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given. With `internal`, the help says "only inbound requests from VPC networks in the same project or VPC Service Controls perimeter, as well as Pub/Sub subscriptions and Eventarc events in the same project or VPC Service Controls perimeter are allowed. All other requests are rejected."
 
 ```bash
 gcloud run deploy my-adk-agent \
   --project=PROJECT_ID \
   --region=us-central1 \
   --source=. \
+  --service-account=AGENT_SA_EMAIL \
   --memory=4Gi \
   --no-cpu-throttling \
   --no-allow-unauthenticated \
@@ -143,13 +145,14 @@ Not in the official docs: then skip the existing-service step below and continue
 
 For an existing service that already serves traffic (not in the official docs): do not use the next command if `my-adk-agent` does not exist yet. Without `--ingress`, it would create the service with the default ingress (`--ingress=INGRESS; default="all"` in the GA help), reachable from all sources before any check; use the command above instead. Keep the existing service's ingress setting so current A2A calls are not interrupted. Run the service analysis and `gcloud run services get-iam-policy` above, check `fullyExplored`, and remove the grants you do not intend before you redeploy; then redeploy without `--ingress`. The help gives `--ingress=INGRESS; default="all"` and does not say whether a redeploy without `--ingress` keeps an existing service's setting, so check the service's ingress setting after the redeploy.
 
-Adapted (not in the official docs): for an existing service, `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so the redeploy also turns off unauthenticated access and keeps the invoker IAM check on. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given.
+Adapted (not in the official docs): for an existing service, `--service-account=AGENT_SA_EMAIL` (a runtime service account granted only the permissions the agent needs), `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so the redeploy also turns off unauthenticated access and keeps the invoker IAM check on. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given.
 
 ```bash
 gcloud run deploy my-adk-agent \
   --project=PROJECT_ID \
   --region=us-central1 \
   --source=. \
+  --service-account=AGENT_SA_EMAIL \
   --memory=4Gi \
   --no-cpu-throttling \
   --no-allow-unauthenticated \
@@ -263,9 +266,10 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Adapted from the official docs: the page gives two deploy commands. For an existing service that serves traffic, the IAM checks run before the redeploy and the redeploy keeps the ingress setting (no `--ingress`). For a new service, the deploy command adds `--ingress=internal`, so the service is not reachable from outside until the service-level analysis (including inherited grants and `fullyExplored`) and `gcloud run services get-iam-policy` have been checked; the page then opens it with `gcloud run services update --ingress=all`. The removal example uses `--condition=None` (or the binding's own condition) instead of `--all`, which would also remove conditional bindings you want to keep.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update (`--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Adapted from the official docs: a new service is first created from the placeholder image `us-docker.pkg.dev/cloudrun/container/hello:latest` (the `--image` example in the GA `gcloud run deploy` help) with `--ingress=internal`, and the agent is deployed only after the service-level IAM checks, because callers inside the VPC or perimeter and inherited bindings conditioned on the service can reach or match the service as soon as it exists.
+- Adapted from the official docs: the deploy commands pass `--service-account`: `PLACEHOLDER_SA_EMAIL` for the placeholder revision (a dedicated service account with no access to the agent's data) and `AGENT_SA_EMAIL` for the agent (granted only what the agent needs). Which permissions the agent itself needs is not stated in the official docs.
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/analyze-iam-policies (gcloud example in "Determine which principals can access a resource"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview ("Policy inheritance"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`, `--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy (`--source`, `--image`, `--service-account`, `--[no-]allow-unauthenticated`, `--[no-]invoker-iam-check`, `--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/get-iam-policy (example; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/remove-iam-policy-binding (example, `--all`, `--condition`, `allUsers` / `allAuthenticatedUsers`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://cloudasset.googleapis.com/$discovery/rest?version=v1 (Discovery document `cloudasset.v1`, revision 20261017; `AnalyzeIamPolicyResponse.fullyExplored`, `IamPolicyAnalysis.fullyExplored`)

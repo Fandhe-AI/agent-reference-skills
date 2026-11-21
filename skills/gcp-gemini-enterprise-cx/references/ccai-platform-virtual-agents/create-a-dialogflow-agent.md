@@ -35,6 +35,8 @@ Conversation profiles can use Dialogflow CX versions and environments (isolated 
 
 Create the service account in the project used to set up the Dialogflow CX agent (IAM & Admin > Service Accounts > **+Create Service Account**). Enter a display name, a unique service account ID, a description, and grant access to a project. In the **Select a role** drop-down, assign the `Dialogflow API Admin` role, then click **Continue**. Create a service account key (https://docs.cloud.google.com/iam/docs/creating-managing-service-account-keys#creating). The account and key are project-specific and can be reused for multiple agents in a single project. A service key must be entered into the CCAI Platform Portal to link a Dialogflow CX virtual agent. Repeat for each Dialogflow CX agent you onboard, or create one platform with many agents.
 
+Not in the official docs: the key is long-lived, is entered in the CCAI Platform Portal, and belongs to an account with `Dialogflow API Admin` on the whole project. Grant that role in a project used only for the agents connected to CCAI Platform, use a service account created only for this key, and treat reusing one key for several agents as sharing that admin access to the project with every place the key is used. The official docs do not name a narrower role for this key.
+
 ### Add a virtual agent platform
 
 1. Go to **Settings > Developer settings > Virtual agent platform**.
@@ -64,7 +66,7 @@ CCAI Platform supports the partial response feature in Dialogflow CX: Dialogflow
 
 1. Create the agent: see Agents at https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/agent.
 2. Create a conversation profile: see "Connect an agent application to a new conversation profile" at https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/ccaas#connect_an_agent_application_to_a_new_conversation_profile.
-3. Create a service account and key in the Google Cloud project used to set up the CX Agent Studio agent, as above (assign the `Dialogflow API Admin` role). If you already have a service key with access to CX Agent Studio, you can skip this step. A service key must be entered into the CCAI Platform Portal to link a CX Agent Studio virtual agent. You can create multiple virtual agent platform entries with specific agents, or one platform with many agents.
+3. Create a service account and key in the Google Cloud project used to set up the CX Agent Studio agent, as above (assign the `Dialogflow API Admin` role). If you already have a service key with access to CX Agent Studio, you can skip this step. A service key must be entered into the CCAI Platform Portal to link a CX Agent Studio virtual agent. You can create multiple virtual agent platform entries with specific agents, or one platform with many agents. Not in the official docs: the same limits as above apply to this key (a project used only for the agents connected to CCAI Platform, a service account only for this key, and reuse of one key treated as sharing its `Dialogflow API Admin` access).
 4. Add a virtual agent platform as above, but select the service **Conversational Agents / CX Agent Studio**, then toggle it to **On**.
 
 Virtual agents onboarded using CX Agent Studio use the `BidiStreamingAnalyzeContent` method, which requires bidirectional streaming (`useBidiStreaming`) to be enabled on the conversation profile.
@@ -79,6 +81,7 @@ Virtual agents onboarded using CX Agent Studio use the `BidiStreamingAnalyzeCont
 - `useBidiStreaming` is a boolean field of `ConversationProfile` in the `dialogflow.v2beta1` Discovery document (`GoogleCloudDialogflowV2beta1ConversationProfile`); it is not in the `dialogflow.v2`, `v3` or `v3beta1` documents. `StreamingAnalyzeContent` and `BidiStreamingAnalyzeContent` are streaming methods that do not appear in any of these Discovery documents.
 - Gemini Enterprise for Customer Experience is the product that CX Agent Studio belongs to.
 - Create Dialogflow CX agents: https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent; Dialogflow ES agents: https://docs.cloud.google.com/dialogflow/es/docs/quick/build-agent.
+- Not in the official docs: the key-creation steps add that the `Dialogflow API Admin` grant belongs in a project used only for the agents connected to CCAI Platform, that the key gets its own service account, and that reusing one key across agents shares that admin access. The source suggests reusing the account and key for multiple agents in a project and names no narrower role.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-a-dialogflow-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-a-cx-agent-studio-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://dialogflow.googleapis.com/$discovery/rest?version=v2 (Discovery document `dialogflow.v2`, revision 20261106)
