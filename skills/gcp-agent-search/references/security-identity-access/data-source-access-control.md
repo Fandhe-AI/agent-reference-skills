@@ -35,7 +35,7 @@ For structured data the same `acl_info` object is used without `content`. When c
 
 ### Predefined BigQuery schema (structured data)
 
-Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`; in the console select **JSONL for structured data with metadata**.
+Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`. In the console, choose BigQuery as the data source and select the table that holds the ACL metadata column ("Include your ACL metadata as a column in your BigQuery table."); for the kind of data, the source names **JSONL for structured data with metadata** (see Notes).
 
 ```json
 [
@@ -148,6 +148,8 @@ google.groups=assertion.attributes['groups']
 - Left out: the unstructured BigQuery schema block in the source lacks a comma between the `content` and `acl_info` entries (invalid JSON), so it is omitted here; it is the structured schema above plus a `content` record (`mimeType`, `uri`).
 - The source also shows Console steps and the structured Cloud Storage and unstructured BigQuery blocks.
 - Corrected from the official docs: the source says to include the flag `"aclEnabled": "true"` (a string) in the JSON payload; `DataStore.aclEnabled` is `"type": "boolean"` in the `discoveryengine` `v1alpha` Discovery document, so the page writes `"aclEnabled": true`.
+- Source inconsistency: for structured data from BigQuery, the source says to select **JSONL for structured data with metadata** when specifying the kind of data in the console, while the official Gemini Enterprise BigQuery connector page lists the BigQuery options as "**BigQuery table with your own schema** or **BigQuery table with metadata**" ("If using metadata, you must define a Google-specified schema during import."); the source does not show a BigQuery console step with its option name, so check which option the console offers for a BigQuery table with ACL metadata.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
