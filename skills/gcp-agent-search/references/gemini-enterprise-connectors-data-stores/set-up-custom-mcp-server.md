@@ -153,7 +153,7 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 - Actions chosen by the model run against your own MCP server and can change data there; enable only the actions that users need.
 - Verify the data store state: it moves from `Creating` to `Active` before it is ready.
 - By default outbound traffic doesn't route through Agent Gateway unless **Route egress through Agent Gateway** is selected.
-- Best practices: keep tool descriptions and schemas concise; use pagination or asynchronous polling (start-job tool returning a job ID plus a polling tool) for long-running operations; include the `offline_access` scope (or `&access_type=offline&prompt=consent`) so a refresh token is issued; turn off unused or unhealthy actions and data stores.
+- Best practices: keep tool descriptions and schemas concise; use pagination or asynchronous polling (start-job tool returning a job ID plus a polling tool) for long-running operations; to get a refresh token, the source names the `offline_access` scope ("which lets the app request a refresh token") and, in **Authorization URL Parameters**, `&access_type=offline&prompt=consent` as the example for a Google MCP server ("for providers that require it"); whether a refresh token is issued depends on your identity provider; turn off unused or unhealthy actions and data stores.
 - Next steps in the source: enable Model Armor, create or use a custom agent, configure citations for custom MCP data stores.
 - This is Gemini Enterprise's custom MCP data store (a Gemini Enterprise connector); it does not describe the Model Context Protocol itself or Claude Code MCP configuration.
 - The Python snippet from the source is a decorator without a function, so it is tagged `text`.
