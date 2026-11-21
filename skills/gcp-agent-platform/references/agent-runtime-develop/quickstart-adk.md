@@ -155,10 +155,15 @@ Request that operation name with the polling request in Wait for the operation o
 
 `delete` does not remove the staging bucket or the uploaded artifacts. Shared bucket: delete only this deployment's folder, where `GCS_DIR_NAME` is the value printed by the deploy step.
 
-Adapted (not in the official docs): the source has no command to delete the staging artifacts.
+Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root or another deployment's folder; the URI is in double quotes.
 
 ```bash
-gcloud storage rm --recursive gs://BUCKET_NAME/GCS_DIR_NAME/
+GCS_DIR_NAME='GCS_DIR_NAME'  # the value printed by the deploy step
+if [[ "$GCS_DIR_NAME" =~ ^agent-quickstart-[0-9a-f]{32}$ ]]; then
+  gcloud storage rm --recursive "gs://BUCKET_NAME/${GCS_DIR_NAME}/"
+else
+  echo "Not deleted: GCS_DIR_NAME is not agent-quickstart- followed by 32 hex digits" >&2
+fi
 ```
 
 Only if you created the bucket for this quickstart and nothing else uses it: after the folder above is deleted, delete the bucket. `buckets.delete` "Deletes an empty bucket." (Discovery `storage.v1`), so the command fails if any object is left, instead of deleting it; the gcloud 593.0.0 help of `gcloud storage buckets delete` does not state this.
@@ -177,7 +182,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
 - `BUCKET_NAME`: the staging bucket name; `staging_bucket` takes it prefixed by `gs://`.
 - Required roles:
   - `roles/aiplatform.user`: Agent Platform User.
-  - `roles/storage.admin`: Storage Admin, on the project, to create the staging bucket. To deploy into an existing bucket, a role on that bucket with `storage.buckets.get`, `storage.objects.create` and `storage.objects.delete` (such as `roles/storage.legacyBucketWriter`) is enough; see [Create a staging bucket](setup.md#create-a-staging-bucket). Not in the official docs: of Storage Admin, creating the bucket needs only `storage.buckets.create`; alternatively, an administrator can create the staging bucket and grant you a role on that bucket only, instead of project-wide Storage Admin. `roles/storage.objectAdmin` alone is not enough, because it lacks `storage.buckets.get` (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14).
+  - `roles/storage.admin`: Storage Admin, on the project, to create the staging bucket. To deploy into an existing bucket, a role on that bucket with `storage.buckets.get`, `storage.objects.create` and `storage.objects.delete` (such as `roles/storage.legacyBucketWriter`) is enough; see [Create a staging bucket](setup.md#create-a-staging-bucket). Grant a bucket-wide write role such as `roles/storage.legacyBucketWriter` only on a staging bucket dedicated to one deployment or to principals who are all equally trusted (not in the official docs): it lets the principal overwrite or delete every object in the bucket; `gcs_dir_name` only separates object names and is not a permission boundary; and the runtime is deployed from the staged files, because the SDK sets the Cloud Storage URIs of "the pickled python object", the `requirements.txt` file and "the dependency files in tar.gz format" in the package spec (Discovery `aiplatform.v1` `ReasoningEngineSpecPackageSpec`; google-cloud-agentplatform 2.10.0 `_set_package_spec`). A principal that can write to the bucket can therefore change the code that another deployment's runtime loads. Not in the official docs: of Storage Admin, creating the bucket needs only `storage.buckets.create`; alternatively, an administrator can create the staging bucket and grant you a role on that bucket only, instead of project-wide Storage Admin. `roles/storage.objectAdmin` alone is not enough, because it lacks `storage.buckets.get` (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14).
   - `roles/serviceusage.serviceUsageAdmin`: Only if you lack `serviceusage.services.enable` to enable APIs.
 - Top-level `async for` (as the source writes it) runs in a notebook such as Colab, which the source covers for authentication; in a plain Python script, put them inside an `async def` function and run it with `asyncio.run(...)`.
 - Deploying an ADK agent automatically generates a managed session resource; it is deleted together with the agent in the clean-up step.
