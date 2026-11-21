@@ -12,10 +12,10 @@ The CCAI Platform mobile SDKs (Android SDK and iOS SDK) provide voice and chat s
 
 Requires Flutter, Android Studio, Xcode and Cocoapods. Download and expand the Flutter example ZIP, go to its directory, then:
 
-Adapted (not in the official docs): `cp .env.example .env` runs only if `.env` does not exist yet, so an existing `.env` is not overwritten.
+Adapted (not in the official docs): `cd example || exit 1` stops if the directory is missing, so the following lines do not run in the wrong directory (in an interactive terminal, `exit 1` closes it), and `cp .env.example .env` runs only if `.env` does not exist yet, so an existing `.env` is not overwritten.
 
 ```bash
-cd example
+cd example || exit 1
 [ -e .env ] || cp .env.example .env
 ```
 
@@ -73,10 +73,10 @@ Continue with Flutter for Android (https://docs.cloud.google.com/contact-center/
 
 Download and extract `ujet-react-native-example.zip` and follow its README.md. To run the sample's server locally:
 
-Adapted (not in the official docs): the stray closing backticks after `npm start` in the source were removed, and `cp .env.example .env` runs only if `.env` does not exist yet, so an existing `.env` is not overwritten.
+Adapted (not in the official docs): the stray closing backticks after `npm start` in the source were removed, `cd server || exit 1` stops if the directory is missing, so the following lines do not run in the wrong directory (in an interactive terminal, `exit 1` closes it), and `cp .env.example .env` runs only if `.env` does not exist yet, so an existing `.env` is not overwritten.
 
 ```text
-cd server
+cd server || exit 1
 [ -e .env ] || cp .env.example .env
 Edit .env
 nvm use
@@ -86,8 +86,10 @@ npm start
 
 Then run the app in a new terminal opened at the root of the extracted sample (the server keeps running in the first terminal after `npm start`, and that terminal is inside `server`, where `cd app` does not find the app directory; the paths below such as `app/src/native_modules/...` are relative to the extracted root):
 
+Adapted (not in the official docs): `cd app || exit 1` stops if the directory is missing, so the following lines do not run in the wrong directory (in an interactive terminal, `exit 1` closes it).
+
 ```bash
-cd app
+cd app || exit 1
 nvm use
 npm install
 bundle install
@@ -147,6 +149,7 @@ Continue with React Native for Android (https://docs.cloud.google.com/contact-ce
 - The source says "enter the following code in the terminal" before the Flutter `UJET.init` / `UJET.start` lines; they are Dart code, not shell commands.
 - Corrected from the official docs: the React Native server command block ends with `npm start` immediately followed by three stray backticks on the same line; the command is `npm start`. The block is tagged `text` because its line `Edit .env` is an instruction (edit the `.env` file), not a shell command.
 - Adapted from the official docs: in both the Flutter and the React Native server blocks, the source's `cp .env.example .env` is `[ -e .env ] || cp .env.example .env`, so running the block again does not replace a `.env` that already holds your values.
+- Adapted from the official docs: the source's `cd example`, `cd server` and `cd app` are `cd DIR || exit 1`, so a missing directory stops the block before `cp`, `npm install` or `bundle install` run in the current directory.
 - Flutter and React Native are not required; use the Android SDK guide (https://docs.cloud.google.com/contact-center/ccai-platform/docs/android-sdk-guide) or iOS SDK guide (https://docs.cloud.google.com/contact-center/ccai-platform/docs/ios-sdk-guide) for native integration.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/android-sdk-guide (Android requirements; retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/ios-sdk-guide (iOS requirements; retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
