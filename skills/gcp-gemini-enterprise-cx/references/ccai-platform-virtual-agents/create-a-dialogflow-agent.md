@@ -64,6 +64,8 @@ CCAI Platform supports the partial response feature in Dialogflow CX: Dialogflow
 </speak>
 ```
 
+Not in the official docs: `typing-sound.mp3` in the example is a relative path, and the speech synthesis service has no base URL to resolve it against; use an absolute HTTPS URL that the service can fetch. The Cloud Text-to-Speech SSML reference describes the `<audio>` attribute `src` as "A URI referring to the audio media source. Supported protocol is `https`."
+
 ### Onboard CX Agent Studio agents
 
 1. Create the agent: see Agents at https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/agent.
@@ -84,6 +86,7 @@ Virtual agents onboarded using CX Agent Studio use the `BidiStreamingAnalyzeCont
 - Gemini Enterprise for Customer Experience is the product that CX Agent Studio belongs to.
 - Create Dialogflow CX agents: https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent; Dialogflow ES agents: https://docs.cloud.google.com/dialogflow/es/docs/quick/build-agent.
 - Not in the official docs: the key-creation steps add that the `Dialogflow API Admin` grant belongs in a project used only for the agents connected to CCAI Platform, that the key gets its own service account, and that reusing one key across agents shares that admin access. The source suggests reusing the account and key for multiple agents in a project and names no narrower role.
+- Source: https://docs.cloud.google.com/text-to-speech/docs/ssml (`<audio>` attribute `src`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-a-dialogflow-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-a-cx-agent-studio-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://dialogflow.googleapis.com/$discovery/rest?version=v2 (Discovery document `dialogflow.v2`, revision 20261106)

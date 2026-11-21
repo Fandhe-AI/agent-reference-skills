@@ -176,6 +176,8 @@ The next end-user message immediately after a virtual agent sends this custom pa
 
 ### Capture session variables from the intent response
 
+Adapted (not in the official docs): the source's `"personal_id": "PERSONAL_ID"` property ("`PERSONAL_ID`: an identifier of the end-user.") is removed from the payload, because `capture_type` `comment` sends the payload to the CRM comment; the `INVISIBLE_TO_AGENT` example below uses `order_id` instead of the source's `personal_id`.
+
 ```json
 {
   "ujet": {
@@ -187,8 +189,7 @@ The next end-user message immediately after a virtual agent sends this custom pa
       ],
       "payload": {
         "status": "STATUS",
-        "order_id": "ORDER_ID",
-        "personal_id": "PERSONAL_ID"
+        "order_id": "ORDER_ID"
       },
         "invisible_to_agent": ["INVISIBLE_TO_AGENT"],
         "display_order_in_adapter": ["DISPLAY_ORDER_IN_ADAPTER"]
@@ -201,8 +202,7 @@ Replace the following:
 
 - `STATUS`: the status of the order
 - `ORDER_ID`: the order ID
-- `PERSONAL_ID`: an identifier of the end-user.
-- `INVISIBLE_TO_AGENT`: An array of properties that you don't want to be visible in the agent adapter. For example, a value of `"personal_id"` here would prevent the `personal_id` property from displaying in the agent adapter.
+- `INVISIBLE_TO_AGENT`: An array of properties that you don't want to be visible in the agent adapter. For example, a value of `"order_id"` here would prevent the `order_id` property from displaying in the agent adapter.
 - `DISPLAY_ORDER_IN_ADAPTER`: An array of properties for specifying the order that session variables should appear in the agent adapter and in CRM records.
 
 Not in the official docs: the source describes `invisible_to_agent` only as hiding properties "in the agent adapter"; it does not say that it keeps a property out of the CRM comment that `capture_type` `comment` writes, so treat it as not doing so. Choose separately which properties go to the CRM, and do not send personal identifiers such as `personal_id` in a payload captured as `comment`.
@@ -282,6 +282,7 @@ Adapted (not in the official docs): removed the `## optional` comment after `end
 - Left out of this page: the complete JSON schema block with `|`-separated placeholder values, sticky button, image, video, document and complex view examples, the example scenario (one of its payloads is not valid JSON), and the CRM comment text examples.
 - Corrected from the official docs: the phone transfer example writes `"phone_number": "+16509424879"`, a dialable number in E.164 form that is not one of the numbers reserved for fiction or documentation; the page uses the placeholder `+1XXXXXXXXXX`.
 - Not in the official docs: `invisible_to_agent` is documented only for the agent adapter ("An array of properties that you don't want to be visible in the agent adapter"); the source says nothing about the CRM comment, so the page tells readers not to rely on it to keep `personal_id` out of a `comment` capture.
+- Adapted from the official docs: the source's intent-response payload has `"personal_id": "PERSONAL_ID"` and the replacement row "`PERSONAL_ID`: an identifier of the end-user.", and its `INVISIBLE_TO_AGENT` example is "a value of `"personal_id"` here would prevent the `personal_id` property from displaying in the agent adapter"; the page removes `personal_id` from the payload captured as `comment` and uses `order_id` in that example.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-custom-payload (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
