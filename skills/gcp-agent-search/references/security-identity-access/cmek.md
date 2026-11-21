@@ -43,7 +43,7 @@ curl -q --fail-with-body -X GET \
 "https://LOCATION-discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/cmekConfigs" )
 ```
 
-The CmekConfig is ready for use when the output contains `"state": "ACTIVE"` and `"isDefault": true`.
+The CmekConfig is ready for use when the output contains `"state": "ACTIVE"` and `"isDefault": true` (the source's check). Not in the official docs: these are two separate things. `state` `ACTIVE` means "The CmekConfig can be used with DataStores." (`CmekConfig.state` in the `discoveryengine` `v1` Discovery document); `isDefault` (`"The default CmekConfig for the Customer."`) matters only if the key should be applied automatically to new resources (the source: "If `"isDefault": true`, then the key is automatically applied to protect new apps and data connectors.").
 
 ### Unregister a key
 
@@ -156,6 +156,7 @@ If the `cmekConfig` field is in the output and `kmsKey` shows the registered key
 - The Grounded Generation API is deprecated ("Google isn't accepting new requests for the Grounded Generation API"; https://docs.cloud.google.com/generative-ai-app-builder/docs/grounded-gen, retrieved 2026-11-21); it appears in the RAG APIs row because the source lists it.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: `PROJECT_ID` is defined in the register and delete steps of the source as "the ID of your project that contains the app or data connector" and in the view and list steps as "the ID of your project that contains the data"; the table uses the first wording.
+- Not in the official docs: the readiness check keeps the source's two values and separates them: `state` `ACTIVE` ("The CmekConfig can be used with DataStores.", `discoveryengine` `v1` Discovery document) tells that the key can be used, and `isDefault` `true` is needed only for automatic protection of new apps and data connectors.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).

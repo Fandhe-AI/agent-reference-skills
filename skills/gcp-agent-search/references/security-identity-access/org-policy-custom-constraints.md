@@ -35,12 +35,10 @@ gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 
 ### Enforce it with an organization policy (dry run first)
 
+Adapted (not in the official docs): the first policy file carries only `dryRunSpec`, without the source's `spec` block. `gcloud org-policies set-policy` says "The policy will be created if it does not exist", and in the `orgpolicy` `v2` Discovery document only `policies.patch` takes `updateMask` (`policies.create` has no such parameter), so on the first run `--update-mask=dryRunSpec` would not keep the `spec` block from being enforced right away.
+
 ```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
-spec:
-  rules:
-  - enforce: true
-
 dryRunSpec:
   rules:
   - enforce: true
@@ -50,7 +48,7 @@ dryRunSpec:
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
-After verifying the dry-run result, set the live policy (takes up to 15 minutes to take effect):
+After verifying the dry-run result, add the `spec` block (`spec:` with the same `rules: - enforce: true`) to the policy file and set the live policy (takes up to 15 minutes to take effect):
 
 ```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
@@ -123,6 +121,7 @@ spec:
 - The source's test step runs `gcloud discovery engine engines create ...` and expects a `FAILED_PRECONDITION` error; that command group does not exist in gcloud 593.0.0, so the step is omitted (create the app through the Discovery Engine REST API to test). Wait about two minutes for the policy to be enforced.
 - Example constraints in the source are flattened into table cells; they are summarized in the table above instead of copied as YAML. The source also shows Console steps.
 - Corrected from the official docs: the source writes `resourceTypes` as a scalar in the constraint template and in the chat-app example; `GoogleCloudOrgpolicyV2CustomConstraint.resourceTypes` is `"type": "array"` with string items in the `orgpolicy` `v2` Discovery document, so both are lists here.
+- Corrected from the official docs: the source's dry-run policy file holds both `spec` (`enforce: true`) and `dryRunSpec` and is first sent with `--update-mask=dryRunSpec`; when the policy does not exist yet, `set-policy` creates it ("The policy will be created if it does not exist, or updated if it already exists.", gcloud CLI 593.0.0 help) and `policies.create` takes no `updateMask` (`orgpolicy` `v2` Discovery document), so the `spec` block would be enforced at once. The first file here holds only `dryRunSpec`, and `spec` is added before the live `set-policy`.
 - Source: https://orgpolicy.googleapis.com/$discovery/rest?version=v2 (revision 20260723; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
