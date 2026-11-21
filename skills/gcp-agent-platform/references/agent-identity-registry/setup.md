@@ -55,8 +55,6 @@ gcloud services disable agentregistry.googleapis.com \
 | Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) | Grant roles for using the Agent Registry API. |
 | Agent Registry API Admin (`roles/agentregistry.admin`) | Get full access to Agent Registry API resources. |
 
-Grant `roles/agentregistry.admin` only to people who manage the whole registry; it lets them "perform all actions on Agent Registry resources, including ... skill IAM policies". Enabling the API and granting roles use the dedicated roles above (Service Usage Admin and Project IAM Admin) (not in the official docs).
-
 ### Agent Registry roles to grant to users
 
 | Role | Description |
@@ -79,6 +77,7 @@ Grant `roles/agentregistry.admin` only to people who manage the whole registry; 
 - Source: https://docs.cloud.google.com/agent-registry/setup (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
+- `roles/agentregistry.admin` (not in the official docs): grant it only to people who manage the whole registry; it lets them "perform all actions on Agent Registry resources, including ... skill IAM policies". Enabling the API and granting roles use the dedicated roles in the setup table (Service Usage Admin and Project IAM Admin).
 ## Related
 
 - [overview.md](./overview.md)
