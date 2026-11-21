@@ -35,7 +35,7 @@ google.subject=assertion.email.lowerAscii()
 google.groups=assertion.groups
 ```
 
-Okta with SAML (the subject assertion of the JWT identifies users):
+Okta with SAML (the subject of the SAML assertion identifies users):
 
 ```text
 google.subject=assertion.subject.lowerAscii()
@@ -104,6 +104,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 - Authentication `401` troubleshooting: clear browser state, check the signed-in account against the attribute mapping, synchronize the device clock, make sure proxies and TLS-inspecting gateways don't alter the `Authorization` header, check identity provider Conditional Access policies, and check Context-Aware Access (requests originate from Google's servers, so add an access level that allows the OAuth 2.0 client ID used by Gemini Enterprise combined with the IP-based level as OR). HAR files can contain cookies and tokens.
 - The source also shows Console steps.
 - Not in the official docs: in the single-user principal, `USER_EMAIL` must be the value that the provider's attribute mapping assigns to `google.subject` (the source: "the principal identifier includes the value that your attribute mapping assigns to `google.subject`"); it is the user's email only if the mapping uses the email, which the source recommends, while for example the Okta SAML mapping above uses `assertion.subject.lowerAscii()`.
+- Corrected from the official docs: for the Okta SAML mapping the source says "This example uses the subject assertion of the JWT to uniquely identify" users; the mapping reads `assertion.subject` from a SAML assertion, so the page says "the subject of the SAML assertion".
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

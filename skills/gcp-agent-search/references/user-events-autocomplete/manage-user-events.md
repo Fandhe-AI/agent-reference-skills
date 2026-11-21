@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/generative-ai-app-builder/docs/manage-user
 
 # View and Purge User Events
 
-View aggregated user event metrics in the Google Cloud console and remove incorrectly recorded events with `userEvents.purge` and a user event filter. Record and import happen at the location level, but purge happens at the data-store level.
+View aggregated user event metrics in the Google Cloud console and remove incorrectly recorded events with `userEvents.purge` and a user event filter. User events can be recorded and imported at the data-store level, or at the location level for an app with multiple data stores attached (see [user-events.md](./user-events.md), [record-user-events.md](./record-user-events.md) and [import-user-events.md](./import-user-events.md)); purge works on the data store named in its request: "Although you record and import at a location level, you must purge user events at the data-store level."
 
 ## Signature / Usage
 

@@ -25,6 +25,8 @@ displayName: DISPLAY_NAME
 description: DESCRIPTION
 ```
 
+Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own.
+
 ```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
