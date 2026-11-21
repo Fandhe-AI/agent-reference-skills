@@ -91,7 +91,7 @@ curl -q --fail-with-body --no-buffer -X POST \
 
 ### Call streamAssist (Python)
 
-Adapted (not in the official docs): the loop also skips replies whose `grounded_content.content.thought` is true, as the sample's own comment says (`AssistantContent.thought` in the `discoveryengine` `v1` Discovery document: "Optional. Indicates if the part is thought from the model."). After the loop it checks the last response's `answer.state` (Discovery `AssistAnswer.state`: "Assist operation has failed." / "Assist operation has been skipped."), raising on `FAILED` and printing `answer.assist_skipped_reasons` on `SKIPPED`; these snake_case names follow the Discovery fields `state` and `assistSkippedReasons` and were not checked against the `google-cloud-discoveryengine` source.
+Adapted (not in the official docs): the loop also skips replies whose `grounded_content.content.thought` is true, as the sample's own comment says (`AssistantContent.thought` in the `discoveryengine` `v1` Discovery document: "Optional. Indicates if the part is thought from the model."). After the loop it checks the last response's `answer.state` (Discovery `AssistAnswer.state`: "Assist operation has failed." / "Assist operation has been skipped."), raising on `FAILED` and printing `answer.assist_skipped_reasons` on `SKIPPED`; these names match `google-cloud-discoveryengine` 0.20.7 (`google/cloud/discoveryengine_v1/types/assist_answer.py`: `AssistAnswer.state` is the `State` `proto.Enum` with `FAILED` and `SKIPPED`, and `assist_skipped_reasons` is a repeated `AssistSkippedReason`).
 
 ```python
 # Install library: pip install google-cloud-discoveryengine
