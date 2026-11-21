@@ -108,6 +108,8 @@ gcloud run deploy my-adk-agent \
 
 Then grant the `roles/run.invoker` role on the Cloud Run service to your calling project's CX Agent Studio service agent (`service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com`; not in the official docs: grant it to that service agent only), and attach the Cloud Run service URL as described in Configure an A2A Protocol tool.
 
+Not in the official docs: this Dockerfile pins `a2a-sdk[all]==0.3.26`, so in the agent card set `protocolVersion` to `"0.3"` (`"0.3"` for `a2a-sdk` 0.3.x, and `"1.0"` for `a2a-sdk` 1.0 or later), not the `"1.0"` of the agent card example on [a2a-protocol.md](./a2a-protocol.md). With `"0.3"`, the request path or method depends on `protocolBinding`: for `HTTP+JSON` it is `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), for `JSONRPC` it is `"method": "message/send"` (`"method": "message/stream"`); see [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping) on a2a-pass-through.md.
+
 ### Deploy to Agent Runtime (Vertex AI Agent Engine)
 
 Define your dependencies in `requirements.txt`:
@@ -176,6 +178,7 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/gcloudignore (syntax, `gcloud meta list-files-for-upload`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/run (roles that contain `run.routes.invoke`; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/asset-inventory/docs/asset-names (`cloudresourcemanager.googleapis.com/Project` full resource name; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Not in the official docs: the source attaches the Cloud Run service URL as in Configure an A2A Protocol tool, whose agent card example uses `"protocolVersion": "1.0"`; the source's own `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x", so with this page's `a2a-sdk[all]==0.3.26` the page says to use `"0.3"` and the 0.3 paths of the transport and endpoint mapping table.
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
 - Creating an engine deploys a billable service with `min_instances` 1 and `max_instances` 10 and resource limits `cpu` 4 / `memory` 8Gi; try it in a disposable project first. `client.agent_engines.create` waits for the create operation to finish before returning (in the `google-cloud-aiplatform` 2.10.0 source, `vertexai/_genai/agent_engines.py` polls the operation with `_await_operation`). The private helper `_generate_class_methods_spec_or_raise` exists in `vertexai/agent_engines/_agent_engines.py` of the same release.
 - Pinned versions in the source: `google-adk[a2a]==1.32.0` and `a2a-sdk[all]==0.3.26` in the Dockerfile; `a2a-sdk==0.3.26` and `google-adk[a2a]>=1.15.0,<2.0.0` in `requirements.txt` for Agent Runtime.

@@ -34,8 +34,10 @@ description: "DESCRIPTION"
 
 ### Set up a custom constraint
 
+Adapted (not in the official docs): `CONSTRAINT_PATH` is in double quotes, so a path that contains spaces stays one argument.
+
 ```bash
-gcloud org-policies set-custom-constraint CONSTRAINT_PATH
+gcloud org-policies set-custom-constraint "CONSTRAINT_PATH"
 ```
 
 Replace `CONSTRAINT_PATH` with the full path to your custom constraint file, for example `/home/user/customconstraint.yaml`. Then verify it exists:
@@ -57,8 +59,10 @@ spec:
 
 `PROJECT_ID` is the project on which you enforce the constraint and `CONSTRAINT_NAME` the name you defined, for example `custom.requirePrivateAccess`. Then run the following; the policy takes up to 15 minutes to take effect.
 
+Adapted (not in the official docs): `POLICY_PATH` (the full path to the policy YAML file above) is in double quotes, so a path that contains spaces stays one argument.
+
 ```bash
-gcloud org-policies set-policy POLICY_PATH
+gcloud org-policies set-policy "POLICY_PATH"
 ```
 
 ### Test the constraint
@@ -103,6 +107,7 @@ With the `AGENT` example condition enforced on `CREATE`, creating an instance co
 - Discovery (`contactcenteraiplatform.v1alpha1`): `ContactCenter.privateAccess` is a `PrivateAccess` object with `ingressSettings` and `egressSettings` (lists of `Component` with `name` and `serviceAttachmentNames`) and `pscSetting`.
 - Corrected from the official docs: the Supported resources and operations table writes the `startsWith` example as `resource.name.startsWith("projects/my-project")` and the `endsWith` example as `resource.name.endsWith("myContactCenter")`. That prefix also matches other projects whose ID begins with `my-project` (for example `projects/my-project2`), and that suffix also matches contact centers whose ID ends with `myContactCenter` (for example `.../contactCenters/xmyContactCenter`); the table ends the prefix with `/` and starts the suffix at `/contactCenters/` so each matches one project or one contact center ID. The `contains` example `resource.name.contains("us-central1/contactCenters/myContactCenter")` is kept as written because the row shows the `contains` operator, but it is a partial match: it also matches longer IDs such as `myContactCenter2` and the same location and ID in any other project the policy is inherited by, so the row adds the full-name equality `resource.name == "projects/my-project/locations/us-central1/contactCenters/myContactCenter"` for allowing a single instance (built from the `matches` row's resource name). Use `contains` only where a partial match is intended.
 - Corrected from the official docs: the table writes the `matches` example as `resource.name.matches("projects/my-project/locations/us-central1/contactCenters/myContactCenter")`. CEL regular expressions are RE2 and "Regular expression matches succeed if they match a substring of the argument. Use explicit anchors (`^` and `$`) in the pattern to force full-string matching, if desired." (CEL language definition), so that pattern also matches `.../contactCenters/myContactCenter2` and other names that contain it, and an `ALLOW` constraint with it would also allow those instances. The table anchors the pattern with `^` and `$` so it matches only that full resource name; `resource.name == "projects/my-project/locations/us-central1/contactCenters/myContactCenter"` is equivalent.
+- Adapted from the official docs: the source writes `gcloud org-policies set-custom-constraint CONSTRAINT_PATH` and `gcloud org-policies set-policy POLICY_PATH` without quotes; the page quotes both placeholders, so a replaced path with spaces is passed as one argument.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/ccaip-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://github.com/google/cel-spec/blob/v0.26.0/doc/langdef.md#regular-expressions (CEL language definition; retrieved 2026-11-21, pinned at tag v0.26.0)
 - Source: https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 (Discovery document `contactcenteraiplatform.v1alpha1`, revision 20260423)
