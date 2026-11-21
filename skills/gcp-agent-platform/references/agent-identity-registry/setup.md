@@ -53,6 +53,11 @@ gcloud services disable agentregistry.googleapis.com \
 |---|---|
 | Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`) | Enable the Agent Registry API. |
 | Project IAM Admin (`roles/resourcemanager.projectIamAdmin`) | Grant roles for using the Agent Registry API. |
+
+### Role for managing the whole registry
+
+| Role | Purpose |
+|---|---|
 | Agent Registry API Admin (`roles/agentregistry.admin`) | Get full access to Agent Registry API resources. |
 
 ### Agent Registry roles to grant to users
@@ -77,7 +82,8 @@ gcloud services disable agentregistry.googleapis.com \
 - Source: https://docs.cloud.google.com/agent-registry/setup (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
-- `roles/agentregistry.admin` (not in the official docs): grant it only to people who manage the whole registry; it lets them "perform all actions on Agent Registry resources, including ... skill IAM policies". Enabling the API and granting roles use the dedicated roles in the setup table (Service Usage Admin and Project IAM Admin).
+- Required roles: the source lists three roles under Required roles: "Enable the Agent Registry API: Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`)", "Grant roles for using the Agent Registry API: Project IAM Admin (`roles/resourcemanager.projectIamAdmin`)" and "Get full access to Agent Registry API resources: Agent Registry API Admin (`roles/agentregistry.admin`)". The tables above keep the first two as the setup roles and list `roles/agentregistry.admin` separately (not in the official docs): it lets a principal "perform all actions on Agent Registry resources, including ... skill IAM policies", which setting up the API does not need, so grant it only to people who manage the whole registry.
+- Management boundary roles (not in the official docs): the source lists no roles or permissions for creating a management boundary or a `CapabilityConfig`; after the boundary exists it says to "Grant the required roles and permissions to users and service accounts on the management project" (https://docs.cloud.google.com/agent-registry/roles-permissions#boundary-roles). Before you start, check that you can create resources at the organization or folder that the boundary is defined on.
 ## Related
 
 - [overview.md](./overview.md)
