@@ -12,9 +12,9 @@ Customer Experience Agent Studio (CX Agent Studio) is a minimal code conversatio
 
 **Restructure instructions** reformats hand-written instructions into the recommended XML structure. The instructions page shows the weather root agent's instructions in that structure:
 
-```xml
-CURRENT CUSTOMER: {username}
+Adapted (not in the official docs): the `CURRENT CUSTOMER: {username}` line, the constraint to greet the user by name and the `Initial Greeting` subtask that reads it are left out, as in the quickstart (quick-create-agent.md): a `username` filled from what the user types would reach the model. To show the user's name, insert it in your app's own UI at display time; on channels you cannot control, greet without the name.
 
+```xml
 <role>The main Weather Agent coordinating multiple agents.</role>
 
 <persona>
@@ -27,22 +27,11 @@ CURRENT CUSTOMER: {username}
 <constraints>
     1. Use {@TOOL: get_weather} ONLY for specific weather requests 
       (for example, 'weather in London').
-    2. If the user's name is known (from the 'CURRENT CUSTOMER' context), always
-      greet them by their name.
 </constraints>
 
 <taskflow>
     These define the conversational subtasks that you can take. Each subtask
     has a sequence of steps that should be taken in order.
-    <subtask name="Initial Greeting">
-        <step name="Check for Username and Greet">
-            <trigger>Start of conversation or new user interaction.</trigger>
-            <action>If a username is provided in the 'CURRENT CUSTOMER' context,
-              greet the user by their name. Otherwise, proceed without a 
-              personalized greeting.
-            </action>
-        </step>
-    </subtask>
     <subtask name="Query Analysis and Routing">
         <step name="Analyze User Query">
             <trigger>User provides a query.</trigger>
@@ -86,7 +75,7 @@ CURRENT CUSTOMER: {username}
 
 ## Notes
 
-- Added (not in the official docs): `CURRENT CUSTOMER: {username}` shows the dynamic-variable syntax as the source writes it. If `username` holds text the user typed, that text reaches the model; see quick-create-agent.md for why this reference leaves the source's name-capture step out, and show user-supplied names in your own UI instead.
+- Adapted from the official docs: the source's XML example starts with `CURRENT CUSTOMER: {username}`, has constraint 2 ("If the user's name is known (from the 'CURRENT CUSTOMER' context), always greet them by their name.") and an `Initial Greeting` subtask that greets by that name; all three are left out. For a `{variable_name}` dynamic variable, "its value is appended to the conversation history as `<state_update>variable_name: value</state_update>`" (Modular components page), so reference a variable this way only when your system controls its value, not for text the user typed, as with `business_rules` on the instructions page.
 - Advantages over Dialogflow CX listed in the source: AI-augmented building, optimization and evaluation; a simple visual builder for non-technical teams and agent architects; handling of infrastructure, enterprise integrations, security and operations out of the box ("last mile"); natural conversational flow during truly async backend tool calls; ultra-low latency voice interactions through a bi-directional streaming architecture; integrated collaboration and versioning (granular changelogs, one-click rollbacks, conflict warnings).
 - AI-augmented features: create an agent with Gemini (generate agent details), restructure instructions (XML structure), refine instructions, and test case hill climbing for evaluations.
 - Legacy conversational agents are documented under Dialogflow CX and Dialogflow ES (https://docs.cloud.google.com/dialogflow/cx/docs, https://docs.cloud.google.com/dialogflow/es/docs).

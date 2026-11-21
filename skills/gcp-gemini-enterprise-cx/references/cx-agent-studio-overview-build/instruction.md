@@ -10,15 +10,13 @@ Agent instructions give the model natural-language guidance: overall goal, how t
 
 ### Root agent instructions
 
-```text
-CURRENT CUSTOMER: {username}
+Adapted (not in the official docs): the `CURRENT CUSTOMER: {username}` line and the instruction to greet the user by name are left out, as in the quickstart (quick-create-agent.md): a `username` filled from what the user types would reach the model. To show the user's name, insert it in your app's own UI at display time; on channels you cannot control, greet without the name.
 
+```text
 You are the main Weather Agent coordinating multiple agents.
 Your primary responsibility is to provide weather information.
 Use {@TOOL: get_weather} ONLY for specific weather requests
 (for example, 'weather in London').
-
-If you know the user's name, always greet them by their name.
 
 You have specialized sub-agents:
   1. Greeting Agent: Handles simple greetings like 'Hi', 'Hello'.
@@ -162,7 +160,7 @@ Adapted (not in the official docs): the tool call `get_weather(location="London"
 
 ## Notes
 
-- Added (not in the official docs): `CURRENT CUSTOMER: {username}` shows the dynamic-variable syntax as the source writes it. If `username` holds text the user typed, that text reaches the model; see quick-create-agent.md for why this reference leaves the source's name-capture step out, and show user-supplied names in your own UI instead.
+- Adapted from the official docs: the source's root agent instructions start with `CURRENT CUSTOMER: {username}` and include "If you know the user's name, always greet them by their name."; both are left out. For a `{variable_name}` dynamic variable, "its value is appended to the conversation history as `<state_update>variable_name: value</state_update>`" (Modular components page), so reference a variable this way only when your system controls its value, not for text the user typed, as with `business_rules` in the References sample.
 - Channel conditions use `{@startChannel_API}` / `{@endChannel_API}` (or `{@startChannelAPI}`), `{@startChannel_GoogleTelephonyPlatform}` / `{@endChannel_GoogleTelephonyPlatform}` and `{@startChannel_WEB_UI}` / `{@endChannel_WEB_UI}` (or `{@startChannelWEB_UI}`); the full list of channel tags (`Twilio`, `Five9`, `AudioCodes`, `GoogleCCaaSVoice`, `GoogleCCaaSChat`, `WhatsApp`, `Instagram`) is on the modular components page.
 - Select the correct **Modality** setting in the deployment settings for modality conditions to apply.
 - Modular components: dynamic instructions let one instruction set behave like multiple agents per channel, modality or session variable using `if`/`elif`/`else`, filters, `for` loops and macros. Operators `!=`, `<`, `>`, `<=`, `>=`, `in`, `is defined`, filters `| default`, `| length`, `| upper` are described on the modular components page.
