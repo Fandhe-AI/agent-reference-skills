@@ -132,13 +132,14 @@ The response is a long-running operation; the update has succeeded only when tha
 
 Without `force`, the delete request fails with `FAILED_PRECONDITION` while the agent still has child resources such as sessions and memory, which protects them. Passing `force=True` (`remote_agent.delete(force=True)` or `client.runtimes.delete(name=RESOURCE_NAME, force=True)`, as the source writes it) also deletes those child resources; this cannot be undone, so use it only for an agent whose sessions and memories you intend to delete.
 
-Adapted (not in the official docs): the argument `force=True, # Optional, if the agent has resources (e.g. sessions, memory)` is removed, so the example does not delete sessions and memories by default.
+Adapted (not in the official docs): the argument `force=True, # Optional, if the agent has resources (e.g. sessions, memory)` is removed, so the example does not delete sessions and memories by default. The source's `remote_agent.delete()` returns `None`, so it is replaced with `client.runtimes.delete(name=remote_agent.api_resource.name)`, which returns the delete operation, and the operation's `name` is printed for Wait for the operation below; `client` is the `agentplatform.Client` of the next example.
 
 ```python
-remote_agent.delete()
+operation = client.runtimes.delete(name=remote_agent.api_resource.name)
+print(operation.name)
 ```
 
-Adapted (not in the official docs): the line `force=True, # Optional, if the agent has resources (e.g. sessions, memory)` is removed from `client.runtimes.delete`, for the same reason.
+Adapted (not in the official docs): the line `force=True, # Optional, if the agent has resources (e.g. sessions, memory)` is removed from `client.runtimes.delete`, for the same reason. The returned operation is saved in `operation` and its `name` is printed for Wait for the operation below.
 
 ```python
 import agentplatform
@@ -148,9 +149,10 @@ client = agentplatform.Client(  # For service interactions via client.runtimes
     location="LOCATION",
 )
 
-client.runtimes.delete(
+operation = client.runtimes.delete(
     name=RESOURCE_NAME,
 )
+print(operation.name)
 ```
 
 Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
@@ -229,6 +231,7 @@ curl -q --fail-with-body \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 
 - Long-running operations (not in the official docs): in the `aiplatform.v1` Discovery document, `reasoningEngines.create`, `reasoningEngines.patch` and `reasoningEngines.delete` return `GoogleLongrunningOperation`, and `projects.locations.reasoningEngines.operations.get` is `GET v1/{+name}` (flat path `v1/projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/operations/{operationsId}`), also returning `GoogleLongrunningOperation`; its `done` field: "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available." In google-cloud-agentplatform 2.10.0 (`agentplatform/_genai/runtimes.py`), `create` and `update` call `_runtimes_utils._await_operation`, which loops `while not operation.done`; `delete` logs "Started Runtime delete operation" and returns the `DeleteRuntimeOperation` (fields `name`, `done`, `error`) without waiting, and the agent object's `delete` (`types/common.py`) returns `None`.
+- Adapted from the official docs: both Python delete examples save the operation that `client.runtimes.delete` returns and print its `name`. In google-cloud-agentplatform 2.10.0, `Runtimes.delete(*, name, force, config)` (`agentplatform/_genai/runtimes.py`) returns `types.DeleteRuntimeOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, and the agent object's `delete` (`agentplatform/_genai/types/common.py`) calls `self.api_client.delete(name=self.api_resource.name, ...)` and returns `None`.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)
