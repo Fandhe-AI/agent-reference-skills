@@ -61,7 +61,7 @@ Delete the registered agent: on the **Agents** tab open the **More options** men
 
 | Role | Scope | Purpose |
 |---|---|---|
-| Agent Registry API Editor (`roles/agentregistry.editor`) | The governance project where Agent Registry is enabled | Register agents in Agent Registry. |
+| Agent Registry API Editor (`roles/agentregistry.editor`) | The project you register into: the governance project where Agent Registry is enabled; with a management boundary, the management project for boundary-wide registration, or a member project for single-project operations | Register agents in Agent Registry. |
 
 ## Notes
 
@@ -71,6 +71,7 @@ Delete the registered agent: on the **Agents** tab open the **More options** men
 - Source: https://docs.cloud.google.com/agent-registry/quickstart-register-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
+- Required role: the source says to grant Agent Registry API Editor (`roles/agentregistry.editor`) "on the governance project where Agent Registry is enabled", and its prerequisites say that with a management boundary you "use the ID of your management project for boundary-wide discovery and registration, or specify a member project ID for single-project operations"; the table's scope combines the two.
 ## Related
 
 - [setup.md](./setup.md)

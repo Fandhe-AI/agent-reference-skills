@@ -51,7 +51,7 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
 | **Agent's own authority** | Cloud-based identity (OIDC ID tokens) | External tools and services | When an agent hosted on Google Cloud needs to authenticate to external backends, custom APIs, or third-party cloud platforms using its own identity and OpenID Connect (OIDC) identity federation. |
 | **Agent's own authority** | OAuth 2.0 (2-legged) | External tools and services | Recommended for machine-to-machine authentication with external services that support OAuth. You configure a 2-legged OAuth auth provider in Agent Identity auth manager to handle client credentials and access tokens. |
 | **Agent's own authority** | API key | External tools and services | For external services that require a cryptographic key or password for authentication. You configure an API key auth provider in Agent Identity auth manager to help securely store and manage the keys. |
-| **Agent's own authority** | HTTP basic auth | External tools and services | Uses plaintext passwords. This method is **not recommended**. You can store passwords similar to an API key. |
+| **Agent's own authority** | HTTP basic auth | External tools and services | Uses plaintext passwords (Basic auth sends the user ID and password Base64-encoded, not encrypted, so confidentiality in transit depends on TLS; RFC 7617, https://www.rfc-editor.org/rfc/rfc7617; not in the official docs). This method is **not recommended**. You can store passwords similar to an API key. |
 
 ### Identifier parts
 
@@ -79,6 +79,7 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
 - Adapted from the official docs: the source's A2A grant (`gcloud projects add-iam-policy-binding PROJECT_NUMBER --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID"`, with "`PROJECT_NUMBER`: Your project number.") uses one placeholder for two projects. When the parent agent runs in a member project and searches the registry of another governance project, the grant must be on the governance project while the principal names the parent agent's own project, so the example uses `GOVERNANCE_PROJECT_ID` and `PARENT_PROJECT_NUMBER`.
 - Token binding (not in the official docs): the source says bound access tokens "prevent token theft"; binding limits the reuse of a token that has leaked, not its exposure. For the path of each binding, per the source, agents "use mutual TLS (mTLS) with X.509 certificates when communicating directly with Google Cloud APIs" and "When agents interact across the Agent Gateway, they also use Demonstrating Proof of Possession (DPoP)".
 - Source: https://docs.cloud.google.com/logging/docs/audit/configure-data-access (Data Access audit logs "are disabled by default for all services except some BigQuery services")
+- HTTP basic auth: RFC 7617 says the scheme "is not considered to be a secure method of user authentication unless used in conjunction with some external secure system such as TLS (Transport Layer Security, [RFC5246]), as the user-id and password are passed over the network as cleartext" (https://www.rfc-editor.org/rfc/rfc7617).
 ## Related
 
 - [identity-delegation-architecture.md](./identity-delegation-architecture.md)
