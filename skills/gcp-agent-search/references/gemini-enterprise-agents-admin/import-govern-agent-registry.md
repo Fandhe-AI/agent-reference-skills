@@ -10,13 +10,22 @@ A Gemini Enterprise administrator can add an A2A agent from Agent Registry to a 
 
 The source has no code of its own for this page (the import is a Console flow). To see which agents are registered in Agent Registry in the region that matches the app (see the region alignment table):
 
+Adapted (not in the official docs): the gcloud help example lists `--location=us-central1` in the gcloud default project; here the project and location are `REGISTRY_PROJECT_ID` and `REGISTRY_LOCATION`, the registry associated with the app's Agent Gateway, since only that registry's agents can be imported and an `eu` app uses `europe-west1`. In gcloud 593.0.0, `--location` is the required flag of the location resource and the project is set with the `--project` flag ("provide the argument --project on the command line").
+
 ```bash
-gcloud agent-registry agents list --location=us-central1
+gcloud agent-registry agents list --project=REGISTRY_PROJECT_ID --location=REGISTRY_LOCATION
 ```
 
 Console flow to import: Gemini Enterprise page > app > **Agents** > **+ Add agent** > **Agents from Agent Registry** > **Add** > pick the agent > **Add agent** > review > **Next** > **Skip & Finish** (public agent or runtime permission already exists) or enter provider credentials > **Finish**. Then, under **User permissions** for the agent, **Add user** and assign the **Agent User** role to a user, a group or all users.
 
 ## Options / Props
+
+### Command placeholders
+
+| Placeholder | Description |
+|---|---|
+| `REGISTRY_PROJECT_ID` | The ID of the project that holds the Agent Registry associated with the app's Agent Gateway (added; see Notes). |
+| `REGISTRY_LOCATION` | The region of that Agent Registry, per the region alignment table: `us-central1` for an app in `global` or `us`, `europe-west1` for an app in `eu`. |
 
 ### Region alignment of app, gateway and registry
 
@@ -47,7 +56,8 @@ Console flow to import: Gemini Enterprise page > app > **Agents** > **+ Add agen
 - Data exposure: when end users can access an agent imported from Agent Registry, their query string (which may be rewritten from prior conversation context) and tool parameters may be sent to the agent, and to any tools or MCP servers the agent invokes, and those systems may be able to link this data with the user's identity; that data is subject to the agent provider's Terms of Service and Privacy Policy.
 - Egress governance: with Agent Gateway you can apply semantic and IAM control policies to egress agent traffic, defining allow and deny rules that restrict an agent's access to specific Agent Registry entries. Create IAM agent policies (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/assign-identity-iam) or configure semantic governance policies (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance).
 - If the A2A agent also uses Agent Identity auth manager for 3-legged OAuth, see the 3LO section of the A2A registration page.
-- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list (gcloud 593.0.0 help). The A2A registration page's agent card example writes `"protocolVersion": "0.3"`, while this page requires `0.3.0`, so it is not reused here.
+- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/agents/list (gcloud 593.0.0 help); the command above is adapted from it (see the next line).
+- Adapted from the official docs: the gcloud help example is `gcloud agent-registry agents list --location=us-central1`, which uses the gcloud default project and the US region. The command here sets `--project=REGISTRY_PROJECT_ID` and `--location=REGISTRY_LOCATION`, because Agent Registry resources are project-and-region-specific and only agents in the registry associated with the app's Agent Gateway can be imported (see Limitations above). The A2A registration page's agent card example writes `"protocolVersion": "0.3"`, while this page requires `0.3.0`, so it is not reused here.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/import-govern-agent-registry (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
