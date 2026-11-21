@@ -14,7 +14,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Actions | 対象外 | `actions` |
 | Advisory Notifications | `gcp-foundation` | `advisorynotifications` |
 | Agent Platform (Gemini Enterprise Agent Platform) (formerly Vertex AI) | `gcp-agent-platform` | `aiplatform` |
-| Agent Search (formerly Vertex AI Search) | `gcp-agent-platform` | `discoveryengine` |
+| Agent Search (formerly Vertex AI Search) | `gcp-agent-search` | `discoveryengine` |
 | AI Commerce Search API | `gcp-ai-apis` | `retail` |
 | AI Edge Portal | 対象外 | `aiedgeportal` |
 | AI Platform | `gcp-agent-platform` | `ml` |
@@ -162,7 +162,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Developer Connect | `gcp-devops` | `developerconnect` |
 | Device Streaming API | 対象外 | `devicestreaming` |
 | Dialogflow | `gcp-ai-apis` | `dialogflow` |
-| Discovery Engine | `gcp-agent-platform` | `discoveryengine` |
+| Discovery Engine | `gcp-agent-search` | `discoveryengine` |
 | Distributed Cloud Edge Container | `gcp-networking` | `edgecontainer` |
 | Distributed Cloud Edge Network | `gcp-networking` | `edgenetwork` |
 | Document AI | `gcp-ai-apis` | `clouddocumentai` |
@@ -353,7 +353,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Vector Search | `gcp-agent-platform` | `vectorsearch` |
 | Vertex AI (now Agent Platform (Gemini Enterprise Agent Platform)) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Agent Engine (formerly LangChain on Vertex AI) | `gcp-agent-platform` | `aiplatform` |
-| Vertex AI Search (now Agent Search) | `gcp-agent-platform` | `discoveryengine` |
+| Vertex AI Search (now Agent Search) | `gcp-agent-search` | `discoveryengine` |
 | Video Stitcher API | `gcp-ai-apis` | `videostitcher` |
 | Vision AI | `gcp-ai-apis` | `visionai` |
 | Visual Inspection AI | `gcp-agent-platform-ml` | `visualinspection` |
