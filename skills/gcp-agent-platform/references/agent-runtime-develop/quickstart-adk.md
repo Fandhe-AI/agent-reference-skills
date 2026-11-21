@@ -144,20 +144,19 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. This runs in the same Python session as the deploy step and reuses its `remote_agent` and `GCS_DIR_NAME`: it reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` and stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, requests that operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage) and stops if it has `error`, and only then deletes the objects under that folder. `delete` does not remove the staging bucket or the uploaded artifacts; the objects of other deployments in a shared bucket are not under this folder (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, and requests that operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), stopping if it has `error`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
 
 ```python
 import time
 
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
-from google.cloud import storage
 
 # This deployment's staged pickle: gs://BUCKET_NAME/GCS_DIR_NAME/agent_engine.pkl
 pickle_uri = remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri
-bucket_name, _, object_name = pickle_uri.removeprefix("gs://").partition("/")
-prefix = object_name.rpartition("/")[0] + "/"
-if prefix != f"{GCS_DIR_NAME}/":
+STAGING_BUCKET, _, object_name = pickle_uri.removeprefix("gs://").partition("/")
+STAGING_PREFIX = object_name.rpartition("/")[0] + "/"
+if STAGING_PREFIX != f"{GCS_DIR_NAME}/":
     raise ValueError("The staged files are not in this run's GCS_DIR_NAME; nothing deleted")
 
 operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
@@ -174,9 +173,17 @@ while True:
     time.sleep(10)
 if "error" in op:
     raise RuntimeError(f"The delete operation failed, staged files kept: {op['error']}")
+```
+
+Step 2 runs only after step 1 finished without an exception. It deletes the objects under `STAGING_PREFIX` in `STAGING_BUCKET` and does not use the runtime, so if it stops partway (for example, a missing permission or a transient error), run step 2 again in the same session; do not run step 1 again, because the runtime is already deleted. Each run lists only the objects that are left, so the objects of other deployments in a shared bucket, which are not under this folder, are not touched.
+
+Adapted (not in the official docs): deletes the staged files of this deployment with google-cloud-storage, after step 1 (Notes).
+
+```python
+from google.cloud import storage
 
 storage_client = storage.Client(project="PROJECT_ID")
-for blob in storage_client.list_blobs(bucket_name, prefix=prefix):
+for blob in storage_client.list_blobs(STAGING_BUCKET, prefix=STAGING_PREFIX):
     blob.delete()
 ```
 
@@ -233,7 +240,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 - Adapted from the official docs: the extras are written `agent-engines`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
-- Adapted from the official docs: the clean-up uses `client.agent_engines.delete(name=..., force=True)` instead of the source's `remote_agent.delete(force=True)`. In google-cloud-aiplatform 2.10.0, `AgentEngines.delete` (`vertexai/_genai/agent_engines.py`) logs "Started AgentEngine delete operation" and returns `DeleteAgentEngineOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, `DeleteAgentEngineConfig` has only `http_options` (no wait option), and the agent object's `delete` (`vertexai/_genai/types/common.py`) calls it and returns `None`. The Python clean-up uses only these APIs: `ReasoningEngineSpecPackageSpec.pickle_object_gcs_uri`, which `AgentEngines._set_package_spec` sets to `"{}/{}/{}".format(staging_bucket, gcs_dir_name, _BLOB_FILENAME)` with `_BLOB_FILENAME = "agent_engine.pkl"` (google-cloud-aiplatform 2.10.0); `google.auth.default` and `google.auth.transport.requests.AuthorizedSession` (google-auth 2.63.0); and `storage.Client.list_blobs(bucket_or_name, ..., prefix=...)` ("Prefix used to filter blobs.") and `Blob.delete` ("Deletes a blob from Cloud Storage.") from google-cloud-storage 3.17.1. google-cloud-aiplatform 2.10.0 requires `google-auth<3.0.0,>=2.47.0` and `google-cloud-storage<4.0.0` (`>=1.32.0` before Python 3.13, `>=3.10.0` from 3.13), so no package is added. The prefix ends with `/`, so a folder whose name starts with this one (such as `GCS_DIR_NAME` plus more characters) is not matched.
+- Adapted from the official docs: the clean-up uses `client.agent_engines.delete(name=..., force=True)` instead of the source's `remote_agent.delete(force=True)`. In google-cloud-aiplatform 2.10.0, `AgentEngines.delete` (`vertexai/_genai/agent_engines.py`) logs "Started AgentEngine delete operation" and returns `DeleteAgentEngineOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, `DeleteAgentEngineConfig` has only `http_options` (no wait option), and the agent object's `delete` (`vertexai/_genai/types/common.py`) calls it and returns `None`. The Python clean-up (step 1 and step 2) uses only these APIs: `ReasoningEngineSpecPackageSpec.pickle_object_gcs_uri`, which `AgentEngines._set_package_spec` sets to `"{}/{}/{}".format(staging_bucket, gcs_dir_name, _BLOB_FILENAME)` with `_BLOB_FILENAME = "agent_engine.pkl"` (google-cloud-aiplatform 2.10.0); `google.auth.default` and `google.auth.transport.requests.AuthorizedSession` (google-auth 2.63.0); and `storage.Client.list_blobs(bucket_or_name, ..., prefix=...)` ("Prefix used to filter blobs.") and `Blob.delete` ("Deletes a blob from Cloud Storage.") from google-cloud-storage 3.17.1. google-cloud-aiplatform 2.10.0 requires `google-auth<3.0.0,>=2.47.0` and `google-cloud-storage<4.0.0` (`>=1.32.0` before Python 3.13, `>=3.10.0` from 3.13), so no package is added. The prefix ends with `/`, so a folder whose name starts with this one (such as `GCS_DIR_NAME` plus more characters) is not matched.
 ## Related
 
 - [setup.md](./setup.md)

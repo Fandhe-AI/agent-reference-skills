@@ -8,6 +8,8 @@ Before using Agent Runtime you need a Google Cloud project with billing enabled,
 
 ## Signature / Usage
 
+Before the first API call on this page (not in the official docs), enable the API with `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID`, as in quickstart-adk.md. The source: "To enable APIs, you need the `serviceusage.services.enable` permission. If you don't have this permission, ask your administrator to grant you the Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`) role."
+
 ### Install the SDK
 
 Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112.0` is parsed by the shell as an output redirection to a file named `=1.112.0`. The version is pinned to `==2.10.0`, the version these pages were checked against, instead of the source's lower bound: google-cloud-aiplatform 1.112.0 has no `IdentityType` in `vertexai/_genai/types` (checked in its wheel), and the lowest version with every feature the later code uses was not determined. The extras are written `agent-engines` and `llama-index` (as the package metadata declares; the source writes `agent_engines` and `llama_index`).
