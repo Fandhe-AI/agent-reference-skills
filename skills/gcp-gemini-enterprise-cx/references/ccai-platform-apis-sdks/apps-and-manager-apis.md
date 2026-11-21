@@ -16,7 +16,7 @@ The Contact Center AI Platform (CCAI Platform) tenant APIs support integration w
 
 The API key that you provide can't be retrieved later. Be sure to store it securely.
 
-Per the credential management steps below, you do not enter a key: you "Enter a name, and then click **Create**. Your new token appears. This token does not appear again, so be sure to store it in a secure place." (https://docs.cloud.google.com/contact-center/ccai-platform/docs/api-credentials). Copy the token then.
+Follow the credential management steps below instead: enter a name, click **Create**, and copy the token then, because "This token does not appear again" (https://docs.cloud.google.com/contact-center/ccai-platform/docs/api-credentials).
 
 - The subdomain is used as the `{username}` variable.
 - The token is used as the `{password}` variable.
@@ -74,6 +74,7 @@ The **Credential management** section is in the CCAI Platform portal under **Set
 - Adapted from the official docs: `{chat_id}` in `https://YOUR_SUBDOMAIN.YOUR_DOMAIN/apps/api/v1/chats/{chat_id}` became `CHAT_ID`. URL globbing is done by curl, not by the shell (`man curl` 8.7.1, `-g, --globoff`: "This option switches off the "URL globbing parser". When you set this option, you can specify URLs that contain the letters {}[] without having curl itself interpret them."). The source's unquoted URL is also double-quoted.
 - There is no Discovery document for the CCAI Platform tenant APIs; the pages follow the twin as written.
 - Corrected from the official docs: `-u "YOUR_SUBDOMAIN:YOUR_API_TOKEN"` puts the API token on the command line; the page passes the user name only and lets curl prompt for it. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source inconsistency: the create steps' note says "The API key that you provide can't be retrieved later", while the credential management steps say "Enter a name, and then click **Create**. Your new token appears." (the portal generates the token and shows it once). Both are kept as written; follow the credential management steps.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/manager-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/api-credentials (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

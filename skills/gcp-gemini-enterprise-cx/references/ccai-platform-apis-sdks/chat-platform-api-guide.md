@@ -16,6 +16,7 @@ End-to-end flow for a backend service that connects a customer-owned chat experi
 - A public HTTPS webhook endpoint configured in developer settings, with a primary secret generated. The webhooks page says CCAI Platform "begins delivering events after webhooks are enabled and a webhook URL and primary secret are set" and calls the secondary secret "An optional second token" that lets you rotate secrets without missing events; generate it too if you plan to rotate secrets (webhooks.md).
 - The queue or menu new chats enter; for a queue-selection virtual agent, configure it and assign it to the entry queue before creating chats.
 - A stable end-user identifier, and storage for the CCAI Platform end-user ID the API returns.
+- Not in the official docs: because "If an end user already exists with the same identifier, CCAI Platform updates the record and returns the existing end user's information.", take `identifier` only from a server-side value mapped to the authenticated account, never from client input, and store the returned `end_user_id` only on that same account.
 - Retries and backoff: CCAI Platform rate-limits the Apps API; avoid bursts for a single tenant.
 
 ### Authenticate Apps API requests
