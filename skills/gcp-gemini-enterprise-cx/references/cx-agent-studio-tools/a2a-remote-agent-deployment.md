@@ -48,6 +48,38 @@ gcloud run deploy my-adk-agent \
 
 Then grant the `roles/run.invoker` role on the Cloud Run service to your calling project's CX Agent Studio service agent (`service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com`; not in the official docs: grant it to that service agent only), and attach the Cloud Run service URL as described in Configure an A2A Protocol tool.
 
+Not in the official docs: if you redeploy an existing service, check its IAM policy for broad `roles/run.invoker` bindings. `--no-allow-unauthenticated` handles only `allUsers` (gcloud 593.0.0 `command_lib/run/serverless_operations.py`: `ALLOW_UNAUTH_POLICY_BINDING_MEMBER = 'allUsers'`); a binding for `allAuthenticatedUsers` ("anyone who is authenticated with a Google account or a service account", GA `gcloud run services remove-iam-policy-binding` help) stays, and lets any such principal call the service.
+
+Adapted (not in the official docs): the GA `gcloud run services get-iam-policy` help example (`gcloud run services get-iam-policy --region=us-central1 my-service`) with this page's service name and project.
+
+```bash
+gcloud run services get-iam-policy my-adk-agent \
+  --project=PROJECT_ID \
+  --region=us-central1
+```
+
+Adapted (not in the official docs): the GA `gcloud run services remove-iam-policy-binding` help example, with this page's service name and project, the members `allAuthenticatedUsers` and `allUsers` instead of `user:test-user@gmail.com`, and `--all` ("Remove all bindings with this role and principal, irrespective of any conditions."). Run each command only if the policy shows that member with `roles/run.invoker`; a member that is not in the policy is not stated to be ignored.
+
+```bash
+gcloud run services remove-iam-policy-binding my-adk-agent \
+  --project=PROJECT_ID \
+  --region=us-central1 \
+  --member=allAuthenticatedUsers \
+  --role=roles/run.invoker \
+  --all
+```
+
+Adapted (not in the official docs): the same help example for the member `allUsers` ("anyone who is on the internet, with or without a Google account"), in case the redeploy with `--no-allow-unauthenticated` did not remove it.
+
+```bash
+gcloud run services remove-iam-policy-binding my-adk-agent \
+  --project=PROJECT_ID \
+  --region=us-central1 \
+  --member=allUsers \
+  --role=roles/run.invoker \
+  --all
+```
+
 ### Deploy to Agent Runtime (Vertex AI Agent Engine)
 
 Define your dependencies in `requirements.txt`:
@@ -104,7 +136,7 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 
 ## Notes
 
-- Adapted from the official docs: the source's `gcloud run deploy` command has no `--allow-unauthenticated`, and leaving that flag out is not documented to remove an existing unauthenticated binding on a redeploy; the page adds `--no-allow-unauthenticated` and `--invoker-iam-check`. Grant `roles/run.invoker` on the service only to the calling project's CX Agent Studio service agent, `service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com` (the outbound identity on the A2A Protocol tools page; `PROJECT_NUMBER` is the calling project's number), and not to `allUsers`, `allAuthenticatedUsers` or other principals. Do not make the service public. `--no-cpu-throttling`, `--memory` and `--source` exist in GA `gcloud run deploy` (gcloud 593.0.0).
+- Adapted from the official docs: the source's `gcloud run deploy` command has no `--allow-unauthenticated`, and leaving that flag out is not documented to remove an existing unauthenticated binding on a redeploy; the page adds `--no-allow-unauthenticated` and `--invoker-iam-check`. Grant `roles/run.invoker` on the service only to the calling project's CX Agent Studio service agent, `service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com` (the outbound identity on the A2A Protocol tools page; `PROJECT_NUMBER` is the calling project's number), and not to `allUsers`, `allAuthenticatedUsers` or other principals. Do not make the service public. `--no-allow-unauthenticated` removes only the `allUsers` binding, so for an existing service the page also checks the policy with `gcloud run services get-iam-policy` and removes `allAuthenticatedUsers` and `allUsers` bindings for `roles/run.invoker` with `gcloud run services remove-iam-policy-binding ... --all` (commands adapted from the GA help examples; not in the official docs). `--no-cpu-throttling`, `--memory` and `--source` exist in GA `gcloud run deploy` (gcloud 593.0.0).
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
 - Creating an engine deploys a billable service with `min_instances` 1 and `max_instances` 10 and resource limits `cpu` 4 / `memory` 8Gi; try it in a disposable project first. `client.agent_engines.create` waits for the create operation to finish before returning (in the `google-cloud-aiplatform` 2.10.0 source, `vertexai/_genai/agent_engines.py` polls the operation with `_await_operation`). The private helper `_generate_class_methods_spec_or_raise` exists in `vertexai/agent_engines/_agent_engines.py` of the same release.
 - Pinned versions in the source: `google-adk[a2a]==1.32.0` and `a2a-sdk[all]==0.3.26` in the Dockerfile; `a2a-sdk==0.3.26` and `google-adk[a2a]>=1.15.0,<2.0.0` in `requirements.txt` for Agent Runtime.

@@ -57,7 +57,7 @@ gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION
 
 ### Model Armor: protect MCP tool calls and responses with a floor setting
 
-Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; here it passes `--no-enable-google-mcp-server-cloud-logging` (GA `gcloud model-armor floorsettings update` help, gcloud 593.0.0: "Use --enable-google-mcp-server-cloud-logging to enable and --no-enable-google-mcp-server-cloud-logging to disable."), so this step turns on inspection and blocking only, and logging is a separate step below.
+Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; it is left out here, so this step turns on inspection and blocking and does not change the logging setting. Turning logging on and off are the separate steps below. The GA help does not say what happens to a field whose flag is left out; in gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), `google_mcp_server_floor_setting.enable_cloud_logging` is added to the update mask only when `--[no-]enable-google-mcp-server-cloud-logging` is given, and `--add-integrated-services` without that flag adds only the enforcement fields.
 
 ```bash
 gcloud model-armor floorsettings update \
@@ -65,7 +65,6 @@ gcloud model-armor floorsettings update \
 --enable-floor-setting-enforcement=TRUE \
 --add-integrated-services=GOOGLE_MCP_SERVER \
 --google-mcp-server-enforcement-type=INSPECT_AND_BLOCK \
---no-enable-google-mcp-server-cloud-logging \
 --malicious-uri-filter-settings-enforcement=ENABLED \
 --add-rai-settings-filters='[{"confidenceLevel": "MEDIUM_AND_ABOVE", "filterType": "DANGEROUS"}]'
 ```
@@ -80,6 +79,16 @@ Adapted (not in the official docs): the `--enable-google-mcp-server-cloud-loggin
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-google-mcp-server-cloud-logging
+```
+
+### Model Armor: stop logging MCP sanitization results
+
+Adapted (not in the official docs): the disabling form of the same flag, run as its own update (GA `gcloud model-armor floorsettings update` help, gcloud 593.0.0: "Use --enable-google-mcp-server-cloud-logging to enable and --no-enable-google-mcp-server-cloud-logging to disable."). Like the enabling form, it adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask.
+
+```bash
+gcloud model-armor floorsettings update \
+--full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+--no-enable-google-mcp-server-cloud-logging
 ```
 
 ### Model Armor: stop scanning MCP traffic
@@ -101,7 +110,7 @@ gcloud model-armor floorsettings update \
 - Example tools advertised by the server: `list_agents()`, `create_tool(name, python_code, ...)`, `update_instruction(agent_name, new_instruction)`, `run_evaluation(dataset)`. The full tool list is on the Customer Experience Agent Studio MCP reference page.
 - Limitations: large agent configurations may exceed the context window of some coding models when retrieving full agent definitions; fetch specific sub-components (for example one tool) and restart the agent session periodically. Direct mutation (API calls) is generally faster for small changes; for massive refactors use the Export, Local Edit, Import workflow.
 - The MCP server can change and delete CX Agent Studio resources (for example agents, tools and instructions) on behalf of the connected AI application. Use a dedicated identity, and try it in a disposable project first.
-- Adapted from the official docs: the source enables MCP inspection and Cloud Logging in one `gcloud model-armor floorsettings update` command (`--enable-google-mcp-server-cloud-logging`); the page enables inspection and blocking with `--no-enable-google-mcp-server-cloud-logging` and moves logging to a separate opt-in update with `--enable-google-mcp-server-cloud-logging`.
+- Adapted from the official docs: the source enables MCP inspection and Cloud Logging in one `gcloud model-armor floorsettings update` command (`--enable-google-mcp-server-cloud-logging`); the page enables inspection and blocking without any logging flag (the existing logging setting is not changed), and turns logging on and off in separate updates with `--enable-google-mcp-server-cloud-logging` and `--no-enable-google-mcp-server-cloud-logging`.
 - Model Armor: when Model Armor is enabled with logging enabled, it logs the entire payload, which might expose sensitive information in your logs. Model Armor is available in certain regions; using an MCP server in a jurisdiction Model Armor doesn't support can change routing and might break data residency compliance for in-use and in-transit data.
 - Don't enable the prompt injection and jailbreak filter unless your MCP traffic carries natural language data. If the agent and the MCP server are in different projects you can create floor settings in both projects; Model Armor is then invoked twice.
 - Floor settings and general Model Armor configuration can affect more than MCP: because Model Armor integrates with services like Vertex AI, any change to floor settings can affect traffic scanning and safety behaviors across all integrated services. Floor setting changes apply to the whole project.
