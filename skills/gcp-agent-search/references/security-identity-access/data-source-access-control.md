@@ -1,0 +1,153 @@
+---
+source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control
+---
+
+# Data source access control for Agent Search apps
+
+Preview. Data source access control limits the documents users can see in a search app's results: Google uses your identity provider to identify the end user and decide whether they may access each returned document. It is available for Cloud Storage, BigQuery, Google Drive and all third-party data sources, and turning it on is a one-time procedure. The data store must be created with access control enabled (`aclEnabled`) and the documents must carry `acl_info` metadata.
+
+## Signature / Usage
+
+### ACL metadata for Cloud Storage (unstructured data)
+
+```json
+{
+   "id": "<your-id>",
+   "jsonData": "<JSON string>",
+   "content": {
+     "mimeType": "<application/pdf or text/html>",
+     "uri": "gs://<your-gcs-bucket>/directory/filename.pdf"
+   },
+   "acl_info": {
+     "readers": [
+       {
+         "principals": [
+           { "group_id": "group_1" },
+           { "user_id": "user_1" }
+         ]
+       }
+     ]
+   }
+ }
+```
+
+For structured data the same `acl_info` object is used without `content`. When creating the data store through the API, include the flag `"aclEnabled": "true"` in the JSON payload; in the console select **This data store contains access control information**. On import set `GcsSource.dataSchema` (v1alpha reference) to `document` and upload the metadata from the same bucket as the data.
+
+### Predefined BigQuery schema (structured data)
+
+Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`; in the console select **JSONL for structured data with metadata**.
+
+```json
+[
+  {
+    "name": "id",
+    "mode": "REQUIRED",
+    "type": "STRING",
+    "fields": []
+  },
+  {
+    "name": "jsonData",
+    "mode": "NULLABLE",
+    "type": "STRING",
+    "fields": []
+  },
+  {
+    "name": "acl_info",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+      {
+        "name": "readers",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+          {
+            "name": "principals",
+            "type": "RECORD",
+            "mode": "REPEATED",
+            "fields": [
+              {
+                "name": "user_id",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              },
+              {
+                "name": "group_id",
+                "type": "STRING",
+                "mode": "NULLABLE"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
+```
+
+### Workforce pool attribute mappings (third-party identity providers)
+
+Microsoft Entra ID with OIDC:
+
+```text
+google.subject=assertion.email
+google.groups=assertion.groups
+```
+
+Microsoft Entra ID with SAML:
+
+```text
+google.subject=assertion.attributes['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'][0]
+google.groups=assertion.attributes['http://schemas.microsoft.com/ws/2008/06/identity/claims/groups']
+```
+
+Okta with OIDC:
+
+```text
+google.subject=assertion.email
+google.groups=assertion.groups
+```
+
+Okta with SAML:
+
+```text
+google.subject=assertion.subject
+google.groups=assertion.attributes['groups']
+```
+
+## Options / Props
+
+### Limitations
+
+| Limit | Value |
+|---|---|
+| Readers per document | 3000; each principal (group or individual user) counts as a reader |
+| Identity providers | One per Agent Search-supported location |
+| Access-controlled setting | Chosen at data store creation; can't be turned on or off for an existing data store |
+| Console | **Data** > **Documents** tab shows no data for access-controlled data sources |
+| Preview of results | Sign in to the Workforce Identity Federation console (**Preview with federated identity**) |
+
+### Permissions for a custom IAM role for searching users
+
+| Permission |
+|---|
+| `discoveryengine.answers.get` |
+| `discoveryengine.servingConfigs.answer` |
+| `discoveryengine.servingConfigs.search` |
+| `discoveryengine.sessions.get` |
+| `discoveryengine.widgetConfigs.get` |
+
+## Notes
+
+- Supported authentication frameworks: Google Identity (case 1: all user identities and user groups are present and managed through Google Cloud; case 2: a third-party identity provider whose identities are synced with Google Identity, and end users authenticate with Google Identity; case 3: synced identities, but authentication still uses the third-party provider through SSO configured with Google Identity), or third-party identity provider federation (for example Microsoft Entra ID, Okta, or Ping without syncing identities into Google Cloud Identity), which requires setting up Workforce Identity Federation before you can turn on data source access control. If you use third-party connectors, the `google.subject` attribute must map to the email address field in the external identity provider.
+- Connect the identity provider in the console under **AI Applications** > **Settings** > **Authentication** (edit the location, select the provider and, for third-party, the workforce pool). Google Drive and third-party data sources need no extra configuration at app creation.
+- Caution from the source: Google previously recommended the Discovery Engine Viewer role; it can grant broader permissions than users need. It is suitable for initial testing; for production Google recommends the custom IAM role above, granted to a user group (a Google group for Google Identity, or a single group of the workforce pool for a third-party provider).
+- Search widget on an access-controlled app: grant the Discovery Engine Viewer role to users who make search API calls, and pass an authorization token to the widget (OAuth 2.0 access tokens for Google Identity; short-lived tokens for Workforce Identity Federation).
+- Left out: the unstructured BigQuery schema block in the source lacks a comma between the `content` and `acl_info` entries (invalid JSON), so it is omitted here; it is the structured schema above plus a `content` record (`mimeType`, `uri`).
+- The source also shows Console steps and the structured Cloud Storage and unstructured BigQuery blocks.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [cmek.md](./cmek.md)
+- [identity.md](./identity.md)

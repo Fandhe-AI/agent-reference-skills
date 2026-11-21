@@ -1,0 +1,233 @@
+---
+source: https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results
+---
+
+# Preview and Get Search Results
+
+How to preview search results in the Google Cloud console and get them from the Agent Search (Discovery Engine) API with `engines.servingConfigs.search` (OAuth) or `engines.servingConfigs.searchLite` (API key, public websites only). Covers exact-match quoting, `AND` / `OR` operators, page-size limits, document-relevance scores and the summarization model used by console versus API.
+
+## Signature / Usage
+
+### Search an app (structured or unstructured data)
+
+Run the command by itself and type each value on its own line after its prompt appears, in this order: `QUERY`, `USER_PSEUDO_ID`, `ORDER_BY`, `FILTER`, then `BOOST_SPEC`, `FACET_SPEC`, `QUERY_EXPANSION_SPEC`, `SPELL_CORRECTION_SPEC`, `CONTENT_SEARCH_SPEC` and `DATA_STORE_SPEC`, each as one line of JSON object. `QUERY` must not be empty; every other value is optional, and an empty line leaves its field out of the request. `jq` (required) encodes `QUERY`, `USER_PSEUDO_ID`, `ORDER_BY` and `FILTER` as JSON strings and parses each spec line; nothing is sent if `QUERY` is missing or empty, or if a spec line is not a JSON object. When you paste, paste the command alone: lines pasted together with it are read as values. In a script run as `bash script.sh`, `read` reads the standard input of the script, not the next lines of the script (they run as commands, and with no input nothing is sent), so pass the 10 values on standard input, one per line in the order above with an empty line for an empty value, for example `printf '%s\n' "$QUERY" "$USER_PSEUDO_ID" "$ORDER_BY" "$FILTER" "$BOOST_SPEC" "$FACET_SPEC" "$QUERY_EXPANSION_SPEC" "$SPELL_CORRECTION_SPEC" "$CONTENT_SEARCH_SPEC" "$DATA_STORE_SPEC" | bash script.sh`, or `bash script.sh <<'EOF'` followed by the 10 lines and a line `EOF`.
+
+Adapted (not in the official docs): removed the trailing comma after `dataStoreSpecs` (invalid JSON) and replaced the invalid `{"DATA_STORE_SPEC"}` element with `DATA_STORE_SPEC`, a placeholder for one DataStoreSpec object. The source's `facetSpec` field is written as `facetSpecs`, a list that holds the one `FACET_SPEC` object, because the `discoveryengine.v1` `SearchRequest` schema defines `facetSpecs` (array of `SearchRequestFacetSpec`) and no `facetSpec`. Also, the request body is built with `printf '%s\n' ... | jq -Rn '[inputs] as [...] | {...}'` from the values read by one `IFS= read -r` per placeholder and sent on standard input with `--data @-`, instead of putting `"QUERY"`, `"USER_PSEUDO_ID"`, `"ORDER_BY"`, `"FILTER"` and the spec objects inside the single-quoted `-d '{...}'` argument, so apostrophes, double quotes and backslashes in these values cannot break the shell quoting or the JSON. `printf` is a shell builtin, so these values reach `jq` on standard input, not in its arguments (the process list). Each spec line is parsed with `fromjson` and must be a JSON object (`error(...)` otherwise); empty optional values are removed with `with_entries(select(...))`. The body is built first (`BODY=$(... | jq ...) &&`), so a failed check ends the `&&` chain before `curl` runs; `PAGE_SIZE` and `OFFSET` are unchanged. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs. Each `read` is preceded by `printf '%s: ' NAME >&2` (`(hidden)` before a secret read with `-s`), so the field name is shown as a prompt on standard error and never reaches standard output or the request body.
+
+```bash
+( set +x; set +a; unset TOKEN QUERY USER_PSEUDO_ID ORDER_BY FILTER BOOST_SPEC FACET_SPEC QUERY_EXPANSION_SPEC SPELL_CORRECTION_SPEC CONTENT_SEARCH_SPEC DATA_STORE_SPEC BODY; printf '%s: ' QUERY >&2 && IFS= read -r QUERY && printf '%s: ' USER_PSEUDO_ID >&2 && IFS= read -r USER_PSEUDO_ID && printf '%s: ' ORDER_BY >&2 && IFS= read -r ORDER_BY && printf '%s: ' FILTER >&2 && IFS= read -r FILTER &&
+printf '%s: ' BOOST_SPEC >&2 && IFS= read -r BOOST_SPEC && printf '%s: ' FACET_SPEC >&2 && IFS= read -r FACET_SPEC && printf '%s: ' QUERY_EXPANSION_SPEC >&2 && IFS= read -r QUERY_EXPANSION_SPEC &&
+printf '%s: ' SPELL_CORRECTION_SPEC >&2 && IFS= read -r SPELL_CORRECTION_SPEC && printf '%s: ' CONTENT_SEARCH_SPEC >&2 && IFS= read -r CONTENT_SEARCH_SPEC && printf '%s: ' DATA_STORE_SPEC >&2 && IFS= read -r DATA_STORE_SPEC &&
+[ -n "$QUERY" ] &&
+BODY=$(printf '%s\n' "$QUERY" "$USER_PSEUDO_ID" "$ORDER_BY" "$FILTER" \
+  "$BOOST_SPEC" "$FACET_SPEC" "$QUERY_EXPANSION_SPEC" \
+  "$SPELL_CORRECTION_SPEC" "$CONTENT_SEARCH_SPEC" "$DATA_STORE_SPEC" |
+jq -Rn 'def spec($name; $text):
+  if $text == "" then null
+  else ($text | fromjson) as $v
+    | if ($v | type) == "object" then $v else error("\($name) must be a JSON object") end
+  end;
+[inputs] as [$query, $user_pseudo_id, $order_by, $filter, $boost_spec, $facet_spec, $query_expansion_spec, $spell_correction_spec, $content_search_spec, $data_store_spec] |
+{
+"query": $query,
+"userPseudoId": $user_pseudo_id,
+"pageSize": "PAGE_SIZE",
+"offset": "OFFSET",
+"orderBy": $order_by,
+"filter": $filter,
+"boostSpec": spec("BOOST_SPEC"; $boost_spec),
+"facetSpecs": [spec("FACET_SPEC"; $facet_spec)],
+"queryExpansionSpec": spec("QUERY_EXPANSION_SPEC"; $query_expansion_spec),
+"spellCorrectionSpec": spec("SPELL_CORRECTION_SPEC"; $spell_correction_spec),
+"contentSearchSpec": spec("CONTENT_SEARCH_SPEC"; $content_search_spec),
+"dataStoreSpecs": [spec("DATA_STORE_SPEC"; $data_store_spec)]
+} | with_entries(select(.value != "" and .value != null and .value != [null]))') &&
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" |
+curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search:search" \
+--data @- )
+```
+
+### Search with an API key (searchLite, public websites)
+
+Run the command by itself in bash or zsh (it uses process substitution, `<(...)`) and type the API key (not echoed), then the query text and `USER_PSEUDO_ID` on one line each; nothing is sent if a value is empty. The command's exit status is non-zero (1) when nothing was sent, when curl fails, or when the server returns an HTTP status of 400 or greater (`--fail-with-body` needs curl 7.76.0 or later). `jq` (required) encodes `QUERY` and `USER_PSEUDO_ID` as JSON strings. Type the key only once `read -rs` waits for it; never put it in the same paste or a script. The command sends no HTTP referrer, so use a key restricted to the external IP address of the machine that runs it; a key with a website restriction works only from an allowed site (see [migrate-from-cse.md](../agent-search-overview-setup/migrate-from-cse.md)).
+
+Adapted (not in the official docs): removed the `servingConfig` body field, because the `discoveryengine.v1` request schema (`SearchRequest`) does not define it and the URL path already carries the serving config (`v1/{+servingConfig}:searchLite`). Also, the request body is built with `printf '%s\n' ... | jq -Rn '[inputs] as [...] | {...}'` from the text read by `IFS= read -r QUERY` and sent on standard input with `--data @-`, instead of putting `"QUERY"` and `"USER_PSEUDO_ID"` inside the single-quoted `-d '{...}'` argument, so apostrophes, double quotes and backslashes in the query cannot break the shell quoting or the JSON; every other field is unchanged. The API key is read with `IFS= read -rs API_KEY` (not echoed, not in the shell history; an empty key or query sends nothing, checked after both lines are read) and sent in the `X-Goog-Api-Key` request header instead of the `?key=API_KEY` query parameter. curl reads that header from a file (`-H @<(printf 'X-Goog-Api-Key: %s\n' "$API_KEY")`): `printf` is a shell builtin and process substitution passes curl only a file name such as `/dev/fd/63`, so the key is in neither the request URL nor any process's arguments. `curl --fail-with-body` makes an HTTP status of 400 or greater a failure (exit code 22), and `rc=$?; unset API_KEY; [ "$rc" -eq 0 ]` clears the variable and then sets the exit status to 0, or to 1 if the request failed, without exiting an interactive shell. `printf` is a shell builtin, so these values reach `jq` on standard input, not in its arguments (the process list). The body is built in its own step (`BODY=$(... | jq ...) &&`) and piped to `curl` with the `printf` builtin, so a `jq` error stops the command before `curl` runs. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the API key, and `API_KEY` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs. Each `read` is preceded by `printf '%s: ' NAME >&2` (`(hidden)` before a secret read with `-s`), so the field name is shown as a prompt on standard error and never reaches standard output or the request body.
+
+```bash
+( set +x; set +a; unset API_KEY QUERY USER_PSEUDO_ID BODY; printf '%s (hidden): ' API_KEY >&2 && IFS= read -rs API_KEY && printf '\n' >&2 && printf '%s: ' QUERY >&2 && IFS= read -r QUERY && printf '%s: ' USER_PSEUDO_ID >&2 && IFS= read -r USER_PSEUDO_ID && [ -n "$API_KEY" ] && [ -n "$QUERY" ] && [ -n "$USER_PSEUDO_ID" ] &&
+BODY=$(printf '%s\n' "$QUERY" "$USER_PSEUDO_ID" |
+jq -Rn '[inputs] as [$query, $user_pseudo_id] | {
+"query": $query,
+"userPseudoId": $user_pseudo_id
+}') &&
+printf '%s' "$BODY" |
+curl -q --fail-with-body -X POST -H "Content-Type: application/json" \
+-H @<(printf 'X-Goog-Api-Key: %s\n' "$API_KEY") \
+"https://discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search:searchLite" \
+--data @-; rc=$?; unset API_KEY; [ "$rc" -eq 0 ] )
+```
+
+### Return document-relevance scores
+
+Run the command by itself and type the query text on one line after the prompt appears; `jq` (required) encodes `QUERY` as a JSON string, and nothing is sent if the input ends first or the line is empty. When you paste, paste the command alone: a line pasted together with it is read as the query. In a script run as `bash script.sh`, `read` reads the standard input of the script, not the next line of the script (that line runs as a command, and with no input nothing is sent), so pass the query on standard input, for example `printf '%s\n' "$QUERY" | bash script.sh`, or `bash script.sh <<'EOF'` followed by the query and a line `EOF`.
+
+Adapted (not in the official docs): removed the `servingConfig` body field, because the `discoveryengine.v1` request schema (`SearchRequest`) does not define it and the URL path already carries the serving config (`v1/{+servingConfig}:search`). Also, the request body is built with `printf '%s\n' ... | jq -Rn '[inputs] as [...] | {...}'` from the text read by `IFS= read -r QUERY`, rejected with `[ -n ... ]` when empty, and sent on standard input with `--data @-`, instead of putting `"QUERY"` inside the single-quoted `-d '{...}'` argument, so apostrophes, double quotes and backslashes in the query cannot break the shell quoting or the JSON; every other field is unchanged. `printf` is a shell builtin, so these values reach `jq` on standard input, not in its arguments (the process list). The body is built in its own step (`BODY=$(... | jq ...) &&`) and piped to `curl` with the `printf` builtin, so a `jq` error stops the command before `curl` runs. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs. Each `read` is preceded by `printf '%s: ' NAME >&2` (`(hidden)` before a secret read with `-s`), so the field name is shown as a prompt on standard error and never reaches standard output or the request body.
+
+```bash
+( set +x; set +a; unset TOKEN QUERY BODY; printf '%s: ' QUERY >&2 && IFS= read -r QUERY && [ -n "$QUERY" ] && BODY=$(printf '%s\n' "$QUERY" |
+jq -Rn '[inputs] as [$query] | {
+     "query": $query,
+     "relevanceScoreSpec": {
+       "returnRelevanceScore": true
+     }
+}') &&
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" |
+curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search:search" \
+--data @- )
+```
+
+### Python client library
+
+```python
+from google.api_core.client_options import ClientOptions
+from google.cloud import discoveryengine_v1 as discoveryengine
+
+# TODO(developer): Uncomment these variables before running the sample.
+# project_id = "YOUR_PROJECT_ID"
+# location = "YOUR_LOCATION"          # Values: "global", "us", "eu"
+# engine_id = "YOUR_APP_ID"
+# search_query = "YOUR_SEARCH_QUERY"
+
+
+def search_sample(
+    project_id: str,
+    location: str,
+    engine_id: str,
+    search_query: str,
+) -> discoveryengine.services.search_service.pagers.SearchPager:
+    #  For more information, refer to:
+    # https://cloud.google.com/generative-ai-app-builder/docs/locations#specify_a_multi-region_for_your_data_store
+    client_options = (
+        ClientOptions(api_endpoint=f"{location}-discoveryengine.googleapis.com")
+        if location != "global"
+        else None
+    )
+
+    # Create a client
+    client = discoveryengine.SearchServiceClient(client_options=client_options)
+
+    # The full resource name of the search app serving config
+    serving_config = f"projects/{project_id}/locations/{location}/collections/default_collection/engines/{engine_id}/servingConfigs/default_config"
+
+    # Optional - only supported for unstructured data: Configuration options for search.
+    # Refer to the `ContentSearchSpec` reference for all supported fields:
+    # https://cloud.google.com/python/docs/reference/discoveryengine/latest/google.cloud.discoveryengine_v1.types.SearchRequest.ContentSearchSpec
+    content_search_spec = discoveryengine.SearchRequest.ContentSearchSpec(
+        # For information about snippets, refer to:
+        # https://cloud.google.com/generative-ai-app-builder/docs/snippets
+        snippet_spec=discoveryengine.SearchRequest.ContentSearchSpec.SnippetSpec(
+            return_snippet=True
+        ),
+        # For information about search summaries, refer to:
+        # https://cloud.google.com/generative-ai-app-builder/docs/get-search-summaries
+        summary_spec=discoveryengine.SearchRequest.ContentSearchSpec.SummarySpec(
+            summary_result_count=5,
+            include_citations=True,
+            ignore_adversarial_query=True,
+            ignore_non_summary_seeking_query=True,
+            model_prompt_spec=discoveryengine.SearchRequest.ContentSearchSpec.SummarySpec.ModelPromptSpec(
+                preamble="YOUR_CUSTOM_PROMPT"
+            ),
+            model_spec=discoveryengine.SearchRequest.ContentSearchSpec.SummarySpec.ModelSpec(
+                version="stable",
+            ),
+        ),
+    )
+
+    # Refer to the `SearchRequest` reference for all supported fields:
+    # https://cloud.google.com/python/docs/reference/discoveryengine/latest/google.cloud.discoveryengine_v1.types.SearchRequest
+    request = discoveryengine.SearchRequest(
+        serving_config=serving_config,
+        query=search_query,
+        page_size=10,
+        content_search_spec=content_search_spec,
+        query_expansion_spec=discoveryengine.SearchRequest.QueryExpansionSpec(
+            condition=discoveryengine.SearchRequest.QueryExpansionSpec.Condition.AUTO,
+        ),
+        spell_correction_spec=discoveryengine.SearchRequest.SpellCorrectionSpec(
+            mode=discoveryengine.SearchRequest.SpellCorrectionSpec.Mode.AUTO
+        ),
+        # Optional: Use fine-tuned model for this request
+        # custom_fine_tuning_spec=discoveryengine.CustomFineTuningSpec(
+        #     enable_search_adaptor=True
+        # ),
+    )
+
+    page_result = client.search(request)
+
+    # Handle the response
+    for response in page_result:
+        print(response)
+
+    return page_result
+```
+
+## Options / Props
+
+### Search query scenarios
+
+| Scenario | Description | Example |
+|---|---|---|
+| Partial match search without any logical operators | When there are no double quotation marks around search terms and no logical operators between them, the search works as if there is an `AND` operator between the terms. The results might also contain other documents that Agent Search deems relevant to the query due to semantic search. | `"query": "Mary little lamb"` For this query, the most relevant documents in the response contain all of the terms `Mary`, `little`, and `lamb`. The response might also contain other documents that contain semantically relevant terms. |
+| Exact match search without any logical operators | When there are double quotation marks around multiple individual search terms or phrases and no logical operators between them, the search works as if there is an `AND` operator between the phrases. When you add double quotation marks to at least one search term in the query, semantic search is turned off for the whole query. | `"query": "\"Mary\" \"little lamb\""` For this query, the search yields results that contain both the phrases `Mary` and `little lamb`. |
+| Exact and partial match search | When you add double quotation marks to at least one search term in the query, semantic search is turned off for the whole query. If logical operators are specified, they're honoured as specified. If no logical operators are specified in the query, then the search works as if there is an `AND` operator between the phrases. | `"query": "Mary \"little lamb\""` For this query, the search works as if there is an `AND` operator between the phrases. Because the word `Mary` is unquoted, it isn't matched exactly. |
+
+## Notes
+
+- Page size (`pageSize`); page sizes above the maximum value are coerced to the maximum value:
+  - Websites with basic indexing (Default: 10; Maximum: 25)
+  - Websites with advanced indexing (Default: 25; Maximum: 50)
+  - Other (Default: 50; Maximum: 100)
+- Request parameters (from the source's website-data and structured-data parameter lists):
+  - `offset`: Starting index of the results. Default 0.
+  - `orderBy`: Attribute to sort on must have a numerical interpretation, for example `date`.
+  - `params.user_country_code`: Only supported entry for the `params` map. Default empty.
+  - `params.searchType`: `0` for document search (default), `1` for image search.
+  - `contentSearchSpec.searchResultMode`: `documents` or `chunks`. Default is `chunks` when document chunking is turned on for the data store, otherwise `documents`. Public preview: the source says to change `v1` to `v1alpha` in the curl command.
+  - `userPseudoId`: UTF-8 string, maximum 128 characters, pseudonymized visitor identifier (for example an HTTP cookie).
+  - `queryExpansionSpec`: Default `DISABLED`.
+  - `spellCorrectionSpec`: Default `AUTO`.
+- Operators: `AND` and `OR` are supported when searching structured data and unstructured data with metadata; the `NOT` logical operator isn't supported. A quoted query (`""`) is an exact match.
+- `userPseudoId`: must not be shared across users, must not include PII, and must map to the `userPseudoId` in user events for the same search or browse request.
+- Preview may take hours after data ingestion to generate, depending on the amount of data.
+- Document-relevance scores are bucketed into 11 values (0, 0.1, ... 1.0), are not returned for website search apps, might not always be returned (do not depend on them), and differ from the relevance level used to filter documents.
+- Summaries can differ between the console and the API because the console may use a different LLM; method calls default to the stable model (see the summarization and answer model sections of the source).
+- Console Preview is only configurable for the summarization model on advanced search and healthcare apps. Agent Search for healthcare is deprecated and won't be available after May 15, 2027 (https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data, retrieved 2026-11-21).
+- `searchLite` has the same features as `search` but works only on public websites; the source passes the API key as `?key=API_KEY` in the URL; the example above sends it in the `X-Goog-Api-Key` header instead. Treat the key as a secret and restrict it.
+- API key header: the Agent Platform express mode page says "Passing your API key as a query parameter isn't required. Pass your API key in the `x-goog-api-key` HTTP header (for example, `-H "x-goog-api-key: API_KEY"`). If your client environment doesn't let you set HTTP headers, you can pass the `key` system query parameter instead (`?key=API_KEY`)." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview, retrieved 2026-11-21), and the Google Cloud system parameters page maps the `key` URL query parameter to the `X-Goog-Api-Key` HTTP header for Google APIs (https://docs.cloud.google.com/apis/docs/system-parameters; retrieved 2026-11-16 as recorded in the gcp-client-libraries skill). The Agent Search pages themselves show only `?key=API_KEY`. The example passes the header to `curl` as `-H @<(printf 'X-Goog-Api-Key: %s\n' "$API_KEY")`, so the key is not in the request URL, the shell history or any process's arguments: the curl 8.7.1 manual page (`man curl`, `-H, --header`) says "This option can take an argument in @filename style, which then adds a header for each line in the input file. Using @- makes curl read the header file from stdin. Added in 7.55.0.", `type printf` reports "printf is a shell builtin" in bash, and process substitution hands curl only a `/dev/fd/N` file name. It needs curl 7.55.0 or later and bash or zsh. The source's command reports success whatever the HTTP status, and a trailing `unset` would make the variable's removal the command's status; the example adds `--fail-with-body` (same manual page: "(HTTP) Return an error on server errors where the HTTP response code is 400 or greater)." ... "This option is mutually exclusive to -f, --fail. Added in 7.76.0.") and ends with a non-zero status after `unset` when the request failed, so it needs curl 7.76.0 or later.
+- Naming: the source (Agent Search) was formerly Vertex AI Search; the API stays Discovery Engine. In the API, "app" and "engine" are interchangeable. Searching a data store directly uses `dataStores.servingConfigs.search`; Google recommends `engines.servingConfigs.search`.
+- Discovery document check: `contentSearchSpec.searchResultMode` already exists in `discoveryengine.v1` with enum values `DOCUMENTS` and `CHUNKS`; the source text uses lowercase values and the `v1alpha` instruction.
+- The Python sample builds the serving config with `servingConfigs/default_config` while the REST examples use `default_search`; both are kept as in the source.
+- Corrected from the official docs: the structured-data curl in the source ends with `"dataStoreSpecs": [{"DATA_STORE_SPEC"}],` (trailing comma and invalid element); see the Adapted line above.
+- The source also shows Console steps, website-data curl, the `searchLite` Python sample, and C#, Java, Node.js (identifiers replaced by documentation URLs in the twin, left out), PHP and Ruby samples.
+- Corrected from the official docs: the source's `v1` `search` request body includes `"servingConfig": "projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search",`; the `discoveryengine.v1` Discovery document defines no `servingConfig` property in `GoogleCloudDiscoveryengineV1SearchRequest` (the `v1beta` and `v1alpha` `SearchRequest` schemas do) and the method path `v1/{+servingConfig}:search` carries the value, so the field is removed.
+- Corrected from the official docs: the source's `v1` `searchLite` request body includes `"servingConfig": "projects/PROJECT_ID/locations/global/collections/default_collection/engines/APP_ID/servingConfigs/default_search",`; the `discoveryengine.v1` Discovery document defines no `servingConfig` property in `GoogleCloudDiscoveryengineV1SearchRequest` (the `v1beta` and `v1alpha` `SearchRequest` schemas do) and the method path `v1/{+servingConfig}:searchLite` carries the value, so the field is removed.
+- Corrected from the official docs: the source writes the query placeholder inside the single-quoted `curl -d '{...}'` body (`"query": "QUERY"`). Replacing it with a query that contains an apostrophe ends the shell quoting, and a query with `"`, `\` or a line break makes the JSON invalid, so the body is built with `jq -Rn` from the values, which the `printf` builtin writes to its standard input (not its arguments), and sent with `--data @-` (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one."). The source also sends the API key as `?key=API_KEY` in the URL; the key is sent in the `X-Goog-Api-Key` header instead, which Google APIs accept for the `key` system parameter (see the API key Notes line).
+- Corrected from the official docs: the source's structured-data curl writes `"orderBy": "ORDER_BY",`, `"boostSpec": "BOOST_SPEC",`, `"facetSpec": "FACET_SPEC",`, `"queryExpansionSpec": "QUERY_EXPANSION_SPEC",`, `"spellCorrectionSpec": "SPELL_CORRECTION_SPEC",` and `"contentSearchSpec": "CONTENT_SEARCH_SPEC",` inside the single-quoted `-d '{...}'` argument, and describes `BOOST_SPEC`, `FACET_SPEC`, `QUERY_EXPANSION_SPEC`, `SPELL_CORRECTION_SPEC` and `CONTENT_SEARCH_SPEC` as "optional" specifications. A spec object (or an order expression) with an apostrophe ends the shell quoting, and the quoted `"BOOST_SPEC"` form would send a string where the API expects an object, so each value is read on its own line and the spec lines are parsed as JSON objects. The source's `facetSpec` is not a `SearchRequest` field in any Discovery document version (`v1`, `v1beta`, `v1alpha` all define `facetSpecs`, an array), so the example sends `facetSpecs`. The source also says "`FILTER`: optional. ... The default value is an empty string, which means no filter is applied."; the example leaves an empty `FILTER`, `ORDER_BY` or spec value out of the body.
+- Corrected from the official docs: the source writes free-text placeholders inside the single-quoted `curl -d '{...}'` body (`"filter": "FILTER"`). Replacing them with text that contains an apostrophe ends the shell quoting, and text with `"` or `\` makes the JSON invalid, so the body is built with `jq -Rn` from the values, which the `printf` builtin writes to its standard input (not its arguments), and sent with `--data @-` (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one.").
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token or the API key, and `TOKEN` and `API_KEY` do not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values is not put in the environment of `curl` and the other commands.
+- Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
+- Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
+
+## Related
+
+- [filter-search-metadata.md](./filter-search-metadata.md)
+- [boost-search-results.md](./boost-search-results.md)

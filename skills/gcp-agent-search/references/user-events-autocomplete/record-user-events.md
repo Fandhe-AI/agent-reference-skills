@@ -1,0 +1,130 @@
+---
+source: https://docs.cloud.google.com/generative-ai-app-builder/docs/record-user-events
+---
+
+# Record Real-Time User Events
+
+Record user events in real time with a JavaScript pixel (browser, authenticated by an API key through `userEvents.collect`) or with the `userEvents.write` method (backend server, OAuth 2.0). User events are required for media apps; for custom search and recommendations apps recording is recommended. User events affect ranking: results with higher click-through rates are boosted, results with lower rates are buried.
+
+## Signature / Usage
+
+### JavaScript pixel (`userEvents.collect`)
+
+Create an API key for calls to `userEvents.collect`, then add a tag like this one.
+
+Adapted (not in the official docs): `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string).
+
+```javascript
+<script type="text/javascript">
+var user_event = {
+  "eventType" : "view-item",
+  "userPseudoId": "USER_PSEUDO_ID",
+  "engine": "projects/PROJECT_ID/locations/LOCATION_ID/collections/default_collection/engines/APP_ID",
+  "userInfo": {
+      "userId": "USER_ID"
+  },
+  "attributionToken": "ATTRIBUTION_TOKEN",
+  "tagIds": ["TAG_ID"],
+  "documents": [
+      {
+        "id": "DOCUMENT_ID"
+      }
+  ]
+};
+
+var _gre = _gre || {};
+// Credentials for project.
+_gre.apiKey = '[API_KEY]';
+_gre.logEvent = user_event;
+_gre.projectId = 'PROJECT_ID';
+_gre.locationId = 'LOCATION_ID';
+_gre.dataStoreId = 'DATA_STORE_ID';
+
+(function() {
+  var gre = document.createElement('script'); gre.type = 'text/javascript'; gre.async = true;
+  gre.src = 'https://www.gstatic.com/discoveryengine/v1beta_event.js';
+  var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(gre, s);
+})();
+
+</script>
+```
+
+### REST (`userEvents.write`)
+
+Send a POST request to `userEvents:write` from your backend. For location-level recording use `https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION/userEvents:write`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:write" \
+     -d '{
+         "eventType": "view-item",
+         "userPseudoId": "visitor0",
+         "engine": "projects/PROJECT_NUMBER/locations/global/collections/default_collection/engines/APP_ID",
+         "eventTime": "2020-01-01T03:33:33.000001Z",
+         "tagIds": ["321"],
+         "attributionToken": "ABC",
+         "attributes": {
+            "example_text_attribute": {
+              "text": ["text_1", "text_2"]
+            },
+            "example_number_attribute": {
+               "numbers": [3.14, 42, 1.2345]
+            }
+          },
+         "documents": [{
+            "id": "abc"
+          }],
+         "userInfo": {
+           "userId": "abc",
+           "userAgent": "Mozilla/5.0"
+         },
+         "pageInfo": {
+          "uri": "http://example",
+          "referrerUri": "http://example",
+          "pageViewId": "currentPageUri"
+         }
+        }' )
+```
+
+## Options / Props
+
+| Placeholder | Description |
+|---|---|
+| `PROJECT_ID` | In the JavaScript pixel, the ID of the project that hosts the app (`APP_ID`) in the `engine` name; the pixel also sets it as `_gre.projectId`. |
+| `LOCATION_ID` | In the JavaScript pixel, the location of the app in the `engine` name; the pixel also sets it as `_gre.locationId`. |
+| `PROJECT_NUMBER` | In the REST examples, the number of the project that hosts the app: in the `userEvents:write` URL and in the `engine` name. |
+| `LOCATION` | The location in the location-level `userEvents:write` URL. |
+
+## Notes
+
+- Item:
+  - `userEvents.collect`: Used by the JavaScript pixel; authenticated by an API key.
+  - `userEvents.write`: Used from a backend server; OAuth 2.0 through a service account or a user account.
+  - API key scope: Only for `userEvents.collect` and `servingConfigs.searchLite`. Other Agent Search methods require OAuth 2.0.
+  - API key restrictions: before deploying, add an API restriction that allows only the Discovery Engine API (`discoveryengine.googleapis.com`); the API keys page says "API keys without API restrictions can be used with all APIs that accept keys generated by Google Cloud." Its application restriction for web applications is Websites (HTTP referrers), which the source advises against (see the Corrected line below); IP addresses are for keys used by your own servers.
+  - `engine` field: Required when recording at location level (an app with multiple data stores attached) to associate the event with the correct app.
+- Record user events only for documents that you have already imported.
+- If an app has multiple data stores attached, record user events at the location level instead of the data-store level so each event is sent to the data store it is associated with.
+- Before recording: create a data store and an app, and review the user event requirements for media apps or custom apps.
+- The search widget also records user events: if you add the widget to a web page and the user clicks a search result, the widget records a `view-item` user event for that click.
+- The API key is embedded in browser code and therefore visible to end users.
+- Corrected from the official docs: the source says "*Don't add any referrer restrictions*. Some user privacy settings don't pass the referrer URL." and then "For increased security, add an HTTP restriction to your API Key to restrict access to the Agent Search service at `https://discoveryengine.googleapis.com/*`." The page it links, https://docs.cloud.google.com/docs/authentication/api-keys#api_key_restrictions, separates API restrictions (which APIs the key can call) from application restrictions (HTTP referrers, IP addresses, Android apps, iOS apps); an HTTP referrer restriction matches the website that sends the request, not the API host, so `https://discoveryengine.googleapis.com/*` as a referrer would reject legitimate calls. The restriction item is rewritten to an API restriction to the Discovery Engine API. API key restrictions are covered in `gcp-foundation`.
+- Adapted from the official docs: the source JavaScript pixel example wrote `"tagIds": "TAG_ID"`; `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string).
+- The source also shows Console steps for creating the API key and generated client-library templates in C#, Go, Java, Python and Ruby for `WriteUserEvent`; they are omitted here.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
+- Adapted from the official docs: the source does not define `PROJECT_ID`, `LOCATION_ID`, `PROJECT_NUMBER` or `LOCATION`; the table names the resource each one belongs to. The `discoveryengine.v1` Discovery document describes `UserEvent.engine` as "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`." and the `userEvents.write` parent for location-level recording as `projects/{project}/locations/{location}`.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/record-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/docs/authentication/api-keys (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
+- Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
+
+## Related
+
+- [user-events.md](./user-events.md)
+- [import-user-events.md](./import-user-events.md)
+- [manage-user-events.md](./manage-user-events.md)

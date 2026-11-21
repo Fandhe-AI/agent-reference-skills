@@ -1,0 +1,126 @@
+---
+source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints
+---
+
+# Organization Policy custom constraints for Gemini Enterprise
+
+Use Organization Policy Service custom constraints to restrict create and update operations on `discoveryengine.googleapis.com/DataStore`, `discoveryengine.googleapis.com/Engine` and `discoveryengine.googleapis.com/DataConnector` resources. A custom constraint is a YAML file with a CEL condition over supported resource fields; you then enforce it with an organization policy at organization, folder or project level.
+
+## Signature / Usage
+
+### Define a custom constraint
+
+```yaml
+name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
+resourceTypes: RESOURCE_NAME
+methodTypes:
+  - CREATE
+  - UPDATE
+condition: "CONDITION"
+actionType: ACTION
+displayName: DISPLAY_NAME
+description: DESCRIPTION
+```
+
+```bash
+gcloud org-policies set-custom-constraint CONSTRAINT_PATH
+```
+
+```bash
+gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
+```
+
+### Enforce it with an organization policy (dry run first)
+
+```yaml
+name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
+spec:
+  rules:
+  - enforce: true
+
+dryRunSpec:
+  rules:
+  - enforce: true
+```
+
+```bash
+gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
+```
+
+After verifying the dry-run result, set the live policy (takes up to 15 minutes to take effect):
+
+```bash
+gcloud org-policies set-policy POLICY_PATH --update-mask=spec
+```
+
+### Example: block creation of chat apps
+
+Adapted (not in the official docs): `methodTypes` is written as a list, as in the constraint template above, because the source's scalar form contradicts it.
+
+```yaml
+name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictChatApp
+resourceTypes: discoveryengine.googleapis.com/Engine
+condition: "resource.solutionType == 'SOLUTION_TYPE_CHAT'"
+actionType: DENY
+methodTypes:
+  - CREATE
+displayName: Restrict creation of chat apps
+description: Chat apps cannot be created.
+```
+
+Adapted (not in the official docs): the policy name now references `custom.restrictChatApp` (the constraint defined above) instead of `custom.restrictChatEngine`, and `rules` is a list as in the policy template above.
+
+```yaml
+name: projects/PROJECT_ID/policies/custom.restrictChatApp
+spec:
+  rules:
+  - enforce: true
+```
+
+## Options / Props
+
+### Placeholders
+
+| Name | Description |
+|---|---|
+| `ORGANIZATION_ID` | Your organization ID, such as `123456789`. |
+| `CONSTRAINT_NAME` | Letters (upper and lower case) or numbers, for example `custom.restrictSolutionType`; up to 70 characters not counting the `custom.` prefix. No PII or sensitive data. |
+| `RESOURCE_NAME` | For example `discoveryengine.googleapis.com/Engine`. Most resource types support up to 20 custom constraints; creating more fails. |
+| `methodTypes` | `CREATE`, or both `CREATE` and `UPDATE`. With `UPDATE`, changes to a resource that violates the constraint are blocked unless the change resolves the violation. |
+| `CONDITION` | CEL condition over a supported resource, up to 1,500 characters, for example `"resource.solutionType == 'SOLUTION_TYPE_SEARCH'"`. |
+| `ACTION` | `ALLOW` (the operation is permitted only when the condition is true; every other case is blocked) or `DENY` (the operation is blocked when the condition is true). |
+| `DISPLAY_NAME` | Human-readable name, up to 200 characters; may appear in error messages. |
+| `DESCRIPTION` | Error message shown on violation, up to 2000 characters. |
+| `PROJECT_ID` | Project to enforce the constraint on. |
+
+### Supported resources and fields
+
+| Resource type | Supported fields |
+|---|---|
+| `discoveryengine.googleapis.com/Engine` | `resource.dataStoreIds`, `resource.disableAnalytics`, `resource.displayName`, `resource.industryVertical`, `resource.name`, `resource.solutionType` |
+| `discoveryengine.googleapis.com/DataStore` | `resource.aclEnabled`, `resource.contentConfig`, `resource.displayName`, `resource.identityMappingStore`, `resource.industryVertical`, `resource.isInfobotFaqDataStore`, `resource.name`, `resource.servingConfigDataStore.disabledForServing`, `resource.solutionType` |
+| `discoveryengine.googleapis.com/DataConnector` | `resource.aclEnabled`, `resource.actionConfig`, `resource.alertPolicyConfigs`, `resource.autoRunDisabled`, `resource.bapConfig`, `resource.connectorModes`, `resource.createEuaSaas`, `resource.dataSource`, `resource.destinationConfigs`, `resource.egressFqdns`, `resource.endUserConfig`, `resource.entities`, `resource.federatedConfig`, `resource.hybridIngestionDisabled`, `resource.identityScheduleConfig`, `resource.incrementalRefreshInterval`, `resource.incrementalSyncDisabled`, `resource.kmsKeyName`, `resource.nextSyncTime`, `resource.realtimeSyncConfig`, `resource.refreshInterval`, `resource.removeParamKeys`, `resource.staticIpEnabled`, `resource.syncMode`, `resource.vpcscEnabled` |
+
+### Example constraints for common use cases
+
+| Description | Resource type | Condition | Action | Methods |
+|---|---|---|---|---|
+| Require data stores to have `GENERIC` industry vertical | `discoveryengine.googleapis.com/DataStore` | `resource.industryVertical == 'GENERIC'` | `ALLOW` | `CREATE`, `UPDATE` |
+| Prevent data stores with `PUBLIC_WEBSITE` content config | `discoveryengine.googleapis.com/DataStore` | `resource.contentConfig == 'PUBLIC_WEBSITE'` | `DENY` | `CREATE`, `UPDATE` |
+| Require apps to have `disableAnalytics` set to true | `discoveryengine.googleapis.com/Engine` | `resource.disableAnalytics == true` | `ALLOW` | `CREATE`, `UPDATE` |
+| Prevent creation of custom MCP connectors | `discoveryengine.googleapis.com/DataConnector` | `resource.dataSource == 'custom_mcp'` | `DENY` | `CREATE` |
+
+## Notes
+
+- Required role: Organization Policy Administrator (`roles/orgpolicy.policyAdmin`) on the organization resource. Policies are inherited by descendants of the resource they are enforced on.
+- In Gemini Enterprise an engine is called an app, but constraints must use the resource type `discoveryengine.googleapis.com/Engine`.
+- The source says `ACTION` "Can only be `ALLOW`" in the gcloud placeholder list, while its own examples and the console flow use `DENY`; this page keeps both as written.
+- Corrected from the official docs: the chat-app example in the source writes `methodTypes: CREATE` as a scalar, enforces the policy under the name `custom.restrictChatEngine` while the constraint is `custom.restrictChatApp`, and writes `rules:` with `enforce: true` as a mapping instead of a list.
+- The source's test step runs `gcloud discovery engine engines create ...` and expects a `FAILED_PRECONDITION` error; that command group does not exist in gcloud 593.0.0, so the step is omitted (create the app through the Discovery Engine REST API to test). Wait about two minutes for the policy to be enforced.
+- Example constraints in the source are flattened into table cells; they are summarized in the table above instead of copied as YAML. The source also shows Console steps.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [use-vpc-service-controls.md](./use-vpc-service-controls.md)
+- [security-overview.md](./security-overview.md)

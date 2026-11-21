@@ -1,0 +1,109 @@
+---
+source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider
+---
+
+# Configure an identity provider for Gemini Enterprise
+
+To enforce data source access control in Gemini Enterprise (formerly Agentspace) you configure an identity provider: Google Identity (recommended) or a third-party provider through Workforce Identity Federation. Google uses it to identify the end user and decide which returned documents they may see. Users need `roles/discoveryengine.agentspaceUser` to access, manage and share apps.
+
+## Signature / Usage
+
+### Attribute mappings for Workforce Identity Federation
+
+Entra ID with OIDC (the email uniquely identifies users):
+
+```text
+google.subject=assertion.email.lowerAscii()
+google.groups=assertion.groups
+google.display_name=assertion.given_name
+```
+
+Entra ID with SAML:
+
+```text
+google.subject=assertion.attributes['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress'][0].lowerAscii()
+google.groups=assertion.attributes['http://schemas.microsoft.com/ws/2008/06/identity/claims/groups']
+google.display_name=assertion.attributes['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/givenname'][0]
+```
+
+Okta with OIDC:
+
+```text
+google.subject=assertion.email.lowerAscii()
+google.groups=assertion.groups
+```
+
+Okta with SAML (the subject assertion of the JWT identifies users):
+
+```text
+google.subject=assertion.subject.lowerAscii()
+google.groups=assertion.attributes['groups']
+```
+
+### Verify the setup in audit logs
+
+After enabling Data Access audit logs (**Admin Read** for the Security Token Service API) and **Enable detailed audit logging** on the pool, sign in and find the `google.identity.sts.SecurityTokenService.WebSignIn` entry. Its `metadata.mapped_attributes` should match your mapping:
+
+```text
+    "metadata": {
+      "mapped_attributes": {
+        "attributes.as_user_identifier_1": "alex@admin.altostrat.com"
+        "google.subject": "alex@altostrat.com"
+        "google.groups": "[123abc-456d, efg-h789-ijk]"
+      }
+    },
+```
+
+## Options / Props
+
+### Identity provider type
+
+| Type | When to use |
+|---|---|
+| Google Identity | Recommended. Supports all first-party Google data sources (ingestion or federation; required for Google Workspace data sources), all third-party data sources that use data federation (OAuth), and all third-party data sources that use data ingestion except Microsoft 365 (SharePoint, OneDrive, Outlook), which need Microsoft Entra ID and Workforce Identity Federation. A third-party provider used with Google Identity must support OIDC or SAML 2.0. |
+| Third-party identity provider | Only third-party data sources and an existing OIDC / SAML 2.0 provider (Microsoft Entra ID, Okta, AD FS): either Google Identity or Workforce Identity Federation. Google recommends Google Identity for new setups; existing Workforce Identity Federation customers can stay. |
+
+### Principal formats for `roles/discoveryengine.agentspaceUser` (third-party provider)
+
+| Scope | Principal |
+|---|---|
+| All users in the pool (bulk access) | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/*` |
+| Specific group | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID` |
+| Single user | `principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/USER_EMAIL` |
+| Custom attribute match | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/attribute.ATTRIBUTE_NAME/VALUE` |
+
+### Identity setting changes and data stores
+
+| Change type | Requires data store recreation |
+|---|---|
+| Switching between Google Identity and a third-Party identity provider | Yes |
+| Completely changing to a new Workforce Identity Federation pool | Yes |
+| Editing attribute mapping within the current identity provider | No |
+| Switching to a new provider within the same Workforce Identity Federation pool. For example, using Entra instead of Okta. | No |
+
+### Limitations (data stores created through connectors)
+
+| Limit | Detail |
+|---|---|
+| Readers per document | 3000; each principal (group or user) counts as a reader |
+| Identity provider type | One per location (`global`, `us`, or `eu`); the workforce pool itself is created in `global` (`locations/global/workforcePools/WORKFORCE_POOL_ID`) |
+| Changed identity settings | Existing data stores don't update; delete and recreate them |
+| Access-controlled setting | Chosen at data store creation; can't be changed on an existing data store |
+| Preview | Sign in to the federated console or use the web app |
+
+## Notes
+
+- Granting access: with Google Identity, Google recommends creating a Google group that includes all employees who use the app (a Google Workspace administrator can add all users in the organization to a group) and granting the Gemini Enterprise User (`roles/discoveryengine.agentspaceUser`) role to users. With a third-party identity provider, grant the same role to workforce pool users using one of the principal formats in the table above; Google recommends configuring group claims for third-party identities.
+- Changing identity providers loses users' existing chat history: it is tied to the user ID from the original provider and can't be retrieved.
+- Workforce identity pools are configured at the organization level and only support `global`; always create the pool or provider with `--location=global` even when the app lives in `eu` or `us`. A regional location fails with `INVALID_ARGUMENT: The location must be global.` Gemini Enterprise authentication is still configured per location (`global`, `us`, `eu`) under **Settings** > **Authentication**. With several Entra ID app registrations, add them as multiple providers within the same pool.
+- Attribute mapping: map `google.subject` to the user's lowercase email (license assignment is case sensitive); never map it to the Entra ID object ID (GUID), which causes `403` sign-in errors and duplicate license consumption. Entra ID omits group IDs when a user belongs to more than 150 groups (SAML) or 200 groups (OIDC); restrict group claims to **Groups assigned to the application** or apply a group filter to avoid `403 Permission Denied`. For more than one identifier use `attribute.as_user_identifier_number` with a number between 1 and 50 (for example `attribute.as_user_identifier_1=assertion.preferred_username`). SCIM (Entra ID, Okta) is needed to fetch many groups and for autocomplete when sharing agents and notebooks.
+- Workforce pool admin roles are powerful; see the security overview page. With Google Workspace connectors (People from Google Workspace, Google Groups) source ACLs are respected and permissions are managed in Google Workspace, not in the connector settings; there is no privilege escalation.
+- A changed `google.subject` value (including a letter-case change) makes Gemini Enterprise treat the user as new: chat history, notebooks and agents of the old principal are not accessible or migrated, and licenses and IAM roles don't carry over. Before changing a UPN or email, ask the user to share private agents or notebooks, assign a license and roles to the new principal, and transfer ownership of shared agents.
+- Authentication `401` troubleshooting: clear browser state, check the signed-in account against the attribute mapping, synchronize the device clock, make sure proxies and TLS-inspecting gateways don't alter the `Authorization` header, check identity provider Conditional Access policies, and check Context-Aware Access (requests originate from Google's servers, so add an access level that allows the OAuth 2.0 client ID used by Gemini Enterprise combined with the IP-based level as OR). HAR files can contain cookies and tokens.
+- The source also shows Console steps.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [identity.md](./identity.md)
+- [security-overview.md](./security-overview.md)

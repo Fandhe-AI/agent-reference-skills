@@ -1,0 +1,128 @@
+---
+source: https://docs.cloud.google.com/generative-ai-app-builder/docs/import-user-events
+---
+
+# Import Historical User Events
+
+Bulk-import past user events with `userEvents.import` from Cloud Storage, BigQuery or inline local JSON. User events are required for media apps; for custom search and recommendations apps importing is recommended. Only import user events for documents already imported into your data store.
+
+## Signature / Usage
+
+### From Cloud Storage (REST)
+
+Create a data file with the input parameters, using `gcsSource` to point to your Cloud Storage bucket.
+
+```json
+{
+"gcsSource": {
+  "inputUris": ["INPUT_FILE_1", "INPUT_FILE_2"],
+  "dataSchema": "user_event"
+  },
+  "errorConfig":{
+      "gcsPrefix":"ERROR_DIRECTORY"
+  }
+}
+```
+
+Then POST to `userEvents:import` with the data file.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The source's `-v` option is removed, because verbose output prints the request headers, including the `Authorization` header with the token, to standard error. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    --data @DATA_FILE.json \
+"https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:import" )
+```
+
+### From BigQuery (REST)
+
+Use the value `user_event` for `dataSchema`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The source's `-v` option is removed, because verbose output prints the request headers, including the `Authorization` header with the token, to standard error. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body \
+  -X POST \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  "https://discoveryengine.googleapis.com/v1/projects/[PROJECT_NUMBER]/locations/global/userEvents:import" \
+  --data '{
+      "bigquerySource": {
+          "projectId":"PROJECT_ID",
+          "datasetId": "DATASET_ID",
+          "tableId": "TABLE_ID",
+          "dataSchema": "user_event"
+      }
+    }' )
+```
+
+### As local JSON data
+
+Put the user event data into a JSON file (`USER_EVENT_1` and `USER_EVENT_2` stand for user event objects).
+
+```text
+{
+  "inlineSource": {
+    "userEvents": [
+      {
+        USER_EVENT_1
+      },
+      {
+        USER_EVENT_2
+      }
+    ]
+  }
+}
+```
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    -H "Content-Type: application/json; charset=utf-8" \
+    --data @[JSON_FILE] \
+  "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:import" )
+```
+
+Not in the official docs: each `userEvents:import` request above returns a long-running operation. Use the `name` field of the response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`) until the response shows `"done": true`. Then check that it has no `error` field, and check `metadata.failureCount` ("Count of entries that encountered errors while processing.") and `response.errorSamples` ("A sample of errors encountered while processing the request.") before you rely on the imported events (`discoveryengine.v1` Discovery document, `ImportUserEventsMetadata` and `ImportUserEventsResponse`).
+
+## Options / Props
+
+| Placeholder | Description |
+|---|---|
+| `PROJECT_NUMBER` | The number of the project that you import the user events into, in the request URL (`projects/PROJECT_NUMBER/locations/global/userEvents:import`; the BigQuery example writes `[PROJECT_NUMBER]`). |
+| `PROJECT_ID` | The project that contains the BigQuery source (`bigquerySource.projectId`), which can be another project than `PROJECT_NUMBER`. |
+| `INPUT_FILE` | A file in Cloud Storage containing your user event data. Each user event must be on its own single line, with no line breaks. Format: `gs://<bucket>/<path-to-file>/`. |
+| `ERROR_DIRECTORY` | Optional. A Cloud Storage directory for error information, for example `gs://<your-gcs-bucket>/directory/import_errors`. Google recommends leaving it empty so Agent Search creates a temporary directory automatically. |
+
+## Notes
+
+- Join behavior:
+  - Custom search and recommendations: Asynchronous: events are joined after the batch import completes (generally within minutes).
+  - Media: Synchronous: joining starts while the batch import is still in progress.
+- Events listing documents in `userEvents.Documents` are automatically joined with those documents so clicks and views are attributed to the right result.
+- If a search app has multiple data stores attached, import at the location level and include the `engine` field in each user event. When creating BigQuery tables use the schemas from the media or custom user events pages; each `search` event must include an `engine` field.
+- BigQuery in a different project than the data store: in IAM & Admin of the data store's project select **Include Google-provided role grants**, copy the **Discovery Engine Service Account** (looks like `service-525@gcp-sa-discoveryengine.iam.gserviceaccount.com`; if not listed, start an import, let it fail on permissions, then return), and grant it **BigQuery > BigQuery Data Viewer** on the BigQuery project.
+- Console import (Cloud Storage or BigQuery) is available for media apps only; other app types import with the API only.
+- The `inlineSource` request body is not valid JSON until `USER_EVENT_1` / `USER_EVENT_2` are replaced, so it is tagged `text`.
+- Import runs against the `global` location in these examples (`locations/global/userEvents:import`).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` and `-H "Authorization: Bearer "$(gcloud auth print-access-token)""` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
+- Adapted from the official docs: the source does not define `PROJECT_NUMBER` or `PROJECT_ID`. The `discoveryengine.v1` Discovery document describes `BigQuerySource.projectId` as "The project ID or the project number that contains the BigQuery source. Has a length limit of 128 characters. If not specified, inherits the project ID from the parent request.", and `userEvents.import` is on `v1/projects/{projectsId}/locations/{locationsId}/userEvents:import`.
+- Not in the official docs: `userEvents:import` returns a long-running operation, not the import result (its response is `GoogleLongrunningOperation` in the `discoveryengine` `v1` Discovery document). Poll the operation in the `name` field of the response as on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`) until `done` is `true`, and check its `error` before you rely on the imported events; the method description also says "Note that it is possible for a subset of the items to be successfully inserted."
+- Not in the official docs: the step after the import examples (poll the returned operation, then check `error`, `metadata.failureCount` and `response.errorSamples`) is added here; the field descriptions are from `ImportUserEventsMetadata` and `ImportUserEventsResponse` in the `discoveryengine.v1` Discovery document.
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/import-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
+- Adapted from the official docs: the source's `-v` option is removed from the two `userEvents:import` requests, because curl's verbose output shows each request header line, so `> Authorization: Bearer ...` with the token is printed to standard error (checked with curl 8.7.1 against a local 127.0.0.1 server).
+- Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
+
+## Related
+
+- [user-events.md](./user-events.md)
+- [record-user-events.md](./record-user-events.md)
+- [manage-user-events.md](./manage-user-events.md)

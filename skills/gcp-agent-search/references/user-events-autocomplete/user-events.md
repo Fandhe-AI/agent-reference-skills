@@ -1,0 +1,175 @@
+---
+source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events
+---
+
+# User Events for Custom Search and Recommendations Apps
+
+User event types, required fields and example payloads for custom search and recommendations apps in Agent Search (formerly Vertex AI Search). User events are not required for custom apps but are highly recommended. Media apps use different user events (see the official page "About media user events").
+
+## Signature / Usage
+
+### Minimum required `view-item` object (JavaScript Pixel)
+
+```javascript
+var user_event = {
+  "eventType": "view-item",
+  "userPseudoId": "USER_PSEUDO_ID",
+  "engine": "APP_ID",
+  "eventTime": "2020-01-01T03:33:33.000001Z",
+  "documents": [{
+    "name": "DOCUMENT_NAME"
+  }]
+};
+```
+
+### Minimum required `view-home-page` object (JavaScript Pixel)
+
+```javascript
+var user_event = {
+  "eventType": "view-home-page",
+  "userPseudoId": "USER_PSEUDO_ID",
+  "engine": "APP_ID",
+  "eventTime": "2020-01-01T03:33:33.000001Z",
+};
+```
+
+### Minimum required `search` object (JavaScript Pixel)
+
+```javascript
+var user_event = {
+  "eventType": "search",
+  "userPseudoId": "USER_PSEUDO_ID",
+  "engine": "APP_ID",
+  "eventTime": "2020-01-01T03:33:33.000001Z",
+  "searchInfo": {
+    "searchQuery": "SEARCH_QUERY",
+  }, 
+  "pageInfo": {
+    "pageCategory": "CATEGORY_1 > CATEGORY_2",
+  }, 
+  "attributionToken": "ATTRIBUTION_TOKEN",
+  "documents": [
+    {
+      "name": "DOCUMENT_NAME_1",
+    },
+    {
+      "name": "DOCUMENT_NAME_2",
+    },
+  ]
+};
+```
+
+### BigQuery table schema for `search` events
+
+Specify this schema when creating the BigQuery table for `search` events. Required fields use mode `REQUIRED` or `REPEATED`; optional fields use `NULLABLE`. `eventTime` is required for importing events with BigQuery and is a string in Timestamp format.
+
+```json
+[
+  {
+    "name": "eventType",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "userPseudoId",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "engine",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "eventTime",
+    "type": "STRING",
+    "mode": "REQUIRED"
+  },
+  {
+    "name": "searchInfo",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+      {
+        "name": "searchQuery",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  {
+    "name": "pageInfo",
+    "type": "RECORD",
+    "mode": "NULLABLE",
+    "fields": [
+      {
+        "name": "pageCategory",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  },
+  {
+    "name": "attributionToken",
+    "type": "STRING",
+    "mode": "NULLABLE"
+  },
+  {
+    "name": "documents",
+    "type": "RECORD",
+    "mode": "REPEATED",
+    "fields": [
+      {
+        "name": "id",
+        "type": "STRING",
+        "mode": "NULLABLE"
+      }
+    ]
+  }
+]
+```
+
+## Options / Props
+
+### User event types
+
+| User event name | User action |
+|---|---|
+| `view-item-list` | Views a panel or ordered list of documents. |
+| `view-item` | Views details of a document. |
+| `view-home-page` | Views home page. |
+| `search` | Searches the app. |
+
+### Search optimization requirements for view-item events
+
+| Events metric | Events volume/frequency | Description |
+|---|---|---|
+| Volume of `view-item` events | 250k view items | At least 250,000 view items are **required** to optimize the search experience based on events ingested. |
+
+### Search optimization requirements for search events
+
+| Events metric | Events volume/frequency | Description |
+|---|---|---|
+| Volume of `search` events | 100k searches | At least 100,000 searches are **required** to optimize the search experience based on events ingested. |
+
+## Notes
+
+- Field rules:
+  - `userPseudoId`: Unique user identifier; required when you record a user event.
+  - `userId`: Optional; persistent identifier across devices when a user logs in. Enables more personalized results across devices.
+  - `tagIds`: Needed only if you run an A/B experiment.
+  - `attributionToken`: Optional; used to measure performance. `search` and `view-item` events generated from recommendation clicks should carry one to link back to the recommendations.
+  - `searchQuery` / `pageCategory` (`search` events): At least one is required: `searchQuery` for a text query, `pageCategory` when the user browsed by clicking categories. The `attributionToken` is returned with the search query or browse results.
+  - `documents[].id` / `documents[].name`: At data-store level, provide the document ID (`id`) or resource name (`name`). At location level, `name` is required (it carries the full path and identifies the data store); `id` is optional extra information.
+  - `eventTime`: Accurate timestamp, RFC 3339 format, required when importing. Recorded automatically for events collected by the JavaScript Pixel.
+- For both `view-item` and `search` events, events should be uploaded at least daily with a maximum delay of 24 hours. Google recommends uploading events at least daily. During historical event imports, make sure the data distribution skews toward the most recent timestamp: the number of events on the last timestamp day should be equal to or more than the average daily event count.
+- Use a secure form of a unique identifier to keep users anonymous to Agent Search and protect users' privacy. You are responsible for redacting PII (personally identifiable information), such as email or home addresses, from your data.
+- The source also shows complete (required plus optional field) examples for `view-item` and `view-home-page` and BigQuery schemas for `view-item` and `view-home-page`; only the `search` schema is kept here. The `view-home-page` JavaScript Pixel example keeps the source's trailing comma, which is valid in JavaScript object literals but not in JSON.
+- Formerly Vertex AI Search; the API is Discovery Engine (`discoveryengine.googleapis.com`).
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [record-user-events.md](./record-user-events.md)
+- [import-user-events.md](./import-user-events.md)
+- [manage-user-events.md](./manage-user-events.md)

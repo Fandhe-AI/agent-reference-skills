@@ -1,0 +1,34 @@
+---
+source: https://docs.cloud.google.com/gemini/enterprise/docs/use-vpc-service-controls
+---
+
+# Use VPC Service Controls with Gemini Enterprise
+
+To secure a Gemini Enterprise app and mitigate data exfiltration you must configure a VPC Service Controls perimeter that restricts the Discovery Engine API, and you can gate access further with Access Context Manager access levels.
+
+## Signature / Usage
+
+Set up the perimeter: use a new or existing perimeter, add the project that contains the Gemini Enterprise app to its protected resources, and add the Discovery Engine API (`discoveryengine.googleapis.com`) to its restricted services. Google recommends using dry run mode to test the perimeter before enforcing it.
+
+```bash
+gcloud access-context-manager perimeters dry-run create \
+    my-perimeter --resources="projects/0123456789" \
+    --access-levels="accessPolicies/a_policy/accessLevels/a_level" \
+    --restricted-services="storage.googleapis.com"
+```
+
+## Notes
+
+- After the perimeter is enabled and the Discovery Engine API is listed as a restricted service: the `discoveryengine.googleapis.com` API can no longer be accessed from the public internet; access to the Gemini Enterprise user interface is blocked, except where allowed by ingress rules; and creating new data stores (which back Gemini Enterprise actions) is blocked until an administrator adds the required data sources and egress domains to the corresponding managed organization policy constraints. Existing data stores continue to work without any further action.
+- To let administrators create a new data store inside the perimeter, add the data source to the **Restrict allowed data sources for data connectors** managed organization policy constraint (this automatically permits its well-known essential domains, for example `graph.microsoft.com` and `api.atlassian.com`). If the data store needs domains unique to your organization (for example `cymbal.atlassian.net` or `cymbal.com`), add them to the **Restrict egress domains for data connectors** managed organization policy constraint.
+- To gate access with Access Context Manager, the source creates a basic access level in the console (Basic mode, title `corp-public-block`, return TRUE when the condition is met, IP Subnetworks set to Public IP with your external IP address range).
+- Enforcing a VPC Service Controls perimeter on a project with existing data stores is not supported: delete and then recreate the data store to apply the service controls. Deleting a data store is destructive; try it in a disposable project first.
+- Data stores created before the perimeter was enabled, and services previously enabled by request through a Google representative, keep working; only creating new ones is gated because new data stores (which back actions such as sending an email or creating a Jira ticket) are potential exfiltration paths.
+- Gemini Enterprise apps are publicly accessible by default but require authentication and authorization. Access levels can restrict requests by device type and operating system (needs a Chrome Enterprise Premium license), IP address and user identity. The reference architecture in the source uses a public IP subnetwork access level to build the access policy.
+- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/create (gcloud 593.0.0 help): it creates a dry-run configuration for an existing perimeter with protected resources and restricted services. Its values are the help's generic examples; for Gemini Enterprise, the protected resource is the project that contains the app and the restricted service is `discoveryengine.googleapis.com`. The source page itself shows no command.
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/use-vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [security-overview.md](./security-overview.md)
+- [org-policy-custom-constraints.md](./org-policy-custom-constraints.md)
