@@ -45,6 +45,8 @@ curl -q --fail-with-body -X GET \
 
 ### Compare features
 
+The support marks of this table were lost when the page was retrieved; empty cells do not mean unsupported. See the official table: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+
 | Feature | Gemini Enterprise Business | Gemini Enterprise Standard | Gemini Enterprise Plus | Gemini Enterprise Pay-as-you-go | Gemini Enterprise Frontline |
 |---|---|---|---|---|---|
 | Seats | 1-500 users | 1 or more users | 1 or more users | 1 minimum seat requirement to get started | 150 or more users of Standard or Plus editions |
