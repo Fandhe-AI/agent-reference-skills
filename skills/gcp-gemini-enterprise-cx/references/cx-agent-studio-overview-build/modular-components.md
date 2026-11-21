@@ -93,6 +93,8 @@ Available: Novel ($19.99)
 
 ### Macros
 
+The source's macro example expects a `catalog` variable with a `destinations` list whose items have `name`, `price` and `climate`. It is a different input from the product-catalog JSON above (which has `categories`), and the source does not show sample data for it.
+
 ```text
 {% macro format_dest(name, price, climate) %}- **{{ name | upper
 }}** (Estimated Cost: **${{ price }}**) - *{{ climate }}* climate{% endmacro %}
@@ -177,6 +179,7 @@ Recommended destinations:
 - Error handling: each `{{ ... }}` expression is parsed independently; unsupported syntax or an unknown filter makes only that tag fall back to literal text. Control blocks (`if`/`elif`/`else`/`endif`, `for`/`endfor`, `macro`/`endmacro`) must be balanced and closed; a malformed or unclosed block makes the runtime log a diagnostic with line and column and fall back to basic `{{variable}}` substitution for that render.
 - Testing: the simulator trace shows the active `_session` values and custom variables per turn; for evaluations that branch on modality or channel set the `_session` scenario variable. Editor shortcuts: `@` inserts agent and tool references and channel or modality tags; `{` lists variables; only tools added to the current agent appear for **Tool**.
 - The source also has advanced examples (access control with `and` / `or` / `not` / `in`, `is defined` checks with fallbacks, and an end-to-end XML travel assistant template); they are omitted here.
+- The macro example reads `catalog.destinations` (`name`, `price`, `climate`), which the product-catalog `catalog` JSON on this page does not have; the source shows no input data for the macro example, so none is given here.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/modular-components (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
