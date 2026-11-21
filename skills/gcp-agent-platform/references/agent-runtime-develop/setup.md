@@ -73,7 +73,7 @@ remote_app = client.agent_engines.create(
 )
 ```
 
-Then grant the agent identity additional roles and add agent code later by updating this resource: `client.agent_engines.update(name=remote_app.api_resource.name, agent=..., config={"staging_bucket": "gs://BUCKET_NAME"})` (google-cloud-aiplatform 2.10.0 `AgentEngines.update` takes `name`, `agent` and `config`). The resource above was created without a staging bucket, and an update that passes an agent object needs one: `update` documents "ValueError: If `config.staging_bucket` was not set when `agent_engine` is specified.", so create the bucket first as in [Create a staging bucket](#create-a-staging-bucket). The source writes `agent_engine.update(...)`, where `agent_engine` is not defined on the page.
+Then grant the agent identity additional roles and add agent code later by updating this resource: `client.agent_engines.update(name=remote_app.api_resource.name, agent=..., config={"staging_bucket": "gs://BUCKET_NAME"})` (google-cloud-aiplatform 2.10.0 `AgentEngines.update` takes `name`, `agent` and `config`). The resource above was created without a staging bucket, and an update that passes an agent object needs one: `update` documents "ValueError: If `config.staging_bucket` was not set when `agent_engine` is specified.", so create the bucket first as in [Create a staging bucket](#create-a-staging-bucket). The source writes `agent_engine.update(...)`, where `agent_engine` is not defined on the page. The `update` call above sets only `staging_bucket`, so the SDK writes the artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where another deployment or update to the same bucket overwrites them: use a bucket dedicated to this agent, or add a unique `"gcs_dir_name"` to `config` for each deployment or update.
 
 ### Manually generate the default service agent
 
@@ -134,7 +134,7 @@ gcloud artifacts repositories add-iam-policy-binding REPOSITORY \
   - `roles/aiplatform.agentContextEditor`: Default for agent identity: limits an agent to its own sessions, memories and sandboxes.
   - `roles/aiplatform.reasoningEngineServiceAgent`: Default Service Agent role (AI Platform Reasoning Engine Service Agent).
   - `roles/iam.serviceAccountUser`: Grant yourself on a custom service account to deploy with it.
-  - `roles/iam.serviceAccountTokenCreator`: Cross-project custom service account: grant to the Agent Platform Service Agent of the deployment project.
+  - `roles/iam.serviceAccountTokenCreator`: Cross-project custom service account: grant to the Agent Platform Service Agent of the deployment project. Grant it on the custom service account's own IAM policy (`gcloud iam service-accounts add-iam-policy-binding SA_EMAIL --member=serviceAccount:service-RESOURCE_PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com --role=roles/iam.serviceAccountTokenCreator`; gcloud 593.0.0: "add an IAM policy binding to an IAM service account"), not on its project, where the binding would apply to every service account in that project and let the service agent mint tokens for all of them (not in the official docs).
   - `roles/storage.admin`: On the project, to create the staging bucket (the source names Storage Admin); deploying into an existing bucket needs only a role on that bucket (see Create a staging bucket).
   - `roles/artifactregistry.reader`: Default service agent reads container images (BYOC).
 - Identity options:
