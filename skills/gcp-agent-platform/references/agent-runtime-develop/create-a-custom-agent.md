@@ -195,11 +195,19 @@ class AnnotatedAgent(CLASS_NAME):
 
 ### Handle errors
 
-Adapted (not in the official docs): the wrapper re-raises exceptions that lack the `code` and `error` attributes, because the source catches every `Exception` and then reads `getattr(err, 'code')` / `getattr(err, 'error')` without defaults, so an ordinary exception (for example `ValueError`) would raise `AttributeError` inside the handler and hide the original failure.
+Adapted (not in the official docs): the wrapper turns only `PublicError`, an exception type defined here for errors meant for the caller, into an error response; `SessionNotFoundError` derives from it. Any other exception becomes a generic `500` response with a fixed message and is logged only with a fixed error ID, so the text of a dependency's exception is neither returned nor logged. The source catches every `Exception` and reads `getattr(err, 'code')` / `getattr(err, 'error')` without defaults, so an ordinary exception would raise `AttributeError` inside the handler, and any exception that happens to have both attributes would be returned to the caller.
 
 ```python
 from functools import wraps
 import json
+import logging
+
+# Errors whose code and message may be returned to the caller
+class PublicError(Exception):
+    def __init__(self, code, error):
+        self.code = code
+        self.error = error
+        super().__init__(error)
 
 def error_wrapper(func):
     @wraps(func)  # Preserve original function metadata
@@ -207,30 +215,30 @@ def error_wrapper(func):
         try:
             # Execute the original function with its arguments
             return func(*args, **kwargs)
-        except Exception as err:
-            if not (hasattr(err, 'code') and hasattr(err, 'error')):
-                raise
-            error_code = getattr(err, 'code')
-            error_message = getattr(err, 'error')
+        except PublicError as err:
+            error_code = err.code
+            error_message = err.error
+        except Exception:
+            logging.error("Operation failed (error_id=INTERNAL_ERROR)")
+            error_code = 500
+            error_message = "Internal error"
 
-            # Construct the error response dictionary
-            error_response = {
-                "error": {
-                    "code": error_code,
-                    "message": f"'{func.__name__}': {error_message}"
-                }
+        # Construct the error response dictionary
+        error_response = {
+            "error": {
+                "code": error_code,
+                "message": f"'{func.__name__}': {error_message}"
             }
-            # Return the Python dictionary directly.
-            return error_response
+        }
+        # Return the Python dictionary directly.
+        return error_response
 
     return wrapper
 
 # Example exception
-class SessionNotFoundError(Exception):
+class SessionNotFoundError(PublicError):
     def __init__(self, session_id, message="Session not found"):
-        self.code = 404
-        self.error = f"{message}: {session_id}"
-        super().__init__(self.error)
+        super().__init__(404, f"{message}: {session_id}")
 
 # Example Agent Class
 class MyAgent:
@@ -260,7 +268,7 @@ print(json.dumps(error_result, indent=2))
 - By default `query` and `stream_query` are registered as operations. You need not register both modes; `{"": ["query", "get_state"]}` supports only standard operations.
 - Only JSON-serializable types are supported in the input and output of deployed operations; annotate schemas with `TypedDict` or Pydantic models.
 - Streaming: LangChain's async `astream_event` method is not supported at the moment. If the consumer cannot keep up (backpressure), throttle content generation.
-- The wrapper in the error example returns the error as an ordinary return value (a dictionary) for exceptions that carry `code` and `error`; the caller must inspect it, it does not raise. Other exceptions propagate unchanged.
+- The wrapper in the error example returns the error as an ordinary return value (a dictionary); the caller must inspect it, it does not raise. Only `PublicError` and its subclasses return their own `code` and message; any other exception returns `{"error": {"code": 500, "message": "'FUNCTION': Internal error"}}`. Adapted from the official docs: the source returns the `error` attribute of any exception that has `code` and `error`, so a dependency's exception with those attributes could pass internal identifiers or an upstream response to the caller; raise `PublicError` (or a subclass) only with a message written for the caller.
 - Corrected from the official docs: the local `query` and `stream_query` tests passed `input="What is the exchange rate from US dollars to Swedish currency?"` (a bare string) to a `create_react_agent` graph; the error wrapper had `except Exception as err:` followed directly by `error_code = getattr(err, 'code')` / `error_message = getattr(err, 'error')`, so only exceptions with both attributes (such as the example's `SessionNotFoundError`) are now converted to the error dictionary.
 - Corrected from the official docs: `async_query` was `for chunk in self.graph.ainvoke(**kwargs):` / `yield dumpd(chunk)`; `get_state` / `get_state_history` were `def get_state(self) -> dict:` and `def get_state_history(self) -> Iterable:`.
 - Left out: the source's `AsyncStreamingAgent` class, because it iterates `self.graph.astream(**kwargs)` with a plain `for` inside `async def async_stream_query`; whether `astream` returns a synchronous iterable cannot be confirmed against the pinned SDK sources, and the source calls the method's result an asynchronous generator. Its `async for` test loop is left out with it.

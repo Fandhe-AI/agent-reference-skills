@@ -22,7 +22,7 @@ The exporter writes spans to the project `self.project` as the principal that `g
 
 `hide_inputs` and `hide_outputs` mask only those attributes (not in the official docs). Other span attributes can still carry sensitive values: openinference-instrumentation-langchain 0.1.34 also writes the LangChain run metadata as JSON to `metadata` and its `session_id`, `conversation_id` or `thread_id` value to `session.id`, records exceptions on the span, and `llm.invocation_parameters` is kept unless `hide_llm_invocation_parameters` is set (the example sets it). If the agent handles sensitive data, export only attributes you allowlist, for example with a span exporter or processor that drops every other attribute before `CloudTraceSpanExporter`, and that also drops or redacts the span events, including `exception` events with their message and stack trace (`exception.message`, `exception.stacktrace`), and the status description: these are stored apart from the attributes (openinference-instrumentation-langchain 0.1.34 `_tracer.py`: `_record_exception` records the error as a span event, and `_update_span` sets `Status(StatusCode.ERROR, run.error)`). The example below does not: it masks only inputs and outputs and sends the run metadata, session IDs and exception events to Cloud Trace as is, so use it as written only where traces may hold that data (the source has no filtering example).
 
-Adapted (not in the official docs): added `from openinference.instrumentation import TraceConfig` and passed `config=TraceConfig(hide_inputs=True, hide_outputs=True, hide_llm_invocation_parameters=True)` to `LangChainInstrumentor().instrument()`, so the OpenInference input and output span attributes (such as `input.value`, `output.value`, `llm.input_messages`, `llm.output_messages`, `llm.prompts`; full list in Notes) are redacted or dropped, and `llm.invocation_parameters` is dropped, before the spans reach Cloud Trace. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable.
+Adapted (not in the official docs): added `from openinference.instrumentation import TraceConfig` and passed `config=TraceConfig(hide_inputs=True, hide_outputs=True, hide_llm_invocation_parameters=True)` to `LangChainInstrumentor().instrument()`, so the OpenInference input and output span attributes (such as `input.value`, `output.value`, `llm.input_messages`, `llm.output_messages`, `llm.prompts`; full list in Notes) are redacted or dropped, and `llm.invocation_parameters` is dropped, before the spans reach Cloud Trace. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable. Also, the span processor is added only if the global tracer provider is an SDK `TracerProvider`, and instrumentation is enabled only then; otherwise a warning is logged and tracing is not set up, because `trace.set_tracer_provider()` does not replace a provider that the host already set (Notes).
 
 ```python
 from typing import Callable, Sequence
@@ -50,6 +50,7 @@ class CLASS_NAME:
         from openinference.instrumentation import TraceConfig
         import google.cloud.trace_v2 as cloud_trace_v2
         import google.auth
+        import logging
 
         credentials, _ = google.auth.default()
 
@@ -60,16 +61,20 @@ class CLASS_NAME:
                 credentials=credentials.with_quota_project(self.project),
             ),
         )
-        trace.get_tracer_provider().add_span_processor(
-            SimpleSpanProcessor(cloud_trace_exporter)
-        )
-        LangChainInstrumentor().instrument(
-            config=TraceConfig(
-                hide_inputs=True,
-                hide_outputs=True,
-                hide_llm_invocation_parameters=True,
+        tracer_provider = trace.get_tracer_provider()
+        if isinstance(tracer_provider, TracerProvider):
+            tracer_provider.add_span_processor(
+                SimpleSpanProcessor(cloud_trace_exporter)
             )
-        )
+            LangChainInstrumentor().instrument(
+                config=TraceConfig(
+                    hide_inputs=True,
+                    hide_outputs=True,
+                    hide_llm_invocation_parameters=True,
+                )
+            )
+        else:
+            logging.warning("Tracing not set up: the global tracer provider is not an SDK TracerProvider")
         # end of additional code required
 
         import vertexai
@@ -244,6 +249,7 @@ Automatic refresh needs all four of `refresh_token`, `token_uri`, `client_id` an
 - Scope (not in the official docs): the tracing example masks inputs and outputs and drops `llm.invocation_parameters` only; run metadata (`metadata`), `session.id` and exception events still reach Cloud Trace, and neither the source nor the SDKs give an allowlist exporter, so this reference does not add one. In openinference-instrumentation 0.1.82 `TraceConfig.mask` returns `None` (the attribute is not set) for `llm.invocation_parameters` when `hide_llm_invocation_parameters` is true (`openinference/instrumentation/config.py`).
 - Adapted from the official docs: the OpenInference, Secret Manager and ADC examples returned `self.graph.invoke(**kwargs)` / `graph.invoke(**kwargs)` unconverted; they use `dumpd` from `langchain_core.load` (langchain-core 1.0.0 and 1.8.4).
 
+- Adapted from the official docs: the source calls `trace.set_tracer_provider(TracerProvider())` and then `trace.get_tracer_provider().add_span_processor(...)`. In opentelemetry-api 1.45.2 (`opentelemetry/trace/__init__.py`), `set_tracer_provider` "can only be done once, a warning will be logged if any further attempt is made" (`logger.warning("Overriding of current TracerProvider is not allowed")`), so if a provider is already set, `get_tracer_provider()` returns that one; the API's `TracerProvider` is an abstract class without `add_span_processor`, which opentelemetry-sdk 1.45.2 `opentelemetry.sdk.trace.TracerProvider` defines. The example therefore adds the Cloud Trace processor only to an SDK `TracerProvider` (its own or one the host set) and otherwise leaves tracing off. opentelemetry-exporter-gcp-trace 1.15.0 requires `opentelemetry-api~=1.30` and `opentelemetry-sdk~=1.30`.
 ## Related
 
 - [create-a-custom-agent.md](./create-a-custom-agent.md)
