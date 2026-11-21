@@ -10,9 +10,12 @@ Use Organization Policy Service custom constraints to restrict create and update
 
 ### Define a custom constraint
 
+Adapted (not in the official docs): `resourceTypes` is written as a list (`- RESOURCE_NAME`), because `CustomConstraint.resourceTypes` is an array of strings in the Org Policy API (`orgpolicy` `v2` Discovery document); the source writes it as a scalar.
+
 ```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
-resourceTypes: RESOURCE_NAME
+resourceTypes:
+  - RESOURCE_NAME
 methodTypes:
   - CREATE
   - UPDATE
@@ -55,11 +58,12 @@ gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 
 ### Example: block creation of chat apps
 
-Adapted (not in the official docs): `methodTypes` is written as a list, as in the constraint template above, because the source's scalar form contradicts it.
+Adapted (not in the official docs): `methodTypes` is written as a list, as in the constraint template above, because the source's scalar form contradicts it, and `resourceTypes` is a list too (`CustomConstraint.resourceTypes` is an array of strings in the `orgpolicy` `v2` Discovery document).
 
 ```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/custom.restrictChatApp
-resourceTypes: discoveryengine.googleapis.com/Engine
+resourceTypes:
+  - discoveryengine.googleapis.com/Engine
 condition: "resource.solutionType == 'SOLUTION_TYPE_CHAT'"
 actionType: DENY
 methodTypes:
@@ -118,6 +122,8 @@ spec:
 - Corrected from the official docs: the chat-app example in the source writes `methodTypes: CREATE` as a scalar, enforces the policy under the name `custom.restrictChatEngine` while the constraint is `custom.restrictChatApp`, and writes `rules:` with `enforce: true` as a mapping instead of a list.
 - The source's test step runs `gcloud discovery engine engines create ...` and expects a `FAILED_PRECONDITION` error; that command group does not exist in gcloud 593.0.0, so the step is omitted (create the app through the Discovery Engine REST API to test). Wait about two minutes for the policy to be enforced.
 - Example constraints in the source are flattened into table cells; they are summarized in the table above instead of copied as YAML. The source also shows Console steps.
+- Corrected from the official docs: the source writes `resourceTypes` as a scalar in the constraint template and in the chat-app example; `GoogleCloudOrgpolicyV2CustomConstraint.resourceTypes` is `"type": "array"` with string items in the `orgpolicy` `v2` Discovery document, so both are lists here.
+- Source: https://orgpolicy.googleapis.com/$discovery/rest?version=v2 (revision 20260723; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

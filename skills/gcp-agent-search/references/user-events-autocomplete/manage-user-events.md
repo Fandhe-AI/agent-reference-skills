@@ -25,30 +25,34 @@ curl -q --fail-with-body -X POST \
 
 Response (`purge-user-events-54321` is the operation ID):
 
-```text
+Adapted (not in the official docs): the operation `name` uses `dataStores/DATA_STORE_ID/operations/...`, the path that the source's status request uses and that `operations.get` accepts in the `discoveryengine` `v1` Discovery document; the source writes `catalogs/default_catalog/operations/...`, which matches no `operations.get` path there.
+
+```json
 {
-  "name": "projects/PROJECT_NUMBER/locations/global/catalogs/default_catalog/operations/purge-user-events-54321"
+  "name": "projects/PROJECT_NUMBER/locations/global/dataStores/DATA_STORE_ID/operations/purge-user-events-54321"
 }
 ```
 
-Request the operation status:
+Request the operation status with the full `name` of that response as `OPERATION_NAME` (for repeated polling, see "Poll an operation (REST)" on the long-running operations page of this skill, `references/agent-search-overview-setup/long-running-operations.md`):
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): the URL is `https://discoveryengine.googleapis.com/v1/OPERATION_NAME`, built from the full operation name that the purge request returned, instead of the source's `.../dataStores/DATA_STORE_ID/operations/OPERATION_ID`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth application-default print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-"https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/dataStores/DATA_STORE_ID/operations/OPERATION_ID" )
+"https://discoveryengine.googleapis.com/v1/OPERATION_NAME" )
 ```
 
 Operation status example:
 
-```text
+Adapted (not in the official docs): added the comma after the `@type` member so the example is valid JSON, and the operation `name` uses the same `dataStores/DATA_STORE_ID/operations/...` path as the purge response above (the source writes `catalogs/default_catalog/operations/OPERATION_ID`).
+
+```json
 {
-  "name": "projects/PROJECT_NUMBER/locations/global/catalogs/default_catalog/operations/OPERATION_ID",
+  "name": "projects/PROJECT_NUMBER/locations/global/dataStores/DATA_STORE_ID/operations/purge-user-events-54321",
   "done": true,
   "response": {
-    "@type": "type.googleapis.com/google.cloud.discoveryengine.v1.PurgeUserEventsResponse"
+    "@type": "type.googleapis.com/google.cloud.discoveryengine.v1.PurgeUserEventsResponse",
     "purgedEventsCount": "1"
   }
 }
@@ -82,9 +86,11 @@ eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart
   - Average count of event type per document: Plus metrics per event type over time. Metrics appear about 24 hours after you first upload events.
 - Purging permanently deletes the selected user events and cannot be undone; try it in a disposable project first and verify the filter on a narrow time range. The Discovery document for `PurgeUserEventsRequest` states the `force` field "is currently not supported" and that purge requests permanently delete all purgeable events.
 - Adapted from the official docs: the original request body was `{ "filter":"eventTime > ... eventTime < ...", }` with a trailing comma, which is not valid JSON.
-- The operation status response in the source is missing a comma after the `@type` member and the operation name uses `catalogs/default_catalog` while the status request uses `dataStores/DATA_STORE_ID`; both are kept as written, so those blocks are tagged `text`.
 - The source also shows the console path (AI Applications page, then the app's Data page, Events tab).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` and `-H "Authorization: Bearer "$(gcloud auth application-default print-access-token)""` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
+- Corrected from the official docs: the source's purge response and status example name the operation `projects/PROJECT_NUMBER/locations/global/catalogs/default_catalog/operations/...`, while its status request asks for `.../dataStores/DATA_STORE_ID/operations/OPERATION_ID`; no `operations.get` method in the `discoveryengine` `v1` Discovery document has a `catalogs` path (`projects.locations.dataStores.operations.get` takes `^projects/[^/]+/locations/[^/]+/dataStores/[^/]+/operations/[^/]+$`). The examples here use the `dataStores` path, and the status request uses the full `name` returned by the purge request.
+- Corrected from the official docs: the source's status example has no comma between `"@type"` and `"purgedEventsCount"`, so it is not valid JSON; the comma is added.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/manage-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.

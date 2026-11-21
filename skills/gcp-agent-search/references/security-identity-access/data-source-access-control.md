@@ -31,7 +31,7 @@ Preview. Data source access control limits the documents users can see in a sear
  }
 ```
 
-For structured data the same `acl_info` object is used without `content`. When creating the data store through the API, include the flag `"aclEnabled": "true"` in the JSON payload; in the console select **This data store contains access control information**. On import set `GcsSource.dataSchema` (v1alpha reference) to `document` and upload the metadata from the same bucket as the data.
+For structured data the same `acl_info` object is used without `content`. When creating the data store through the API, include the flag `"aclEnabled": true` (a JSON boolean) in the JSON payload; in the console select **This data store contains access control information**. On import set `GcsSource.dataSchema` (v1alpha reference) to `document` and upload the metadata from the same bucket as the data.
 
 ### Predefined BigQuery schema (structured data)
 
@@ -145,6 +145,8 @@ google.groups=assertion.attributes['groups']
 - Search widget on an access-controlled app: grant the Discovery Engine Viewer role to users who make search API calls, and pass an authorization token to the widget (OAuth 2.0 access tokens for Google Identity; short-lived tokens for Workforce Identity Federation).
 - Left out: the unstructured BigQuery schema block in the source lacks a comma between the `content` and `acl_info` entries (invalid JSON), so it is omitted here; it is the structured schema above plus a `content` record (`mimeType`, `uri`).
 - The source also shows Console steps and the structured Cloud Storage and unstructured BigQuery blocks.
+- Corrected from the official docs: the source says to include the flag `"aclEnabled": "true"` (a string) in the JSON payload; `DataStore.aclEnabled` is `"type": "boolean"` in the `discoveryengine` `v1alpha` Discovery document, so the page writes `"aclEnabled": true`.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

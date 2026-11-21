@@ -104,11 +104,13 @@ Use this schema exactly (don't use a custom schema) and include the ACL metadata
 
 ## Notes
 
-- Enable access control at data store creation (the source refers to "Create a first-party data store"): in the console, select **This data store contains access control information**; with the API, include the field `"aclEnabled": "true"` in the JSON payload (the source's wording; the `discoveryengine.v1` Discovery document defines `DataStore.aclEnabled` as a boolean). This applies to all four data types.
+- Enable access control at data store creation (the source refers to "Create a first-party data store"): in the console, select **This data store contains access control information**; with the API, include the field `"aclEnabled": true` (a JSON boolean) in the JSON payload. This applies to all four data types.
 - Cloud Storage (unstructured or structured data): upload the metadata with ACL information from the same bucket as the data, and if using the API, set `GcsSource.dataSchema` to `document` when importing.
 - BigQuery (unstructured or structured data): specify the predefined schema (don't use a custom schema) and include the ACL metadata as a column in the BigQuery table; if using the API, set `BigQuerySource.dataSchema` to `document` when importing. For structured BigQuery data in the console, select **JSONL for structured data with metadata** when specifying the kind of data you're uploading.
 - The Agent Search page on the same topic is [data-source-access-control.md](./data-source-access-control.md); it states that an identity provider must be configured and that access control must be selected during data store creation (it can't be turned on or off for an existing data store).
 - The source also shows Console steps and the structured Cloud Storage and structured BigQuery blocks (omitted).
+- Corrected from the official docs: the source says to include `"aclEnabled": "true"` (a string) in the JSON payload; `DataStore.aclEnabled` is `"type": "boolean"` in the `discoveryengine` `v1` Discovery document, so the page writes `"aclEnabled": true`.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

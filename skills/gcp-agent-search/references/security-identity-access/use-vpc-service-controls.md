@@ -10,11 +10,13 @@ To secure a Gemini Enterprise app and mitigate data exfiltration you must config
 
 Set up the perimeter: use a new or existing perimeter, add the project that contains the Gemini Enterprise app to its protected resources, and add the Discovery Engine API (`discoveryengine.googleapis.com`) to its restricted services. Google recommends using dry run mode to test the perimeter before enforcing it.
 
+Adapted (not in the official docs): `--restricted-services` names `discoveryengine.googleapis.com` instead of the gcloud help example's `storage.googleapis.com`, so that the dry run tests the Discovery Engine API that the step above restricts; the other values are the help example's.
+
 ```bash
 gcloud access-context-manager perimeters dry-run create \
     my-perimeter --resources="projects/0123456789" \
     --access-levels="accessPolicies/a_policy/accessLevels/a_level" \
-    --restricted-services="storage.googleapis.com"
+    --restricted-services="discoveryengine.googleapis.com"
 ```
 
 ## Notes
@@ -25,7 +27,8 @@ gcloud access-context-manager perimeters dry-run create \
 - Enforcing a VPC Service Controls perimeter on a project with existing data stores is not supported: delete and then recreate the data store to apply the service controls. Deleting a data store is destructive; try it in a disposable project first.
 - Data stores created before the perimeter was enabled, and services previously enabled by request through a Google representative, keep working; only creating new ones is gated because new data stores (which back actions such as sending an email or creating a Jira ticket) are potential exfiltration paths.
 - Gemini Enterprise apps are publicly accessible by default but require authentication and authorization. Access levels can restrict requests by device type and operating system (needs a Chrome Enterprise Premium license), IP address and user identity. The reference architecture in the source uses a public IP subnetwork access level to build the access policy.
-- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/create (gcloud 593.0.0 help): it creates a dry-run configuration for an existing perimeter with protected resources and restricted services. Its values are the help's generic examples; for Gemini Enterprise, the protected resource is the project that contains the app and the restricted service is `discoveryengine.googleapis.com`. The source page itself shows no command.
+- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/create (gcloud 593.0.0 help): it creates a dry-run configuration for an existing perimeter with protected resources and restricted services. Its values are the help's generic examples except `--restricted-services`, which the help writes as `"storage.googleapis.com"` and which is `discoveryengine.googleapis.com` here; for Gemini Enterprise, the protected resource is the project that contains the app. The source page itself shows no command.
+- Adapted from the official docs: the dry-run command from the gcloud CLI 593.0.0 help restricts `discoveryengine.googleapis.com` instead of the help example's `storage.googleapis.com`, matching the restricted service of the step above (parsed with that gcloud CLI).
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/use-vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
