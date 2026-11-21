@@ -144,11 +144,14 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation; this calls `client.agent_engines.delete`, which returns the operation, and prints its `name` (Notes).
+
 ```python
-remote_agent.delete(force=True)
+operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
+print(operation.name)
 ```
 
-`remote_agent.delete` returns `None` once the delete operation has started and does not wait for it (google-cloud-aiplatform 2.10.0: `AgentEngines.delete` logs "Started AgentEngine delete operation" and returns the operation). To confirm that the delete finished, call `client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)` instead, which returns that operation, and poll its `name` as on manage-deployed-agents.md in agent-runtime-deploy-manage (not in the official docs).
+Request that operation name with the polling request in Wait for the operation on manage-deployed-agents.md (agent-runtime-deploy-manage) until the response has `"done": true`. Run the storage clean-up below only after the delete operation is done without `error`; otherwise the runtime can remain while its staged files are gone.
 
 `delete` does not remove the staging bucket or the uploaded artifacts. Shared bucket: delete only this deployment's folder, where `GCS_DIR_NAME` is the value printed by the deploy step.
 
@@ -198,6 +201,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 - Adapted from the official docs: the extras are written `agent-engines`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
+- Adapted from the official docs: the clean-up uses `client.agent_engines.delete(name=..., force=True)` instead of the source's `remote_agent.delete(force=True)`. In google-cloud-aiplatform 2.10.0, `AgentEngines.delete` (`vertexai/_genai/agent_engines.py`) logs "Started AgentEngine delete operation" and returns `DeleteAgentEngineOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, `DeleteAgentEngineConfig` has only `http_options` (no wait option), and the agent object's `delete` (`vertexai/_genai/types/common.py`) calls it and returns `None`.
 ## Related
 
 - [setup.md](./setup.md)
