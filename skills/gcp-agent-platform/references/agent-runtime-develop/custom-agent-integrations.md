@@ -22,7 +22,7 @@ The exporter writes spans to the project `self.project` as the principal that `g
 
 `hide_inputs` and `hide_outputs` mask only those attributes (not in the official docs). Other span attributes can still carry sensitive values: openinference-instrumentation-langchain 0.1.34 also writes the LangChain run metadata as JSON to `metadata` and its `session_id`, `conversation_id` or `thread_id` value to `session.id`, records exceptions on the span, and `llm.invocation_parameters` is kept unless `hide_llm_invocation_parameters` is set (the example sets it). If the agent handles sensitive data, export only attributes you allowlist, for example with a span exporter or processor that drops every other attribute before `CloudTraceSpanExporter`, and that also drops or redacts the span events, including `exception` events with their message and stack trace (`exception.message`, `exception.stacktrace`), and the status description: these are stored apart from the attributes (openinference-instrumentation-langchain 0.1.34 `_tracer.py`: `_record_exception` records the error as a span event, and `_update_span` sets `Status(StatusCode.ERROR, run.error)`). The example below does not: it masks only inputs and outputs and sends the run metadata, session IDs and exception events to Cloud Trace as is, so use it as written only where traces may hold that data (the source has no filtering example).
 
-Adapted (not in the official docs): added `from openinference.instrumentation import TraceConfig` and passed `config=TraceConfig(hide_inputs=True, hide_outputs=True, hide_llm_invocation_parameters=True)` to `LangChainInstrumentor().instrument()`, so the OpenInference input and output span attributes (such as `input.value`, `output.value`, `llm.input_messages`, `llm.output_messages`, `llm.prompts`; full list in Notes) are redacted or dropped, and `llm.invocation_parameters` is dropped, before the spans reach Cloud Trace. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable. Also, the span processor is added only if the global tracer provider is an SDK `TracerProvider`, and instrumentation is enabled only then; otherwise a warning is logged and tracing is not set up, because `trace.set_tracer_provider()` does not replace a provider that the host already set (Notes).
+Adapted (not in the official docs): added `from openinference.instrumentation import TraceConfig` and passed `config=TraceConfig(hide_inputs=True, hide_outputs=True, hide_llm_invocation_parameters=True)` to `LangChainInstrumentor().instrument()`, so the OpenInference input and output span attributes (such as `input.value`, `output.value`, `llm.input_messages`, `llm.output_messages`, `llm.prompts`; full list in Notes) are redacted or dropped, and `llm.invocation_parameters` is dropped, before the spans reach Cloud Trace. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable. Also, the example creates a `TracerProvider` for the agent's instrumentation only, adds the Cloud Trace processor to it, and passes it with `LangChainInstrumentor().instrument(tracer_provider=...)`, instead of setting the global provider with `trace.set_tracer_provider` and adding the exporter to whatever `trace.get_tracer_provider()` returns, so spans of other instrumentation in the process are not sent to Cloud Trace (Notes).
 
 ```python
 from typing import Callable, Sequence
@@ -42,7 +42,6 @@ class CLASS_NAME:
 
     def set_up(self):
         # The additional code required for tracing instrumentation.
-        from opentelemetry import trace
         from opentelemetry.exporter.cloud_trace import CloudTraceSpanExporter
         from opentelemetry.sdk.trace import TracerProvider
         from opentelemetry.sdk.trace.export import SimpleSpanProcessor
@@ -50,31 +49,27 @@ class CLASS_NAME:
         from openinference.instrumentation import TraceConfig
         import google.cloud.trace_v2 as cloud_trace_v2
         import google.auth
-        import logging
 
         credentials, _ = google.auth.default()
 
-        trace.set_tracer_provider(TracerProvider())
+        tracer_provider = TracerProvider()
         cloud_trace_exporter = CloudTraceSpanExporter(
             project_id=self.project,
             client=cloud_trace_v2.TraceServiceClient(
                 credentials=credentials.with_quota_project(self.project),
             ),
         )
-        tracer_provider = trace.get_tracer_provider()
-        if isinstance(tracer_provider, TracerProvider):
-            tracer_provider.add_span_processor(
-                SimpleSpanProcessor(cloud_trace_exporter)
+        tracer_provider.add_span_processor(
+            SimpleSpanProcessor(cloud_trace_exporter)
+        )
+        LangChainInstrumentor().instrument(
+            tracer_provider=tracer_provider,
+            config=TraceConfig(
+                hide_inputs=True,
+                hide_outputs=True,
+                hide_llm_invocation_parameters=True,
             )
-            LangChainInstrumentor().instrument(
-                config=TraceConfig(
-                    hide_inputs=True,
-                    hide_outputs=True,
-                    hide_llm_invocation_parameters=True,
-                )
-            )
-        else:
-            logging.warning("Tracing not set up: the global tracer provider is not an SDK TracerProvider")
+        )
         # end of additional code required
 
         import vertexai
@@ -92,7 +87,7 @@ class CLASS_NAME:
         return dumpd(self.graph.invoke(**kwargs))
 ```
 
-OpenLLMetry alternative package. The OpenInference `TraceConfig` above does not apply to it, and by default it records prompts, completions and tool inputs and outputs in spans. In `.set_up`, before `LangchainInstrumentor().instrument()`, add `import os` and `os.environ["TRACELOOP_TRACE_CONTENT"] = "false"` (not in the official docs; see Notes). This does not cover exceptions, which it records on the span regardless of the variable; filter exception events separately, as described above:
+OpenLLMetry alternative package. The OpenInference `TraceConfig` above does not apply to it, and by default it records prompts, completions and tool inputs and outputs in spans. In `.set_up`, before `LangchainInstrumentor().instrument(tracer_provider=tracer_provider)`, add `import os` and `os.environ["TRACELOOP_TRACE_CONTENT"] = "false"` (not in the official docs; see Notes). This does not cover exceptions, which it records on the span regardless of the variable; filter exception events separately, as described above:
 
 ```bash
 pip install opentelemetry-instrumentation-langchain==0.38.10
@@ -230,7 +225,7 @@ Automatic refresh needs all four of `refresh_token`, `token_uri`, `client_id` an
 - Roles:
   - `roles/secretmanager.secretAccessor`: The source says to grant it to "the agent's service account" (through the Google Cloud console). `SecretManagerServiceClient()` uses the runtime's ADC, so grant it, on each secret the agent reads, to the principal the agent actually runs as (not in the official docs): its agent identity (`principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID`), the default service agent (`service-PROJECT_NUMBER@gcp-sa-aiplatform-re.iam.gserviceaccount.com`) or the custom service account.
   - `roles/cloudtrace.agent` (Cloud Trace Agent; not in the official docs for this page): Grant to the principal the agent runs as, on the project the exporter writes to (`self.project`), for the Cloud Trace example. The IAM roles-permissions page for `cloudtrace` (https://docs.cloud.google.com/iam/docs/roles-permissions/cloudtrace) describes it as "For service accounts. Provides ability to write traces by sending the data to Stackdriver Trace" and lists the permissions `cloudtrace.traces.patch` and `telemetry.traces.write`.
-- Tracing: import and initialize OpenTelemetry instrumentation in `.set_up`. The OpenLLMetry variant installs `opentelemetry-instrumentation-langchain==0.38.10` and replaces the two OpenInference import lines (`LangChainInstrumentor` and `TraceConfig`) with `import os`, `os.environ["TRACELOOP_TRACE_CONTENT"] = "false"` and `from opentelemetry.instrumentation.langchain import LangchainInstrumentor`, and the `LangChainInstrumentor().instrument(config=TraceConfig(...))` call with `LangchainInstrumentor().instrument()`; the rest of the class is unchanged. Adapted from the official docs: the source's OpenLLMetry template does not set the variable. `TraceConfig` belongs to OpenInference and does not apply to it: in opentelemetry-instrumentation-langchain 0.38.10, `should_send_prompts()` (`opentelemetry/instrumentation/langchain/utils.py`) reads `os.getenv("TRACELOOP_TRACE_CONTENT") or "true"`, and the package README says "To disable logging, set the `TRACELOOP_TRACE_CONTENT` environment variable to `false`." The callback handler calls `should_send_prompts()` when each chain, LLM and tool span records its input or output, not when the instrumentor is created; `_handle_error` calls `span.record_exception(error)` without that check. Source mentions OpenTelemetry Google Cloud Integration combined with OpenInference or OpenLLMetry.
+- Tracing: import and initialize OpenTelemetry instrumentation in `.set_up`. The OpenLLMetry variant installs `opentelemetry-instrumentation-langchain==0.38.10` and replaces the two OpenInference import lines (`LangChainInstrumentor` and `TraceConfig`) with `import os`, `os.environ["TRACELOOP_TRACE_CONTENT"] = "false"` and `from opentelemetry.instrumentation.langchain import LangchainInstrumentor`, and the `LangChainInstrumentor().instrument(tracer_provider=tracer_provider, config=TraceConfig(...))` call with `LangchainInstrumentor().instrument(tracer_provider=tracer_provider)` (opentelemetry-instrumentation-langchain 0.38.10 `_instrument` reads `kwargs.get("tracer_provider")`); the rest of the class is unchanged. Adapted from the official docs: the source's OpenLLMetry template does not set the variable. `TraceConfig` belongs to OpenInference and does not apply to it: in opentelemetry-instrumentation-langchain 0.38.10, `should_send_prompts()` (`opentelemetry/instrumentation/langchain/utils.py`) reads `os.getenv("TRACELOOP_TRACE_CONTENT") or "true"`, and the package README says "To disable logging, set the `TRACELOOP_TRACE_CONTENT` environment variable to `false`." The callback handler calls `should_send_prompts()` when each chain, LLM and tool span records its input or output, not when the instrumentor is created; `_handle_error` calls `span.record_exception(error)` without that check. Source mentions OpenTelemetry Google Cloud Integration combined with OpenInference or OpenLLMetry.
 - Environment variables: make them available through `os.environ` during development and define them at deployment time (see the deploy guide, "Define environment variables").
 - Secret Manager: the source's template carries `self.secret_id = secret_id`, which is undefined; replaced in the Adapted block above.
 - The source's `google_auth_oauthlib.flow` (`InstalledAppFlow.from_client_config`) example is omitted: as written it reads `flow.credentials` without a token exchange (google-auth-oauthlib 1.5.0, `google_auth_oauthlib/flow.py`: ":meth:`fetch_token` must be called before accessing this") and does not verify the `state` returned to the callback. Follow the OAuth 2.0 web server flow at https://developers.google.com/identity/protocols/oauth2/web-server (verify `state` before exchanging the code), and keep the client config in Secret Manager as the source shows.
@@ -249,7 +244,7 @@ Automatic refresh needs all four of `refresh_token`, `token_uri`, `client_id` an
 - Scope (not in the official docs): the tracing example masks inputs and outputs and drops `llm.invocation_parameters` only; run metadata (`metadata`), `session.id` and exception events still reach Cloud Trace, and neither the source nor the SDKs give an allowlist exporter, so this reference does not add one. In openinference-instrumentation 0.1.82 `TraceConfig.mask` returns `None` (the attribute is not set) for `llm.invocation_parameters` when `hide_llm_invocation_parameters` is true (`openinference/instrumentation/config.py`).
 - Adapted from the official docs: the OpenInference, Secret Manager and ADC examples returned `self.graph.invoke(**kwargs)` / `graph.invoke(**kwargs)` unconverted; they use `dumpd` from `langchain_core.load` (langchain-core 1.0.0 and 1.8.4).
 
-- Adapted from the official docs: the source calls `trace.set_tracer_provider(TracerProvider())` and then `trace.get_tracer_provider().add_span_processor(...)`. In opentelemetry-api 1.45.2 (`opentelemetry/trace/__init__.py`), `set_tracer_provider` "can only be done once, a warning will be logged if any further attempt is made" (`logger.warning("Overriding of current TracerProvider is not allowed")`), so if a provider is already set, `get_tracer_provider()` returns that one; the API's `TracerProvider` is an abstract class without `add_span_processor`, which opentelemetry-sdk 1.45.2 `opentelemetry.sdk.trace.TracerProvider` defines. The example therefore adds the Cloud Trace processor only to an SDK `TracerProvider` (its own or one the host set) and otherwise leaves tracing off. opentelemetry-exporter-gcp-trace 1.15.0 requires `opentelemetry-api~=1.30` and `opentelemetry-sdk~=1.30`.
+- Adapted from the official docs: the source calls `trace.set_tracer_provider(TracerProvider())` and then `trace.get_tracer_provider().add_span_processor(...)`. In opentelemetry-api 1.45.2 (`opentelemetry/trace/__init__.py`), `set_tracer_provider` "can only be done once, a warning will be logged if any further attempt is made" (`logger.warning("Overriding of current TracerProvider is not allowed")`), so if the host already set a provider, the exporter would be added to that shared provider and receive the spans of its other instrumentation, which `TraceConfig` does not mask. The example uses its own `TracerProvider` (opentelemetry-sdk 1.45.2 `opentelemetry.sdk.trace.TracerProvider`, which defines `add_span_processor`) and does not set the global one. `BaseInstrumentor.instrument(**kwargs)` passes its keyword arguments to `_instrument` (opentelemetry-instrumentation 0.66b2 `opentelemetry/instrumentation/instrumentor.py`), and `LangChainInstrumentor._instrument` uses `kwargs.get("tracer_provider")` before falling back to `trace_api.get_tracer_provider()` (openinference-instrumentation-langchain 0.1.34 and 0.1.89). opentelemetry-exporter-gcp-trace 1.15.0 requires `opentelemetry-api~=1.30` and `opentelemetry-sdk~=1.30`.
 ## Related
 
 - [create-a-custom-agent.md](./create-a-custom-agent.md)

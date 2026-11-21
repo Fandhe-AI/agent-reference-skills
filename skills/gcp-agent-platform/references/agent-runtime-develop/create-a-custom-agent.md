@@ -281,6 +281,7 @@ print(json.dumps(error_result, indent=2))
 - Adapted from the official docs: `query` returned `self.graph.invoke(**kwargs)` and the state methods returned `..._asdict()` unconverted. The prebuilt LangGraph template in google-cloud-aiplatform 2.10.0 (`vertexai/agent_engines/templates/langgraph.py`) wraps `query` / `stream_query` in `dumpd` but returns `get_state` / `get_state_history` as `_asdict()` only; langchain-core 1.8.4 `dumpd` recurses into dicts, lists and tuples.
 
 - Deploying a separate instance (not in the official docs): in google-cloud-aiplatform 2.10.0 `vertexai/_genai/_agent_engines_utils.py`, `_validate_agent_or_raise` returns `agent.clone()` only `if isinstance(agent, Cloneable)` (a `runtime_checkable` protocol with a `clone` method; `AdkApp.clone` builds a new `AdkApp` from `copy.deepcopy` of the app), and `_upload_agent_engine` writes the result with `cloudpickle.dump(agent, f)`; `create` passes the object through both (`vertexai/_genai/agent_engines.py`). google-cloud-agentplatform 2.10.0 `agentplatform/_genai/_runtimes_utils.py` and `runtimes.py` are the same. A class without `clone()` is therefore pickled with the attributes that local `set_up()` calls created.
+- `ChatVertexAI` in the basic template (and the async and streaming examples that reuse it) comes from `langchain-google-vertexai` (3.3.0, wheel checked on PyPI 2026-11-21), whose `__init__.py` exports `ChatVertexAI` and marks it `# Deprecated` in `__all__` (see custom-agent-integrations.md).
 ## Related
 
 - [custom-agent-integrations.md](./custom-agent-integrations.md)
