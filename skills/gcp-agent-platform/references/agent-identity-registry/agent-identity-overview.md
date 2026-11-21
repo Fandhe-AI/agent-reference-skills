@@ -18,9 +18,11 @@ Services that support Agent Identity: Gemini Enterprise Agent Platform Runtime (
 
 Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
 
+Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`.
+
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_NUMBER \
-    --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
+gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
+    --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PARENT_PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
     --role="roles/agentregistry.viewer"
 ```
 
@@ -74,6 +76,7 @@ gcloud projects add-iam-policy-binding PROJECT_NUMBER \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the example grants on the whole project, and project-level grants apply to all resources in the project. For `roles/agentregistry.viewer`, see the sentence before the example.
 
+- Adapted from the official docs: the source's A2A grant (`gcloud projects add-iam-policy-binding PROJECT_NUMBER --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID"`, with "`PROJECT_NUMBER`: Your project number.") uses one placeholder for two projects. When the parent agent runs in a member project and searches the registry of another governance project, the grant must be on the governance project while the principal names the parent agent's own project, so the example uses `GOVERNANCE_PROJECT_ID` and `PARENT_PROJECT_NUMBER`.
 ## Related
 
 - [identity-delegation-architecture.md](./identity-delegation-architecture.md)
