@@ -8,7 +8,7 @@ Optional `config` fields for `client.runtimes.create` / `client.runtimes.update`
 
 ## Signature / Usage
 
-The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic plus `"staging_bucket": "gs://BUCKET_NAME"`, which an agent object needs: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md). Every agent-object example on this page, including the Private Service Connect interface example, sets only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (not in the official docs).
+The `client.runtimes.create` / `client.runtimes.update` examples on this page that pass `agent=local_agent` (an agent-object deployment) show only the fields of their topic plus `"staging_bucket": "gs://BUCKET_NAME"`, which an agent object needs: google-cloud-agentplatform 2.10.0 raises `ValueError` ("Please provide a `staging_bucket` in `client.runtimes.create(...)`.") for an agent object without it, as described in [deploy-an-agent.md](./deploy-an-agent.md). Every agent-object example on this page, including the Private Service Connect interface example, also sets its own `gcs_dir_name` placeholder (`GCS_DIR_NAME_...`; not in the official docs): without `gcs_dir_name`, the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them. Replace each placeholder with a value unique to the deployment, or use a dedicated bucket.
 
 ### Package requirements
 
@@ -74,13 +74,14 @@ if secret:
 
 ### Resource controls (Preview)
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs (see the first paragraph of Signature / Usage).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage).
 
 ```text
 remote_agent = client.runtimes.create(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_RESOURCE_CONTROLS",
         "min_instances": 1,
         "max_instances": 10,
         "resource_limits": {"cpu": "4", "memory": "8Gi"},
@@ -115,13 +116,14 @@ remote_agent = client.runtimes.create(
 
 Managed ADK agent (`AdkApp`, `agent_framework="google-adk"`). Only `AdkApp` supports the default probe. In this agent-object example, `agent_framework` is detected from the object (`AdkApp` sets the class attribute `agent_framework = "google-adk"` in google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0). When the agent is not passed as an object, set `"agent_framework": "google-adk"` in `config` explicitly, because for source files it "defaults to `custom`" (not in the official docs for this example): `requirements` must install the package that provides the deployed object's class: for `vertexai.agent_engines.AdkApp`, `google-cloud-aiplatform[agent_engines,adk]` (as here); for `agentplatform.frameworks.AdkApp`, `google-cloud-agentplatform[adk,agent_engines]` (in the 2.10.0 metadata the `adk` extra requires `google-cloud-agentplatform[agent_engines]` and `google-adk<3.0.0,>=1.27.0`; the source's agent identity example writes `[adk,runtimes]`, an extra 2.10.0 does not declare). The google-cloud-aiplatform 2.10.0 wheel also contains the `agentplatform` package (`agentplatform/frameworks/adk.py` has the same sha256 in the RECORD of both wheels), so the requirement shown also provides `agentplatform.frameworks.AdkApp` at that version. List only one of the two distributions, because both install the same `agentplatform/` files (see setup.md in the agent-runtime-develop category), and pin the version you deploy with.
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs (see the first paragraph of Signature / Usage).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",`, which an agent-object deployment needs, and a `gcs_dir_name` of its own (see the first paragraph of Signature / Usage).
 
 ```text
 remote_agent = client.runtimes.create(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_KEEP_ALIVE",
         "requirements": ["google-cloud-aiplatform[agent_engines,adk]"],
         "keep_alive_probe": {},
         # ... other configs
@@ -161,7 +163,7 @@ labels = {"author": "username", "version": "latest"}
 
 ### Agent identity and custom service account
 
-With `AGENT_IDENTITY`, do not set `service_account`, and create the client with `http_options=dict(api_version="v1beta1")` as on agent-identity-registry/agent-identity.md (not in the official docs; deploy-an-agent.md Notes).
+With `AGENT_IDENTITY`, do not set `service_account`, and create the client with `http_options=dict(api_version="v1beta1")` as the official Agent Identity guide does (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity) (not in the official docs; deploy-an-agent.md Notes).
 
 ```text
 identity_type=AGENT_IDENTITY
@@ -201,15 +203,14 @@ client.runtimes.update(
 
 In this and the other `client.runtimes.create` / `client.runtimes.update` examples on this page, `client` is an `agentplatform.Client` (created as in [manage-deployed-agents.md](./manage-deployed-agents.md)) and `local_agent` is the agent object you built (see Create an agent, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent); the official page does not define either.
 
-This example also sets only `staging_bucket`: use a unique `gcs_dir_name` per deployment, or a dedicated bucket (see the first paragraph of Signature / Usage).
-
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` to `config`, because this complete call deploys an agent object, which needs a staging bucket (see the first paragraph of this section).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` and a `gcs_dir_name` of its own to `config`, because this complete call deploys an agent object, which needs a staging bucket (see the first paragraph of this section).
 
 ```python
 remote_agent = client.runtimes.create(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_PSC",
         "psc_interface_config": {
             "network_attachment": "NETWORK_ATTACHMENT",
             "dns_peering_configs": [
@@ -226,7 +227,7 @@ remote_agent = client.runtimes.create(
 
 ### Customer-managed encryption keys (CMEK)
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` (an agent-object deployment); the backticks around the placeholders inside the string are removed, because the key must have the format `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}` (Discovery document `aiplatform.v1`, `EncryptionSpec.kmsKeyName`).
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` and a `gcs_dir_name` of its own (an agent-object deployment); the backticks around the placeholders inside the string are removed, because the key must have the format `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}` (Discovery document `aiplatform.v1`, `EncryptionSpec.kmsKeyName`).
 
 ```text
 # The fully qualified key name
@@ -236,6 +237,7 @@ remote_agent = client.runtimes.create(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_CMEK",
         "encryption_spec": {"kms_key_name": kms_key_name},
         # ... other parameters
     },
@@ -279,7 +281,7 @@ remote_agent = client.runtimes.create(
 - Corrected from the official docs: the Private Service Connect interface example called `client.runtimes.create(agent=local_agent, config={"psc_interface_config": {...}})` with no `staging_bucket`. In google-cloud-agentplatform 2.10.0, `_validate_staging_bucket_or_raise` (`agentplatform/_genai/_runtimes_utils.py`) raises `ValueError` with "Please provide a `staging_bucket` in `client.runtimes.create(...)`." when an agent object is deployed without one, and a value that does not start with `gs://` is rejected. The other agent-object examples on the page already mark their remaining fields with `# ... other configs` / `# ...` and are kept as written; see the first paragraph of Signature / Usage.
 - Source inconsistency: the keep-alive section says `http_get.path` is "always required for prebuilt container image deployments", while the same page's container image deployment examples (SDK `client.runtimes.create(config={"container_spec": {"image_uri": "CONTAINER_IMAGE_URI"}, ...})` and the REST `reasoningEngines.create` body with `spec.containerSpec.imageUri`) set no `keep_alive_probe`. Both are kept as written on this page; deploy-an-agent-containers.md adds the probe to its container image examples (Adapted), following the keep-alive section. If you deploy a prebuilt image with a keep-alive probe, give `keep_alive_probe.http_get.path` as in the example above; if a prebuilt image deployment without a probe is rejected, add one in that form.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the resource controls, keep-alive, custom service account and CMEK examples had no `staging_bucket`; it is added to each `config`. In google-cloud-agentplatform 2.10.0, `create` and `update` build the config with `_create_config`, which calls `_set_package_spec` for an agent object, and `_validate_staging_bucket_or_raise` (`agentplatform/_genai/_runtimes_utils.py`) raises `ValueError` without it.
+- Adapted from the official docs: the resource controls, keep-alive, custom service account and CMEK examples had no `staging_bucket`; it is added to each `config`, with a `gcs_dir_name` placeholder of its own. In google-cloud-agentplatform 2.10.0, `create` and `update` build the config with `_create_config`, which calls `_set_package_spec` for an agent object, and `_validate_staging_bucket_or_raise` (`agentplatform/_genai/_runtimes_utils.py`) raises `ValueError` without it.
 - Adapted from the official docs: the service account update example set `resource_name = "projects/{project_id}/locations/{location}/reasoningEngines/{reasoning_engine_id}"` (not an f-string).
 
 ## Related

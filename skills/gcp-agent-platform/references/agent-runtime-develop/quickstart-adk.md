@@ -20,7 +20,7 @@ pip install --upgrade --quiet "google-cloud-aiplatform[agent_engines,adk]>=1.112
 gcloud auth application-default login
 ```
 
-Adapted (not in the official docs): added `http_options=dict(api_version="v1beta1")`, which the deploy step's `types.IdentityType.AGENT_IDENTITY` needs (agent-identity.md in the agent-identity-registry category), so the version does not depend on `GOOGLE_GENAI_API_VERSION` (setup.md).
+Adapted (not in the official docs): added `http_options=dict(api_version="v1beta1")`, which the deploy step's `types.IdentityType.AGENT_IDENTITY` needs (see the official Agent Identity guide, https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity), so the version does not depend on `GOOGLE_GENAI_API_VERSION` (setup.md).
 
 ```python
 import vertexai
