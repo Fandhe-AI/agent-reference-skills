@@ -27,13 +27,17 @@ Requirements for importing the module, with the platform labels corrected (the s
 
 Copy `example/lib/ujet` into your project's `lib`; copy `UJETModule.kt`, `Application.kt`, `firebase\MyFirebaseMessagingService.kt` and `firebase\FirebaseTokenManager.kt` from `example/android/app/src/main/kotlin/co/ujet/flutter_example_app` next to your `MainActivity` (change their package declarations); drag `example/ios/Runner/UJETModule.swift` into Xcode. Edit `_getUserData` in `example/lib/ujet/ujet_module.dart` to return the end-user information.
 
-The values below are the source's fixed example values and must be replaced before use: if every installation returns `identifier` `id1234`, every end user is signed as the same CCAI Platform account and sees the same chats and history. Return the identifier, name, email and phone of the end user who is signed in to your app now, taken from your app's own authenticated session; the official docs do not show how to read them, because that depends on your app's authentication. The identifier that is actually signed should come from your signing server's own authenticated session, not from the value the app sends (not stated in the official docs; see Notes and web-sdk-v3-authenticate.md).
+Adapted (not in the official docs): the fixed `identifier` `id1234` is replaced with a parameter `authenticatedUserId`, and the method throws a `StateError` when it is null or empty, so it returns no end-user data without a signed-in user. If every installation returned `identifier` `id1234`, every end user would be signed as the same CCAI Platform account and see the same chats and history. Pass the ID of the user signed in to your app's own authenticated session wherever you call `_getUserData`, and replace the other example values the same way; the official docs do not show the caller or how to read the session, because that depends on your app's authentication. The identifier that is actually signed should come from your signing server's own authenticated session, not from the value the app sends (not stated in the official docs; see Notes and web-sdk-v3-authenticate.md).
 
 ```dart
-static Future<Map<String, String?>> _getUserData() async {
+static Future<Map<String, String?>> _getUserData(String? authenticatedUserId) async {
+
+if (authenticatedUserId == null || authenticatedUserId.isEmpty) {
+  throw StateError('No authenticated user');
+}
 
 String? name = "John Doe"; // end-user name
-String? identifier = "id1234"; // end user identifier
+String? identifier = authenticatedUserId; // end user identifier
 String? email = "jdoe@example.com"; // end user email
 String? phone = "+12223334444"; // end user phone
 
@@ -95,14 +99,17 @@ Update `UJET.initialize({})` in `src/screens/Home.tsx` and `ujet_company_key`, `
 
 Copy `app/src/native_modules/UJETInterfaces.ts`, `app/src/native_modules/UJETNativeModule.ts`, `app/ios/UJETModule.h`, `app/ios/UJETModule.m` and `app/android/src/main/java/com/sampleapp/UJETModule.kt` into your project. In `UJETNativeModule.ts`, remove `import AsyncStorage from '@react-native-async-storage/async-storage';`, update `SIGNING_BASE_URL` to your signing endpoint, and edit `getUserData`.
 
-As in the Flutter example, the values below are the source's fixed example values and must be replaced before use: if every installation returns `identifier` `id1234`, every end user is signed as the same CCAI Platform account and sees the same chats and history. Return the identifier, name, email and phone of the end user who is signed in to your app now, taken from your app's own authenticated session; the official docs do not show how to read them, because that depends on your app's authentication. The identifier that is actually signed should come from your signing server's own authenticated session, not from the value the app sends (not stated in the official docs; see Notes and web-sdk-v3-authenticate.md).
+Adapted (not in the official docs): as in the Flutter example, the fixed `identifier` `id1234` is replaced with a parameter `authenticatedUserId`, and the function throws an `Error` when it is null, undefined or empty, so it returns no end-user data without a signed-in user. If every installation returned `identifier` `id1234`, every end user would be signed as the same CCAI Platform account and see the same chats and history. Pass the ID of the user signed in to your app's own authenticated session wherever you call `getUserData`, and replace the other example values the same way; the official docs do not show the caller or how to read the session, because that depends on your app's authentication. The identifier that is actually signed should come from your signing server's own authenticated session, not from the value the app sends (not stated in the official docs; see Notes and web-sdk-v3-authenticate.md).
 
 ```typescript
-async function getUserData({ name: anonymousName }: SignPayloadData): Promise<Object> {
+async function getUserData({ name: anonymousName }: SignPayloadData, authenticatedUserId?: string | null): Promise<Object> {
   // fetch the end user information from your application
+  if (!authenticatedUserId) {
+    throw new Error('No authenticated user');
+  }
   return {
     name: 'John Doe',
-    identifier: 'id1234',
+    identifier: authenticatedUserId,
     email: 'jdoe@example.com',
     phone: '+12223334444'
   }
@@ -133,6 +140,7 @@ Continue with React Native for Android (https://docs.cloud.google.com/contact-ce
 - Known issues with Flutter: screenshots are not captured using the screenshot SmartActions (Google is working to fix this); the Co-browse screen is not projected from the agent side during a co-browse session (iOS only; Google recommends disabling the impeller engine).
 - Corrected from the official docs: the source states "For Android, your project's deployment target must be iOS 13.0 or later" and "For iOS, your project's `minSdkVersion` must be 21 or later". A deployment target of iOS 13.0 is an iOS setting and `minSdkVersion` is an Android setting, and the Android SDK guide requires "Android 5.0 (API level 21, Lollipop) or later", so the page gives Android `minSdkVersion` 21 and iOS deployment target 13.0.
 - Source inconsistency: this page requires an iOS deployment target of "iOS 13.0 or later" for the Flutter module, while the iOS SDK guide's requirements list "iOS 12.0+" for the native iOS SDK. Both are kept as written; the official docs do not say whether the Flutter module needs the higher target.
+- Adapted from the official docs: in `_getUserData` (Dart) and `getUserData` (TypeScript), only the literal `id1234` is replaced, with a new parameter `authenticatedUserId`, and a guard is added that throws when it is null or empty (`StateError` in Dart, `Error` in TypeScript); the rest of each sample is unchanged. The official docs do not show the callers, so they are not shown here either.
 - The sample `getUserData` / `_getUserData` return hard-coded values; replace them with the signed-in end user's data, and keep the company secret on your server (JWT signing endpoint) rather than in the app. Your signing server should take the identifier from its own authenticated session rather than sign whatever identifier the app sends (not stated in the official docs; see web-sdk-v3-authenticate.md).
 - The source says "enter the following code in the terminal" before the Flutter `UJET.init` / `UJET.start` lines; they are Dart code, not shell commands.
 - Corrected from the official docs: the React Native server command block ends with `npm start` immediately followed by three stray backticks on the same line; the command is `npm start`. The block is tagged `text` because its line `Edit .env` is an instruction (edit the `.env` file), not a shell command.
