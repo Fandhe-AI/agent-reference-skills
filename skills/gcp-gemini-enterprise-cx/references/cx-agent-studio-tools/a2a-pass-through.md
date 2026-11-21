@@ -119,6 +119,21 @@ To return control to the parent agent within the same turn, emit a `Part` contai
 }
 ```
 
+Not in the official docs: the example above is the source's; the source does not say which A2A version it targets, and `mediaType` is not a field of `DataPart` in `a2a-sdk` 0.3.26. For a remote agent on `a2a-sdk` 0.3.x (`"protocolVersion": "0.3"`, as in the create example on this page), `a2a-sdk` 0.3.26 defines `DataPart` with `data`, `metadata` and `kind: Literal['data'] = 'data'` ("The type of this part, used as a discriminator. Always 'data'."), and `Part` as the union `TextPart | FilePart | DataPart`. Checked with Python 3, pydantic 2.13.4 and `a2a-sdk` 0.3.26's `a2a/types.py`: `Part.model_validate` accepts the 0.3 example below as a `DataPart`, and also accepts the source's example (it fills in `kind` and drops `mediaType`).
+
+Adapted (not in the official docs): the 0.3 form of the same part, with `"kind": "data"` and without `mediaType`.
+
+```json
+{
+  "kind": "data",
+  "data": {
+    "gecx_a2a_agent_signal": {
+      "handoff": {}
+    }
+  }
+}
+```
+
 ### Receive streamed chunks with `streamRunSession`
 
 Call `streamRunSession` with `?alt=sse`, and set `"enableTextStreaming": true` if native `LlmAgent` nodes share the session. Concatenate consecutive `outputs[].text` chunks until the final event with `"turnCompleted": true`.
@@ -148,6 +163,8 @@ curl -q --fail-with-body -N -X POST \
 ### Configure an ADK remote agent for token streaming (`to_a2a()`)
 
 Enable `StreamingMode.SSE` on `RunConfig`, pass `force_new_version=True` to `A2aAgentExecutor`, and attach an `after_event` `ExecuteInterceptor` that drops ADK's final non-partial aggregated `TaskArtifactUpdateEvent` snapshot after `partial=True` token chunks have streamed, which prevents duplicate text at the end of a turn.
+
+Not in the official docs: this example needs `google-adk` 2.15.0 (the version its names were checked against, see Notes) with `a2a-sdk` 0.3.26. `google-adk` 2.15.0's METADATA requires `a2a-sdk[http-server]>=0.3.4,<2` for the `a2a` extra and `Requires-Python: >=3.11`, so `"google-adk[a2a]==2.15.0" "a2a-sdk[all]==0.3.26"` meets those constraints; that the combination runs this example is not confirmed in the official docs. The deploy steps on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md) pin other versions, so change them there: in the Cloud Run Dockerfile, replace `"google-adk[a2a]==1.32.0"` with `"google-adk[a2a]==2.15.0"`; in the Agent Runtime `requirements.txt`, replace `google-adk[a2a]>=1.15.0,<2.0.0` with `google-adk[a2a]==2.15.0`. `google-adk` 1.32.0 (PyPI wheel) has `force_new_version` and `after_event`, but its `to_a2a()` has no `agent_executor_factory` parameter, so this example does not run on it as written.
 
 Adapted (not in the official docs): the set of streamed artifact IDs is created for each request and discarded when the request ends, also after an exception or a cancellation, instead of living in the executor's closure for every request. A `contextvars.ContextVar` holds it, and a subclass of `A2aAgentExecutor` sets a fresh set in `execute()` and resets it in `finally`. In `google-adk` 2.15.0, `A2aAgentExecutor.execute()` with `force_new_version=True` awaits the new implementation's `execute()`, which calls the `after_event` interceptors in the same task (`google/adk/a2a/executor/a2a_agent_executor.py`, `a2a_agent_executor_impl.py`).
 
@@ -255,6 +272,11 @@ app = to_a2a(
 - Source: https://google.aip.dev/144 (Repeated fields, Update strategies; retrieved 2026-11-22 JST)
 - Source: https://google.aip.dev/161 (repeated fields in field masks; retrieved 2026-11-22 JST)
 - Adapted from the official docs: the source's `create_streaming_executor` keeps `streamed_ids` in the executor's closure, so an ID added by a partial event stays if the request ends with an error or a cancellation before the final snapshot, and the set is shared by every request that the executor handles. The page keeps the set in a `contextvars.ContextVar` that a subclass `StreamingA2aAgentExecutor` sets for each `execute()` call and resets in `finally`. Checked with Python 3 and stub `a2a` / `google.adk` modules whose `execute()` calls the interceptor in the same task: after a normal run, an exception and a cancellation, `_streamed_ids.get(None)` is `None` again, and two concurrent requests each saw only their own IDs. That `google-adk` itself runs the interceptors in the request's task was read from the 2.15.0 source, not run.
+- Adapted from the official docs: the handoff signal example is kept as the source writes it, and a 0.3 form with `"kind": "data"` is added for `a2a-sdk` 0.3.x (`DataPart.kind` in `a2a-sdk` 0.3.26 `a2a/types.py`).
+- Not in the official docs: the token-streaming example's dependencies are `google-adk[a2a]==2.15.0` with `a2a-sdk[all]==0.3.26` (from the 2.15.0 METADATA `Requires-Dist`); the Cloud Run and Agent Runtime pins on `a2a-remote-agent-deployment.md` (1.32.0 and `>=1.15.0,<2.0.0`) have to be replaced for it, because `google-adk` 1.32.0's `to_a2a()` has no `agent_executor_factory`.
+- Source: https://pypi.org/project/a2a-sdk/0.3.26/ (`a2a/types.py` in the wheel; retrieved 2026-11-22 JST)
+- Source: https://pypi.org/project/google-adk/2.15.0/ (METADATA `Requires-Dist`, `google/adk/a2a/utils/agent_to_a2a.py`; retrieved 2026-11-22 JST)
+- Source: https://pypi.org/project/google-adk/1.32.0/ (`google/adk/a2a/utils/agent_to_a2a.py`; retrieved 2026-11-22 JST)
 - This is Google's ADK and CX Agent Studio; it is unrelated to Claude Code or the Claude Agent SDK.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
