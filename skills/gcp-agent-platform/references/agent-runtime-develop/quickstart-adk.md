@@ -144,7 +144,7 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, and requests that operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), stopping if it has `error`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, and requests that operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), stopping if it has `error`. `delete` does not remove the staging bucket or the uploaded artifacts (Notes). It also prints the operation's `name` right after the delete request, so the check can be resumed if the session is lost.
 
 ```python
 import time
@@ -160,6 +160,7 @@ if STAGING_PREFIX != f"{GCS_DIR_NAME}/":
     raise ValueError("The staged files are not in this run's GCS_DIR_NAME; nothing deleted")
 
 operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
+print(operation.name)  # keep it to resume polling if the session is lost
 
 credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
 session = AuthorizedSession(credentials)
@@ -187,7 +188,7 @@ for blob in storage_client.list_blobs(STAGING_BUCKET, prefix=STAGING_PREFIX):
     blob.delete()
 ```
 
-If you no longer have that Python session, delete the folder with `gcloud` only after the delete operation is done without `error` (Wait for the operation on manage-deployed-agents.md), and set `GCS_DIR_NAME` only to the value that the deploy step of this same deployment printed: the check below rejects a malformed value, but a valid name of another deployment would delete that deployment's files.
+If you lose the Python session after step 1 has printed the operation name, resume the check with that name: request `https://LOCATION-aiplatform.googleapis.com/v1/OPERATION_NAME?fields=name,done,error` as in Wait for the operation on manage-deployed-agents.md until it has `"done": true`, and continue only if it has no `error` (not in the official docs). Then delete the folder with `gcloud`, and set `GCS_DIR_NAME` only to the value that the deploy step of this same deployment printed: the check below rejects a malformed value, but a valid name of another deployment would delete that deployment's files.
 
 Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root; the URI is in double quotes.
 
