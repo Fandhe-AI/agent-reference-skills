@@ -60,7 +60,7 @@ gcloud asset analyze-iam-policy \
 
 Not in the official docs: check that the analysis is complete before you rely on it. In the `cloudasset` v1 Discovery document, `AnalyzeIamPolicyResponse.fullyExplored` "Represents whether all entries in the main_analysis and service_account_impersonation_analysis have been fully explored to answer the query in the request." and `IamPolicyAnalysis.fullyExplored` (in `mainAnalysis`) "Represents whether all entries in the analysis_results have been fully explored to answer the query." Without `--show-response`, gcloud 593.0.0 prints "Your analysis request is fully explored." or "Your analysis request is NOT fully explored." (`googlecloudsdk/api_lib/asset/client_util.py`). If the command fails, or `fullyExplored` is not `true`, do not deploy yet: run the analysis again until it completes (for example with a longer `--execution-timeout`), or read the IAM policies of the project, its folders and the organization directly. The same check applies to the service analysis below.
 
-Not in the official docs: if `my-adk-agent` already exists, also check before the deploy who can call the service itself, so the new revision is not reachable through grants left from earlier; for a new service, skip to the deploy command and run these checks after the service is created (see below). The project analysis above does not show grants made directly on the service, and a binding whose condition depends on the resource type or the service name is not evaluated for a service that does not exist yet. Analyze `run.routes.invoke` on the service (organization scope), which includes grants on the service and inherited ones, and read the service's own IAM policy to see which grants are made on the service. `--no-allow-unauthenticated` handles only `allUsers` (gcloud 593.0.0 `command_lib/run/serverless_operations.py`: `ALLOW_UNAUTH_POLICY_BINDING_MEMBER = 'allUsers'`); a binding for `allAuthenticatedUsers` ("anyone who is authenticated with a Google account or a service account", GA `gcloud run services remove-iam-policy-binding` help), or for a group or another principal, stays.
+Not in the official docs: if `my-adk-agent` already exists, also check before the deploy who can call the service itself, so the new revision is not reachable through grants left from earlier; for a new service, skip to the deploy commands and run these checks after the service is created with `--ingress=internal` (see below). The project analysis above does not show grants made directly on the service, and a binding whose condition depends on the resource type or the service name is not evaluated for a service that does not exist yet. Analyze `run.routes.invoke` on the service (organization scope), which includes grants on the service and inherited ones, and read the service's own IAM policy to see which grants are made on the service. `--no-allow-unauthenticated` handles only `allUsers` (gcloud 593.0.0 `command_lib/run/serverless_operations.py`: `ALLOW_UNAUTH_POLICY_BINDING_MEMBER = 'allUsers'`); a binding for `allAuthenticatedUsers` ("anyone who is authenticated with a Google account or a service account", GA `gcloud run services remove-iam-policy-binding` help), or for a group or another principal, stays.
 
 Adapted (not in the official docs): the same Policy Analyzer gcloud example with the Cloud Run service's full resource name (format `//run.googleapis.com/projects/PROJECT_ID/locations/LOCATION/services/SERVICE` from the Cloud Asset Inventory resource names page) instead of the project's, and `--show-response` as above.
 
@@ -93,9 +93,26 @@ gcloud run services remove-iam-policy-binding my-adk-agent \
   --condition=None
 ```
 
-Deploy the container to Cloud Run:
+Deploy the container to Cloud Run. The steps differ for an existing service that already serves traffic and for a new service (not in the official docs).
 
-Adapted (not in the official docs): `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so a redeploy of an existing service also turns off unauthenticated access and keeps the invoker IAM check on. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given. `--ingress=internal` is also added, so the service is created (or redeployed) unreachable from outside: the help says that with `internal`, "only inbound requests from VPC networks in the same project or VPC Service Controls perimeter, as well as Pub/Sub subscriptions and Eventarc events in the same project or VPC Service Controls perimeter are allowed. All other requests are rejected." For an existing service, this also cuts off its current external callers until the last step.
+Not in the official docs: for an existing service, keep its ingress setting so current A2A calls are not interrupted. Run the service analysis and `gcloud run services get-iam-policy` above, check `fullyExplored`, and remove the grants you do not intend before you redeploy; then redeploy without `--ingress`. The help gives `--ingress=INGRESS; default="all"` and does not say whether a redeploy without `--ingress` keeps an existing service's setting, so check the service's ingress setting after the redeploy.
+
+Adapted (not in the official docs): for an existing service, `--no-allow-unauthenticated` and `--invoker-iam-check` are added, so the redeploy also turns off unauthenticated access and keeps the invoker IAM check on. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given.
+
+```bash
+gcloud run deploy my-adk-agent \
+  --project=PROJECT_ID \
+  --region=us-central1 \
+  --source=. \
+  --memory=4Gi \
+  --no-cpu-throttling \
+  --no-allow-unauthenticated \
+  --invoker-iam-check
+```
+
+Not in the official docs: for a new service, create it unreachable from outside, check who can call it, and only then open it.
+
+Adapted (not in the official docs): for a new service, `--no-allow-unauthenticated`, `--invoker-iam-check` and `--ingress=internal` are added. GA `gcloud run deploy` help (gcloud 593.0.0): "Use --allow-unauthenticated to enable and --no-allow-unauthenticated to disable." and "Use --invoker-iam-check to enable and --no-invoker-iam-check to disable." The help does not say what a redeploy does to an existing setting when neither flag is given. With `internal`, the help says "only inbound requests from VPC networks in the same project or VPC Service Controls perimeter, as well as Pub/Sub subscriptions and Eventarc events in the same project or VPC Service Controls perimeter are allowed. All other requests are rejected."
 
 ```bash
 gcloud run deploy my-adk-agent \
@@ -109,11 +126,11 @@ gcloud run deploy my-adk-agent \
   --ingress=internal
 ```
 
-Not in the official docs: after the deploy, for a new service and for an existing one, run the service analysis and `gcloud run services get-iam-policy` above on the service, check `fullyExplored` as above, and remove grants you do not intend as above. Do not continue while the analysis fails or is not fully explored.
+Not in the official docs: after this deploy, run the service analysis and `gcloud run services get-iam-policy` above on the new service, check `fullyExplored` as above, and remove grants you do not intend as above. Do not continue while the analysis fails or is not fully explored.
 
-Then grant the `roles/run.invoker` role on the Cloud Run service to your calling project's CX Agent Studio service agent (`service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com`; not in the official docs: grant it to that service agent only), and attach the Cloud Run service URL as described in Configure an A2A Protocol tool.
+Then, for both, grant the `roles/run.invoker` role on the Cloud Run service to your calling project's CX Agent Studio service agent (`service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com`; not in the official docs: grant it to that service agent only), and attach the Cloud Run service URL as described in Configure an A2A Protocol tool.
 
-Not in the official docs: only after those checks, open the service to the path that CX Agent Studio uses by changing its ingress setting. The official docs do not say which ingress setting CX Agent Studio needs; the source's deploy command does not pass `--ingress`, and the help gives `all` as the default.
+Not in the official docs: for a new service only, after those checks, open the service to the path that CX Agent Studio uses by changing its ingress setting. The official docs do not say which ingress setting CX Agent Studio needs; the source's deploy command does not pass `--ingress`, and the help gives `all` as the default.
 
 Adapted (not in the official docs): `gcloud run services update` with `--ingress=all` (GA help: `--ingress=INGRESS; default="all"`, "all: Inbound requests from all sources are allowed."), the ingress the source's deploy command leaves at its default, with this page's service name and project.
 
@@ -124,7 +141,7 @@ gcloud run services update my-adk-agent \
   --ingress=all
 ```
 
-Not in the official docs: this Dockerfile pins `a2a-sdk[all]==0.3.26`, so in the agent card set `protocolVersion` to `"0.3"` (`"0.3"` for `a2a-sdk` 0.3.x, and `"1.0"` for `a2a-sdk` 1.0 or later), not the `"1.0"` of the agent card example on [a2a-protocol.md](./a2a-protocol.md). With `"0.3"`, the request path or method depends on `protocolBinding`: for `HTTP+JSON` it is `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), for `JSONRPC` it is `"method": "message/send"` (`"method": "message/stream"`); see [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping) on a2a-pass-through.md.
+Not in the official docs: this Dockerfile pins `a2a-sdk[all]==0.3.26`, so in the agent card set `protocolVersion` to `"0.3"` (`"0.3"` for `a2a-sdk` 0.3.x, and `"1.0"` for `a2a-sdk` 1.0 or later), as in the second agent card on [a2a-protocol.md](./a2a-protocol.md) (the first card, as the source writes it, uses `"1.0"`). With `"0.3"`, the request path or method depends on `protocolBinding`: for `HTTP+JSON` it is `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), for `JSONRPC` it is `"method": "message/send"` (`"method": "message/stream"`); see [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping) on a2a-pass-through.md.
 
 ### Deploy to Agent Runtime (Vertex AI Agent Engine)
 
@@ -133,6 +150,14 @@ Define your dependencies in `requirements.txt`:
 ```text
 a2a-sdk==0.3.26
 google-adk[a2a]>=1.15.0,<2.0.0
+```
+
+Not in the official docs: the deploy script below needs the Vertex AI SDK (`google-cloud-aiplatform`, which provides `vertexai.Client` and `vertexai.agent_engines`) in the environment that runs it; the source does not say which version. The page checked the script against `google-cloud-aiplatform` 2.10.0, which has the private helper `_generate_class_methods_spec_or_raise` (see Notes); install that version (Python 3.10 or later, from the package's `Requires-Python: >=3.10`) in a virtual environment before you run the script.
+
+Adapted (not in the official docs): installs the version of `google-cloud-aiplatform` that the page checked, in the same `pip install` form the source's Dockerfile uses.
+
+```bash
+python3 -m pip install "google-cloud-aiplatform==2.10.0"
 ```
 
 Deploy the engine using the Vertex AI SDK:
@@ -186,7 +211,7 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Adapted from the official docs: the source's Dockerfile copies the whole build context (`COPY . .`) and deploys with `--source=.`; the page copies only `app` and adds an allowlist `.gcloudignore`, checked with `gcloud meta list-files-for-upload`. A `.dockerignore` is not added: with that `.gcloudignore`, only the listed files are uploaded, and the Dockerfile copies only named files. Keep secrets out of `app/`, because everything under it is uploaded and copied except `.env`.
 - Adapted from the official docs: before the deploy, for a new or an existing service, the page checks `run.routes.invoke` grants on the project and above with `gcloud asset analyze-iam-policy` (organization scope, the project's full resource name), because the service inherits them and `gcloud run services get-iam-policy` shows only the service's own policy; the service's own policy is checked only for an existing service.
 - Adapted from the official docs: both `gcloud asset analyze-iam-policy` commands pass `--show-response` so the output includes `fullyExplored`; the page says to hold the deploy if the analysis fails or is not fully explored.
-- Adapted from the official docs: the deploy command adds `--ingress=internal`, so a new service is not reachable from outside until the service-level analysis (including inherited grants and `fullyExplored`) and `gcloud run services get-iam-policy` have been checked; the page then opens it with `gcloud run services update --ingress=all`. The removal example uses `--condition=None` (or the binding's own condition) instead of `--all`, which would also remove conditional bindings you want to keep.
+- Adapted from the official docs: the page gives two deploy commands. For an existing service that serves traffic, the IAM checks run before the redeploy and the redeploy keeps the ingress setting (no `--ingress`). For a new service, the deploy command adds `--ingress=internal`, so the service is not reachable from outside until the service-level analysis (including inherited grants and `fullyExplored`) and `gcloud run services get-iam-policy` have been checked; the page then opens it with `gcloud run services update --ingress=all`. The removal example uses `--condition=None` (or the binding's own condition) instead of `--all`, which would also remove conditional bindings you want to keep.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/run/services/update (`--ingress`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/analyze-iam-policies (gcloud example in "Determine which principals can access a resource"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-overview ("Policy inheritance"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
@@ -200,6 +225,8 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Source: https://docs.cloud.google.com/asset-inventory/docs/asset-names (`cloudresourcemanager.googleapis.com/Project` and `run.googleapis.com/Service` full resource names; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Not in the official docs: the source attaches the Cloud Run service URL as in Configure an A2A Protocol tool, whose agent card example uses `"protocolVersion": "1.0"`; the source's own `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x", so with this page's `a2a-sdk[all]==0.3.26` the page says to use `"0.3"` and the 0.3 paths of the transport and endpoint mapping table.
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
+- Caution (not in the official docs): the deploy script depends on `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, a private function (leading underscore) that is not part of the documented API and can change or disappear in another `google-cloud-aiplatform` release. The page pins `google-cloud-aiplatform==2.10.0`, where the function is defined in `vertexai/agent_engines/_agent_engines.py`; the package also defines `adk` and `agent-engines` extras, and whether this script needs one of them is not stated in the official docs.
+- Source: https://pypi.org/project/google-cloud-aiplatform/2.10.0/ (`google-cloud-aiplatform` 2.10.0; retrieved 2026-11-22 JST)
 - Creating an engine deploys a billable service with `min_instances` 1 and `max_instances` 10 and resource limits `cpu` 4 / `memory` 8Gi; try it in a disposable project first. `client.agent_engines.create` waits for the create operation to finish before returning (in the `google-cloud-aiplatform` 2.10.0 source, `vertexai/_genai/agent_engines.py` polls the operation with `_await_operation`). The private helper `_generate_class_methods_spec_or_raise` exists in `vertexai/agent_engines/_agent_engines.py` of the same release.
 - Pinned versions in the source: `google-adk[a2a]==1.32.0` and `a2a-sdk[all]==0.3.26` in the Dockerfile; `a2a-sdk==0.3.26` and `google-adk[a2a]>=1.15.0,<2.0.0` in `requirements.txt` for Agent Runtime.
 - Third-party endpoints (such as ServiceNow or Salesforce) are configured through the A2A tool with the authentication the endpoint requires and credentials stored in Secret Manager; see the A2A Protocol tools page.

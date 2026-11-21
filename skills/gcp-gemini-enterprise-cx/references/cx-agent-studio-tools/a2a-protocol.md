@@ -24,7 +24,7 @@ gcloud services enable ces.googleapis.com --project=PROJECT_ID
 
 ### Agent card example
 
-The sample JSON defines an agent card for a remote weather agent. In the **URL** field of the tool enter the remote agent's base endpoint URL (for example `https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID` or your Cloud Run service URL) and don't append `/message:send`; CX Agent Studio appends it at runtime.
+The sample JSON defines an agent card for a remote weather agent. Not in the official docs: the card below, as the source writes it, is for an agent that speaks `HTTP+JSON` with `"protocolVersion": "1.0"`, such as the CX Agent Studio endpoint in its `url`; with it, requests go to `POST BASE_URL/message:send`. For the Cloud Run sample on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md) (`a2a-sdk[all]==0.3.26`), use the second card. In the **URL** field of the tool enter the remote agent's base endpoint URL (for example `https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID` or your Cloud Run service URL) and don't append `/message:send`; CX Agent Studio appends it at runtime.
 
 ```json
 {
@@ -36,6 +36,51 @@ The sample JSON defines an agent card for a remote weather agent. In the **URL**
       "url": "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID",
       "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
+    }
+  ],
+  "skills": [
+    {
+      "id": "get_weather",
+      "name": "get_weather",
+      "description": "Retrieves weather conditions for a specified location.",
+      "tags": [
+        "weather",
+        "forecast"
+      ],
+      "examples": [],
+      "inputModes": [],
+      "outputModes": []
+    },
+    {
+      "id": "get_current_time",
+      "name": "get_current_time",
+      "description": "Retrieves current local time for a specified city or timezone.",
+      "tags": [
+        "time",
+        "clock"
+      ],
+      "examples": [],
+      "inputModes": [],
+      "outputModes": []
+    }
+  ]
+}
+```
+
+Not in the official docs: a card for the Cloud Run sample on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md), which pins `a2a-sdk[all]==0.3.26`. With `"protocolVersion": "0.3"` and `HTTP+JSON`, requests go to `POST BASE_URL/v1/message:send` (`POST BASE_URL/v1/message:stream` with streaming), as in [Transport and endpoint mapping](./a2a-pass-through.md#transport-and-endpoint-mapping); if your server mounts JSON-RPC routes instead, use `"protocolBinding": "JSONRPC"` (see that table). `REMOTE_AGENT_URL` is the Cloud Run service URL.
+
+Adapted (not in the official docs): the source's card with `"url": "REMOTE_AGENT_URL"` (the Cloud Run service URL) instead of the CX Agent Studio endpoint, and `"protocolVersion": "0.3"` instead of `"1.0"`, to match `a2a-sdk[all]==0.3.26`. The source's `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x".
+
+```json
+{
+  "name": "weather_agent",
+  "description": "Agent capable of querying weather conditions and local time for given locations.",
+  "version": "0.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "REMOTE_AGENT_URL",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "0.3"
     }
   ],
   "skills": [
@@ -165,6 +210,7 @@ curl -q --fail-with-body -X POST \
 - Third-party endpoints (such as ServiceNow or Salesforce): configure the tool as above, select the authentication method the endpoint requires (such as API key or OAuth), and store credentials with Secret Manager.
 - Adapted from the official docs: the source shows `gcloud auth print-access-token` and `gcloud auth application-default print-access-token` as standalone commands, which print a valid bearer token to stdout (and so to terminal scrollback or logs); the page names them in prose only, and the curl test request reads the token into `TOKEN` in a subshell and passes it with `-H @<(printf ...)`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Adapted from the official docs: the source has one agent card (`HTTP+JSON`, `"protocolVersion": "1.0"`) and says its URL may be the CX Agent Studio endpoint or your Cloud Run service URL; the page keeps that card as written and adds a second card for the Cloud Run sample that pins `a2a-sdk[all]==0.3.26`, with `"protocolVersion": "0.3"`, whose `HTTP+JSON` requests go to `/v1/message:send` (see the transport and endpoint mapping table on `a2a-pass-through.md`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1beta (Discovery document `ces.v1beta`, revision 20261016)
