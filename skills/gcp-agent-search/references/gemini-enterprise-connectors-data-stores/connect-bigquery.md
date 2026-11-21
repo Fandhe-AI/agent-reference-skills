@@ -48,6 +48,14 @@ On the **Configuration** page, configure your data store settings (see Configura
 
 Click **Create**.
 
+### Attach the data store to an app
+
+The data store is used only after you attach it to a Gemini Enterprise app. The source: "Now you're ready to attach your data store to a Gemini Enterprise app." and "To attach your data store to an app, create an app and select your data store following the steps on Create a Gemini Enterprise app."
+
+In this skill, creating an app with its data stores (console steps, and REST `engines.create` with `dataStoreIds`) is described in `references/gemini-enterprise-overview-apps/create-app.md`, and how an app relates to its data stores in `references/gemini-enterprise-overview-apps/apps-data-stores.md`.
+
+In federated query mode, attaching the data store also turns on Knowledge Catalog for the app: "When you attach a BigQuery, Spanner, Cloud SQL, or AlloyDB for PostgreSQL data store in **federated query mode** to a Gemini Enterprise app, Knowledge Catalog and its built-in agent skills are automatically enabled for the app." (see [connect-knowledge-catalog.md](./connect-knowledge-catalog.md)). Otherwise the source has it enabled "manually on the **Assistant** tab".
+
 ## Options / Props
 
 ### Configuration page fields
@@ -73,6 +81,7 @@ Click **Create**.
 - Not in the official docs: the two sentences on role scope in "Before you begin" (Job User at project level; Data Viewer / Data Editor also grantable on a dataset) quote the lowest-level resources from https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery (as recorded in the gcp-bigquery skill's IAM pages); the official connector page grants all roles at project level and does not discuss dataset-level grants.
 - Adapted from the official docs: the Configuration page fields are the source's step 6 bullets, moved into a table; the **Tag (optional)** sentence, which the source gives inside the data connector name bullet, has its own row, and the links in the location and policy rows are left out.
 - Corrected from the official docs: the source's query is ``SELECT COUNT(order_id) FROM `my-project.ecomm.orders` WHERE product_id IN ( SELECT id FROM `my-project.ecomm.products` WHERE category IN ('Sweaters', 'Coats & Jackets') );``. `COUNT(order_id)` counts the non-NULL `order_id` values of the matching rows, which equals the number of orders only if each order has one row; since the table has a `product_id` per row, the example uses `COUNT(DISTINCT order_id)`.
+- Adapted from the official docs: the attach step after **Create** joins the source's closing sentence and its "Next steps" item on attaching the data store, names this skill's create-app and apps-data-stores pages instead of the source's link, and adds the Knowledge Catalog page's sentence on automatic enabling in federated query mode.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
