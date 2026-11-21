@@ -14,6 +14,8 @@ Client function tools expose functionality that is accessible by your client cod
 2. Client execution: your client application must identify the tool call and run the corresponding logic in your local environment.
 3. Providing response: the client application returns the response to the agent using the `toolResponses` fields. The agent waits for it before continuing.
 
+Not in the official docs: the `tool` and `args` in a tool call come from the model, so the client should resolve only known tool names through a fixed mapping to its own functions, and validate the `args` and the session user's permission for that operation before it runs anything.
+
 ### Session response that asks the client to call a function
 
 Adapted (not in the official docs): the source's `"outputs": [...]` fragment is wrapped in an object (`outputs` is the field of `RunSessionResponse` in the `ces` v1 Discovery document) and the trailing comma after `"turnCompleted": true` is removed, so the example is valid JSON.
