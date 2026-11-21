@@ -61,7 +61,9 @@ var user_event = {
 
 ### BigQuery table schema for `search` events
 
-Specify this schema when creating the BigQuery table for `search` events. Required fields use mode `REQUIRED` or `REPEATED`; optional fields use `NULLABLE`. `eventTime` is required for importing events with BigQuery and is a string in Timestamp format.
+Specify this schema when creating the BigQuery table for `search` events. Required fields use mode `REQUIRED` or `REPEATED`; optional fields use `NULLABLE`. `eventTime` is required for importing events with BigQuery and is a string in Timestamp format. For a location-level import, each document needs its resource name: the source says "When you ingest or record events at a location level, you must supply the document's resource name (`name`) because it indicates a document's full path and refers to the data store where the document resides. You can provide the document's ID as an optional, additional information."; at data-store level, `id` is enough.
+
+Adapted (not in the official docs): the `documents` record has a `name` field (`STRING`, `NULLABLE`) next to `id`, for the document resource name (`DocumentInfo.name` in the `discoveryengine` `v1` Discovery document: "The Document resource full name, of the form: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`"); the source's schema has only `id`.
 
 ```json
 [
@@ -123,6 +125,11 @@ Specify this schema when creating the BigQuery table for `search` events. Requir
         "name": "id",
         "type": "STRING",
         "mode": "NULLABLE"
+      },
+      {
+        "name": "name",
+        "type": "STRING",
+        "mode": "NULLABLE"
       }
     ]
   }
@@ -166,6 +173,8 @@ Specify this schema when creating the BigQuery table for `search` events. Requir
 - Use a secure form of a unique identifier to keep users anonymous to Agent Search and protect users' privacy. You are responsible for redacting PII (personally identifiable information), such as email or home addresses, from your data.
 - The source also shows complete (required plus optional field) examples for `view-item` and `view-home-page` and BigQuery schemas for `view-item` and `view-home-page`; only the `search` schema is kept here. The `view-home-page` JavaScript Pixel example keeps the source's trailing comma, which is valid in JavaScript object literals but not in JSON.
 - Formerly Vertex AI Search; the API is Discovery Engine (`discoveryengine.googleapis.com`).
+- Corrected from the official docs: the source's BigQuery schema for `search` events gives the `documents` record only an `id` field, while the same page requires `name` for location-level imports; the schema here adds `name` (`STRING`, `NULLABLE`), matching `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document.
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -69,7 +69,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 |---|---|
 | All users in the pool (bulk access) | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/*` |
 | Specific group | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/group/GROUP_ID` |
-| Single user | `principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/USER_EMAIL` |
+| Single user | `principal://iam.googleapis.com/locations/global/workforcePools/POOL_ID/subject/USER_EMAIL` (`USER_EMAIL` is the source's placeholder for the user's `google.subject` value; see Notes) |
 | Custom attribute match | `principalSet://iam.googleapis.com/locations/global/workforcePools/POOL_ID/attribute.ATTRIBUTE_NAME/VALUE` |
 
 ### Identity setting changes and data stores
@@ -101,6 +101,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 - A changed `google.subject` value (including a letter-case change) makes Gemini Enterprise treat the user as new: chat history, notebooks and agents of the old principal are not accessible or migrated, and licenses and IAM roles don't carry over. Before changing a UPN or email, ask the user to share private agents or notebooks, assign a license and roles to the new principal, and transfer ownership of shared agents.
 - Authentication `401` troubleshooting: clear browser state, check the signed-in account against the attribute mapping, synchronize the device clock, make sure proxies and TLS-inspecting gateways don't alter the `Authorization` header, check identity provider Conditional Access policies, and check Context-Aware Access (requests originate from Google's servers, so add an access level that allows the OAuth 2.0 client ID used by Gemini Enterprise combined with the IP-based level as OR). HAR files can contain cookies and tokens.
 - The source also shows Console steps.
+- Not in the official docs: in the single-user principal, `USER_EMAIL` must be the value that the provider's attribute mapping assigns to `google.subject` (the source: "the principal identifier includes the value that your attribute mapping assigns to `google.subject`"); it is the user's email only if the mapping uses the email, which the source recommends, while for example the Okta SAML mapping above uses `assertion.subject.lowerAscii()`.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
