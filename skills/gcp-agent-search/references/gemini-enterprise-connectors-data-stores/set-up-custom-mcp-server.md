@@ -72,7 +72,7 @@ Configure annotations in your MCP tool definitions before they are imported as a
 ### Authentication headers sent to Cloud Run
 
 - `X-Serverless-Authorization`: Google-signed ID token that authenticates the Gemini Enterprise service agent; sent only for a default Cloud Run URL ending in `.run.app` (not for custom domains).
-- `Authorization`: Preserves the user's OAuth token intact.
+- `Authorization`: Preserves the user's OAuth token intact. Not in the official docs: a user OAuth token comes from the **OAuth 2.0** option under **Authentication settings** (step 8 of the console procedure); with **No authentication** the source asks for no OAuth values and does not say what this header carries. The user's token is separate from `X-Serverless-Authorization`, which authenticates the Gemini Enterprise service agent to Cloud Run (IAM; the service agent needs Cloud Run Invoker, see Prerequisites), not the user.
 
 ### Create the data store in your app (Console)
 
@@ -163,6 +163,7 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 - Adapted from the official docs: the console procedure keeps the source's steps 1-6, 10-12 and 15 as written (with the step-15 note) and shortens steps 7-9, 13 and 14 to the field names (step 8 states the **MCP Server URL** once for both authentication options, which the source gives in the OAuth 2.0 field table and as the first sub-step of **No authentication**, and adds the link to the Cloud Run header section of this page), whose details are in this page's configuration and OAuth 2.0 field lists; the source numbers the last step 15 because it lists Tag and the content policy as two steps (13 and 14).
 - Not in the official docs: the source lists the OAuth client registration (redirect URL, scopes, `client_id` and `client_secret`) among the prerequisites without a condition; its steps use these values only for the **OAuth 2.0** option ("Select this option to add authentication."), while **No authentication** asks only for the **MCP Server URL**, so the prerequisite is marked as OAuth 2.0 only.
 - Adapted from the official docs: the Configuration fields table gives the source's descriptions of the console steps 7, 9 and 11-14 (with the note of step 7, its two scenario bullets and its engine-name format block joined into the cells, and without the links), and the Tool annotations table its two annotation bullets; the `POLICY_*` names in the policy format are this page's, the source writes `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID`.
+- Not in the official docs: the `Authorization` header line limits the user's OAuth token to the **OAuth 2.0** option and separates it from the service agent's `X-Serverless-Authorization` ID token; the source's header descriptions are kept as written.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
