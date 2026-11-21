@@ -91,7 +91,7 @@ curl -q --fail-with-body --no-buffer -X POST \
 
 ### Call streamAssist (Python)
 
-Adapted (not in the official docs): the loop also skips replies whose `grounded_content.content.thought` is true, as the sample's own comment says (`AssistantContent.thought` in the `discoveryengine` `v1` Discovery document: "Optional. Indicates if the part is thought from the model."). After the loop it checks the last response's `answer.state` (Discovery `AssistAnswer.state`: "Assist operation has failed." / "Assist operation has been skipped."), raising on `FAILED` and printing `answer.assist_skipped_reasons` on `SKIPPED`; these names match `google-cloud-discoveryengine` 0.20.7 (`google/cloud/discoveryengine_v1/types/assist_answer.py`: `AssistAnswer.state` is the `State` `proto.Enum` with `FAILED` and `SKIPPED`, and `assist_skipped_reasons` is a repeated `AssistSkippedReason`).
+Adapted (not in the official docs): the loop also skips replies whose `grounded_content.content.thought` is true, as the sample's own comment says (`AssistantContent.thought` in the `discoveryengine` `v1` Discovery document: "Optional. Indicates if the part is thought from the model."). During the loop it keeps, as `final_answer`, the `answer` of the last response that has an `answer` with a `state` other than `STATE_UNSPECIFIED`, so a later chunk that carries only `sessionInfo` or `assistToken` does not reset the state; after the loop it checks that answer's `state` (Discovery `AssistAnswer.state`: "Assist operation has failed." / "Assist operation has been skipped."), raising on `FAILED` and printing its `assist_skipped_reasons` on `SKIPPED`. These names match `google-cloud-discoveryengine` 0.20.7 (`google/cloud/discoveryengine_v1/types/assist_answer.py`: `AssistAnswer.state` is the `State` `proto.Enum` with `STATE_UNSPECIFIED = 0`, `FAILED` and `SKIPPED`, and `assist_skipped_reasons` is a repeated `AssistSkippedReason`; `AssistAnswer` is exported by `google.cloud.discoveryengine_v1`), and `"answer" in response` uses proto-plus `Message.__contains__` ("Return True if this field was set to something non-zero on the wire.", proto-plus 1.29.0 `proto/message.py`).
 
 ```python
 # Install library: pip install google-cloud-discoveryengine
@@ -132,19 +132,20 @@ request = discoveryengine.StreamAssistRequest(
     ),
 )
 
-answer = None
+final_answer = None
 for response in client.stream_assist(request=request):
-    answer = response.answer
     for reply in response.answer.replies:
         # Filter out model reasoning fragments (thought: true)
         if hasattr(reply, "grounded_content") and reply.grounded_content.content and not reply.grounded_content.content.thought:
             print(reply.grounded_content.content.text, end="", flush=True)
+    if "answer" in response and response.answer.state != discoveryengine.AssistAnswer.State.STATE_UNSPECIFIED:
+        final_answer = response.answer
 
 print()
-if answer is not None and answer.state.name == "FAILED":
+if final_answer is not None and final_answer.state == discoveryengine.AssistAnswer.State.FAILED:
     raise RuntimeError("streamAssist answer state: FAILED")
-if answer is not None and answer.state.name == "SKIPPED":
-    print("Skipped:", [r.name for r in answer.assist_skipped_reasons])
+if final_answer is not None and final_answer.state == discoveryengine.AssistAnswer.State.SKIPPED:
+    print("Skipped:", [r.name for r in final_answer.assist_skipped_reasons])
 ```
 
 ### Continue the conversation in the same session
@@ -249,6 +250,7 @@ curl -q --fail-with-body --no-buffer -X POST \
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
 - Corrected from the official docs: the source's streamAssist REST requests write `"query": { "text": "List all contact cards." }` and, in the session request, `"query": { "text": "Who is John Doe?" }` inside the single-quoted `curl -d '{...}'` body. A question that contains an apostrophe ends the shell quoting, and `"` or `\` breaks the JSON, so the question is read with `IFS= read -r QUERY_TEXT`, passed to `jq -Rn` on standard input by the `printf` builtin (not as an argument) and sent with `--data @-`.
 - Adapted from the official docs: the source defines `PROJECT_ID` as "Your Google Cloud project ID"; here the definition names the project that hosts the app in the resource path.
+- Adapted from the official docs: the Python sample only prints the replies of each response. The added state check keeps the last `answer` whose `state` is set, because a response that has no `answer` returns the default `AssistAnswer` (state `STATE_UNSPECIFIED`, no skipped reasons) from proto-plus; checked with stub responses built from the `google-cloud-discoveryengine` 0.20.7 `StreamAssistResponse` type (proto-plus 1.29.0, protobuf 7.36.2), no request sent.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
