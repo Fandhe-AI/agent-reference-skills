@@ -34,7 +34,7 @@ description: "DESCRIPTION"
 
 ### Set up a custom constraint
 
-Not in the official docs: the GA `gcloud org-policies set-custom-constraint` help says "The custom constraint will be created if it does not exist, or updated if it already exists." Before you set it, check that no custom constraint with this name exists in the organization: run the next command and go on only if it fails because the constraint is not found. If it returns a constraint, or fails for any other reason, stop and do not run `set-custom-constraint`; choose a new name.
+Not in the official docs: the GA `gcloud org-policies set-custom-constraint` help says "The custom constraint will be created if it does not exist, or updated if it already exists." Not in the official docs: a `NOT_FOUND` result only shows that the constraint or policy is absent at the time of the check, so run `set-custom-constraint` and `set-policy` only while no other administrator or automation can write the same constraint or policy until your step has been applied. Before you set it, check that no custom constraint with this name exists in the organization: run the next command and go on only if it fails because the constraint is not found. If it returns a constraint, or fails for any other reason, stop and do not run `set-custom-constraint`; choose a new name.
 
 Adapted (not in the official docs): the GA `gcloud org-policies describe-custom-constraint` help example (`gcloud org-policies describe-custom-constraint custom.myCustomConstraint --organization=1234`) with this page's constraint name and organization.
 
