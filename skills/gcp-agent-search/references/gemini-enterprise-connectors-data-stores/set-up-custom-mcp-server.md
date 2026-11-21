@@ -32,6 +32,8 @@ if [ "$RC" -ne 0 ]; then printf '%s\n' "$RESP" >&2; exit "$RC"; fi
 printf '%s\n' "$RESP" | jq -r '.engines[]? | "App Name: \(.displayName)\nEngine Resource Name: \(.name)\n"' )
 ```
 
+Not in the official docs: `engines.list` returns all engines of the collection in one response; paging is not available (in the `discoveryengine` `v1`, `v1beta` and `v1alpha` Discovery documents, the `pageToken` and `pageSize` parameters are "Optional. Not supported." and `ListEnginesResponse.nextPageToken` is "Not supported.", while `engines` is "All the customer's Engines."), so the command does not loop over pages.
+
 Example output:
 
 ```text
@@ -164,6 +166,7 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 - Not in the official docs: the source lists the OAuth client registration (redirect URL, scopes, `client_id` and `client_secret`) among the prerequisites without a condition; its steps use these values only for the **OAuth 2.0** option ("Select this option to add authentication."), while **No authentication** asks only for the **MCP Server URL**, so the prerequisite is marked as OAuth 2.0 only.
 - Adapted from the official docs: the Configuration fields table gives the source's descriptions of the console steps 7, 9 and 11-14 (with the note of step 7, its two scenario bullets and its engine-name format block joined into the cells, and without the links), and the Tool annotations table its two annotation bullets; the `POLICY_*` names in the policy format are this page's, the source writes `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID`.
 - Not in the official docs: the `Authorization` header line limits the user's OAuth token to the **OAuth 2.0** option and separates it from the service agent's `X-Serverless-Authorization` ID token; the source's header descriptions are kept as written.
+- Not in the official docs: the sentence after the `engines.list` command says that one call returns all engines, because the `discoveryengine` Discovery documents (`v1`, `v1beta`, `v1alpha`) mark its paging fields "Not supported."; the source does not mention paging.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

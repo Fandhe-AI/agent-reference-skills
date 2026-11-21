@@ -17,11 +17,11 @@ Creates a Gemini Enterprise (formerly Agentspace) data store that connects to Bi
 
 Snippet taken from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog: in its example workflow, after looking up table metadata in Knowledge Catalog, the agent formulates and executes a read-only SQL query through the federated BigQuery connector:
 
-Adapted (not in the official docs): `ORDER_DATE_COLUMN` is a placeholder for the order-date column (a `DATE`) of your table; the source query has no date filter, so it counted orders of all periods. The two conditions keep orders from the first day of the current month up to, not including, the first day of the next month (`DATE_TRUNC`, `DATE_ADD` in the GoogleSQL date functions).
+Adapted (not in the official docs): `COUNT(DISTINCT order_id)` replaces the source's `COUNT(order_id)`, so that an order with several rows in `my-project.ecomm.orders` (for example one per product) is counted once. `ORDER_DATE_COLUMN` is a placeholder for the order-date column (a `DATE`) of your table; the source query has no date filter, so it counted orders of all periods. The two conditions keep orders from the first day of the current month up to, not including, the first day of the next month (`DATE_TRUNC`, `DATE_ADD` in the GoogleSQL date functions).
 
 ```sql
 -- Execute BigQuery read-only SQL
-SELECT COUNT(order_id) FROM `my-project.ecomm.orders`
+SELECT COUNT(DISTINCT order_id) FROM `my-project.ecomm.orders`
 WHERE product_id IN (
   SELECT id FROM `my-project.ecomm.products`
   WHERE category IN ('Sweaters', 'Coats & Jackets')
@@ -72,7 +72,7 @@ Click **Create**.
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
 - Not in the official docs: the two sentences on role scope in "Before you begin" (Job User at project level; Data Viewer / Data Editor also grantable on a dataset) quote the lowest-level resources from https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery (as recorded in the gcp-bigquery skill's IAM pages); the official connector page grants all roles at project level and does not discuss dataset-level grants.
 - Adapted from the official docs: the Configuration page fields are the source's step 6 bullets, moved into a table; the **Tag (optional)** sentence, which the source gives inside the data connector name bullet, has its own row, and the links in the location and policy rows are left out.
-- Not in the official docs: the query counts `order_id` values with `COUNT(order_id)` as the source writes it; it gives the number of orders only if each order has one row in `my-project.ecomm.orders`. If an order can have several rows (for example one per product), use `COUNT(DISTINCT order_id)` to count orders.
+- Corrected from the official docs: the source's query is ``SELECT COUNT(order_id) FROM `my-project.ecomm.orders` WHERE product_id IN ( SELECT id FROM `my-project.ecomm.products` WHERE category IN ('Sweaters', 'Coats & Jackets') );``. `COUNT(order_id)` counts the non-NULL `order_id` values of the matching rows, which equals the number of orders only if each order has one row; since the table has a `product_id` per row, the example uses `COUNT(DISTINCT order_id)`.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
