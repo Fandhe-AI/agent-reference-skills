@@ -10,10 +10,10 @@ Create, deploy and test a currency exchange agent built with ADK on Agent Runtim
 
 ### Install and initialize
 
-Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112` is parsed by the shell as an output redirection to a file named `=1.112`. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+Adapted (not in the official docs): the requirement is quoted because an unquoted `>=1.112` is parsed by the shell as an output redirection to a file named `=1.112`. The version is pinned to `==2.10.0`, the version these pages were checked against, instead of the source's lower bound: google-cloud-aiplatform 1.112.0 has no `IdentityType` in `vertexai/_genai/types` (checked in its wheel), and the lowest version with every feature the later code uses was not determined. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
 
 ```bash
-pip install --upgrade --quiet "google-cloud-aiplatform[agent-engines,adk]>=1.112"
+pip install --upgrade --quiet "google-cloud-aiplatform[agent-engines,adk]==2.10.0"
 ```
 
 ```bash
@@ -144,18 +144,45 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation; this calls `client.agent_engines.delete`, which returns the operation, and prints its `name` (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. This runs in the same Python session as the deploy step and reuses its `remote_agent` and `GCS_DIR_NAME`: it reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` and stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, requests that operation until it is done (as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage) and stops if it has `error`, and only then deletes the objects under that folder. `delete` does not remove the staging bucket or the uploaded artifacts; the objects of other deployments in a shared bucket are not under this folder (Notes).
 
 ```python
+import time
+
+import google.auth
+from google.auth.transport.requests import AuthorizedSession
+from google.cloud import storage
+
+# This deployment's staged pickle: gs://BUCKET_NAME/GCS_DIR_NAME/agent_engine.pkl
+pickle_uri = remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri
+bucket_name, _, object_name = pickle_uri.removeprefix("gs://").partition("/")
+prefix = object_name.rpartition("/")[0] + "/"
+if prefix != f"{GCS_DIR_NAME}/":
+    raise ValueError("The staged files are not in this run's GCS_DIR_NAME; nothing deleted")
+
 operation = client.agent_engines.delete(name=remote_agent.api_resource.name, force=True)
-print(operation.name)
+
+credentials, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+session = AuthorizedSession(credentials)
+url = f"https://LOCATION-aiplatform.googleapis.com/v1/{operation.name}?fields=name,done,error"
+while True:
+    response = session.get(url, timeout=30)
+    response.raise_for_status()
+    op = response.json()
+    if op.get("done"):
+        break
+    time.sleep(10)
+if "error" in op:
+    raise RuntimeError(f"The delete operation failed, staged files kept: {op['error']}")
+
+storage_client = storage.Client(project="PROJECT_ID")
+for blob in storage_client.list_blobs(bucket_name, prefix=prefix):
+    blob.delete()
 ```
 
-Request that operation name with the polling request in Wait for the operation on manage-deployed-agents.md (agent-runtime-deploy-manage) until the response has `"done": true`. Run the storage clean-up below only after the delete operation is done without `error`; otherwise the runtime can remain while its staged files are gone.
+If you no longer have that Python session, delete the folder with `gcloud` only after the delete operation is done without `error` (Wait for the operation on manage-deployed-agents.md), and set `GCS_DIR_NAME` only to the value that the deploy step of this same deployment printed: the check below rejects a malformed value, but a valid name of another deployment would delete that deployment's files.
 
-`delete` does not remove the staging bucket or the uploaded artifacts. Shared bucket: delete only this deployment's folder, where `GCS_DIR_NAME` is the value printed by the deploy step.
-
-Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root or another deployment's folder; the URI is in double quotes.
+Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root; the URI is in double quotes.
 
 ```bash
 GCS_DIR_NAME='GCS_DIR_NAME'  # the value printed by the deploy step
@@ -186,7 +213,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
   - `roles/serviceusage.serviceUsageAdmin`: Only if you lack `serviceusage.services.enable` to enable APIs.
 - Top-level `async for` (as the source writes it) runs in a notebook such as Colab, which the source covers for authentication; in a plain Python script, put them inside an `async def` function and run it with `asyncio.run(...)`.
 - Deploying an ADK agent automatically generates a managed session resource; it is deleted together with the agent in the clean-up step.
-- Adapted from the official docs: added two cleanups, which the source omits: `gcloud storage rm --recursive` for this deployment's folder, then `gcloud storage buckets delete`, which deletes only an empty bucket, for a bucket created only for this quickstart.
+- Adapted from the official docs: added two cleanups, which the source omits: deleting this deployment's folder (in the Python clean-up after the delete operation is done, or with `gcloud storage rm --recursive`), then `gcloud storage buckets delete`, which deletes only an empty bucket, for a bucket created only for this quickstart.
 - `delete(force=True)` is destructive and irreversible; try the quickstart in a disposable project first.
 - `roles/storage.admin` grants full control of Cloud Storage buckets and objects in the project. The source says "ask your administrator to grant you the following IAM roles on your project" and lists Agent Platform User (`roles/aiplatform.user`) and Storage Admin (`roles/storage.admin`); the bucket-level alternative is not in the source (see setup.md for the SDK staging operations it is based on).
 - Adapted from the official docs: the source writes `pip install --upgrade --quiet google-cloud-aiplatform[agent_engines,adk]>=1.112` unquoted.
@@ -206,7 +233,7 @@ gcloud storage buckets delete gs://BUCKET_NAME
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 - Adapted from the official docs: the extras are written `agent-engines`, as the google-cloud-aiplatform 2.10.0 package metadata declares them (`Provides-Extra: agent-engines`); the source writes `agent_engines`. pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages.
-- Adapted from the official docs: the clean-up uses `client.agent_engines.delete(name=..., force=True)` instead of the source's `remote_agent.delete(force=True)`. In google-cloud-aiplatform 2.10.0, `AgentEngines.delete` (`vertexai/_genai/agent_engines.py`) logs "Started AgentEngine delete operation" and returns `DeleteAgentEngineOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, `DeleteAgentEngineConfig` has only `http_options` (no wait option), and the agent object's `delete` (`vertexai/_genai/types/common.py`) calls it and returns `None`.
+- Adapted from the official docs: the clean-up uses `client.agent_engines.delete(name=..., force=True)` instead of the source's `remote_agent.delete(force=True)`. In google-cloud-aiplatform 2.10.0, `AgentEngines.delete` (`vertexai/_genai/agent_engines.py`) logs "Started AgentEngine delete operation" and returns `DeleteAgentEngineOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, `DeleteAgentEngineConfig` has only `http_options` (no wait option), and the agent object's `delete` (`vertexai/_genai/types/common.py`) calls it and returns `None`. The Python clean-up uses only these APIs: `ReasoningEngineSpecPackageSpec.pickle_object_gcs_uri`, which `AgentEngines._set_package_spec` sets to `"{}/{}/{}".format(staging_bucket, gcs_dir_name, _BLOB_FILENAME)` with `_BLOB_FILENAME = "agent_engine.pkl"` (google-cloud-aiplatform 2.10.0); `google.auth.default` and `google.auth.transport.requests.AuthorizedSession` (google-auth 2.63.0); and `storage.Client.list_blobs(bucket_or_name, ..., prefix=...)` ("Prefix used to filter blobs.") and `Blob.delete` ("Deletes a blob from Cloud Storage.") from google-cloud-storage 3.17.1. google-cloud-aiplatform 2.10.0 requires `google-auth<3.0.0,>=2.47.0` and `google-cloud-storage<4.0.0` (`>=1.32.0` before Python 3.13, `>=3.10.0` from 3.13), so no package is added. The prefix ends with `/`, so a folder whose name starts with this one (such as `GCS_DIR_NAME` plus more characters) is not matched.
 ## Related
 
 - [setup.md](./setup.md)
