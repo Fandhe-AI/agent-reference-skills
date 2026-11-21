@@ -115,7 +115,7 @@ REST (`reasoningEngines.patch`) request body, saved as `request.json`:
 }
 ```
 
-Adapted (not in the official docs): the query parameter is `updateMask=displayName,description` (the name and the JSON field paths of the Discovery document `aiplatform.v1` `reasoningEngines.patch`) instead of the source's `update_mask="display_name,description"` with nested quotes. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the query parameter is `updateMask=displayName,description` (the name and the JSON field paths of the Discovery document `aiplatform.v1` `reasoningEngines.patch`) instead of the source's `update_mask="display_name,description"` with nested quotes. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Also added `fields=name,done,error`, the system parameter that filters the response (`$fields`, `fields`: "`FieldMask` used for response filtering. If empty, all fields should be returned unless documented otherwise.", https://cloud.google.com/apis/docs/system-parameters), so the printed operation has only its name and the fields that the completion check needs, and not a `response` that can hold the `ReasoningEngine` with `spec` (environment variables).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -123,7 +123,7 @@ curl -q --fail-with-body -X PATCH \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?updateMask=displayName,description" )
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?updateMask=displayName,description&fields=name,done,error" )
 ```
 
 The response is a long-running operation; the update has succeeded only when that operation is done without `error` (see Wait for the operation below; not in the official docs).
@@ -155,28 +155,28 @@ operation = client.runtimes.delete(
 print(operation.name)
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Also added `fields=name,done,error`, the system parameter that filters the response (`$fields`, `fields`: "`FieldMask` used for response filtering. If empty, all fields should be returned unless documented otherwise.", https://cloud.google.com/apis/docs/system-parameters), so the printed operation has only its name and the fields that the completion check needs, and not a `response` that can hold the `ReasoningEngine` with `spec` (environment variables).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X DELETE \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID" )
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID?fields=name,done,error" )
 ```
 
 Then wait for the returned operation as shown below; while it has not finished, or if it ends with `error`, the agent may still be running.
 
 ### Wait for the operation
 
-Not in the official docs: `reasoningEngines.patch` and `reasoningEngines.delete` return a long-running `Operation`, so a successful HTTP status means only that the operation started; a later failed update, or a delete that has not finished, is not visible in that response. Take the operation's `name` from the response (`projects/.../reasoningEngines/RESOURCE_ID/operations/OPERATION_ID`) and request it with `operations.get` until the response has `"done": true`; then go on only if it has no `error` ("If `true`, the operation is completed, and either `error` or `response` is available."). The SDK's `create` and `update` already wait this way, but `client.runtimes.delete` and `remote_agent.delete()` do not (Notes); `client.runtimes.delete` returns the operation, whose `name` you can poll here.
+Not in the official docs: `reasoningEngines.patch` and `reasoningEngines.delete` return a long-running `Operation`, so a successful HTTP status means only that the operation started; a later failed update, or a delete that has not finished, is not visible in that response. Take the operation's `name` from the response (`projects/.../reasoningEngines/RESOURCE_ID/operations/OPERATION_ID`) and request it with `operations.get` until the response has `"done": true`; then go on only if it has no `error` (with `fields=name,done,error`, a successful operation shows only `name` and `done`) ("If `true`, the operation is completed, and either `error` or `response` is available."). The SDK's `create` and `update` already wait this way, but `client.runtimes.delete` and `remote_agent.delete()` do not (Notes); `client.runtimes.delete` returns the operation, whose `name` you can poll here.
 
-Adapted (not in the official docs): this polling request is not in the source. It uses the same `--fail-with-body`, `TOKEN`, `-H @<(printf ...)`, `-q` and subshell handling as the update and delete requests above; `OPERATION_NAME` is the operation's `name` as returned.
+Adapted (not in the official docs): this polling request is not in the source. It uses the same `--fail-with-body`, `TOKEN`, `-H @<(printf ...)`, `-q` and subshell handling as the update and delete requests above; `OPERATION_NAME` is the operation's `name` as returned. Also added `fields=name,done,error`, the system parameter that filters the response (`$fields`, `fields`: "`FieldMask` used for response filtering. If empty, all fields should be returned unless documented otherwise.", https://cloud.google.com/apis/docs/system-parameters), so the printed operation has only its name and the fields that the completion check needs, and not a `response` that can hold the `ReasoningEngine` with `spec` (environment variables).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://LOCATION-aiplatform.googleapis.com/v1/OPERATION_NAME" )
+     "https://LOCATION-aiplatform.googleapis.com/v1/OPERATION_NAME?fields=name,done,error" )
 ```
 
 ## Options / Props
@@ -232,6 +232,7 @@ curl -q --fail-with-body \
 
 - Long-running operations (not in the official docs): in the `aiplatform.v1` Discovery document, `reasoningEngines.create`, `reasoningEngines.patch` and `reasoningEngines.delete` return `GoogleLongrunningOperation`, and `projects.locations.reasoningEngines.operations.get` is `GET v1/{+name}` (flat path `v1/projects/{projectsId}/locations/{locationsId}/reasoningEngines/{reasoningEnginesId}/operations/{operationsId}`), also returning `GoogleLongrunningOperation`; its `done` field: "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available." In google-cloud-agentplatform 2.10.0 (`agentplatform/_genai/runtimes.py`), `create` and `update` call `_runtimes_utils._await_operation`, which loops `while not operation.done`; `delete` logs "Started Runtime delete operation" and returns the `DeleteRuntimeOperation` (fields `name`, `done`, `error`) without waiting, and the agent object's `delete` (`types/common.py`) returns `None`.
 - Adapted from the official docs: both Python delete examples save the operation that `client.runtimes.delete` returns and print its `name`. In google-cloud-agentplatform 2.10.0, `Runtimes.delete(*, name, force, config)` (`agentplatform/_genai/runtimes.py`) returns `types.DeleteRuntimeOperation` (fields `name`, `metadata`, `done`, `error`) without waiting, and the agent object's `delete` (`agentplatform/_genai/types/common.py`) calls `self.api_client.delete(name=self.api_resource.name, ...)` and returns `None`.
+- Adapted from the official docs: the PATCH, DELETE and operation polling requests add `fields=name,done,error`. The system parameters page lists `$fields` / `fields` as the "`FieldMask` used for response filtering" (https://cloud.google.com/apis/docs/system-parameters), and `fields` is a top-level parameter of the `aiplatform.v1` Discovery document. A finished `reasoningEngines.patch` operation has the `ReasoningEngine` in `response` ("The normal, successful response of the operation."), which includes `spec`.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)

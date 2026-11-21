@@ -14,7 +14,7 @@ Requires `fastapi`, `uvicorn` and `pydantic`. Pin `fastapi==0.165.0`, the versio
 
 So the streaming endpoint as written covers only methods that are asynchronous generators (`api_mode` `"async_stream"`); list only those in `STREAM_METHODS`. A synchronous generator method (`api_mode` `"stream"`) comes back from `run_in_threadpool` as a synchronous iterator, and the `async for` in `json_generator` then raises `TypeError` after the response has started, so no chunks are returned. To serve such a method, the synchronous iterator has to be iterated in a thread pool, for example by passing it through `iterate_in_threadpool` (re-exported by `fastapi.concurrency` in fastapi 0.165.0, from Starlette) before `json_generator`; this is not in the official docs.
 
-Adapted (not in the official docs): added the `UNARY_METHODS` / `STREAM_METHODS` allowlists and a `400` response for any `class_method` not in the allowlist of the endpoint, checked before `getattr`, because the source passes the request's `class_method` straight to `getattr(agent, ...)`, so a request could call any attribute of the agent object (for example `__init__` or an internal helper); also added `_is_message_input` and a `400` response, checked before the method is invoked, for an `input` that is not `{"message": <string>}`, because both allowed methods take one string `message` and any other `input` raises `TypeError` (for streaming, after the response has started), and that also rejects a `message` that cannot be encoded as UTF-8 (such as a lone surrogate `"\ud800"`), which `JSONResponse` would fail to encode (HTTP 500); the unary and streaming `not allowed` messages show `class_method` with `!r` for the same reason; also, a synchronous method is run with `run_in_threadpool` (fastapi 0.165.0 `fastapi.concurrency`, re-exported from Starlette) instead of being called directly in the `async def` handler, which would block the event loop, and a chunk that cannot be encoded raises `RuntimeError` instead of `break`, so the stream ends with an error instead of looking complete, and `json.dumps` takes `allow_nan=False`, so a non-finite number such as `float("nan")` is such a chunk instead of an invalid `NaN` line; also added `MAX_MESSAGE_CHARS`, which rejects a longer `message` with `400`, `FastAPI(max_body_size=MAX_BODY_BYTES)`, which rejects a larger request body with `413` (both values are examples), and a `RequestValidationError` handler that returns `422` without echoing the rejected input. Also, an encoding failure is logged with `logging.error` and a fixed error ID instead of `logging.exception`, and the unary endpoint returns a generic `500` error instead of re-raising, so the exception text, which can contain the agent's output, is not written to the server log or passed on (Notes).
+Adapted (not in the official docs): added the `UNARY_METHODS` / `STREAM_METHODS` allowlists and a `400` response for any `class_method` not in the allowlist of the endpoint, checked before `getattr`, because the source passes the request's `class_method` straight to `getattr(agent, ...)`, so a request could call any attribute of the agent object (for example `__init__` or an internal helper); also added `_is_message_input` and a `400` response, checked before the method is invoked, for an `input` that is not `{"message": <string>}`, because both allowed methods take one string `message` and any other `input` raises `TypeError` (for streaming, after the response has started), and that also rejects a `message` that cannot be encoded as UTF-8 (such as a lone surrogate `"\ud800"`), which `JSONResponse` would fail to encode (HTTP 500); the unary and streaming `not allowed` messages show `class_method` with `!r` for the same reason; also, a synchronous method is run with `run_in_threadpool` (fastapi 0.165.0 `fastapi.concurrency`, re-exported from Starlette) instead of being called directly in the `async def` handler, which would block the event loop, and a chunk that cannot be encoded raises `RuntimeError` instead of `break`, so the stream ends with an error instead of looking complete, and `json.dumps` takes `allow_nan=False`, so a non-finite number such as `float("nan")` is such a chunk instead of an invalid `NaN` line; also added `MAX_MESSAGE_CHARS`, which rejects a longer `message` with `400`, `FastAPI(max_body_size=MAX_BODY_BYTES)`, which rejects a larger request body with `413` (both values are examples), and a `RequestValidationError` handler that returns `422` without echoing the rejected input. Also, an encoding failure is logged with `logging.error` and a fixed error ID instead of `logging.exception`, and the unary endpoint returns a generic `500` error instead of re-raising, so the exception text, which can contain the agent's output, is not written to the server log or passed on (Notes). Also, an exception from the agent call (`_invoke_callable_or_raise`) is caught and logged only with a fixed error ID, the unary endpoint returns a generic `500`, the streaming endpoint returns a generic `500` if the call fails before streaming starts, and `json_generator` catches an exception raised while iterating and raises `RuntimeError("Agent stream failed") from None`, so the original exception is not shown with it and a failed stream is not completed as a success (Notes).
 
 ```python
 import inspect
@@ -80,11 +80,15 @@ def _encode_chunk_to_json(chunk):
         return None
 
 async def json_generator(output):
-    async for chunk in output:
-        encoded_chunk = _encode_chunk_to_json(chunk)
-        if encoded_chunk is None:
-            raise RuntimeError("Failed to encode chunk")
-        yield encoded_chunk
+    try:
+        async for chunk in output:
+            encoded_chunk = _encode_chunk_to_json(chunk)
+            if encoded_chunk is None:
+                raise RuntimeError("Failed to encode chunk")
+            yield encoded_chunk
+    except Exception:
+        logging.error("Agent stream failed (error_id=STREAM_FAILED)")
+        raise RuntimeError("Agent stream failed") from None
 
 async def _invoke_callable_or_raise(invocation_callable, invocation_payload):
     if inspect.iscoroutinefunction(invocation_callable):
@@ -117,7 +121,14 @@ async def query_endpoint(request: QueryRequest) -> responses.JSONResponse:
             content={"error": 'input must be {"message": "<string>"}'}
         )
 
-    output = await _invoke_callable_or_raise(method, request.input or {})
+    try:
+        output = await _invoke_callable_or_raise(method, request.input or {})
+    except Exception:
+        logging.error("Agent query failed (error_id=QUERY_FAILED)")
+        return responses.JSONResponse(
+            status_code=500,
+            content={"error": "Agent query failed"}
+        )
 
     try:
         json_serialized_content = encoders.jsonable_encoder({"output": output})
@@ -152,7 +163,15 @@ async def stream_query_endpoint(request: QueryRequest) -> responses.StreamingRes
             media_type="application/json"
         )
 
-    output = await _invoke_callable_or_raise(method, request.input or {})
+    try:
+        output = await _invoke_callable_or_raise(method, request.input or {})
+    except Exception:
+        logging.error("Agent stream failed to start (error_id=STREAM_START_FAILED)")
+        return responses.StreamingResponse(
+            content=iter([json.dumps({"error": "Agent stream failed"})]),
+            status_code=500,
+            media_type="application/json"
+        )
     return responses.StreamingResponse(
         content=json_generator(output),
         media_type="application/json",
@@ -211,6 +230,7 @@ The streaming response declares `media_type="application/json"`, as in the sourc
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/runtime-contract (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 - Adapted from the official docs: the source logs encoding failures with `logging.exception("Failed to encode chunk")` and `logging.exception("Failed to JSON-encode response: %s", encoding_error)` and re-raises `encoding_error`. In fastapi 0.165.0 (`fastapi/encoders.py`), `jsonable_encoder` falls back to `dict(obj)` and `vars(obj)` and raises `ValueError(errors) from e` with the collected exceptions, and for a pydantic v1 model it raises an error whose message includes `{obj!r}`, so the message and traceback can carry parts of the agent's output (conversation or tool results). The example logs only a fixed ID (`CHUNK_ENCODE_FAILED`, `RESPONSE_ENCODE_FAILED`), catches `Exception` around encoding and building the unary response, and returns `{"error": "Failed to encode response"}` with `500`; for streaming, `json_generator` raises `RuntimeError("Failed to encode chunk")` after `_encode_chunk_to_json` has returned, outside its `except` block, so the original exception is not chained to it.
+- Adapted from the official docs: the source calls `_invoke_callable_or_raise` and iterates the agent's output without catching exceptions, so an exception from a model or tool SDK, whose message can include the request or the agent's output, reaches the server's error handling with its text. The example logs only `QUERY_FAILED`, `STREAM_START_FAILED` or `STREAM_FAILED`. In Starlette 1.10.0 (`starlette/responses.py`), `StreamingResponse.stream_response` sends the closing `{"type": "http.response.body", "body": b"", "more_body": False}` only after `async for chunk in self.body_iterator` ends, and `__call__` catches only `OSError` (raised again as `ClientDisconnect`) around it (ASGI spec 2.4 or later), so the `RuntimeError` from `json_generator` propagates and the response body is not completed. `raise ... from None` sets the exception's suppressed context, so a traceback of it does not print the original exception.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)
