@@ -140,6 +140,8 @@ class CLASS_NAME:
         return dumpd(self.graph.invoke(**kwargs))
 ```
 
+If you call `set_up()` on an instance to test it locally, do not deploy that instance: its `self.graph` holds the model created with the fetched API key and is pickled with the object. Deploy a new instance on which `set_up()` was never called (see create-a-custom-agent.md; not in the official docs).
+
 ### Application default credentials
 
 ```python

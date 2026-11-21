@@ -206,7 +206,7 @@ client.runtimes.update(
 
 ### Private Service Connect interface
 
-In this and the other `client.runtimes.create` / `client.runtimes.update` examples on this page, `client` is an `agentplatform.Client` (created as in [manage-deployed-agents.md](./manage-deployed-agents.md)) and `local_agent` is the agent object you built (see Create an agent, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent); the official page does not define either.
+In this and the other `client.runtimes.create` / `client.runtimes.update` examples on this page, `client` is an `agentplatform.Client` (created as in [manage-deployed-agents.md](./manage-deployed-agents.md)) and `local_agent` is the agent object you built (see Create an agent, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-an-agent); for a class without a `clone()` method, such as the custom template, use an instance on which `set_up()` was never called (see create-a-custom-agent.md in agent-runtime-develop; not in the official docs); the official page does not define either.
 
 Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` and a `gcs_dir_name` of its own to `config`, because this complete call deploys an agent object, which needs a staging bucket (see the first paragraph of this section).
 

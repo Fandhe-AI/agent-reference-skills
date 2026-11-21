@@ -58,6 +58,8 @@ agent = CLASS_NAME(
 agent.set_up()
 ```
 
+Deploy a separate instance (not in the official docs): the deploy SDK pickles the object you pass as `agent` as it is, and replaces it with a clone only when the class has a `clone()` method (as `AdkApp` does; Notes). This template has none, so an instance on which `set_up()` ran is deployed with `self.graph`, including the model client and, in the Secret Manager variant on custom-agent-integrations.md, the model created with the fetched API key. Keep `agent` for local tests and pass the deployment a new instance created with the same arguments, such as `deploy_agent = CLASS_NAME(model=model, tools=[get_exchange_rate], project="PROJECT_ID", location="LOCATION")`, without calling `set_up()` on it; Agent Runtime runs `set_up()` itself (the source: if `set_up` is absent, "Agent Runtime assumes that the agent doesn't need to call a `.set_up` method before serving user queries").
+
 Adapted (not in the official docs): `input` is a state with the question as a user message in `messages`, because the template's `query` passes its keyword arguments to `self.graph.invoke(**kwargs)` (a graph built by `create_react_agent`), and the prebuilt LangGraph template in google-cloud-aiplatform 2.10.0 (`vertexai/agent_engines/templates/langgraph.py`) converts a string input to a state with `"messages": [("user", input)]` before calling `.invoke(input=...)` / `.stream(input=...)` on the same kind of graph, while the source passes the question as a bare string.
 
 ```python
@@ -270,6 +272,7 @@ print(json.dumps(error_result, indent=2))
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: `query` returned `self.graph.invoke(**kwargs)` and the state methods returned `..._asdict()` unconverted. The prebuilt LangGraph template in google-cloud-aiplatform 2.10.0 (`vertexai/agent_engines/templates/langgraph.py`) wraps `query` / `stream_query` in `dumpd` but returns `get_state` / `get_state_history` as `_asdict()` only; langchain-core 1.8.4 `dumpd` recurses into dicts, lists and tuples.
 
+- Deploying a separate instance (not in the official docs): in google-cloud-aiplatform 2.10.0 `vertexai/_genai/_agent_engines_utils.py`, `_validate_agent_or_raise` returns `agent.clone()` only `if isinstance(agent, Cloneable)` (a `runtime_checkable` protocol with a `clone` method; `AdkApp.clone` builds a new `AdkApp` from `copy.deepcopy` of the app), and `_upload_agent_engine` writes the result with `cloudpickle.dump(agent, f)`; `create` passes the object through both (`vertexai/_genai/agent_engines.py`). google-cloud-agentplatform 2.10.0 `agentplatform/_genai/_runtimes_utils.py` and `runtimes.py` are the same. A class without `clone()` is therefore pickled with the attributes that local `set_up()` calls created.
 ## Related
 
 - [custom-agent-integrations.md](./custom-agent-integrations.md)
