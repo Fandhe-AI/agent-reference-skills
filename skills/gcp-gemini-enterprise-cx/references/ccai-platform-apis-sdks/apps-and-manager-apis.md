@@ -16,6 +16,8 @@ The Contact Center AI Platform (CCAI Platform) tenant APIs support integration w
 
 The API key that you provide can't be retrieved later. Be sure to store it securely.
 
+Per the credential management steps below, you do not enter a key: you "Enter a name, and then click **Create**. Your new token appears. This token does not appear again, so be sure to store it in a secure place." (https://docs.cloud.google.com/contact-center/ccai-platform/docs/api-credentials). Copy the token then.
+
 - The subdomain is used as the `{username}` variable.
 - The token is used as the `{password}` variable.
 

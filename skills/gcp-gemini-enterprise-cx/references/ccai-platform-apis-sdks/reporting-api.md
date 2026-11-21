@@ -57,6 +57,7 @@ The CCAI Platform portal reports and API requests are two ways to look at metric
 
 ## Notes
 
+- The Available endpoints table, as in the source, does not give the API (Manager or Apps), HTTP method or path for each row; both the Manager API and the Apps API list Calls and Chats groups. See https://docs.cloud.google.com/contact-center/ccai-platform/docs/manager-api and https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api.
 - The source also shows two diagrams (call API schema and call lifecycle) that are not reproduced.
 - Snippet taken from https://docs.cloud.google.com/contact-center/ccai-platform/docs/chat-platform-api-guide (the page has no code of its own).
 - Adapted from the official docs: `{chat_id}` in `https://YOUR_SUBDOMAIN.YOUR_DOMAIN/apps/api/v1/chats/{chat_id}` became `CHAT_ID`. URL globbing is done by curl, not by the shell (`man curl` 8.7.1, `-g, --globoff`: "This option switches off the "URL globbing parser". When you set this option, you can specify URLs that contain the letters {}[] without having curl itself interpret them."). The source's unquoted URL is also double-quoted.
