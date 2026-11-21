@@ -10,10 +10,12 @@ Administrators register Agent Development Kit (ADK) agents that are deployed on 
 
 ### Resource path of the Agent Runtime agent
 
-In this path `PROJECT_ID` and `LOCATION` are the project and the region of the Agent Runtime agent, which can differ from the Gemini Enterprise app's project and multi-region (the REST examples below write them as `RUNTIME_PROJECT_ID` and `RESOURCE_LOCATION`).
+In this path `RUNTIME_PROJECT_ID` and `RESOURCE_LOCATION` are the project and the region of the Agent Runtime agent, which can differ from the Gemini Enterprise app's project and multi-region (`PROJECT_ID` and `LOCATION` on this page).
+
+Adapted (not in the official docs): the source writes this path as `projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID`; its `PROJECT_ID` and `LOCATION` are renamed `RUNTIME_PROJECT_ID` and `RESOURCE_LOCATION`, the names that the REST examples below use for the Agent Runtime agent, because on this page `PROJECT_ID` and `LOCATION` are the app's project and multi-region.
 
 ```text
-projects/PROJECT_ID/locations/LOCATION/reasoningEngines/RESOURCE_ID
+projects/RUNTIME_PROJECT_ID/locations/RESOURCE_LOCATION/reasoningEngines/RESOURCE_ID
 ```
 
 ### Authorization URI template (optional authorization)
@@ -181,8 +183,9 @@ curl -q --fail-with-body -X DELETE \
 | Placeholder | Description |
 |---|---|
 | `ENDPOINT_LOCATION` | The multi-region for the API request: `us` (US multi-region), `eu` (EU multi-region) or `global` (Global location). For the `global` host form, see Notes. |
-| `LOCATION` | The multi-region of the app / data store: `global`, `us` or `eu`. |
-| `PROJECT_ID` / `PROJECT_NUMBER` | The ID / number of the Google Cloud project. |
+| `LOCATION` | The multi-region of the app (`APP_ID`) in the register, list, view and update URLs, and of the authorization resource (`authorizations/AUTH_ID`): `global`, `us` or `eu`. |
+| `PROJECT_ID` | The ID of the project that hosts the app (`APP_ID`) in the request URLs; the examples also send it as the `X-Goog-User-Project` quota project. |
+| `PROJECT_NUMBER` | The number of the project in which the authorization resource (`authorizations/AUTH_ID`) is created; the source uses it in the authorization URL and names, with the app's `PROJECT_ID` in the `X-Goog-User-Project` header of the same request. |
 | `APP_ID` | The unique identifier of the Gemini Enterprise app. |
 | `AUTH_ID` | The ID of the authorization resource (an arbitrary alphanumeric ID that you define; referenced later when registering an agent that requires OAuth). |
 | `ICON_URI` | The public URI of the icon; alternatively pass Base64-encoded image file contents and use `icon.content`. |
@@ -235,6 +238,7 @@ curl -q --fail-with-body -X DELETE \
 - Corrected from the official docs: the source writes free-text placeholders inside the single-quoted `curl -d '{...}'` body (`"displayName": "DISPLAY_NAME"`, `"description": "DESCRIPTION"`, and in the register example `"uri": "ICON_URI"`). Replacing them with text that contains an apostrophe ends the shell quoting, and text with `"` or `\` makes the JSON invalid, so the body is built with `jq -Rn` from the values, which the `printf` builtin writes to its standard input (not its arguments), and sent with `--data @-` (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one.").
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token or the client secret, and `TOKEN` and `OAUTH_CLIENT_SECRET` do not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values is not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
+- Adapted from the official docs: the source defines `PROJECT_ID` as "the ID of your Google Cloud project"; here the definition names the project that hosts the app and, for `PROJECT_NUMBER`, the project that owns the authorization resource.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-adk-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.

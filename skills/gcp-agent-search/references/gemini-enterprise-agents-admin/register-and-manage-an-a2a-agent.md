@@ -12,13 +12,13 @@ Preview. Administrators connect agents built with the Agent2Agent (A2A) Protocol
 
 Needed if the A2A agent is hosted on Cloud Run, uses a default `.run.app` URL directly, and requires authentication (not when Cloud Run is behind Apigee, a load balancer or a custom domain).
 
-Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the command; they are plain upper-case placeholders here. The source grants the role on the whole project with `gcloud projects add-iam-policy-binding PROJECT_ID`, which lets the service agent invoke every Cloud Run service in the project; the command is scoped to the agent's Cloud Run service with `gcloud run services add-iam-policy-binding SERVICE_NAME --project=PROJECT_ID --region=REGION` (gcloud 593.0.0 help; `--project` keeps the source's `PROJECT_ID`), where `SERVICE_NAME` is the Cloud Run service that hosts the agent and `REGION` its region (see the Cloud Run Invoker placeholders table).
+Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the command; they are plain upper-case placeholders here. The source grants the role on the whole project with `gcloud projects add-iam-policy-binding PROJECT_ID`, which lets the service agent invoke every Cloud Run service in the project; the command is scoped to the agent's Cloud Run service with `gcloud run services add-iam-policy-binding SERVICE_NAME --project=PROJECT_ID --region=REGION` (gcloud 593.0.0 help), where `SERVICE_NAME` is the Cloud Run service that hosts the agent and `REGION` its region. The source's `PROJECT_ID` and `PROJECT_NUMBER` are renamed `CLOUD_RUN_PROJECT_ID` (the project of that Cloud Run service, for `--project`) and `APP_PROJECT_NUMBER` (the number of the project that hosts the Gemini Enterprise app, whose Discovery Engine service agent is the `--member`), because the two projects can differ (see the Cloud Run Invoker placeholders table and Notes).
 
 ```bash
 gcloud run services add-iam-policy-binding SERVICE_NAME \
-   --project="PROJECT_ID" \
+   --project="CLOUD_RUN_PROJECT_ID" \
    --region="REGION" \
-   --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com" \
+   --member="serviceAccount:service-APP_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com" \
    --role="roles/run.invoker"
 ```
 
@@ -122,7 +122,7 @@ Add the agent metadata extension to `capabilities.extensions` of the agent card 
 
 An ADK A2A agent that uses `GcpAuthProviderScheme` with `McpToolset` to authenticate to an MCP server on behalf of the user:
 
-Adapted (not in the official docs): the source wraps the placeholders inside the Python string literals in backticks (the auth provider `name` and `scopes`, the MCP server `url`, the commented-out `AgentRegistry` lines, and the `name` / `description` / `instruction` / `agent_name` / `id` values of `LlmAgent`, `create_agent_card` and `AgentSkill`); the backticks would become part of the values (a URL or resource name cannot start with a backtick), so they are removed and the placeholders are plain upper-case strings.
+Adapted (not in the official docs): the source wraps the placeholders inside the Python string literals in backticks (the auth provider `name` and `scopes`, the MCP server `url`, the commented-out `AgentRegistry` lines, and the `name` / `description` / `instruction` / `agent_name` / `id` values of `LlmAgent`, `create_agent_card` and `AgentSkill`); the backticks would become part of the values (a URL or resource name cannot start with a backtick), so they are removed and the placeholders are plain upper-case strings. The source's `PROJECT_ID`, `LOCATION` and `PROJECT_NUMBER` in this Agent Identity code are renamed `RUNTIME_PROJECT_ID`, `RUNTIME_LOCATION` and `RUNTIME_PROJECT_NUMBER`, because on this page the same names also stand for the app's project and multi-region (see the Agent Identity placeholders table).
 
 ```python
 from a2a.types import AgentInterface, AgentSkill
@@ -143,7 +143,7 @@ from vertexai.agent_engines.templates.a2a import A2aAgent, create_agent_card
 CONTINUE_URI = "https://vertexaisearch.cloud.google.com/validateUserId"
 
 auth_scheme = GcpAuthProviderScheme(
-    name="projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME",
+    name="projects/RUNTIME_PROJECT_ID/locations/RUNTIME_LOCATION/authProviders/AUTH_PROVIDER_NAME",
     scopes=["OAUTH_SCOPE"],
     continue_uri=CONTINUE_URI,
 )
@@ -158,9 +158,9 @@ mcp_tools = McpToolset(
 # Alternatively, if your MCP server is registered in Agent Registry
 # with an outbound auth provider binding, use AgentRegistry.get_mcp_toolset:
 # from google.adk.integrations.agent_registry import AgentRegistry
-# registry = AgentRegistry(project_id="PROJECT_ID", location="LOCATION")
+# registry = AgentRegistry(project_id="RUNTIME_PROJECT_ID", location="RUNTIME_LOCATION")
 # mcp_tools = registry.get_mcp_toolset(
-#     mcp_server_name="projects/PROJECT_ID/locations/LOCATION/mcpServers/MCP_SERVER_ID",
+#     mcp_server_name="projects/RUNTIME_PROJECT_ID/locations/RUNTIME_LOCATION/mcpServers/MCP_SERVER_ID",
 #     continue_uri=CONTINUE_URI,
 # )
 
@@ -217,15 +217,15 @@ a2a_agent = A2aAgent(
 
 Deploy to Agent Runtime with `identity_type=types.IdentityType.AGENT_IDENTITY`.
 
-Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the code; they are plain upper-case placeholders here.
+Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the code; they are plain upper-case placeholders here. The source's `PROJECT_ID`, `LOCATION` and `PROJECT_NUMBER` in this Agent Identity code are renamed `RUNTIME_PROJECT_ID`, `RUNTIME_LOCATION` and `RUNTIME_PROJECT_NUMBER`, because on this page the same names also stand for the app's project and multi-region (see the Agent Identity placeholders table).
 
 ```python
 import vertexai
 from vertexai import types
 
 client = vertexai.Client(
-    project="PROJECT_ID",
-    location="LOCATION",
+    project="RUNTIME_PROJECT_ID",
+    location="RUNTIME_LOCATION",
     http_options=dict(api_version="v1beta1"),
 )
 
@@ -247,14 +247,14 @@ remote_a2a_agent = client.agent_engines.create(
 
 Then grant the Agent Identity User role on the auth provider to the deployed agent's SPIFFE principal.
 
-Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the command; they are plain upper-case placeholders here.
+Adapted (not in the official docs): the source wraps the placeholders in `<var>` tags inside the command; they are plain upper-case placeholders here. The source's `PROJECT_ID`, `LOCATION` and `PROJECT_NUMBER` in this Agent Identity code are renamed `RUNTIME_PROJECT_ID`, `RUNTIME_LOCATION` and `RUNTIME_PROJECT_NUMBER`, because on this page the same names also stand for the app's project and multi-region (see the Agent Identity placeholders table).
 
 ```bash
 gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
-    --project="PROJECT_ID" \
-    --location="LOCATION" \
+    --project="RUNTIME_PROJECT_ID" \
+    --location="RUNTIME_LOCATION" \
     --role="roles/agentidentity.user" \
-    --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/ENGINE_ID"
+    --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/RUNTIME_PROJECT_NUMBER/locations/RUNTIME_LOCATION/reasoningEngines/ENGINE_ID"
 ```
 
 ## Options / Props
@@ -263,7 +263,7 @@ gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
 
 | Header | Description |
 |---|---|
-| `X-Serverless-Authorization` | Service-to-service IAM authentication for Cloud Run: Gemini Enterprise generates a Google-signed OIDC ID token for the Discovery Engine service agent (`service-PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com`) with the agent URL as audience. Sent only when the agent URL is a default `.run.app` URL; not sent for Apigee, a load balancer or a custom domain. Cloud Run consumes it to verify `roles/run.invoker`. |
+| `X-Serverless-Authorization` | Service-to-service IAM authentication for Cloud Run: Gemini Enterprise generates a Google-signed OIDC ID token for the Discovery Engine service agent (`service-APP_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com`) with the agent URL as audience. Sent only when the agent URL is a default `.run.app` URL; not sent for Apigee, a load balancer or a custom domain. Cloud Run consumes it to verify `roles/run.invoker`. |
 | `Authorization` | End-user OAuth 2.0 access or ID token (for example `Bearer USER_OAUTH_TOKEN`), sent when OAuth 2.0 credentials are configured for the agent. Cloud Run forwards it to the container. For A2A agents hosted on Agent Runtime, an OAuth 2.0 authorization resource with the `https://www.googleapis.com/auth/cloud-platform` scope lets Gemini Enterprise authenticate to the Agent Runtime endpoint on behalf of the user. |
 
 ### Agent metadata extension `params` (both optional)
@@ -279,13 +279,16 @@ gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
 |---|---|
 | `SERVICE_NAME` | The Cloud Run service that hosts the A2A agent (added; see Notes). |
 | `REGION` | The region of that Cloud Run service (added; see Notes). |
+| `CLOUD_RUN_PROJECT_ID` | The ID of the project that contains the Cloud Run service `SERVICE_NAME` (renamed from the source's `PROJECT_ID`; see Notes). When the agent's Cloud Run service and the Gemini Enterprise app are in the same project, it is that project's ID (the same project as `PROJECT_ID` of the register request). |
+| `APP_PROJECT_NUMBER` | The number of the project that hosts the Gemini Enterprise app (`APP_ID`), whose Discovery Engine service agent `service-APP_PROJECT_NUMBER@gcp-sa-discoveryengine.iam.gserviceaccount.com` calls the agent (renamed from the source's `PROJECT_NUMBER`; see Notes). In the same-project case, it is the number of the project of `CLOUD_RUN_PROJECT_ID`. The authorization resource request in Notes uses the same project number. |
 
 ### Register request placeholders
 
 | Placeholder | Description |
 |---|---|
 | `ENDPOINT_LOCATION` | The multi-region for the API request: `us`, `eu` or `global`. For the `global` host form, see Notes. |
-| `LOCATION` | The multi-region of the data store / app: `global`, `us` or `eu`. |
+| `PROJECT_ID` | The ID of the project that hosts the Gemini Enterprise app (`APP_ID`) in the request URL. The optional `authorizationConfig.agentAuthorization` name uses the same project, where the authorization resource is created. |
+| `LOCATION` | The multi-region of the app (`APP_ID`) in the request URL, and of the authorization resource: `global`, `us` or `eu`. |
 | `APP_ID` | The ID of the app with which to register the agent. |
 | `AGENT_NAME` | The unique identifier for the agent. |
 | `PROTOCOLVERSION` | The A2A protocol version the agent supports. |
@@ -296,23 +299,35 @@ gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
 | `SKILLS` | A list of `AgentSkill` objects the agent offers. In the example above, type it as one JSON array, for example `[{"id":"chat","name":"Chat Skill","description":"Chat with the Gemini agent.","tags":["chat"]}]`; `jq` escapes it inside the `jsonAgentCard` string. |
 | `AUTH_ID` | The authorization resource ID created earlier; used only in the optional `authorizationConfig.agentAuthorization` field. |
 
+### Agent Identity placeholders
+
+| Placeholder | Description |
+|---|---|
+| `RUNTIME_PROJECT_ID` | The ID of the project where the auth provider is created and the agent is deployed to Agent Runtime (`vertexai.Client`, `--project`, the auth provider `name`). The source writes `PROJECT_ID` for all of them and also for the app's project in the register request; here the name is kept apart from that `PROJECT_ID`, and is the same value only when the agent and the app are in one project. In the commented-out `AgentRegistry` lines, the project of the Agent Registry entry (the source uses the same placeholder). |
+| `RUNTIME_LOCATION` | "the region where your auth provider and agent are deployed (for example, `us-central1`)" (source, written `LOCATION`); not the `global` / `us` / `eu` multi-region of the app. In the commented-out `AgentRegistry` lines, the location of the Agent Registry entry. |
+| `RUNTIME_PROJECT_NUMBER` | The number of the project of the deployed `reasoningEngines` agent in its SPIFFE principal (source: `PROJECT_NUMBER`, "the number of your Google Cloud project"). |
+| `AUTH_PROVIDER_NAME` | The name of your auth provider. |
+| `ORGANIZATION_ID` | Your Google Cloud organization ID. |
+| `ENGINE_ID` | The resource ID of your deployed `reasoningEngines` agent. |
+
 ## Notes
 
 - Preview: this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
 - Prerequisites: the Gemini Enterprise Admin role, the Discovery Engine API enabled, an existing Gemini Enterprise app, and an agent that uses the A2A protocol that you host and maintain. Gemini Enterprise supports the A2A v0.3 streaming mechanism; if you use A2A v1.0.0 or later, use the SDK compatibility packages (for example `a2acompat/a2av0` for Go or `a2a.compat.v0_3` for Python).
 - Model Armor: to secure A2A agents, developers must configure Model Armor using the REST API within the agent's application code. The Model Armor settings in the Google Cloud console for Gemini Enterprise do not automatically protect A2A agents.
 - Agent Gateway: traffic to A2A agents added through this method does not go through Agent Gateway, and Agent Gateway policies do not apply.
-- The `roles/run.invoker` binding above lets the Discovery Engine service agent of that project invoke the agent's Cloud Run service; it is set on that one service, not on the project.
-- Corrected from the official docs: the source writes `gcloud projects add-iam-policy-binding <var>PROJECT_ID</var> \` with `--member="serviceAccount:service-<var>PROJECT_NUMBER</var>@gcp-sa-discoveryengine.iam.gserviceaccount.com"` and `--role="roles/run.invoker"`. A project-level binding is inherited by every Cloud Run service in the project, so the command is changed to `gcloud run services add-iam-policy-binding SERVICE_NAME --project="PROJECT_ID" --region="REGION"` with the same member and role (synopsis from the gcloud 593.0.0 help: `gcloud run services add-iam-policy-binding SERVICE --member=PRINCIPAL --role=ROLE [--region=REGION]`).
+- The `roles/run.invoker` binding above lets the Discovery Engine service agent of the app's project invoke the agent's Cloud Run service; it is set on that one service, not on the project.
+- Adapted from the official docs: the source defines `PROJECT_ID` as "the ID of your project" and `PROJECT_NUMBER` as "the number of your Google Cloud project" for this command, without saying which project when the Cloud Run service and the app are in different projects. The custom MCP server page, which grants the same `roles/run.invoker` role on a Cloud Run service to the same service agent form, says "Replace `PROJECT_NUMBER` with the project number of the Google Cloud project that hosts your Gemini Enterprise app." (see the Source line for that page below). The command therefore uses `APP_PROJECT_NUMBER` for the service agent and `CLOUD_RUN_PROJECT_ID` for the project of the Cloud Run service.
+- Corrected from the official docs: the source writes `gcloud projects add-iam-policy-binding <var>PROJECT_ID</var> \` with `--member="serviceAccount:service-<var>PROJECT_NUMBER</var>@gcp-sa-discoveryengine.iam.gserviceaccount.com"` and `--role="roles/run.invoker"`. A project-level binding is inherited by every Cloud Run service in the project, so the command is changed to `gcloud run services add-iam-policy-binding SERVICE_NAME --project="CLOUD_RUN_PROJECT_ID" --region="REGION"` with the same member and role (its placeholder renamed `APP_PROJECT_NUMBER`) (synopsis from the gcloud 593.0.0 help: `gcloud run services add-iam-policy-binding SERVICE --member=PRINCIPAL --role=ROLE [--region=REGION]`).
 - `roles/agentidentity.user` (Agent Identity User) is written as in the source; it is not listed in the IAM roles reference pages generated for this skill set, and the gcloud 593.0.0 help for `gcloud agent-identity auth-providers add-iam-policy-binding` uses the same role ID in its example.
 - Corrected from the official docs: the source writes placeholders inside the two `gcloud` commands and the Python client example as `<var>PROJECT_ID</var>` (and similar) HTML tags. In the `bash` commands an unquoted `<var>` is parsed as an input redirection, so the tags break the command; in the Python example they are only string content, and they are removed there because the source's own placeholder lists name the same placeholders bare (`PROJECT_ID`, `LOCATION`, `AGENT_DISPLAY_NAME`).
 - Corrected from the official docs: the source's ADK A2A sample writes the placeholders inside string literals with backticks, for example `` name="projects/`PROJECT_ID`/locations/`LOCATION`/authProviders/`AUTH_PROVIDER_NAME`", ``, `` scopes=["`OAUTH_SCOPE`"], ``, `` url="`https://YOUR_MCP_SERVER_URL`" ``, `` # registry = AgentRegistry(project_id="`PROJECT_ID`", location="`LOCATION`") `` and `` id="`SKILL_ID`", `` (lines of the `GcpAuthProviderScheme`, `StreamableHTTPConnectionParams`, commented-out `AgentRegistry`, `LlmAgent`, `create_agent_card` and `AgentSkill` calls). Inside a code block the backticks are literal characters, so a value substituted for the placeholder would keep them; they are removed.
 - `authorizationConfig`: the source says "If you obtained the authorization details and want the agent to access Google Cloud resources on behalf of the user, add the `authorization_config` field to your JSON resource.", and its example command and result have no `authorizationConfig`. The `discoveryengine.v1alpha` Discovery document describes `Agent.authorizationConfig` as "Optional. The authorizations that are required by the agent."
 - `jsonAgentCard`: the `discoveryengine.v1alpha` Discovery document types it as `string` ("Optional. The agent card is a JSON string."), and the source's example command passes the whole card, including `skills`, as a string with escaped quotes. The example above builds the card with `jq -cRn` and lets `jq` produce that escaped string.
 - Securing the endpoint: Gemini Enterprise does not use the `securitySchemes` and `security` fields of the agent card to authenticate, does not support the `apiKey` security scheme, and cannot add static API keys or custom header values to requests. With an Apigee API proxy the proxy receives the end-user `Authorization` token but not `X-Serverless-Authorization`: configure OAuth 2.0 for the agent (required), set the agent card `url` to the proxy URL, and validate the token in the proxy (VerifyJWT policy for signed JWT access tokens from third-party providers; for Google OAuth 2.0 `ya29...` opaque tokens use a ServiceCallout policy to call `https://oauth2.googleapis.com/tokeninfo` and verify `aud` and `scope`).
-- 3LO flow: when the agent returns an `adk_request_credential` interrupt (`TASK_STATE_AUTH_REQUIRED`), the web app prompts the user, the auth provider redirects to `https://vertexaisearch.cloud.google.com/validateUserId`, and Gemini Enterprise resumes the conversation. Auth provider settings: add the callback redirect URI `https://agentidentitycredentials.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME/oauthcallback` to the OAuth client (plus `https://vertexaisearch.cloud.google.com/oauth-redirect` if the client is reused for the agent authorization resource) and set the continue URI to `https://vertexaisearch.cloud.google.com/validateUserId`.
+- 3LO flow: when the agent returns an `adk_request_credential` interrupt (`TASK_STATE_AUTH_REQUIRED`), the web app prompts the user, the auth provider redirects to `https://vertexaisearch.cloud.google.com/validateUserId`, and Gemini Enterprise resumes the conversation. Auth provider settings: add the callback redirect URI `https://agentidentitycredentials.googleapis.com/v1/projects/RUNTIME_PROJECT_ID/locations/RUNTIME_LOCATION/authProviders/AUTH_PROVIDER_NAME/oauthcallback` to the OAuth client (plus `https://vertexaisearch.cloud.google.com/oauth-redirect` if the client is reused for the agent authorization resource) and set the continue URI to `https://vertexaisearch.cloud.google.com/validateUserId`.
 - 3LO agent code requirements: include `a2a-sdk[http-server]>=1.0.0`, `google-cloud-aiplatform[agent_engines,adk]>=1.156.0` and `google-adk[a2a,agent-identity,mcp]>2.7.1`; set `continue_uri` to the validation endpoint; call `CredentialManager.register_auth_provider(GcpAuthProvider())` inside the runner builder function; use the built-in `A2aAgentExecutor` (not a custom executor that only checks `event.is_final_response()`); append an `AgentInterface` with `protocol_version=PROTOCOL_VERSION_0_3` and `protocol_binding=TransportProtocol.HTTP_JSON` to `agent_card.supported_interfaces`. After deployment, register the agent via **Custom agent via A2A** or via Agent Registry import with an OAuth 2.0 authorization resource using the `cloud-platform` scope.
-- Authorization resource (optional; when the agent must access Google Cloud resources on behalf of a user): create an OAuth client ID (Web application) with the authorized redirect URIs `https://vertexaisearch.cloud.google.com/oauth-redirect` and `https://vertexaisearch.cloud.google.com/static/oauth/oauth.html`, then register it with `POST https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1alpha/projects/PROJECT_NUMBER/locations/LOCATION/authorizations?authorizationId=AUTH_ID` and a `serverSideOauth2` object (`clientId`, `clientSecret`, `authorizationUri`, `tokenUri`); that request is omitted here. The registration references it through `authorizationConfig.agentAuthorization`. If the agent is hosted on Agent Runtime, create the authorization with the `cloud-platform` scope (for example `&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform`).
+- Authorization resource (optional; when the agent must access Google Cloud resources on behalf of a user): create an OAuth client ID (Web application) with the authorized redirect URIs `https://vertexaisearch.cloud.google.com/oauth-redirect` and `https://vertexaisearch.cloud.google.com/static/oauth/oauth.html`, then register it with `POST https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1alpha/projects/APP_PROJECT_NUMBER/locations/LOCATION/authorizations?authorizationId=AUTH_ID` (the source writes `projects/PROJECT_NUMBER/...`) and a `serverSideOauth2` object (`clientId`, `clientSecret`, `authorizationUri`, `tokenUri`); that request is omitted here. The registration references it through `authorizationConfig.agentAuthorization`. If the agent is hosted on Agent Runtime, create the authorization with the `cloud-platform` scope (for example `&scope=https%3A%2F%2Fwww.googleapis.com%2Fauth%2Fcloud-platform`).
 - Quota: registering an agent consumes one unit of the project's pooled daily agent creation quota (`discoveryengine.googleapis.com/agents_tier_enterprise_regional`): 1 creation per user per day (pooled) per Standard license, 10 per user per day (pooled) per Plus license, 0 for Frontline licenses. Multi-app rollouts can hit `HTTP 429 RESOURCE_EXHAUSTED: Agent creation quota exceeded`.
 - The source also documents list (`GET .../assistants/default_assistant/agents`), view (`GET .../agents/AGENT_ID`), update (`agents.patch`: `PATCH .../agents/AGENT_ID` with the same body fields as the register request) and delete (`DELETE .../agents/AGENT_ID`) on `v1alpha`; those blocks are omitted. Delete removes the registration, so try it in a disposable project first. The source also shows Console steps, example command results and an `AuthenticatedFunctionTool` variant of the Python example.
 - The source's `agents.create` example is tagged `console` in the twin; the fence above is tagged `bash`. The agent card JSON capabilities example `"capabilities": {\n  }` is copied as written.
@@ -322,7 +337,9 @@ gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
 - Corrected from the official docs: the source's register command is `-d '` followed by a body with `"name": "AGENT_NAME"`, `"displayName": "AGENT_DISPLAY_NAME"`, `"description": "AGENT_DESCRIPTION"`, `"jsonAgentCard": "{\"protocolVersion\":\"PROTOCOLVERSION\",...,\"capabilities\":{ CAPABILITIES },\"skills\":[SKILLS]}"` and `"authorizationConfig": {"agentAuthorization": "projects/PROJECT_ID/locations/LOCATION/authorizations/AUTH_ID"}`. Free text with an apostrophe ends the shell quoting, `"` or `\` breaks the JSON, and `SKILLS` objects pasted into the card string must be escaped by hand, so the card and the body are built with `jq` and sent with `--data @-`; the card's other string placeholders (`\"protocolVersion\":\"PROTOCOLVERSION\"`, `\"url\":\"AGENT_URL\"`, `\"version\":\"AGENT_VERSION\"`, `\"defaultInputModes\":[\"INPUT_MODE\"]`, `\"defaultOutputModes\":[\"OUTPUT_MODE\"]` in the source) are read and passed to `jq` on standard input for the same reason (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one."). The source introduces the command with "The following command uses only the required fields." while it includes `authorizationConfig`, which the Discovery document marks "Optional. The authorizations that are required by the agent." and which the source's own example command leaves out, so it is removed from the example and described as an optional addition.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
+- Corrected from the official docs: the register request list defines `LOCATION` as "the multi-region of your data store: `global`, `us`, or `eu`", while the list and view requests of the same page define it as "the multi-region of your app: `global`, `us`, or `eu`"; the value is the `{locationsId}` of the app in `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents` (`engines.assistants.agents.create`, `discoveryengine.v1alpha` Discovery document), so it is described as the app's multi-region.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/register-and-manage-an-a2a-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
 

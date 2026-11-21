@@ -12,14 +12,14 @@ Describes the Gemini Enterprise (formerly Agentspace) editions: Business, Standa
 
 The source page has no code block. Its next steps point to the "View subscription details" procedure of the licenses page; this is that REST call (`v1alpha`). The **Subscription tier** field of a subscription shows its edition.
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs. The header `X-Goog-User-Project` takes `QUOTA_PROJECT`, the project that is billed for quota (the licenses page writes `PROJECT_NUMBER`; see Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X GET \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  -H "X-Goog-User-Project: PROJECT_NUMBER" \
+  -H "X-Goog-User-Project: QUOTA_PROJECT" \
   "https://discoveryengine.googleapis.com/v1alpha/billingAccounts/BILLING_ACCOUNT_ID/billingAccountLicenseConfigs" )
 ```
 
@@ -42,6 +42,13 @@ curl -q --fail-with-body -X GET \
 - Analyze data in more complicated formats, such as Microsoft Excel, CSV, and images embedded within PDFs.
 
 ## Options / Props
+
+### Request placeholders
+
+| Placeholder | Description |
+|---|---|
+| `QUOTA_PROJECT` | The project number or ID that you use to attribute billing and quota for the API call (`X-Goog-User-Project` header); you must have the Service Usage Consumer role (`roles/serviceusage.serviceUsageConsumer`) on it. |
+| `BILLING_ACCOUNT_ID` | ID of your Google Cloud billing account. |
 
 ### Compare features
 
@@ -109,6 +116,7 @@ curl -q --fail-with-body -X GET \
 - The two products are complementary: Gemini Enterprise search often discovers new sources from Google systems and third-party SaaS applications, and users can add them directly to a Gemini Notebook Enterprise notebook.
 - Snippet taken from https://docs.cloud.google.com/gemini/enterprise/docs/licenses (the "View subscription details" REST call; the REST resource is in `v1alpha` of the Discovery Engine API).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
+- Adapted from the official docs: the licenses page writes the header as `X-Goog-User-Project: PROJECT_NUMBER` and defines `PROJECT_NUMBER` as "the project number or ID that you use to attribute billing and quota for this API call"; it is renamed `QUOTA_PROJECT` here and on the licenses page, where `PROJECT_NUMBER` also names the project that owns a license configuration.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/editions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).

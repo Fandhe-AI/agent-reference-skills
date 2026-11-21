@@ -58,6 +58,15 @@ curl -q --fail-with-body -X POST \
 - CRUD operations on these controls are supported for blended search apps: `boostAction`, `synonymsAction`, `filterAction`.
 - If one data store uses a CMEK configuration, all other data stores must also use the same CMEK configuration.
 
+## Options / Props
+
+| Placeholder | Description |
+|---|---|
+| `PROJECT_ID` | The ID of the project in which the app is created (request URL); the example also sends it as the `X-Goog-User-Project` quota project. |
+| `APP_ID` | The ID of the app that you want to create. |
+| `APP_DISPLAY_NAME` | The display name of the app that you want to create. |
+| `DATA_STORE_ENTITY_ID_1`, `DATA_STORE_ENTITY_ID_2`, `DATA_STORE_ENTITY_ID_3` | If your data store contains entities, use the specific entity IDs. If your data store does not contain entities, use the data store ID instead. |
+
 ## Notes
 
 - Method of creation: for third-party data you use the Google Cloud console, not the API, to create the connector and ingest data; an app that attaches an existing data store, third-party included, can be created in the console or with REST `engines.create` (create-app.md). For other data you can use the console or the API. Adapted from the official docs: the source says "to create your app and ingest data", while its create-app page attaches existing third-party data stores with REST.
@@ -70,6 +79,7 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source writes free-text placeholders inside the single-quoted `curl -d '{...}'` body (`"displayName": "APP_DISPLAY_NAME"`). Replacing them with text that contains an apostrophe ends the shell quoting, and text with `"` or `\` makes the JSON invalid, so the body is built with `jq -Rn` from the values, which the `printf` builtin writes to its standard input (not its arguments), and sent with `--data @-` (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one.").
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
+- Adapted from the official docs: the placeholder table is added from the create-app page of this category, the source of the borrowed example; the source defines `PROJECT_ID` there as "the ID of your project", and here the definition names the project in which the app is created.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/apps-data-stores (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.

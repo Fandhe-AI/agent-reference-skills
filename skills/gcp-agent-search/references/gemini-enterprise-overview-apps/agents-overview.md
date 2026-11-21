@@ -90,6 +90,16 @@ Agent Gallery lets users discover, run and organize prebuilt and custom agents. 
 
 ## Options / Props
 
+### Request placeholders
+
+| Placeholder | Description |
+|---|---|
+| `ENDPOINT_LOCATION` | The location prefix of the hostname: `us` or `eu`; for an app in the `global` location, see Notes. |
+| `PROJECT_ID` | The ID of the project that hosts the app (`APP_ID`) in the resource path (`projects/PROJECT_ID`). |
+| `LOCATION` | The multi-region of the app in the resource path (`locations/LOCATION`): `global`, `us` or `eu`. |
+| `APP_ID` | The ID of the app (engine) whose agents you list or call. |
+| `AGENT_ID` | The numeric agent ID returned by the agents list call. |
+
 ### Agent types
 
 | Agent type | Gemini Enterprise tool | Description |
@@ -146,6 +156,7 @@ Agent Gallery lets users discover, run and organize prebuilt and custom agents. 
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
 - Corrected from the official docs: the source's streamAssist REST request writes `"query": { "text": "List all contact cards." }` inside the single-quoted `curl -d '{...}'` body. A question that contains an apostrophe ends the shell quoting, and `"` or `\` breaks the JSON, so the question is read with `IFS= read -r QUERY_TEXT`, passed to `jq -Rn` on standard input by the `printf` builtin (not as an argument) and sent with `--data @-`.
+- Adapted from the official docs: the placeholder table is added from the invoke-agent-streamassist page of the gemini-enterprise-agents-admin category, the source of the borrowed examples (its `PROJECT_ID`, `LOCATION` and `APP_ID` name the app that the requests are sent to).
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/agents-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/core-assistant (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/agent-gallery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
