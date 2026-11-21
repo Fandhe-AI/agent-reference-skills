@@ -55,6 +55,8 @@ The source sets the Model Armor endpoint with `gcloud config set api_endpoint_ov
 
 ### Model Armor: protect MCP tool calls and responses with a floor setting
 
+Not in the official docs: the command below keeps the floor setting's existing logging setting, so payload logging may already be on. Before you run it, check the project's current floor setting with `gcloud model-armor floorsettings describe --full-uri='projects/PROJECT_ID/locations/global/floorSetting'` (gcloud 593.0.0: "Displays the floor setting resource with the given name.") and look at `googleMcpServerFloorSetting.enableCloudLogging` ("If true, log Model Armor filter results to Cloud Logging."); if it is `true`, review what will be logged and who can read those logs first.
+
 Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; it is left out here, so this step turns on inspection and blocking and does not change the logging setting. The command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`. Turning logging on and off are the separate steps below. The GA help does not say what happens to a field whose flag is left out; in gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), `google_mcp_server_floor_setting.enable_cloud_logging` is added to the update mask only when `--[no-]enable-google-mcp-server-cloud-logging` is given, and `--add-integrated-services` without that flag adds only the enforcement fields.
 
 ```bash
@@ -94,6 +96,8 @@ gcloud model-armor floorsettings update \
 
 ### Model Armor: stop scanning MCP traffic
 
+Not in the official docs: this command changes the project-wide floor setting; it turns off Model Armor inspection and blocking for every MCP use in the project that relies on this floor setting. Run it only if you intend to stop it for the whole project, after checking which integrations depend on it.
+
 Adapted (not in the official docs): the command is prefixed with `CLOUDSDK_API_ENDPOINT_OVERRIDES_MODELARMOR` (see the endpoint step above) instead of relying on `gcloud config set`.
 
 ```bash
@@ -123,6 +127,8 @@ gcloud model-armor floorsettings update \
 - Enabling the Model Armor API requires `serviceusage.services.enable` (Service Usage Admin, `roles/serviceusage.serviceUsageAdmin`, or Owner). The source also shows Console and Cloud Shell steps, and IAM allow/deny policies that can restrict MCP use by principal, tool properties such as the read-only attribute, service or tool name, and OAuth client ID.
 - Distinct from MCP tools (on `open-api.md`): this page is the server coding assistants use to edit CX Agent Studio resources; MCP tools are how an agent calls an external MCP server. It is also not an Anthropic or OpenAI MCP host configuration.
 - Adapted from the official docs: `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero, and `-N` (`--no-buffer`) so that SSE events are shown as they arrive. The source's unquoted URL `https://ces.googleapis.com/TOOLSET_ENDPOINT` is double-quoted. The source's `-H 'Accept: application/json'` becomes `-H 'Accept: application/json, text/event-stream'`, as the MCP 2026-07-28 Streamable HTTP transport requires for every POST; the spec also says the server "**MUST** return either `Content-Type: application/json` (a single JSON object) or `Content-Type: text/event-stream` (an SSE response stream)".
+- Not in the official docs: the logging field is `googleMcpServerFloorSetting.enableCloudLogging` (gcloud 593.0.0 `modelarmor` v1 client messages: "Optional. If true, log Model Armor filter results to Cloud Logging."); `gcloud model-armor floorsettings describe` "Displays the floor setting resource with the given name."
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/model-armor/floorsettings/describe (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http (Sending Messages to the Server; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/topic/startup (property environment variables; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
