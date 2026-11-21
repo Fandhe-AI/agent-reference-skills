@@ -169,7 +169,7 @@ identity_type=AGENT_IDENTITY
 
 Specify only the service account email, not the full resource URI:
 
-Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` to both calls, which pass an agent object; the update takes the resource name from the created instance (`remote_agent.api_resource.name`; `Runtime.api_resource` in google-cloud-agentplatform 2.10.0) instead of a plain string with `{project_id}`-style placeholders, which Python does not fill in.
+Adapted (not in the official docs): added `"staging_bucket": "gs://BUCKET_NAME",` to both calls, which pass an agent object, with a different `gcs_dir_name` in each so that the update does not overwrite the artifacts of the create under `agent_engine/`; the update takes the resource name from the created instance (`remote_agent.api_resource.name`; `Runtime.api_resource` in google-cloud-agentplatform 2.10.0) instead of a plain string with `{project_id}`-style placeholders, which Python does not fill in.
 
 ```text
 # Create a new instance
@@ -177,6 +177,7 @@ remote_agent = client.runtimes.create(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_CREATE",
         "service_account": "my-custom-service-account@my-project.iam.gserviceaccount.com",
         # ...
     },
@@ -189,6 +190,7 @@ client.runtimes.update(
     agent=local_agent,
     config={
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": "GCS_DIR_NAME_UPDATE",
         "service_account": "my-new-custom-service-account@my-project.iam.gserviceaccount.com",
         # ...
     },
