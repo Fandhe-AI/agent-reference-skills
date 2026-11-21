@@ -153,15 +153,20 @@ curl -q --fail-with-body -X POST \
   }' )
 ```
 
+## Options / Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `source_packages` | `list[str]` | — | Dockerfile (SDK): source files plus the `Dockerfile`. |
+| `image_spec` | — | — | Dockerfile (SDK): `{}` tells Agent Runtime to use the Dockerfile. Replaces `entrypoint_module`, `entrypoint_object` and `requirements_file`. |
+| `container_spec.image_uri` | — | — | Container image (SDK): URI of the image in Artifact Registry, such as `us-central1-docker.pkg.dev/my-project/my-repo/my-image:tag`. |
+| `spec.sourceCodeSpec.inlineSource.sourceArchive` | — | — | Dockerfile (REST): Base64-encoded `.tar.gz` (maximum 8 MB) with the `Dockerfile` and sources at the archive root. |
+| `spec.sourceCodeSpec.imageSpec` | — | — | Dockerfile (REST): `{}` to use the Dockerfile. |
+| `spec.containerSpec.imageUri` | — | — | Container image (REST): Image URI in Artifact Registry. |
+| `class_methods` / `spec.classMethods` | `list[dict]` | — | Both: Optional; declare supported operations if the container implements `/api/reasoning_engine` or `/api/stream_reasoning_engine`, so that `query` and `streamQuery` work. |
+
 ## Notes
 
-- `source_packages` (Dockerfile (SDK)): Source files plus the `Dockerfile`.
-- `image_spec` (Dockerfile (SDK)): `{}` tells Agent Runtime to use the Dockerfile. Replaces `entrypoint_module`, `entrypoint_object` and `requirements_file`.
-- `container_spec.image_uri` (Container image (SDK)): URI of the image in Artifact Registry, such as `us-central1-docker.pkg.dev/my-project/my-repo/my-image:tag`.
-- `spec.sourceCodeSpec.inlineSource.sourceArchive` (Dockerfile (REST)): Base64-encoded `.tar.gz` (maximum 8 MB) with the `Dockerfile` and sources at the archive root.
-- `spec.sourceCodeSpec.imageSpec` (Dockerfile (REST)): `{}` to use the Dockerfile.
-- `spec.containerSpec.imageUri` (Container image (REST)): Image URI in Artifact Registry.
-- `class_methods` / `spec.classMethods` (Both): Optional; declare supported operations if the container implements `/api/reasoning_engine` or `/api/stream_reasoning_engine`, so that `query` and `streamQuery` work.
 - The REST calls return a long-running `Operation` that resolves to the deployed `ReasoningEngine` resource once the container build and deployment complete; poll or wait for it before using the agent.
 - Container image deployment with the Agent Platform SDK: the source says to "install a version of `google-cloud-aiplatform` satisfying `>=1.144`", which applies to the `vertexai` SDK. The SDK examples on this page use `agentplatform.Client` (`client.runtimes.create`), which comes from the separate `google-cloud-agentplatform` package; install that package for them (see setup.md, "Install the SDK"). The source states no minimum version of `google-cloud-agentplatform` for container images; first build and push the image to Artifact Registry (see "Bring your own container" in the setup guide).
 - If the container runs the ADK API server (such as `npx adk api_server` for TypeScript or `AdkWebServer` for Java), call its `/run` and `/run_sse` endpoints through the underlying API proxy (`/api/run` and `/api/run_sse`). The ADK Go `agentengine` launcher exposes `/api/reasoning_engine` and `/api/stream_reasoning_engine`.

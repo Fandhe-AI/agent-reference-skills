@@ -231,26 +231,30 @@ remote_agent = client.runtimes.create(
 )
 ```
 
+## Options / Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `min_instances` | — | `1` | Minimum number of application instances kept running, in `[0, 75]` (Preview). |
+| `max_instances` | — | `100` | Maximum instances for increased traffic, in `[1, 1000]`; `[1, 100]` per Agent Platform resource if VPC-SC or PSC-I is enabled (Preview). |
+| `resource_limits` | — | `{"cpu": "4", "memory": "4Gi"}` | Only `cpu` and `memory` keys. `cpu` supports `1`, `2`, `4`, `6`, `8`; `memory` supports `1Gi`, `2Gi`, ... `32Gi` (required CPU per memory value: Cloud Run "Configure memory limits") (Preview). |
+| `container_concurrency` | — | `9` | Concurrency per container and agent server; recommended `2 * cpu + 1` (Preview). |
+| `keep_alive_probe.http_get.path` | — | — | Must start with `/` (for example `"/is_busy"`); required when specifying `http_get` (see Notes) (Preview). |
+| `keep_alive_probe.http_get.port` | — | `8080` | Container port in `[1, 65535]`; cannot use reserved ports `15000`, `15001`, `15006`, `15007`, `15020`, `15021` (Preview). |
+| `keep_alive_probe.max_seconds` | — | `900` when `http_get` is specified | Maximum time, in `[900, 3600]` seconds, to keep an idle instance alive after the last request completes (Preview). |
+| `keep_alive_probe` | — | — | `{}` selects the managed default probe (`max_seconds=3600`); only `AdkApp` supports it (Preview). |
+| `agent_framework` | — | Auto-detected for agent-object deployments; `custom` for source files | `google-adk`, `langchain`, `langgraph`, `ag2`, `llama-index`, `custom`. |
+| `gcs_dir_name` | — | — | Cloud Storage folder for staging artifacts (agent-object deployments only); existing artifacts in the folder are overwritten. |
+| `extra_packages` | — | — | Local files, directories or wheels bundled with the agent (agent-object deployments only). |
+| `env_vars` | Dictionary or list | — | Dictionary (supports Secret Manager) or list (no Secret Manager). |
+| `service_account` | — | — | Custom service account email instead of agent identity / default identity. |
+| `encryption_spec.kms_key_name` | — | — | CMEK key resource name. |
+| `psc_interface_config` | — | — | `network_attachment`, `dns_peering_configs` (`domain`, `target_project`, `target_network`). |
+
 ## Notes
 
-- Resource controls (Preview):
-  - `min_instances` (`[0, 75]`, default `1`): Minimum number of application instances kept running. While in Preview you aren't billed for idle time even with a higher minimum (billing behavior subject to change).
-  - `max_instances` (`[1, 1000]`, default `100`): Maximum instances for increased traffic. If VPC-SC or PSC-I is enabled the range is `[1, 100]` per Agent Platform resource.
-  - `resource_limits` (default `{"cpu": "4", "memory": "4Gi"}`): Only `cpu` and `memory` keys. `cpu` supports `1`, `2`, `4`, `6`, `8`; `memory` supports `1Gi`, `2Gi`, ... `32Gi` (required CPU per memory value: Cloud Run "Configure memory limits").
-  - `container_concurrency` (recommended `2 * cpu + 1`, default `9`): Concurrency per container and agent server.
-- Keep-alive probe (Preview):
-  - `keep_alive_probe.http_get.path`: Must start with `/` (for example `"/is_busy"`). The source writes "Required when specifying `http_get` (and always required for prebuilt container image deployments)." The default probe (`"keep_alive_probe": {}`) is described only for Dockerfile (`image_spec`) deployments that run the ADK `AdkApp` server on port `8080` and for managed ADK agents. The Discovery document (`aiplatform.v1`) marks `ReasoningEngineSpecDeploymentSpec.keepAliveProbe` and `KeepAliveProbe.httpGet` "Optional." and `KeepAliveProbeHttpGet.path` "Required."; that schema is shared by every deployment method and states no per-method conditions, so it does not settle the prebuilt-image case.
-  - `keep_alive_probe.http_get.port` (`[1, 65535]`, default `8080`): Cannot use reserved ports `15000`, `15001`, `15006`, `15007`, `15020`, `15021`.
-  - `keep_alive_probe.max_seconds` (`[900, 3600]`, default `900` when `http_get` is specified): Maximum time to keep an idle instance alive after the last request completes.
-  - `keep_alive_probe: {}` (`max_seconds=3600`): Managed default probe; only `AdkApp` supports it.
-- Other fields:
-  - `agent_framework`: `google-adk`, `langchain`, `langgraph`, `ag2`, `llama-index`, `custom`. Auto-detected for agent-object deployments; defaults to `custom` for source files.
-  - `gcs_dir_name`: Cloud Storage folder for staging artifacts (agent-object deployments only); existing artifacts in the folder are overwritten.
-  - `extra_packages`: Local files, directories or wheels bundled with the agent (agent-object deployments only).
-  - `env_vars`: Dictionary (supports Secret Manager) or list (no Secret Manager).
-  - `service_account`: Custom service account email instead of agent identity / default identity.
-  - `encryption_spec.kms_key_name`: CMEK key resource name.
-  - `psc_interface_config`: `network_attachment`, `dns_peering_configs` (`domain`, `target_project`, `target_network`).
+- `min_instances`: While in Preview you aren't billed for idle time even with a higher minimum (billing behavior subject to change).
+- `keep_alive_probe.http_get.path`: The source writes "Required when specifying `http_get` (and always required for prebuilt container image deployments)." The default probe (`"keep_alive_probe": {}`) is described only for Dockerfile (`image_spec`) deployments that run the ADK `AdkApp` server on port `8080` and for managed ADK agents. The Discovery document (`aiplatform.v1`) marks `ReasoningEngineSpecDeploymentSpec.keepAliveProbe` and `KeepAliveProbe.httpGet` "Optional." and `KeepAliveProbeHttpGet.path` "Required."; that schema is shared by every deployment method and states no per-method conditions, so it does not settle the prebuilt-image case.
 - Agent-framework requirement extras: ADK `google-cloud-aiplatform[agent_engines,adk]`; A2A (Preview) `google-cloud-aiplatform[agent_engines]` plus `google-adk[a2a]`; LangChain `[agent_engines,langchain]`; LangGraph `[agent_engines,langchain]` (the source writes `[agent_engines,langgraph]`, see below); AG2 `[agent_engines,ag2]`; LlamaIndex Query Pipeline (Preview) `[agent_engines,llama_index]`. Specify the SDK version imported during development (such as `1.112.0`). Corrected from the official docs: the source gives `[agent_engines,langgraph]` for LangGraph, but the `langgraph` extra is not declared in the google-cloud-aiplatform 2.10.0 package metadata (pip ignores an unknown extra); there the `langchain` extra pulls in `langgraph<2.0.0,>=1.0.0`.
 - Do not set these environment variables: `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `PORT`, `K_SERVICE`, `K_REVISION`, `K_CONFIGURATION`, `GOOGLE_APPLICATION_CREDENTIALS`; avoid the prefix `GOOGLE_CLOUD_AGENT_ENGINE`.
 - With agent identity, grant `secretmanager.versions.access` (in `roles/secretmanager.secretAccessor`) to the Agent Platform Service Agent `service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com`: the configured agent identity is used at runtime, but the service agent fetches secrets during deployment. Without agent identity, grant the agent `roles/secretmanager.secretAccessor`. Grant the role on each secret, not on the project (`gcloud secrets add-iam-policy-binding SECRET`, "add IAM policy binding to a secret", gcloud 593.0.0 help): secrets referenced as environment variables to the principal named above, and secrets that the agent code reads at runtime to the agent's identity.

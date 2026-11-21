@@ -167,6 +167,8 @@ if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
 ```
 
+The streaming response declares `media_type="application/json"`, as in the source, but its body is newline-delimited JSON (the source: "A stream of line-delimited JSON (ndjson), where each line is a JSON-encoded chunk of the response"), so a client that reads this container's `/api/stream_reasoning_engine` directly must parse it line by line, not as one JSON document. This is separate from the format that external callers receive: "The Agent Runtime control plane streams SSE response events to the client."
+
 ## Options / Props
 
 ### Routing by `api_mode`

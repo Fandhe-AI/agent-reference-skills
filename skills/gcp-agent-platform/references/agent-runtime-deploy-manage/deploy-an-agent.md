@@ -155,6 +155,43 @@ remote_agent.api_resource.name
 remote_agent.operation_schemas()
 ```
 
+## Options / Props
+
+### Developer Connect parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `developer_connect_source` | `dict` | — | Configuration for fetching source code. |
+| `developer_connect_source.git_repository_link` | `str` | — | The Developer Connect Git repository link resource name. |
+| `developer_connect_source.revision` | `str` | — | The revision to fetch (branch, tag, or commit SHA). |
+| `developer_connect_source.dir` | `str` | — | The root directory of the agent code within the repository. |
+| `entrypoint_module` | `str` | — | Python module containing the agent entrypoint, relative to `developer_connect_source.dir`. |
+| `entrypoint_object` | `str` | — | Callable object in `entrypoint_module` that represents the agent application (for example, `root_agent`). |
+| `class_methods` | `list[dict]` | — | Exposed methods (`name`, `api_mode`, optional `parameters`). Not listed in the source's Developer Connect parameters, but required by google-cloud-agentplatform 2.10.0 (see Notes). |
+| `requirements_file` | `str` | `requirements.txt` | Optional: path to a pip requirements file relative to the source root. |
+
+### Public Git repository parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `git_source.url` | `str` | — | HTTPS URL of a public Git repository. Can't contain credentials, such as `user:password@`. |
+| `git_source.revision` | `str` | — | A branch, a tag, or a full commit SHA. Abbreviated commit SHAs aren't supported. |
+| `git_source.dir` | `str` | The repository root | Optional: directory relative to the repository root where the build runs; only its contents are deployed. Can't start with `/` or contain `..` segments. |
+| `entrypoint_module` | `str` | — | Python module containing the agent entrypoint, relative to `git_source.dir`. |
+| `entrypoint_object` | `str` | — | Callable object in `entrypoint_module` (for example, `root_agent`). |
+| `class_methods` | `list[dict]` | — | Exposed methods; each has a `name`, `api_mode` and optional `parameters`. |
+| `requirements_file` | `str` | `requirements.txt` | Optional: path relative to `git_source.dir` (or the repository root). |
+
+### Source file parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `source_packages` | `list[str]` | — | Local file or directory paths to include. Total size of files and directories shouldn't exceed 8MB. |
+| `entrypoint_module` | `str` | — | Fully qualified Python module name containing the agent entrypoint (for example, `agent_dir.agent`). |
+| `entrypoint_object` | `str` | — | Callable object in `entrypoint_module` (for example, `root_agent`). |
+| `class_methods` | `list[dict]` | — | Exposed methods; each has a `name`, `api_mode` (`""`, `"async"`, `"async_stream"`, `"stream"`, `"bidi_stream"`) and optional `parameters`. |
+| `requirements_file` | `str` | `requirements.txt` at the root of the packaged source | Optional: path within `source_packages`. |
+
 ## Notes
 
 - Deployment methods:
@@ -164,29 +201,6 @@ remote_agent.operation_schemas()
   - Dockerfile (Any language): You control the API server; the container must adhere to the runtime contract.
   - Container image (Any language): Image hosted in Artifact Registry; control over the build and lower deployment latency; must adhere to the runtime contract.
   - Agent Platform SDK (Python): In-memory `local_agent` objects, for example in Colab; works best for agents without complex, non-serializable components.
-- Developer Connect parameters:
-  - `developer_connect_source` (`dict`): Configuration for fetching source code.
-  - `developer_connect_source.git_repository_link` (`str`): The Developer Connect Git repository link resource name.
-  - `developer_connect_source.revision` (`str`): The revision to fetch (branch, tag, or commit SHA).
-  - `developer_connect_source.dir` (`str`): The root directory of the agent code within the repository.
-  - `entrypoint_module` (`str`): Python module containing the agent entrypoint, relative to `developer_connect_source.dir`.
-  - `entrypoint_object` (`str`): Callable object in `entrypoint_module` that represents the agent application (for example, `root_agent`).
-  - `class_methods` (`list[dict]`): Exposed methods (`name`, `api_mode`, optional `parameters`). Not listed in the source's Developer Connect parameters, but required by google-cloud-agentplatform 2.10.0 (see the Corrected note below).
-  - `requirements_file` (`str`): Optional: path to a pip requirements file relative to the source root. Defaults to `requirements.txt`.
-- Public Git repository parameters:
-  - `git_source.url` (`str`): HTTPS URL of a public Git repository. Can't contain credentials, such as `user:password@`.
-  - `git_source.revision` (`str`): A branch, a tag, or a full commit SHA. Abbreviated commit SHAs aren't supported.
-  - `git_source.dir` (`str`): Optional: directory relative to the repository root where the build runs; only its contents are deployed. Defaults to the repository root. Can't start with `/` or contain `..` segments.
-  - `entrypoint_module` (`str`): Python module containing the agent entrypoint, relative to `git_source.dir`.
-  - `entrypoint_object` (`str`): Callable object in `entrypoint_module` (for example, `root_agent`).
-  - `class_methods` (`list[dict]`): Exposed methods; each has a `name`, `api_mode` and optional `parameters`.
-  - `requirements_file` (`str`): Optional: path relative to `git_source.dir` (or the repository root). Defaults to `requirements.txt`.
-- Source file parameters:
-  - `source_packages` (`list[str]`): Local file or directory paths to include. Total size of files and directories shouldn't exceed 8MB.
-  - `entrypoint_module` (`str`): Fully qualified Python module name containing the agent entrypoint (for example, `agent_dir.agent`).
-  - `entrypoint_object` (`str`): Callable object in `entrypoint_module` (for example, `root_agent`).
-  - `class_methods` (`list[dict]`): Exposed methods; each has a `name`, `api_mode` (`""`, `"async"`, `"async_stream"`, `"stream"`, `"bidi_stream"`) and optional `parameters`.
-  - `requirements_file` (`str`): Optional: path within `source_packages`. Defaults to `requirements.txt` at the root of the packaged source.
 - Deployment takes a few minutes and its latency depends on the time to install the required packages. Agent-object deployment bundles `*.pkl` (pickled `local_agent`), `requirements.txt` and `dependencies.tar.gz`, uploads them to Cloud Storage, references them in `PackageSpec`, then Agent Runtime builds containers and starts HTTP servers. Source-file deployment creates a `tar.gz` of `source_packages`, encodes it and sends it directly to the API (no Cloud Storage). Git deployments clone / fetch the revision, install `requirements_file` dependencies and start the app using `entrypoint_module` and `entrypoint_object`.
 - `remote_agent` is an `AgentRuntime` with `api_resource` (the `ReasoningEngine` resource), `api_client` (sync) and `async_api_client` (async). The resource name has the form `projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/RESOURCE_ID`.
 - `remote_agent.operation_schemas()` lists the operations an agent supports; the set depends on the framework (ADK, Agent2Agent, LangChain, LangGraph, AG2, LlamaIndex, Custom).
