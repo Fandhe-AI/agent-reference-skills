@@ -189,6 +189,8 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 | `roles/aiplatform.user` (Agent Platform User) | The target subagent's reasoning engine resource | Let the parent agent send messages to the subagent. |
 | `projects/PROJECT_ID/roles/agentInvoker` (custom role from the A2A steps above: `aiplatform.reasoningEngines.query` and `aiplatform.reasoningEngines.get` only) | The target agent's reasoning engine resource (Agent B) | Least-privilege alternative to `roles/aiplatform.user` for calling the subagent. |
 
+The "registry resource" scope in the first row is the source's wording, but Agent Registry has no registry-level IAM method (see above), so grant `roles/agentregistry.viewer` on the project that the parent agent's search targets: the governance project where the subagent is registered, which in a management boundary is the management project (not in the official docs; Notes).
+
 ## Notes
 
 - Agent identity requires the `v1beta1` API version in the SDK examples above. If the identity flag isn't configured, the Agent Runtime instance continues to use service accounts (backward compatibility for Infrastructure-as-Code deployments).
@@ -217,6 +219,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - `reasoningEngines.getIamPolicy` is `POST` in the Discovery documents (`aiplatform.v1`: `httpMethod: POST`, path `v1/{+resource}:getIamPolicy`; `aiplatform.v1beta1`: `httpMethod: POST`, path `v1beta1/{+resource}:getIamPolicy`; query parameter `options.requestedPolicyVersion` in both), method `projects.locations.reasoningEngines.getIamPolicy` (https://aiplatform.googleapis.com/$discovery/rest?version=v1 and https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1).
 - Role scope (not in the official docs): the `gcloud projects add-iam-policy-binding` examples grant on the whole project, and project-level grants apply to all resources in the project. For `roles/agentregistry.viewer`, see the sentence before the A2A delegation example.
 
+- Source inconsistency: the source lists `roles/agentregistry.viewer` "on the parent project or registry resource", but in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`; the source's own example grants the role with `gcloud projects add-iam-policy-binding`. The Agent Registry overview calls the project where Agent Registry is enabled the governance project, and says that with a management boundary "its associated management project serves as your central governance project".
 ## Related
 
 - [agent-identity-overview.md](./agent-identity-overview.md)
