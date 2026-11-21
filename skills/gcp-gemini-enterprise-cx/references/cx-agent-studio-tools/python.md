@@ -96,7 +96,7 @@ def get_last_user_utterance() -> Optional[str]:
 
 Language models cannot directly modify session state; state can only be modified by Python tools or callbacks. This tool reads `customer_profile` from `context.state`, adds points, and writes the profile back.
 
-Adapted (not in the official docs): the new balance is checked before it is assigned and saved. `Field(ge=0)` is checked only when `CustomerProfile` is built, and `profile.loyalty_points += points_to_add` is not validated on assignment, so a negative `points_to_add` would save a negative balance that fails validation on the next load.
+Adapted (not in the official docs): the new balance is checked before it is assigned and saved. `Field(ge=0)` is checked only when `CustomerProfile` is built, and `profile.loyalty_points += points_to_add` is not validated on assignment, so a negative `points_to_add` would save a negative balance that fails validation on the next load. Also, the tool returns only `{"loyalty_points": ...}` instead of the whole saved profile (`return context.state["customer_profile"]`), so `email` and `plan` are not passed back to the model; the docstring says so. The whole profile is still saved to `context.state["customer_profile"]`.
 
 ```python
 from pydantic import BaseModel, Field
@@ -116,13 +116,13 @@ class CustomerProfile(BaseModel):
 # selection from the model.
 def update_customer_loyalty_points(points_to_add: int) -> Dict[str, Any]:
   """
-  Adds loyalty points to the customer's profile and returns the updated profile.
+  Adds loyalty points to the customer's profile and returns the updated balance.
 
   Args:
     points_to_add: The number of loyalty points to add to the existing total.
 
   Returns:
-    A dictionary containing the customer's updated profile information.
+    A dictionary containing the customer's updated loyalty_points.
   """
   # 1. Get the current profile data from the session state.
   # The .get() method safely returns an empty dict if
@@ -146,7 +146,7 @@ def update_customer_loyalty_points(points_to_add: int) -> Dict[str, Any]:
   # dictionary.
   context.state["customer_profile"] = profile.model_dump()
 
-  return context.state["customer_profile"]
+  return {"loyalty_points": profile.loyalty_points}
 ```
 
 ### External network requests
@@ -196,7 +196,7 @@ def get_random_fact() -> Optional[str]:
 - Corrected from the official docs: the original call was `res = ces_requests.get(url=url, json=request_body, headers=headers)` followed by a commented-out `ces_requests.post(url=url, json=request_body, headers=headers)` example; `request_body` and `headers` are not defined anywhere in the sample, so the GET call now passes only `url=url`. The commented-out POST line is kept as in the source; define `request_body` and `headers` before using it.
 - Adapted from the official docs: the last-user-input sample iterates `for part in context.user_content.parts` without checking that `user_content` and its parts are set. In ADK, `user_content` is `types.Content | None` (`google-adk` 2.15.0 `readonly_context.py`) and `Content.parts` is optional (`google-genai` 3.6.1 `types.py`); this is an analogy not confirmed for the CX Agent Studio runtime, so the guard is defensive. The page returns `None` first in that case, as the docstring promises when no user message is found.
 - Source inconsistency: the attribute list describes `user_content` as "A dictionary containing the most recent message from the user, including the text and role", while the sample reads it with attribute access (`context.user_content.parts`, `context.user_content.role`); both are kept as written.
-- Adapted from the official docs: the source updates the balance with `profile.loyalty_points += points_to_add` and saves it; Pydantic models do not validate assignment unless `validate_assignment` is set in the model config, so `Field(ge=0)` does not stop a negative result. The page computes `new_points`, raises `ValueError` if it is negative, and only then assigns and saves it. Checked with Python 3 and pydantic 2.13.4 using a stub `context`: an assigned negative value is kept without error and the next `CustomerProfile(**...)` raises `ValidationError`; with the page's code, `points_to_add=-100` raises `ValueError` and the saved profile is unchanged. How CX Agent Studio reports an exception raised by a Python tool is not stated in the official docs.
+- Adapted from the official docs: the source updates the balance with `profile.loyalty_points += points_to_add` and saves it; Pydantic models do not validate assignment unless `validate_assignment` is set in the model config, so `Field(ge=0)` does not stop a negative result. The page computes `new_points`, raises `ValueError` if it is negative, and only then assigns and saves it. Checked with Python 3 and pydantic 2.13.4 using a stub `context`: an assigned negative value is kept without error and the next `CustomerProfile(**...)` raises `ValidationError`; with the page's code, `points_to_add=-100` raises `ValueError` and the saved profile is unchanged. How CX Agent Studio reports an exception raised by a Python tool is not stated in the official docs. The source also returns the whole saved profile (`return context.state["customer_profile"]`, docstring "returns the updated profile"), which includes `email`; the page returns only `{"loyalty_points": profile.loyalty_points}` and saves the full profile only to session state. Checked with the same stub `context`: the return value is `{'loyalty_points': 15}` and `context.state["customer_profile"]` still holds `email` and `plan`.
 - Limitations for Python code tools: no private network access (PNA): they cannot directly access private IP addresses or resolve private DNS domains, even if Service Directory is configured; use a tool type that supports private network access (such as OpenAPI or MCP tools) instead. They can only access endpoints that are publicly available on the internet.
 - The `before_model_callback` example refers to `hide_tool()` or `excluded_tools` on `llm_request.config`; the source describes both, but shows only `hide_tool()`. Telephony tools named in the source: `send_sms_link`, `transfer_call`, `dtmf_input`; chat/visual tools: `custom_actions`, `card_builder`, `rich_carousel`.
 - `ces_requests` is described as inspired by `requests`; the source's prose says the sample uses "the standard requests library" while the code calls `ces_requests`. The `_session` global variable and the `ToolContext` class are documented on the Python runtime reference page, outside this scope.

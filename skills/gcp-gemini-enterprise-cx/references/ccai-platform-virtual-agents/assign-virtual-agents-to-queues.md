@@ -49,7 +49,7 @@ How to create virtual agents for the IVR, web, mobile, and SMS channels in the C
 8. Mobile voice only: select **Display Skip to human agent button**.
 9. To add data parameters, turn on **Pass Data Parameters** and add parameters as for chat.
 10. Click **Save**.
-11. Click **Back to Settings**, and select the **Virtual Agent** checkbox. This lets incoming SMS sessions to be routed to the virtual agent.
+11. Click **Back to Settings**, and select the **Virtual Agent** checkbox. The source says "This lets incoming SMS sessions to be routed to the virtual agent.". Not in the official docs: in this voice-queue procedure, read it as sessions of the IVR or mobile voice queue you selected, not SMS (see Notes).
 
 ### Assign voice virtual agent transfers to top-level queues
 
@@ -76,6 +76,7 @@ A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the
 - Hours of Operation setting details: https://docs.cloud.google.com/contact-center/ccai-platform/docs/hours-of-operation#hours-of-operation-settings.
 - If you have multiple virtual agents, Google recommends giving them the same virtual agent alias, so that when a session is transferred between virtual agents they appear to the end-user to have the same name.
 - Only virtual agents that you turn on appear in the queue assignment list.
+- Source inconsistency: step 11 of the voice-queue procedure says "This lets incoming SMS sessions to be routed to the virtual agent.", nearly the same sentence as the last step of the chat-queue procedure ("This lets incoming SMS sessions be routed to the virtual agent."). The voice procedure assigns a voice virtual agent to an IVR or mobile voice queue, and in the chat procedure SMS uses the **Virtual Agent Chat** row and checkbox. The page keeps the source's sentence as a quote; that the voice checkbox applies to sessions of the selected voice queue is not stated in the official docs.
 - Snippet taken from https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-custom-payload (Escalation to the targeted queue).
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/assign-virtual-agents-to-queues (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-virtual-agents (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
