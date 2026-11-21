@@ -14,7 +14,6 @@ Owner skill: `gcp-agent-platform` (status: 未収録（予定）). gcloud groups
 | AI Platform Data Labeling Service | `datalabeling.googleapis.com` (v1beta1) | Public API for Google Cloud AI Data Labeling Service. | — | `datalabeling.` | 4 | — | Shut down | https://cloud.google.com/data-labeling/docs/ | 未収録（予定） |
 | AutoML | — | — | — | `automl.` | 5 | — | Shut down | https://docs.cloud.google.com/iam/docs/roles-permissions/automl | 未収録（予定） |
 | Customer Experience Insights | `contactcenterinsights.googleapis.com` (v1) | — | — | `contactcenterinsights.` | 6 | — | — | https://cloud.google.com/contact-center/insights/docs | 未収録（予定） |
-| Discovery Engine | `discoveryengine.googleapis.com` (v1, v1alpha, v1beta) | Discovery Engine API. | — | `discoveryengine.` | 17 | Vertex AI Search | — | https://cloud.google.com/generative-ai-app-builder/docs/ | 未収録（予定） |
 | Gemini Cloud Assist | — | — | — | `geminicloudassist.` | 10 | Duet AI in Google Cloud | — | https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist | 未収録（予定） |
 | Gemini Code Assist Management | — | — | — | `geminicodeassistmanagement.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/geminicodeassistmanagement | 未収録（予定） |
 | Gemini Enterprise Agent Platform | `aiplatform.googleapis.com` (v1, v1beta1) | Build, scale, govern, and optimize sophisticated agents and models. | — | `aiplatform.` | 48 | Vertex AI | — | https://cloud.google.com/vertex-ai/ | 未収録（予定） |
