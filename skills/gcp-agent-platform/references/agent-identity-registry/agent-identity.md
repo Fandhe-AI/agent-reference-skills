@@ -187,10 +187,10 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 
 | Role | Scope | Purpose |
 |---|---|---|
-| `roles/agentregistry.viewer` (Agent Registry API Viewer) | Parent project or registry resource (in practice the governance project the parent agent's search targets, which is the management project when there is a management boundary; not in the official docs) | Let the parent agent look up the subagent's endpoint at runtime. |
+| `roles/agentregistry.viewer` (Agent Registry API Viewer) | Governance project the parent agent's search targets (the management project when there is a management boundary) | Let the parent agent look up the subagent's endpoint at runtime. |
 | `projects/PROJECT_ID/roles/agentInvoker` (custom role from the A2A steps above: `aiplatform.reasoningEngines.query` and `aiplatform.reasoningEngines.get` only) | The target subagent's reasoning engine resource (Agent B) | Let the parent agent send messages to the subagent (invoke only). |
 
-The "Parent project or registry resource" scope in the first row is the source's wording (with a parenthetical added in the cell), but Agent Registry has no registry-level IAM method (see above), so grant `roles/agentregistry.viewer` on the project that the parent agent's search targets: the governance project where the subagent is registered, which in a management boundary is the management project (not in the official docs; Notes).
+The source gives the scope of the first row as "Parent project or registry resource" (Notes), but Agent Registry has no registry-level IAM method (see above), so the table and the example grant `roles/agentregistry.viewer` on the project that the parent agent's search targets: the governance project where the subagent is registered, which in a management boundary is the management project (not in the official docs).
 
 ## Notes
 

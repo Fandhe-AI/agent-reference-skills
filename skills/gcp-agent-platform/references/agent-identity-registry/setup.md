@@ -10,7 +10,7 @@ To register and discover agents, MCP servers, standalone skills and endpoints in
 
 ### Set up the gcloud CLI environment
 
-Update the gcloud CLI to the most recent version:
+Update the gcloud CLI to the most recent version (not in the official docs: `gcloud components update` and `gcloud components install alpha` below work only when the gcloud CLI component manager is enabled; "gcloud CLI component manager is disabled" when the CLI was installed with a package manager such as APT or `yum`, so update it and add components with that package manager instead, https://docs.cloud.google.com/sdk/docs/components):
 
 ```bash
 gcloud components update

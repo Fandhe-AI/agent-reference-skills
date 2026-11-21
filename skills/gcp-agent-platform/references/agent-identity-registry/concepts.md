@@ -61,7 +61,7 @@ An A2A skill is listed inline within an agent's `agent-card.json` Agent Card. Th
 | Auth provider | A configuration within Agent Identity auth manager to store, acquire and manage credentials, such as API keys or OAuth tokens, for connecting your agent to external tools and downstream services. |
 | Binding | A directed connection between a source agent and a target resource (another agent, an MCP server or an endpoint). Bindings establish explicit delegation pathways and associate an agent with an auth provider for delegated permissions. |
 | Data resource | A specific data context or dataset exposed by an MCP server that an agent can access to ground its responses or inform its actions. |
-| Discovery | Querying Agent Registry to find a registered agent, MCP tool, endpoint or skill using natural language search, tags or registry identifiers. It focuses on consumption discovery: the capabilities and components your orchestrator agents can invoke at runtime. |
+| Discovery | Querying Agent Registry to find a registered agent, MCP tool, endpoint or skill using natural language search, tags or registry identifiers. It focuses on consumption discovery: the capabilities and components your orchestrator agents can invoke at runtime. Agents, MCP servers and skills are found by search; endpoints are found by listing and filtering by metadata, because "You can't use search queries to discover endpoints" (see search-agents-and-tools.md; not in the official docs). |
 | Endpoint | A target URL, typically a REST API, accessed by an agent. A registered endpoint is a read-only `Endpoint` discovery resource, letting you centrally govern which external services an agent can access. |
 | Finding | A detected security issue, such as an instruction vulnerability or an exposed secret, associated with a skill revision, represented as a read-only `Finding` resource. It reports severity, finding class (`VULNERABILITY` or `SECRET`), affected files, line numbers and a description. |
 | Governance project | The Google Cloud project where you enable the Agent Registry API to centrally catalog, discover and govern agentic components. In a cross-project management boundary, the management project is the central governance project. |
@@ -87,6 +87,7 @@ An A2A skill is listed inline within an agent's `agent-card.json` Agent Card. Th
 - Snippet taken from https://docs.cloud.google.com/agent-registry/quickstart-register-agent
 - Source: https://docs.cloud.google.com/agent-registry/concepts (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
+- Discovery (not in the official docs): the source's definition lists endpoints among the components found "using natural language search, tags, or registry identifiers", while the search page says "You can't use search queries to discover endpoints. To list and filter endpoints by metadata, see Discover endpoints and filter components by metadata"; the glossary row adds this split.
 ## Related
 
 - [overview.md](./overview.md)
