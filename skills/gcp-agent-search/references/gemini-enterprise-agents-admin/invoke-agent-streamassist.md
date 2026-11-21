@@ -22,6 +22,8 @@ curl -q --fail-with-body -X GET \
 "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines" )
 ```
 
+Not in the official docs: `engines.list` returns all engines of the collection in one response; paging is not available (in the `discoveryengine` `v1`, `v1beta` and `v1alpha` Discovery documents, the `pageToken` and `pageSize` parameters are "Optional. Not supported." and `ListEnginesResponse.nextPageToken` is "Not supported.", while `engines` is "All the customer's Engines.").
+
 ### Find the agent ID
 
 The `agentId` is the final segment of the agent's full resource name:
@@ -41,6 +43,8 @@ curl -q --fail-with-body -X GET \
 -H "Content-Type: application/json" \
 "https://ENDPOINT_LOCATION-discoveryengine.googleapis.com/v1alpha/projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/APP_ID/assistants/default_assistant/agents" )
 ```
+
+Not in the official docs: `agents.list` returns one page of agents; `pageSize` is "Optional. Maximum number of Agents to return. If unspecified, defaults to 100." If the response has `nextPageToken`, repeat the same request with the query parameter `pageToken` set to that value (`?pageToken=NEXT_PAGE_TOKEN`) until the agent is found or `nextPageToken` is absent ("If this field is omitted, there are no subsequent pages."; `discoveryengine` `v1alpha` Discovery document).
 
 ### Request body
 
@@ -254,6 +258,8 @@ curl -q --fail-with-body --no-buffer -X POST \
 - Adapted from the official docs: the source defines `PROJECT_ID` as "Your Google Cloud project ID"; here the definition names the project that hosts the app in the resource path.
 - Adapted from the official docs: the Python sample only prints the replies of each response. The added state check keeps the last `answer` whose `state` is set, because a response that has no `answer` returns the default `AssistAnswer` (state `STATE_UNSPECIFIED`, no skipped reasons) from proto-plus; checked with stub responses built from the `google-cloud-discoveryengine` 0.20.7 `StreamAssistResponse` type (proto-plus 1.29.0, protobuf 7.36.2), no request sent.
 - `session` (request field; the source's field reference lists only the `agentsSpec` fields, so it is not added to the Request fields table): `StreamAssistRequest.session` in the `discoveryengine` `v1` Discovery document is "Optional. The session to use for the request. If specified, the assistant has access to the session history, and the query and the answer are stored there. If `-` is specified as the session ID, or it is left empty, then a new session is created with an automatically generated ID. Format: `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/sessions/{session}`". Omit it on the first call, and on later calls set it to `sessionInfo.session` from the previous response.
+- Not in the official docs: the sentence after the `engines.list` example says that one call returns all engines, because the `discoveryengine` Discovery documents (`v1`, `v1beta`, `v1alpha`) mark its paging fields "Not supported."; the source does not mention paging.
+- Not in the official docs: the paging sentence after the `agents.list` example (repeat with `pageToken` while the response has `nextPageToken`) is added here; the source calls the list once. Field names and descriptions are from the `discoveryengine` `v1alpha` Discovery document (`engines.assistants.agents.list`, `ListAgentsResponse.nextPageToken`).
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.

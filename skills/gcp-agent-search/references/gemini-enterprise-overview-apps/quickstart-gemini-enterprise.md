@@ -20,14 +20,6 @@ Under **Complete your setup**, click **Create Data Store**; under **Cloud Storag
 cloud-samples-data/gen-app-builder/search/cymbal-bank-employee
 ```
 
-To look at the sample folder before you import it, list it from the command line:
-
-Adapted (not in the official docs): the source has no command for this step; the console path above, prefixed with `gs://` as the **`gs://`** field implies, is listed with `gcloud storage ls` ("list Cloud Storage buckets and objects", gcloud 593.0.0 help). The command only reads the listing and needs gcloud credentials.
-
-```bash
-gcloud storage ls gs://cloud-samples-data/gen-app-builder/search/cymbal-bank-employee
-```
-
 ### Preview, configure and view the web app
 
 - Preview: in **Overview**, under **Your Gemini Enterprise webapp is ready**, open the web app link; click **Connectors** and make sure **Google Search** is not selected; ask `How do I book business travel?`, then `Who founded Cymbal Bank?` or `Where are the headquarters of Cymbal Bank?`.
@@ -56,7 +48,6 @@ https://storage.googleapis.com/cloud-samples-data/gen-app-builder/search/cymbal-
 - Guide names in the user journey are relative to `https://docs.cloud.google.com/gemini/enterprise/docs/`; the assistant chat, Agent Gallery and app pages of this category are agents-overview.md, configure-assistant.md and create-app.md.
 - Gemini Enterprise skills (a `SKILL.md` file that teaches the Gemini Enterprise assistant) are a feature of this product; they are not Claude Code Agent Skills.
 - The quickstart source also shows an "Intro to Gemini Enterprise" notebook and a Guide me console tour; the Get started source also links an overview video and example use cases by role (finance, HR, legal, marketing, sales, support).
-- Adapted from the official docs: the `gcloud storage ls` command is not in the quickstart, which enters `cloud-samples-data/gen-app-builder/search/cymbal-bank-employee` only in the console. The related pages of this skill set have no verbatim command for this sample path, and their REST examples for creating an app or a data store are changed for token handling (the create-app page of this category and the connect-cloud-storage page of the gemini-enterprise-connectors-data-stores category), so they are not borrowed here. The command was checked only for argument parsing with gcloud 593.0.0 (no request was sent to Cloud Storage).
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/quickstart-gemini-enterprise (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/get-started (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/security-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
