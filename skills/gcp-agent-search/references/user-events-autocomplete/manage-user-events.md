@@ -60,7 +60,7 @@ Adapted (not in the official docs): added the comma after the `@type` member so 
 
 ### Filter example
 
-Delete all user events of type `add-to-cart` logged on or after February 1, 2023 (the source's wording; the filter uses `>`, so an event logged exactly at `2023-02-01T00:00:00Z` is not deleted, see Notes):
+Delete all user events of type `add-to-cart` logged after `2023-02-01T00:00:00Z` (the filter uses `>`, so an event logged exactly at that time is not deleted; see Notes for the source's "on or after" wording):
 
 ```text
 eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart

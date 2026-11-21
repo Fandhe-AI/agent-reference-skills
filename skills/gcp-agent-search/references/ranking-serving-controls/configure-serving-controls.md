@@ -163,7 +163,9 @@ curl -q --fail-with-body -X PATCH \
 
 ### Turn a basic website search promote control on or off
 
-Adapted (not in the official docs): the trailing comma after `enabled` is removed (invalid JSON). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+The command turns the promote control on; to turn it off, change `true` to `false` in the request body.
+
+Adapted (not in the official docs): `"enabled"` is the literal `true` instead of the source's `ENABLED_TRUE|FALSE`, which is not valid JSON. The trailing comma after `enabled` is removed (invalid JSON). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -175,7 +177,7 @@ curl -q --fail-with-body -X PATCH \
 -d '{
 "promoteAction": {
   "searchLinkPromotion": {
-     "enabled": ENABLED_TRUE|FALSE
+     "enabled": true
   }
 }
 }' )
@@ -254,6 +256,7 @@ curl -q --fail-with-body -X PATCH \
 - Adapted from the official docs: the source defines `PROJECT_ID` as "the number or ID of your Google Cloud project"; here the definition names the project of the app in the request URL.
 - Corrected from the official docs: the source says "Query terms can only be used when the `Control.searchUseCase` is set as `SOLUTION_TYPE_SEARCH`."; the `discoveryengine` `v1` Discovery document has no `searchUseCase` field on `Control` (its fields include `solutionType` and `useCases`, whose values are `SEARCH_USE_CASE_SEARCH` and `SEARCH_USE_CASE_BROWSE`), and the source's own `USE_CASE` text says that with `SEARCH_USE_CASE_BROWSE` "`Condition.queryTerms` can't be used", so the row says `useCases` `SEARCH_USE_CASE_SEARCH`.
 - Adapted from the official docs: the boost example sets `useCases` to `SEARCH_USE_CASE_SEARCH` because it sends `queryTerms`, and accepts an empty `FILTER` line, which the source describes as boosting all documents in the data store.
+- Corrected from the official docs: the source's on/off request body sends `"enabled": ENABLED_TRUE|FALSE`, which is not valid JSON; the command sends `true` and the prose says to change it to `false` to turn the control off.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-serving-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: in the boost control example, `FULL_MATCH` and `BOOST_VALUE` are read at prompts, checked (`true` / `false`; a decimal from -1 to 1) and passed to `jq` with `--argjson`, so the values are not written into the `jq` program; `fullMatch` is a `boolean` in the `discoveryengine.v1` Discovery document, which says for `ControlBoostAction.boost` "Strength of the boost, which should be in [-1, 1]."

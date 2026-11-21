@@ -87,6 +87,8 @@ Use exactly this schema (no custom schema) and include the ACL metadata as a col
 
 ### Workforce pool attribute mappings (third-party identity providers)
 
+Not in the official docs: the examples below give different `google.subject` values for the same provider, so pick one mapping per workforce pool; in an existing pool, keep the current subject mapping, because a different value, even a letter-case change, is a different principal and existing IAM grants and licenses don't carry over (see the `google.subject` note in [configure-identity-provider.md](./configure-identity-provider.md)).
+
 Microsoft Entra ID with OIDC:
 
 ```text

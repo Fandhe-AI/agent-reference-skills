@@ -10,6 +10,8 @@ To enforce data source access control in Gemini Enterprise (formerly Agentspace)
 
 ### Attribute mappings for Workforce Identity Federation
 
+Not in the official docs: the examples below give different `google.subject` values (an email, a SAML attribute, the SAML subject) for the same provider, so pick one mapping per workforce pool; in an existing pool, keep the current subject mapping, because a different value, even a letter-case change, is a different principal and existing IAM grants and licenses don't carry over (see the `google.subject` note under Notes).
+
 Entra ID with OIDC (the email uniquely identifies users):
 
 ```text
@@ -87,7 +89,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 |---|---|
 | Readers per document | 3000; each principal (group or user) counts as a reader |
 | Identity provider type | One per location (`global`, `us`, or `eu`); the workforce pool itself is created in `global` (`locations/global/workforcePools/WORKFORCE_POOL_ID`) |
-| Changed identity provider type or workforce pool | Existing data stores don't update automatically; delete and recreate them, only for the changes marked **Yes** in the table above (editing attribute mapping or switching providers within the same pool needs no recreation) |
+| Changed identity provider type or workforce pool | Existing data stores don't update automatically; delete and recreate them, only for the changes marked **Yes** in the table above (editing attribute mapping or switching providers within the same pool needs no recreation). Not in the official docs: before deleting, record each data store's ingestion source, ACLs and app connections and plan how the old principals map to the new ones; after recreating, check that a representative user can search with the intended access. |
 | Access-controlled setting | Chosen at data store creation; can't be changed on an existing data store |
 | Preview | Sign in to the federated console or use the web app |
 
