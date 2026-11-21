@@ -190,15 +190,18 @@ for blob in storage_client.list_blobs(STAGING_BUCKET, prefix=STAGING_PREFIX):
 
 If you lose the Python session after step 1 has printed the operation name, resume the check with that name: request `https://LOCATION-aiplatform.googleapis.com/v1/OPERATION_NAME?fields=name,done,error` as in Wait for the operation on manage-deployed-agents.md until it has `"done": true`, and continue only if it has no `error` (not in the official docs). Then delete the folder with `gcloud`, and set `GCS_DIR_NAME` only to the value that the deploy step of this same deployment printed: the check below rejects a malformed value, but a valid name of another deployment would delete that deployment's files.
 
-Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root; the URI is in double quotes.
+Adapted (not in the official docs): the source has no command to delete the staging artifacts. The folder name is checked before the recursive delete: it must be `agent-quickstart-` followed by the 32 lowercase hex digits of `uuid.uuid4().hex`, the form the deploy step prints, so an empty or mistyped value does not delete from the bucket root; the URI is in double quotes. The block runs in a subshell `( ... )`, so a rejected value ends it with `exit 1` (a non-zero status for a script that runs it) without closing your shell; otherwise the status is that of `gcloud storage rm`.
 
 ```bash
+(
 GCS_DIR_NAME='GCS_DIR_NAME'  # the value printed by the deploy step
 if [[ "$GCS_DIR_NAME" =~ ^agent-quickstart-[0-9a-f]{32}$ ]]; then
   gcloud storage rm --recursive "gs://BUCKET_NAME/${GCS_DIR_NAME}/"
 else
   echo "Not deleted: GCS_DIR_NAME is not agent-quickstart- followed by 32 hex digits" >&2
+  exit 1
 fi
+)
 ```
 
 Only if you created the bucket for this quickstart and nothing else uses it: after the folder above is deleted, delete the bucket. `buckets.delete` "Deletes an empty bucket." (Discovery `storage.v1`), so the command fails if any object is left, instead of deleting it; the gcloud 593.0.0 help of `gcloud storage buckets delete` does not state this.
