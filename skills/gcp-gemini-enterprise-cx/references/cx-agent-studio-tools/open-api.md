@@ -141,7 +141,7 @@ Use the `x-ces-session-context` extension field within the parameter definition.
 
 ### MCP tools: test the MCP server independently
 
-Servers built using StreamableHttpTransport end with the suffix `/mcp` or `/mcp/`. If the server is hosted at `https://example.com`, send requests to `https://example.com/mcp`. Not in the official docs: `/mcp` is a convention, not a requirement; use the full URL of the MCP endpoint that your server exposes (see Notes). Test the server locally with curl or Postman to confirm it is up and that the required authentication information is understood.
+Servers built using StreamableHttpTransport end with the suffix `/mcp` or `/mcp/`. If the server is hosted at `https://example.com`, send requests to `https://example.com/mcp`. Not in the official docs: use the full URL of the MCP endpoint that your server exposes; `/mcp` (as in `https://example.com/mcp`) is only an example or convention, not a required suffix (see Notes). Test the server locally with curl or Postman to confirm it is up and that the required authentication information is understood.
 
 ### MCP tools: custom headers
 

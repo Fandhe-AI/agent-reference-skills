@@ -124,6 +124,8 @@ find app requirements.txt -type l
 
 Deploy the engine using the Vertex AI SDK:
 
+Not in the official docs: run the script below with `PYTHONDONTWRITEBYTECODE=1` set (or with `python -B`), so that importing `app.agent_runtime_app` does not write `__pycache__` files into `app/` after the `find` check, and do not change `app/` after the final `find` check; if anything under `app/` changed, run the `find` commands again.
+
 ```python
 import os
 import sys
@@ -177,6 +179,7 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Source: https://adk.dev/deploy/cloud-run/ ("Deploy using `gcloud`", `--set-env-vars`; retrieved 2026-11-22 JST)
 - Adapted from the official docs: the env-var step uses `--update-env-vars` instead of the ADK page's `--set-env-vars`. GA `gcloud run deploy` help (gcloud 593.0.0): `--set-env-vars` "List of key-value pairs to set as environment variables. All existing environment variables will be removed first."; `--update-env-vars` "List of key-value pairs to set as environment variables." The CX Agent Studio source sets no environment variables.
 - Source: https://adk.dev/get-started/google-cloud/ (`GOOGLE_GENAI_USE_ENTERPRISE`, `Agent Platform User` role; retrieved 2026-11-22 JST)
+- Source: https://docs.python.org/3/using/cmdline.html#envvar-PYTHONDONTWRITEBYTECODE ("If this is set to a non-empty string, Python won’t try to write .pyc files on the import of source modules. This is equivalent to specifying the -B option."; retrieved 2026-11-22 JST)
 - Source: https://docs.python.org/3/library/tarfile.html (`dereference`; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/run/docs/securing/managing-access (Cloud Run access control; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/iam/docs/service-account-impersonation ("Impersonating a service account lets an authenticated principal access whatever the service account can access."; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
