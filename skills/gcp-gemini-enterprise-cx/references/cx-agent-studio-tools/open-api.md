@@ -1,0 +1,187 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api
+---
+
+# OpenAPI and MCP tools
+
+An agent can connect to an external API using an OpenAPI tool by providing the OpenAPI schema; the agent calls the API on your behalf. Parameters can be injected from the session context with the `x-ces-session-context` extension field, and several authentication options are supported. MCP tools connect an agent application to an existing Model Context Protocol (MCP) server and have the same authentication options as OpenAPI tools; they are covered at the end of the usage section.
+
+## Signature / Usage
+
+### Example schema
+
+Adapted (not in the official docs): replaced the fixed server `https://api.pet-service-example.com/v1` with the placeholder `https://YOUR_API_HOST/v1`, because the tool sends the session ID (`X-SESSION`) and owner header to that server.
+
+```yaml
+openapi: 3.0.0
+info:
+  title: Simple Pets API
+  version: 1.0.0
+servers:
+  - url: 'https://YOUR_API_HOST/v1'
+paths:
+  /pets/{petId}:
+    get:
+      summary: Return a pet by ID.
+      operationId: getPet
+      parameters:
+        - in: path
+          name: petId
+          required: true
+          description: Pet id
+          schema:
+            type: integer
+      responses:
+        200:
+          description: OK
+  /pets:
+    get:
+      summary: List all pets
+      operationId: listPets
+      parameters:
+        - name: petName
+          in: query
+          required: false
+          description: Pet name
+          schema:
+            type: string
+        - name: label
+          in: query
+          description: Pet label
+          style: form
+          explode: true
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
+        - name: X-OWNER
+          in: header
+          description: Optional pet owner provided in the HTTP header
+          required: false
+          schema:
+            type: string
+        - name: X-SESSION
+          in: header
+          description: session id
+          required: true
+          schema:
+            type: string
+          x-ces-session-context: $context.session_id
+      responses:
+        '200':
+          description: An array of pets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Pet'
+    post:
+      summary: Create a new pet
+      operationId: createPet
+      requestBody:
+        description: Pet to add to the store
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Pet'
+      responses:
+        '201':
+          description: Pet created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pet'
+components:
+  schemas:
+    Pet:
+      type: object
+      required:
+        - id
+        - name
+      properties:
+        id:
+          type: integer
+          format: int64
+        name:
+          type: string
+        owner:
+          type: string
+        label:
+          type: array
+          items:
+            type: string
+```
+
+### Injecting session context variables
+
+Use the `x-ces-session-context` extension field within the parameter definition. The value is the path to the variable within the `context` object.
+
+```yaml
+      parameters:
+        - name: X-SESSION
+          in: header
+          description: session id
+          required: true
+          schema:
+            type: string
+          # This extension injects the session ID
+          x-ces-session-context: $context.session_id
+```
+
+### Secret Manager authentication steps
+
+1. Create your secret if you don't have one already.
+2. Grant the Customer Engagement Suite Service Agent the Secret Manager Secret Accessor (`roles/secretmanager.secretAccessor`) role on the new secret.
+3. Copy your credential into the clipboard.
+4. Add a new secret version to your secret and paste your credential as the secret value. Omit any newline character at the end.
+5. Copy the name of the secret version you just added. The name format is `projects/{project_id}/secrets/{secret_id}/versions/{version_id}`. Use this secret version for the tool configuration.
+
+### MCP tools: test the MCP server independently
+
+Servers built using StreamableHttpTransport end with the suffix `/mcp` or `/mcp/`. If the server is hosted at `https://example.com`, send requests to `https://example.com/mcp`. Test the server locally with curl or Postman to confirm it is up and that the required authentication information is understood.
+
+### MCP tools: custom headers
+
+Custom headers are included in HTTP requests to the MCP server (tool list requests as well as tool execution). Header values must be supplied by variables, so define a variable that contains the header value first. Variables from the session context can also be injected into these headers (see the built-in session context variables on the variables page). The MCP tools page configures a header as a header name plus a variable in the console; it does not show the `x-ces-session-context` extension, which belongs to the OpenAPI schema above.
+
+### MCP tools: create the tool from the console
+
+1. Click the tool icon on the right side of the agent builder.
+2. Select **MCP tool**.
+3. Provide a tool name and a tool description.
+4. Provide the server address for the MCP server.
+5. Select an authentication type.
+6. Optionally define custom headers by providing header names and variables that are used as header values.
+7. Click **Create**.
+
+## Notes
+
+- Security: actions performed by the OpenAPI tool run with the permissions granted to the CX Agent Studio service account, not the direct permissions of the end user. If that service account can invoke Cloud Run functions, the tool can potentially call any function accessible by it, even if the end user lacks direct access (transitive access risk).
+- Mitigations from the source: (1) deploy agent applications in a dedicated project, separate from other critical resources or sensitive functions; (2) use VPC Service Controls to define a service perimeter around sensitive services; (3) grant the CX Agent Studio service account only the minimum IAM roles and permissions required.
+- Authentication options: service agent ID token, service account auth, OAuth, API key, bearer token.
+- Service agent ID token: CX Agent Studio generates an ID token using the Customer Engagement Suite service agent (format `service-{PROJECT_NUMBER}@gcp-sa-ces.iam.gserviceaccount.com`) and adds it to the authorization HTTP header. Cloud Run functions and Cloud Run services in the same project as the agent need no additional IAM permissions; across projects, grant `roles/cloudfunctions.invoker` and `roles/run.invoker` to the service agent address.
+- Service account auth: provide the service account email; the email is used to generate an access token sent in the `Authorization` header. The user configuring the tool needs `roles/iam.serviceAccountUser`; the Customer Engagement Suite service agent needs `roles/iam.serviceAccountTokenCreator`; the service account needs permissions on the service hosting the tool. For cross-project service accounts, ensure your organization policy supports it; both permissions must be granted in the project that contains the service account.
+- OAuth: provide the OAuth information for the service; for a Google service, configure OAuth for the service first.
+- API key: provide the key name, request location (header or query string) and API key (supplied via a Secret Manager secret version). Only global Secret Manager is supported; regional secrets are unsupported.
+- Bearer token: passes a bearer token stored in a session context variable in the `Authorization` header, for example a token collected from the end user. Specify the variable as `$context.variables.VARIABLE_NAME`.
+- The source's page text calls the token generator "Dialogflow CX" once in the service account section; the principal that needs `roles/iam.serviceAccountTokenCreator` is the Customer Engagement Suite service agent.
+- Try new tools against a disposable project first; OpenAPI tools can call create/update operations of the target API.
+- Adapted from the official docs: the source schema sets `servers: - url: 'https://api.pet-service-example.com/v1'`; it was replaced with `https://YOUR_API_HOST/v1`. Use your own API server there: the tool sends the `X-SESSION` header (filled from `$context.session_id`) and the optional `X-OWNER` header to it.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- MCP limitation: CX Agent Studio only supports StreamableHttpTransport-based servers; SSE transport servers are not supported.
+- MCP servers: build your own with the official MCP SDKs or other reliable third-party SDKs such as FastMCP, then deploy it to a hosting service such as Cloud Run or Compute Engine. Alternatively use a prebuilt server such as a Google Cloud MCP server.
+- MCP custom headers: if a header variable does not contain a value and there is no default value at runtime, the header is not included in requests.
+- MCP servers hosted on Cloud Run: the recommended authentication option is **Service Agent ID Token**, which uses the CX Agent Studio service account (format `service-{PROJECT_NUMBER}@gcp-sa-ces.iam.gserviceaccount.com`). Grant the Cloud Run Invoker role (`roles/run.invoker`) to that service account so it can send requests with its own identity. The source text says "Cloud Run job" in this paragraph while the surrounding text refers to servers hosted on Cloud Run.
+- MCP: test at least one tool before adding additional tools to the agent, to confirm the authentication information is set up correctly.
+- MCP tools here are the agent calling an external MCP server; the CX Agent Studio remote MCP server that coding assistants use to edit CX Agent Studio resources is on `mcp-server.md`.
+- The MCP tools page has no code example of its own; the session context YAML above is from this OpenAPI page.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/mcp (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [tool.md](./tool.md)
+- [python.md](./python.md)
+- [mcp-server.md](./mcp-server.md)

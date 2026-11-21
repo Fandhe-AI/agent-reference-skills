@@ -1,0 +1,78 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/function
+---
+
+# Client function tools
+
+Client function tools expose functionality that is accessible by your client code but not by hosted tools such as OpenAPI or MCP tools. They are always executed on the client side, not by the agent.
+
+## Signature / Usage
+
+### How it works
+
+1. Session block: the conversation session is blocked on the server side.
+2. Client execution: your client application must identify the tool call and run the corresponding logic in your local environment.
+3. Providing response: the client application returns the response to the agent using the `toolResponses` fields. The agent waits for it before continuing.
+
+### Session response that asks the client to call a function
+
+The fragment below is not a complete JSON document, so it is tagged `text`.
+
+```text
+"outputs": [
+  {
+    "toolCalls": {
+      "toolCalls": [
+        {
+          "id": "<execution id>",
+          "tool": "<client function tool's resource name>",
+          "args": {
+            "zip_code": "92031"
+          },
+          "displayName": "get_nearest_store"
+        }
+      ]
+    },
+    "turnCompleted": true,
+  }
+]
+```
+
+### Subsequent session run with the tool output
+
+The client application must populate these fields and put the same `id`, `tool`, and `display_name` values as in the previous message.
+
+```text
+"inputs": [
+  {
+    "toolResponses": {
+      "toolResponses": [
+        {
+          "displayName": "get_nearest_store",
+          "id": "<execution id>",
+          "tool": "<client function tool's resource name>",
+          "response": {
+            "name": "Alibaba",
+            "address": "43 Alpha Road, Mountain View, CA 92039, USA"
+          },
+        }
+      ]
+    }
+  }
+]
+```
+
+## Notes
+
+- Configuration: **Name** is a unique identifier for the tool (for example: `open_settings`); **Description** is a brief description of the tool's purpose that agent models use to decide when to call the function; **Input/Output Schema** is defined in OpenAPI format and determines the structure of the data the agent sends and expects to receive.
+- Use cases: UI/UX actions (for example "Navigate to the support screen"), local device data only available within the app's context (for example "Get current battery level"), and private APIs only reachable from the client-side environment.
+- In the `ces` v1 Discovery document the request carries `toolResponses` under a session input and the response carries `toolCalls` under a session output; `ToolCall` and `ToolResponse` fields are `id`, `tool` (format `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`), `args` / `response`, and the output-only `displayName`. The source passes `display_name` in prose and `displayName` in JSON.
+- The `ToolResponse.response` description in Discovery: use the `output` key for the tool response and the `error` key for error details; if neither is specified the whole `response` is treated as the result.
+- The JSON in the source contains trailing commas (after `"turnCompleted": true` and the `response` object) and placeholder values, so it is not valid JSON as written and is kept verbatim as `text`.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/function (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
+
+## Related
+
+- [tool.md](./tool.md)
+- [open-api.md](./open-api.md)

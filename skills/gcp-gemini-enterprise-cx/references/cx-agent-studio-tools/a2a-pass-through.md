@@ -1,0 +1,235 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol
+---
+
+# A2A pass-through mode and streaming
+
+Preview. An `Agent.RemoteA2aAgent` resource forwards each user message directly to a remote A2A agent and returns its response without an intermediate CX Agent Studio model call, which reduces turn latency and preserves the remote agent's exact wording. This page covers pass-through topologies, configuring a remote A2A agent over REST, returning control to a parent agent, and streaming responses. It belongs to the A2A Protocol tools page.
+
+## Signature / Usage
+
+### Create the Agent resource with `remoteA2aAgent`
+
+`agent_type` is immutable on an existing `Agent` resource, so an `LlmAgent` can't be converted in place; create a `RemoteA2aAgent` resource and attach it as `rootAgent` or in `childAgents`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "displayName": "adk_chat_agent",
+    "description": "Handles customer support chat conversations using ADK.",
+    "remoteA2aAgent": {
+      "a2aConfig": {
+        "streamingEnabled": true,
+        "apiAuthentication": {
+          "serviceAgentIdTokenAuthConfig": {}
+        },
+        "inputVariableMapping": {
+          "customer_tier": "session_customer_tier"
+        },
+        "outputVariableMapping": {
+          "ticket_id": "session_ticket_id"
+        },
+        "agentCard": {
+          "name": "adk_chat_agent",
+          "description": "Customer support ADK chat agent.",
+          "version": "1.0.0",
+          "supportedInterfaces": [
+            {
+              "url": "REMOTE_AGENT_URL",
+              "protocolBinding": "JSONRPC",
+              "protocolVersion": "1.0"
+            }
+          ],
+          "skills": [
+            {
+              "id": "customer_support",
+              "name": "Customer Support",
+              "description": "Answers account and billing questions.",
+              "tags": ["support", "chat"]
+            }
+          ]
+        }
+      }
+    }
+  }' \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents?agentId=adk_chat_agent" )
+```
+
+### Attach as `rootAgent` (full-session pass-through)
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X PATCH \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "rootAgent": "projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/adk_chat_agent"
+  }' \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID?updateMask=rootAgent" )
+```
+
+### Attach in `childAgents` (sub-agent pass-through)
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X PATCH \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "childAgents": [
+      "projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/adk_chat_agent"
+    ]
+  }' \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/agents/PARENT_AGENT_ID?updateMask=childAgents" )
+```
+
+### Return control to a parent agent
+
+To return control to the parent agent within the same turn, emit a `Part` containing `gecx_a2a_agent_signal.handoff` in the remote agent's `Message` or `TaskStatus` update:
+
+```json
+{
+  "data": {
+    "gecx_a2a_agent_signal": {
+      "handoff": {}
+    }
+  },
+  "mediaType": "application/json"
+}
+```
+
+### Receive streamed chunks with `streamRunSession`
+
+Call `streamRunSession` with `?alt=sse`, and set `"enableTextStreaming": true` if native `LlmAgent` nodes share the session. Concatenate consecutive `outputs[].text` chunks until the final event with `"turnCompleted": true`.
+
+Adapted (not in the official docs): removed `config.session`, which the `ces` REST request schema does not define (the URL path carries the session). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -N -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -H "Accept: text/event-stream" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "config": {
+      "enableTextStreaming": true
+    },
+    "inputs": [
+      {
+        "text": "Explain my mobile plan upgrade options."
+      }
+    ]
+  }' \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/sessions/SESSION_ID:streamRunSession?alt=sse" )
+```
+
+### Configure an ADK remote agent for token streaming (`to_a2a()`)
+
+Enable `StreamingMode.SSE` on `RunConfig`, pass `force_new_version=True` to `A2aAgentExecutor`, and attach an `after_event` `ExecuteInterceptor` that drops ADK's final non-partial aggregated `TaskArtifactUpdateEvent` snapshot after `partial=True` token chunks have streamed, which prevents duplicate text at the end of a turn.
+
+```python
+from a2a.types import TaskArtifactUpdateEvent
+from google.adk.a2a.converters.request_converter import (
+    convert_a2a_request_to_agent_run_request,
+)
+from google.adk.a2a.executor.a2a_agent_executor import A2aAgentExecutor
+from google.adk.a2a.executor.config import (
+    A2aAgentExecutorConfig,
+    ExecuteInterceptor,
+)
+from google.adk.a2a.utils.agent_to_a2a import to_a2a
+from google.adk.agents import LlmAgent
+from google.adk.agents.run_config import RunConfig, StreamingMode
+
+def create_streaming_executor(runner):
+  streamed_ids: set[str] = set()
+
+  def request_converter(req, part_converter):
+    run_req = convert_a2a_request_to_agent_run_request(req, part_converter)
+    run_req.run_config = run_req.run_config or RunConfig()
+    run_req.run_config.streaming_mode = StreamingMode.SSE
+    return run_req
+
+  async def dedupe_final_snapshot(ctx, a2a_event, adk_event):
+    if isinstance(a2a_event, TaskArtifactUpdateEvent):
+      aid = a2a_event.artifact.artifact_id
+      if adk_event.partial:
+        streamed_ids.add(aid)
+      elif aid in streamed_ids:
+        streamed_ids.discard(aid)
+        return None
+    return a2a_event
+
+  return A2aAgentExecutor(
+      runner=runner,
+      force_new_version=True,
+      config=A2aAgentExecutorConfig(
+          request_converter=request_converter,
+          execute_interceptors=[
+              ExecuteInterceptor(after_event=dedupe_final_snapshot)
+          ],
+      ),
+  )
+
+app = to_a2a(
+    LlmAgent(
+        name="support_agent",
+        model="gemini-2.5-flash",
+        instruction="Help the user.",
+    ),
+    host="0.0.0.0",
+    port=8080,
+    protocol="https",
+    agent_executor_factory=create_streaming_executor,
+)
+```
+
+## Options / Props
+
+### Transport and endpoint mapping
+
+| Protocol binding | Protocol version | `streamingEnabled: false` | `streamingEnabled: true` (SSE) |
+|---|---|---|---|
+| `HTTP+JSON` | `1.0` | `POST BASE_URL/message:send` | `POST BASE_URL/message:stream` |
+| `HTTP+JSON` | `0.3` | `POST BASE_URL/v1/message:send` | `POST BASE_URL/v1/message:stream` |
+| `JSONRPC` | `1.0` | `"method": "SendMessage"` | `"method": "SendStreamingMessage"` |
+| `JSONRPC` | `0.3` | `"method": "message/send"` | `"method": "message/stream"` |
+| `GRPC` | `1.0` or `0.3` | Unary `A2AService/SendMessage` | Falls back to unary `SendMessage` |
+
+## Notes
+
+- Corrected from the official docs: the source `streamRunSession` body sets `"session": "projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/sessions/SESSION_ID"` inside `config`; it was removed because `SessionConfig` in the Discovery document (`ces.v1`, `ces.v1beta`) has no `session` field and the URL path carries the session (`v1/{+session}:streamRunSession`, request `RunSessionRequest`).
+- Preview: subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
+- Default behavior: an A2A Protocol tool (`RemoteAgentTool`) invokes a remote agent as an LLM function call; the primary agent keeps session control, sends a unary `SendMessage` request and uses its own model to summarize the result. Use `RemoteA2aAgent` when the remote chat agent (for example one built with the Agent Development Kit) manages its own conversation wording.
+- Topologies: full-session pass-through (`rootAgent`): set the `RemoteA2aAgent` as the application's `rootAgent`, or specify it in `SessionConfig.entryAgent`, so all chat turns go to the remote agent from the first turn while CX Agent Studio handles channels, authentication, DLP redaction and conversation logging. Sub-agent transfer (`childAgents`): add it to a parent agent's `childAgents` list and transfer with `{@AGENT: ...}` instructions or a `PARENT_TO_CHILD` `transferRules` handoff rule; subsequent user turns route directly to the remote agent until it returns control.
+- Placeholders: `PROJECT_ID`; `REMOTE_AGENT_URL` is the base HTTPS URL of the remote A2A agent (for example `https://my-adk-agent-12345-uc.a.run.app`); `LOCATION` is the multi-region hosting your agent application, such as `us` or `eu` (the `ces` v1 Discovery document lists regional endpoints `ces.us.rep.googleapis.com` and `ces.eu.rep.googleapis.com`); `APP_ID`; `PARENT_AGENT_ID`; `SESSION_ID` is a unique conversation session identifier.
+- After creating the resource the node appears in the CX Agent Studio console graph, where you can edit its agent card, `contextId` and authentication with **Modify agent card**. Configure `rootAgent`, `streamingEnabled` and variable mappings using the REST API or application export and import.
+- Return control: `CHILD_TO_PARENT` handoff rules on native `LlmAgent` nodes aren't evaluated during `RemoteA2aAgent` turns. CX Agent Studio strips the signal part before returning text to the user and invokes the parent agent in the same turn. In ADK `A2aAgentExecutor` the `Part` can be attached to `final_event.status.message` inside an `ExecuteInterceptor` `after_agent` hook.
+- Limitations: `RemoteA2aAgent` caches the remote agent's `contextId` across turns unless you override `a2aConfig.contextId` (for example `$context.variables.order_session_id`) or the remote agent sets `session_metadata.closed` to `true`; each outbound request carries only the delta conversation history in `message.metadata["gecx_a2a_agent_context"]`. Only `runSession` and `streamRunSession` are supported; bidirectional voice streaming with `BidiRunSession` isn't supported (use `RemoteAgentTool` for voice orchestrators). Provide an inline `agentCard` with `supportedInterfaces`; `agentRegistry` resolution on `RemoteA2aConfig` isn't supported (the Discovery document does define an `agentRegistry` field, which this page says is unsupported). Agent-level `instruction`, `modelSettings`, `tools`, `guardrails` and model or tool `callbacks` on the `RemoteA2aAgent` node are bypassed.
+- Streaming: `"streamingEnabled": true` on `RemoteA2aConfig` opens a Server-Sent Events (SSE) stream to the remote A2A agent and forwards incremental chunks. Outbound streaming is supported only on `Agent.RemoteA2aAgent` (Preview); `RemoteAgentTool` executes unary `SendMessage` calls. Specify only the base HTTPS URL in `agentCard.supportedInterfaces[].url` and don't append `/message:stream`. Callers using unary `runSession` remain compatible and receive a buffered response.
+- ADK `to_a2a()`: set `"protocolBinding": "JSONRPC"` in the CX Agent Studio `AgentCard` because `to_a2a()` mounts JSON-RPC routes by default; `"protocolVersion": "1.0"` with `a2a-sdk` 1.0 or later, `"0.3"` for `a2a-sdk` 0.3.x; `"HTTP+JSON"` if mounting REST routes, and set `capabilities.streaming=True` if providing a custom `AgentCard`.
+- The `to_a2a()` sample binds `host="0.0.0.0"` and `protocol="https"` and exposes the agent over the network; keep Cloud Run authentication enabled and grant invoker access only to the CX Agent Studio service agent.
+- The ADK names in the Python sample exist in `google-adk` 2.15.0: `convert_a2a_request_to_agent_run_request` (`google/adk/a2a/converters/request_converter.py`), `A2aAgentExecutor` with `force_new_version` (`google/adk/a2a/executor/a2a_agent_executor.py`), `A2aAgentExecutorConfig` with `request_converter` and `ExecuteInterceptor` with the `after_event` and `after_agent` hooks (`google/adk/a2a/executor/config.py`), and `to_a2a(..., host, protocol, agent_executor_factory)` (`google/adk/a2a/utils/agent_to_a2a.py`). `a2a.types.TaskArtifactUpdateEvent` comes from `a2a-sdk` and was not checked.
+- This is Google's ADK and CX Agent Studio; it is unrelated to Claude Code or the Claude Agent SDK.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
+- Source: https://ces.googleapis.com/$discovery/rest?version=v1beta (Discovery document `ces.v1beta`, revision 20261016)
+
+## Related
+
+- [a2a-protocol.md](./a2a-protocol.md)
+- [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md)

@@ -1,0 +1,102 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server
+---
+
+# CX Agent Studio remote MCP server
+
+Preview. CX Agent Studio provides a remote Model Context Protocol (MCP) server that agents and AI applications (for example the Gemini CLI or Antigravity) can use to edit CX Agent Studio resources. It is enabled when you enable the Customer Experience Agent Studio API.
+
+## Signature / Usage
+
+### Configure an MCP client
+
+Enter the following in the AI application that connects to the remote MCP server:
+
+- **Server name**: CES MCP server
+- **Server URL** or **Endpoint**: `https://ces.googleapis.com/mcp`
+- **Transport**: Streamable HTTP
+- **Authentication details**: your Google Cloud credentials, your OAuth Client ID and secret, or an agent identity and credentials.
+- **OAuth scope**: the OAuth 2.0 scope you want to use; the CX Agent Studio MCP tool scope is `https://www.googleapis.com/auth/ces`.
+
+### List tools
+
+Use the MCP inspector or send a `tools/list` HTTP request directly. The `tools/list` method doesn't require authentication.
+
+Adapted (not in the official docs): `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero, and the URL is in double quotes, so the endpoint you substitute stays one argument.
+
+```bash
+curl --fail-with-body -X POST "https://ces.googleapis.com/TOOLSET_ENDPOINT" \
+    -H 'Content-Type: application/json' \
+    -H 'Accept: application/json' \
+    -H 'MCP-Protocol-Version: MCP_PROTOCOL_VERSION' \
+    -H 'Mcp-Method: tools/list' \
+    -d '{
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {
+        "_meta": {
+          "io.modelcontextprotocol/protocolVersion": "MCP_PROTOCOL_VERSION",
+          "io.modelcontextprotocol/clientCapabilities": {
+            "extensions": {
+              "io.modelcontextprotocol/ui": {
+                "mimeTypes": ["text/html;profile=mcp-app"]
+              }
+            }
+          }
+        }
+      }
+    }'
+```
+
+### Model Armor: set the API endpoint
+
+```bash
+gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION.rep.googleapis.com/"
+```
+
+### Model Armor: protect MCP tool calls and responses with a floor setting
+
+```bash
+gcloud model-armor floorsettings update \
+--full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+--enable-floor-setting-enforcement=TRUE \
+--add-integrated-services=GOOGLE_MCP_SERVER \
+--google-mcp-server-enforcement-type=INSPECT_AND_BLOCK \
+--enable-google-mcp-server-cloud-logging \
+--malicious-uri-filter-settings-enforcement=ENABLED \
+--add-rai-settings-filters='[{"confidenceLevel": "MEDIUM_AND_ABOVE", "filterType": "DANGEROUS"}]'
+```
+
+### Model Armor: stop scanning MCP traffic
+
+```bash
+gcloud model-armor floorsettings update \
+  --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+  --remove-integrated-services=GOOGLE_MCP_SERVER
+```
+
+## Notes
+
+- Placeholders: `LOCATION` is the region where you use Model Armor, `PROJECT_ID` your project ID, `TOOLSET_ENDPOINT` the remainder of the MCP endpoint after the service name (for example `mcp/toolset-name`), `MCP_PROTOCOL_VERSION` the MCP protocol version (for example `2026-07-28`).
+- Preview: subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
+- Stateless core: with MCP version 2026-07-28 MCP changes from a bidirectional, stateful protocol to a stateless one. There is no `initialize`/`initialized` handshake or `Mcp-Session-Id`; each request carries all the information it needs in HTTP headers or the `_meta` parameter. Servers can request more information through multi-round-trip requests (MRTR). Required headers include those required by the MCP specification (protocol version header, standard request headers) and custom headers the server defines, mirrored from the tool's input schema using the `x-mcp-header` property.
+- Required role on the project: MCP Tool User (`roles/mcp.toolUser`), which contains the permission `mcp.tools.call`.
+- Authentication uses OAuth 2.0 with IAM; all Google Cloud identities are supported. Create a separate identity for agents that use MCP tools so access can be controlled and monitored.
+- Workflows: use the remote MCP server for real-time changes through API calls (speed and prototyping), or use the server's `export_app` tool to download the agent, edit the files locally, and push changes back with `import_app` (scale and control).
+- Example tools advertised by the server: `list_agents()`, `create_tool(name, python_code, ...)`, `update_instruction(agent_name, new_instruction)`, `run_evaluation(dataset)`. The full tool list is on the Customer Experience Agent Studio MCP reference page.
+- Limitations: large agent configurations may exceed the context window of some coding models when retrieving full agent definitions; fetch specific sub-components (for example one tool) and restart the agent session periodically. Direct mutation (API calls) is generally faster for small changes; for massive refactors use the Export, Local Edit, Import workflow.
+- The MCP server can change and delete CX Agent Studio resources (for example agents, tools and instructions) on behalf of the connected AI application. Use a dedicated identity, and try it in a disposable project first.
+- Model Armor: when Model Armor is enabled with logging enabled, it logs the entire payload, which might expose sensitive information in your logs. Model Armor is available in certain regions; using an MCP server in a jurisdiction Model Armor doesn't support can change routing and might break data residency compliance for in-use and in-transit data.
+- Don't enable the prompt injection and jailbreak filter unless your MCP traffic carries natural language data. If the agent and the MCP server are in different projects you can create floor settings in both projects; Model Armor is then invoked twice.
+- Floor settings and general Model Armor configuration can affect more than MCP: because Model Armor integrates with services like Vertex AI, any change to floor settings can affect traffic scanning and safety behaviors across all integrated services. Floor setting changes apply to the whole project.
+- `gcloud model-armor floorsettings update` flags used above exist in GA gcloud 593.0.0 (`--google-mcp-server-enforcement-type` defaults to `INSPECT_ONLY`); Model Armor itself is covered by the gcp-security-compliance skill.
+- Enabling the Model Armor API requires `serviceusage.services.enable` (Service Usage Admin, `roles/serviceusage.serviceUsageAdmin`, or Owner). The source also shows Console and Cloud Shell steps, and IAM allow/deny policies that can restrict MCP use by principal, tool properties such as the read-only attribute, service or tool name, and OAuth client ID.
+- Distinct from MCP tools (on `open-api.md`): this page is the server coding assistants use to edit CX Agent Studio resources; MCP tools are how an agent calls an external MCP server. It is also not an Anthropic or OpenAI MCP host configuration.
+- Adapted from the official docs: `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The source's unquoted URL `https://ces.googleapis.com/TOOLSET_ENDPOINT` is double-quoted.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [open-api.md](./open-api.md)
+- [tool.md](./tool.md)

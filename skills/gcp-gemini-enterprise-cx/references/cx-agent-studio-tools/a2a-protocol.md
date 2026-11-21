@@ -1,0 +1,186 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol
+---
+
+# A2A Protocol tools
+
+Preview (the tools overview lists A2A Protocol tools as Preview; pass-through mode and streaming are marked Preview on this page). The Agent-to-Agent (A2A) protocol is an open messaging standard for autonomous AI agents. In CX Agent Studio, A2A Protocol tools let your agent application delegate tasks to external remote agents, or let external applications and orchestrators invoke your CX Agent Studio agents through standardized messaging. This page covers concepts, authentication, configuring the tool, inbound messaging and context handling; pass-through mode, streaming and deployment are on the companion pages.
+
+## Signature / Usage
+
+### Inbound authentication
+
+An external caller must pass a valid Google-issued OAuth 2.0 access token in the `Authorization` header. For testing, generate a temporary access token for your active account:
+
+```bash
+gcloud auth print-access-token
+```
+
+For programmatic clients use Application Default Credentials (ADC):
+
+```bash
+gcloud auth application-default print-access-token
+```
+
+In production use a dedicated Google service account with the `roles/ces.client` (`Customer Engagement Suite Client`) role.
+
+### Enable the API
+
+Enable the Gemini Enterprise for Customer Experience API (`ces.googleapis.com`) on your project and grant the calling principal or service account `roles/ces.client`:
+
+```bash
+gcloud services enable ces.googleapis.com --project=PROJECT_ID
+```
+
+### Agent card example
+
+The sample JSON defines an agent card for a remote weather agent. In the **URL** field of the tool enter the remote agent's base endpoint URL (for example `https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID` or your Cloud Run service URL) and don't append `/message:send`; CX Agent Studio appends it at runtime.
+
+```json
+{
+  "name": "weather_agent",
+  "description": "Agent capable of querying weather conditions and local time for given locations.",
+  "version": "0.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "skills": [
+    {
+      "id": "get_weather",
+      "name": "get_weather",
+      "description": "Retrieves weather conditions for a specified location.",
+      "tags": [
+        "weather",
+        "forecast"
+      ],
+      "examples": [],
+      "inputModes": [],
+      "outputModes": []
+    },
+    {
+      "id": "get_current_time",
+      "name": "get_current_time",
+      "description": "Retrieves current local time for a specified city or timezone.",
+      "tags": [
+        "time",
+        "clock"
+      ],
+      "examples": [],
+      "inputModes": [],
+      "outputModes": []
+    }
+  ]
+}
+```
+
+### Routing instructions
+
+Instruct the primary agent when to delegate to the A2A tool:
+
+```text
+If the user asks for weather information or local time, use {@TOOL: weather_agent}.
+Pass the city or location specified by the user.
+If the tool returns an error, inform the user that weather details are temporarily unavailable.
+```
+
+### Inbound endpoint
+
+Send HTTP POST requests to this endpoint (replace `PROJECT_ID`, `LOCATION`, `APP_ID`):
+
+```text
+https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/message:send
+```
+
+Adapted (not in the official docs): the official payload and curl example put the message text in a `content` array; the `ces` v1 Discovery document defines `LfA2aV1Message` with a required `parts` array of `LfA2aV1Part` objects (with `text`) and no `content` field, so `content` was changed to `parts`.
+
+```json
+{
+  "message": {
+    "messageId": "msg-MY_UNIQUE_MESSAGE_UUID",
+    "role": "ROLE_USER",
+    "parts": [
+      {
+        "text": "Hello! I would like help checking my account balance."
+      }
+    ],
+    "metadata": {
+      "gecx_a2a_agent_context": "MY_SERIALIZED_AGENT_CONTEXT_STRING"
+    }
+  }
+}
+```
+
+Adapted (not in the official docs): same change in the curl test request, `content` replaced by `parts` as defined by `LfA2aV1Message` in the `ces` v1 Discovery document. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth application-default print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "X-Goog-User-Project: PROJECT_ID" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "message": {
+      "messageId": "msg-'"$(uuidgen)"'",
+      "role": "ROLE_USER",
+      "parts": [
+        {
+          "text": "Hello!"
+        }
+      ]
+    }
+  }' \
+  "https://ces.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/apps/APP_ID/message:send" )
+```
+
+## Options / Props
+
+### Authentication and access control
+
+| Direction | Target destination | Authentication mechanism | Required IAM role | Description |
+|---|---|---|---|---|
+| **Inbound** (External to CX Agent Studio) | CX Agent Studio agent application | OAuth 2.0 access token | `roles/ces.client` | Required for external callers to invoke the CX Agent Studio inbound endpoint. |
+| **Outbound** (CX Agent Studio to CX Agent Studio) | CX Agent Studio agent in another project | Service agent | `roles/ces.client` | Granted to the calling project's service agent on the target project. |
+| **Outbound** (CX Agent Studio to Cloud Run) | Cloud Run service | Service agent ID token | `roles/run.invoker` | Granted to the calling project's service agent on the Cloud Run service. |
+| **Outbound** (CX Agent Studio to Vertex AI) | Vertex AI Agent Engine | Service agent OAuth | `roles/aiplatform.user` | Granted to the calling project's service agent on the target project. |
+| **Outbound** (CX Agent Studio to third-party) | External endpoint (such as ServiceNow or Salesforce) | API Key or OAuth | Managed using Secret Manager | Stored credentials injected during tool execution. |
+
+### A2A Protocol tools compared to Agent as a tool
+
+| Feature | Agent as a tool | A2A Protocol tool |
+|---|---|---|
+| **Scope** | Intra-application (agents within the same CX Agent Studio app). | Inter-application (external agents, remote services, or third-party platforms). |
+| **Communication** | Direct in-memory / internal execution. | Network HTTP requests using the A2A messaging standard. |
+| **Use cases** | Reusing internal sub-agents without handing off the session. | Calling custom ADK agents on Cloud Run, Vertex AI, or external APIs. |
+| **Protocol** | Platform-internal tool execution. | Standardized A2A JSON payload over REST. |
+
+## Notes
+
+- Corrected from the official docs: the original payload and curl body used `"content": [ { "text": "..." } ]`, and the source adds the note "In CX Agent Studio, the message payload uses the `content` field to contain message text parts." The `ces` v1 and v1beta Discovery documents (revision 20261016) define this exact endpoint as `ces.projects.locations.apps.message.send` (`POST v1/{+tenant}/message:send`) with the request body `LfA2aV1SendMessageRequest`, whose `message` is an `LfA2aV1Message`: its fields are `contextId`, `extensions`, `messageId`, `metadata`, `parts` ("Required. Parts is the container of the message content."), `referenceTaskIds`, `role` (enum `ROLE_UNSPECIFIED`, `ROLE_USER`, `ROLE_AGENT`) and `taskId`; there is no `content` field. Both examples therefore use `parts`; `messageId`, `role` and `metadata` are unchanged.
+- The outbound service agent identity is `service-PROJECT_NUMBER@gcp-sa-ces.iam.gserviceaccount.com` (replace `PROJECT_NUMBER` with your project number).
+- Execution models: delegation (the primary agent keeps session control, invokes the remote agent as a tool and summarizes the result; it sends only the parameters and context needed) and pass-through (Preview, see the companion page).
+- All inter-agent communication is text-based. Voice input is converted to text first; raw audio streams and embeddings are not transmitted. Remote agent to CX Agent Studio supports the text modality only; CX Agent Studio to remote agent is modality-agnostic for CX Agent Studio, but the remote agent only receives text.
+- Billing: if both primary and remote sessions are in CX Agent Studio in the same project, you are billed for 1 session; across multiple projects or third-party systems you are billed for 2 sessions.
+- The inbound endpoint example says `LOCATION` is "the region hosting your agent application (such as `us-central1`)", while the pass-through section of the same source page (see `a2a-pass-through.md`) says "The multi-region hosting your CX Agent Studio agent application, such as `us` or `eu`"; the source does not reconcile the two, and both are kept as written; the `ces` v1 Discovery document lists regional endpoints only for `us` (`https://ces.us.rep.googleapis.com/`) and `eu` (`https://ces.eu.rep.googleapis.com/`).
+- `Vertex AI Agent Engine` is now named Agent Runtime on Gemini Enterprise Agent Platform; the role `roles/aiplatform.user` keeps the old prefix.
+- Context and state: context is passed in the metadata of the `SendMessageRequest` under the `gecx_a2a_agent_context` key (the `AgentContext` message). Outbound mapping: `RemoteAgentTool.input_variable_mapping` computes the `AgentContext.variables` sent to the remote agent. Inbound mapping: `RemoteAgentTool.output_variable_mapping` updates the primary agent's variables when the remote agent responds. For inbound requests the application deserializes the metadata and writes `AgentContext.variables` into the current session, and writes updated variables back when responding.
+- Session closure: outbound requests always set `AgentContext.session_metadata.closed` to `false`; if the remote agent's response sets it to `true`, the A2A connection is terminated. For inbound responses the CX Agent Studio app sets `closed` to `true` if the session has ended.
+- Stateful mode: remote sessions with CXAS apps are always stateful (primary and remote CXAS sessions share the same session ID). Remote sessions with third-party systems are stateless by default (each message is a new context ID); enable `RemoteAgentTool.stateful_agent` to cache and reuse the first context ID returned, until the remote agent responds with `AgentContext.session_metadata.closed == true`, which resets the cache. In the Discovery document the corresponding REST field is `statefulAgent` on `RemoteAgentTool`.
+- LLM tool execution: the tool description and skill definitions are given to the model as function declarations; when the model delegates, the runtime translates the function call into an A2A HTTP request to the configured endpoint and passes the remote response back to the model.
+- Remote agents built with the ADK can return either a normalized Task wrapper object (with artifacts) or direct Message payloads.
+- A2A here is Google's CX Agent Studio feature; it is unrelated to Claude Code subagents, the Claude Agent SDK, or the OpenAI Agents SDK.
+- Third-party endpoints (such as ServiceNow or Salesforce): configure the tool as above, select the authentication method the endpoint requires (such as API key or OAuth), and store credentials with Secret Manager.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
+- Source: https://ces.googleapis.com/$discovery/rest?version=v1beta (Discovery document `ces.v1beta`, revision 20261016)
+
+## Related
+
+- [a2a-pass-through.md](./a2a-pass-through.md)
+- [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md)
+- [agent-as-tool.md](./agent-as-tool.md)
+- [tool.md](./tool.md)
