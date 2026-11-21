@@ -18,11 +18,13 @@ enable_dtmf=True,
 dtmf_endpointing_timeout_modes='short')
 ```
 
-### customize_response: collect a credit card number with DTMF
+### customize_response: collect an order number with DTMF
+
+Adapted (not in the official docs): the prompt asks for an order number instead of the full credit card number, so the example does not collect card data.
 
 ```text
 make the tool call customize_response(
-content="Using your keypad, please enter your 16-digit credit card number, then press the pound key when you are finished.",
+content="Using your keypad, please enter your 8-digit order number, then press the pound key when you are finished.",
 enable_dtmf=True,
 dtmf_finish_digit='#',
 dtmf_endpointing_timeout_modes='mid')
@@ -82,6 +84,7 @@ session_escalated=true).
 
 - `customize_response` only applies to voice agents. It generates an agent voice response with granular control over parameters including disabled barge-in and DTMF parameters.
 - `end_session` ends the conversation to escalate to a human agent or to end the session when the user has no more requests. If the session ends because of a problem and the user had to be escalated, pass `True` for `session_escalated`; use `params` to forward data to the end session metadata of the final response.
+- Adapted from the official docs: the source's heading is "collect a credit card number with DTMF" and its prompt is `content="Using your keypad, please enter your 16-digit credit card number, then press the pound key when you are finished."`; the page asks for an 8-digit order number instead. Collecting a full card number through an agent puts card data in the conversation; whether CX Agent Studio redacts DTMF input is not stated in the official docs.
 - The last `end_session` example in the source writes `session_escalated=true` in lowercase while the argument table and the other examples use `True`; it is kept verbatim.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/system (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

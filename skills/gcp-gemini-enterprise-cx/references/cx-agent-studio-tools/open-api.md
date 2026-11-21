@@ -10,7 +10,7 @@ An agent can connect to an external API using an OpenAPI tool by providing the O
 
 ### Example schema
 
-Adapted (not in the official docs): replaced the fixed server `https://api.pet-service-example.com/v1` with the placeholder `https://YOUR_API_HOST/v1`, because the tool sends the session ID (`X-SESSION`) and owner header to that server.
+Adapted (not in the official docs): replaced the fixed server `https://api.pet-service-example.com/v1` with the placeholder `https://YOUR_API_HOST/v1`, because the tool sends the session ID (`X-SESSION`) and owner header to that server. The response code `200:` of `GET /pets/{petId}` became `'200':`, as the other operations write it: unquoted, YAML reads `200` as an integer key, and the OpenAPI 3.0.0 Responses Object says "This field MUST be enclosed in quotation marks (for example, “200”) for compatibility between JSON and YAML."
 
 ```yaml
 openapi: 3.0.0
@@ -32,7 +32,7 @@ paths:
           schema:
             type: integer
       responses:
-        200:
+        '200':
           description: OK
   /pets:
     get:
@@ -170,6 +170,8 @@ Custom headers are included in HTTP requests to the MCP server (tool list reques
 - The source's page text calls the token generator "Dialogflow CX" once in the service account section; the principal that needs `roles/iam.serviceAccountTokenCreator` is the Customer Engagement Suite service agent.
 - Try new tools against a disposable project first; OpenAPI tools can call create/update operations of the target API.
 - Adapted from the official docs: the source schema sets `servers: - url: 'https://api.pet-service-example.com/v1'`; it was replaced with `https://YOUR_API_HOST/v1`. Use your own API server there: the tool sends the `X-SESSION` header (filled from `$context.session_id`) and the optional `X-OWNER` header to it.
+- Corrected from the official docs: the source schema writes `200:` (unquoted) under `responses` of `GET /pets/{petId}`, which PyYAML 6.0.2 `safe_load` reads as the integer key `200`; the OpenAPI 3.0.0 Responses Object requires status codes in quotation marks, so the page writes `'200':` like the source's `'200'` and `'201'` keys on the other operations.
+- Source: https://spec.openapis.org/oas/v3.0.0.html (Responses Object, Patterned Fields; retrieved 2026-11-22)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - MCP limitation: CX Agent Studio only supports StreamableHttpTransport-based servers; SSE transport servers are not supported.
 - MCP servers: build your own with the official MCP SDKs or other reliable third-party SDKs such as FastMCP, then deploy it to a hosting service such as Cloud Run or Compute Engine. Alternatively use a prebuilt server such as a Google Cloud MCP server.

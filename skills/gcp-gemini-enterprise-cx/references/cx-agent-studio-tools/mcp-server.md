@@ -57,15 +57,29 @@ gcloud config set api_endpoint_overrides/modelarmor "https://modelarmor.LOCATION
 
 ### Model Armor: protect MCP tool calls and responses with a floor setting
 
+Adapted (not in the official docs): the source's command also passes `--enable-google-mcp-server-cloud-logging`; here it passes `--no-enable-google-mcp-server-cloud-logging` (GA `gcloud model-armor floorsettings update` help, gcloud 593.0.0: "Use --enable-google-mcp-server-cloud-logging to enable and --no-enable-google-mcp-server-cloud-logging to disable."), so this step turns on inspection and blocking only, and logging is a separate step below.
+
 ```bash
 gcloud model-armor floorsettings update \
 --full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
 --enable-floor-setting-enforcement=TRUE \
 --add-integrated-services=GOOGLE_MCP_SERVER \
 --google-mcp-server-enforcement-type=INSPECT_AND_BLOCK \
---enable-google-mcp-server-cloud-logging \
+--no-enable-google-mcp-server-cloud-logging \
 --malicious-uri-filter-settings-enforcement=ENABLED \
 --add-rai-settings-filters='[{"confidenceLevel": "MEDIUM_AND_ABOVE", "filterType": "DANGEROUS"}]'
+```
+
+### Model Armor: log MCP sanitization results (opt-in)
+
+Not in the official docs: turn on Cloud Logging only after you have reviewed what is stored and who can read it; with logging enabled, Model Armor logs the entire payload (see Notes).
+
+Adapted (not in the official docs): the `--enable-google-mcp-server-cloud-logging` flag of the source's command, run as its own update. In gcloud 593.0.0 (`surface/model_armor/floorsettings/update.py`), this flag adds only `google_mcp_server_floor_setting.enable_cloud_logging` to the update mask, so the other floor-setting fields are not changed.
+
+```bash
+gcloud model-armor floorsettings update \
+--full-uri='projects/PROJECT_ID/locations/global/floorSetting' \
+--enable-google-mcp-server-cloud-logging
 ```
 
 ### Model Armor: stop scanning MCP traffic
@@ -87,6 +101,7 @@ gcloud model-armor floorsettings update \
 - Example tools advertised by the server: `list_agents()`, `create_tool(name, python_code, ...)`, `update_instruction(agent_name, new_instruction)`, `run_evaluation(dataset)`. The full tool list is on the Customer Experience Agent Studio MCP reference page.
 - Limitations: large agent configurations may exceed the context window of some coding models when retrieving full agent definitions; fetch specific sub-components (for example one tool) and restart the agent session periodically. Direct mutation (API calls) is generally faster for small changes; for massive refactors use the Export, Local Edit, Import workflow.
 - The MCP server can change and delete CX Agent Studio resources (for example agents, tools and instructions) on behalf of the connected AI application. Use a dedicated identity, and try it in a disposable project first.
+- Adapted from the official docs: the source enables MCP inspection and Cloud Logging in one `gcloud model-armor floorsettings update` command (`--enable-google-mcp-server-cloud-logging`); the page enables inspection and blocking with `--no-enable-google-mcp-server-cloud-logging` and moves logging to a separate opt-in update with `--enable-google-mcp-server-cloud-logging`.
 - Model Armor: when Model Armor is enabled with logging enabled, it logs the entire payload, which might expose sensitive information in your logs. Model Armor is available in certain regions; using an MCP server in a jurisdiction Model Armor doesn't support can change routing and might break data residency compliance for in-use and in-transit data.
 - Don't enable the prompt injection and jailbreak filter unless your MCP traffic carries natural language data. If the agent and the MCP server are in different projects you can create floor settings in both projects; Model Armor is then invoked twice.
 - Floor settings and general Model Armor configuration can affect more than MCP: because Model Armor integrates with services like Vertex AI, any change to floor settings can affect traffic scanning and safety behaviors across all integrated services. Floor setting changes apply to the whole project.

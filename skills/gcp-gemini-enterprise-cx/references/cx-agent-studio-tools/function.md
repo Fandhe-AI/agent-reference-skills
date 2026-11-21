@@ -40,7 +40,9 @@ The fragment below is not a complete JSON document, so it is tagged `text`.
 
 ### Subsequent session run with the tool output
 
-The client application must populate these fields and put the same `id`, `tool`, and `display_name` values as in the previous message.
+The client application must populate these fields and put the same `id` and `tool` values as in the previous message.
+
+Adapted (not in the official docs): the source also lists `display_name` in the sentence above and sends `"displayName": "get_nearest_store"` in the request; the `ces` v1 Discovery document marks `ToolResponse.displayName` "Output only. Display name of the tool.", so the field is removed and the response is matched by `id` and `tool`.
 
 ```text
 "inputs": [
@@ -48,7 +50,6 @@ The client application must populate these fields and put the same `id`, `tool`,
     "toolResponses": {
       "toolResponses": [
         {
-          "displayName": "get_nearest_store",
           "id": "<execution id>",
           "tool": "<client function tool's resource name>",
           "response": {
@@ -67,6 +68,7 @@ The client application must populate these fields and put the same `id`, `tool`,
 - Configuration: **Name** is a unique identifier for the tool (for example: `open_settings`); **Description** is a brief description of the tool's purpose that agent models use to decide when to call the function; **Input/Output Schema** is defined in OpenAPI format and determines the structure of the data the agent sends and expects to receive.
 - Use cases: UI/UX actions (for example "Navigate to the support screen"), local device data only available within the app's context (for example "Get current battery level"), and private APIs only reachable from the client-side environment.
 - In the `ces` v1 Discovery document the request carries `toolResponses` under a session input and the response carries `toolCalls` under a session output; `ToolCall` and `ToolResponse` fields are `id`, `tool` (format `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`), `args` / `response`, and the output-only `displayName`. The source passes `display_name` in prose and `displayName` in JSON.
+- Adapted from the official docs: the source says to "put the same id, tool, and display_name values as in the previous message" and includes `"displayName": "get_nearest_store"` in the `toolResponses` request; `ToolResponse.displayName` is "Output only. Display name of the tool." in the `ces` v1 Discovery document, so the page sends only `id`, `tool` and `response`.
 - The `ToolResponse.response` description in Discovery: use the `output` key for the tool response and the `error` key for error details; if neither is specified the whole `response` is treated as the result.
 - The JSON in the source contains trailing commas (after `"turnCompleted": true` and the `response` object) and placeholder values, so it is not valid JSON as written and is kept verbatim as `text`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/function (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

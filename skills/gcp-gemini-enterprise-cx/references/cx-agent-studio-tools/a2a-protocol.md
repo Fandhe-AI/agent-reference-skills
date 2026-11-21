@@ -10,17 +10,7 @@ Preview (the tools overview lists A2A Protocol tools as Preview; pass-through mo
 
 ### Inbound authentication
 
-An external caller must pass a valid Google-issued OAuth 2.0 access token in the `Authorization` header. For testing, generate a temporary access token for your active account:
-
-```bash
-gcloud auth print-access-token
-```
-
-For programmatic clients use Application Default Credentials (ADC):
-
-```bash
-gcloud auth application-default print-access-token
-```
+An external caller must pass a valid Google-issued OAuth 2.0 access token in the `Authorization` header. For testing, the source generates a temporary access token for your active account with `gcloud auth print-access-token`; for programmatic clients it uses Application Default Credentials (ADC) with `gcloud auth application-default print-access-token`. Not in the official docs: both commands print a valid bearer token to the terminal, so do not run them on their own; read the token into a variable in a subshell and pass it in the header, as the curl test request below does.
 
 In production use a dedicated Google service account with the `roles/ces.client` (`Customer Engagement Suite Client`) role.
 
@@ -173,6 +163,7 @@ curl -q --fail-with-body -X POST \
 - Remote agents built with the ADK can return either a normalized Task wrapper object (with artifacts) or direct Message payloads.
 - A2A here is Google's CX Agent Studio feature; it is unrelated to Claude Code subagents, the Claude Agent SDK, or the OpenAI Agents SDK.
 - Third-party endpoints (such as ServiceNow or Salesforce): configure the tool as above, select the authentication method the endpoint requires (such as API key or OAuth), and store credentials with Secret Manager.
+- Adapted from the official docs: the source shows `gcloud auth print-access-token` and `gcloud auth application-default print-access-token` as standalone commands, which print a valid bearer token to stdout (and so to terminal scrollback or logs); the page names them in prose only, and the curl test request reads the token into `TOKEN` in a subshell and passes it with `-H @<(printf ...)`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1 (Discovery document `ces.v1`, revision 20261016)
