@@ -44,13 +44,20 @@ On the **Data stores** page, click **Create data store**, select BigQuery (searc
 - Federated query: select **Federated query (recommended)**; optionally, under **Advanced options**, enter the **Billing Project ID** for query execution (if empty, queries prompt the user for a billing project or rely on custom instructions); click **Continue**; on the **Actions** page select the BigQuery actions to enable (editable later).
 - Data ingestion: select **Data ingestion**; for structured data choose **BigQuery table with your own schema** (auto-detected during import) or **BigQuery table with metadata** (you must define a Google-specified schema during import), or an option under **Specialized Data Import**; under **Synchronization frequency** choose **One time** or **Periodic** (cannot be changed after the data store is created); select the table in the **BigQuery path** field; click **Continue**.
 
-On the **Configuration** page:
-
-- **Location of your data connector**: the region where the metadata of the data store is stored; cannot be changed after the data store is created.
-- **Data connector name**: cannot be changed after the data connector is created; entering a name generates a unique ID. **Tag (optional)**: a stable identifier for the connector across all versions.
-- **Sensitive data protection policy**: format `projects/{project}/locations/{location}/contentPolicies/{policy}`; can be edited later.
+On the **Configuration** page, configure your data store settings (see Configuration page fields under Options / Props).
 
 Click **Create**.
+
+## Options / Props
+
+### Configuration page fields
+
+| Name | Description |
+|---|---|
+| **Location of your data connector** | Choose a region for where to store the metadata of your data store. You cannot change the location after the data store is created. For important information about multi-regions, see Gemini Enterprise locations. |
+| **Your data connector name** | In the **Data connector name** field, enter a name for your data connector. You cannot change the name after the data connector is created. Entering a name generates a unique ID for your data connector. |
+| **Tag (optional)** | Optionally, in the **Tag (optional)** field, enter a tag for your data connector, which serves as a stable identifier for the connector across all versions. |
+| **Sensitive data protection policy** | Select a sensitive data protection policy for your data store. The format should follow: `projects/{project}/locations/{location}/contentPolicies/{policy}`. You can edit this setting later. |
 
 ## Notes
 
@@ -64,6 +71,7 @@ Click **Create**.
 - Snippet taken from https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
 - Not in the official docs: the two sentences on role scope in "Before you begin" (Job User at project level; Data Viewer / Data Editor also grantable on a dataset) quote the lowest-level resources from https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery (as recorded in the gcp-bigquery skill's IAM pages); the official connector page grants all roles at project level and does not discuss dataset-level grants.
+- Adapted from the official docs: the Configuration page fields are the source's step 6 bullets, moved into a table; the **Tag (optional)** sentence, which the source gives inside the data connector name bullet, has its own row, and the links in the location and policy rows are left out.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

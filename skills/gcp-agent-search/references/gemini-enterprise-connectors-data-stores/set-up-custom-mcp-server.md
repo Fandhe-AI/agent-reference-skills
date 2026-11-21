@@ -41,7 +41,7 @@ Engine Resource Name: projects/1234567890/locations/global/collections/default_c
 
 ### Skip user confirmation for read-only tools
 
-Configure annotations in your MCP tool definitions before they are imported as actions. The source's example, in Python:
+Configure annotations in your MCP tool definitions before they are imported as actions (see Tool annotations under Options / Props). The source's example, in Python:
 
 ```text
 @mcp.tool(annotations={
@@ -84,32 +84,18 @@ Create the data store from the app that uses it: "You can't link a standalone Cu
 4. Click **New data store**.
 5. On the **Select a data source** page, enter *Custom MCP Server* into the **Search sources** field. The **Custom MCP Server** card displays.
 6. Click **Add MCP server**. The **MCP Server Configuration** page displays.
-7. Optional: select **Route egress through Agent Gateway** and enter the **Engine resource name** (see the configuration fields below and the engines list command above).
+7. Optional: select **Route egress through Agent Gateway** and enter the **Engine resource name** (see Configuration fields under Options / Props and the engines list command above).
 8. In the **Authentication settings** section, select one of the following options, and with either one enter the **MCP Server URL**: "This is the endpoint where your MCP server is hosted. It must be an HTTPS URL. Gemini Enterprise only supports the `StreamableHTTP` transport. The URL often ends with `/mcp`. For example, `https://mcp.cymbal.com/mcp`." For Cloud Run: "If your server is hosted on Cloud Run, enter your default service URL ending in `.run.app`. Gemini Enterprise automatically sends a Google-signed ID token for IAM authentication." (see [Authentication headers sent to Cloud Run](#authentication-headers-sent-to-cloud-run); the ID token is not sent for a custom domain).
    - **OAuth 2.0**: enter the **MCP Server URL** and the other required fields (see OAuth 2.0 fields under Options / Props), click **Verify Auth**, and then click **Continue**.
    - **No authentication**: "Select this option if your MCP server doesn't require authentication." Enter the **MCP Server URL**, and then click **Continue**.
-9. Optional: In the **Advanced options** section, fill in **MCP Server Description**.
+9. Optional: In the **Advanced options** section, fill in **MCP Server Description** (see Configuration fields under Options / Props).
 10. Click **Continue**.
 11. In the **Configure your data connector** section, select the **Location of your data connector** from the **Multi-region** field list.
 12. In the **Your data connector name** field, enter a name for your data store.
-13. Optional: fill in **Tag** and **Sensitive data protection policy**.
+13. Optional: fill in **Tag** and **Sensitive data protection policy** (see Configuration fields under Options / Props).
 14. Click **Create**. Gemini Enterprise creates your data store and displays your data stores on the **Connected Data Stores** page.
 
 Then click your data store in the **Connected Data Stores** list and wait until its state changes from `Creating` to `Active`. "By default, no tools or actions from your custom MCP servers are enabled. You must enable the tools or actions." (the source).
-
-### Other configuration fields
-
-- **Route egress through Agent Gateway**: Optional. For private network hosting in a VPC network or static IP egress. Routes only tool calls to your MCP server; AI model processing and document search traffic doesn't pass through the gateway. Unselected means a direct connection over the public internet.
-- **Engine resource name**: `projects/PROJECT_NUMBER/locations/LOCATION/collections/default_collection/engines/APP_ID` (placeholders in the request placeholders table under Options / Props).
-- **MCP Server Description**: Optional. Describes what the MCP server does and how users can use it.
-- **Location of your data connector**: Multi-region list.
-- **Tag**: Optional. Identifies the connector across versions; immutable after creation.
-- **Sensitive data protection policy**: Optional. Format `projects/POLICY_PROJECT_ID/locations/POLICY_LOCATION/contentPolicies/POLICY_ID`; a Sensitive Data Protection content policy that inspects and blocks sensitive data retrieved through this data store.
-
-### Tool annotations
-
-- `readOnlyHint`: Operation is non-destructive and only reads data; tool execution bypasses user confirmation.
-- `destructiveHint`: Use explicitly if the tool modifies data; maintains the default confirmation behavior.
 
 ## Options / Props
 
@@ -122,7 +108,7 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 | `APP_ID` | The ID of your app. |
 | `ENDPOINT_HOST` | API host of the engines list call (replaces the source's `ENDPOINT_LOCATION-discoveryengine.googleapis.com`, where `ENDPOINT_LOCATION` is "the multi-region for your API request", `us`, `eu` or `global`): `discoveryengine.googleapis.com` for `global`, `us-discoveryengine.googleapis.com` for `us`, `eu-discoveryengine.googleapis.com` for `eu` (see the paragraph before the command). |
 | `PROJECT_ID` | The ID of the project billed for quota in the engines list call (`X-Goog-User-Project` header); the source defines it as "the ID of your project". |
-| `POLICY_PROJECT_ID`, `POLICY_LOCATION`, `POLICY_ID` | The project, location and ID of the Sensitive Data Protection content policy (see Notes). |
+| `POLICY_PROJECT_ID`, `POLICY_LOCATION`, `POLICY_ID` | The project, location and ID of the Sensitive Data Protection content policy (see **Sensitive data protection policy** under Configuration fields). |
 
 ### OAuth 2.0 fields
 
@@ -137,6 +123,25 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 | **Scopes** | Space-separated list, for example for Box `root_readwrite manage_managed_users manage_groups`; must be sufficient to sign in and use the enabled actions; a common scope is `offline_access`. |
 | **Enable PKCE Support** | Optional. Enables PKCE (RFC 7636). |
 | **Use HTTP Basic Authentication** | Optional. Selected by default. Sends the client ID and client secret in the HTTP `Authorization` header instead of the token request body. |
+
+### Configuration fields
+
+| Name | Description |
+|---|---|
+| **Route egress through Agent Gateway** | Optional: To route outbound traffic through Agent Gateway, select the **Route egress through Agent Gateway** checkbox. Select this option for either of the following scenarios: **Private network hosting**: You host your custom MCP server privately inside a VPC network. **Static IP egress**: You host your custom MCP server externally (such as on-premises or with a third-party provider) and require incoming requests to originate from reserved static IP addresses. Routing traffic through Agent Gateway into your VPC network lets you egress traffic through a gateway with fixed IP addresses, so you can configure IP-based firewall allowlists on your external server. Note: This setting only routes tool calls sent to your custom MCP server through Agent Gateway. Other traffic, such as AI model processing and document search, doesn't pass through the gateway. If you leave this checkbox unselected, Gemini Enterprise connects to your MCP server directly over the public internet. |
+| **Engine resource name** | In the **Engine resource name** field, enter the resource name of the engine that egress traffic routes to in the following format: `projects/PROJECT_NUMBER/locations/LOCATION/collections/default_collection/engines/APP_ID` (placeholders under Request placeholders). |
+| **MCP Server Description** | Optional: In the **Advanced options** section, in the **MCP Server Description** field, describe what the MCP server does and how users can use it. |
+| **Location of your data connector** | In the **Configure your data connector** section, select the **Location of your data connector** from the **Multi-region** field list. |
+| **Your data connector name** | In the **Your data connector name** field, enter a name for your data store. |
+| **Tag** | Optional: In the **Tag** field, enter a tag to uniquely identify this data connector across versions. This tag is immutable after you create it. |
+| **Sensitive data protection policy** | Optional: In the **Sensitive data protection policy** field, enter the resource path of a Sensitive Data Protection content policy to inspect and block sensitive data that Gemini Enterprise retrieves through this data store. Use the following format: `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID`. On this page the format is written `projects/POLICY_PROJECT_ID/locations/POLICY_LOCATION/contentPolicies/POLICY_ID` (see Request placeholders), so that they are not mixed up with `PROJECT_ID` of the engines list call and `LOCATION` of the app. |
+
+### Tool annotations
+
+| Name | Description |
+|---|---|
+| `readOnlyHint` | Add this annotation to your tool definition if the operation is non-destructive and only reads data. The tool execution bypasses user confirmation. |
+| `destructiveHint` | Explicitly use this annotation if the tool modifies data. This maintains the default confirmation behavior. |
 
 ## Notes
 
@@ -157,6 +162,7 @@ Then click your data store in the **Connected Data Stores** list and wait until 
 - Adapted from the official docs: the source lists the engines with `curl -s ... | jq -r '.engines[]? | ...'`. On an HTTP error such as 403, `.engines[]?` yields nothing for the error body and `-s` hides curl's message, so nothing is printed. The command here formats the list only on success and otherwise prints the API error body to standard error and exits non-zero.
 - Adapted from the official docs: the console procedure keeps the source's steps 1-6, 10-12 and 15 as written (with the step-15 note) and shortens steps 7-9, 13 and 14 to the field names (step 8 states the **MCP Server URL** once for both authentication options, which the source gives in the OAuth 2.0 field table and as the first sub-step of **No authentication**, and adds the link to the Cloud Run header section of this page), whose details are in this page's configuration and OAuth 2.0 field lists; the source numbers the last step 15 because it lists Tag and the content policy as two steps (13 and 14).
 - Not in the official docs: the source lists the OAuth client registration (redirect URL, scopes, `client_id` and `client_secret`) among the prerequisites without a condition; its steps use these values only for the **OAuth 2.0** option ("Select this option to add authentication."), while **No authentication** asks only for the **MCP Server URL**, so the prerequisite is marked as OAuth 2.0 only.
+- Adapted from the official docs: the Configuration fields table gives the source's descriptions of the console steps 7, 9 and 11-14 (with the note of step 7, its two scenario bullets and its engine-name format block joined into the cells, and without the links), and the Tool annotations table its two annotation bullets; the `POLICY_*` names in the policy format are this page's, the source writes `projects/PROJECT_ID/locations/LOCATION/contentPolicies/POLICY_ID`.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/custom-mcp-server/set-up-custom-mcp-server (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
