@@ -16,7 +16,7 @@ Adapted (not in the official docs): added `"openinference-instrumentation>=0.1.8
 pip install openinference-instrumentation-langchain==0.1.34 "openinference-instrumentation>=0.1.82" opentelemetry-exporter-gcp-trace
 ```
 
-The class below also imports `langchain_google_vertexai` and `langgraph.prebuilt`: install `langchain-google-vertexai` and `langgraph` as well (PyPI distribution names; see Notes). List the same packages in the deployment `requirements` (see deploy-an-agent-configuration.md in the agent-runtime-deploy-manage category) so that `set_up` can import them in Agent Runtime.
+The class below also imports `langchain_google_vertexai` and `langgraph.prebuilt`: install `langchain-google-vertexai` and `langgraph` as well (PyPI distribution names; see Notes). List them and the tracing packages installed above (with the same version specifiers) in the deployment `requirements` (see deploy-an-agent-configuration.md in the agent-runtime-deploy-manage category) so that `set_up` can import them in Agent Runtime.
 
 The exporter writes spans to the project `self.project` as the principal that `google.auth.default()` returns when the agent runs (the identity the agent is deployed with: agent identity, the default service agent or a custom service account; see setup.md). That principal needs Cloud Trace Agent (`roles/cloudtrace.agent`) on `self.project` (not in the official docs); otherwise authentication succeeds but the span export fails. The example (as the source writes it) also sets `self.project` as the quota project with `credentials.with_quota_project(self.project)`, so the principal also needs `serviceusage.services.use` there (Service Usage Consumer, `roles/serviceusage.serviceUsageConsumer`), unless it created that project.
 
@@ -99,7 +99,7 @@ pip install opentelemetry-instrumentation-langchain==0.38.10
 pip install google-cloud-secret-manager
 ```
 
-The class below also imports `langchain_anthropic` and `langgraph.prebuilt`: install `langchain-anthropic` and `langgraph` as well. List the same packages in the deployment `requirements` (see deploy-an-agent-configuration.md in the agent-runtime-deploy-manage category) so that `set_up` can import them in Agent Runtime.
+The class below also imports `langchain_anthropic` and `langgraph.prebuilt`: install `langchain-anthropic` and `langgraph` as well. List them and `google-cloud-secret-manager` (installed above) in the deployment `requirements` (see deploy-an-agent-configuration.md in the agent-runtime-deploy-manage category) so that `set_up` can import them in Agent Runtime.
 
 Adapted (not in the official docs): removed `self.secret_id = secret_id` because `secret_id` is not a parameter of `__init__` (it raises `NameError`) and the secret name is written out in `set_up`. Moved the key from `model_kwargs={"api_key": ...}` to the `api_key=` constructor argument, because langchain-anthropic 1.7.12 reads the client key from the `anthropic_api_key` field (alias `api_key`) and sends `model_kwargs` as request parameters. Also, `query` returns `dumpd(...)` of the LangGraph state, as in create-a-custom-agent.md, because the state holds LangChain message objects that are not JSON-serializable.
 

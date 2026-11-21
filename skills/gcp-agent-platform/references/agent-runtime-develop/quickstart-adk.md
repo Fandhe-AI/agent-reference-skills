@@ -98,14 +98,17 @@ async for event in app.async_stream_query(
 
 ### Deploy
 
-Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. These examples set only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment ([Create a staging bucket](setup.md#create-a-staging-bucket)).
+Before you deploy, make sure the Agent Platform API (`aiplatform.googleapis.com`) is enabled in the project (see the local test step), which needs the `serviceusage.services.enable` permission (Notes), and create the Cloud Storage bucket `gs://BUCKET_NAME` that you pass as `staging_bucket` (steps in [Create a staging bucket](setup.md#create-a-staging-bucket)). The source's Before you begin section shows only the note on the enable permission, not a command; with gcloud, the command shown on other pages of the source is `gcloud services enable aiplatform.googleapis.com`; run it as `gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID` (not in the official docs), so the API is enabled in the `PROJECT_ID` that the SDK client uses. The example sets a unique `gcs_dir_name` per run (`GCS_DIR_NAME`, printed after the deploy), so each run writes its artifacts to `gs://BUCKET_NAME/GCS_DIR_NAME/` instead of the SDK's default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0), where a later deployment to the same bucket would overwrite them ([Create a staging bucket](setup.md#create-a-staging-bucket)).
 
-Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime.
+Adapted (not in the official docs): `"STAGING_BUCKET"` is written as `"gs://BUCKET_NAME"` (the bucket from [Create a staging bucket](setup.md#create-a-staging-bucket)), because google-cloud-aiplatform 2.10.0 rejects a value without the prefix (Notes). Also, `requirements` pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. Also added `"gcs_dir_name": GCS_DIR_NAME`, a unique folder per run, and `print(GCS_DIR_NAME)` for the clean-up step.
 
 ```python
+import uuid
 from importlib.metadata import version
 
 from vertexai import types
+
+GCS_DIR_NAME = f"agent-quickstart-{uuid.uuid4().hex[:8]}"
 
 remote_agent = client.agent_engines.create(
     agent=app,
@@ -116,9 +119,11 @@ remote_agent = client.agent_engines.create(
             f"cloudpickle=={version('cloudpickle')}",
         ],
         "staging_bucket": "gs://BUCKET_NAME",
+        "gcs_dir_name": GCS_DIR_NAME,
         "identity_type": types.IdentityType.AGENT_IDENTITY,
     }
 )
+print(GCS_DIR_NAME)
 ```
 
 ### Use the deployed agent
@@ -141,7 +146,7 @@ This deletes the Agent Runtime instance created by the quickstart. `force=True` 
 remote_agent.delete(force=True)
 ```
 
-`delete` does not remove the staging bucket or the uploaded artifacts. `GCS_DIR_NAME` is `agent_engine` when `gcs_dir_name` is not set, as here; in a shared bucket, delete that folder only if no other deployment writes to it. Shared bucket: delete only this deployment's folder.
+`delete` does not remove the staging bucket or the uploaded artifacts. Shared bucket: delete only this deployment's folder, where `GCS_DIR_NAME` is the value printed by the deploy step.
 
 Adapted (not in the official docs): the source has no command to delete the staging artifacts.
 
@@ -181,6 +186,7 @@ gcloud storage rm --recursive gs://BUCKET_NAME
 - Corrected from the official docs: the client was `vertexai.Client(project="PROJECT_ID", location="LOCATION")` without `http_options`; `vertexai.Client` takes `http_options` in google-cloud-aiplatform 2.10.0 (`vertexai/_genai/client.py`).
 - Local `AdkApp` settings (google-cloud-aiplatform 2.10.0): `AdkApp.__init__` (`vertexai/agent_engines/templates/adk.py`) stores `initializer.global_config.project` and `.location`. Without `vertexai.init(project=..., location=...)`, `initializer.py` resolves the project from `GOOGLE_CLOUD_PROJECT` / `CLOUD_ML_PROJECT_ID` or `google.auth.default()` and the location from `GOOGLE_CLOUD_REGION` / `CLOUD_ML_REGION`, else `us-central1`; it does not read `GOOGLE_CLOUD_LOCATION`. `set_up` then sets `GOOGLE_CLOUD_PROJECT` to the stored project, sets `GOOGLE_CLOUD_LOCATION` to the stored location only if it is not set yet, and sets `GOOGLE_GENAI_USE_VERTEXAI` and `GOOGLE_GENAI_USE_ENTERPRISE` to `"1"`, so model calls go to Agent Platform. google-genai 3.6.1 reads those four variables (`_api_client.py`). `vertexai.init` is `google.cloud.aiplatform.init` (keyword arguments `project`, `location`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/quickstart-adk (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the deploy `config` had no `gcs_dir_name`; it now sets a unique `GCS_DIR_NAME` per run. `AgentEngineConfig.gcs_dir_name` is "The GCS bucket directory under `staging_bucket` to use for staging the artifacts needed." (google-cloud-aiplatform 2.10.0 `vertexai/_genai/types/common.py`), and `create` passes `config.gcs_dir_name` to the staging step (`vertexai/_genai/agent_engines.py`).
 - Adapted from the official docs: `requirements` was `["google-cloud-aiplatform[agent_engines,adk]"]` without versions; it now pins `google-cloud-aiplatform`, `google-adk` and `cloudpickle` to the local versions. The SDK accepts a list of strings (`requirements`: "an ordered list of strings corresponding to each line of the requirements file", `google-cloud-aiplatform` 2.10.0 `vertexai/_genai/types/common.py`), and the deploy configuration page says "Pin your package versions for reproducible builds."
 - Adapted from the official docs: the `AdkApp` example started at `from google.adk.agents import Agent` and did not call `vertexai.init`.
 - Adapted from the official docs: the source writes `"staging_bucket": "STAGING_BUCKET"` (defined as "Cloud Storage bucket prefixed by `gs://`"). In google-cloud-aiplatform 2.10.0, `client.agent_engines.create` calls `_validate_staging_bucket_or_raise` (`vertexai/_genai/_agent_engines_utils.py`), which raises `ValueError` unless the value starts with `gs://`.
