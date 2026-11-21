@@ -144,13 +144,15 @@ async for event in remote_agent.async_stream_query(
 
 This deletes the Agent Runtime instance created by the quickstart. `force=True` also deletes its child resources (sessions and memories), such as the session the query above created; without it the call fails with `FAILED_PRECONDITION` while any remain (google-cloud-aiplatform 2.10.0, `vertexai/_genai/types/common.py`). This runtime was created by this quickstart, so `force=True` deletes only its own sessions and memories; do not use `force=True` on a runtime that others use. This cannot be undone.
 
-Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, prints the operation's `name`, and requests that operation from `LOCATION`-aiplatform.googleapis.com (the `LOCATION` set for this quickstart) until it is done, as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage, stopping if it has `error`, or with the operation name if it is not done after 10 minutes (`deadline`), so that step 2 does not run and the staged files are kept; check that operation later as in that section. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
+Adapted (not in the official docs): the source calls `remote_agent.delete(force=True)`, which returns `None` without waiting for the delete operation. The clean-up runs in the same Python session as the deploy step, in two steps. Step 1 reads the bucket and folder of this deployment's staged pickle from `remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri` into `STAGING_BUCKET` and `STAGING_PREFIX`, stops if the folder is not `GCS_DIR_NAME`, deletes the runtime with `client.agent_engines.delete`, which returns the operation, prints the operation's `name`, and requests that operation from `LOCATION`-aiplatform.googleapis.com (the `LOCATION` set for this quickstart) until it is done, as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage, stopping if it has `error`, or with the operation name if it is not done after 10 minutes (`deadline`), so that step 2 does not run and the staged files are kept; check that operation later as in that section. Only when the operation is done without `error` does it set `runtime_deleted = True`, which step 2 checks. `delete` does not remove the staging bucket or the uploaded artifacts (Notes).
 
 ```python
 import time
 
 import google.auth
 from google.auth.transport.requests import AuthorizedSession
+
+runtime_deleted = False
 
 # This deployment's staged pickle: gs://BUCKET_NAME/GCS_DIR_NAME/agent_engine.pkl
 pickle_uri = remote_agent.api_resource.spec.package_spec.pickle_object_gcs_uri
@@ -177,14 +179,18 @@ while True:
     time.sleep(10)
 if "error" in op:
     raise RuntimeError(f"The delete operation failed, staged files kept: {op['error']}")
+runtime_deleted = True
 ```
 
-Step 2 runs only after step 1 finished without an exception. It deletes the objects under `STAGING_PREFIX` in `STAGING_BUCKET`, the values step 1 keeps in memory, and does not use the runtime, so if it stops partway (for example, a missing permission or a transient error), run step 2 again in the same session; do not run step 1 again, because the runtime is already deleted. Each run lists only the objects that are left, so the objects of other deployments in a shared bucket, which are not under this folder, are not touched.
+Step 2 runs only after step 1 finished without an exception: step 1 sets `runtime_deleted = True` only after the delete operation is done without `error`, and step 2 stops before deleting anything if it is not set. It deletes the objects under `STAGING_PREFIX` in `STAGING_BUCKET`, the values step 1 keeps in memory, and does not use the runtime, so if it stops partway (for example, a missing permission or a transient error), run step 2 again in the same session; do not run step 1 again, because the runtime is already deleted. Each run lists only the objects that are left, so the objects of other deployments in a shared bucket, which are not under this folder, are not touched.
 
-Adapted (not in the official docs): deletes the staged files of this deployment with google-cloud-storage, after step 1 (Notes).
+Adapted (not in the official docs): deletes the staged files of this deployment with google-cloud-storage, only if step 1 set `runtime_deleted` (Notes).
 
 ```python
 from google.cloud import storage
+
+if not globals().get("runtime_deleted"):
+    raise RuntimeError("Step 1 did not confirm the runtime deletion; staged files kept")
 
 storage_client = storage.Client(project="PROJECT_ID")
 for blob in storage_client.list_blobs(STAGING_BUCKET, prefix=STAGING_PREFIX):

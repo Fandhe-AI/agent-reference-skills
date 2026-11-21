@@ -10,7 +10,7 @@ Deploy to Agent Runtime from a `Dockerfile` in your source files, or from a cont
 
 ### Dockerfile (Python example)
 
-Adapted (not in the official docs): `COPY . .` became `COPY agent.py main.py ./`, the runtime files of the example file structure below, so a local build does not copy other files in the build context (such as `.env` or local credentials) into the image. The comment before `CMD` reads `# Start the custom FastAPI server (main:app) on 0.0.0.0:8080:` instead of the source's `# Start an ADK API server or custom FastAPI server on 0.0.0.0:8080:`, because this `CMD` starts only the custom FastAPI app; the ADK API server is described after the example.
+Adapted (not in the official docs): `COPY . .` became `COPY agent.py main.py ./`, the runtime files of the example file structure below, so a local build does not copy other files in the build context (such as `.env` or local credentials) into the image.
 
 ```docker
 FROM python:3.13-slim
@@ -23,7 +23,7 @@ COPY agent.py main.py ./
 
 EXPOSE 8080
 
-# Start the custom FastAPI server (main:app) on 0.0.0.0:8080:
+# Start an ADK API server or custom FastAPI server on 0.0.0.0:8080:
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]
 ```
 
@@ -188,7 +188,7 @@ The response is a long-running operation; the agent is deployed only when that o
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 
-- Adapted from the official docs: the Dockerfile comment `# Start an ADK API server or custom FastAPI server on 0.0.0.0:8080:` is replaced with `# Start the custom FastAPI server (main:app) on 0.0.0.0:8080:`, because the `CMD` after it, `uvicorn main:app`, starts the runtime-contract.md server, which does not serve the ADK API server routes (`/run`, `/run_sse`, `/apps/{app_name}/users/{user_id}/sessions`).
+- The Dockerfile comment `# Start an ADK API server or custom FastAPI server on 0.0.0.0:8080:` is kept as the source writes it, but the `CMD` after it, `uvicorn main:app`, starts only the custom FastAPI server of runtime-contract.md, which does not serve the ADK API server routes (`/run`, `/run_sse`, `/apps/{app_name}/users/{user_id}/sessions`); the ADK API server is described in the paragraph after the Dockerfile.
 ## Related
 
 - [deploy-an-agent.md](./deploy-an-agent.md)
