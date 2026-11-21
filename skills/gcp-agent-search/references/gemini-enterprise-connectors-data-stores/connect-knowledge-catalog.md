@@ -26,7 +26,7 @@ terms: "Cold Weather Products; category IN ('Sweaters', 'Coats & Jackets')"
 
 Step 4, query execution: the agent formulates and executes a read-only SQL query through the federated BigQuery connector.
 
-Adapted (not in the official docs): `COUNT(DISTINCT order_id)` replaces the source's `COUNT(order_id)`, so that an order with several rows in `my-project.ecomm.orders` (for example one per product) is counted once. `ORDER_DATE_COLUMN` is a placeholder for the order-date column (a `DATE`) of your table; the source query has no date filter, so it counted orders of all periods. The two conditions keep orders from the first day of the current month up to, not including, the first day of the next month (`DATE_TRUNC`, `DATE_ADD` in the GoogleSQL date functions).
+Adapted (not in the official docs): `COUNT(DISTINCT order_id)` replaces the source's `COUNT(order_id)`, so that an order with several rows in `my-project.ecomm.orders` (for example one per product) is counted once: the query counts orders that contain a product in these categories, not units sold. `ORDER_DATE_COLUMN` is a placeholder for the order-date column (a `DATE`) of your table; the source query has no date filter, so it counted orders of all periods. The two conditions keep orders from the first day of the current month up to, not including, the first day of the next month (`DATE_TRUNC`, `DATE_ADD` in the GoogleSQL date functions).
 
 ```sql
 -- Execute BigQuery read-only SQL
@@ -61,6 +61,7 @@ In the console Gemini Enterprise page, click the app, click **Configurations**, 
 - The source also shows a diagram and Console steps.
 - Corrected from the official docs: the question asks for "this month", but the source query has no date filter; the source names no date column of `my-project.ecomm.orders`, so the filter uses the placeholder `ORDER_DATE_COLUMN` with a lower bound `DATE_TRUNC(CURRENT_DATE(), MONTH)` and an exclusive upper bound `DATE_ADD(..., INTERVAL 1 MONTH)`.
 - Corrected from the official docs: the source's query is ``SELECT COUNT(order_id) FROM `my-project.ecomm.orders` WHERE product_id IN ( SELECT id FROM `my-project.ecomm.products` WHERE category IN ('Sweaters', 'Coats & Jackets') );``. `COUNT(order_id)` counts the non-NULL `order_id` values of the matching rows, which equals the number of orders only if each order has one row; since the table has a `product_id` per row, the example uses `COUNT(DISTINCT order_id)`.
+- Not in the official docs: the example question is the source's ("How many sales did we have this month for all cold weather products?"); the query answers it as the number of orders that contain at least one product in these categories, so an order with several such products or several units counts once. Counting units or revenue needs a different query on columns that the source does not show.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/connectors/connect-knowledge-catalog (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
