@@ -13,7 +13,7 @@ source: https://docs.cloud.google.com/functions/docs/release-notes
 | Managed Service for Apache Spark | Dataproc | `gcp-data-pipelines` | 2026-04-22 | https://docs.cloud.google.com/dataproc/docs/release-notes |
 | Managed Service for Apache Airflow | Cloud Composer | `gcp-data-pipelines` | 2026-04-15 | https://docs.cloud.google.com/composer/docs/release-notes |
 | Fraud Defense (reCAPTCHA remains a part) | reCAPTCHA Enterprise | `gcp-ai-apis` | 2026-04-22 | https://docs.cloud.google.com/recaptcha/docs/release-notes |
-| Agent Search | Vertex AI Search | `gcp-agent-platform` | 2026-04-22 | https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes |
+| Agent Search | Vertex AI Search | `gcp-agent-search` | 2026-04-22 | https://docs.cloud.google.com/generative-ai-app-builder/docs/release-notes |
 | Google Cloud Lakehouse | BigLake | `gcp-bigquery` | 2026-04-22 | https://docs.cloud.google.com/bigquery/docs/release-notes |
 | Data Studio | Looker Studio | 対象外 | 2026-04-22 | https://docs.cloud.google.com/bigquery/docs/release-notes |
 | Gemini for Google Cloud | Duet AI in Google Cloud | `gcp-agent-platform` | 2024-03-26 | https://docs.cloud.google.com/gemini/docs/release-notes |
