@@ -12,7 +12,7 @@ The Python examples on this page use the `agentplatform` package from `google-cl
 
 ### Create an Agent Runtime instance without deploying agent code
 
-Requires the `v1beta1` API version. Add agent code later with `client.runtimes.update(...)`.
+Requires the `v1beta1` API version. Add agent code later with `client.runtimes.update(...)`. Not in the official docs: that update call must pass `name`, `agent`, `config.staging_bucket` and a unique `gcs_dir_name`, because the SDK requires a staging bucket whenever a call sends an agent object; without it, google-cloud-agentplatform 2.10.0 raises `ValueError` with "Please provide a `staging_bucket` in `client.runtimes.create(...)`." (`_validate_staging_bucket_or_raise` in `_runtimes_utils.py`, which `_set_package_spec` calls for both `create` and `update`). See manage-deployed-agents.md in agent-runtime-deploy-manage.
 
 ```python
 import agentplatform
@@ -183,7 +183,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 | Role | Purpose |
 |---|---|
 | `roles/serviceusage.serviceUsageConsumer` | Grant the agent permission to use the project's quota and the Agent Platform SDK. |
-| `roles/browser` | Grant access to basic Google Cloud functionalities. |
+| `roles/browser` | Read access to browse the resource hierarchy of the project (the project, its folders and organization) and the project's allow policy, without permission to view resources in the project. Grant it only to agents that need to browse those resources (Notes). |
 | `roles/secretmanager.secretAccessor` | Grant it on each secret, not on the project (`gcloud secrets add-iam-policy-binding SECRET --project=SECRET_PROJECT_ID --member=PRINCIPAL --role=roles/secretmanager.secretAccessor`, where `SECRET_PROJECT_ID` is the project that holds the secret), and only to the principal that fetches that secret: for a secret injected as an environment variable, only the Agent Platform Service Agent (`service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com`), which fetches it during deployment; such a secret must be in the same project as the agent. For a secret that the agent's code reads at runtime, only the agent identity (Notes). |
 
 ### Roles for A2A delegation (grant to the parent agent's identity, not to your user account)
@@ -227,6 +227,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Secrets: the source writes "Grant the agent access to secrets in Secret Manager. If you reference secrets as environment variables, you must also grant `roles/secretmanager.secretAccessor` to the Agent Platform Service Agent (`service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com`) so it can retrieve the secret values during deployment." The table grants each secret only to the principal that fetches it, following deploy-an-agent-configuration.md in agent-runtime-deploy-manage, where the service agent fetches the secrets referenced as environment variables during deployment and the agent identity is used at runtime (not in the official docs). The deploy page says "You can only reference secrets (and their versions) that are managed in the same project as the deployed agent" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent).
 - Corrected from the official docs: the source gives `ROLE_NAME` as "for example, `roles/vision.user`". No such predefined role was found: the IAM roles and permissions reference has no page for Cloud Vision (https://docs.cloud.google.com/iam/docs/roles-permissions/vision returns 404; the only vision-related service in the roles index is Vision AI, `roles/visionai.*`), so the example uses `roles/serviceusage.serviceUsageConsumer`, which this page already names.
 - Token binding: the source says the CAA policy enforces mTLS binding "to ensure that the agent's credentials in the form of certificate-bound tokens can only be used from their intended, trusted runtime environment (for example, a Cloud Run container). This security baseline makes stolen credentials un-replayable, protecting against Credential Theft and Account Takeover (ATO)." The intro states the condition under which that holds instead.
+- `roles/browser`: the source's purpose for it is "Grant access to basic Google Cloud functionalities." The IAM roles page describes Browser (`roles/browser`) as "Read access to browse the hierarchy for a project, including the folder, organization, and allow policy. This role doesn't include permission to view resources in the project.", with `resourcemanager.folders.get`, `resourcemanager.folders.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.list` (https://docs.cloud.google.com/iam/docs/roles-permissions/browser); the table uses that description.
 ## Related
 
 - [agent-identity-overview.md](./agent-identity-overview.md)
