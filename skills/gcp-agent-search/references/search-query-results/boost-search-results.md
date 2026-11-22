@@ -206,6 +206,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 - Corrected from the official docs: the source says "the duration between January 1, 2024 and March 1, 2024 can be expressed as `59D`"; 2024 is a leap year, so the duration is 31 + 29 = 60 days, and the page writes `60D`.
 - Corrected from the official docs: the source's result table gives 0.25 for a star rating "less than or equal to 3.5", while its boost spec applies only to `star_rating >= 3.0`; the row says 3.0 or higher and less than or equal to 3.5.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/boost-search-results (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 
 ## Related
 
