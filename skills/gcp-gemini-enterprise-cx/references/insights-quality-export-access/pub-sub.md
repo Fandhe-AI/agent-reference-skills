@@ -10,7 +10,7 @@ Enabling Pub/Sub notifications sends a notification each time a CX Insights even
 
 ### Prerequisite
 
-Create a Pub/Sub topic and a pull subscription. Not in the official docs: the REST example below uses two topic IDs, `TOPIC_ID_1` and `TOPIC_ID_2`, so create a topic and a pull subscription for each topic ID that you use, or put the same topic ID in both places. The official docs do not say which principal publishes the notifications, so this page gives no publish grant (see Notes). The `create-conversation` and `update-conversation` message data is the Conversation itself (see the table below), so before enabling either, check each topic's existing subscriptions and IAM and limit subscribers to approved recipients.
+Create a Pub/Sub topic and a pull subscription. Not in the official docs: the REST example below uses two topic IDs, `TOPIC_ID_1` and `TOPIC_ID_2`, so create a topic and a pull subscription for each topic ID that you use, or put the same topic ID in both places. The official docs do not say which principal publishes the notifications, so this page gives no publish grant (see Notes). The `create-conversation` and `update-conversation` message data is the Conversation itself, and `create-analysis` delivers an operation whose response is an analysis (see the table below), so before enabling any of them, including both topics that the examples set (`TOPIC_ID_1` for `create-conversation`, `TOPIC_ID_2` for `create-analysis`), check each topic's existing subscriptions and IAM and limit subscribers to approved recipients.
 
 ### Enable notifications for specific events (REST)
 
