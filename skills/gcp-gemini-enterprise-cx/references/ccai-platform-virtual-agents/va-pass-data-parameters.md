@@ -109,7 +109,9 @@ Secured data (signed using JWT):
 }
 ```
 
-Second part of the same source block, shown directly after the request body. Its `exp` (`1734567890`) and `iat` (`1734560000`) are fixed example values from late 2024, so a payload signed with them is already expired. When signing, your server sets `iat` to the current Unix time and a short `exp` itself, never values taken from the client. The official docs do not say how to set them for custom data; the CCAI Platform SDK authentication docs set them on the server at signing time: the SDK end user authentication example uses `payload["iat"] = Time.now.to_i` and `payload["exp"] = Time.now.to_i + 10.minutes # Valid for 10 minutes`, and the web SDK v3 Express example uses `'iat': now` and `'exp': now + 3600`.
+Second part of the same source block, shown directly after the request body. When signing, your server sets `iat` to the current Unix time and a short `exp` itself, never values taken from the client. The official docs do not say how to set them for custom data; the CCAI Platform SDK authentication docs set them on the server at signing time: the SDK end user authentication example uses `payload["iat"] = Time.now.to_i` and `payload["exp"] = Time.now.to_i + 10.minutes # Valid for 10 minutes`, and the web SDK v3 Express example uses `'iat': now` and `'exp': now + 3600`.
+
+Adapted (not in the official docs): the source's fixed `exp` and `iat` values are replaced with the placeholders `"EXP_UNIX_SECONDS"` and `"IAT_UNIX_SECONDS"`, in quotes like the page's other placeholders so the JSON stays valid; your server replaces each quoted placeholder, quotes included, with a number when it signs (`iat` the current Unix time, `exp` a short lifetime after it).
 
 ```json
 {
@@ -130,8 +132,8 @@ Second part of the same source block, shown directly after the request body. Its
       "value": "dummy2"
     }
   },
-  "exp": 1734567890,
-  "iat": 1734560000
+  "exp": "EXP_UNIX_SECONDS",
+  "iat": "IAT_UNIX_SECONDS"
 }
 ```
 
@@ -174,6 +176,7 @@ Adapted (not in the official docs): removed the `reserved_verified_customer`, `r
 - Data parameters that contain metadata can only be passed to virtual agents, not to outbound SIP headers.
 - The web SDK block is tagged `text` because it contains a `[...]` elision.
 - The signed-data request body and the claims object are two consecutive parts of one source block; the source does not label them further.
+- Adapted from the official docs: the source's signed claims example ends with `"exp": 1734567890,` and `"iat": 1734560000`, fixed example values from late 2024, so a payload signed with them is already expired; the page uses the placeholders `"EXP_UNIX_SECONDS"` and `"IAT_UNIX_SECONDS"` instead.
 - Corrected from the official docs: the source's unsigned example (`"signed": false`) starts its `data` object with `"reserved_verified_customer": { "value": true },`, `"reserved_bad_actor": { "value": false },` and `"reserved_repeat_customer": { "value": true },`, the same reserved keys as the signed example. Unsigned data is sent with only the Apps API key, and the custom data is merged with the chat's existing data and passed to the virtual agent, so unsigned values for these keys would be claims from the caller under the same keys as server-signed states. The page removes the three entries and keeps `field1` and `field2`; the source does not say which keys must be signed.
 - The signed example's `exp` / `iat` values are kept as the source writes them; they are example values, explained before the block.
 - Not in the official docs: the caller ID taken from a SIP header is only as trustworthy as the party that sets the header. Limit **Use SIP header data for Caller ID** to a header that a trusted carrier or SBC verifies and sets, and use separately verified information for identity verification and authorization.
