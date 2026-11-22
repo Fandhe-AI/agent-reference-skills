@@ -80,7 +80,7 @@ client = genai.Client(
 )
 ```
 
-REST (`PROJECT_ID`, `MODEL_ID` from the supported list; set the shell variable `PROMPT_TEXT` to your prompt first, for example with `IFS= read -r PROMPT_TEXT`; needs `jq`):
+REST (placeholders, `PROMPT_TEXT` and `jq` as in the REST example above):
 
 Adapted (not in the official docs): the URL is the `global` one (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`); for `us` or `eu` replace both the host, with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and the path location, with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, an empty `PROMPT_TEXT` stops the command before the token fetch, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 

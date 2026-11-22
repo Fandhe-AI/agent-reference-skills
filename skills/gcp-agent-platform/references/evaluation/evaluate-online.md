@@ -25,7 +25,7 @@ export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT='EVENT_ONLY'
 
 Recommended for images or large documents instead of embedding them in trace spans:
 
-Set these in the environment of the agent's process or its deployment (not in the official docs).
+Set these as above (not in the official docs).
 
 Adapted (not in the official docs): each assignment is prefixed with `export`, so an agent started from this shell receives it (Notes).
 
