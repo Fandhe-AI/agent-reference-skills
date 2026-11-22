@@ -48,7 +48,7 @@ curl -q --fail-with-body -X GET \
 "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules/ANALYSIS_RULE_ID" )
 ```
 
-List all rules with `ListAnalysisRules`:
+List rules with `ListAnalysisRules` (the source: "List all of your rules with `ListAnalysisRules`."). Not in the official docs: this request returns the first page only. If the response has `nextPageToken`, repeat the request with the query parameter `pageToken` set to that value (for example add `-G --data-urlencode "pageToken=NEXT_PAGE_TOKEN"`) until the response has no `nextPageToken`; the `contactcenterinsights.v1` Discovery document says of `nextPageToken`: "If this field is omitted, there are no subsequent pages."
 
 Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
