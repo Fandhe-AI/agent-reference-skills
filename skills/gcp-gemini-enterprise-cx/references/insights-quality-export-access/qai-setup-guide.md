@@ -38,7 +38,7 @@ Calibrate with example conversations (conversations, associated questions and ex
 3. Click **Begin calibration**; it can take from four to eight hours (longer for scorecards with more questions or example conversations).
 4. After calibration, click **Launch new version**.
 
-Example CSV rows (snippet borrowed from the best-practices page):
+Example CSV rows (snippet borrowed from the best-practices page). Not in the official docs: the rows only illustrate the value formats of each answer type; in a real file each `ConversationId` / `QaScorecardId` / `QaQuestionId` combination appears once, with the answer type that question uses, because uploading the same IDs again updates the existing label (see Edit example conversations and recalibrate below).
 
 ```text
 ConversationId,QaScorecardId,QaQuestionId,QaAnswerValue
