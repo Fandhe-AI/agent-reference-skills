@@ -101,6 +101,8 @@ print(response)
 | `text-embedding-005` | Specialized in English and code tasks. | up to 768 | 2048 tokens | English |
 | `text-multilingual-embedding-002` | Specialized in multilingual tasks. | up to 768 | 2048 tokens | [Supported text languages](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/text-embeddings-api#supported_text_languages) |
 
+`task_type` and `title` work as described in [task-types.md](./task-types.md); for `gemini-embedding-2` the source says it "expects the task type and title to be inlined directly within the prompt text" and that `task_type` or `title` inside `embed_content_config` "are silently ignored" (batch-prediction-genai-embeddings.md).
+
 ### Top-level fields
 
 | Field | Description |
