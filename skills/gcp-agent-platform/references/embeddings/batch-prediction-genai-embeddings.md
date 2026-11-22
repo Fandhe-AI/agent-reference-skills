@@ -148,10 +148,10 @@ while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
         break
+    time.sleep(min(30, max(0, deadline - time.monotonic())))
     if time.monotonic() >= deadline:
         print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
         break
-    time.sleep(min(30, max(0, deadline - time.monotonic())))
     job = client.batches.get(name=job.name)
     print(f"Job state: {job.state}")
 

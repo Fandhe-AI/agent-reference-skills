@@ -10,7 +10,7 @@ Error `429` is returned when the number of requests exceeds the capacity allocat
 
 Snippet taken from the retry-strategy page (see Notes): the SDK retry configuration used to handle `429` on pay-as-you-go.
 
-Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes). `location="global"` is written `location="LOCATION"`: use your client's existing location, or one that fits your data-residency requirements and Provisioned Throughput order (`global` only if they allow it).
 
 ```python
 from google import genai
@@ -19,7 +19,7 @@ from google.genai import types
 client = genai.Client(
     vertexai=True,
     project="PROJECT_ID",
-    location="global",
+    location="LOCATION",
     http_options=types.HttpOptions(
         retry_options=types.HttpRetryOptions(
             initial_delay=1.0,
@@ -60,7 +60,7 @@ client = genai.Client(
 - For projects with Provisioned Throughput, the purchased amount of throughput is reserved for the project's actual usage. For standard Provisioned Throughput, when you use less than your purchased amount, errors that might otherwise be `429` are returned as `5XX` and count toward the SLA error rate. For Single Zone Provisioned Throughput, in that case capacity-related `429` errors are treated as `5XX` but don't count toward the SLA error rate. When you exceed the purchased amount, the additional requests are processed on-demand as pay-as-you-go by default; with `X-Vertex-AI-LLM-Request-Type: dedicated`, they return `429` instead and the caller must handle it (see [use-provisioned-throughput.md](./use-provisioned-throughput.md)).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/error-code-429 (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`.
+- Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`. Its `location="global"` is written `"LOCATION"`, so a regional client keeps its processing location and its regional Provisioned Throughput order.
 
 ## Related
 
