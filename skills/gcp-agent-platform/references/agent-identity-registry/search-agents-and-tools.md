@@ -132,10 +132,19 @@ curl -q --fail-with-body -X POST \
 
 ### Search across a management boundary (Preview)
 
-From the management project, search all agents and MCP servers in a location across all member projects:
+From the management project, a search covers the "auto-discovered agents and MCP servers in the specified location from all member projects in the management boundary, alongside any registered `Service` resources created in that location in the management project" (the source's words); components registered manually in a member project stay in that project and don't appear (Notes). Search agents:
 
 ```bash
 gcloud agent-registry agents search \
+    --project=MANAGEMENT_PROJECT_ID \
+    --location=LOCATION \
+    --search-string="analytics"
+```
+
+Adapted (not in the official docs): the same search for MCP servers, with `gcloud agent-registry mcp-servers search` and the same `--project`, `--location` and `--search-string` flags (gcloud 593.0.0 help).
+
+```bash
+gcloud agent-registry mcp-servers search \
     --project=MANAGEMENT_PROJECT_ID \
     --location=LOCATION \
     --search-string="analytics"
@@ -225,7 +234,7 @@ gcloud agent-registry skills search \
 - The source also shows the skill searches as `curl -X POST` requests to `.../skills:search` with a JSON body (`searchString`, `searchType` `KEYWORD` / `SEMANTIC`). Those REST blocks are left out: the Agent Registry Discovery documents (`agentregistry` v1 and v1alpha) define `skills.search` as `GET` with `searchString`, `searchType`, `filter`, `pageSize` and `pageToken` as query parameters and no request body. `agents:search` and `mcpServers:search` are `POST` with a `searchString` body, as shown above.
 - Console keyword searches need at least three characters (for example `flight`, `database`, or a field filter such as `Name:booking`).
 - What each search covers: agents and MCP servers are matched on the fields in the Agent and MCP server search fields table (for agents `displayName`, `name`, `agentId`, `description` and the inline A2A `skills` fields from the Agent Card; for MCP servers `displayName`, `name` and `mcpServerId`); keyword skill search scans the basic metadata attributes, and semantic skill search the whole `SKILL.md` payload, as the two items above say. The source's overview sentence is "Search queries evaluate agent, MCP server, and skill capability descriptions, tool schemas, and skill instructions."; the page does not say which of these a given search type covers beyond the items above (not in the official docs). Custom fields inside the Agent Card and transport `protocols` aren't indexed; inspect them with metadata filters when you list or describe agents. `Endpoint` resources don't support search queries: use the Endpoints tab, `gcloud agent-registry endpoints list --filter` or the `endpoints.list` REST method. To filter lists, use `--filter` in `gcloud agent-registry agents list`, `mcp-servers list` or `skills list`, for example `--filter='protocols.type="A2A_AGENT"'`, and `gcloud agent-registry agents describe` for the full Agent Card.
-- `REGION` / `LOCATION` can be a region such as `us-central1`, a multi-region such as `us` or `eu`, or `global` (the registry location). With a management boundary, Agent Registry aggregates resources in that same location across the management project and all member projects.
+- `REGION` / `LOCATION` can be a region such as `us-central1`, a multi-region such as `us` or `eu`, or `global` (the registry location). With a management boundary, a search from the management project covers auto-discovered agents and MCP servers in that same location from all member projects, and `Service` resources registered in that location in the management project itself; manually registered resources in member projects are not included (see the next item).
 - Management boundary search (Preview) is subject to the "Pre-GA Offerings Terms"; Pre-GA features are available "as is" and might have limited support. In search results from the management project each resource name uses the project in the request URL and keeps the registered ID; the registry identifier retains the member project. Manually registered `Service` and `Binding` resources created in a member project stay scoped to it and don't appear in management project results; create them in the management project to make them visible across the boundary.
 - Skill search runs against the default skill revision and filters results by IAM: only skills for which you have `agentregistry.skills.get` (project level or resource-level IAM policy on the skill) are returned. Syntax elements: boolean operators `AND` / `OR` / `NOT`, field filters with `:` (for example `displayName:database`) and the `*` suffix wildcard for prefixes (for example `displayName:cloud-*`).
 - Google-managed skills are discoverable from any project; the list is in the `google/skills` repository on GitHub (https://github.com/google/skills/tree/main).
@@ -238,6 +247,7 @@ gcloud agent-registry skills search \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin). The run requirements are stated before the first REST example; for them, `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0." (`-H @file` needs 7.55.0). `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
+- Adapted from the official docs: the management boundary section adds a `gcloud agent-registry mcp-servers search` example next to the source's `agents search`, because the source says the search covers "auto-discovered agents and MCP servers"; the command and its flags (`--location`, `--search-string`, global `--project`) are from the gcloud 593.0.0 help and pass the parse check.
 ## Related
 
 - [concepts.md](./concepts.md)
