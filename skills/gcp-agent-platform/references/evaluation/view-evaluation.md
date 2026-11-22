@@ -41,7 +41,7 @@ gpt_response.show()
 
 ### Single candidate evaluation report
 
-`eval_dataset` is an evaluation dataset with responses (for example the result of `client.evals.run_inference`); the official guide does not define it on this page.
+`eval_dataset` is an evaluation dataset with responses (for example the result of `client.evals.run_inference`); the official guide does not define it on this page. For `rouge_1` it must also have a `reference` column (not in the official docs for this page): computation-based metrics "require a ground truth in your dataset" (determine-eval.md), and `reference` "is often required for computation-based metrics like `bleu` and `rouge`" (evaluation-dataset.md).
 
 ```python
 # First, run an evaluation on a single candidate

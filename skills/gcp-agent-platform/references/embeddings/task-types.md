@@ -35,6 +35,8 @@ $'{
 
 ### Code retrieval (Python)
 
+Model (not in the official docs): the source's supported-model statement for `CODE_RETRIEVAL_QUERY` names `text-embedding-005`; it doesn't confirm that task type for `gemini-embedding-001`, the sample's default `MODEL_NAME`, so set `MODEL_NAME=text-embedding-005` if in doubt.
+
 Adapted (not in the official docs): the two `print` calls use `embeddings[0].values` for the vector length and the first three values; the source's `len(...embeddings)` and `embeddings[:3]` count and slice the list of embeddings instead (Notes). The source only defines `embed_test`; the call `embed_test()` is added at the end, so the block runs.
 
 ```python
