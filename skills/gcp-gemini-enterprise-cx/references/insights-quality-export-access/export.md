@@ -12,12 +12,12 @@ Customer Experience Insights (CX Insights) exports conversation and analysis dat
 
 A target table is required. You don't need to specify a schema because the export writes one; if you do specify a schema, you must explicitly define the version. The `EXPORT_VERSION_LATEST_AVAILABLE` value doesn't reliably provide the most recent version and might remove columns from your table. Sending a query with a schema but no version provides an early version by default.
 
-Adapted (not in the official docs): the table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way. `--location` is a global flag, so it comes before `mk`.
+Adapted (not in the official docs): the table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way. `--location` is a global flag, so it comes before `mk`. `DESTINATION_PROJECT_ID` is the BigQuery project that receives the export (see the REST export below).
 
 ```bash
-bq --location=LOCATION mk --dataset PROJECT:DATASET
+bq --location=LOCATION mk --dataset DESTINATION_PROJECT_ID:DATASET
 
-bq mk --table PROJECT:DATASET.TABLE_V19
+bq mk --table DESTINATION_PROJECT_ID:DATASET.TABLE_V19
 ```
 
 BigQuery has restrictions on the location of its data source, and the restrictions that apply to Cloud Storage buckets also apply to CX Insights. For example, if your BigQuery dataset is in the `EU` multi-region, you can only export CX Insights data from one of the `europe-*` locations.
@@ -25,21 +25,21 @@ BigQuery has restrictions on the location of its data source, and the restrictio
 ### Optional request settings
 
 - Filter: export supports all filter combinations of conversation queries. Example (conversations with 10 or more turns handled by `agent_id` "007" between January 1st 2021 and January 2nd 2021 PST), to put in the request body's `"filter"` (`FILTER_QUERY` below): `create_time>"2021-01-01T00:00:00-08:00" create_time<"2021-01-02T00:00:00-08:00" agent_id="007" turn_count>="10"`
-- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name to the request body below as `"kmsKey": "projects/PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME/cryptoKeyVersions/VERSION"` (the `kmsKey` format of the `contactcenterinsights.v1` Discovery document; the source's form differs, see Notes). Not in the official docs: the destination project's BigQuery service account also uses the key for a CMEK-protected table. Before you export, find it with `bq --project_id=PROJECT_ID show --encryption_service_account` (`PROJECT_ID` is the destination project; the ID has the form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`) and confirm that it already has `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key (see the customer-managed encryption page of the gcp-bigquery skill).
+- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name to the request body below as `"kmsKey": "projects/PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME/cryptoKeyVersions/VERSION"` (the `kmsKey` format of the `contactcenterinsights.v1` Discovery document; the source's form differs, see Notes). Not in the official docs: the destination project's BigQuery service account also uses the key for a CMEK-protected table. Before you export, find it with `bq --project_id=DESTINATION_PROJECT_ID show --encryption_service_account` (`DESTINATION_PROJECT_ID` is the destination project; the ID has the form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`) and confirm that it already has `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key (see the customer-managed encryption page of the gcp-bigquery skill).
 - Write disposition: `WRITE_TRUNCATE` (default; if the table exists BigQuery overwrites the table data and uses the schema from the query result) or `WRITE_APPEND` (appends). The examples below set `writeDisposition` (REST) and `write_disposition` (Python) to `WRITE_APPEND`.
 
 ### Export (REST)
 
 The source warns: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`, so the examples below set `WRITE_APPEND`; the official docs do not say whether running the same export again with `WRITE_APPEND` skips rows that are already in the table.
 
-Requires the `contactcenterinsights.conversations.list` permission on the parent resource. Not in the official docs: the export includes `transcript`, "The complete text transcript of the conversation." (see bigquery-v19-schema.md), and BigQuery permissions decide who can read it; before choosing the destination, check its readers, including inherited IAM, and use a dataset that only people allowed to see conversation data can read. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `PROJECT_ID`, `DATASET`, `TABLE_V19`, `FILTER_QUERY` (for example, to export only conversations of agent 007, the body line reads `"filter": "agent_id=\"007\""`; adapted, see Notes). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export` with body:
+Requires the `contactcenterinsights.conversations.list` permission on the parent resource. Not in the official docs: the export includes `transcript`, "The complete text transcript of the conversation." (see bigquery-v19-schema.md), and BigQuery permissions decide who can read it; before choosing the destination, check its readers, including inherited IAM, and use a dataset that only people allowed to see conversation data can read. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `SOURCE_PROJECT_ID` (the project that owns the CX Insights data), `DESTINATION_PROJECT_ID` (the BigQuery project; the same ID as `SOURCE_PROJECT_ID` to export within one project), `DATASET`, `TABLE_V19`, `FILTER_QUERY` (for example, to export only conversations of agent 007, the body line reads `"filter": "agent_id=\"007\""`; adapted, see Notes). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/SOURCE_PROJECT_ID/locations/us-central1/insightsdata:export` with body:
 
-Adapted (not in the official docs): the table is `TABLE_V19`, for the v19 schema only (an existing table must match the exported schema version); the `filter` value is the concrete example for agent 007, escaped for JSON (`"agent_id=\"007\""`), in place of `FILTER_QUERY` (replace it with your own filter, escaping each inner `"` as `\"`); `"writeDisposition": "WRITE_APPEND"` (a `writeDisposition` enum value of `ExportInsightsDataRequest` in the `contactcenterinsights.v1` Discovery document) is added, so an existing table is appended to instead of truncated, and `"exportSchemaVersion": "EXPORT_V19"` ("Export schema version 19.") selects the v19 schema that the summary query on summarization.md in insights-ingest-analysis assumes; without it the export uses an earlier version (the source: "Sending a query with a schema but no version provides an early version by default.").
+Adapted (not in the official docs): `projectId` is `DESTINATION_PROJECT_ID`; the table is `TABLE_V19`, for the v19 schema only (an existing table must match the exported schema version); the `filter` value is the concrete example for agent 007, escaped for JSON (`"agent_id=\"007\""`), in place of `FILTER_QUERY` (replace it with your own filter, escaping each inner `"` as `\"`); `"writeDisposition": "WRITE_APPEND"` (a `writeDisposition` enum value of `ExportInsightsDataRequest` in the `contactcenterinsights.v1` Discovery document) is added, so an existing table is appended to instead of truncated, and `"exportSchemaVersion": "EXPORT_V19"` ("Export schema version 19.") selects the v19 schema that the summary query on summarization.md in insights-ingest-analysis assumes; without it the export uses an earlier version (the source: "Sending a query with a schema but no version provides an early version by default.").
 
 ```json
 {
   "bigQueryDestination": {
-    "projectId": "PROJECT_ID",
+    "projectId": "DESTINATION_PROJECT_ID",
     "dataset": "DATASET",
     "table": "TABLE_V19"
   },
@@ -51,7 +51,7 @@ Adapted (not in the official docs): the table is `TABLE_V19`, for the v19 schema
 
 Save the body in `request.json` and run:
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the path uses `SOURCE_PROJECT_ID`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -59,20 +59,20 @@ curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export" )
+     "https://contactcenterinsights.googleapis.com/v1/projects/SOURCE_PROJECT_ID/locations/us-central1/insightsdata:export" )
 ```
 
-Response:
+Adapted (not in the official docs): the response shows `SOURCE_PROJECT_ID`, the project in the request path:
 
 ```json
 {
-  "name": "projects/PROJECT_ID/locations/us-central1/operations/OPERATION_ID"
+  "name": "projects/SOURCE_PROJECT_ID/locations/us-central1/operations/OPERATION_ID"
 }
 ```
 
 ### Export (Python, default schema only)
 
-This request exports the default schema (`EXPORT_V3`; Discovery: "Unspecified. Defaults to EXPORT_V3."), not v19; for the summary query on summarization.md in insights-ingest-analysis, use the REST export above. Pass a different table from the REST example (for example `TABLE_V3`). Not in the official docs: this example is for `us-central1` (global endpoint); for other regions, switch the host and location as in the Python client section of regionalization.md.
+This request exports the default schema (`EXPORT_V3`; Discovery: "Unspecified. Defaults to EXPORT_V3."), not v19; for the summary query on summarization.md in insights-ingest-analysis, use the REST export above. Pass a different table from the REST example (for example `TABLE_V3`); `project_id` is `SOURCE_PROJECT_ID` and `bigquery_project_id` is `DESTINATION_PROJECT_ID`. Not in the official docs: this example is for `us-central1` (global endpoint); for other regions, switch the host and location as in the Python client section of regionalization.md.
 
 Adapted (not in the official docs): the source's fixed `request.filter = 'agent_id="007"'` becomes the argument `filter_` (no default), so the caller chooses which conversations to export, and the function raises `ValueError` before the API call if `filter_` is empty or only whitespace; the `contactcenterinsights.v1` Discovery document describes `ExportInsightsDataRequest.filter` only as "A filter to reduce results to a specific subset. Useful for exporting conversations with specific properties.", and the official docs do not say what an empty filter exports, so this page gives no way to export every conversation. `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). The operation name (`export_operation.operation.name`) is printed before `result()` is called. Not in the official docs: if the wait times out, check the long-running operation later by that name with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document), and do not send the `WRITE_APPEND` export again until you have checked it, or the rows may be appended twice. `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
 
@@ -138,17 +138,17 @@ By default the export writes to the project that owns the CX Insights data. To e
 
 ### Query the exported data
 
-Adapted (not in the official docs): the table is named in full as `PROJECT:DATASET.TABLE`, with `PROJECT` the export destination project, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` (the BigQuery access-control pages' form with `bq show PROJECT_ID:DATASET`) is a global flag, so it comes before `show`.
+Adapted (not in the official docs): the table is named in full as `DESTINATION_PROJECT_ID:DATASET.TABLE`, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` (the BigQuery access-control pages' form with `bq show PROJECT_ID:DATASET`) is a global flag, so it comes before `show`.
 
 ```bash
-bq --format=prettyjson show PROJECT:DATASET.TABLE
+bq --format=prettyjson show DESTINATION_PROJECT_ID:DATASET.TABLE
 ```
 
-Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
+Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
 bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
-   'SELECT conversationName FROM `PROJECT.DATASET.TABLE`'
+   'SELECT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE`'
 ```
 
 ## Notes
@@ -161,6 +161,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Not settled in the official docs: a least-privilege alternative to the project-level `roles/bigquery.admin` grant. The source only says "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset."; it names no dataset-level role and no command, so which dataset-level role is enough for the export (for example `roles/bigquery.dataEditor`, which the BigQuery access control page describes for datasets) has not been verified.
 - REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
 - Adapted from the official docs: the source gives the `FILTER_QUERY` example as `"agent_id=\\"007\\""`; written into the JSON body with two backslashes, `\\` is one literal backslash and the next `"` ends the string, so the request cannot be parsed. The page shows the JSON body line with one backslash before each inner quote, `"filter": "agent_id=\"007\""`.
+- Adapted from the official docs: the source uses `PROJECT_ID` for both the request path and `bigQueryDestination.projectId`, and `PROJECT` in the bq commands; the page uses `SOURCE_PROJECT_ID` for the CX Insights project and `DESTINATION_PROJECT_ID` for the BigQuery project (the same ID for an export within one project).
 - Adapted from the official docs: the source uses one `TABLE` for every example; the page uses separate tables per schema version (`TABLE_V19`, `TABLE_V3`), and the creation step creates `TABLE_V19`.
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
