@@ -17,7 +17,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+billingAccountLicenseConfig}:distributeLicenseConfig`
 - Distributes a LicenseConfig from billing account level to project level.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1distributelicenseconfigrequest), [`GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadistributelicenseconfigrequest), [`GoogleCloudDiscoveryengineV1alphaDistributeLicenseConfigRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadistributelicenseconfigrequest); Response: [`GoogleCloudDiscoveryengineV1DistributeLicenseConfigResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1distributelicenseconfigresponse), [`GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadistributelicenseconfigresponse), [`GoogleCloudDiscoveryengineV1alphaDistributeLicenseConfigResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadistributelicenseconfigresponse)
+- Request: `GoogleCloudDiscoveryengineV1DistributeLicenseConfigRequest` (v1), `GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaDistributeLicenseConfigRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1DistributeLicenseConfigResponse` (v1), `GoogleCloudDiscoveryengineV1betaDistributeLicenseConfigResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaDistributeLicenseConfigResponse` (v1alpha)
 
 ### `discoveryengine.billingAccounts.billingAccountLicenseConfigs.get`
 
@@ -41,7 +41,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+billingAccountLicenseConfig}:retractLicenseConfig`
 - This method is called from the billing account side to retract the LicenseConfig from the given project back to the billing account.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1retractlicenseconfigrequest), [`GoogleCloudDiscoveryengineV1betaRetractLicenseConfigRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaretractlicenseconfigrequest), [`GoogleCloudDiscoveryengineV1alphaRetractLicenseConfigRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alpharetractlicenseconfigrequest); Response: [`GoogleCloudDiscoveryengineV1RetractLicenseConfigResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1retractlicenseconfigresponse), [`GoogleCloudDiscoveryengineV1betaRetractLicenseConfigResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaretractlicenseconfigresponse), [`GoogleCloudDiscoveryengineV1alphaRetractLicenseConfigResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alpharetractlicenseconfigresponse)
+- Request: `GoogleCloudDiscoveryengineV1RetractLicenseConfigRequest` (v1), `GoogleCloudDiscoveryengineV1betaRetractLicenseConfigRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaRetractLicenseConfigRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1RetractLicenseConfigResponse` (v1), `GoogleCloudDiscoveryengineV1betaRetractLicenseConfigResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaRetractLicenseConfigResponse` (v1alpha)
 
 ### `discoveryengine.projects.get`
 
@@ -105,7 +105,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets the CmekConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1CmekConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1cmekconfig), [`GoogleCloudDiscoveryengineV1betaCmekConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betacmekconfig), [`GoogleCloudDiscoveryengineV1alphaCmekConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacmekconfig)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1CmekConfig` (v1), `GoogleCloudDiscoveryengineV1betaCmekConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaCmekConfig` (v1alpha)
 
 ### `discoveryengine.projects.locations.cmekConfigs.list`
 
@@ -113,7 +113,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/cmekConfigs`
 - Lists all the CmekConfigs with the project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListCmekConfigsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listcmekconfigsresponse), [`GoogleCloudDiscoveryengineV1betaListCmekConfigsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistcmekconfigsresponse), [`GoogleCloudDiscoveryengineV1alphaListCmekConfigsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistcmekconfigsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListCmekConfigsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListCmekConfigsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListCmekConfigsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.cmekConfigs.patch`
 
@@ -121,7 +121,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Provisions a CMEK key for use in a location of a customer's project. This method will also conduct location validation on the provided cmekConfig to make sure the key is valid and can be used in the selected location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1CmekConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1cmekconfig), [`GoogleCloudDiscoveryengineV1betaCmekConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betacmekconfig), [`GoogleCloudDiscoveryengineV1alphaCmekConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacmekconfig); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1CmekConfig` (v1), `GoogleCloudDiscoveryengineV1betaCmekConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaCmekConfig` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataConnector.acquireAccessToken`
 
@@ -210,7 +210,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/batchGetDocumentsMetadata`
 - Gets index freshness metadata for Documents. Supported for website search only.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1BatchGetDocumentsMetadataResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1batchgetdocumentsmetadataresponse), [`GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betabatchgetdocumentsmetadataresponse), [`GoogleCloudDiscoveryengineV1alphaBatchGetDocumentsMetadataResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphabatchgetdocumentsmetadataresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1BatchGetDocumentsMetadataResponse` (v1), `GoogleCloudDiscoveryengineV1betaBatchGetDocumentsMetadataResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaBatchGetDocumentsMetadataResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.chunks.get`
 
@@ -234,7 +234,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/documents`
 - Creates a Document.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Document` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1document), [`GoogleCloudDiscoveryengineV1betaDocument` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadocument), [`GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadocument); Response: [`GoogleCloudDiscoveryengineV1Document` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1document), [`GoogleCloudDiscoveryengineV1betaDocument` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadocument), [`GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadocument)
+- Request: `GoogleCloudDiscoveryengineV1Document` (v1), `GoogleCloudDiscoveryengineV1betaDocument` (v1beta), `GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Document` (v1), `GoogleCloudDiscoveryengineV1betaDocument` (v1beta), `GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.delete`
 
@@ -250,7 +250,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Document.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Document` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1document), [`GoogleCloudDiscoveryengineV1betaDocument` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadocument), [`GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadocument)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Document` (v1), `GoogleCloudDiscoveryengineV1betaDocument` (v1beta), `GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.getProcessedDocument`
 
@@ -266,7 +266,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/documents:import`
 - Bulk import of multiple Documents. Request processing may be synchronous. Non-existing items are created. Note: It is possible for a subset of the Documents to be successfully updated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ImportDocumentsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importdocumentsrequest), [`GoogleCloudDiscoveryengineV1betaImportDocumentsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportdocumentsrequest), [`GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaimportdocumentsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1ImportDocumentsRequest` (v1), `GoogleCloudDiscoveryengineV1betaImportDocumentsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaImportDocumentsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.list`
 
@@ -274,7 +274,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/documents`
 - Gets a list of Documents.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListDocumentsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listdocumentsresponse), [`GoogleCloudDiscoveryengineV1betaListDocumentsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistdocumentsresponse), [`GoogleCloudDiscoveryengineV1alphaListDocumentsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistdocumentsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListDocumentsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListDocumentsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListDocumentsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.patch`
 
@@ -282,7 +282,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a Document.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Document` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1document), [`GoogleCloudDiscoveryengineV1betaDocument` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadocument), [`GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadocument); Response: [`GoogleCloudDiscoveryengineV1Document` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1document), [`GoogleCloudDiscoveryengineV1betaDocument` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadocument), [`GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadocument)
+- Request: `GoogleCloudDiscoveryengineV1Document` (v1), `GoogleCloudDiscoveryengineV1betaDocument` (v1beta), `GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Document` (v1), `GoogleCloudDiscoveryengineV1betaDocument` (v1beta), `GoogleCloudDiscoveryengineV1alphaDocument` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.documents.purge`
 
@@ -290,7 +290,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/documents:purge`
 - Permanently deletes all selected Documents in a branch. This process is asynchronous. Depending on the number of Documents to be deleted, this operation can take hours to complete. Before the delete operation completes, some Documents might still be returned by DocumentService.GetDocument or DocumentService.ListDocuments. To get a list of the Documents to be deleted, set PurgeDocumentsRequest.force to false.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1PurgeDocumentsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1purgedocumentsrequest), [`GoogleCloudDiscoveryengineV1betaPurgeDocumentsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betapurgedocumentsrequest), [`GoogleCloudDiscoveryengineV1alphaPurgeDocumentsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphapurgedocumentsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1PurgeDocumentsRequest` (v1), `GoogleCloudDiscoveryengineV1betaPurgeDocumentsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaPurgeDocumentsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.branches.get`
 
@@ -338,7 +338,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+dataStore}:completeQuery`
 - Completes the specified user input with keyword suggestions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1CompleteQueryResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1completequeryresponse), [`GoogleCloudDiscoveryengineV1betaCompleteQueryResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betacompletequeryresponse), [`GoogleCloudDiscoveryengineV1alphaCompleteQueryResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacompletequeryresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1CompleteQueryResponse` (v1), `GoogleCloudDiscoveryengineV1betaCompleteQueryResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaCompleteQueryResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.completionConfig.completeQuery`
 
@@ -346,7 +346,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+completionConfig}:completeQuery`
 - Completes the user input with advanced keyword suggestions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud_search.query`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1advancedcompletequeryrequest), [`GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaadvancedcompletequeryrequest), [`GoogleCloudDiscoveryengineV1alphaAdvancedCompleteQueryRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1alphaadvancedcompletequeryrequest); Response: [`GoogleCloudDiscoveryengineV1AdvancedCompleteQueryResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1advancedcompletequeryresponse), [`GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaadvancedcompletequeryresponse), [`GoogleCloudDiscoveryengineV1alphaAdvancedCompleteQueryResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1alphaadvancedcompletequeryresponse)
+- Request: `GoogleCloudDiscoveryengineV1AdvancedCompleteQueryRequest` (v1), `GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaAdvancedCompleteQueryRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1AdvancedCompleteQueryResponse` (v1), `GoogleCloudDiscoveryengineV1betaAdvancedCompleteQueryResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaAdvancedCompleteQueryResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.completionSuggestions.import`
 
@@ -354,7 +354,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/completionSuggestions:import`
 - Imports CompletionSuggestions for a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importcompletionsuggestionsrequest), [`GoogleCloudDiscoveryengineV1betaImportCompletionSuggestionsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportcompletionsuggestionsrequest), [`GoogleCloudDiscoveryengineV1alphaImportCompletionSuggestionsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaimportcompletionsuggestionsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1ImportCompletionSuggestionsRequest` (v1), `GoogleCloudDiscoveryengineV1betaImportCompletionSuggestionsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaImportCompletionSuggestionsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.completionSuggestions.purge`
 
@@ -362,7 +362,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/completionSuggestions:purge`
 - Permanently deletes all CompletionSuggestions for a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1purgecompletionsuggestionsrequest), [`GoogleCloudDiscoveryengineV1betaPurgeCompletionSuggestionsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betapurgecompletionsuggestionsrequest), [`GoogleCloudDiscoveryengineV1alphaPurgeCompletionSuggestionsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphapurgecompletionsuggestionsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1PurgeCompletionSuggestionsRequest` (v1), `GoogleCloudDiscoveryengineV1betaPurgeCompletionSuggestionsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaPurgeCompletionSuggestionsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.controls.create`
 
@@ -370,7 +370,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/controls`
 - Creates a Control. By default 1000 controls are allowed for a data store. A request can be submitted to adjust this limit. If the Control to create already exists, an ALREADY_EXISTS error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Control` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1control), [`GoogleCloudDiscoveryengineV1betaControl` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betacontrol), [`GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacontrol); Response: [`GoogleCloudDiscoveryengineV1Control` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1control), [`GoogleCloudDiscoveryengineV1betaControl` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betacontrol), [`GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacontrol)
+- Request: `GoogleCloudDiscoveryengineV1Control` (v1), `GoogleCloudDiscoveryengineV1betaControl` (v1beta), `GoogleCloudDiscoveryengineV1alphaControl` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Control` (v1), `GoogleCloudDiscoveryengineV1betaControl` (v1beta), `GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.controls.delete`
 
@@ -386,7 +386,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Control.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Control` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1control), [`GoogleCloudDiscoveryengineV1betaControl` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betacontrol), [`GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacontrol)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Control` (v1), `GoogleCloudDiscoveryengineV1betaControl` (v1beta), `GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.controls.list`
 
@@ -394,7 +394,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/controls`
 - Lists all Controls by their parent DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListControlsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listcontrolsresponse), [`GoogleCloudDiscoveryengineV1betaListControlsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistcontrolsresponse), [`GoogleCloudDiscoveryengineV1alphaListControlsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistcontrolsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListControlsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListControlsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListControlsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.controls.patch`
 
@@ -402,7 +402,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a Control. Control action type cannot be changed. If the Control to update does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Control` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1control), [`GoogleCloudDiscoveryengineV1betaControl` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betacontrol), [`GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacontrol); Response: [`GoogleCloudDiscoveryengineV1Control` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1control), [`GoogleCloudDiscoveryengineV1betaControl` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betacontrol), [`GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphacontrol)
+- Request: `GoogleCloudDiscoveryengineV1Control` (v1), `GoogleCloudDiscoveryengineV1betaControl` (v1beta), `GoogleCloudDiscoveryengineV1alphaControl` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Control` (v1), `GoogleCloudDiscoveryengineV1betaControl` (v1beta), `GoogleCloudDiscoveryengineV1alphaControl` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.converse`
 
@@ -410,7 +410,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+name}:converse`
 - Converses a conversation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ConverseConversationRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1converseconversationrequest), [`GoogleCloudDiscoveryengineV1betaConverseConversationRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconverseconversationrequest), [`GoogleCloudDiscoveryengineV1alphaConverseConversationRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconverseconversationrequest); Response: [`GoogleCloudDiscoveryengineV1ConverseConversationResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1converseconversationresponse), [`GoogleCloudDiscoveryengineV1betaConverseConversationResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconverseconversationresponse), [`GoogleCloudDiscoveryengineV1alphaConverseConversationResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconverseconversationresponse)
+- Request: `GoogleCloudDiscoveryengineV1ConverseConversationRequest` (v1), `GoogleCloudDiscoveryengineV1betaConverseConversationRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaConverseConversationRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1ConverseConversationResponse` (v1), `GoogleCloudDiscoveryengineV1betaConverseConversationResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaConverseConversationResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.create`
 
@@ -418,7 +418,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/conversations`
 - Creates a Conversation. If the Conversation to create already exists, an ALREADY_EXISTS error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Conversation` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1conversation), [`GoogleCloudDiscoveryengineV1betaConversation` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconversation), [`GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconversation); Response: [`GoogleCloudDiscoveryengineV1Conversation` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1conversation), [`GoogleCloudDiscoveryengineV1betaConversation` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconversation), [`GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconversation)
+- Request: `GoogleCloudDiscoveryengineV1Conversation` (v1), `GoogleCloudDiscoveryengineV1betaConversation` (v1beta), `GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Conversation` (v1), `GoogleCloudDiscoveryengineV1betaConversation` (v1beta), `GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.delete`
 
@@ -434,7 +434,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Conversation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Conversation` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1conversation), [`GoogleCloudDiscoveryengineV1betaConversation` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconversation), [`GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconversation)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Conversation` (v1), `GoogleCloudDiscoveryengineV1betaConversation` (v1beta), `GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.list`
 
@@ -442,7 +442,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/conversations`
 - Lists all Conversations by their parent DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListConversationsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listconversationsresponse), [`GoogleCloudDiscoveryengineV1betaListConversationsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistconversationsresponse), [`GoogleCloudDiscoveryengineV1alphaListConversationsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistconversationsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListConversationsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListConversationsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListConversationsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.patch`
 
@@ -450,7 +450,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a Conversation. Conversation action type cannot be changed. If the Conversation to update does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Conversation` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1conversation), [`GoogleCloudDiscoveryengineV1betaConversation` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconversation), [`GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconversation); Response: [`GoogleCloudDiscoveryengineV1Conversation` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1conversation), [`GoogleCloudDiscoveryengineV1betaConversation` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaconversation), [`GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaconversation)
+- Request: `GoogleCloudDiscoveryengineV1Conversation` (v1), `GoogleCloudDiscoveryengineV1betaConversation` (v1beta), `GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Conversation` (v1), `GoogleCloudDiscoveryengineV1betaConversation` (v1beta), `GoogleCloudDiscoveryengineV1alphaConversation` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.create`
 
@@ -458,7 +458,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/dataStores`
 - Creates a DataStore. DataStore is for storing Documents. To serve these documents for Search, or Recommendation use case, an Engine needs to be created separately.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1DataStore` (v1), `GoogleCloudDiscoveryengineV1betaDataStore` (v1beta), `GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only); `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.customModels.list`
@@ -467,7 +467,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+dataStore}/customModels`
 - Gets a list of all the custom models.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListCustomModelsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listcustommodelsresponse), [`GoogleCloudDiscoveryengineV1betaListCustomModelsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistcustommodelsresponse), [`GoogleCloudDiscoveryengineV1alphaListCustomModelsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistcustommodelsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListCustomModelsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListCustomModelsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListCustomModelsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.delete`
 
@@ -491,7 +491,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1DataStore` (v1), `GoogleCloudDiscoveryengineV1betaDataStore` (v1beta), `GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.getCompletionConfig`
 
@@ -523,7 +523,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets the SiteSearchEngine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1SiteSearchEngine` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1sitesearchengine), [`GoogleCloudDiscoveryengineV1betaSiteSearchEngine` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasitesearchengine), [`GoogleCloudDiscoveryengineV1alphaSiteSearchEngine` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasitesearchengine)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1SiteSearchEngine` (v1), `GoogleCloudDiscoveryengineV1betaSiteSearchEngine` (v1beta), `GoogleCloudDiscoveryengineV1alphaSiteSearchEngine` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.list`
 
@@ -531,7 +531,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/dataStores`
 - Lists all the DataStores associated with the project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListDataStoresResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listdatastoresresponse), [`GoogleCloudDiscoveryengineV1betaListDataStoresResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistdatastoresresponse), [`GoogleCloudDiscoveryengineV1alphaListDataStoresResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistdatastoresresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListDataStoresResponse` (v1), `GoogleCloudDiscoveryengineV1betaListDataStoresResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListDataStoresResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.models.operations.get`
 
@@ -571,7 +571,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a DataStore
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore); Response: [`GoogleCloudDiscoveryengineV1DataStore` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1datastore), [`GoogleCloudDiscoveryengineV1betaDataStore` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadatastore), [`GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadatastore)
+- Request: `GoogleCloudDiscoveryengineV1DataStore` (v1), `GoogleCloudDiscoveryengineV1betaDataStore` (v1beta), `GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha); Response: `GoogleCloudDiscoveryengineV1DataStore` (v1), `GoogleCloudDiscoveryengineV1betaDataStore` (v1beta), `GoogleCloudDiscoveryengineV1alphaDataStore` (v1alpha)
 - Request body fields that not every version has (Discovery documents): `iconUri`, `idpConfig` (v1alpha only); `languageInfo` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.removePatientFilter`
@@ -596,7 +596,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/schemas`
 - Creates a Schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Schema` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1schema), [`GoogleCloudDiscoveryengineV1betaSchema` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaschema), [`GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaschema); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1Schema` (v1), `GoogleCloudDiscoveryengineV1betaSchema` (v1beta), `GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `fieldConfigs` (v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.schemas.delete`
@@ -613,7 +613,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Schema` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1schema), [`GoogleCloudDiscoveryengineV1betaSchema` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaschema), [`GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaschema)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Schema` (v1), `GoogleCloudDiscoveryengineV1betaSchema` (v1beta), `GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.schemas.list`
 
@@ -621,7 +621,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/schemas`
 - Gets a list of Schemas.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListSchemasResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listschemasresponse), [`GoogleCloudDiscoveryengineV1betaListSchemasResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistschemasresponse), [`GoogleCloudDiscoveryengineV1alphaListSchemasResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistschemasresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListSchemasResponse` (v1), `GoogleCloudDiscoveryengineV1betaListSchemasResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListSchemasResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.schemas.operations.get`
 
@@ -645,7 +645,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a Schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Schema` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1schema), [`GoogleCloudDiscoveryengineV1betaSchema` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaschema), [`GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaschema); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1Schema` (v1), `GoogleCloudDiscoveryengineV1betaSchema` (v1beta), `GoogleCloudDiscoveryengineV1alphaSchema` (v1alpha); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `fieldConfigs` (v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.answer`
@@ -654,7 +654,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+servingConfig}:answer`
 - Answer query method.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1AnswerQueryRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1answerqueryrequest), [`GoogleCloudDiscoveryengineV1betaAnswerQueryRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaanswerqueryrequest), [`GoogleCloudDiscoveryengineV1alphaAnswerQueryRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphaanswerqueryrequest); Response: [`GoogleCloudDiscoveryengineV1AnswerQueryResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1answerqueryresponse), [`GoogleCloudDiscoveryengineV1betaAnswerQueryResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaanswerqueryresponse), [`GoogleCloudDiscoveryengineV1alphaAnswerQueryResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphaanswerqueryresponse)
+- Request: `GoogleCloudDiscoveryengineV1AnswerQueryRequest` (v1), `GoogleCloudDiscoveryengineV1betaAnswerQueryRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaAnswerQueryRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1AnswerQueryResponse` (v1), `GoogleCloudDiscoveryengineV1betaAnswerQueryResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaAnswerQueryResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.create`
 
@@ -662,7 +662,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/servingConfigs`
 - Creates a ServingConfig. Note: The Google Cloud console works only with the default serving config. Additional ServingConfigs can be created and managed only via the API. A maximum of 100 ServingConfigs are allowed in an Engine, otherwise a RESOURCE_EXHAUSTED error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ServingConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1servingconfig), [`GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaservingconfig), [`GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphaservingconfig); Response: [`GoogleCloudDiscoveryengineV1ServingConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1servingconfig), [`GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaservingconfig), [`GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphaservingconfig)
+- Request: `GoogleCloudDiscoveryengineV1ServingConfig` (v1), `GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha); Response: `GoogleCloudDiscoveryengineV1ServingConfig` (v1), `GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)
 - Request body fields that not every version has (Discovery documents): `customFineTuningSpec`, `guidedSearchSpec` (v1alpha only); `embeddingConfig`, `personalizationSpec` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.delete`
@@ -679,7 +679,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ServingConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1servingconfig), [`GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaservingconfig), [`GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphaservingconfig)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ServingConfig` (v1), `GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.list`
 
@@ -687,7 +687,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/servingConfigs`
 - Lists all ServingConfigs linked to this dataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listservingconfigsresponse), [`GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistservingconfigsresponse), [`GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistservingconfigsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.patch`
 
@@ -695,7 +695,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a ServingConfig. Returns a NOT_FOUND error if the ServingConfig does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ServingConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1servingconfig), [`GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaservingconfig), [`GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphaservingconfig); Response: [`GoogleCloudDiscoveryengineV1ServingConfig` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1servingconfig), [`GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betaservingconfig), [`GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphaservingconfig)
+- Request: `GoogleCloudDiscoveryengineV1ServingConfig` (v1), `GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha); Response: `GoogleCloudDiscoveryengineV1ServingConfig` (v1), `GoogleCloudDiscoveryengineV1betaServingConfig` (v1beta), `GoogleCloudDiscoveryengineV1alphaServingConfig` (v1alpha)
 - Request body fields that not every version has (Discovery documents): `customFineTuningSpec`, `guidedSearchSpec` (v1alpha only); `embeddingConfig`, `personalizationSpec` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.recommend`
@@ -704,7 +704,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+servingConfig}:recommend`
 - Makes a recommendation, which requires a contextual user event.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1RecommendRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1recommendrequest), [`GoogleCloudDiscoveryengineV1betaRecommendRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betarecommendrequest), [`GoogleCloudDiscoveryengineV1alphaRecommendRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alpharecommendrequest); Response: [`GoogleCloudDiscoveryengineV1RecommendResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1recommendresponse), [`GoogleCloudDiscoveryengineV1betaRecommendResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betarecommendresponse), [`GoogleCloudDiscoveryengineV1alphaRecommendResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alpharecommendresponse)
+- Request: `GoogleCloudDiscoveryengineV1RecommendRequest` (v1), `GoogleCloudDiscoveryengineV1betaRecommendRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaRecommendRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1RecommendResponse` (v1), `GoogleCloudDiscoveryengineV1betaRecommendResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaRecommendResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.search`
 
@@ -712,7 +712,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+servingConfig}:search`
 - Performs a search.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1SearchRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1searchrequest), [`GoogleCloudDiscoveryengineV1betaSearchRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasearchrequest), [`GoogleCloudDiscoveryengineV1alphaSearchRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasearchrequest); Response: [`GoogleCloudDiscoveryengineV1SearchResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1searchresponse), [`GoogleCloudDiscoveryengineV1betaSearchResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasearchresponse), [`GoogleCloudDiscoveryengineV1alphaSearchResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasearchresponse)
+- Request: `GoogleCloudDiscoveryengineV1SearchRequest` (v1), `GoogleCloudDiscoveryengineV1betaSearchRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaSearchRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1SearchResponse` (v1), `GoogleCloudDiscoveryengineV1betaSearchResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaSearchResponse` (v1alpha)
 - Request body fields that not every version has (Discovery documents): `customFineTuningSpec`, `useLatestData` (v1alpha only); `embeddingSpec`, `personalizationSpec`, `regionCode`, `servingConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.searchLite`
@@ -721,7 +721,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+servingConfig}:searchLite`
 - Performs a search. Similar to the SearchService.Search method, but a lite version that allows API key for authentication, where OAuth and IAM checks are not required. Only public website search is supported by this method. If data stores and engines not associated with public website search are specified, a `FAILED_PRECONDITION` error is returned. This method can be used for easy onboarding without having to implement an authentication backend. However, it is strongly recommended to use SearchService.Search instead with required OAuth and IAM checks to provide better data security.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1SearchRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1searchrequest), [`GoogleCloudDiscoveryengineV1betaSearchRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasearchrequest), [`GoogleCloudDiscoveryengineV1alphaSearchRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasearchrequest); Response: [`GoogleCloudDiscoveryengineV1SearchResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1searchresponse), [`GoogleCloudDiscoveryengineV1betaSearchResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasearchresponse), [`GoogleCloudDiscoveryengineV1alphaSearchResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasearchresponse)
+- Request: `GoogleCloudDiscoveryengineV1SearchRequest` (v1), `GoogleCloudDiscoveryengineV1betaSearchRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaSearchRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1SearchResponse` (v1), `GoogleCloudDiscoveryengineV1betaSearchResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaSearchResponse` (v1alpha)
 - Request body fields that not every version has (Discovery documents): `customFineTuningSpec`, `useLatestData` (v1alpha only); `embeddingSpec`, `personalizationSpec`, `regionCode`, `servingConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.streamAnswer`
@@ -730,7 +730,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+servingConfig}:streamAnswer`
 - Answer query method (streaming). It takes one AnswerQueryRequest and returns multiple AnswerQueryResponse messages in a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1AnswerQueryRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1answerqueryrequest), [`GoogleCloudDiscoveryengineV1betaAnswerQueryRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaanswerqueryrequest), [`GoogleCloudDiscoveryengineV1alphaAnswerQueryRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphaanswerqueryrequest); Response: [`GoogleCloudDiscoveryengineV1AnswerQueryResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1answerqueryresponse), [`GoogleCloudDiscoveryengineV1betaAnswerQueryResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaanswerqueryresponse), [`GoogleCloudDiscoveryengineV1alphaAnswerQueryResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphaanswerqueryresponse)
+- Request: `GoogleCloudDiscoveryengineV1AnswerQueryRequest` (v1), `GoogleCloudDiscoveryengineV1betaAnswerQueryRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaAnswerQueryRequest` (v1alpha); Response: `GoogleCloudDiscoveryengineV1AnswerQueryResponse` (v1), `GoogleCloudDiscoveryengineV1betaAnswerQueryResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaAnswerQueryResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.answers.get`
 
@@ -738,7 +738,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Answer.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Answer` (v1)](../../rest-schemas/discoveryengine/discoveryengine-1.md#googleclouddiscoveryenginev1answer), [`GoogleCloudDiscoveryengineV1betaAnswer` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betaanswer), [`GoogleCloudDiscoveryengineV1alphaAnswer` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1alphaanswer)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Answer` (v1), `GoogleCloudDiscoveryengineV1betaAnswer` (v1beta), `GoogleCloudDiscoveryengineV1alphaAnswer` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.create`
 
@@ -746,7 +746,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/sessions`
 - Creates a Session. If the Session to create already exists, an ALREADY_EXISTS error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession); Response: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession)
+- Request: `GoogleCloudDiscoveryengineV1Session` (v1), `GoogleCloudDiscoveryengineV1betaSession` (v1beta), `GoogleCloudDiscoveryengineV1alphaSession` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Session` (v1), `GoogleCloudDiscoveryengineV1betaSession` (v1beta), `GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.delete`
 
@@ -762,7 +762,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a Session.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1Session` (v1), `GoogleCloudDiscoveryengineV1betaSession` (v1beta), `GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.list`
 
@@ -770,7 +770,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/sessions`
 - Lists all Sessions by their parent DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listsessionsresponse), [`GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalistsessionsresponse), [`GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalistsessionsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.sessions.patch`
 
@@ -778,7 +778,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a Session. Session action type cannot be changed. If the Session to update does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession); Response: [`GoogleCloudDiscoveryengineV1Session` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1session), [`GoogleCloudDiscoveryengineV1betaSession` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasession), [`GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasession)
+- Request: `GoogleCloudDiscoveryengineV1Session` (v1), `GoogleCloudDiscoveryengineV1betaSession` (v1beta), `GoogleCloudDiscoveryengineV1alphaSession` (v1alpha); Response: `GoogleCloudDiscoveryengineV1Session` (v1), `GoogleCloudDiscoveryengineV1betaSession` (v1beta), `GoogleCloudDiscoveryengineV1alphaSession` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.setIamPolicy`
 
@@ -794,7 +794,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}:batchVerifyTargetSites`
 - Verify target sites' ownership and validity. This API sends all the target sites under site search engine for verification.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1batchverifytargetsitesrequest), [`GoogleCloudDiscoveryengineV1betaBatchVerifyTargetSitesRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betabatchverifytargetsitesrequest), [`GoogleCloudDiscoveryengineV1alphaBatchVerifyTargetSitesRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphabatchverifytargetsitesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1BatchVerifyTargetSitesRequest` (v1), `GoogleCloudDiscoveryengineV1betaBatchVerifyTargetSitesRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaBatchVerifyTargetSitesRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.disableAdvancedSiteSearch`
 
@@ -802,7 +802,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+siteSearchEngine}:disableAdvancedSiteSearch`
 - Downgrade from advanced site search to basic site search.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1DisableAdvancedSiteSearchRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1disableadvancedsitesearchrequest), [`GoogleCloudDiscoveryengineV1betaDisableAdvancedSiteSearchRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betadisableadvancedsitesearchrequest), [`GoogleCloudDiscoveryengineV1alphaDisableAdvancedSiteSearchRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphadisableadvancedsitesearchrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1DisableAdvancedSiteSearchRequest` (v1), `GoogleCloudDiscoveryengineV1betaDisableAdvancedSiteSearchRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaDisableAdvancedSiteSearchRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.enableAdvancedSiteSearch`
 
@@ -810,7 +810,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+siteSearchEngine}:enableAdvancedSiteSearch`
 - Upgrade from basic site search to advanced site search.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1EnableAdvancedSiteSearchRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1enableadvancedsitesearchrequest), [`GoogleCloudDiscoveryengineV1betaEnableAdvancedSiteSearchRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaenableadvancedsitesearchrequest), [`GoogleCloudDiscoveryengineV1alphaEnableAdvancedSiteSearchRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphaenableadvancedsitesearchrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1EnableAdvancedSiteSearchRequest` (v1), `GoogleCloudDiscoveryengineV1betaEnableAdvancedSiteSearchRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaEnableAdvancedSiteSearchRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.fetchDomainVerificationStatus`
 
@@ -818,7 +818,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+siteSearchEngine}:fetchDomainVerificationStatus`
 - Returns list of target sites with its domain verification status. This method can only be called under data store with BASIC_SITE_SEARCH state at the moment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1FetchDomainVerificationStatusResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1fetchdomainverificationstatusresponse), [`GoogleCloudDiscoveryengineV1betaFetchDomainVerificationStatusResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betafetchdomainverificationstatusresponse), [`GoogleCloudDiscoveryengineV1alphaFetchDomainVerificationStatusResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphafetchdomainverificationstatusresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1FetchDomainVerificationStatusResponse` (v1), `GoogleCloudDiscoveryengineV1betaFetchDomainVerificationStatusResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaFetchDomainVerificationStatusResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.getUriPatternDocumentData`
 
@@ -850,7 +850,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+siteSearchEngine}:recrawlUris`
 - Request on-demand recrawl for a list of URIs.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1RecrawlUrisRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1recrawlurisrequest), [`GoogleCloudDiscoveryengineV1betaRecrawlUrisRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betarecrawlurisrequest), [`GoogleCloudDiscoveryengineV1alphaRecrawlUrisRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alpharecrawlurisrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1RecrawlUrisRequest` (v1), `GoogleCloudDiscoveryengineV1betaRecrawlUrisRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaRecrawlUrisRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.setUriPatternDocumentData`
 
@@ -866,7 +866,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/sitemaps`
 - Creates a Sitemap.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1Sitemap` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1sitemap), [`GoogleCloudDiscoveryengineV1betaSitemap` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betasitemap), [`GoogleCloudDiscoveryengineV1alphaSitemap` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphasitemap); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1Sitemap` (v1), `GoogleCloudDiscoveryengineV1betaSitemap` (v1beta), `GoogleCloudDiscoveryengineV1alphaSitemap` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.sitemaps.delete`
 
@@ -882,7 +882,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/sitemaps:fetch`
 - Fetch Sitemaps in a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1FetchSitemapsResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1fetchsitemapsresponse), [`GoogleCloudDiscoveryengineV1betaFetchSitemapsResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betafetchsitemapsresponse), [`GoogleCloudDiscoveryengineV1alphaFetchSitemapsResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-6.md#googleclouddiscoveryenginev1alphafetchsitemapsresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1FetchSitemapsResponse` (v1), `GoogleCloudDiscoveryengineV1betaFetchSitemapsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaFetchSitemapsResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.batchCreate`
 
@@ -891,7 +891,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - Creates TargetSite in a batch.
 - Route of this method (from its `flatPath`; another method shares the URL template above): `POST https://discoveryengine.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites:batchCreate`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1BatchCreateTargetSitesRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-2.md#googleclouddiscoveryenginev1batchcreatetargetsitesrequest), [`GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-9.md#googleclouddiscoveryenginev1betabatchcreatetargetsitesrequest), [`GoogleCloudDiscoveryengineV1alphaBatchCreateTargetSitesRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-5.md#googleclouddiscoveryenginev1alphabatchcreatetargetsitesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1BatchCreateTargetSitesRequest` (v1), `GoogleCloudDiscoveryengineV1betaBatchCreateTargetSitesRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaBatchCreateTargetSitesRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.create`
 
@@ -899,7 +899,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/targetSites`
 - Creates a TargetSite.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1TargetSite` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1targetsite), [`GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betatargetsite), [`GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphatargetsite); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1TargetSite` (v1), `GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta), `GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.delete`
 
@@ -915,7 +915,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+name}`
 - Gets a TargetSite.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1TargetSite` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1targetsite), [`GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betatargetsite), [`GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphatargetsite)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1TargetSite` (v1), `GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta), `GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.list`
 
@@ -923,7 +923,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/targetSites`
 - Gets a list of TargetSites.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: —; Response: [`GoogleCloudDiscoveryengineV1ListTargetSitesResponse` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1listtargetsitesresponse), [`GoogleCloudDiscoveryengineV1betaListTargetSitesResponse` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betalisttargetsitesresponse), [`GoogleCloudDiscoveryengineV1alphaListTargetSitesResponse` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphalisttargetsitesresponse)
+- Request: —; Response: `GoogleCloudDiscoveryengineV1ListTargetSitesResponse` (v1), `GoogleCloudDiscoveryengineV1betaListTargetSitesResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListTargetSitesResponse` (v1alpha)
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.operations.get`
 
@@ -947,7 +947,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://discoveryengine.googleapis.com/v1/{+name}`
 - Updates a TargetSite.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1TargetSite` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1targetsite), [`GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betatargetsite), [`GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphatargetsite); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1TargetSite` (v1), `GoogleCloudDiscoveryengineV1betaTargetSite` (v1beta), `GoogleCloudDiscoveryengineV1alphaTargetSite` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.suggestionDenyListEntries.import`
 
@@ -955,7 +955,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/suggestionDenyListEntries:import`
 - Imports all SuggestionDenyListEntry for a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importsuggestiondenylistentriesrequest), [`GoogleCloudDiscoveryengineV1betaImportSuggestionDenyListEntriesRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportsuggestiondenylistentriesrequest), [`GoogleCloudDiscoveryengineV1alphaImportSuggestionDenyListEntriesRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaimportsuggestiondenylistentriesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1ImportSuggestionDenyListEntriesRequest` (v1), `GoogleCloudDiscoveryengineV1betaImportSuggestionDenyListEntriesRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaImportSuggestionDenyListEntriesRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.suggestionDenyListEntries.purge`
 
@@ -963,7 +963,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/suggestionDenyListEntries:purge`
 - Permanently deletes all SuggestionDenyListEntry for a DataStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1purgesuggestiondenylistentriesrequest), [`GoogleCloudDiscoveryengineV1betaPurgeSuggestionDenyListEntriesRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betapurgesuggestiondenylistentriesrequest), [`GoogleCloudDiscoveryengineV1alphaPurgeSuggestionDenyListEntriesRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphapurgesuggestiondenylistentriesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1PurgeSuggestionDenyListEntriesRequest` (v1), `GoogleCloudDiscoveryengineV1betaPurgeSuggestionDenyListEntriesRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaPurgeSuggestionDenyListEntriesRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.trainCustomModel`
 
@@ -971,7 +971,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+dataStore}:trainCustomModel`
 - Trains a custom model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1TrainCustomModelRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1traincustommodelrequest), [`GoogleCloudDiscoveryengineV1betaTrainCustomModelRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betatraincustommodelrequest), [`GoogleCloudDiscoveryengineV1alphaTrainCustomModelRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphatraincustommodelrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1TrainCustomModelRequest` (v1), `GoogleCloudDiscoveryengineV1betaTrainCustomModelRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaTrainCustomModelRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.updateCompletionConfig`
 
@@ -1003,7 +1003,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/userEvents:import`
 - Bulk import of user events. Request processing might be synchronous. Events that already exist are skipped. Use this method for backfilling historical user events. Operation.response is of type ImportResponse. Note that it is possible for a subset of the items to be successfully inserted. Operation.metadata is of type ImportMetadata.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1ImportUserEventsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1importusereventsrequest), [`GoogleCloudDiscoveryengineV1betaImportUserEventsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-10.md#googleclouddiscoveryenginev1betaimportusereventsrequest), [`GoogleCloudDiscoveryengineV1alphaImportUserEventsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphaimportusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1ImportUserEventsRequest` (v1), `GoogleCloudDiscoveryengineV1betaImportUserEventsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaImportUserEventsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.userEvents.purge`
 
@@ -1011,7 +1011,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/userEvents:purge`
 - Deletes permanently all user events specified by the filter provided. Depending on the number of events specified by the filter, this operation could take hours or days to complete. To test a filter, use the list command first.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1PurgeUserEventsRequest` (v1)](../../rest-schemas/discoveryengine/discoveryengine-3.md#googleclouddiscoveryenginev1purgeusereventsrequest), [`GoogleCloudDiscoveryengineV1betaPurgeUserEventsRequest` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-11.md#googleclouddiscoveryenginev1betapurgeusereventsrequest), [`GoogleCloudDiscoveryengineV1alphaPurgeUserEventsRequest` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-7.md#googleclouddiscoveryenginev1alphapurgeusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDiscoveryengineV1PurgeUserEventsRequest` (v1), `GoogleCloudDiscoveryengineV1betaPurgeUserEventsRequest` (v1beta), `GoogleCloudDiscoveryengineV1alphaPurgeUserEventsRequest` (v1alpha); Response: `GoogleLongrunningOperation`
 
 ### `discoveryengine.projects.locations.collections.dataStores.userEvents.write`
 
@@ -1019,7 +1019,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 - `POST https://discoveryengine.googleapis.com/v1/{+parent}/userEvents:write`
 - Writes a single user event.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
-- Request: [`GoogleCloudDiscoveryengineV1UserEvent` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1userevent), [`GoogleCloudDiscoveryengineV1betaUserEvent` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betauserevent), [`GoogleCloudDiscoveryengineV1alphaUserEvent` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphauserevent); Response: [`GoogleCloudDiscoveryengineV1UserEvent` (v1)](../../rest-schemas/discoveryengine/discoveryengine-4.md#googleclouddiscoveryenginev1userevent), [`GoogleCloudDiscoveryengineV1betaUserEvent` (v1beta)](../../rest-schemas/discoveryengine/discoveryengine-12.md#googleclouddiscoveryenginev1betauserevent), [`GoogleCloudDiscoveryengineV1alphaUserEvent` (v1alpha)](../../rest-schemas/discoveryengine/discoveryengine-8.md#googleclouddiscoveryenginev1alphauserevent)
+- Request: `GoogleCloudDiscoveryengineV1UserEvent` (v1), `GoogleCloudDiscoveryengineV1betaUserEvent` (v1beta), `GoogleCloudDiscoveryengineV1alphaUserEvent` (v1alpha); Response: `GoogleCloudDiscoveryengineV1UserEvent` (v1), `GoogleCloudDiscoveryengineV1betaUserEvent` (v1beta), `GoogleCloudDiscoveryengineV1alphaUserEvent` (v1alpha)
 
 ### Example request
 
@@ -1903,6 +1903,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `parent` in `discoveryengine.projects.locations.collections.dataStores.servingConfigs.list` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.dataStores.sessions.answers.get` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/sessions/[^/]+/answers/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery document (`discoveryengine` v1, revision 20261106) also lists 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
+- Corrected from the Discovery document: the `userEvents.purge` description says "To test a filter, use the list command first.", but the `discoveryengine` Discovery documents (v1, v1beta, v1alpha) define no `userEvents.list` method (the `userEvents` methods are `collect`, `import`, `purge` and `write`), and the `force` field of `PurgeUserEventsRequest` is "currently not supported. Purge user event requests will permanently delete all purgeable events.", so a filter cannot be tested this way before the purge. Confirm the project, data store and time range in `filter`, and try the purge in a disposable project on a narrow time range first (see `references/user-events-autocomplete/manage-user-events.md`).
+- Multi-region hosts (from the official docs, not in the Discovery documents): resources in the `us` or `eu` multi-region are reached through `us-discoveryengine.googleapis.com` or `eu-discoveryengine.googleapis.com`, with `locations/us` or `locations/eu` in the path, and `global` resources through `discoveryengine.googleapis.com` (the official streamAssist page, https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist: "The multi-region for both the hostname and resource path (`global`, `us`, or `eu`). If your app resides in the `global` location, omit the location prefix from the hostname (`discoveryengine.googleapis.com`)."). The `us-` host is written out in the official CMEK examples; the `eu-` host is the same form with `eu`. These multi-region hosts are separate from the regional endpoint form `discoveryengine.LOCATION.rep.googleapis.com` that the Discovery document lists.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
