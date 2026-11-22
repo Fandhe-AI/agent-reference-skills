@@ -90,7 +90,7 @@ Adapted (not in the official docs): a minimal `Settings` body with only the two 
 }
 ```
 
-Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. The `updateMask` drops `analysis_config.upload_conversation_analysis_percentage` (see above), is written in lowerCamelCase (`redactionConfig,speechConfig`, see Notes), and the body is read from `settings-request.json`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. The `updateMask` drops `analysis_config.upload_conversation_analysis_percentage` (see above), is written in lowerCamelCase (`redactionConfig,speechConfig`, see Notes), and the body is read from `settings-request.json`; the host and location are the same `INSIGHTS_HOST` and `LOCATION` pair as the bulk-ingest command above. Before the bulk ingest, confirm the settings with a `GET` to the same URL without `?updateMask=...`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -98,7 +98,7 @@ curl -q --fail-with-body -X PATCH \
     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
     -H "Content-Type: application/json; charset=utf-8" \
     -d @settings-request.json \
-    "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/settings?updateMask=redactionConfig,speechConfig" )
+    "https://INSIGHTS_HOST/v1/projects/PROJECT_ID/locations/LOCATION/settings?updateMask=redactionConfig,speechConfig" )
 ```
 
 ### Metadata file
