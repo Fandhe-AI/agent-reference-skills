@@ -78,7 +78,7 @@ Virtual agents onboarded using CX Agent Studio use the `BidiStreamingAnalyzeCont
 
 ## Notes
 
-- Platform statuses (CCAI Platform validates service account keys by JSON structure and key validity; an agent is fully authenticated only when its key is **Valid**): **Valid** = all workflows in the platform are valid. **Needs Attention** = one or more workflows are Invalid; replace with valid keys. **Invalid** = all workflows are Invalid; the platform is automatically disabled; replace invalid keys. The same statuses apply to CX Agent Studio platforms.
+- Platform statuses (CCAI Platform validates service account keys by JSON structure and key validity): **Valid** = all workflows in the platform are valid. **Needs Attention** = one or more workflows are Invalid; replace with valid keys. **Invalid** = all workflows are Invalid; the platform is automatically disabled; replace invalid keys. The same statuses apply to CX Agent Studio platforms.
 - Dialogflow CX: when a conversation uses the `StreamingAnalyzeContent` method (the default), CCAI Platform sets the language in the `StreamingAnalyzeContentRequest` message based on the queue language.
 - CX Agent Studio: when a conversation uses the `BidiStreamingAnalyzeContent` method, CCAI Platform doesn't pass the queue language in the request; the conversation language is determined by the agent's language settings (make sure the conversation profile language matches).
 - Key entry: the source only says "you must enter a service key into the CCAI Platform Portal to link a Dialogflow CX virtual agent." Not in the official docs: the source's steps do not show where in the portal the key is entered, so this page does not describe that screen.

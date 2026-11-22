@@ -57,6 +57,8 @@ By end-user:
 
 ### Escalation to the targeted queue
 
+Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**.
+
 ```json
 {
   "ujet": {

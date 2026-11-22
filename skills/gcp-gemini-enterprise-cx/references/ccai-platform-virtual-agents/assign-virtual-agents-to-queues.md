@@ -58,7 +58,7 @@ Make sure the top-level queue ID is entered as the destination in Dialogflow CX 
 
 ### Example: escalate to a targeted queue
 
-A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the targeted queue (`menu_id`), by virtual agent:
+A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the targeted queue (`menu_id`), by virtual agent. Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**.
 
 ```json
 {
