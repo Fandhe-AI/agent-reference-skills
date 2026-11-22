@@ -12,7 +12,9 @@ The Gen AI evaluation service (Preview) automatically detects and handles severa
 
 The snippets on this page assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `types` (`from vertexai import types`); the official guide does not define them on this page.
 
-To evaluate existing responses directly, the DataFrame needs a `response` column; without one, run `run_inference()` first and evaluate its result, as below (not in the official docs; the code comment says the DataFrame can go to either).
+To evaluate existing responses directly, the DataFrame needs a `response` column; without one, run `run_inference()` first and evaluate its result, as below (not in the official docs).
+
+Adapted (not in the official docs): the source's comment about using the DataFrame directly with either method is reworded (Notes).
 
 ```python
 import pandas as pd
@@ -29,7 +31,7 @@ prompts_df = pd.DataFrame({
     ]
 })
 
-# You can use this DataFrame directly with run_inference or evaluate
+# Use with run_inference(); evaluate() needs a response column
 eval_dataset = client.evals.run_inference(model="gemini-2.5-flash", src=prompts_df)
 eval_result = client.evals.evaluate(
     dataset=eval_dataset,
@@ -129,6 +131,7 @@ Parsing: the last user message becomes `prompt`, the preceding messages become `
 - The source's examples use `types.PrebuiltMetric.GENERAL_QUALITY`, while other pages of the same section use `types.RubricMetric.GENERAL_QUALITY`; both are kept as written. In google-cloud-aiplatform 2.10.0 (`vertexai/_genai/_evals_metric_loaders.py`) and google-cloud-agentplatform 2.10.0, `RubricMetric = PrebuiltMetric`, so the two names are the same object.
 - Third-party model calls go through LiteLLM and need the provider API key in an environment variable (for example `OPENAI_API_KEY`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's comment `# You can use this DataFrame directly with run_inference or evaluate` is written `# Use with run_inference(); evaluate() needs a response column`, because this DataFrame has no `response` column.
 
 ## Related
 

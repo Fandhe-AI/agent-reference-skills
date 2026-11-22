@@ -127,6 +127,8 @@ eval_result = client.evals.evaluate(
 
 ### Computation-based metrics
 
+`bleu`, `rouge_l` and `exact_match` compare the response with a reference answer, so the dataset needs a `reference` column (not in the official docs for this page; see [evaluation-dataset.md](./evaluation-dataset.md#required-data-by-goal)).
+
 ```python
 from vertexai import types
 
