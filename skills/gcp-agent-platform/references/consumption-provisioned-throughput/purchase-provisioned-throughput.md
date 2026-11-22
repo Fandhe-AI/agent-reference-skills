@@ -74,7 +74,7 @@ To only review the steps, stop at the estimate or confirmation screen, and submi
 |---|---|---|
 | Pending review | You can cancel your order. | If you have additional changes to your order, then cancel the pending order, and place a new order. |
 | Approved | You can't modify your order. | The order is awaiting activation. You can't make changes to your order at this time. |
-| Active | You can make the following changes only if the order doesn't expire in the next five days or renews automatically: (1) Increase GSUs on existing orders. An increase in GSUs is applied immediately upon approval, regardless of the auto-renewal schedule. (2) Decrease GSUs on existing orders. A decrease in GSUs is applied during auto-renewal for the next term. (3) Enable or disable automatic renewals. (4) Change the model or model version. (5) Change the region. | You can't change an active order if it expires in less than five days and isn't set up to renew automatically. |
+| Active | You can make the following changes only if the order doesn't expire in the next five days or renews automatically: (1) Increase GSUs on existing orders. An increase in GSUs is applied immediately upon approval, regardless of the auto-renewal schedule. (2) Decrease GSUs on existing orders. A decrease in GSUs is applied during auto-renewal for the next term. (3) Enable or disable automatic renewals. (4) Change the model or model version. (5) Change the region. | You can't change an active order if it expires in less than five days and isn't set up to renew automatically. Other conditions: Notes (not in the official docs). |
 
 ### Restructure an active Google model order (console: Order details, **Restructure**)
 

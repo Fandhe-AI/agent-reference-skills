@@ -59,7 +59,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Use only Priority PayGo
 
-Add `X-Vertex-AI-LLM-Request-Type: shared` as well; this skips Provisioned Throughput and requests Priority PayGo, and the response's `trafficType` shows how it was served (`ON_DEMAND` if downgraded; Notes):
+Heading as in the source. Add `X-Vertex-AI-LLM-Request-Type: shared` as well; this skips Provisioned Throughput and requests Priority PayGo, and the response's `trafficType` shows how it was served (`ON_DEMAND` if downgraded; Notes):
 
 Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`); set `GOOGLE_CLOUD_LOCATION` to `global`, `us` or `eu`.
 
