@@ -43,7 +43,7 @@ curl -q --fail-with-body -X POST \
 - Deploy: use the console (**Topic Models** > the model > **Deploy**) so the model can analyze future conversations.
 - Undeploy: call `undeploy` on the `issueModel` resource (long-running operation).
 - Delete: call `delete` on the `issueModel` resource (long-running operation).
-- Infer topics in real time: call `create` on the `analyses` resource; omit the annotator selector to run all annotators. The result is in `analysisResult`.
+- Infer topics in real time: call `create` on the `analyses` resource; the source says "To run all annotators, call the `create` method without specifying an annotator selector." The result is in `analysisResult`. Not in the official docs: to be sure that topic inference runs, set `annotatorSelector` with `runIssueModelAnnotator: true` (Discovery: "A model should have already been deployed for this to take effect."); `issueModels` is optional ("If not provided, the most recently deployed topic model will be used."). Whether a matching analysis rule's selector applies when `annotatorSelector` is omitted is not settled (see Notes on [analysis-rule.md](./analysis-rule.md)).
 
 ## Notes
 
