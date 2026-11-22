@@ -55,9 +55,9 @@ POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJ
 }
 ```
 
-Save the body as `request.json`, then create the job and poll its status. Set `LOCATION` to the job's location (`global`, `us`, `eu` or a region); the commands pick the host from it, and stop for any other value. For `us` / `eu`, the sources disagree on the host (see Notes):
+Save the body as `request.json`, then create the job and poll its status. Set `LOCATION` to the job's location (`global`, `us`, `eu` or a region); the commands pick the host from it, and stop for any other value. For `us` / `eu`, the commands use this page's `us-` / `eu-` prefix (see Notes):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Inside the subshell, a `case` allowlist maps `LOCATION` to the host before the token is fetched: `global` to `aiplatform.googleapis.com`, `us` / `eu` to `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com`, a region name to `${LOCATION}-aiplatform.googleapis.com`; any other value prints "unsupported LOCATION" and exits, so the token is sent only to these hosts. This replaces the source's `ENDPOINT_PREFIX` prefix; `LOCATION` is also used in the path (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Inside the subshell, a `case` allowlist maps `LOCATION` to the host before the token is fetched: `global` to `aiplatform.googleapis.com`, `us` / `eu` or a region name to `${LOCATION}-aiplatform.googleapis.com` (this page's `ENDPOINT_PREFIX`); any other value prints "unsupported LOCATION" and exits, so the token is sent only to these hosts. This replaces the source's `ENDPOINT_PREFIX` prefix; `LOCATION` is also used in the path (Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -65,8 +65,7 @@ LOCATION="LOCATION"
 ( set +x; set +a; unset TOKEN API_HOST
 case "${LOCATION}" in
   global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  us|eu) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
   *[!a-z0-9-]*) echo "unsupported LOCATION" >&2; exit 1 ;;
   [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
   *) echo "unsupported LOCATION" >&2; exit 1 ;;
@@ -79,7 +78,7 @@ curl -q --fail-with-body -X POST \
     "https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/batchPredictionJobs" )
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Inside the subshell, a `case` allowlist maps `LOCATION` to the host before the token is fetched: `global` to `aiplatform.googleapis.com`, `us` / `eu` to `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com`, a region name to `${LOCATION}-aiplatform.googleapis.com`; any other value prints "unsupported LOCATION" and exits, so the token is sent only to these hosts. This replaces the source's `ENDPOINT_PREFIX` prefix; `LOCATION` is also used in the path (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Inside the subshell, a `case` allowlist maps `LOCATION` to the host before the token is fetched: `global` to `aiplatform.googleapis.com`, `us` / `eu` or a region name to `${LOCATION}-aiplatform.googleapis.com` (this page's `ENDPOINT_PREFIX`); any other value prints "unsupported LOCATION" and exits, so the token is sent only to these hosts. This replaces the source's `ENDPOINT_PREFIX` prefix; `LOCATION` is also used in the path (Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -87,8 +86,7 @@ LOCATION="LOCATION"
 ( set +x; set +a; unset TOKEN API_HOST
 case "${LOCATION}" in
   global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  us|eu) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
   *[!a-z0-9-]*) echo "unsupported LOCATION" >&2; exit 1 ;;
   [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
   *) echo "unsupported LOCATION" >&2; exit 1 ;;
@@ -244,7 +242,7 @@ curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the source saves both the Gemini job body and the legacy-model BigQuery body as `request.json`; the legacy example uses `legacy-request.json`, so running the sections in order does not resubmit the Gemini job body.
 - Corrected from the official docs: the source's legacy BigQuery body sets both `"name"` and `"displayName"`. In the Discovery document (`aiplatform.v1`), `BatchPredictionJob.name` is "Output only. Resource name of the BatchPredictionJob." and `displayName` is "Required. The user-defined name of this BatchPredictionJob."; the body keeps only `displayName`, and the `name` for polling comes from the create response.
 - Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). The sources don't reconcile them; they may refer to queued and running jobs respectively.
-- Source inconsistency, kept as written: this page's `ENDPOINT_PREFIX` gives multi-region hosts as "`us-`, or `eu-`" (`us-aiplatform.googleapis.com`), while the Priority PayGo page says "For REST requests, you must also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo). The examples map `us` / `eu` to the `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` hosts from the Priority PayGo page; check the batch API's locations page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) before you use a multi-region endpoint.
+- Source inconsistency, kept as written: this page's `ENDPOINT_PREFIX` gives multi-region hosts as "`us-`, or `eu-`" (`us-aiplatform.googleapis.com`), while the Priority PayGo page says "For REST requests, you must also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo). The batch pages give no `rep.googleapis.com` host, so the examples follow this page (`us-aiplatform.googleapis.com` / `eu-aiplatform.googleapis.com`); check the batch API's locations page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) before you use a multi-region endpoint.
 - Adapted from the official docs: the source builds the host as `ENDPOINT_PREFIXaiplatform.googleapis.com`; the examples choose the whole host name from `LOCATION` with a `case` allowlist inside the subshell (`global`, `us`, `eu` or a region name, otherwise stop), so the access token goes only to those Google API hosts.
 
 ## Related
