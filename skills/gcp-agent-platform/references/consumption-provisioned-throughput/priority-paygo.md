@@ -24,7 +24,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): `location='global'` is written `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`), so the client uses the location of your order.
+Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`), so the client uses the project and location of your order.
 
 ```python
 import os
@@ -32,7 +32,7 @@ import os
 from google import genai
 from google.genai.types import HttpOptions
 client = genai.Client(
-  vertexai=True, project='your_project_id', location=os.environ["GOOGLE_CLOUD_LOCATION"],
+  vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"],
   http_options=HttpOptions(
     api_version="v1",
       headers={
@@ -61,11 +61,15 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 Add `X-Vertex-AI-LLM-Request-Type: shared` as well:
 
+Adapted (not in the official docs): `project='your_project_id'` is written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` (with `import os`).
+
 ```python
+import os
+
 from google import genai
 from google.genai.types import HttpOptions
 client = genai.Client(
-  vertexai=True, project='your_project_id', location='global',
+  vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location='global',
   http_options=HttpOptions(
     api_version="v1",
       headers={
