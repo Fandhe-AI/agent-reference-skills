@@ -86,7 +86,7 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch in the loop reports (it prints that the job is paused and must be resumed, then stops polling), so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and must be resumed, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
 
 ```python
 import time
@@ -121,12 +121,12 @@ completed_states = {
 }
 
 while job.state not in completed_states:
-    time.sleep(30)
-    job = client.batches.get(name=job.name)
-    print(f"Job state: {job.state}")
     if job.state == JobState.JOB_STATE_PAUSED:
         print("The job is paused; resume it, then poll again.")
         break
+    time.sleep(30)
+    job = client.batches.get(name=job.name)
+    print(f"Job state: {job.state}")
 
 if job.state == JobState.JOB_STATE_FAILED:
     print(f"Error: {job.error}")
