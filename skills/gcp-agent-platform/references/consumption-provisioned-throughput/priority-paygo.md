@@ -24,7 +24,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`), so the client uses the project and location of your order.
+Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`), so the client uses the project and location of your order; set `GOOGLE_CLOUD_LOCATION` to `global`, `us` or `eu` to match it.
 
 ```python
 import os
@@ -44,7 +44,7 @@ client = genai.Client(
 
 REST (`PROJECT_ID`, `MODEL_ID` from the supported list; set the shell variable `PROMPT_TEXT` to your prompt first, for example with `IFS= read -r PROMPT_TEXT`; needs `jq`; `jq -Rs` keeps a trailing newline only if `PROMPT_TEXT` ends with one):
 
-Adapted (not in the official docs): the URL uses the regional host and `locations/LOCATION` of your order; for `global` use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`, and for `us` or `eu` the `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` host with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the URL is the `global` one (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`); for a `us` or `eu` order replace both the host, with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and the path location, with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
@@ -53,7 +53,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json; charset=utf-8" \
   -H "X-Vertex-AI-LLM-Shared-Request-Type: priority" \
-  "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent" \
+  "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent" \
   --data-binary @- )
 ```
 
