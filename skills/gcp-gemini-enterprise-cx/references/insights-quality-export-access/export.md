@@ -126,18 +126,7 @@ def export_to_bigquery(
 
 ### Export to another project
 
-By default the export writes to the project that owns the CX Insights data. To export elsewhere, give the CX Insights service account BigQuery access to the recipient project and put the recipient project ID in the `project_id` field of `BigQueryDestination`. Not in the official docs: use a recipient project that is dedicated to these exports, because this project-level `roles/bigquery.admin` grant lets the CX Insights service account read, change and delete every dataset and table in that project.
-
-Adapted (not in the official docs): `--condition=None` is added, so the command adds an unconditional binding instead of failing when the project's IAM policy already has conditional bindings and the command runs without a prompt (gcloud 593.0.0 help: "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.").
-
-```bash
-gcloud projects add-iam-policy-binding RECEIVER_PROJECT \
-    --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com \
-    --role=roles/bigquery.admin \
-    --condition=None
-```
-
-The source adds: "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset." (see Notes).
+By default the export writes to the project that owns the CX Insights data. To export elsewhere, the source says to give the CX Insights service account (`service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com`) BigQuery access to the recipient project, granting it `roles/bigquery.admin` on that project with `gcloud projects add-iam-policy-binding`, and to put the recipient project ID in the `project_id` field of `BigQueryDestination`. The source adds: "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset." Not in the official docs: a project-level `roles/bigquery.admin` grant reaches every dataset and table in that project, and whether a grant limited to the destination dataset is enough for the export is not stated in the official docs (not settled; see Notes). This page gives no grant command: whoever runs the export decides what to grant, and where, under their own access policy.
 
 ### Query the exported data
 
@@ -160,7 +149,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Adapted from the official docs: the source's REST body and Python request set no write disposition, so an existing table is truncated (`WRITE_DISPOSITION_UNSPECIFIED`: "Write disposition is not specified. Defaults to WRITE_TRUNCATE.", `google-cloud-contact-center-insights` 1.29.0); both examples set `WRITE_APPEND`. The source's prose shows the shell variables `KMS_KEY='projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>'` and `WRITE_DISPOSITION='WRITE_APPEND'`, which none of its requests use; the page writes them as request body fields instead.
-- Adapted from the official docs: the source's `gcloud projects add-iam-policy-binding RECEIVER_PROJECT ... --role=roles/bigquery.admin` has no `--condition`. In gcloud 593.0.0, `lib/googlecloudsdk/command_lib/iam/iam_util.py` raises "Adding a binding without specifying a condition to a policy containing conditions is prohibited in non-interactive mode. Run the command again with `--condition=None`" when the policy has conditions and no prompt is possible, so the page adds `--condition=None`.
+- The source's command for the cross-project grant is `gcloud projects add-iam-policy-binding RECEIVER_PROJECT --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com --role=roles/bigquery.admin`; the page describes it in prose and does not give it as a command to run.
 - Not settled in the official docs: a least-privilege alternative to the project-level `roles/bigquery.admin` grant. The source only says "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset."; it names no dataset-level role and no command, so which dataset-level role is enough for the export (for example `roles/bigquery.dataEditor`, which the BigQuery access control page describes for datasets) has not been verified.
 - REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
 - Adapted from the official docs: the source gives the `FILTER_QUERY` example as `"agent_id=\\"007\\""`; written into the JSON body with two backslashes, `\\` is one literal backslash and the next `"` ends the string, so the request cannot be parsed. The page shows the JSON body line with one backslash before each inner quote, `"filter": "agent_id=\"007\""`.
