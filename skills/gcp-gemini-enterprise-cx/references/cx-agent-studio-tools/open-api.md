@@ -136,7 +136,7 @@ Use the `x-ces-session-context` extension field within the parameter definition.
 1. Create your secret if you don't have one already.
 2. Grant the Customer Engagement Suite Service Agent the Secret Manager Secret Accessor (`roles/secretmanager.secretAccessor`) role on the new secret.
 3. Copy your credential into the clipboard.
-4. Add a new secret version to your secret and paste your credential as the secret value. Omit any newline character at the end.
+4. Add a new secret version to your secret and paste your credential as the secret value. Omit any newline character at the end. Not in the official docs: to avoid leaving the credential in clipboard history or clipboard sync, you can instead add the secret version from a protected file or from stdin with `gcloud secrets versions add SECRET_ID --data-file=FILE` (or `--data-file=-` for stdin); the gcloud 593.0.0 help says `--data-file=PATH` is the "File path from which to read secret data. Set this to "-" to read the secret data from stdin."
 5. Copy the name of the secret version you just added. The name format is `projects/{project_id}/secrets/{secret_id}/versions/{version_id}`. Use this secret version for the tool configuration.
 
 ### MCP tools: test the MCP server independently
@@ -172,6 +172,7 @@ Custom headers are included in HTTP requests to the MCP server (tool list reques
 - Try new tools against a disposable project first; OpenAPI tools can call create/update operations of the target API.
 - Adapted from the official docs: the source schema sets `servers: - url: 'https://api.pet-service-example.com/v1'`; it was replaced with `https://YOUR_API_HOST/v1`. Use your own API server there: the tool sends the `X-SESSION` header (filled from `$context.session_id`) and the optional `X-OWNER` header to it.
 - Corrected from the official docs: the source schema writes `200:` (unquoted) under `responses` of `GET /pets/{petId}`, which PyYAML 6.0.2 `safe_load` reads as the integer key `200`; the OpenAPI 3.0.0 Responses Object requires status codes in quotation marks, so the page writes `'200':` like the source's `'200'` and `'201'` keys on the other operations.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/secrets/versions/add (`--data-file`; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://spec.openapis.org/oas/v3.0.0.html (Responses Object, Patterned Fields; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/iam/docs/manage-access-service-accounts (single service account vs project-level access; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/open-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

@@ -110,16 +110,17 @@ Adapted (not in the official docs): installs `google-cloud-aiplatform[agent-engi
 python3 -m pip install "google-cloud-aiplatform[agent-engines]==1.165.1" -r requirements.txt
 ```
 
-Not in the official docs: the script sends `source_packages` (`app` and `requirements.txt`) to Agent Runtime. In `google-cloud-aiplatform` 1.165.1 (and 2.10.0), `_create_base64_encoded_tarball` (`vertexai/_genai/_agent_engines_utils.py`) adds each entry with `tar.add(file)`, which includes every file under `app`, also hidden ones, and rejects a path outside the current directory. The Cloud Run `.gcloudignore` above does not apply here. Copy the files the agent needs into a new, dedicated directory, list what will be sent, remove anything the agent does not need (for example `.env` files or keys), and run the deploy script from that directory.
+Not in the official docs: the script sends `source_packages` (`app` and `requirements.txt`) to Agent Runtime. In `google-cloud-aiplatform` 1.165.1 (and 2.10.0), `_create_base64_encoded_tarball` (`vertexai/_genai/_agent_engines_utils.py`) adds each entry with `tar.add(file)`, which includes every file under `app`, also hidden ones, and rejects a path outside the current directory. The Cloud Run `.gcloudignore` above does not apply here. List what will be sent in the source `app/` first, remove anything the agent does not need (for example `.env` files or keys), then copy the files into a new owner-only directory and run the deploy script from that directory.
 
-Adapted (not in the official docs): creates the dedicated directory `agent-runtime-src` (`mkdir` fails if it already exists, so nothing is copied into an old directory), copies `app` and `requirements.txt` into it, and lists the files under the two `source_packages` entries. Checked with bash 3.2 and zsh 5.9 in a test directory: the list showed `app/.env` next to the other files, so a hidden file in `app` is visible before you run the script. The second `find` lists symbolic links, which the first list does not show: `cp -R` copies a link as a link, and Python's `tarfile` documentation says "If dereference is False, add symbolic and hard links to the archive." The second list must be empty; if it is not, replace each link with the file the agent needs (or remove it) before you run the script. Checked with bash 3.2 and zsh 5.9: a link `app/link.txt` appeared only in the second list.
+Adapted (not in the official docs): the check runs on the source `app/` before anything is copied: the first `find` lists the files under the two `source_packages` entries (hidden files such as `app/.env` included), and the command stops unless `app/` and `requirements.txt` contain no symbolic link (`cp -R` copies a link as a link, and Python's `tarfile` documentation says "If dereference is False, add symbolic and hard links to the archive.") and no `.env*` file. Only then does it create an owner-only staging directory with `mktemp -d` (mode 0700) and copy `app` and `requirements.txt` into it. Other files you must not send, such as keys, are not detected; remove them from `app/` before you run it. Checked with bash 3.2 and zsh 5.9 in a test directory: with `app/.env` or a symbolic link present nothing was copied and no staging directory was created; without them the files were copied into a new 0700 directory.
 
 ```bash
-mkdir agent-runtime-src &&
-cp -R app requirements.txt agent-runtime-src/ &&
-cd agent-runtime-src &&
 find app requirements.txt -type f &&
-find app requirements.txt -type l
+[ -z "$(find app requirements.txt -type l)" ] &&
+[ -z "$(find app -name '.env*')" ] &&
+STAGING=$(mktemp -d) &&
+cp -R app requirements.txt "$STAGING"/ &&
+cd "$STAGING"
 ```
 
 Deploy the engine using the Vertex AI SDK:
@@ -189,7 +190,7 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Not in the official docs: the source attaches the Cloud Run service URL as in Configure an A2A Protocol tool, whose agent card example uses `"protocolVersion": "1.0"`; the source's own `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x", so with this page's `a2a-sdk[all]==0.3.26` the page says to use `"0.3"` and the 0.3 paths of the transport and endpoint mapping table.
 - Agent Runtime: the source calls it "Vertex AI Agent Engine"; it was renamed Agent Runtime on Gemini Enterprise Agent Platform. The sample uses the private helper `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, which is copied from the source and is not a documented public API. It does not use the deprecated Vertex AI SDK generative AI module.
 - Caution (not in the official docs): the deploy script depends on `vertexai.agent_engines._agent_engines._generate_class_methods_spec_or_raise`, a private function (leading underscore) that is not part of the documented API and can change or disappear in another `google-cloud-aiplatform` release. The page pins `google-cloud-aiplatform[agent-engines]==1.165.1`, where the function is defined in `vertexai/agent_engines/_agent_engines.py` (it is also in 2.10.0); the `agent-engines` extra is the one that `google-adk` 1.x requires, and whether the script itself needs it is not stated in the official docs.
-- Adapted from the official docs: the Agent Runtime steps add a dedicated `agent-runtime-src` directory and a file list before the deploy script, because `source_packages` sends everything under `app`.
+- Adapted from the official docs: the Agent Runtime steps add a file check on the source `app/` and an owner-only staging directory (`mktemp -d`) before the deploy script, because `source_packages` sends everything under `app`; nothing is copied until the check passes.
 - Source: https://docs.docker.com/build/concepts/context/ (".dockerignore files", "Syntax", "Matching", "Negating matches"; retrieved 2026-11-22 JST)
 - Source: https://docs.docker.com/reference/dockerfile/ ("Variable substitution" under shell and exec form; retrieved 2026-11-22 JST)
 - Source: https://pypi.org/project/google-cloud-aiplatform/1.165.1/ (`google-cloud-aiplatform` 1.165.1 wheel; retrieved 2026-11-22 JST)
