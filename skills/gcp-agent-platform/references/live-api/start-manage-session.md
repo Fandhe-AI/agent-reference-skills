@@ -51,7 +51,7 @@ async for response in session.receive():
 
 ### Resume a previous session
 
-Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`.
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle (Notes).
 
 ```python
 import asyncio
@@ -86,7 +86,7 @@ async def resumable_session_example():
                     update = message.session_resumption_update
                     if update.resumable and update.new_handle:
                         session_handle = update.new_handle
-                        print(f"Received session handle: {session_handle}")
+                        print("Received a session handle.")
                         # For demonstration, we break to simulate a disconnect
                         # after receiving a handle.
                         break
@@ -100,7 +100,7 @@ async def resumable_session_example():
         print("Did not receive a session handle. Cannot demonstrate resumption.")
         return
 
-    print(f"\nSimulating disconnect and reconnecting with handle {session_handle}...")
+    print("\nSimulating disconnect and reconnecting with the saved handle...")
 
     try:
         async with client.aio.live.connect(
@@ -119,7 +119,7 @@ async def resumable_session_example():
                     update = message.session_resumption_update
                     if update.resumable and update.new_handle:
                         session_handle = update.new_handle
-                        print(f"Received updated session handle: {session_handle}")
+                        print("Received an updated session handle.")
                 if message.server_content:
                     print(f"Received server content: {message.server_content}")
                     if message.server_content.turn_complete:
@@ -246,6 +246,7 @@ config = {
 - Corrected from the official docs: the transparent-mode config used `"session_resumption_config": {"transparent": True}`; the google-genai 3.6.1 `LiveConnectConfig` field is `session_resumption` (`SessionResumptionConfig` has `handle` and `transparent`).
 - Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
 
 ## Related
 

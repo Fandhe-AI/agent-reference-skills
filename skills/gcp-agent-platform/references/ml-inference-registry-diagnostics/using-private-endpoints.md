@@ -40,11 +40,13 @@ gcloud beta ai endpoints create \
 
 ### Get the inference URI after deploying
 
+Adapted (not in the official docs): the format is `value(name.basename())` (Notes).
+
 ```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
           --region=REGION \
           --filter=displayName:ENDPOINT_DISPLAY_NAME \
-          --format="value(ENDPOINT_ID.scope())")
+          --format="value(name.basename())")
 ```
 
 ```bash
@@ -109,6 +111,7 @@ gcloud beta ai endpoints create \
 - Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
+- Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
 
 ## Related
 

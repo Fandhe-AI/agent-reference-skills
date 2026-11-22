@@ -40,16 +40,20 @@ Guide voice tone and accent with system instructions (for example, "English with
 
 Configure the custom voice in the initial `setup` payload sent over the WebSocket connection. Replace `VOICE_SAMPLE` with a base64-encoded PCM audio string (10-20s sample) and `VOICE_MIME_TYPE` with the MIME type for PCM audio, for example `"audio/pcm;rate=24000"`.
 
-Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction; the value is the placeholder `VOICE_MIME_TYPE`.
+Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate (Notes).
 
 ```python
 import base64
 import json
+import wave
 import websockets
 
 # Load custom voice audio (PCM s16le, e.g., 24kHz)
-with open("/path/to/your/audio_sample.wav", "rb") as f:
-    wav_b64 = base64.b64encode(f.read()).decode("utf-8")
+with wave.open("/path/to/your/audio_sample.wav", "rb") as w:
+    if w.getsampwidth() != 2:
+        raise ValueError("expected 16-bit PCM")
+    sample_rate = w.getframerate()
+    pcm_b64 = base64.b64encode(w.readframes(w.getnframes())).decode("utf-8")
 
 # Setup generation config with custom voice
 GENERATION_CONFIG = {
@@ -57,8 +61,8 @@ GENERATION_CONFIG = {
     "speech_config": {
         "voice_config": {
             "replicated_voice_config": {
-                "voice_sample_audio": "VOICE_SAMPLE",
-                "mime_type": "VOICE_MIME_TYPE",
+                "voice_sample_audio": pcm_b64,
+                "mime_type": f"audio/pcm;rate={sample_rate}",
             }
         }
     },
@@ -80,14 +84,16 @@ SETUP_MESSAGE = {
 
 ### Configure voice activity detection
 
+Adapted (not in the official docs): `"low"` is written as the enum values `START_SENSITIVITY_LOW` / `END_SENSITIVITY_LOW` (Notes).
+
 ```python
 config = {
     "response_modalities": ["audio"],
     "realtime_input_config": {
         "automatic_activity_detection": {
             "disabled": False, # default
-            "start_of_speech_sensitivity": "low",
-            "end_of_speech_sensitivity": "low",
+            "start_of_speech_sensitivity": "START_SENSITIVITY_LOW",
+            "end_of_speech_sensitivity": "END_SENSITIVITY_LOW",
             "prefix_padding_ms": 20,
             "silence_duration_ms": 100,
         }
@@ -138,10 +144,10 @@ config = {
 - Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds."
 - Custom voices (`replicated_voice_config` in `voice_config`, configured per session, nothing to upload or train in advance) are only available to select customers; request access through your Google Cloud account team. You are responsible for securing all consents and rights for processing face and/or voice samples, and must comply with the GenAI Prohibited Use Policy, the Google Cloud Acceptable Use Policy and Section 32 of the Service Specific Terms.
 - Recording tips: speak naturally (no "radio voice"), limit background noise, smile slightly. Recommended scripts: a phonetic standard script (best overall quality) and a storyteller script (emotion and dynamic range); see the source page for the texts. A custom voice can be paired with a prebuilt or custom avatar (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-live-avatars).
-- Corrected from the official docs: `"mime_type": "VOICE_MIME_TYPEaudio/pcm;rate=24000"` became `"mime_type": "VOICE_MIME_TYPE"` (the example also reads `wav_b64` but sends the `VOICE_SAMPLE` placeholder; kept as written).
-- Not confirmed in the official docs: the VAD sample passes `"low"` for `start_of_speech_sensitivity` / `end_of_speech_sensitivity` (kept as written). google-genai 3.6.1 (`google/genai/types.py`) defines the enum members `START_SENSITIVITY_UNSPECIFIED` / `START_SENSITIVITY_HIGH` / `START_SENSITIVITY_LOW` and `END_SENSITIVITY_UNSPECIFIED` / `END_SENSITIVITY_HIGH` / `END_SENSITIVITY_LOW`; a value that is not a member, such as `"low"`, makes the SDK emit a "not a valid" warning and pass the value through unchanged. Whether the service accepts `"low"` is not stated in the source.
+- Corrected from the official docs: `"mime_type": "VOICE_MIME_TYPEaudio/pcm;rate=24000"` mixes the placeholder with an example value. Adapted from the official docs: the source reads the whole WAV file into `wav_b64` but sends the `VOICE_SAMPLE` placeholder; the example sends the base64 of the PCM frames only (without the WAV header, which `wave` separates), with `mime_type` `audio/pcm;rate=` and the file's sample rate.
 - When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The server sends a `BidiGenerateContentServerContent` message reporting the interruption, discards pending function calls and sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the VAD example sets both sensitivities to `"low"`. In google-genai 3.6.1, `StartSensitivity` and `EndSensitivity` have only `*_UNSPECIFIED`, `*_HIGH` and `*_LOW` values (`START_SENSITIVITY_LOW`, `END_SENSITIVITY_LOW`), and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid StartSensitivity".
 
 ## Related
 

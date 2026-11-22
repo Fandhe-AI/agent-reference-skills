@@ -104,10 +104,12 @@ async def send_video_stream(session):
 
 ### Configure media resolution
 
+Adapted (not in the official docs): `"low"` is written as `MEDIA_RESOLUTION_LOW` (Notes).
+
 ```python
 config = {
     "response_modalities": ["audio"],
-    "media_resolution": "low",
+    "media_resolution": "MEDIA_RESOLUTION_LOW",
 }
 ```
 
@@ -121,9 +123,9 @@ config = {
 
 - Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
-- `media_resolution`: google-genai 3.6.1 names the `MediaResolution` enum members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`; the source's short values are kept as written.
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table keeps the source's short values.
 
 ## Related
 

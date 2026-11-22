@@ -61,21 +61,23 @@ for chunk in chat_session.send_message_stream("Why is the sky blue?"):
 
 Request body (the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders are replaced before sending):
 
+Adapted (not in the official docs): each `parts` is an array (Notes).
+
 ```bash
 cat > request.json << 'EOF'
 {
   "contents": [
     {
       "role": "user",
-      "parts": { "text": "TEXT1" }
+      "parts": [{ "text": "TEXT1" }]
     },
     {
       "role": "model",
-      "parts": { "text": "What a great question!" }
+      "parts": [{ "text": "What a great question!" }]
     },
     {
       "role": "user",
-      "parts": { "text": "TEXT2" }
+      "parts": [{ "text": "TEXT2" }]
     }
   ],
   "generation_config": {
@@ -98,7 +100,7 @@ curl -q --fail-with-body -X POST \
 
 ## Notes
 
-- The official example passes a single object for `parts`; the Discovery document (`aiplatform.v1`) defines `Content.parts` as an array. The example is kept as written.
+- Adapted from the official docs: the official example passes a single object for `parts`; the Discovery document (`aiplatform.v1`) defines `Content.parts` as an array, so the example wraps each in an array.
 - REST replacements: `GENERATE_RESPONSE_METHOD` is `streamGenerateContent` (streamed as it's generated, to reduce perceived latency) or `generateContent` (returned after it's fully generated); `LOCATION` is the region to process the request; `PROJECT_ID` is your project ID; `MODEL_ID` is the model ID of the multimodal model; `TEXT1` is the first prompt of the multi-turn conversation (for example `What are all the colors in a rainbow?`); `TEXT2` is the second prompt (for example `Why does it appear when it rains?`); `TEMPERATURE` controls randomness in token selection during sampling when `topP` and `topK` are applied (`1.0` is the recommended starting value; increase it if the response is too generic, too short or a fallback response; increasing it to at least `0.1` may help if the model enters infinite generation).
 - Agent Studio console parameters: Model; Region; Temperature; Output token limit (maximum tokens generated; a token is approximately four characters, 100 tokens are roughly 60-80 words); Add stop sequence (optional, up to five; generation stops when one is met and it isn't included in the response); under Advanced, Top-K (`1` is greedy decoding, `3` selects from the three most probable tokens using temperature), Top-P (tokens are selected from most to least probable until their probabilities sum to top-P; `0` gives the least variable results), and Enable Grounding.
 - Multi-turn behavior: Agent Platform locally stores the initial content and prompts and sends all of it with each subsequent request, so the input cost of each message is a running total of everything already sent. For a sufficiently large initial content, use context caching when you create the initial model object.

@@ -137,6 +137,8 @@ curl -q --fail-with-body -X POST \
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a string, and its log line no longer prints the query (Notes).
+
 ```python
 import functions_framework
 import json
@@ -152,11 +154,11 @@ def custom_search_wrapper(request):
 
     request_json = request.get_json(silent=True)
 
-    if not request_json or 'query' not in request_json:
+    if not isinstance(request_json, dict) or not isinstance(request_json.get('query'), str):
         return jsonify({"error": "Invalid request. JSON body with 'query' field is required."}), 400
 
     user_query = request_json['query']
-    print(f"Received query: '{user_query}'. Responding with fixed data.")
+    print("Received a query. Responding with fixed data.")
 
     # --- FIXED RESPONSE ---
     # This is a hardcoded response. In a real scenario, you would
@@ -183,16 +185,22 @@ functions-framework>=3.0.0
 Flask>=2.0.0
 ```
 
-From the directory containing `main.py` and `requirements.txt`:
+From the directory containing `main.py` and `requirements.txt`, with `GATEWAY_SA_EMAIL` set to a service account that you create for the gateway backend:
+
+Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, and only `GATEWAY_SA_EMAIL` gets the invoker role (Notes).
 
 ```bash
-gcloud functions deploy custom_search_wrapper \
+gcloud functions deploy custom-search-wrapper \
   --runtime python311 \
   --trigger-http \
   --entry-point custom_search_wrapper \
   --region YOUR_REGION \
-  --allow-unauthenticated \
+  --no-allow-unauthenticated \
   --gen2
+
+gcloud functions add-invoker-policy-binding custom-search-wrapper \
+  --region=YOUR_REGION \
+  --member=serviceAccount:GATEWAY_SA_EMAIL
 ```
 
 ### Secure with API Gateway and an API key
@@ -254,6 +262,8 @@ securityDefinitions:
     in: query
 ```
 
+Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the private function as that service account (Notes).
+
 ```bash
 # 1. Create an API
 gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_ID
@@ -262,6 +272,7 @@ gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_I
 gcloud api-gateway api-configs create v1 \
   --api=custom-search-gemini-api \
   --openapi-spec=openapi-spec.yaml \
+  --backend-auth-service-account=GATEWAY_SA_EMAIL \
   --project=YOUR_PROJECT_ID \
   --display-name="Version 1"
 
@@ -292,9 +303,9 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Before you begin: enable the Agent Platform API (`aiplatform.googleapis.com`) in the project; install and initialize the Google Cloud CLI to follow the endpoint setup.
 - Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
 - Corrected from the official docs: the source labels the dependency file `requirements.py` but the deployment step refers to `requirements.txt`; the contents are pip requirements.
-- The function name `custom_search_wrapper` in `gcloud functions deploy` is kept as written; the gcloud 593.0.0 help for `functions deploy` describes `NAME` only as the "ID of the function or fully qualified identifier for the function" and states no character rules, and `--gen2` / `--runtime` are current (not deprecated) flags there.
+- Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
-- Permissive setting: `--allow-unauthenticated` makes the Cloud Run function publicly invokable; the source adds it because API Gateway handles authentication, and the function's trigger URL (`https://....run.app`) is therefore reachable without credentials. Try it in a disposable project first.
+- Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
 - The Discovery document for `aiplatform` v1 marks `apiAuth` as deprecated in favor of `authConfig` on `ExternalApi`; the source examples use `apiAuth`, copied as written. The source REST body writes `api_spec` in snake case (the Discovery field name is `apiSpec`).
 - The source REST uses API version `v1beta1`; the Python example sets `api_version="v1"`.
@@ -303,6 +314,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs.
 
 ## Related
 

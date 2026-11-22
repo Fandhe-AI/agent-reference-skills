@@ -148,14 +148,16 @@ print(response.text)
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD
 ```
 
+Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
+
 ```json
 {
-  "contents": {
+  "contents": [{
     "role": "user",
-    "parts": {
+    "parts": [{
       "text": "List a few popular cookie recipes."
-    }
-  },
+    }]
+  }],
   "generation_config": {
     "maxOutputTokens": 2048,
     "responseMimeType": "application/json",
@@ -254,7 +256,7 @@ curl -q --fail-with-body -X POST \
 
 ## Notes
 
-- The official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays. The example is kept as written.
+- Adapted from the official docs: the official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays, so the example wraps both in arrays.
 - GenerateContent REST placeholders: `GENERATE_RESPONSE_METHOD` is `streamGenerateContent` (streamed as it's generated, to reduce perceived latency) or `generateContent` (returned after it's fully generated); `LOCATION` is the region to process the request; `PROJECT_ID` is your project ID; `MODEL_ID` is the model ID of the multimodal model to use; `ROLE` is the role in the conversation, required even in single-turn use cases (`USER` for content sent by you); `TEXT` is the text instructions in the prompt; `RESPONSE_MIME_TYPE` is the format type of the generated candidate text (see `responseMimeType` in the `generateContent` reference); `RESPONSE_SCHEMA` is the schema the model follows (use `description` to describe the schema's purpose and its properties).
 - Supported schema fields (an unsupported field is ignored and the request is still handled): `anyOf`, `enum`, `format`, `items`, `maximum`, `maxItems`, `minimum`, `minItems`, `nullable`, `properties`, `description`, `propertyOrdering`, `required`; the constraints are in Options / Props.
 - Supported Gemini models: Gemini Robotics ER 2 (preview), Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.

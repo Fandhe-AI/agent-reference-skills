@@ -165,7 +165,7 @@ When Search Suggestions are returned you must display the queries in `webSearchQ
 ]
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents` and `parts` are arrays (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -173,12 +173,12 @@ curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-3.5-flash:generateContent -d '{
-    "contents": {
+    "contents": [{
       "role": "user",
-      "parts": {
+      "parts": [{
         "text": "Why is the sky blue?"
-      }
-    },
+      }]
+    }],
     "tools": [
       {
         "googleSearch": {}
@@ -203,7 +203,7 @@ curl -q --fail-with-body -X POST \
 - Web publishers: Grounding with Google Search does not use pages that disallow Google-Extended (manage with robots.txt).
 - Metadata may be missing, and the response then isn't grounded, for reasons such as low source relevance or incomplete information in the response.
 - The REST examples use API version `v1`. The source's REST body template writes `exclude_domains` in snake case and is kept as written; the field in the Discovery document (`aiplatform.v1`, `GoogleCloudAiplatformV1ToolGoogleSearch`) is `excludeDomains`. The Python SDK field is `exclude_domains`.
-- The official Search Suggestions curl example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays. The example is kept as written. The other REST examples on this page pass arrays.
+- Adapted from the official docs: the official Search Suggestions curl example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays, so the example wraps both in arrays, as the other REST examples on this page do.
 - Distance line: this page uses the Google Gen AI SDK against the Agent Platform endpoint with Application Default Credentials (`GOOGLE_GENAI_USE_ENTERPRISE=True`); Gemini Developer API keys and Google AI Studio belong to the `google-gemini-api` skill.
 - The source also shows Console (Agent Studio), Go, Java, Node.js and PowerShell forms; they are omitted, as are the full JSON response example and the example-response comment lines after `print(response.text)`. The Search Suggestions fragment (a source JSON fragment with a trailing comma) is tagged `text`; the REST request template is tagged `text` because `LATITUDE` / `LONGITUDE` are unquoted numeric placeholders.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
