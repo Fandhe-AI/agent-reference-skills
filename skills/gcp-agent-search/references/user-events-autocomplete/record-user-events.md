@@ -51,19 +51,15 @@ _gre.dataStoreId = 'DATA_STORE_ID';
 
 ### REST (`userEvents.write`)
 
-Send a POST request to `userEvents:write` from your backend. For location-level recording use `https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION/userEvents:write`. The example below targets the `global` location. Not in the official docs: for an app in `us` or `eu`, use the regional host (`us-discoveryengine.googleapis.com` or `eu-discoveryengine.googleapis.com`, as in `references/gemini-enterprise-connectors-data-stores/connect-cloud-storage.md` of this skill) and the same location in all three places: the URL, the `engine` name and `documents[].name`.
+Send a POST request to `userEvents:write` from your backend. For location-level recording use `https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION/userEvents:write`. Run the command by itself and type `USER_PSEUDO_ID` on one line after the prompt appears; `jq` (required) encodes it as a JSON string, and nothing is sent if the input ends first, the line is empty, or more input follows when standard input is not a terminal. The example below targets the `global` location. Not in the official docs: for an app in `us` or `eu`, use the regional host (`us-discoveryengine.googleapis.com` or `eu-discoveryengine.googleapis.com`, as in `references/gemini-enterprise-connectors-data-stores/connect-cloud-storage.md` of this skill) and the same location in all three places: the URL, the `engine` name and `documents[].name`.
 
-Adapted (not in the official docs): `userPseudoId` is the `USER_PSEUDO_ID` placeholder instead of the source's fixed `"visitor0"`. `eventTime` is the `EVENT_TIME` placeholder instead of the source's fixed `"2020-01-01T03:33:33.000001Z"`, so that each recorded event carries its actual time. `documents[]` also sends the full document resource `name` (`projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`, `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document), because this request writes at location level, where the source's user events page says "you must supply the document's resource name (`name`)"; the source example sends only `"id": "abc"`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): `userPseudoId` is read at the `USER_PSEUDO_ID` prompt instead of the source's fixed `"visitor0"`: the request body is built with `printf '%s\n' ... | jq -Rn '[inputs] as [...] | {...}'` from the value read by `IFS= read -r USER_PSEUDO_ID`, rejected with `[ -n ... ]` when empty and sent on standard input with `--data @-`, so apostrophes, double quotes and backslashes in the ID cannot break the shell quoting or the JSON; when standard input is not a terminal, `{ [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; }` stops the command if more input follows (as in the recording example of configure-advanced-autocomplete.md). `eventTime` is the `EVENT_TIME` placeholder instead of the source's fixed `"2020-01-01T03:33:33.000001Z"`, so that each recorded event carries its actual time. `documents[]` also sends the full document resource `name` (`projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`, `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document), because this request writes at location level, where the source's user events page says "you must supply the document's resource name (`name`)"; the source example sends only `"id": "abc"`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
-     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     -H "Content-Type: application/json; charset=utf-8" \
-     "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:write" \
-     -d '{
+( set +x; set +a; unset TOKEN USER_PSEUDO_ID EXTRA_LINE BODY; printf '%s: ' USER_PSEUDO_ID >&2 && IFS= read -r USER_PSEUDO_ID && { [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; } && [ -n "$USER_PSEUDO_ID" ] && BODY=$(printf '%s\n' "$USER_PSEUDO_ID" |
+jq -Rn '[inputs] as [$user_pseudo_id] | {
          "eventType": "view-item",
-         "userPseudoId": "USER_PSEUDO_ID",
+         "userPseudoId": $user_pseudo_id,
          "engine": "projects/PROJECT_NUMBER/locations/global/collections/default_collection/engines/APP_ID",
          "eventTime": "EVENT_TIME",
          "tagIds": ["321"],
@@ -89,7 +85,14 @@ curl -q --fail-with-body -X POST \
           "referrerUri": "http://example",
           "pageViewId": "currentPageUri"
          }
-        }' )
+        }') &&
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" |
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:write" \
+     --data @- )
 ```
 
 ## Options / Props
@@ -124,7 +127,7 @@ curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the source does not define `PROJECT_ID`, `LOCATION_ID`, `PROJECT_NUMBER` or `LOCATION`; the table names the resource each one belongs to. The `discoveryengine.v1` Discovery document describes `UserEvent.engine` as "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`." and the `userEvents.write` parent for location-level recording as `projects/{project}/locations/{location}`.
 - Corrected from the official docs: the source's location-level `userEvents:write` example sends `"documents": [{"id": "abc"}]`, while the source's user events page says "When you ingest or record events at a location level, you must supply the document's resource name (`name`)"; the example here adds the full `name` (form from `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document) and keeps `id`.
 - Adapted from the official docs: the source's `userEvents:write` example sends the fixed `"eventTime": "2020-01-01T03:33:33.000001Z"`; the example here sends `EVENT_TIME`, the actual time of the event.
-- Adapted from the official docs: the source's `userEvents:write` example sends the fixed `"userPseudoId": "visitor0"`; the example here sends the `USER_PSEUDO_ID` placeholder.
+- Adapted from the official docs: the source's `userEvents:write` example sends the fixed `"userPseudoId": "visitor0"` inside the single-quoted `-d '{...}'` body; the example here reads `USER_PSEUDO_ID` at a prompt and builds the body with `jq`, as the recording example in configure-advanced-autocomplete.md does.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/record-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

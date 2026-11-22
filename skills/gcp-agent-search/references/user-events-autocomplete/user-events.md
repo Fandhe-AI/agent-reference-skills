@@ -35,7 +35,9 @@ var user_event = {
 };
 ```
 
-### Minimum required `search` object (JavaScript Pixel)
+### `search` object (JavaScript Pixel)
+
+The source shows this object under "Minimum required search object", but it is not a single minimal event: "At least one of `searchQuery` or `pageCategory` field is required": "Provide `searchQuery` for search events where the user entered a text query." and "Provide `pageCategory` when the user navigated to items of interest by browsing, that is, by clicking categories instead of by entering a text query." The source says "The `attributionToken` field is optional; it is used to measure performance." and "`search` and `view-item` events that are generated from recommendations clicks should have an attribution token". Send the fields that apply to the event.
 
 Adapted (not in the official docs): the source's fixed `"eventTime": "2020-01-01T03:33:33.000001Z"` is left out, because "Timestamps are recorded automatically for events collected using the JavaScript Pixel." (the source); real event times belong in the import examples. `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
 

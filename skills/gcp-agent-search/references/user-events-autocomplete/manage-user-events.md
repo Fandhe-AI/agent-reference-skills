@@ -10,6 +10,8 @@ View aggregated user event metrics in the Google Cloud console and remove incorr
 
 ### Purge user events
 
+Before you run it, confirm the target project, data store and time range (the `filter`): matching events are permanently deleted (`PurgeUserEventsRequest` in the `discoveryengine` `v1` Discovery document: "The `force` field is currently not supported. Purge user event requests will permanently delete all purgeable events."). Try it in a disposable project first and verify the filter on a narrow time range.
+
 Adapted (not in the official docs): removed the trailing comma after the `filter` member so the request body is valid JSON. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
@@ -86,7 +88,6 @@ eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart
   - Number of unjoined events: Shown per app.
   - Percentage change in number of events: Over a period.
   - Average count of event type per document: Plus metrics per event type over time. Metrics appear about 24 hours after you first upload events.
-- Purging permanently deletes the selected user events and cannot be undone; try it in a disposable project first and verify the filter on a narrow time range. The Discovery document for `PurgeUserEventsRequest` states the `force` field "is currently not supported" and that purge requests permanently delete all purgeable events.
 - Adapted from the official docs: the original request body was `{ "filter":"eventTime > ... eventTime < ...", }` with a trailing comma, which is not valid JSON.
 - The source also shows the console path (AI Applications page, then the app's Data page, Events tab).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` and `-H "Authorization: Bearer "$(gcloud auth application-default print-access-token)""` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
