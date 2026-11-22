@@ -87,7 +87,7 @@ curl -q --fail-with-body -X PATCH \
 
 ### Metadata file
 
-Adapted (not in the official docs): added the two missing commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"` so the example is valid JSON.
+Adapted (not in the official docs): added the two missing commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"` so the example is valid JSON, and replaced the source's `start_time` value, the format string `"%Y-%m-%d%ET%H:%M:%E*S%Ez"`, with an example timestamp in that format, `"2026-01-15T09:30:00.000Z"`. The format is a date, `T`, the time with fractional seconds, and the UTC offset (`Z` or `+HH:MM`).
 
 ```json
 {
@@ -102,7 +102,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
   ],
   "custom_key": "custom value",
   "conversation_id": "custom-conversation-id",
-  "start_time": "%Y-%m-%d%ET%H:%M:%E*S%Ez"
+  "start_time": "2026-01-15T09:30:00.000Z"
 }
 ```
 
@@ -113,7 +113,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 | Request command | Number of files | Speech-to-Text | Redaction | Metadata ingestion | Automatic analysis |
 |---|---|---|---|---|---|
 | UploadConversation | 1 | ✔ | ✔ | ✔ | With analysis rules or the upload conversation analysis percentage in project settings |
-| IngestConversations | All files in a bucket | ✔ | ✔ | ✔ | With analysis rules only |
+| IngestConversations | All files in a bucket | ✔ | ✔ | ✔ | With analysis rules only (run `BulkAnalyzeConversations` after ingest; see Notes) |
 
 ## Notes
 

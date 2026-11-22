@@ -83,7 +83,7 @@ bq query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FRO
 
 All summaries (latest and past) are available as sentence-level annotations.
 
-Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
+Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
 
 ```bash
 bq query --use_legacy_sql=false <<'EOF'
@@ -97,7 +97,7 @@ SELECT
 FROM
   DATASET.TABLE,
   UNNEST(`sentences`) AS sen,
-  UNNEST(`sen.annotations`) AS ant
+  UNNEST(sen.annotations) AS ant
 WHERE ant.type = 'CONVERSATION_SUMMARIZATION_SUGGESTION'
 EOF
 ```
@@ -110,6 +110,7 @@ EOF
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Adapted from the official docs: the source summarization command uses `-d '{annotator_selector: {run_summarization_annotator: true, summarization_config: {generator: '"projects/PROJECT_ID/locations/global/generators/generator_id"}}}'` and a URL ending in `CONVERSATION_ID/`; the settings command is `curl -X PATCH ... -d '{analysis_config: {annotator_selector: {run_summarization_annotator: true}}}' "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/settings?updateMask=analysis_config"` (with `contactcenterinsights.settings.update`), which the page replaces with analysis rules (see the analysis rules Adapted line below); the BigQuery sentence query uses an unquoted `<<EOF` heredoc around backticked identifiers. In the summarization command, only quoting and the `analyses` path segment were changed; the settings command is not shown on the page, and the sentence query is adapted as described below.
 - Adapted from the official docs: the source's sentence query selects `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text') AS summary_text`. The v19 schema gives `sentences.annotations. annotationRecord` the type `JSON`, and the official docs show no sample value, so the page handles both shapes in one expression. The BigQuery `JSON_VALUE` reference says that without a `json_path` "the JSONPath `$` symbol is applied", that it "Removes the outermost quotes and unescapes the values" and that it "Returns a SQL `NULL` if a non-scalar value is selected.": for an object root the first branch reads `$.text` and the inner `JSON_VALUE` of the second branch is `NULL`; for a JSON-encoded string root the first branch is `NULL` and the second unwraps the string, parses it with `PARSE_JSON` ("Converts a JSON-formatted `STRING` value to a `JSON` value") and reads `$.text`. With the `SAFE.` prefix, `PARSE_JSON` "will return `NULL` instead of an error" for a string that is not JSON. This query was not run.
+- Corrected from the official docs: the source's query writes ``UNNEST(`sen.annotations`) AS ant``; with backticks around the whole `sen.annotations`, GoogleSQL reads it as one quoted identifier instead of the field `annotations` of the alias `sen`, so the page writes `UNNEST(sen.annotations)`. This query was not run.
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/functions-reference (`SAFE.` prefix; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/json_functions (`JSON_VALUE`, `PARSE_JSON`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Billing: CX Insights uses Agent Assist to generate summaries, so you see an additional line item for Agent Assist API usage (see the Agent Assist pricing page). Each analysis with the default annotator selector incurs an additional charge.

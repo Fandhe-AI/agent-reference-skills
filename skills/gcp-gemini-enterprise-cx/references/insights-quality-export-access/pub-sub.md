@@ -56,9 +56,11 @@ Response:
 
 ### Enable notifications (Python)
 
+Adapted (not in the official docs): the update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsub_notification_settings`, instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
+
 ```python
-from google.api_core import protobuf_helpers
 from google.cloud import contact_center_insights_v1
+from google.protobuf import field_mask_pb2
 
 
 def enable_pubsub_notifications(
@@ -93,7 +95,7 @@ def enable_pubsub_notifications(
         "create-analysis": topic_create_analysis,
     }
 
-    update_mask = protobuf_helpers.field_mask(None, type(settings).pb(settings))
+    update_mask = field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])
 
     # Call the Insights client to enable Pub/Sub notifications.
     insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
@@ -119,6 +121,7 @@ def enable_pubsub_notifications(
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub (Pub/Sub Publisher; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/topics/add-iam-policy-binding (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
+- Adapted from the official docs: the source's Python sample builds the update mask with `protobuf_helpers.field_mask(None, type(settings).pb(settings))`; `google.api_core.protobuf_helpers.field_mask` returns "the list of field names that have different values between the two messages", and `None` "will be interpreted as an empty message", so the mask covers every field set on `settings`. The page names only `pubsub_notification_settings`, as the REST request does.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/pub-sub (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Adapted from the official docs: the original request body ends with `},` after the `pubsub_notification_settings` object, which is invalid JSON; the trailing comma was removed.
