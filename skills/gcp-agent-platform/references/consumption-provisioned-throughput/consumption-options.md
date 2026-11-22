@@ -34,7 +34,7 @@ client = genai.Client(
 ### Combine options for latency-sensitive workloads
 
 1. Cover baseline traffic with Provisioned Throughput: analyze minute- or second-level traffic patterns and cover the highest priority traffic.
-2. Manage spillover traffic with Standard PayGo (the default for traffic above the Provisioned Throughput baseline) or Priority PayGo (reliable performance at a premium price, subject to the ramp limit).
+2. Manage spillover traffic with Standard PayGo (the default for traffic above the Provisioned Throughput baseline) or Priority PayGo (reliable performance at a premium price, subject to the ramp limit; the Priority PayGo page says its limits apply immediately with no ramp-up, see Notes and [priority-paygo.md](./priority-paygo.md)).
 
 ## Options / Props
 
