@@ -14,6 +14,8 @@ The Python examples on this page use the `agentplatform` package from `google-cl
 
 Requires the `v1beta1` API version. Add agent code later with `client.runtimes.update(...)`. Not in the official docs: that update call must pass `name`, `agent` and `config.staging_bucket`, because the SDK requires a staging bucket whenever a call sends an agent object; a unique `config.gcs_dir_name` is optional but recommended so that the call does not overwrite other artifacts in a shared bucket (the default prefix is `agent_engine/`, see the deploy example below). Without `config.staging_bucket`, google-cloud-agentplatform 2.10.0 raises `ValueError` with "Please provide a `staging_bucket` in `client.runtimes.create(...)`." (`_validate_staging_bucket_or_raise` in `_runtimes_utils.py`, which `_set_package_spec` calls for both `create` and `update`). See manage-deployed-agents.md in agent-runtime-deploy-manage.
 
+These examples assume that `PROJECT_ID` and `LOCATION` are already defined as Python strings, for example `PROJECT_ID = "my-project"` and `LOCATION = "us-central1"` (not in the official docs; setup.md in agent-runtime-develop writes them as string literals, `project="PROJECT_ID"` and `location="LOCATION"`).
+
 ```python
 import agentplatform
 from agentplatform import types
@@ -48,6 +50,8 @@ agent = Agent(
 This example also sets `gcs_dir_name` to `GCS_DIR_NAME`, a folder name unique to this deployment (Adapted below); without it the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform and google-cloud-agentplatform 2.10.0), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (Create a staging bucket in setup.md, agent-runtime-develop category). Not in the official docs: `gcs_dir_name` only prevents object-name collisions; any principal that can write to the bucket can replace the serialized agent or the dependencies under another deployment's prefix, so share a bucket only among deployers you trust equally, and use a dedicated bucket across trust boundaries (as setup.md in agent-runtime-develop says for bucket-wide write roles).
 
 Deploy from a supported Python minor version, and if you set `python_version` in `config`, it must match your local one (not in the official docs): runtime.md in agent-runtime-develop says "the agent object is pickled with your local Python, so run the deployment from a supported Python minor version".
+
+The deploy example also uses `PROJECT_ID` and `LOCATION` as already defined Python strings, as above (not in the official docs).
 
 Adapted (not in the official docs): the staging bucket line was written as `f"gs://"BUCKET_NAME",` (a syntax error); it is now the string `"gs://BUCKET_NAME"`, where `BUCKET_NAME` is the name of your Cloud Storage bucket. The requirement `google-cloud-agentplatform[adk,runtimes]` is now `google-cloud-agentplatform[adk,agent-engines]`, because 2.10.0 has no `runtimes` extra and `client.runtimes` needs the `agent-engines` extra. Also, `requirements` pins `google-cloud-agentplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The pins assume that the local distribution is `google-cloud-agentplatform`, the one this `requirements` installs: google-cloud-aiplatform 2.10.0 also ships the `agentplatform` module (its `top_level.txt` lists `agentplatform`), and with only that installed, `version('google-cloud-agentplatform')` raises `PackageNotFoundError`. Also added `"gcs_dir_name": "GCS_DIR_NAME"`, which must be unique per deployment.
 
@@ -109,13 +113,16 @@ principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatfor
 
 Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
 
-Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`.
+Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`. Also added `--condition=None`, so that the command does not stop at a condition prompt when the policy already has conditional bindings (Notes).
 
 ```bash
 gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
     --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PARENT_PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
-    --role="roles/agentregistry.viewer"
+    --role="roles/agentregistry.viewer" \
+    --condition=None
 ```
+
+If your organization requires an IAM condition on this binding, pass that condition instead of `None` (not in the official docs).
 
 ### Grant a role to all agents in a project or an organization
 
@@ -233,6 +240,7 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Token binding: the source says the CAA policy enforces mTLS binding "to ensure that the agent's credentials in the form of certificate-bound tokens can only be used from their intended, trusted runtime environment (for example, a Cloud Run container). This security baseline makes stolen credentials un-replayable, protecting against Credential Theft and Account Takeover (ATO)." The intro states the condition under which that holds instead.
 - `roles/browser`: the source's purpose for it is "Grant access to basic Google Cloud functionalities." The IAM roles page describes Browser (`roles/browser`) as "Read access to browse the hierarchy for a project, including the folder, organization, and allow policy. This role doesn't include permission to view resources in the project.", with `resourcemanager.folders.get`, `resourcemanager.folders.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.list` (https://docs.cloud.google.com/iam/docs/roles-permissions/browser); the table uses that description.
 - Policy inheritance: "Resources inherit the allow policies of the parent resource." (https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control); inheritance goes from a parent to its children, so a project grant of `roles/browser` does not give access to the project's folder or organization (not in the official docs).
+- Adapted from the official docs: `--condition=None` is added to `gcloud projects add-iam-policy-binding`. The gcloud 593.0.0 help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", and gcloud (`googlecloudsdk/command_lib/iam/iam_util.py`) prompts "The policy contains bindings with conditions, so specifying a condition is required when adding a binding. Please specify a condition." or, when it cannot prompt, fails with "Adding a binding without specifying a condition to a policy containing conditions is prohibited in non-interactive mode. Run the command again with `--condition=None`". If your organization requires an IAM condition on this binding, pass that condition instead of `None`.
 ## Related
 
 - [agent-identity-overview.md](./agent-identity-overview.md)

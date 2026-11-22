@@ -18,13 +18,16 @@ Services that support Agent Identity: Gemini Enterprise Agent Platform Runtime (
 
 Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
 
-Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`.
+Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`. Also added `--condition=None`, so that the command does not stop at a condition prompt when the policy already has conditional bindings (Notes).
 
 ```bash
 gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
     --member="principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PARENT_PROJECT_NUMBER/locations/LOCATION/reasoningEngines/PARENT_AGENT_ENGINE_ID" \
-    --role="roles/agentregistry.viewer"
+    --role="roles/agentregistry.viewer" \
+    --condition=None
 ```
+
+If your organization requires an IAM condition on this binding, pass that condition instead of `None` (not in the official docs).
 
 ### Identifier formats
 
@@ -80,6 +83,7 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
 - Token binding: the source says access tokens are bound to the agent's certificates "to prevent token theft", and that the Context-Aware Access policy "ensures that certificate-bound tokens cannot be replayed outside their trusted runtime environment". The body states the condition under which that holds instead (not in the official docs): binding limits the reuse of a token that has leaked, not its exposure, and does not prevent reuse if the private key also leaks; this holds only while the mTLS binding (the default Context-Aware Access protection) is on, and Agent Runtime lets you opt out of it (see [agent-identity.md](./agent-identity.md)). For the path of each binding, per the source, agents "use mutual TLS (mTLS) with X.509 certificates when communicating directly with Google Cloud APIs" and "When agents interact across the Agent Gateway, they also use Demonstrating Proof of Possession (DPoP)".
 - Source: https://docs.cloud.google.com/logging/docs/audit/configure-data-access (Data Access audit logs "are disabled by default for all services except some BigQuery services")
 - HTTP basic auth: RFC 7617 says the scheme "is not considered to be a secure method of user authentication unless used in conjunction with some external secure system such as TLS (Transport Layer Security, [RFC5246]), as the user-id and password are passed over the network as cleartext" (https://www.rfc-editor.org/rfc/rfc7617).
+- Adapted from the official docs: `--condition=None` is added to `gcloud projects add-iam-policy-binding`. The gcloud 593.0.0 help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", and gcloud (`googlecloudsdk/command_lib/iam/iam_util.py`) prompts "The policy contains bindings with conditions, so specifying a condition is required when adding a binding. Please specify a condition." or, when it cannot prompt, fails with "Adding a binding without specifying a condition to a policy containing conditions is prohibited in non-interactive mode. Run the command again with `--condition=None`". If your organization requires an IAM condition on this binding, pass that condition instead of `None`.
 ## Related
 
 - [identity-delegation-architecture.md](./identity-delegation-architecture.md)
