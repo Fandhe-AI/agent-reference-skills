@@ -53,7 +53,7 @@ POST https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/loc
 }
 ```
 
-Save the body as `request.json`, then create the job and poll its status:
+Save the body as `request.json`, then create the job and poll its status. For a `us` or `eu` multi-region, check the batch API's host on the official locations page before you run it, because the sources disagree (see Notes):
 
 Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 

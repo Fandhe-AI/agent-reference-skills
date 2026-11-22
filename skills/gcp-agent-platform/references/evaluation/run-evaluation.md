@@ -90,9 +90,11 @@ comparison_result.show()
 
 ### Review or re-use generated rubrics
 
-`inference_model` is the model to generate responses with (a model name string, as in the other examples); the official guide does not assign it.
+Adapted (not in the official docs): the source passes `model=inference_model` without assigning it; the example assigns `inference_model = "gemini-2.5-flash"`, the model of the other examples on this page (Notes).
 
 ```python
+inference_model = "gemini-2.5-flash"
+
 # Step 1. Generate rubrics
 # Rubrics would be saved in a group named "general_quality_rubrics".
 data_with_rubrics = client.evals.generate_rubrics(
@@ -190,6 +192,7 @@ eval_result.show()
 - Corrected from the official docs: the first candidate was `model="gemini-2.0-flash",`. The model versions page lists `gemini-2.0-flash` in its "Retired models" table with retirement date June 1, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21), so the example uses `gemini-3.5-flash` (listed there as available, "May 19, 2026 | May 19, 2027 or later"; the model of the Agent Runtime ADK quickstart). The second candidate, `gemini-2.5-flash`, is kept, so the two candidates still differ.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/run-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes `!pip install -q google-cloud-aiplatform[evaluation]` unquoted.
+- Adapted from the official docs: the rubric re-use example's `inference_model` is undefined in the source; the example sets it to `"gemini-2.5-flash"`.
 
 ## Related
 

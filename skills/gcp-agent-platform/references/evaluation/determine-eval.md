@@ -25,7 +25,7 @@ eval_result = client.evals.evaluate(
 
 Generate rubrics separately to review or re-use them across models and agents:
 
-`eval_dataset_df` is a pandas DataFrame of prompts; the official guide does not define it on this page.
+`eval_dataset_df` is a pandas DataFrame of prompts; the official guide does not define it on this page. `generate_rubrics()` adds rubrics but no responses, so run `run_inference()` on its result before `evaluate()`, as in [run-evaluation.md](./run-evaluation.md#review-or-re-use-generated-rubrics), or supply a `response` column (not in the official docs).
 
 ```python
 from vertexai import types
