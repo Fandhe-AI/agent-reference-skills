@@ -88,6 +88,8 @@ displayName: Restrict creation of chat apps
 description: Chat apps cannot be created.
 ```
 
+Not in the official docs: to try this policy with the dry-run steps above, write the same `rules` under `dryRunSpec` instead of `spec`, as in the dry-run policy file above, and add `spec` only after you have verified the dry-run result; as above, this only creates a policy for the new constraint `custom.restrictChatApp`.
+
 Adapted (not in the official docs): the policy name now references `custom.restrictChatApp` (the constraint defined above) instead of `custom.restrictChatEngine`, and `rules` is a list as in the policy template above.
 
 ```yaml
