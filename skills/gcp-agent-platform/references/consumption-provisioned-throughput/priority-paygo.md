@@ -59,7 +59,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Use only Priority PayGo
 
-Add `X-Vertex-AI-LLM-Request-Type: shared` as well:
+Add `X-Vertex-AI-LLM-Request-Type: shared` as well; this skips Provisioned Throughput and requests Priority PayGo, and the response's `trafficType` shows how it was served (`ON_DEMAND` if downgraded; Notes):
 
 Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`); set `GOOGLE_CLOUD_LOCATION` to `global`, `us` or `eu`.
 
@@ -129,10 +129,12 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Request headers
 
+Adapted (not in the official docs): the second row's effect is reworded (Notes).
+
 | Header | Value | Effect |
 |---|---|---|
 | `X-Vertex-AI-LLM-Shared-Request-Type` | `priority` | Use Provisioned Throughput quota if available and spill over to Priority PayGo |
-| `X-Vertex-AI-LLM-Request-Type` | `shared` (together with the header above) | Use only Priority PayGo |
+| `X-Vertex-AI-LLM-Request-Type` | `shared` (together with the header above) | Skip Provisioned Throughput and request Priority PayGo; check `trafficType` in the response (`ON_DEMAND_PRIORITY`, or `ON_DEMAND` if downgraded) |
 
 ### Throughput limits (organization level, per model)
 
@@ -171,7 +173,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 - Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models.
 - Limits are available to the organization immediately, with no ramp-up period. The limit for a family applies independently to each model in that family (as for Standard PayGo).
-- Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
+- Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Adapted from the official docs: the source calls the `shared` + `priority` headers "Use only Priority PayGo"; the table words it as a request, because such requests can still be downgraded. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
 - Corrected from the official docs: the source's request bodies send `contents` and `parts` as single objects and the prompt with `"role": "model"` (`"contents": { "role": "model", "parts": { "text": "PROMPT_TEXT" } }`). In the Discovery document (`aiplatform.v1`), `GenerateContentRequest.contents` is an array of `Content` and `Content.parts` is an array of `Part` ("A list of Part objects that make up a single message."), and `Content.role` "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The examples use arrays and `"role": "user"` for the prompt.
 - Prices are not copied; see the Agent Platform pricing page. The source also shows a Python response repr, left out here.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

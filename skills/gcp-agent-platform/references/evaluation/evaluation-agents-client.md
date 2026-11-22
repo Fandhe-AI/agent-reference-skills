@@ -17,6 +17,15 @@ Adapted (not in the official docs): the brackets are a shell glob pattern (the m
 %pip install --upgrade --force-reinstall -q "google-cloud-aiplatform[evaluation]"
 ```
 
+In Colaboratory, set up your credentials before you initialize the client:
+
+```python
+from google.colab import auth
+auth.authenticate_user()
+```
+
+In other environments, set up Application Default Credentials, for example with `gcloud auth application-default login` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/authentication#client-libraries).
+
 Adapted (not in the official docs): `PROJECT_ID` and `LOCATION` (undefined in the source) are written as the string placeholders `"PROJECT_ID"` and `"LOCATION"`; replace them with your project ID and region (Notes). `GCS_DEST` gets a run-specific suffix (`uuid.uuid4().hex`) and is printed, so the clean-up can delete only this run's output. The source's `BUCKET_NAME` is written `EVAL_BUCKET_NAME` here and `STAGING_BUCKET_NAME` for `staging_bucket`, two separate buckets (Notes).
 
 ```python
@@ -198,7 +207,6 @@ evaluation_run.show()
 - Adapted from the official docs: the source calls `vertexai.agent_engines.AdkApp(...)` after only `import vertexai`. In google-cloud-aiplatform 2.10.0, `vertexai/__init__.py` serves only `preview`, `Client` and `types` through `__getattr__` and does not import the `vertexai.agent_engines` subpackage, and no module-level import on the path of this sample loads it (it is imported only inside functions of `vertexai/_genai/_agent_engines_utils.py`). So the attribute access would raise `AttributeError`, and `import vertexai.agent_engines` is added.
 - Deploying the agent creates an Agent Runtime resource (the source says deployment "can take up to 10 minutes"); try this in a disposable project first. Agent Runtime was formerly named Agent Engine; the SDK still uses `agent_engines` and `GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY`.
 - The ADK `Agent` here is Google's Agent Development Kit, unrelated to Claude Code or the Claude Agent SDK.
-- Authentication: the source shows `auth.authenticate_user()` for Colaboratory; no keys are inline.
 - The `%pip` lines are IPython / notebook magic syntax as written in the source, so the block is shown as `text`; it is not a shell command as written. The source also lists LangChain, LangGraph and CrewAI agent evaluation notebooks under "What's next".
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-agents-client (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes both `%pip install` requirements with extras unquoted.
