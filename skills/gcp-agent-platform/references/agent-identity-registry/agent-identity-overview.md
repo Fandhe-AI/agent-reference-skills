@@ -8,7 +8,7 @@ Agent Identity provides a strongly attested, cryptographic identity for each age
 
 Unlike service accounts, agent identities are not shared by multiple workloads by default, can't be impersonated, and don't allow developers to generate long-lived service account keys. Access tokens generated for Google Cloud are cryptographically bound to the agent's unique X.509 certificates to prevent token theft. Not in the official docs: binding does not stop a token from being exposed; binding prevents reuse of a leaked token from an environment that does not hold the matching certificate and private key; it does not protect against an attacker who also has the private key.
 
-Agent Identity works with Agent Registry and Agent Gateway: Agent Identity provisions cryptographic identities and manages credentials, Agent Registry catalogs the tools and destinations in your environment, and Agent Gateway enforces access policies and inspects network traffic when agents call those destinations.
+Agent Identity works with Agent Registry and Agent Gateway: Agent Identity provisions cryptographic identities and manages credentials, Agent Registry catalogs the tools and destinations in your environment, and Agent Gateway enforces access policies and inspects network traffic when agents call those destinations (not in the official docs: only for traffic that goes through Agent Gateway, and only when a matching authorization policy is attached; without one, requests pass through uninspected, and a policy in audit (dry-run) mode does not block).
 
 Services that support Agent Identity: Gemini Enterprise Agent Platform Runtime (*Agent Runtime*), Gemini Enterprise, Cloud Run and Google Kubernetes Engine.
 

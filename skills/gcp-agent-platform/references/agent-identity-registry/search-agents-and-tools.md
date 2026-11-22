@@ -94,6 +94,8 @@ curl -q --fail-with-body -X POST \
 
 ### Find components by source prefix
 
+URN prefix search with `agentId` applies to agents. For MCP servers, `mcpServerId` supports exact matches with `=` (not prefix search), or use a `displayName` prefix, as in the searchable fields table below (not in the official docs).
+
 Built-in Google agents and Google and Google Cloud remote MCP servers use `urn:agent:googleapis.com:` or `urn:mcp:googleapis.com:`. Project-scoped components use `urn:agent:projects-` or `urn:mcp:projects-` followed by the project number, for example `urn:agent:projects-PROJECT_NUMBER:`. Use the `agentId` field for agents.
 
 ```bash
