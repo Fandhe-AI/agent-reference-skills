@@ -12,6 +12,8 @@ After an order is Active, the default behavior applies automatically (no code ch
 
 ### Choose Provisioned Throughput or pay-as-you-go per request (Python)
 
+Set `GOOGLE_CLOUD_LOCATION` to the location where you bought Provisioned Throughput; use `global` only for a global order (not in the official docs).
+
 ```bash
 # Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
 # with appropriate values for your project.

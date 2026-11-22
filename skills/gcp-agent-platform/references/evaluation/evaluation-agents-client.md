@@ -73,7 +73,7 @@ my_agent = Agent(
 
 ### Deploy to Agent Runtime
 
-Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://BUCKET_NAME"`); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`). Also added a `gcs_dir_name` that is unique per call (`f"eval-agent-{uuid.uuid4().hex}"`, as in quickstart-adk.md in agent-runtime-develop) and pinned `requirements` to the locally installed versions (`importlib.metadata.version`), as deploy-an-agent-configuration.md does (see below).
+Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://BUCKET_NAME"`); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`). Also added a `gcs_dir_name` that is unique per call (`f"eval-agent-{uuid.uuid4().hex}"`, as in quickstart-adk.md in agent-runtime-develop), assigned to a variable and printed so that the clean-up can use it and pinned `requirements` to the locally installed versions (`importlib.metadata.version`), as deploy-an-agent-configuration.md does (see below).
 
 ```python
 import uuid
@@ -89,11 +89,13 @@ def deploy_adk_agent(root_agent):
   app = vertexai.agent_engines.AdkApp(
       agent=root_agent,
   )
+  gcs_dir_name = f"eval-agent-{uuid.uuid4().hex}"
+  print(gcs_dir_name)
   remote_app = client.agent_engines.create(
       agent=app,
       config = {
           "staging_bucket": "gs://BUCKET_NAME",
-          "gcs_dir_name": f"eval-agent-{uuid.uuid4().hex}",
+          "gcs_dir_name": gcs_dir_name,
           "requirements": [
               f"google-cloud-aiplatform[adk,agent-engines]=={version('google-cloud-aiplatform')}",
               f"google-adk=={version('google-adk')}",
@@ -110,7 +112,7 @@ agent_engine_resource_name = agent_engine.api_resource.name
 
 Without `gcs_dir_name`, the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0, `vertexai/_genai/_agent_engines_utils.py`), where a later deployment to the same bucket overwrites them, so the example uses a new `gcs_dir_name` on each call (not in the official docs). The agent object is pickled locally and restored in Agent Runtime, so the example pins `requirements` to the locally installed versions (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
 
-After you review the results, delete the deployed Agent Runtime resource (for example `client.agent_engines.delete(name=agent_engine_resource_name, force=True)`, the call that quickstart-adk.md in agent-runtime-develop uses) and the objects under the sample's `gcs_dir_name` prefix and the evaluation output (not in the official docs).
+After you review the results, delete the deployed Agent Runtime resource (for example `client.agent_engines.delete(name=agent_engine_resource_name, force=True)`, the call that quickstart-adk.md in agent-runtime-develop uses) and the objects under the `gcs_dir_name` prefix that the example prints, and the evaluation output (not in the official docs).
 
 ### Generate responses
 

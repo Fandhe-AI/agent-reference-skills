@@ -8,7 +8,7 @@ Reference content stored in a context cache from a prompt by passing the cache's
 
 ## Signature / Usage
 
-Use the cache's model (not in the official docs): set `MODEL_ID` in the SDK and REST examples below to the last segment of the cache's `model`, which is "The resource name for the model used to create the cache" (`projects/PROJECT_NUMBER/locations/LOCATION/publishers/PUBLISHER_NAME/models/MODEL_ID`). In the SDK, `model=` also takes the full resource name: google-genai 3.6.1 (`_transformers.py`, `t_model`) passes a name that starts with `projects/`, `models/` or `publishers/` through unchanged and turns a bare ID into `publishers/google/models/ID`.
+Use the cache's project, location and model (not in the official docs): set `GOOGLE_CLOUD_PROJECT` / `GOOGLE_CLOUD_LOCATION` (or `PROJECT_ID` / `LOCATION` in REST) to the project and location where the cache was created, and `MODEL_ID` in the SDK and REST examples below to the last segment of the cache's `model`, which is "The resource name for the model used to create the cache" (`projects/PROJECT_NUMBER/locations/LOCATION/publishers/PUBLISHER_NAME/models/MODEL_ID`). In the SDK, `model=` also takes the full resource name: google-genai 3.6.1 (`_transformers.py`, `t_model`) passes a name that starts with `projects/`, `models/` or `publishers/` through unchanged and turns a bare ID into `publishers/google/models/ID`.
 
 ### Python (Google Gen AI SDK)
 
