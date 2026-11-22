@@ -119,6 +119,8 @@ eval_result = client.evals.evaluate(
 
 `batch_evaluate()` is a long-running batch method that returns an operation object you can poll. Its parameters are compatible with `evaluate()`.
 
+`rouge_1` and `bleu` compare the response with a reference answer, so `prompts_df` must also have a `reference` column for them (not in the official docs for this page): computation-based metrics "require a ground truth in your dataset" (determine-eval.md), and `reference` "is often required for computation-based metrics like `bleu` and `rouge`" (evaluation-dataset.md).
+
 ```python
 GCS_DEST_BUCKET = "gs://your-gcs-bucket/batch_eval_results/"
 

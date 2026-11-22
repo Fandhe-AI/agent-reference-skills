@@ -110,7 +110,7 @@ while job.state not in completed_states:
 
 ### 3. Monitor (REST)
 
-Use `projects.locations.batchPredictionJobs.get` and read the `CompletionStats` field:
+Use `projects.locations.batchPredictionJobs.get` and read the `completionStats` field (type `CompletionStats`; Discovery `aiplatform.v1`: "Statistics on completed and failed prediction instances."):
 
 Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
