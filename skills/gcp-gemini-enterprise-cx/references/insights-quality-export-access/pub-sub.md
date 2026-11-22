@@ -16,7 +16,7 @@ Create a Pub/Sub topic and a pull subscription. Not in the official docs: the RE
 
 Requires the `contactcenterinsights.settings.update` permission. Not in the official docs: the Python example below also needs `contactcenterinsights.settings.get` (listed in the IAM roles and permissions reference), because it reads the current settings first. The sample configures notifications only when a conversation or an analysis is created. Examples use the global instance (resource location `us-central1`). Placeholders: `PROJECT_ID`, `TOPIC_ID` (a unique ID per notification topic). Request: `PATCH https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsubNotificationSettings` (the source writes the mask in snake_case; see Notes) with body:
 
-Not in the official docs: the update mask replaces the whole `pubsubNotificationSettings` map, so the REST body is for a project with no notifications set yet; if others exist, get the current settings first and include every entry to keep. The Python example reads the current map and keeps other events, but replaces the existing destinations of its two events. Changes made between the read and the update are overwritten, so make settings changes for the same project and location one at a time (do not run them concurrently), each time reading and then updating.
+Not in the official docs: the update mask replaces the whole `pubsubNotificationSettings` map, so the REST body is for a project with no notifications set yet; if others exist, get the current settings first and include every entry to keep. The Python example reads the current map and keeps other events, but replaces the existing destinations of its two events. Changes made between the read and the update are overwritten, so route all writers of these settings (people or automation) through one place that applies changes one at a time, each time reading and then updating.
 
 Adapted (not in the official docs): removed the trailing comma after the closing brace so the body is valid JSON.
 
@@ -58,7 +58,7 @@ Response:
 
 ### Enable notifications (Python)
 
-Adapted (not in the official docs): the function first reads the current settings with `get_settings(name=...)` (`google-cloud-contact-center-insights` 1.29.0), copies their `pubsub_notification_settings` map and sets only the two keys, because the update replaces the whole map. Changes made between the read and the update are overwritten, so make settings changes for the same project and location one at a time (do not run them concurrently), each time reading and then updating. The update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsubNotificationSettings` (a Python `FieldMask` takes the proto field name in snake_case), instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
+Adapted (not in the official docs): the function first reads the current settings with `get_settings(name=...)` (`google-cloud-contact-center-insights` 1.29.0), copies their `pubsub_notification_settings` map and sets only the two keys, because the update replaces the whole map. Changes made between the read and the update are overwritten, so route all writers of these settings (people or automation) through one place that applies changes one at a time, each time reading and then updating. The update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsubNotificationSettings` (a Python `FieldMask` takes the proto field name in snake_case), instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -135,6 +135,7 @@ def enable_pubsub_notifications(
 - Adapted from the official docs: the original request body ends with `},` after the `pubsub_notification_settings` object, which is invalid JSON; the trailing comma was removed.
 - The event names (for example `create-conversation`) are the keys of the `pubsubNotificationSettings` map (`contactcenterinsights.v1` Discovery document: a string-to-string map on `Settings`); the source's request body uses the snake_case field name and the response shows camelCase.
 - The source also shows PowerShell, Java and Node.js forms.
+- Not in the official docs: keeping other entries requires serializing all writers of the settings through one place.
 
 ## Related
 
