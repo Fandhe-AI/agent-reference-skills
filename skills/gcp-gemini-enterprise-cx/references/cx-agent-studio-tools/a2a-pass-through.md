@@ -213,6 +213,8 @@ app = to_a2a(
 )
 ```
 
+Not in the official docs: the official docs do not say how to learn `SERVICE_HOST` before the first deploy, so deploy in this order: (1) deploy the service once as on [a2a-remote-agent-deployment.md](./a2a-remote-agent-deployment.md); (2) take the service URL from the deploy output; (3) set `SERVICE_HOST` to that URL's host name (without `https://` or a path) and deploy again; (4) fetch the Agent Card at `/.well-known/agent-card.json` on the service, as a principal allowed to invoke it, and confirm that its `url` is `https://SERVICE_HOST:443` (`google-adk` 2.15.0 builds `rpc_url = f"{protocol}://{host}:{port}{prefix}/"` and writes it with `url.rstrip("/")`); (5) only then connect CX Agent Studio to the service.
+
 ## Options / Props
 
 ### Transport and endpoint mapping
