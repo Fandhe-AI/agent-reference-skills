@@ -64,11 +64,11 @@ eval_result.show()
 
 ### OpenAI Chat Completion format (JSONL)
 
-The `gpt-4o` example sends your prompts to OpenAI through LiteLLM, so use only data approved for sending to that external provider (not in the official docs).
-
 ```json
 {"request": {"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "What's the capital of France?"}], "model": "gpt-4o"}}
 ```
+
+The `gpt-4o` example sends your prompts to OpenAI through LiteLLM, so use only data approved for sending to that external provider (not in the official docs).
 
 ```python
 # Ensure your third-party API key is set

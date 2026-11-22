@@ -44,7 +44,7 @@ client = genai.Client(
 
 | Framework | Option |
 |---|---|
-| Pay-as-you-go | Use the global endpoint instead of a regional endpoint whenever possible |
+| Pay-as-you-go | Use the global endpoint instead of a regional endpoint whenever possible. Switch to `global` or fail over only to endpoints that meet your data-residency requirements, because `global` routes requests worldwide (see [standard-paygo.md](./standard-paygo.md); not in the official docs for this page). |
 | Pay-as-you-go | Implement a retry strategy with truncated exponential backoff |
 | Pay-as-you-go | If your model uses quotas, submit a Quota Increase Request (QIR); if it uses Standard PayGo, smoothing traffic and reducing large spikes can help |
 | Pay-as-you-go | Acceleration limits can cause `429` after a sharp usage increase: ramp up gradually and keep consistent usage patterns |

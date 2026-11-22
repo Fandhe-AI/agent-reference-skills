@@ -10,7 +10,7 @@ Standard PayGo is the default consumption option for Gemini models on Gemini Ent
 
 ### Handle `429` with the Gen AI SDK retry options
 
-Snippet taken from the retry-strategy page (see Notes). Standard PayGo `429` errors indicate temporary contention, so retry with exponential backoff and use the `global` location.
+Snippet taken from the retry-strategy page (see Notes). Standard PayGo `429` errors indicate temporary contention, so retry with exponential backoff and use the `global` location. Switch to `global` or fail over only to endpoints that meet your data-residency requirements, because `global` routes requests worldwide (see the Endpoint types item in Notes; not in the official docs for this page).
 
 Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
 
