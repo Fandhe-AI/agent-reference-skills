@@ -17,6 +17,7 @@ How to create virtual agents for the IVR, web, mobile, and SMS channels in the C
 5. To upload a custom avatar, click **Update**, select an image, click **Open**, crop it, and click **CROP**.
 6. In the **Choose Virtual Agent platform** list, select a platform.
 7. In the **Choose workflow** list, select a workflow. A workflow represents an authenticated Dialogflow agent.
+   Not in the official docs: for a CX Agent Studio platform (step 6), select the workflow of the agent linked to that platform.
 8. For **Channel**, select **Chat** or **Voice**. The **Menu** checkboxes available for the selected channel are automatically selected.
 9. For **Menu**, change your selections if needed.
 10. For **Language**, select one or more languages.
