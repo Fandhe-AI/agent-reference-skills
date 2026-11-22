@@ -40,7 +40,7 @@ Guide voice tone and accent with system instructions (for example, "English with
 
 Configure the custom voice in the initial `setup` payload sent over the WebSocket connection. Replace `VOICE_SAMPLE` with a base64-encoded PCM audio string (10-20s sample) and `VOICE_MIME_TYPE` with the MIME type for PCM audio, for example `"audio/pcm;rate=24000"`.
 
-Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name, and a sample outside 10 to 20 seconds is rejected before its frames are read (Notes).
+Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name, and a sample that is not mono or is outside 10 to 20 seconds is rejected before its frames are read (Notes).
 
 ```python
 import base64
@@ -50,8 +50,8 @@ import websockets
 
 # Load custom voice audio (PCM s16le, e.g., 24kHz)
 with wave.open("/path/to/your/audio_sample.wav", "rb") as w:
-    if w.getsampwidth() != 2:
-        raise ValueError("expected 16-bit PCM")
+    if w.getsampwidth() != 2 or w.getnchannels() != 1:
+        raise ValueError("expected 16-bit mono PCM")
     sample_rate = w.getframerate()
     if not 10 <= w.getnframes() / sample_rate <= 20:
         raise ValueError("the sample must be 10 to 20 seconds long")
@@ -146,6 +146,7 @@ config = {
 - Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds." The example checks the duration (frames / sample rate) before reading the frames (not in the official docs).
 - Custom voices (`replicated_voice_config` in `voice_config`, configured per session, nothing to upload or train in advance) are only available to select customers; request access through your Google Cloud account team. You are responsible for securing all consents and rights for processing face and/or voice samples, and must comply with the GenAI Prohibited Use Policy, the Google Cloud Acceptable Use Policy and Section 32 of the Service Specific Terms.
 - Recording tips: speak naturally (no "radio voice"), limit background noise, smile slightly. Recommended scripts: a phonetic standard script (best overall quality) and a storyteller script (emotion and dynamic range); see the source page for the texts. A custom voice can be paired with a prebuilt or custom avatar (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-live-avatars).
+- Adapted from the official docs: `audio/pcm;rate=...` carries no channel count, so a stereo WAV (interleaved left and right samples) is rejected with `getnchannels() != 1`.
 - Corrected from the official docs: `"mime_type": "VOICE_MIME_TYPEaudio/pcm;rate=24000"` mixes the placeholder with an example value. Adapted from the official docs: the source reads the whole WAV file into `wav_b64` but sends the `VOICE_SAMPLE` placeholder; the example sends the base64 of the PCM frames only (without the WAV header, which `wave` separates), with `mime_type` `audio/pcm;rate=` and the file's sample rate.
 - When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The source says the server reports the interruption in a `BidiGenerateContentServerContent` message and then "sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls"; the Live API reference defines the canceled call IDs in `BidiGenerateContentToolCallCancellation` (the `toolCallCancellation` server message) and the interruption as `serverContent.interrupted`, so stop playback on `interrupted` and cancel tool calls on `toolCallCancellation` (not in the official docs for this page).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

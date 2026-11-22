@@ -12,7 +12,7 @@ Configure tool use (function calling, Model Context Protocol tools, Grounding wi
 
 All functions must be declared at the start of the session by sending tool definitions as part of the `LiveConnectConfig` message. With Gemini 3.8 Live, function declarations can also be added later in a context update (start-manage-session.md; not in the official docs for this page). Gemini Live API supports asynchronous function calling (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/asynchronous-function-calling).
 
-Adapted (not in the official docs): removed a stray `)` after `await session.send_realtime_input(text=text_input)` that made the sample a syntax error.
+Adapted (not in the official docs): removed a stray `)` after `await session.send_realtime_input(text=text_input)` that made the sample a syntax error, and the loop also collects the model's audio answer (`message.data`; Notes).
 
 ```python
 import asyncio
@@ -65,6 +65,7 @@ async def main():
 
         await session.send_realtime_input(text=text_input)
 
+        audio = bytearray()
         async for message in session.receive():
             if message.tool_call:
                 function_responses = []
@@ -81,6 +82,9 @@ async def main():
                     )
                 if function_responses:
                     await session.send_tool_response(function_responses=function_responses)
+            elif message.data:
+                audio.extend(message.data)
+        print(f"Answer: {len(audio)} bytes of audio")
 
 
 if __name__ == "__main__":
@@ -293,6 +297,7 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), stops after 120 seconds, and closes the queue in `finally`.
+- Adapted from the official docs: the function-calling loop handled only `message.tool_call`, so the model's spoken answer after the tool response was dropped; it now appends `message.data` (google-genai 3.6.1 `LiveServerMessage.data`: "Returns the concatenation of all inline data parts in the response.") until `receive()` ends at the turn's end.
 
 ## Related
 
