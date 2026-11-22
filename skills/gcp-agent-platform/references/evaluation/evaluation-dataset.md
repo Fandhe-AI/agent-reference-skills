@@ -12,6 +12,8 @@ The Gen AI evaluation service (Preview) automatically detects and handles severa
 
 The snippets on this page assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `types` (`from vertexai import types`); the official guide does not define them on this page.
 
+To evaluate existing responses directly, the DataFrame needs a `response` column; without one, run `run_inference()` first and evaluate its result, as below (not in the official docs; the code comment says the DataFrame can go to either).
+
 ```python
 import pandas as pd
 
@@ -59,6 +61,8 @@ eval_result.show()
 ```
 
 ### OpenAI Chat Completion format (JSONL)
+
+The `gpt-4o` example sends your prompts to OpenAI through LiteLLM, so use only data approved for sending to that external provider (not in the official docs).
 
 ```json
 {"request": {"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "What's the capital of France?"}], "model": "gpt-4o"}}

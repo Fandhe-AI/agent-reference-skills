@@ -80,6 +80,8 @@ eval_result = client.evals.evaluate(
 
 ### Static rubrics
 
+`GROUNDING` needs a `context` column with the grounding text (its input is "`prompt` - `response` - `context`", see rubric-metric-details.md), so add it to the dataset before you run this example (not in the official docs).
+
 ```python
 from vertexai import types
 

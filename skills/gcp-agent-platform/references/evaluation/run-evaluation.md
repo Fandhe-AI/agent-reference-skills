@@ -145,7 +145,7 @@ batch_eval_job  = client.evals.batch_evaluate(
 
 ### Third-party models
 
-The service uses the `litellm` library to call the model API. Set the required API key as an environment variable (such as `OPENAI_API_KEY`):
+The service uses the `litellm` library to call the model API. Set the required API key as an environment variable (such as `OPENAI_API_KEY`). The `gpt-4o` example sends your prompts to OpenAI through LiteLLM, so use only data approved for sending to that external provider (not in the official docs).
 
 Adapted (not in the official docs): the source's `import os` and `os.environ['OPENAI_API_KEY'] = 'YOUR_OPENAI_API_KEY'` lines are removed, so a key that you set in the environment beforehand is not overwritten by the placeholder, and `src=prompt_df` is written `src=prompts_df`, the DataFrame name of the other examples (Notes).
 
