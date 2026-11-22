@@ -114,8 +114,8 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 | Filter | Only returns results for documents where: |
 |---|---|
 | `category: ANY("persona_A")` | the text field `category` is `persona_A` |
-| `category: EXISTS` | the text field `category` has a non-NULL value; it contains text ^1^ |
-| `score: EXISTS` | the numerical field `score` has a non-NULL value; it has a value that is not zero ^1^ |
+| `category: EXISTS` | the text field `category` has a non-NULL value; it contains text (`EXISTS` is Preview; see Notes) |
+| `score: EXISTS` | the numerical field `score` has a non-NULL value; it has a value that is not zero (`EXISTS` is Preview; see Notes) |
 | `score: IN(*, 100.0e)` | the numerical field `score` is greater than negative infinity and less than 100.0 |
 | `non-smoking = "true"` | the boolean `non-smoking` is true |
 | `pet-friendly = "false"` | the boolean `pet-friendly` is false |
@@ -138,7 +138,7 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 - Key properties that support filtering, facets and sorting:
   - Custom search: `CATEGORIES` (`category`), `CREATE_TIME` (`create_time`), `HASHTAGS` (`hashtag`), `LANGUAGE_CODE` (`language_code`), `UPDATE_TIME` (`update_time`), `URI` (`uri`)
   - Media search: `MEDIA_AVAILABLE_TIME` (`media_available_time`), `MEDIA_CONTENT_INDEX` (`media_content_index`), `MEDIA_CONTENT_RATING` (`media_content_rating`), `MEDIA_COUNTRY_OF_ORIGIN` (`media_country_of_origin`), `MEDIA_DURATION` (`media_duration`), `MEDIA_EXPIRE_TIME` (`media_expire_time`), `MEDIA_FILTER_TAGS` (`media_filter_tag`), `MEDIA_HASH_TAGS` (`media_hash_tag`), `MEDIA_IN_LANGUAGES` (`media_in_language`), `MEDIA_LIVE_EVENT_END_TIME` (`media_live_event_end_time`), `MEDIA_LIVE_EVENT_START_TIME` (`media_live_event_start_time`), `MEDIA_PRODUCTION_YEAR` (`media_production_year`), `MEDIA_TYPE` (`media_type`)
-- The `CONTAINS` and `STARTS_WITH` operators are in Preview and need the schema to be updated for prefix and partial matching (see the source's "Make fields available for prefix and partial matching (Preview)"). `EXISTS` is marked Preview in the grammar comments. `STARTS_WITH` matches up to 12 characters of prefix.
+- The `CONTAINS` and `STARTS_WITH` operators are in Preview and need the schema to be updated for prefix and partial matching (see the source's "Make fields available for prefix and partial matching (Preview)"). `EXISTS` is marked Preview in the grammar comments; the source's `^1^` markers on the two `EXISTS` rows have no footnote, so the table cites this note instead. `STARTS_WITH` matches up to 12 characters of prefix.
 - Even if a key property field is set to indexable, it might not support filtering, facets and sorting; for example you can't filter on a field that maps to the key property `title`.
 - Make the field indexable first (Console: app, Data, Schema tab, Edit, Indexable checkbox). The Schema tab appears only for data stores with structured data or unstructured data with metadata. In the filter, use the field name that your data store's schema exposes; the source shows both forms (next item).
 - Source inconsistency (field path in filters): the source says "When filtering over structured data, as in metadata example, specify the full path to the field: `structData.category`.", while its own request sends `"filter": "category: ANY(\"persona_A\")"` and its filter examples write `category: ...` without `structData.`; in its metadata example `category` sits inside the `structData` object of each ingested line. The source does not say which form the filter needs for which data type.
