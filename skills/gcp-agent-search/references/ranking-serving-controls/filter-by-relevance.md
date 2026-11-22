@@ -80,7 +80,7 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 | `APP_ID` | The ID of the Agent Search app that you want to query. |
 | `QUERY` | The query text to search. |
 | `RELEVANCE_THRESHOLD` / `relevanceThreshold` | One of `HIGH`, `MEDIUM`, `LOW`, `LOWEST`. Coarse-grained; uses a proprietary model that may use signals such as keyword-similarity, topicality and semantic-similarity scores. `HIGH` may return fewer documents; `LOWEST` may return more, possibly irrelevant ones. |
-| `SEMANTIC_RELEVANCE_THRESHOLD` / `semanticRelevanceThreshold` | Floating point value in the range [0,1]. Fine-grained; relies solely on the semantic-similarity score. `0` returns all documents; `1` returns the most relevant. |
+| `SEMANTIC_RELEVANCE_THRESHOLD` / `semanticRelevanceThreshold` | Floating point value in the range [0,1]. Fine-grained; relies solely on the semantic-similarity score. Not in the official docs: `0` disables filtering by the semantic threshold; metadata filters and result-count limits still apply. `1` returns the most relevant. |
 | `keywordSearchThreshold` | Threshold spec applied to keyword search. |
 | `semanticSearchThreshold` | Threshold spec applied to semantic-similarity (embeddings) search. |
 
@@ -100,6 +100,7 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
 - Adapted from the official docs: the source defines `PROJECT_ID` as "the ID of your Google Cloud project"; here the definition names the project of the app in the request URL.
 - Corrected from the official docs: the source's request template sends `"relevanceThreshold": "RELEVANCE_THRESHOLD"`; left as it is, that is not one of the enum values (`LOWEST`, `LOW`, `MEDIUM`, `HIGH` in the `discoveryengine` `v1` Discovery document), so the command sends the source's example value `"LOW"`.
+- Adapted from the official docs: the source says "Setting the threshold to zero returns all the documents while setting the threshold to one returns the documents that have the most relevance."; the table says that `0` disables filtering by the semantic threshold, while other filters and the number of returned results still limit the response.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-by-relevance (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/docs/quotas/set-quota-project (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)

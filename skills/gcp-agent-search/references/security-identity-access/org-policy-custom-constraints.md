@@ -27,10 +27,10 @@ description: DESCRIPTION
 
 Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own. Before you run `set-custom-constraint`, run the `list-custom-constraints` command below for `ORGANIZATION_ID` and check that no custom constraint with this ID exists in the organization; if one does, stop. Because `set-custom-constraint` creates or updates (gcloud CLI 593.0.0 help: "The custom constraint will be created if it does not exist, or updated if it already exists."), someone could register the same ID after that check, so for a new test constraint use the create-only `customConstraints.create` (`POST https://orgpolicy.googleapis.com/v2/organizations/ORGANIZATION_ID/customConstraints`; the `orgpolicy` `v2` Discovery document: "Returns a `google.rpc.Status` with `google.rpc.Code.ALREADY_EXISTS` if the constraint already exists on the given organization.") or run the steps in a test organization where no one else registers constraints, and stop if it reports that the constraint already exists.
 
-Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty. When standard input is not a terminal, `{ [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; }` after the last `read` stops the command if more input follows the values (a further line, or text without a final newline), which happens when a piped value contains a line break.
 
 ```bash
-( unset CONSTRAINT_PATH; printf '%s: ' CONSTRAINT_PATH >&2 && IFS= read -r CONSTRAINT_PATH && [ -n "${CONSTRAINT_PATH}" ] &&
+( unset CONSTRAINT_PATH EXTRA_LINE; printf '%s: ' CONSTRAINT_PATH >&2 && IFS= read -r CONSTRAINT_PATH && { [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; } && [ -n "${CONSTRAINT_PATH}" ] &&
 case "${CONSTRAINT_PATH}" in /*|./*) ;; *) CONSTRAINT_PATH="./${CONSTRAINT_PATH}" ;; esac &&
 gcloud org-policies set-custom-constraint "${CONSTRAINT_PATH}" )
 ```
@@ -52,10 +52,10 @@ dryRunSpec:
   - enforce: true
 ```
 
-Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty. When standard input is not a terminal, `{ [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; }` after the last `read` stops the command if more input follows the values (a further line, or text without a final newline), which happens when a piped value contains a line break.
 
 ```bash
-( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+( unset POLICY_PATH EXTRA_LINE; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && { [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; } && [ -n "${POLICY_PATH}" ] &&
 case "${POLICY_PATH}" in /*|./*) ;; *) POLICY_PATH="./${POLICY_PATH}" ;; esac &&
 gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=dryRunSpec )
 ```
@@ -66,10 +66,10 @@ Not in the official docs: right before you set the live policy, run `gcloud org-
 
 After verifying the dry-run result, add the `spec` block (`spec:` with the same `rules: - enforce: true`) to the policy file and set the live policy (takes up to 15 minutes to take effect):
 
-Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty. When standard input is not a terminal, `{ [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; }` after the last `read` stops the command if more input follows the values (a further line, or text without a final newline), which happens when a piped value contains a line break.
 
 ```bash
-( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+( unset POLICY_PATH EXTRA_LINE; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && { [ -t 0 ] || { ! IFS= read -r EXTRA_LINE && [ -z "${EXTRA_LINE}" ]; }; } && [ -n "${POLICY_PATH}" ] &&
 case "${POLICY_PATH}" in /*|./*) ;; *) POLICY_PATH="./${POLICY_PATH}" ;; esac &&
 gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=spec )
 ```
