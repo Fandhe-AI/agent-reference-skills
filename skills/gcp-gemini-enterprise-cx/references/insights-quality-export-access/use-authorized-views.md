@@ -68,7 +68,7 @@ curl -q --fail-with-body -X GET \
 
 ### List authorized conversations
 
-Requires `contactcenterinsights.authorizedConversations.list`. `PAGE_SIZE` is the number of conversations per page.
+Requires `contactcenterinsights.authorizedConversations.list`. `PAGE_SIZE` is the number of conversations per page. Not in the official docs: for later pages, add `-G --data-urlencode "pageToken=NEXT_PAGE_TOKEN"` per `nextPageToken`.
 
 Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
@@ -94,7 +94,7 @@ curl -q --fail-with-body -X GET \
 
 ### List authorized operations
 
-Requires `contactcenterinsights.authorizedOperations.list`.
+Requires `contactcenterinsights.authorizedOperations.list`. Not in the official docs: page as above.
 
 Adapted (not in the official docs): removed the trailing `/` after `operations` to match the `authorizedViews.operations.list` path. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
