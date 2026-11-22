@@ -8,11 +8,11 @@ Priority PayGo gives more consistent performance than Standard PayGo without the
 
 ## Signature / Usage
 
-Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use the `global` endpoint; for a multi-region endpoint replace `global` with `us` or `eu`, and for REST also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`.
+Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use the `global` endpoint (select it only if data residency allows worldwide routing); for a multi-region endpoint replace `global` with `us` or `eu`, and for REST also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`.
 
 ### Use Provisioned Throughput first, spill over to Priority PayGo
 
-This section needs a Provisioned Throughput order in `global`, `us` or `eu`, with the location and host of the examples matching it: "in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints" (Notes), so an order in a single region has no Priority PayGo to spill over to (not in the official docs).
+This section needs a Provisioned Throughput order in `global`, `us` or `eu`, with the location and host of the examples matching it: Priority PayGo is in general supported on `global`, `us` and `eu` (Notes), so an order in a single region has no Priority PayGo to spill over to (not in the official docs).
 
 Python (Google Gen AI SDK; `pip install --upgrade google-genai`):
 
@@ -170,7 +170,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 ## Notes
 
 - Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models.
-- Limits are available to the organization immediately, with no ramp-up period. The limit for a family applies independently to each model in that family (as for Standard PayGo).
+- The Priority PayGo page says limits apply immediately with no ramp-up; how that fits the ramp limit below is not settled. The limit for a family applies independently to each model in that family (as for Standard PayGo).
 - Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Adapted from the official docs: the source calls the `priority` header "Use Provisioned Throughput quota (if available) and spill over to Priority PayGo." and the `shared` + `priority` headers "Use only Priority PayGo"; the table words both as requests, because such requests can still be downgraded. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
 - Corrected from the official docs: the source's request bodies send `contents` and `parts` as single objects and the prompt with `"role": "model"` (`"contents": { "role": "model", "parts": { "text": "PROMPT_TEXT" } }`). In the Discovery document (`aiplatform.v1`), `GenerateContentRequest.contents` is an array of `Content` and `Content.parts` is an array of `Part` ("A list of Part objects that make up a single message."), and `Content.role` "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The examples use arrays and `"role": "user"` for the prompt.
 - Prices are not copied; see the Agent Platform pricing page. The source also shows a Python response repr, left out here.
@@ -178,7 +178,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source substitutes `PROMPT_TEXT` into a `$'...'` JSON body; the examples first build the body with `BODY=$(printf '%s' "$PROMPT_TEXT" | jq -Rs ...)` (which JSON-encodes standard input as one string), exit if that fails, and only then pipe `$BODY` to `curl --data-binary @-`.
-- Source inconsistency, kept as written: the consumption options page says Priority PayGo gives "reliable performance at a premium price, subject to the ramp limit" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options), while the Priority PayGo page says "These limits are available to your organization immediately. There's no ramp-up period" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo).
+- Source inconsistency, kept as written: the consumption options page says Priority PayGo gives "reliable performance at a premium price, subject to the ramp limit" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options), while the Priority PayGo page says "These limits are available to your organization immediately. There's no ramp-up period".
 
 ## Related
 

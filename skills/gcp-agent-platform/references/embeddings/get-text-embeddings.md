@@ -8,7 +8,7 @@ Create text embeddings with the Agent Platform text embeddings API (REST `:predi
 
 ## Signature / Usage
 
-Before you run the Python or Node.js example (not in the official docs for this page): the Gen AI SDK connects to Agent Platform only when you select it (`GOOGLE_GENAI_USE_ENTERPRISE=True` in Python, `vertexai: true` in the Node.js sample). Set `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth).
+Before you run the Python or Node.js example (not in the official docs for this page): the Gen AI SDK connects to Agent Platform only when you select it (`GOOGLE_GENAI_USE_ENTERPRISE=True` in Python, `vertexai: true` in the Node.js sample). Set `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` (`global` only if data residency allows worldwide routing), as the official SDK setup does (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview), and set up Application Default Credentials, for example with `gcloud auth application-default login` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth).
 
 ### Python (Google Gen AI SDK)
 
