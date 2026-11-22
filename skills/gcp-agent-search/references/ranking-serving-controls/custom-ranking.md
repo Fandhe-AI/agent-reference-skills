@@ -35,6 +35,8 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 
 ### Geodistance source locations
 
+The three official examples below use `geo_distance(...)` as-is, so a larger distance gives a larger score. The source's hotel example shows that the highest custom ranking score ranks first (Hotel D, 0.04890, custom ranking 1). To rank nearer results first, multiply the distance by a negative coefficient, as in the source's formula example `drr(keyword_similarity_score, 16) * 0.8 + drr(geo_distance(query_loc, c.office_location) * -1, 16, 0.00001) * 0.2`: "In this formula, the multiplication factor is a negative value so that a larger distance corresponds to smaller (more negative) expression value and, therefore, the reciprocal rank assigns a lower ranking score to greater distances."
+
 Query location (parsed from the query by natural language understanding):
 
 ```json
@@ -131,6 +133,7 @@ Request location address:
 - Custom signals: you can use signals from any numeric custom field in a document that is marked as retrievable, by adding the `c.` prefix to the field name (for example `c.date_approved` for a field `date_approved`). Signal names are a combination of alphabetical characters and underscores (`_`). Reserved names that can't be used as signal names: `log`, `exp`, `rr`, `drr`, `is_nan`, `fill_nan`, and `geo_distance`.
 - Signals returned per result are listed in the `rankSignals` field of the search response (see https://docs.cloud.google.com/generative-ai-app-builder/docs/reference/rest/v1/SearchResult#RankSignals).
 - In the geodistance formula the factor is negative so that larger distances give smaller values and therefore a lower ranking score.
+- Adapted from the official docs: the paragraph before the geodistance source location examples ties those examples, which the source shows with the raw `geo_distance(...)` and leaves unchanged here, to the source's negative-factor formula example and to the hotel table's ranking order.
 - In structured data stores, to obtain `keywordSimilarityScore` in the response, update the schema: map the text fields essential for keyword matching to the key properties `title` and `description`, and set their annotation to `Searchable`.
 - `document_age` needs `update_time` / `create_time` key properties mapped in the schema (see https://docs.cloud.google.com/generative-ai-app-builder/docs/update-schemas#update-schema).
 - Tuning: prepare queries with golden labels (for example document IDs), call `search` to collect `SearchResult.rankSignals`, train with the open-source Clearbox Python library (https://github.com/GoogleCloudPlatform/clearbox), then convert the trained formula into a ranking expression. The source also links a Colab notebook ("Custom ranking tuning").
