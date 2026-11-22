@@ -221,7 +221,7 @@ def search_sample(
   - `userPseudoId`: UTF-8 string, maximum 128 characters, pseudonymized visitor identifier (for example an HTTP cookie).
   - `queryExpansionSpec`: Default `DISABLED`.
   - `spellCorrectionSpec`: Default `AUTO`.
-- Operators: `AND` and `OR` are supported when searching structured data and unstructured data with metadata; the `NOT` logical operator isn't supported. A quoted query (`""`) is an exact match.
+- Operators: `AND` and `OR` are supported when searching structured data and unstructured data with metadata; the `NOT` logical operator isn't supported in the `query` text (`filter` expressions do support `NOT`; see [filter-search-metadata.md](./filter-search-metadata.md)). A quoted query (`""`) is an exact match.
 - `userPseudoId`: must not be shared across users, must not include PII, and must map to the `userPseudoId` in user events for the same search or browse request.
 - Preview may take hours after data ingestion to generate, depending on the amount of data.
 - Document-relevance scores are bucketed into 11 values (0, 0.1, ... 1.0), are not returned for website search apps, might not always be returned (do not depend on them), and differ from the relevance level used to filter documents.
