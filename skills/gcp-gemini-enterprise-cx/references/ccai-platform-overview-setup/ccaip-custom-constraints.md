@@ -12,7 +12,7 @@ Organization Policy custom constraints for CCAI Platform give fine-grained contr
 
 Conditions are written in Common Expression Language (CEL) against the `ContactCenter` resource. Write the YAML file and use its path as `CONSTRAINT_PATH` below.
 
-Adapted (not in the official docs): `methodTypes` lists `CREATE` only; the source's block also lists `UPDATE`, but the same page's Console and gcloud instructions say the constraint can only be enforced on `CREATE`.
+Adapted (not in the official docs): `methodTypes` lists `CREATE` only; the source's block also lists `UPDATE`, but the same page's Console and gcloud instructions say the constraint can only be enforced on `CREATE`. Also, the source's `condition: "CONDITION"` becomes a folded block scalar (`condition: >-` with `CONDITION` indented on the next line), so a CEL expression that contains double quotes, such as the ones in the table below, can be pasted in as it is.
 
 ```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
@@ -20,7 +20,8 @@ resourceTypes:
 - contactcenteraiplatform.googleapis.com/ContactCenter
 methodTypes:
 - CREATE
-condition: "CONDITION"
+condition: >-
+  CONDITION
 actionType: ACTION_TYPE
 displayName: "DISPLAY_NAME"
 description: "DESCRIPTION"
@@ -128,6 +129,7 @@ With the `AGENT` example condition enforced on `CREATE`, creating an instance co
 - Adapted from the official docs: the source writes `gcloud org-policies set-custom-constraint CONSTRAINT_PATH` and `gcloud org-policies set-policy POLICY_PATH` without quotes; the page quotes both placeholders, so a replaced path with spaces is passed as one argument.
 - Adapted from the official docs: a `gcloud org-policies describe` check comes before `set-policy`; if the project already has a policy for the constraint, the page stops instead of applying the file, because `set-policy` updates an existing policy (GA help) and the file holds only `enforce: true`.
 - Adapted from the official docs: a `gcloud org-policies describe-custom-constraint` check comes before `set-custom-constraint`, because that command updates a constraint that already has the name (GA help); the page stops unless the constraint is not found. The `set-policy` step runs only after `describe` fails with `NOT_FOUND`.
+- Adapted from the official docs: the source writes `condition: "CONDITION"`; pasting an expression such as `resource.name.startsWith("projects/my-project/")` between those double quotes breaks the YAML string, so the page uses `condition: >-` with the expression on the next line. Checked with PyYAML 6.0.2: the parsed `condition` equals the pasted expression exactly.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/describe-custom-constraint (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint ("created if it does not exist, or updated if it already exists"; checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/describe (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
