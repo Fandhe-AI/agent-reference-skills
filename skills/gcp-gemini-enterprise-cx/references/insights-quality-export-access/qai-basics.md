@@ -21,7 +21,7 @@ A scorecard consists of: a question; an optional tag; instructions for interpret
 
 ### Conversation scores
 
-- One scorecard: the conversation score is the total received score divided by the maximum possible score, displayed as a percentage. Questions answered N/A are removed from the calculation.
+- One scorecard: the conversation score is the total received score divided by the maximum possible score, displayed as a percentage. The maximum possible score is the sum of the maximum scores for each question (not in the official docs: so a question answered 0 points still counts toward it). Questions answered N/A are removed from the calculation.
 - Multiple scorecards: a conversation can receive one score per scorecard.
 - Manual updates: you can manually update any answer after analysis. The question score and conversation score are adjusted, the console marks the change with an icon, and the manually updated answer is added as an example conversation to improve the AI model.
 - Source menu: each page in the Quality AI section has a **Source** menu listing your scorecards; scores shown change with the selected scorecard.
