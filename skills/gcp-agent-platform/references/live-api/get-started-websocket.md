@@ -35,10 +35,12 @@ python3 server.py
 
 `geminilive.js` handles the WebSocket connection to the backend:
 
+Adapted (not in the official docs): `client.connect(accessToken)` became `client.connect()` (Notes).
+
 ```javascript
 const client = new GeminiLiveAPI(proxyUrl, projectId, model);
 client.addFunction(toolInstance); // Add custom tools
-client.connect(accessToken); // Connect (token optional with proxy)
+client.connect();
 ```
 
 Open http://localhost:8000, enter your project ID in the **Project ID** field, and click **Connect**.
@@ -50,6 +52,7 @@ Open http://localhost:8000, enter your project ID in the **Project ID** field, a
 - The backend `server.py` "handles the authentication and acts as a WebSocket proxy". The Live API reference states that Gemini Live API "only provides server to server authentication and isn't recommended for direct client use" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api).
 - The demo app is on GitHub, not part of the docs; review it before running.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-websocket (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source calls `client.connect(accessToken)` without defining `accessToken`; the demo's `geminilive.js` (GoogleCloudPlatform/generative-ai commit `dd197f1`) defines `connect()` with no parameter, and `server.py` holds the Google Cloud credentials (Application Default Credentials), so the browser gets no token.
 
 ## Related
 

@@ -10,9 +10,12 @@ After you register BigQuery ML models in the Model Registry, you can manage them
 
 Getting an online inference from a deployed registered model:
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
 gcloud ai endpoints predict ENDPOINT_ID \
   --region=LOCATION_ID \
+  --project=PROJECT_ID \
   --json-request=request.json
 ```
 
@@ -24,6 +27,7 @@ gcloud ai endpoints predict ENDPOINT_ID \
 - BigQuery ML lets you create and execute ML models in BigQuery with standard SQL queries; the registration procedure is documented in "Manage BigQuery ML models in Gemini Enterprise Agent Platform" (https://docs.cloud.google.com/bigquery/docs/managing-models-vertex). BigQuery ML itself is covered by the `gcp-bigquery` skill.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/model-registry-bqml (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
 
 ## Related
 

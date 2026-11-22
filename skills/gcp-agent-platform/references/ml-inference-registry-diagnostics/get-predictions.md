@@ -10,9 +10,12 @@ An inference is the output of a trained ML model. Agent Platform offers two meth
 
 Online inference from a deployed model:
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
 gcloud ai endpoints predict ENDPOINT_ID \
   --region=LOCATION_ID \
+  --project=PROJECT_ID \
   --json-request=request.json
 ```
 
@@ -32,6 +35,7 @@ Import your model first; it becomes a `Model` resource visible in Model Registry
 - Before sending an online request you must deploy the `Model` resource to an endpoint.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
 
 ## Related
 

@@ -10,9 +10,12 @@ To deploy a model to a public endpoint with the gcloud CLI or the API, get the I
 
 ### Get the endpoint ID (gcloud)
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
   gcloud ai endpoints list \
       --region=LOCATION_ID \
+      --project=PROJECT_ID \
       --filter=display_name=ENDPOINT_NAME
 ```
 
@@ -20,13 +23,14 @@ Note the number in the `ENDPOINT_ID` column.
 
 ### Get the endpoint ID (REST)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The filter is quoted and URL-encoded with `--get --data-urlencode` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X GET \
+curl -q --fail-with-body --get \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints?filter=display_name=ENDPOINT_NAME" )
+     --data-urlencode 'filter=display_name="ENDPOINT_NAME"' \
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints" )
 ```
 
 ```json
@@ -47,9 +51,12 @@ curl -q --fail-with-body -X GET \
 
 Deploys without GPUs and without splitting traffic between multiple `DeployedModel` resources:
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
+  --project=PROJECT_ID \
   --model=MODEL_ID \
   --display-name=DEPLOYED_MODEL_NAME \
   --min-replica-count=MIN_REPLICA_COUNT \
@@ -59,11 +66,12 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 `--traffic-split=0=100` sends 100% of traffic to the new `DeployedModel` (temporary ID `0`). If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one:
 
-Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash).
+Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID` (Notes).
 
 ```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
+  --project=PROJECT_ID \
   --model=MODEL_ID \
   --display-name=DEPLOYED_MODEL_NAME \
   --min-replica-count=MIN_REPLICA_COUNT \
@@ -230,6 +238,8 @@ def deploy_model_with_dedicated_resources_sample(
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
+- Adapted from the official docs: the source puts `?filter=display_name=ENDPOINT_NAME` in the URL, so a name with a space or `&` breaks the query; the example sends `display_name="ENDPOINT_NAME"` with `curl --get --data-urlencode`.
 
 ## Related
 

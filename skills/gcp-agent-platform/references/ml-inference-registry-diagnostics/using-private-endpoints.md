@@ -12,8 +12,10 @@ Prerequisite: configure private services access to create peering connections be
 
 ### Check peering status
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
-gcloud compute networks peerings list --network NETWORK_NAME
+gcloud compute networks peerings list --network NETWORK_NAME --project=PROJECT_ID
 ```
 
 The state of your peering connections should be `ACTIVE`.
@@ -43,14 +45,16 @@ gcloud beta ai endpoints create \
 
 ### Get the inference URI after deploying
 
-Adapted (not in the official docs): the format is `value(name.basename())`, and both commands name `--project=PROJECT_ID` (Notes).
+Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint matches (Notes).
 
 ```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
           --region=REGION \
           --project=PROJECT_ID \
           --filter=displayName:ENDPOINT_DISPLAY_NAME \
-          --format="value(name.basename())")
+          --format="value(name.basename())") &&
+[ -n "$ENDPOINT_ID" ] && [ "$(printf '%s\n' "$ENDPOINT_ID" | wc -l)" -eq 1 ] ||
+{ echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; }
 ```
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, and the ID comes from `"${ENDPOINT_ID}"` (Notes).
@@ -124,6 +128,7 @@ gcloud beta ai endpoints create \
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do.
 - Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
+- Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 
 ## Related
 

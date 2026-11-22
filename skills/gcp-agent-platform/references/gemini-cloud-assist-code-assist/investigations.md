@@ -8,8 +8,10 @@ Gemini Cloud Assist investigations (Preview) perform root-cause analysis (RCA) a
 
 ## Signature / Usage
 
+Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+
 ```bash
-gcloud beta gemini cloud-assist investigations list
+gcloud beta gemini cloud-assist investigations list --project=PROJECT_ID
 ```
 
 The command lists existing investigations (beta; the location defaults to `global`).
@@ -53,6 +55,7 @@ The command lists existing investigations (beta; the location defaults to `globa
 - A support package lets you transfer an investigation into a support case with the Request support button.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/beta/gemini/cloud-assist/investigations/list (gcloud 593.0.0 help)
 - Source: https://docs.cloud.google.com/cloud-assist/investigations (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
 
 ## Related
 
