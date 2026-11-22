@@ -29,22 +29,15 @@ curl -q --fail-with-body -G -X GET \
      "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews:search" )
 ```
 
-Response from the source, paired with the request above without its `query` line (not in the official docs: that request returns every view in the set):
+Adapted (not in the official docs): the response shows one view, with `displayName` `My View`, so it matches the request's filter (see Notes).
 
 ```json
 {
   "authorizedViews": [
     {
       "name": "projects/my-project/locations/us-central1/authorizedViewSets/my-view-set/authorizedViews/my-view-1",
-      "displayName": "My First View",
+      "displayName": "My View",
       "conversationFilter": "agent_id = \"agent-1\"",
-      "createTime": "2022-01-01T00:00:00.000000Z",
-      "updateTime": "2022-01-01T00:00:00.000000Z"
-    },
-    {
-      "name": "projects/my-project/locations/us-central1/authorizedViewSets/my-view-set/authorizedViews/my-view-2",
-      "displayName": "My Second View",
-      "conversationFilter": "agent_id = \"agent-2\"",
       "createTime": "2022-01-01T00:00:00.000000Z",
       "updateTime": "2022-01-01T00:00:00.000000Z"
     }
@@ -142,7 +135,7 @@ curl -q --fail-with-body -X GET \
 - Corrected from the official docs: the search example used `filter=FILTER`, but the `contactcenterinsights.v1` Discovery document lists the query parameters `orderBy`, `pageSize`, `pageToken` and `query` for `authorizedViews.search`. The list operations example used `.../authorizedViews/AUTHORIZED_VIEW_ID/operations/` (trailing slash), which does not match the Discovery path of `authorizedViews.operations.list` (`.../authorizedViews/{authorizedViewsId}/operations`).
 - Adapted from the official docs: the source's get authorized operation URL `.../locations/LOCATION_ID/operations/OPERATION_ID` is the project-level `projects.locations.operations.get` path, not the authorized view path; the page uses the Discovery document's `projects.locations.authorizedViewSets.authorizedViews.operations.get` (`GET v1/projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/operations/{operationsId}`), which matches the list example. That this path is the one that checks `contactcenterinsights.authorizedOperations.get` is not stated in the official docs.
 - The source also shows PowerShell forms and a list-conversations response sample that is not valid JSON (it contains a trailing comma and an empty entry), so it was left out.
-- Source inconsistency: the response's `My First View` and `My Second View` do not match the filter `display_name = "My View"`; both kept as in the source.
+- Adapted from the official docs: the source's response lists two views, `My First View` and `My Second View`, which do not match the filter `display_name = "My View"`; the page keeps only the first, renamed `My View`.
 
 ## Related
 
