@@ -28,6 +28,19 @@ Requirement: 10 queries per second (QPS), each with 1,000 text input tokens and 
 3. Total 3,000 tokens per query x 10 QPS = 30,000 tokens per second.
 4. 30,000 / 675 (throughput per GSU) = 44.44 GSUs; the minimum purchase increment is 1, so 45 GSUs.
 
+Adapted (not in the official docs): computed from the values on this page (the worked estimate above and the Gemini 3.8 Flash burndown rates and throughput per GSU); rounding up to the purchase increment of 1 uses `math.ceil`.
+
+```python
+import math
+
+qps = 10
+input_per_query = 1_000 * 1 + 500 * 1  # text input x 1, audio input x 1
+output_per_query = 300 * 5  # text response x 5
+throughput_per_second = (input_per_query + output_per_query) * qps
+gsus = math.ceil(throughput_per_second / 675)  # throughput per GSU
+print(throughput_per_second, gsus)  # 30000 45
+```
+
 ## Options / Props
 
 ### Concepts

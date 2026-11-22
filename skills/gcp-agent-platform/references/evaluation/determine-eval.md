@@ -25,7 +25,9 @@ eval_result = client.evals.evaluate(
 
 Generate rubrics separately to review or re-use them across models and agents:
 
-`eval_dataset_df` is a pandas DataFrame of prompts; the official guide does not define it on this page. `generate_rubrics()` adds rubrics but no responses, so run `run_inference()` on its result before `evaluate()`, as in [run-evaluation.md](./run-evaluation.md#review-or-re-use-generated-rubrics), or supply a `response` column (not in the official docs).
+`eval_dataset_df` is a pandas DataFrame of prompts; the official guide does not define it on this page.
+
+Adapted (not in the official docs): `generate_rubrics()` adds rubrics but no responses, so the example runs `client.evals.run_inference(model="gemini-2.5-flash", src=data_with_rubrics)` and passes its result to `evaluate()`, as in [run-evaluation.md](./run-evaluation.md#review-or-re-use-generated-rubrics) (Notes).
 
 ```python
 from vertexai import types
@@ -38,9 +40,14 @@ data_with_rubrics = client.evals.generate_rubrics(
     predefined_spec_name=types.RubricMetric.GENERAL_QUALITY,
 )
 
+eval_dataset = client.evals.run_inference(
+    model="gemini-2.5-flash",
+    src=data_with_rubrics,
+)
+
 # Specify the group of rubrics to use for the evaluation.
 eval_result = client.evals.evaluate(
-    dataset=data_with_rubrics,
+    dataset=eval_dataset,
     metrics=[types.RubricMetric.GENERAL_QUALITY(
       rubric_group_name="general_quality_rubrics",
     )],
@@ -213,6 +220,7 @@ evaluation_result = client.evals.evaluate(
 - Static-rubric example from the source: a 1-5 text-quality scale (5 Very good ... 1 Very bad). Metric prompt templates (for example `FLUENCY`) are described on a separate page.
 - The evaluation-dataset and view pages of the source use `types.PrebuiltMetric.GENERAL_QUALITY`, while this page uses `types.RubricMetric.GENERAL_QUALITY`. Both work: in google-cloud-aiplatform 2.10.0 (`vertexai/_genai/_evals_metric_loaders.py`) and google-cloud-agentplatform 2.10.0, `RubricMetric = PrebuiltMetric` is the same loader object.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/determine-eval (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source passes `data_with_rubrics` from `generate_rubrics()` straight to `evaluate()`; the example first runs `run_inference()` on it, because the rubric dataset has no responses.
 
 ## Related
 
