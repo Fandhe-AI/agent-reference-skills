@@ -1154,8 +1154,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `month` | integer (int32) | Optional. Month of year. Must be from 1 to 12, or 0 if specifying a datetime without a month. |
 | `nanos` | integer (int32) | Optional. Fractions of seconds in nanoseconds. Must be from 0 to 999,999,999, defaults to 0. |
 | `seconds` | integer (int32) | Optional. Seconds of minutes of the time. Must normally be from 0 to 59, defaults to 0. An API may allow the value 60 if it allows leap-seconds. |
-| `timeZone` | GoogleTypeTimeZone | Time zone. |
-| `utcOffset` | string (google-duration) | UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 } (in REST JSON, the string `"-14400s"`; see Notes). |
+| `timeZone` | GoogleTypeTimeZone | Time zone. Mutually exclusive with `utcOffset` (proto `oneof time_offset`; set at most one; see Notes). |
+| `utcOffset` | string (google-duration) | UTC offset. Must be whole seconds, between -18 hours and +18 hours. For example, a UTC offset of -4:00 would be represented as { seconds: -14400 } (in REST JSON, the string `"-14400s"`; see Notes). Mutually exclusive with `timeZone` (proto `oneof time_offset`; set at most one; see Notes). |
 | `year` | integer (int32) | Optional. Year of date. Must be from 1 to 9999, or 0 if specifying a datetime without a year. |
 
 ### `GoogleTypeExpr` fields
@@ -1196,6 +1196,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the `trainDataPath` description (`GcsTrainingInput`) gives the format as `gs:///`; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) the comment reads "`gs://<bucket_to_data>/<tsv_file_name>`", which this page shows.
 - Corrected from the Discovery document: the `corpusDataPath` example line reads `{"_id": "doc1", title: "relevant doc", "text": "relevant text"}`, with the key `title` unquoted (the source proto comment is the same); a JSONL line must be valid JSON, where object keys are strings in double quotes, so this page quotes it.
 - Mutually exclusive fields of `GoogleMonitoringV3TypedValue`: `boolValue`, `int64Value`, `doubleValue`, `stringValue`, `distributionValue` are the members of `oneof value` in the proto (`google/monitoring/v3/common.proto`, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/monitoring/v3/common.proto, commit `56eddd2`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GoogleTypeDateTime`: `utcOffset`, `timeZone` are the members of `oneof time_offset` in the proto (`google/type/datetime.proto`, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/type/datetime.proto, commit `56eddd2`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
