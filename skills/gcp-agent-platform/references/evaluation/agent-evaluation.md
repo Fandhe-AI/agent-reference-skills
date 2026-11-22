@@ -12,22 +12,40 @@ Agent evaluation measures and improves the performance, safety and quality of ag
 
 Agents CLI eval skill (CLI-driven evaluation and optimization of ADK agents using `agents-cli eval` commands):
 
-Adapted (not in the official docs): instead of installing from the repository's moving default branch, the commands clone it, check out a reviewed commit and install from the local checkout (Notes). Run the first two commands, review the files in the checkout, and run `npx skills add` only if they are what you expect (not in the official docs).
+Adapted (not in the official docs): instead of installing from the repository's moving default branch, clone it into a new directory, check out a reviewed commit and confirm that `HEAD` is that commit (Notes).
 
 ```bash
-git clone https://github.com/google/agents-cli
-git -C agents-cli checkout 2fa159a803aceec3b4df808901e53a08a6f1fb2a
-npx skills add ./agents-cli --skill google-agents-cli-eval
+git clone https://github.com/google/agents-cli agents-cli-eval &&
+git -C agents-cli-eval checkout 2fa159a803aceec3b4df808901e53a08a6f1fb2a &&
+[ "$(git -C agents-cli-eval rev-parse HEAD)" = 2fa159a803aceec3b4df808901e53a08a6f1fb2a ] &&
+echo "agents-cli-eval is at the reviewed commit"
+```
+
+Review the files in `agents-cli-eval`, and continue only if they are what you expect (not in the official docs).
+
+Adapted (not in the official docs): the skill is installed from the local checkout (Notes).
+
+```bash
+npx skills add ./agents-cli-eval --skill google-agents-cli-eval
 ```
 
 Agent Platform Gen AI evaluation service flywheel skill (SDK-driven playbook around `client.evals.evaluate()`):
 
-Adapted (not in the official docs): as above, clone, check out a reviewed commit and install from the local checkout (Notes). Run the first two commands, review the files in the checkout, and run `npx skills add` only if they are what you expect (not in the official docs).
+Adapted (not in the official docs): as above, clone into a new directory, check out a reviewed commit and confirm `HEAD` (Notes).
 
 ```bash
-git clone https://github.com/google/skills
-git -C skills checkout 4bb21ebfa085f6307d5d62bc21765e1d3433f11d
-npx skills add ./skills --skill agent-platform-eval-flywheel
+git clone https://github.com/google/skills google-skills-eval &&
+git -C google-skills-eval checkout 4bb21ebfa085f6307d5d62bc21765e1d3433f11d &&
+[ "$(git -C google-skills-eval rev-parse HEAD)" = 4bb21ebfa085f6307d5d62bc21765e1d3433f11d ] &&
+echo "google-skills-eval is at the reviewed commit"
+```
+
+Review the files in `google-skills-eval`, and continue only if they are what you expect (not in the official docs).
+
+Adapted (not in the official docs): the skill is installed from the local checkout (Notes).
+
+```bash
+npx skills add ./google-skills-eval --skill agent-platform-eval-flywheel
 ```
 
 ## Options / Props
