@@ -1128,7 +1128,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Fully qualified name (corrected from the Discovery document, which writes `dataStore`; see Notes) or. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}/conversations/{conversationsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `name` | path | string | yes | Immutable. Fully qualified name of the conversation (shortened from the Discovery document, whose two formats, under `collections/`, belong to other routes; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}/conversations/{conversationsId}`. |
 | `updateMask` | query | string (google-fieldmask) | no | Indicates which fields in the provided Conversation to update. The following are NOT supported: \* Conversation.name If not set or empty, all supported fields are updated. |
 
 ### `discoveryengine.projects.locations.dataStores.create` parameters
@@ -1512,7 +1512,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The resource name of the catalog under which the events are created. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The resource name of the data store whose user events are deleted (corrected from the Discovery document, which says "the catalog under which the events are created"; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.dataStores.userEvents.write` parameters
 
@@ -1684,7 +1684,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent branch resource name, such as `projects/{project}/locations/{location}`. |
+| `parent` | path | string | yes | Required. The parent location resource name (corrected from the Discovery document, which says "branch"; see Notes), such as `projects/{project}/locations/{location}`. |
 | `filter` | query | string | no | Optional. The filter to apply to the list results. The supported fields are: \* `subscription_tier` \* `state` Examples: \* `subscription_tier=SUBSCRIPTION_TIER_SEARCH,state=ACTIVE` - Lists all active search license configs. \* `state=ACTIVE` - Lists all active license configs. The filter string should be a comma-separated list of field=value pairs. |
 | `pageSize` | query | integer (int32) | no | Optional. Not supported. |
 | `pageToken` | query | string | no | Optional. Not supported. |
@@ -1712,7 +1712,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent branch resource name, such as `projects/{project}/locations/{location}`. |
+| `parent` | path | string | yes | Required. The parent location resource name (corrected from the Discovery document, which says "branch"; see Notes), such as `projects/{project}/locations/{location}`. |
 
 ### `discoveryengine.projects.locations.notebooks.create` parameters
 
@@ -1730,7 +1730,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent branch resource name, such as `projects/{project}/locations/{location}`. |
+| `parent` | path | string | yes | Required. The parent location resource name (corrected from the Discovery document, which says "branch"; see Notes), such as `projects/{project}/locations/{location}`. |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of Notebooks to return. If unspecified, defaults to "500". The maximum allowed value is "500". If this field is negative, will use the default value. |
 | `pageToken` | query | string | no | Optional. The page token, provide this to retrieve the subsequent page. |
 
@@ -1955,7 +1955,9 @@ Authorization: Bearer ACCESS_TOKEN
 - The `servingConfig` description of the `dataStores.servingConfigs.recommend` methods ends with "One default serving config is created along with your recommendation engine creation. The engine ID is used as the ID of the default serving config. For example, for Engine `projects/*/locations/global/collections/*/engines/my-engine`, you can use `projects/*/locations/global/collections/*/engines/my-engine/servingConfigs/my-engine` for your RecommendationService.Recommend requests.", the rule and example of the `engines` route; on the `dataStores` routes, `servingConfig` is a serving config under the data store (see the format from the `flatPath`).
 - Corrected from the Discovery document: `name` of the `conversations.converse` methods is described as "Required. The resource name of the Conversation to get.", but these methods (`POST .../conversations/*:converse`) converse in the conversation that `name` names; getting a conversation is `conversations.get`.
 - Corrected from the Discovery document: the descriptions of the `conversations.patch` and `sessions.patch` methods read "Updates a Conversation. Conversation action type cannot be changed. ..." and "Updates a Session. Session action type cannot be changed. ...", the sentence of `controls.patch` ("Control action type cannot be changed.") with the resource name changed; the `Conversation` and `Session` schemas have no action type, so that sentence is omitted on this page.
-- Corrected from the Discovery document: the `name` description of the `conversations.patch` methods gives `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*`; the collection is `dataStores` (the path pattern of `discoveryengine.projects.locations.collections.dataStores.conversations.patch` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/conversations/[^/]+$`).
+- Shortened from the Discovery document: the `name` description of `discoveryengine.projects.locations.dataStores.conversations.patch` reads "Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`."; both formats contain `collections/` and so are names of other routes (`collections.dataStores` and `collections.engines`), not of this route, whose `flatPath` has no `collections/`; the table gives the format from the method's `flatPath`.
+- Corrected from the Discovery document: the `parent` description of the `userEvents.purge` methods reads "Required. The resource name of the catalog under which the events are created."; the method deletes the user events of the data store named by `parent`, and the same description gives a `dataStores/{dataStore}` format, so the table calls it the data store whose user events are deleted.
+- Corrected from the Discovery document: the `parent` descriptions marked "which says "branch"" read "The parent branch resource name, such as ..."; the example that follows names a location (`projects/{project}/locations/{location}`) or a UserStore (`.../userStores/{user_store_id}`), not a branch, so the table names that resource.
 - The `name` description of `discoveryengine.projects.locations.collections.engines.conversations.converse` is the text of the `dataStores` route: "Format: `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/{conversation_id}`. Use `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store_id}/conversations/-` to activate auto session mode, which automatically creates a new conversation inside a ConverseConversation session." Its path pattern (`.../engines/[^/]+/conversations/[^/]+$`) accepts `-` as the conversation ID, but no Discovery document says that `-` starts auto session mode on the Engine route; use the `dataStores` route for the documented procedure.
 - Corrected from the Discovery document: in the `filter` description of the `sessions.list` methods, the `collaborative_project` example reads `"projects/123/locations/global/collections/default_collection/engines/" "default_engine/collaborative_projects/cp1"`, which splits one resource name into two quoted strings; the table joins them into one quoted resource name.
 - Deprecated: the patient filter methods marked "must be a healthcare data store" (`addPatientFilter`, `deletePatientFilter`, `removePatientFilter`, `replacePatientFilter`) need a healthcare data store, and "Agent Search for healthcare is deprecated and won't be available after May 15, 2027." (https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data , retrieved 2026-11-21); do not adopt them in new implementations.
