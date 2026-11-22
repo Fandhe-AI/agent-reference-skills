@@ -8,7 +8,7 @@ Grounding connects model output to verifiable sources of information. Giving a m
 
 ## Signature / Usage
 
-Grounding is enabled by adding a tool to a `generateContent` request. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (Grounding with Google Search through the Google Gen AI SDK for Python):
+Grounding is enabled by adding a tool to a `generateContent` request. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (Grounding with Google Search through the Google Gen AI SDK for Python). Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and `GOOGLE_GENAI_USE_ENTERPRISE=True` first, as that page does, so the client uses Agent Platform (not in the official docs for this page):
 
 ```python
 from google import genai

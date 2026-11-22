@@ -299,6 +299,20 @@ gcloud api-gateway gateways create custom-search-gateway \
   --project=YOUR_PROJECT_ID
 ```
 
+Enable the API's managed service and create a key restricted to it, in the project where you create the key:
+
+Adapted (not in the official docs): these commands follow the API Gateway API key steps; this page gives them only as Console steps (Notes).
+
+```bash
+MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
+  --project=YOUR_PROJECT_ID --format='value(managedService)') &&
+gcloud services enable "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&
+gcloud services api-keys create \
+  --display-name="Gemini grounding search" \
+  --api-target=service="$MANAGED_SERVICE" \
+  --project=YOUR_PROJECT_ID
+```
+
 The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`; the full endpoint is `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev/v0/search`, and a call with the key is `.../v0/search?key=YOUR_GENERATED_API_KEY`.
 
 ## Options / Props
@@ -321,7 +335,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0. The deploy and invoker commands get `--project=YOUR_PROJECT_ID`, which the source sets only on the API Gateway commands.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
 - Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
-- API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
+- API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (the commands above do this with gcloud: the API Gateway API key page says to run `gcloud services enable MANAGED_SERVICE_NAME`, the name being "listed with the `gcloud api-gateway apis describe` command", and `--api-target=service=SERVICE` restricts the key) (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
 - The Discovery document for `aiplatform` v1 marks `apiAuth` as deprecated in favor of `authConfig` on `ExternalApi`; the source examples use `apiAuth`, copied as written. The source REST body writes `api_spec` in snake case (the Discovery field name is `apiSpec`).
 - The source REST uses API version `v1beta1`; the Python example sets `api_version="v1"`.
 - The source also shows PowerShell and response examples (with `"..."` placeholders); they are omitted.
@@ -331,6 +345,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
+- Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. Use a key made only for this gateway, limit who can read the gateway's and the backend's logs, and replace the key if it appears in them.
 
 ## Related
 

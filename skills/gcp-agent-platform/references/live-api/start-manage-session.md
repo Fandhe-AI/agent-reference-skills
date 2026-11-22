@@ -51,12 +51,12 @@ async for response in session.receive():
 
 ### Resume a previous session
 
-Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle (Notes).
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for a resumable handle instead of stopping at `turn_complete` (Notes).
 
 ```python
 import asyncio
 from google import genai
-from google.genai import types
+from google.genai import errors, types
 import websockets
 
 # Replace the PROJECT_ID and LOCATION with your Project ID and location.
@@ -81,18 +81,19 @@ async def resumable_session_example():
             await session.send_client_content(
                 turns=types.Content(role="user", parts=[types.Part(text="Hello!")])
             )
-            async for message in session.receive():
-                if message.session_resumption_update:
-                    update = message.session_resumption_update
-                    if update.resumable and update.new_handle:
-                        session_handle = update.new_handle
-                        print("Received a session handle.")
-                        # For demonstration, we break to simulate a disconnect
-                        # after receiving a handle.
-                        break
-                if message.server_content and message.server_content.turn_complete:
-                    break
-    except websockets.exceptions.WebSocketException as e:
+            async def wait_for_handle():
+                while True:
+                    async for message in session.receive():
+                        update = message.session_resumption_update
+                        if update and update.resumable and update.new_handle:
+                            return update.new_handle
+
+            try:
+                session_handle = await asyncio.wait_for(wait_for_handle(), timeout=30)
+                print("Received a session handle.")
+            except asyncio.TimeoutError:
+                print("No session handle within 30 seconds.")
+    except (websockets.exceptions.WebSocketException, errors.APIError) as e:
         print(f"Initial connection failed: {e}")
         return
 
@@ -125,7 +126,7 @@ async def resumable_session_example():
                     if message.server_content.turn_complete:
                         break
             print("Resumed session finished.")
-    except websockets.exceptions.WebSocketException as e:
+    except (websockets.exceptions.WebSocketException, errors.APIError) as e:
         print(f"Failed to resume session: {e}")
 
 if __name__ == "__main__":
@@ -247,6 +248,7 @@ config = {
 - Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
+- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example calls `receive()` again until a resumable handle arrives, gives up after 30 seconds (`asyncio.wait_for`), and catches `errors.APIError` with the WebSocket errors.
 
 ## Related
 

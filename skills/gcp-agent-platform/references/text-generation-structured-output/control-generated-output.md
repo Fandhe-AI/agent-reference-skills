@@ -8,6 +8,16 @@ Define a response schema so a Gemini model's output always adheres to a specific
 
 ## Signature / Usage
 
+The Python examples select Agent Platform through these environment variables:
+
+```bash
+# Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
+# with appropriate values for your project.
+export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
+export GOOGLE_CLOUD_LOCATION=global
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
 ### Python: JSON response schema
 
 ```python
