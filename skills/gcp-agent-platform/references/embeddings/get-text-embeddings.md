@@ -24,7 +24,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's.
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The query uses `RETRIEVAL_QUERY` without `title` (Notes). The example response comments are the source's.
 
 ```python
 from google import genai
@@ -37,9 +37,8 @@ response = client.models.embed_content(
         "How do I get a driver's license/learner's permit?",
     ],
     config=EmbedContentConfig(
-        task_type="RETRIEVAL_DOCUMENT",  # Optional
+        task_type="RETRIEVAL_QUERY",  # Optional
         output_dimensionality=3072,  # Optional
-        title="Driver's License",  # Optional
     ),
 )
 print(response)
@@ -55,7 +54,7 @@ print(response)
 npm install @google/genai
 ```
 
-Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's. The source only defines `generateEmbeddingsForRetrieval`; the call `generateEmbeddingsForRetrieval();` is added at the end, so the block sends the request when run.
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The query uses `RETRIEVAL_QUERY` without `title` (Notes). The example response comments are the source's. The source only defines `generateEmbeddingsForRetrieval`; the call `generateEmbeddingsForRetrieval();` is added at the end, so the block sends the request when run.
 
 ```javascript
 const {GoogleGenAI} = require('@google/genai');
@@ -78,9 +77,8 @@ async function generateEmbeddingsForRetrieval(
     model: 'gemini-embedding-001',
     contents: prompt,
     config: {
-      taskType: 'RETRIEVAL_DOCUMENT', // Optional
+      taskType: 'RETRIEVAL_QUERY', // Optional
       outputDimensionality: 3072, // Optional
-      title: "Driver's License", // Optional
     },
   });
 
@@ -162,11 +160,11 @@ Response (`values` truncated to save space):
 
 ## Notes
 
-- API limits (from the source; the source does not say which models or API the 250-text limit applies to, and for `gemini-embedding-001` the source's REST replacement list allows only one input text per request (see the contradiction item below), so the 250-text limit does not hold for that model; not in the official docs): "For each request, you're limited to 250 input texts. The API has a maximum input token limit of 20,000. Inputs exceeding this limit result in a 400 error. Each individual input text is further limited to 2048 tokens; any excess is silently truncated. You can also disable silent truncation by setting `autoTruncate` to `false`."
-- Limit scope (not in the official docs): input limits are confirmed only per model as listed: for `gemini-embedding-001`, "each request can only include a single input text", and `gemini-embedding-2` has a max sequence length of 8192 tokens (Supported models table). The source does not state which models or API the 250-text and 2,048-token figures apply to, so don't use them as a general input-validation rule.
-- Embedding dimension: the source says "All models produce a full-length embedding vector by default. For `gemini-embedding-001`, this vector has 3072 dimensions, and other models produce 768-dimensional vectors." The Supported models table gives the maximum as up to 3072 for `gemini-embedding-001` and `gemini-embedding-2` and up to 768 for `text-embedding-005` and `text-multilingual-embedding-002`, but a maximum isn't the default and the source doesn't state `gemini-embedding-2`'s default, so set `output_dimensionality` explicitly if you need a fixed dimension (not in the official docs); `output_dimensionality` controls the size of the output vector, and a smaller value "can save storage space and increase computational efficiency for downstream applications, while sacrificing little in terms of quality."
+- API limits (from the source; for their scope see the next two items): "For each request, you're limited to 250 input texts. The API has a maximum input token limit of 20,000. Inputs exceeding this limit result in a 400 error. Each individual input text is further limited to 2048 tokens; any excess is silently truncated. You can also disable silent truncation by setting `autoTruncate` to `false`."
+- Limit scope (not in the official docs): input limits are confirmed only per model (the Supported models table, and one input text per request for `gemini-embedding-001`). The source does not state which models or API the 250-text and 2,048-token figures apply to, so don't use them as a general input-validation rule.
+- Embedding dimension: the source says "All models produce a full-length embedding vector by default. For `gemini-embedding-001`, this vector has 3072 dimensions, and other models produce 768-dimensional vectors." The Supported models table gives maximums, not defaults, and the source doesn't state `gemini-embedding-2`'s default, so set `output_dimensionality` explicitly if you need a fixed dimension (not in the official docs); `output_dimensionality` controls the size of the output vector, and a smaller value "can save storage space and increase computational efficiency for downstream applications, while sacrificing little in terms of quality."
 - `AUTO_TRUNCATE`: "If set to `false`, text that exceeds the token limit causes the request to fail. The default value is `true`." For `task_type` and `title`, see [task-types.md](./task-types.md).
-- Contradiction in the source, kept as written: the REST replacement list says "five texts of up to 2,048 tokens per text for all models except `textembedding-gecko@001`" (3072 tokens for `textembedding-gecko@001`) and "For `gemini-embedding-001`, each request can only include a single input text", while the API limits above say 250 input texts per request and the source's Python / Node.js samples send three texts to `gemini-embedding-001`; the samples here send one text (Adapted). See https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#text-embedding-limits.
+- Contradiction in the source, kept as written: the REST replacement list says "five texts of up to 2,048 tokens per text for all models except `textembedding-gecko@001`" (3072 tokens for `textembedding-gecko@001`) and "For `gemini-embedding-001`, each request can only include a single input text", while the API limits above say 250 input texts per request and the source's Python / Node.js samples send three texts to `gemini-embedding-001`. See https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#text-embedding-limits.
 - The source's SDK examples use the Google Gen AI SDK against Agent Platform (Application Default Credentials, `GOOGLE_GENAI_USE_ENTERPRISE`); Gemini Developer API keys (aistudio.google.com) are covered by the `google-gemini-api` skill.
 - Vertex AI is now called Gemini Enterprise Agent Platform; the REST host stays `aiplatform.googleapis.com`.
 - Omitted: the source also shows Go, Java, PowerShell, an "Example curl command" (omitted because its JSON body ends with a trailing comma, which is invalid JSON), and a Colab notebook link.
@@ -175,6 +173,7 @@ Response (`values` truncated to save space):
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's Node.js sample defines `async function generateEmbeddingsForRetrieval(...)` but never calls it; the example adds `generateEmbeddingsForRetrieval();` at the end.
+- Adapted from the official docs: the source embeds this query with `RETRIEVAL_DOCUMENT` and `title`; the examples use the query type `RETRIEVAL_QUERY` ([task-types.md](./task-types.md)) without `title`, which is "Only valid with `task_type=RETRIEVAL_DOCUMENT`" ([text-embeddings-api.md](./text-embeddings-api.md)).
 
 ## Related
 

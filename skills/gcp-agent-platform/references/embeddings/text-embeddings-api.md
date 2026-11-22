@@ -65,7 +65,7 @@ curl -q --fail-with-body -X POST \
 
 Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
-Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's.
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The query uses `RETRIEVAL_QUERY` without `title` (Notes). The example response comments are the source's.
 
 ```python
 from google import genai
@@ -78,9 +78,8 @@ response = client.models.embed_content(
         "How do I get a driver's license/learner's permit?",
     ],
     config=EmbedContentConfig(
-        task_type="RETRIEVAL_DOCUMENT",  # Optional
+        task_type="RETRIEVAL_QUERY",  # Optional
         output_dimensionality=3072,  # Optional
-        title="Driver's License",  # Optional
     ),
 )
 print(response)
@@ -160,7 +159,7 @@ print(response)
 - Corrected from the official docs: the request body example ended with `},` before `]` (trailing comma); removed. The response body is shown as `text` because it contains type placeholders.
 - Limits for the REST example, the source's general statement: "five texts of up to 2,048 tokens per text for all models except `textembedding-gecko@001`" (3072 tokens for it) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#text-embedding-limits).
 - Confirmed per-model limits: `gemini-embedding-001`, "For `gemini-embedding-001`, each request can only include a single input text", and a max sequence length of "2048 tokens"; `gemini-embedding-2`, a max sequence length of "8192 tokens"; `text-embedding-005` and `text-multilingual-embedding-002`, "2048 tokens" (Supported models table).
-- Source inconsistency, kept as written: the general statement (five texts of up to 2,048 tokens) conflicts with the per-model limits above (one text for `gemini-embedding-001`, 8192 tokens for `gemini-embedding-2`); use the per-model limits.
+- Source inconsistency, kept as written: the general statement (five texts of up to 2,048 tokens) conflicts with the per-model limits above; use the per-model limits.
 - The `SEMANTIC_SIMILARITY` type is not intended for retrieval use cases; use `RETRIEVAL_DOCUMENT`, `RETRIEVAL_QUERY`, `QUESTION_ANSWERING`, and `FACT_VERIFICATION`.
 - Omitted: the source also shows curl syntax with `...` elisions, PowerShell, Go, Java and Node.js (Prediction Service client) examples.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/text-embeddings-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
@@ -168,6 +167,7 @@ print(response)
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's Python example sends three texts to `gemini-embedding-001` in one `embed_content` call; the example sends one, as the REST limits on this page require for that model.
 - `task_type` and `title` work as described in [task-types.md](./task-types.md); for `gemini-embedding-2` the source says it "expects the task type and title to be inlined directly within the prompt text" and that `task_type` or `title` inside `embed_content_config` "are silently ignored" (batch-prediction-genai-embeddings.md).
+- Adapted from the official docs: `RETRIEVAL_QUERY` without `title` replaces the source's `RETRIEVAL_DOCUMENT` and `title`, as in [get-text-embeddings.md](./get-text-embeddings.md).
 
 ## Related
 
