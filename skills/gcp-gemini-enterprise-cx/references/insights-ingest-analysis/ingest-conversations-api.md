@@ -10,21 +10,23 @@ Import audio and transcript files with their metadata. Import a single file with
 
 ### Import a single audio file (`conversations:upload`)
 
-An audio file is transcribed if the conversation contains only an `audio_uri` in the `DataSource`; otherwise the provided `transcript_uri` is read and used. Request JSON body (placeholders are unquoted in the source):
+An audio file is transcribed if the conversation contains only an `audio_uri` in the `DataSource`; otherwise the provided `transcript_uri` is read and used. Request JSON body:
 
-```text
+Adapted (not in the official docs): the source's four string placeholders (`AUDIO_URI`, `DEIDENTIFY_TEMPLATE`, `INSPECT_TEMPLATE`, `RECOGNIZER_NAME`) are unquoted; they are quoted here, so the body is valid JSON before and after you replace them, and the block is tagged `json`.
+
+```json
 { 
   "conversation": { 
     "data_source": { 
-      "gcs_source": { "audio_uri": AUDIO_URI }
+      "gcs_source": { "audio_uri": "AUDIO_URI" }
     }
   },
   "redaction_config": {
-    "deidentify_template": DEIDENTIFY_TEMPLATE,
-    "inspect_template": INSPECT_TEMPLATE
+    "deidentify_template": "DEIDENTIFY_TEMPLATE",
+    "inspect_template": "INSPECT_TEMPLATE"
   },
   "speech_config": {
-    "speech_recognizer": RECOGNIZER_NAME
+    "speech_recognizer": "RECOGNIZER_NAME"
   }
 }
 ```

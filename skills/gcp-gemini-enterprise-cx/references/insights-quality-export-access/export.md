@@ -70,7 +70,7 @@ Response:
 
 ### Export (Python)
 
-Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated. Not in the official docs: `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
+Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). Not in the official docs: if it times out, check the long-running operation later by its name (`export_operation.operation.name`) with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document). `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -117,7 +117,7 @@ def export_to_bigquery(
     # Call the Insights client to export data to BigQuery.
     insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
     export_operation = insights_client.export_insights_data(request=request)
-    export_operation.result(timeout=600000)
+    export_operation.result(timeout=3600)
     print("Exported data to BigQuery")
 ```
 
@@ -135,14 +135,17 @@ TO "serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserv
 
 ### Query the exported data
 
+Adapted (not in the official docs): the table is named in full as `PROJECT:DATASET.TABLE`, with `PROJECT` the export destination project, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` is the form the BigQuery access-control pages use with `bq show PROJECT_ID:DATASET`.
+
 ```bash
-gcloud config set project PROJECT
-bq show DATASET.TABLE
+bq show --format=prettyjson PROJECT:DATASET.TABLE
 ```
+
+Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`.
 
 ```bash
 bq query --use_legacy_sql=false \
-   "SELECT conversationName FROM DATASET.TABLE"
+   'SELECT conversationName FROM `PROJECT.DATASET.TABLE`'
 ```
 
 ## Notes

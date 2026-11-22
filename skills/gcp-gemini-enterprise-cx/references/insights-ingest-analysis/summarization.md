@@ -77,13 +77,15 @@ Not in the official docs: the source does this with a `Settings.analysisConfig` 
 
 The latest summary of each conversation is in the `latest_summary` field of a BigQuery export (not in the official docs: in the v19 export schema the column is `latestSummary`, with the text in `latestSummary.text`, as the query below uses; this assumes a table exported with `EXPORT_V19`):
 
+Adapted (not in the official docs): the table is named as `` `PROJECT.DATASET.TABLE` `` (the export destination project) instead of the source's `DATASET.TABLE`, so the query does not depend on the active gcloud project.
+
 ```bash
-bq query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM DATASET.TABLE'
+bq query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM `PROJECT.DATASET.TABLE`'
 ```
 
 All summaries (latest and past) are available as sentence-level annotations.
 
-Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
+Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, the table is named as `` `PROJECT.DATASET.TABLE` ``, and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
 
 ```bash
 bq query --use_legacy_sql=false <<'EOF'
@@ -95,7 +97,7 @@ SELECT
     JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')
   ) AS summary_text
 FROM
-  DATASET.TABLE,
+  `PROJECT.DATASET.TABLE`,
   UNNEST(`sentences`) AS sen,
   UNNEST(sen.annotations) AS ant
 WHERE ant.type = 'CONVERSATION_SUMMARIZATION_SUGGESTION'
