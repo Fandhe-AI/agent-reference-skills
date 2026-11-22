@@ -205,6 +205,8 @@ Replace the following:
 - `INVISIBLE_TO_AGENT`: An array of properties that you don't want to be visible in the agent adapter. For example, a value of `"order_id"` here would prevent the `order_id` property from displaying in the agent adapter.
 - `DISPLAY_ORDER_IN_ADAPTER`: An array of properties for specifying the order that session variables should appear in the agent adapter and in CRM records.
 
+Not in the official docs: in the example, each placeholder is a string inside the brackets, so replace the placeholder string with property names and keep the brackets, for example `"invisible_to_agent": ["order_id"]`; do not replace the whole array with another array, which would nest arrays.
+
 Not in the official docs: the source describes `invisible_to_agent` only as hiding properties "in the agent adapter"; it does not say that it keeps a property out of the CRM comment that `capture_type` `comment` writes, so treat it as not doing so. Choose separately which properties go to the CRM, and do not send personal identifiers such as `personal_id` in a payload captured as `comment`.
 
 ### Content card payload
