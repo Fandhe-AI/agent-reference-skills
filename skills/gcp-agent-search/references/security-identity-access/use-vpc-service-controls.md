@@ -29,6 +29,12 @@ gcloud access-context-manager perimeters dry-run describe \
     PERIMETER_ID --policy=ACCESS_POLICY_ID
 ```
 
+The diff shows only the configuration, not which requests it would deny. While the dry-run mode configuration is in place, send the requests the app depends on (search, data ingestion and the connectors the app uses) and check the logs for dry-run violations; enforce the configuration only if none of those requests is logged as a violation. The VPC Service Controls docs say "In the dry run mode, requests that violate the perimeter policy are not denied, only logged." and "In the audit logs of a dry run mode policy check, the `metadata.dryRun` field's value in the audit log is set to `True`.", and, to identify blocked requests: "After you have created a dry run configuration, you can review logs to identify where the dry run configuration would deny access to services if enforced." Their gcloud command for that review:
+
+```bash
+gcloud logging read 'log_id("cloudaudit.googleapis.com/policy") AND severity="error" AND protoPayload.metadata.dryRun="true"'
+```
+
 `gcloud access-context-manager perimeters dry-run enforce` "Copies a Service Perimeter's dry-run mode configuration to its enforcement mode configuration and unsets the explicit dry-run spec." Check the existing data store items in Notes before you enforce the perimeter.
 
 ## Notes
@@ -42,6 +48,9 @@ gcloud access-context-manager perimeters dry-run describe \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/update and https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/describe (gcloud 593.0.0 help): the `dry-run update` and `dry-run describe` examples, with the changes in the Adapted lines above; for Gemini Enterprise, the protected resource is the project that contains the app. The source page itself shows no command.
 - Adapted from the official docs: the source page shows no command. For an existing perimeter this page uses `dry-run update` with `--add-resources` and `--add-restricted-services`, whose help says they append to the current configuration and that a perimeter without an explicit dry-run mode configuration starts from a clone of its enforcement mode configuration. It does not use the `dry-run create` help example "To create a dry-run configuration for an existing Service Perimeter:", which sets `--resources`, `--access-levels` and `--restricted-services`: that help does not say that the current resources, access levels, ingress policies or egress policies of the perimeter are kept. Both commands were parsed with that gcloud CLI.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/use-vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Snippet taken from https://docs.cloud.google.com/vpc-service-controls/docs/manage-dry-run-configurations ("Identifying blocked requests", gcloud): the `gcloud logging read` command, verbatim; the same filter is given for the Logs Explorer **Query** field. Dry run mode logs only part of the requests: "Dry run mode only logs a request if it meets both the following criteria:" "The request is *not* already denied by the perimeter's dry run or enforced configuration." and "The request violates the perimeter's dry run configuration."
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/dry-run-mode (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/manage-dry-run-configurations (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
