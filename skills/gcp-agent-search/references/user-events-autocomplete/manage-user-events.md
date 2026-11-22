@@ -66,6 +66,8 @@ Adapted (not in the official docs): added the comma after the `@type` member so 
 
 Delete all user events of type `add-to-cart` logged after `2023-02-01T00:00:00Z` (the filter uses `>`, so an event logged exactly at that time is not deleted; see Notes for the source's "on or after" wording):
 
+The official example's `add-to-cart` is not one of the event types listed in [user-events.md](./user-events.md); for events recorded with the steps of this category, put one of those types in the `eventType` restriction (the source: "The filter is a string that contains one or more of the following restrictions:" ... "`eventType`: Restrict the events to be deleted to a single event type."), for example `eventType = search`.
+
 ```text
 eventTime > "2023-02-01T00:00:00Z" eventType = add-to-cart
 ```
