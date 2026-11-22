@@ -63,13 +63,14 @@ curl -q --fail-with-body -X POST \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/mcpServers:search" )
 ```
 
-The two commands above are the one example per endpoint. The source shows each of the following request bodies as its own `curl` command; to run one, put it in the `-d` argument of the example for the same endpoint (not in the official docs; the bodies are verbatim from the source):
+The two commands above are the one example per endpoint. The source shows each of the following request bodies as its own `curl` command; to run one, put it in the `-d` argument of the example for the same endpoint (not in the official docs; the bodies are verbatim from the source, except the `Prod_Server_*` row, as noted there):
 
 | `-d` body (from the source) | Endpoint | What it matches (the source's description) |
 |---|---|---|
 | `{"searchString": "flight OR booking"}` | `agents:search` | "search for an agent that can handle flight bookings" |
 | `{"searchString": "database"}` | `mcpServers:search` | "Search for an MCP server that provides database tools" |
-| `{"searchString": "displayName:Best_A2A_*"}` | `agents:search` | Prefix search on the display name |
+| `{"searchString": "displayName:Best_A2A_*"}` | `agents:search` | "search for agents whose display name begins with `Best_A2A_*`" |
+| `{"searchString": "displayName:Prod_Server_*"}` | `mcpServers:search` | "search for MCP servers whose display name begins with `Prod_Server_*`"; the expression is from the source's gcloud example, and this REST body is not in the official docs |
 | `{"searchString": "agentId:\"urn:agent:googleapis.com:*\""}` | `agents:search` | "Built-in Google agents" |
 | `{"searchString": "agentId:\"urn:agent:projects-*\""}` | `agents:search` | "Project-scoped agents"; the source says to use `urn:agent:projects-PROJECT_NUMBER:*` "to target a specific project" |
 
@@ -91,7 +92,7 @@ gcloud agent-registry mcp-servers search \
     --search-string="displayName:Prod_Server_*"
 ```
 
-Over REST, pass the prefix expression in `searchString` of the `agents:search` request (see the table in Search by keyword (REST)).
+Over REST, pass the prefix expression in `searchString`: `agents:search` for agents and `mcpServers:search` for MCP servers (see the table in Search by keyword (REST)). The official docs show a REST prefix example for agents only; for MCP servers they show the prefix only in the gcloud example above.
 
 ### Find components by source prefix
 
