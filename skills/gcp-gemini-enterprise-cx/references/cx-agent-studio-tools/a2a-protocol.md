@@ -193,9 +193,7 @@ curl -q --fail-with-body -X POST \
 | **Scope** | Intra-application (agents within the same CX Agent Studio app). | Inter-application (external agents, remote services, or third-party platforms). |
 | **Communication** | Direct in-memory / internal execution. | Network HTTP requests using the A2A messaging standard. |
 | **Use cases** | Reusing internal sub-agents without handing off the session. | Calling custom ADK agents on Cloud Run, Vertex AI, or external APIs. |
-| **Protocol** | Platform-internal tool execution. | Standardized A2A JSON payload over REST. |
-
-Not in the official docs: the A2A Protocol tool's transport follows the Agent Card's `protocolBinding` (see Notes).
+| **Protocol** | Platform-internal tool execution. | Standardized A2A JSON payload over REST. (Not in the official docs: REST in the source; the transport follows the Agent Card's `protocolBinding`, `HTTP+JSON` or `JSONRPC`; see Notes.) |
 
 ## Notes
 
