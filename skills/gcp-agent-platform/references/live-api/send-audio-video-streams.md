@@ -27,32 +27,39 @@ await session.send_realtime_input(
 
 The client must maintain a playback buffer. The server streams audio in chunks within `server_content` messages; the client decodes, buffers and plays the data.
 
+Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes (`errors.APIError`; Notes).
+
 ```python
 import asyncio
 # Assumes session is an active Live API session
 # and audio_queue is an asyncio.Queue for buffering audio for playback.
 import numpy as np
+from google.genai import errors
 
-async for msg in session.receive():
-    server_content = msg.server_content
-    if server_content:
-        # 1. Handle Interruption
-        if server_content.interrupted:
-            print("\n[Interrupted] Flushing buffer...")
-            # Clear the Python queue
-            while not audio_queue.empty():
-                try: audio_queue.get_nowait()
-                except asyncio.QueueEmpty: break
-            # Send signal to worker to reset hardware buffers if needed
-            await audio_queue.put(None)
-            continue
+try:
+    while True:
+        async for msg in session.receive():
+            server_content = msg.server_content
+            if server_content:
+                # 1. Handle Interruption
+                if server_content.interrupted:
+                    print("\n[Interrupted] Flushing buffer...")
+                    # Clear the Python queue
+                    while not audio_queue.empty():
+                        try: audio_queue.get_nowait()
+                        except asyncio.QueueEmpty: break
+                    # Send signal to worker to reset hardware buffers if needed
+                    await audio_queue.put(None)
+                    continue
 
-        # 2. Process Audio chunks
-        if server_content.model_turn:
-            for part in server_content.model_turn.parts:
-                if part.inline_data:
-                    # Add PCM data to playback queue
-                    await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='int16'))
+                # 2. Process Audio chunks
+                if server_content.model_turn:
+                    for part in server_content.model_turn.parts:
+                        if part.inline_data:
+                            # Add PCM data to playback queue
+                            await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='int16'))
+except errors.APIError as e:
+    print(f"Connection closed: {e.code}")
 ```
 
 ### Send streaming video
@@ -128,6 +135,7 @@ config = {
 
 - Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
+- Adapted from the official docs: the source's playback snippet is one `async for msg in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn, so later audio and interruptions would not be read; the example repeats it in `while True` as on start-manage-session.md.
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table quotes the source's short values and adds the SDK member names.

@@ -58,23 +58,28 @@ ENDPOINT_ID=$(gcloud ai endpoints list \
 { echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; }
 ```
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, and the ID comes from `"${ENDPOINT_ID}"` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `"${ENDPOINT_ID}"`, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID` (Notes).
 
 ```bash
-gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
+PREDICT_URI=$(gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
   --region=REGION \
   --project=PROJECT_ID \
-  --format="value(deployedModels.privateEndpoints.predictHttpUri)"
+  --format=json |
+  jq -r --arg id "DEPLOYED_MODEL_ID" \
+    '.deployedModels[]? | select(.id == $id) | .privateEndpoints.predictHttpUri // empty') &&
+[ -n "$PREDICT_URI" ] && echo "$PREDICT_URI" ||
+{ echo "no predictHttpUri for DEPLOYED_MODEL_ID" >&2; PREDICT_URI=; }
 ```
 
 ### Send an inference
 
 Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then send to the `predictHttpUri` that the command above prints ("use the inference URL obtained from model deployment"):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json` (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json`; the URI is the whole `PREDICT_URI` (on the VM, set it to the value printed above; Notes).
 
 ```bash
-curl --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE  http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict
+[ -n "$PREDICT_URI" ] &&
+curl --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE "$PREDICT_URI"
 ```
 
 ### Shared VPC example
@@ -132,6 +137,7 @@ gcloud beta ai endpoints create \
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example also keeps only rows whose `displayName` equals the name exactly (`awk`).
 - Adapted from the official docs: the source's inference `curl` sends the JSON file with `-d` and no `Content-Type`; `man curl` (8.7.1) says `-d` sends "application/x-www-form-urlencoded", so the example sets `Content-Type: application/json`.
+- Adapted from the official docs: the source's `curl` builds `http://ENDPOINT_ID.aiplatform.googleapis.com/...`, which does not fit the older URI format above; the example sends to the `predictHttpUri` the endpoint reports (`PrivateEndpoints.predictHttpUri`: "Http(s) path to send prediction requests.", aiplatform v1) for the deployed model whose `id` is `DEPLOYED_MODEL_ID` (`deployedModels` is a list, so the source's `value(...)` format joins every model's URI with `;`).
 
 ## Related
 
