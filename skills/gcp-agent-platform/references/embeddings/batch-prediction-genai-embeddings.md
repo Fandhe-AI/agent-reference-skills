@@ -86,7 +86,7 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states`, so polling stops when the job expires or partially succeeds; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, so polling stops when the job expires or partially succeeds and keeps going while it is paused; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
 
 ```python
 import time
@@ -116,7 +116,6 @@ completed_states = {
     JobState.JOB_STATE_SUCCEEDED,
     JobState.JOB_STATE_FAILED,
     JobState.JOB_STATE_CANCELLED,
-    JobState.JOB_STATE_PAUSED,
     JobState.JOB_STATE_EXPIRED,
     JobState.JOB_STATE_PARTIALLY_SUCCEEDED,
 }
@@ -213,7 +212,7 @@ curl -q --fail-with-body -X POST \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
-- Adapted from the official docs: the source's `completed_states` has `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED` and `JOB_STATE_PAUSED` only. The Discovery document (`aiplatform.v1`, `BatchPredictionJob.state`) also defines `JOB_STATE_EXPIRED` ("The job has expired."), and `JOB_STATE_PARTIALLY_SUCCEEDED` ("The job is partially succeeded, some results may be missing due to errors."); google-genai 3.6.1 has `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED`. Both are terminal, and without them the loop polls an ended job forever. Neither is a success: check the final state, and for a partial success check the failed items, before you use the results. The source's `JOB_STATE_PAUSED` also ends the loop but isn't completion: resume the job and poll again before you read the output.
+- Adapted from the official docs: the source's `completed_states` has `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED` and `JOB_STATE_PAUSED` only. The Discovery document (`aiplatform.v1`, `BatchPredictionJob.state`) also defines `JOB_STATE_EXPIRED` ("The job has expired."), and `JOB_STATE_PARTIALLY_SUCCEEDED` ("The job is partially succeeded, some results may be missing due to errors."); google-genai 3.6.1 has `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED`. Both are terminal, and without them the loop polls an ended job forever. Neither is a success: check the final state, and for a partial success check the failed items, before you use the results. `JOB_STATE_PAUSED` is removed from the set, because a paused job "has been stopped, and can be resumed" (Discovery) and isn't complete.
 - Adapted from the official docs: the source saves both the Gemini job body and the legacy-model BigQuery body as `request.json`; the legacy example uses `legacy-request.json`, so running the sections in order does not resubmit the Gemini job body.
 
 ## Related

@@ -10,23 +10,27 @@ Online Monitors continuously assess the quality of deployed agents in production
 
 ### Enable telemetry for the Agent Development Kit
 
-Not in the official docs: the source says to set these as environment variables; set them in the environment of the agent's process or of its deployment (a plain shell assignment like the lines below is not passed to a program that the shell starts; `export` them first if you start the agent from that shell).
+Set these in the environment of the agent's process or its deployment (not in the official docs).
+
+Adapted (not in the official docs): each assignment is prefixed with `export`, so an agent started from this shell receives it (Notes).
 
 ```bash
-OTEL_SEMCONV_STABILITY_OPT_IN='gen_ai_latest_experimental'
-OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT='EVENT_ONLY'
+export OTEL_SEMCONV_STABILITY_OPT_IN='gen_ai_latest_experimental'
+export OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT='EVENT_ONLY'
 ```
 
 ### Record multimodal data in Cloud Storage
 
 Recommended for images or large documents instead of embedding them in trace spans:
 
-Not in the official docs: the source says to set these as environment variables; set them in the environment of the agent's process or of its deployment (a plain shell assignment like the lines below is not passed to a program that the shell starts; `export` them first if you start the agent from that shell).
+Set these in the environment of the agent's process or its deployment (not in the official docs).
+
+Adapted (not in the official docs): each assignment is prefixed with `export`, so an agent started from this shell receives it (Notes).
 
 ```bash
-OTEL_INSTRUMENTATION_GENAI_UPLOAD_FORMAT='jsonl'
-OTEL_INSTRUMENTATION_GENAI_COMPLETION_HOOK='upload'
-OTEL_INSTRUMENTATION_GENAI_UPLOAD_BASE_PATH='gs://STORAGE_BUCKET_NAME/PATH'
+export OTEL_INSTRUMENTATION_GENAI_UPLOAD_FORMAT='jsonl'
+export OTEL_INSTRUMENTATION_GENAI_COMPLETION_HOOK='upload'
+export OTEL_INSTRUMENTATION_GENAI_UPLOAD_BASE_PATH='gs://STORAGE_BUCKET_NAME/PATH'
 ```
 
 ### Find monitor errors in Logs Explorer
@@ -52,6 +56,7 @@ labels.reasoning_engine_id="YOUR_AGENT_ID"
 - Monitors are created in the console (Agent Platform, Agents, Evaluation, Online monitors tab, New monitor). Management actions: Enable / Disable, Pause and Resume, Duplicate, View traces. Results appear in the agent's Dashboard, Evaluation subsection, and per trace in the Traces tab, Evaluation tab.
 - If no results appear: verify that spans and events carry the `gen_ai.` attributes in Cloud Trace, check the filters with Initial Inspection, and check Cloud Logging for error logs by monitor ID.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `OTEL_*` lines are plain shell assignments, which a program started from that shell does not receive; the examples prefix them with `export`.
 
 ## Related
 

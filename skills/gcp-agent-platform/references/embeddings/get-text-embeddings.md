@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/em
 
 # Get text embeddings
 
-Create text embeddings with the Agent Platform text embeddings API (REST `:predict`) or the Google Gen AI SDK. Dense vectors capture meaning rather than word matches. The vectors are normalized, so cosine similarity, dot product, or Euclidean distance give the same similarity rankings.
+Create text embeddings with the Agent Platform text embeddings API (REST `:predict`) or the Google Gen AI SDK. Dense vectors capture meaning rather than word matches. The source says "The vectors are normalized, so you can use cosine similarity, dot product, or Euclidean distance to provide the same similarity rankings." This holds only for unit-normalized vectors: when `output_dimensionality` is below the model's full size (for example under 3072 for `gemini-embedding-001`), L2-normalize the vectors or use cosine similarity (not in the official docs).
 
 ## Signature / Usage
 
