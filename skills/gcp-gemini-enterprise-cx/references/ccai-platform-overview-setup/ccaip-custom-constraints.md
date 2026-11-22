@@ -69,13 +69,15 @@ spec:
 
 `PROJECT_ID` is the project on which you enforce the constraint and `CONSTRAINT_NAME` the name you defined, for example `custom.requirePrivateAccess`. Then run the following; the policy takes up to 15 minutes to take effect.
 
-Not in the official docs: before `set-policy`, check whether the project already has a policy for this constraint. The GA `gcloud org-policies set-policy` help says "The policy will be created if it does not exist, or updated if it already exists.", and the file above contains only the rule `enforce: true`, so an existing policy for the constraint would be updated from it as is. Apply the file only if the command below fails with `NOT_FOUND` (no policy for the constraint is set on the project). If it returns a policy, or fails with any other error, stop; this page gives no procedure for combining the file with existing rules.
+Not in the official docs: before `set-policy`, check whether the project already has a policy for this constraint. The GA `gcloud org-policies set-policy` help says "The policy will be created if it does not exist, or updated if it already exists.", and the file above contains only the rule `enforce: true`, so an existing policy for the constraint would be updated from it as is. Apply the file only if the command below fails with `NOT_FOUND` (no policy for the constraint is set on the project). If it returns a policy, or fails with any other error, stop; this page gives no procedure for combining the file with existing rules. `NOT_FOUND` only means that no policy is set on the project itself, so also run the second command (`--effective`; gcloud 593.0.0 help: "Describe the effective policy."): if the effective policy shows rules inherited from the organization or a folder, conditions or exceptions, stop and review their impact instead of applying the unconditional `enforce: true`.
 
-Adapted (not in the official docs): the GA `gcloud org-policies describe` help example (`gcloud org-policies describe gcp.resourceLocations --project=foo-project`, "To describe the policy associated with the constraint") with this page's constraint and project.
+Adapted (not in the official docs): the GA `gcloud org-policies describe` help example (`gcloud org-policies describe gcp.resourceLocations --project=foo-project`, "To describe the policy associated with the constraint") with this page's constraint and project, run once without and once with `--effective` (SYNOPSIS: `gcloud org-policies describe CONSTRAINT (--folder=FOLDER_ID | --organization=ORGANIZATION_ID | --project=PROJECT_ID) [--effective]`).
 
 ```bash
 gcloud org-policies describe CONSTRAINT_NAME \
     --project=PROJECT_ID
+gcloud org-policies describe CONSTRAINT_NAME \
+    --project=PROJECT_ID --effective
 ```
 
 Adapted (not in the official docs): `POLICY_PATH` (the full path to the policy YAML file above) is in double quotes, so a path that contains spaces stays one argument.
