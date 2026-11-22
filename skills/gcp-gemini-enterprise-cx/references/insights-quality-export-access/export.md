@@ -12,10 +12,10 @@ Customer Experience Insights (CX Insights) exports conversation and analysis dat
 
 A target table is required. You don't need to specify a schema because the export writes one; if you do specify a schema, you must explicitly define the version. The `EXPORT_VERSION_LATEST_AVAILABLE` value doesn't reliably provide the most recent version and might remove columns from your table. Sending a query with a schema but no version provides an early version by default.
 
-Adapted (not in the official docs): the table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way.
+Adapted (not in the official docs): the table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way. `--location` is a global flag, so it comes before `mk`.
 
 ```bash
-bq mk --dataset --location=LOCATION PROJECT:DATASET
+bq --location=LOCATION mk --dataset PROJECT:DATASET
 
 bq mk --table PROJECT:DATASET.TABLE_V19
 ```
@@ -25,7 +25,7 @@ BigQuery has restrictions on the location of its data source, and the restrictio
 ### Optional request settings
 
 - Filter: export supports all filter combinations of conversation queries. Example (conversations with 10 or more turns handled by `agent_id` "007" between January 1st 2021 and January 2nd 2021 PST), to put in the request body's `"filter"` (`FILTER_QUERY` below): `create_time>"2021-01-01T00:00:00-08:00" create_time<"2021-01-02T00:00:00-08:00" agent_id="007" turn_count>="10"`
-- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name to the request body below as `"kmsKey": "projects/PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME/cryptoKeyVersions/VERSION"` (the `kmsKey` format of the `contactcenterinsights.v1` Discovery document; the source's form differs, see Notes). Not in the official docs: the destination project's BigQuery service account also uses the key for a CMEK-protected table. Before you export, find it with `bq show --encryption_service_account --project_id=PROJECT_ID` (`PROJECT_ID` is the destination project; the ID has the form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`) and confirm that it already has `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key (see the customer-managed encryption page of the gcp-bigquery skill).
+- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name to the request body below as `"kmsKey": "projects/PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME/cryptoKeyVersions/VERSION"` (the `kmsKey` format of the `contactcenterinsights.v1` Discovery document; the source's form differs, see Notes). Not in the official docs: the destination project's BigQuery service account also uses the key for a CMEK-protected table. Before you export, find it with `bq --project_id=PROJECT_ID show --encryption_service_account` (`PROJECT_ID` is the destination project; the ID has the form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`) and confirm that it already has `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key (see the customer-managed encryption page of the gcp-bigquery skill).
 - Write disposition: `WRITE_TRUNCATE` (default; if the table exists BigQuery overwrites the table data and uses the schema from the query result) or `WRITE_APPEND` (appends). The examples below set `writeDisposition` (REST) and `write_disposition` (Python) to `WRITE_APPEND`.
 
 ### Export (REST)
@@ -138,10 +138,10 @@ By default the export writes to the project that owns the CX Insights data. To e
 
 ### Query the exported data
 
-Adapted (not in the official docs): the table is named in full as `PROJECT:DATASET.TABLE`, with `PROJECT` the export destination project, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` is the form the BigQuery access-control pages use with `bq show PROJECT_ID:DATASET`.
+Adapted (not in the official docs): the table is named in full as `PROJECT:DATASET.TABLE`, with `PROJECT` the export destination project, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` (the BigQuery access-control pages' form with `bq show PROJECT_ID:DATASET`) is a global flag, so it comes before `show`.
 
 ```bash
-bq show --format=prettyjson PROJECT:DATASET.TABLE
+bq --format=prettyjson show PROJECT:DATASET.TABLE
 ```
 
 Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
@@ -165,6 +165,8 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
 - Source: https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the global flags `--location`, `--format` and `--project_id` go right after `bq`, before the command (bq reference, How to run commands); the source pages put them after it.
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (fetched 2026-11-19; checked against bq in gcloud 593.0.0)
 - Adapted from the official docs: the source's Python sample hard-codes `request.filter = 'agent_id="007"'`; the page takes the filter as the argument `filter_` and rejects an empty or whitespace-only value before calling `export_insights_data`. What an empty `filter` exports is not stated in the Discovery document or the export page.
 - Source: https://pypi.org/project/google-cloud-contact-center-insights/1.29.0/ (`google/cloud/contact_center_insights_v1/types/contact_center_insights.py`, `ExportInsightsDataRequest.WriteDisposition` and `kms_key`; retrieved 2026-11-22 JST)
 - The source's filter example is written as the shell variable `FILTER='create_time>"2021-01-01T00:00:00-08:00" ...'`; the page gives the filter string for the body instead.

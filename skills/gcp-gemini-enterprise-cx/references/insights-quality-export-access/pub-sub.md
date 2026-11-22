@@ -118,10 +118,10 @@ def enable_pubsub_notifications(
 |---|---|---|
 | create-analysis | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is an [analysis](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Analysis) | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
 | create-conversation | [Conversation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Conversation) | `{"conversation_name": "projects/{project}/locations/{location}/conversations/{conversation}"}` |
-| export-insights-data | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
-| ingest-conversations | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
-| update-conversation | [Conversation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Conversation) | `{"conversation_name": "projects/{project}/locations/{location}/conversations/{conversation}"}` |
-| upload-conversation | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| export-insights-data | Long-running operation whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| ingest-conversations | Long-running operation whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| update-conversation | Conversation | `{"conversation_name": "projects/{project}/locations/{location}/conversations/{conversation}"}` |
+| upload-conversation | Long-running operation whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
 
 ## Notes
 
