@@ -12,7 +12,7 @@ After an order is Active, the default behavior applies automatically (no code ch
 
 ### Choose Provisioned Throughput or pay-as-you-go per request (Python)
 
-Set `GOOGLE_CLOUD_LOCATION` to the location where you bought Provisioned Throughput; use `global` only for a global order (not in the official docs). The example sends `shared`, which bypasses Provisioned Throughput and bills every request as pay-as-you-go (Overage control table below); to use the purchased capacity, send `dedicated` or omit the header.
+Set `GOOGLE_CLOUD_LOCATION` to the location where you bought Provisioned Throughput; use `global` only for a global order (not in the official docs).
 
 ```bash
 # Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
@@ -21,6 +21,8 @@ export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
 export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
+
+Adapted (not in the official docs): the header is `dedicated`, not the source's `shared`, so requests use the purchased capacity; `shared` switches to pay-as-you-go (Notes).
 
 ```python
 from google import genai
@@ -34,7 +36,7 @@ client = genai.Client(
             # - "dedicated": Use Provisioned Throughput
             # - "shared": Use pay-as-you-go
             # https://cloud.google.com/vertex-ai/generative-ai/docs/use-provisioned-throughput
-            "X-Vertex-AI-LLM-Request-Type": "shared"
+            "X-Vertex-AI-LLM-Request-Type": "dedicated"
         },
     )
 )
@@ -158,7 +160,7 @@ curl -q --fail-with-body \
 - The source also shows the Go, Node.js and Java samples, Console steps and figures. The Python sample is cut after `print(response.text)` (trailing example-response comments omitted).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/use-provisioned-throughput (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the original REST sample was `-H "X-Vertex-AI-LLM-Request-Type: dedicated" \ # Options: dedicated, shared` followed by `$URL \`; a comment after a line continuation breaks the shell command, and `$URL` is not defined in the source, so the example uses the `generateContent` path of the source's API-key example on the same page instead; the source's API-key example uses `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`; the examples use that path with the regional host, `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`, and the prose gives the `global` URL.
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`, and its Python example sends `shared`, which bypasses Provisioned Throughput.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Source inconsistency, kept as written: the `request_type` dimension says the `spillover` metric isn't supported for Gemini 2.0 models with explicit caching "because these models don't support explicit caching", while the context cache overview says "on Gemini 2.0 models, this discount is 75%" for explicit caching (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview); check the `spillover` / `shared` condition in the monitoring docs before you rely on it.

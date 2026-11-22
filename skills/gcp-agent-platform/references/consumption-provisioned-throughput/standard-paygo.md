@@ -12,7 +12,7 @@ Standard PayGo is the default consumption option for Gemini models on Gemini Ent
 
 Snippet taken from the retry-strategy page (see Notes). A `429` alone doesn't tell you whether it comes from temporary contention or from the system rate limits for multimodal inputs (see Notes): back off for contention, and review request frequency and input composition for rate limits (not in the official docs). Select `global` only if your data-residency requirements allow worldwide routing, because `global` routes requests worldwide; otherwise use or fail over only to endpoints that meet them (see the Endpoint types item in Notes; not in the official docs for this page).
 
-Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes). `location="global"` is written `location="LOCATION"`: use your client's existing location, or one that fits your data-residency requirements and Provisioned Throughput order (`global` only if they allow it).
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes). `location="global"` is written `location="LOCATION"`: use your client's existing location, or one that fits your data-residency requirements (`global` only if they allow it). The `shared` header bypasses any active order and uses pay-as-you-go.
 
 ```python
 from google import genai
@@ -23,6 +23,7 @@ client = genai.Client(
     project="PROJECT_ID",
     location="LOCATION",
     http_options=types.HttpOptions(
+        headers={"X-Vertex-AI-LLM-Request-Type": "shared"},
         retry_options=types.HttpRetryOptions(
             initial_delay=1.0,
             attempts=5,
@@ -84,7 +85,7 @@ client = genai.Client(
 - The source shows Console links only for the dashboard, billing and Metrics Explorer; no code of its own, hence the borrowed snippet from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`. Its `location="global"` is written `"LOCATION"`, so a regional client keeps its processing location and its regional Provisioned Throughput order.
+- Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`. Its `location="global"` is written `"LOCATION"`, so a regional client keeps its processing location; `X-Vertex-AI-LLM-Request-Type: shared` (from the Provisioned Throughput example) is added.
 
 ## Related
 
