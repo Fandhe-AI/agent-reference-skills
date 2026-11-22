@@ -101,8 +101,6 @@ print(response)
 | `text-embedding-005` | Specialized in English and code tasks. | up to 768 | 2048 tokens | English |
 | `text-multilingual-embedding-002` | Specialized in multilingual tasks. | up to 768 | 2048 tokens | [Supported text languages](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/text-embeddings-api#supported_text_languages) |
 
-`task_type` and `title` work as described in [task-types.md](./task-types.md); for `gemini-embedding-2` the source says it "expects the task type and title to be inlined directly within the prompt text" and that `task_type` or `title` inside `embed_content_config` "are silently ignored" (batch-prediction-genai-embeddings.md).
-
 ### Top-level fields
 
 | Field | Description |
@@ -168,6 +166,7 @@ print(response)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's Python example sends three texts to `gemini-embedding-001` in one `embed_content` call; the example sends one, as the REST limits on this page require for that model.
+- `task_type` and `title` work as described in [task-types.md](./task-types.md); for `gemini-embedding-2` the source says it "expects the task type and title to be inlined directly within the prompt text" and that `task_type` or `title` inside `embed_content_config` "are silently ignored" (batch-prediction-genai-embeddings.md).
 
 ## Related
 

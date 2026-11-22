@@ -112,7 +112,7 @@ agent_engine_resource_name = agent_engine.api_resource.name
 
 Without `gcs_dir_name`, the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0, `vertexai/_genai/_agent_engines_utils.py`), where a later deployment to the same bucket overwrites them, so the example uses a new `gcs_dir_name` on each call (not in the official docs). The agent object is pickled locally and restored in Agent Runtime, so the example pins `requirements` to the locally installed versions (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
 
-After you review the results, delete the deployed Agent Runtime resource (for example `client.agent_engines.delete(name=agent_engine_resource_name, force=True)`, the call that quickstart-adk.md in agent-runtime-develop uses) and the objects under the `gcs_dir_name` prefix that the example prints, and the evaluation output (not in the official docs).
+After you review the results, delete the deployed Agent Runtime resource (for example `client.agent_engines.delete(name=agent_engine_resource_name, force=True)`, the call that quickstart-adk.md in agent-runtime-develop uses) and the objects under the `gcs_dir_name` prefix that the example prints; for the evaluation output, set `GCS_DEST` to a run-specific prefix (for example `gs://BUCKET_NAME/output-path/RUN_ID`) and delete only under that prefix (not in the official docs).
 
 ### Generate responses
 
