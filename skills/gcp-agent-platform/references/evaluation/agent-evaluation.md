@@ -23,13 +23,14 @@ echo "agents-cli-eval is at the reviewed commit"
 
 Review the files in `agents-cli-eval`, and continue only if they are what you expect (not in the official docs).
 
-Adapted (not in the official docs): the skill is installed with the skills CLI pinned to 1.7.6 from the reviewed commit, extracted by `git archive` into a new directory (Notes).
+Adapted (not in the official docs): the skill is installed with the skills CLI pinned to 1.7.6 from the reviewed commit, extracted by `git archive` into a new temporary directory (Notes).
 
 ```bash
-git -C agents-cli-eval archive 2fa159a803aceec3b4df808901e53a08a6f1fb2a > agents-cli-eval.tar &&
-mkdir agents-cli-eval-export &&
-tar -x -f agents-cli-eval.tar -C agents-cli-eval-export &&
-npx skills@1.7.6 add ./agents-cli-eval-export --skill google-agents-cli-eval
+tmp="$(mktemp -d)" &&
+git -C agents-cli-eval archive 2fa159a803aceec3b4df808901e53a08a6f1fb2a > "$tmp/skill.tar" &&
+mkdir "$tmp/export" &&
+tar -x -f "$tmp/skill.tar" -C "$tmp/export" &&
+npx skills@1.7.6 add "$tmp/export" --skill google-agents-cli-eval
 ```
 
 Agent Platform Gen AI evaluation service flywheel skill (SDK-driven playbook around `client.evals.evaluate()`):
@@ -45,13 +46,14 @@ echo "google-skills-eval is at the reviewed commit"
 
 Review the files in `google-skills-eval`, and continue only if they are what you expect (not in the official docs).
 
-Adapted (not in the official docs): the skill is installed with the skills CLI pinned to 1.7.6 from the reviewed commit, extracted by `git archive` into a new directory (Notes).
+Adapted (not in the official docs): the skill is installed with the skills CLI pinned to 1.7.6 from the reviewed commit, extracted by `git archive` into a new temporary directory (Notes).
 
 ```bash
-git -C google-skills-eval archive 4bb21ebfa085f6307d5d62bc21765e1d3433f11d > google-skills-eval.tar &&
-mkdir google-skills-eval-export &&
-tar -x -f google-skills-eval.tar -C google-skills-eval-export &&
-npx skills@1.7.6 add ./google-skills-eval-export --skill agent-platform-eval-flywheel
+tmp="$(mktemp -d)" &&
+git -C google-skills-eval archive 4bb21ebfa085f6307d5d62bc21765e1d3433f11d > "$tmp/skill.tar" &&
+mkdir "$tmp/export" &&
+tar -x -f "$tmp/skill.tar" -C "$tmp/export" &&
+npx skills@1.7.6 add "$tmp/export" --skill agent-platform-eval-flywheel
 ```
 
 ## Options / Props
@@ -74,7 +76,7 @@ npx skills@1.7.6 add ./google-skills-eval-export --skill agent-platform-eval-fly
 - Agent evaluation here concerns Google's ADK / Agent Runtime agents, not Claude Code or the Claude Agent SDK.
 - The source also links Simulate agent behavior, Run evaluation, Manage evaluation metrics and View evaluation results pages and an end-to-end notebook (multi-turn evaluation with user simulation, metric registration and auto loss analysis).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source runs `npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval` and `npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel`, which install whatever the default branch holds at that moment. The examples pin commits resolved with `git ls-remote https://github.com/<owner>/<repo> HEAD` on 2026-11-22 (`google/agents-cli` 2fa159a803aceec3b4df808901e53a08a6f1fb2a, `google/skills` 4bb21ebfa085f6307d5d62bc21765e1d3433f11d); review the repository at the commit you use and update the SHA after your own review. The skills CLI supports a local directory as the source: the examples pin the CLI to `skills@1.7.6` (published to npm on 2026-11-03), whose command reference (https://github.com/vercel-labs/skills/blob/v1.7.6/docs/commands.md) says "Install skills from a repository, URL, or local directory" and shows `npx skills add ./my-local-skills` under "# Local path". Each install command extracts the pinned SHA with `git archive` into a new directory (`mkdir` stops if it exists) and installs from there, so working-tree changes, including files marked assume-unchanged or skip-worktree, aren't installed, and a SHA missing from the clone stops the chain.
+- Adapted from the official docs: the source runs `npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval` and `npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel`, which install whatever the default branch holds at that moment. The examples pin commits resolved with `git ls-remote https://github.com/<owner>/<repo> HEAD` on 2026-11-22 (`google/agents-cli` 2fa159a803aceec3b4df808901e53a08a6f1fb2a, `google/skills` 4bb21ebfa085f6307d5d62bc21765e1d3433f11d); review the repository at the commit you use and update the SHA after your own review. The skills CLI supports a local directory as the source: the examples pin the CLI to `skills@1.7.6` (published to npm on 2026-11-03), whose command reference (https://github.com/vercel-labs/skills/blob/v1.7.6/docs/commands.md) says "Install skills from a repository, URL, or local directory" and shows `npx skills add ./my-local-skills` under "# Local path". Each install command extracts the pinned SHA with `git archive` into a new `mktemp -d` directory and installs from there (skills 1.7.6 `isLocalPath` accepts absolute paths), so working-tree changes, including files marked assume-unchanged or skip-worktree, aren't installed, and a SHA missing from the clone stops the chain.
 
 ## Related
 
