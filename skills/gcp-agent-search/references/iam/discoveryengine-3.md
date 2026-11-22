@@ -20,7 +20,6 @@ gcloud iam roles describe roles/discoveryengine.admin
 
 | Permission | Roles |
 |---|---|
-| `discoveryengine.collections.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.user`, `roles/discoveryengine.viewer`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor`, `roles/discoveryengine.agentspaceRestrictedUser`, `roles/discoveryengine.agentspaceUser`, `roles/discoveryengine.agentspaceViewer`, `roles/discoveryengine.podcastApiUser`, `roles/iam.supportUser` (+3 service agent roles) |
 | `discoveryengine.collections.getIamPolicy` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/discoveryengine.admin`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/discoveryengine.agentspaceAdmin`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 | `discoveryengine.collections.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor`, `roles/discoveryengine.agentspaceViewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser` (+2 service agent roles) |
 | `discoveryengine.collections.setIamPolicy` | `roles/admin`, `roles/owner`, `roles/discoveryengine.admin`, `roles/iam.securityAdmin`, `roles/discoveryengine.agentspaceAdmin` |
@@ -187,6 +186,7 @@ gcloud iam roles describe roles/discoveryengine.admin
 | `discoveryengine.servingConfigs.create` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor` |
 | `discoveryengine.servingConfigs.delete` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor` |
 | `discoveryengine.servingConfigs.get` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.viewer`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor`, `roles/discoveryengine.agentspaceViewer`, `roles/iam.supportUser` |
+| `discoveryengine.servingConfigs.list` | `roles/admin`, `roles/owner`, `roles/writer`, `roles/editor`, `roles/reader`, `roles/viewer`, `roles/discoveryengine.admin`, `roles/discoveryengine.editor`, `roles/discoveryengine.viewer`, `roles/iam.securityAdmin`, `roles/iam.securityReviewer`, `roles/discoveryengine.agentspaceAdmin`, `roles/discoveryengine.agentspaceEditor`, `roles/discoveryengine.agentspaceViewer`, `roles/iam.securityAuditor`, `roles/iam.supportUser` |
 
 ## Notes
 
