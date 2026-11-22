@@ -136,8 +136,8 @@ Use the `x-ces-session-context` extension field within the parameter definition.
 1. Create your secret if you don't have one already.
 2. Grant the Customer Engagement Suite Service Agent the Secret Manager Secret Accessor (`roles/secretmanager.secretAccessor`) role on the new secret.
 3. Put your credential in a file that only you can read, or have it ready to pass on stdin.
-4. Add a new secret version to your secret from that file or stdin: `gcloud secrets versions add SECRET_ID --data-file=FILE` (or `--data-file=-` for stdin). Omit any newline character at the end.
-5. Copy the name of the secret version you just added. The name format is `projects/{project_id}/secrets/{secret_id}/versions/{version_id}`. Use this secret version for the tool configuration.
+4. Add a new secret version to your secret from that file or stdin: `gcloud secrets versions add SECRET_ID --project=PROJECT_ID --data-file=FILE` (or `--data-file=-` for stdin), where `PROJECT_ID` is the project in which you created the secret in steps 1 and 2. Omit any newline character at the end.
+5. Copy the name of the secret version you just added. The name format is `projects/{project_id}/secrets/{secret_id}/versions/{version_id}`. Use this secret version for the tool configuration. Not in the official docs: check that the `projects/...` part of the returned name is that same project.
 
 ### MCP tools: test the MCP server independently
 
