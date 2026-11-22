@@ -152,7 +152,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 | `CUSTOM_ATTRIBUTE_FIELD_NAME` | Field name of the custom numerical attribute whose value decides the boost amount. |
 | `CUSTOM_ATTRIBUTE_VALUE` | Numerical value of the custom attribute for a control point, as a string, for example `"3.3"` or `"12"`. |
 | `DATETIME_FIELD_NAME` | Field name of a custom `DATETIME` attribute, or a predefined Google-inferred attribute such as `datePublished`. |
-| `DURATION_VALUE` | `dayTimeDuration` in ISO 8601 pattern `[nD][T[nH][nM][nS]]`: the duration between the search time and the document's datetime attribute. `60D` is January 1 to March 1, 2024 (31 days of January plus 29 days of February in the leap year 2024; the source writes `59D`, see Notes); `2DT12H` is two and a half days. |
+| `DURATION_VALUE` | `dayTimeDuration` in ISO 8601 pattern `[nD][T[nH][nM][nS]]` (the source: "The duration value must be specified according to the ISO 8601 format in the pattern `[nD][T[nH][nM][nS]]`."; not in the official docs: this form, for example `60D` or `2DT12H`, has no leading `P`, so convert a standard ISO 8601 duration string from a library, such as `P60D`, first): the duration between the search time and the document's datetime attribute. `60D` is January 1 to March 1, 2024 (31 days of January plus 29 days of February in the leap year 2024; the source writes `59D`, see Notes); `2DT12H` is two and a half days. |
 | `BOOST_AMOUNT` | Floating point number in the range \[-1,1\] mapped to a control point. |
 
 ### Boost amount by custom numerical attribute value
