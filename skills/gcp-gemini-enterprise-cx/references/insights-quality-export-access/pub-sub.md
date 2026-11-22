@@ -58,7 +58,7 @@ Response:
 
 ### Enable notifications (Python)
 
-Adapted (not in the official docs): the update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsubNotificationSettings` (a Python `FieldMask` takes the proto field name in snake_case), instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
+Adapted (not in the official docs): the function first reads the current settings with `get_settings(name=...)` (`google-cloud-contact-center-insights` 1.29.0), copies their `pubsub_notification_settings` map and sets only the two keys, because the update replaces the whole map; a change made by someone else between the read and the update is still overwritten. The update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsubNotificationSettings` (a Python `FieldMask` takes the proto field name in snake_case), instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -85,22 +85,27 @@ def enable_pubsub_notifications(
     Returns:
         None.
     """
-    # Construct a settings resource.
-    settings = contact_center_insights_v1.Settings()
-    settings.name = (
+    insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
+    settings_name = (
         contact_center_insights_v1.ContactCenterInsightsClient.settings_path(
             project_id, "us-central1"
         )
     )
-    settings.pubsub_notification_settings = {
-        "create-conversation": topic_create_conversation,
-        "create-analysis": topic_create_analysis,
-    }
+
+    # Keep the notification settings that already exist.
+    current = insights_client.get_settings(name=settings_name)
+    notifications = dict(current.pubsub_notification_settings)
+    notifications["create-conversation"] = topic_create_conversation
+    notifications["create-analysis"] = topic_create_analysis
+
+    # Construct a settings resource.
+    settings = contact_center_insights_v1.Settings()
+    settings.name = settings_name
+    settings.pubsub_notification_settings = notifications
 
     update_mask = field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])
 
     # Call the Insights client to enable Pub/Sub notifications.
-    insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
     insights_client.update_settings(settings=settings, update_mask=update_mask)
     print("Enabled Pub/Sub notifications")
 ```
