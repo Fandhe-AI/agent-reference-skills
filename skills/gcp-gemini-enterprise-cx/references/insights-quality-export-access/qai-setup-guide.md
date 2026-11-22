@@ -56,6 +56,7 @@ convo_id,scorecard_test_id,question_id_q6,40.5
 
 ## Notes
 
+- Not in the official docs: the source's example CSV rows put answers of several types on the same conversation, scorecard and question combination (`convo_id`, `scorecard_test_id`, `question_id_q6`), so they cannot be used as a calibration file as is; use a separate question ID for each answer type, and put different answers to the same question under different conversation IDs.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-setup-guide (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (the source page has no code).
 - The source describes Console steps only; REST references: https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.conversations.feedbackLabels and https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations/bulkUploadFeedbackLabels
