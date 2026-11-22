@@ -29,7 +29,7 @@ Google's recommendations for scorecards, questions, instructions, answer types, 
 - Yes/No: recorded in example conversations as `true` / `false`.
 - Numbers: recorded as the number, for example `40.5`.
 - Text: recorded in quotation marks, for example `"CONCLUDED"`.
-- Scores: a useful range is 0-10; a score of 0 has no effect, 10 has the most impact, 5 raises the conversation score half as much as 10. Enable **N/A** when a question doesn't apply; the question is then removed from the score calculation (not in the official docs: for a conversation whose answer is N/A, not because the option is enabled; see [qai-basics.md](./qai-basics.md): "Questions answered N/A are removed from the calculation.").
+- Scores: a useful range is 0-10; the source says "An answer choice with a score of 0 has no effect on the conversation score calculation." (see Notes), 10 has the most impact, 5 raises the conversation score half as much as 10. Enable **N/A** when a question doesn't apply; the question is then removed from the score calculation (not in the official docs: for a conversation whose answer is N/A, not because the option is enabled; see [qai-basics.md](./qai-basics.md): "Questions answered N/A are removed from the calculation.").
 
 ### Example conversations
 
@@ -109,6 +109,7 @@ Ask multiple annotators to evaluate the same conversation independently and comp
 ## Notes
 
 - Not in the official docs: the source's example CSV rows put answers of several types on the same conversation, scorecard and question combination (`convo_id`, `scorecard_test_id`, `question_id_q6`), so they cannot be used as a calibration file as is; use a separate question ID for each answer type, and put different answers to the same question under different conversation IDs.
+- Corrected from the official docs: the best-practices page says that a score of 0 "has no effect on the conversation score calculation", but the scoring rule on [qai-basics.md](./qai-basics.md) (https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics) divides the total received score by the maximum possible score, so a 0-point answer adds no points while its question still counts toward the maximum (two 10-point questions answered 10 and 0 give 50%; the source's own example scores 7 "Yes" and 2 "No" as 7 out of 9). Only an N/A answer removes the question from the calculation.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The 40.5 answer in the first CSV and the 75% / 25% split are examples; the source says this specific split isn't required.
 - Example conversations are uploaded as the `FeedbackLabel` resource: https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.conversations.feedbackLabels
