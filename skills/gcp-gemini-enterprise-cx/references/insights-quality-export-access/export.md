@@ -138,17 +138,17 @@ By default the export writes to the project that owns the CX Insights data. To e
 
 ### Query the exported data
 
-Adapted (not in the official docs): the table is named in full as `DESTINATION_PROJECT_ID:DATASET.TABLE`, instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` (the BigQuery access-control pages' form with `bq show PROJECT_ID:DATASET`) is a global flag, so it comes before `show`.
+Adapted (not in the official docs): the table is named in full as `DESTINATION_PROJECT_ID:DATASET.TABLE_V19`, the REST export's table (use `TABLE_V3` if you exported with the Python example), instead of the source's `gcloud config set project PROJECT` followed by `bq show DATASET.TABLE`, so the command does not change your active gcloud project; `--format=prettyjson` (the BigQuery access-control pages' form with `bq show PROJECT_ID:DATASET`) is a global flag, so it comes before `show`.
 
 ```bash
-bq --format=prettyjson show DESTINATION_PROJECT_ID:DATASET.TABLE
+bq --format=prettyjson show DESTINATION_PROJECT_ID:DATASET.TABLE_V19
 ```
 
-Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
+Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` `` (or `TABLE_V3`, as above) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
 bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
-   'SELECT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE`'
+   'SELECT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE_V19`'
 ```
 
 ## Notes
@@ -162,7 +162,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
 - Adapted from the official docs: the source gives the `FILTER_QUERY` example as `"agent_id=\\"007\\""`; written into the JSON body with two backslashes, `\\` is one literal backslash and the next `"` ends the string, so the request cannot be parsed. The page shows the JSON body line with one backslash before each inner quote, `"filter": "agent_id=\"007\""`.
 - Adapted from the official docs: the source uses `PROJECT_ID` for both the request path and `bigQueryDestination.projectId`, and `PROJECT` in the bq commands; the page uses `SOURCE_PROJECT_ID` for the CX Insights project and `DESTINATION_PROJECT_ID` for the BigQuery project (the same ID for an export within one project).
-- Adapted from the official docs: the source uses one `TABLE` for every example; the page uses separate tables per schema version (`TABLE_V19`, `TABLE_V3`), and the creation step creates `TABLE_V19`.
+- Adapted from the official docs: the source uses one `TABLE` for every example; the page uses separate tables per schema version (`TABLE_V19`, `TABLE_V3`); the creation step and the check commands use `TABLE_V19`.
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
 - Source: https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
