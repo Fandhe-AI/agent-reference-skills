@@ -22,7 +22,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the header is `dedicated`, not the source's `shared`, so requests use the purchased capacity; `shared` switches to pay-as-you-go (Notes).
+Adapted (not in the official docs): the header is `dedicated`, not the source's `shared`, so requests use the purchased capacity; `shared` switches to pay-as-you-go. `"gemini-3.8-flash"` is written `"MODEL_ID"`: use the model and version of your order (Notes).
 
 ```python
 from google import genai
@@ -41,7 +41,7 @@ client = genai.Client(
     )
 )
 response = client.models.generate_content(
-    model="gemini-3.8-flash",
+    model="MODEL_ID",
     contents="How does AI work?",
 )
 print(response.text)
@@ -148,7 +148,7 @@ curl -q --fail-with-body \
 
 ## Notes
 
-- Quota checking: maximum quota = GSUs purchased x throughput per GSU, checked on each request within the quota enforcement period. The true response size is unknown on arrival, so output tokens are estimated; if the initial estimate exceeds the available maximum quota the request is processed as pay-as-you-go, otherwise as Provisioned Throughput (that is the default, with no `X-Vertex-AI-LLM-Request-Type` header; with `dedicated`, the Overage control table says "Requests that exceed the order amount return error `429` (avoids on-demand charges)"). After the response, the difference between estimate and actual usage is added back to the available quota.
+- Quota checking: maximum quota = GSUs purchased x throughput per GSU, checked on each request within the quota enforcement period. The true response size is unknown on arrival, so output tokens are estimated; if the initial estimate exceeds the available maximum quota the request is processed as pay-as-you-go, otherwise as Provisioned Throughput (that is the default, with no `X-Vertex-AI-LLM-Request-Type` header; for `dedicated`, see the Overage control table). After the response, the difference between estimate and actual usage is added back to the available quota.
 - Quota enforcement windows (subject to change to optimize for performance and reliability): small GSU allocations (3 GSUs or less) use a window of 40 to 120 seconds; standard (medium-sized) GSU allocations (more than 3 GSUs, for example fewer than 50 GSUs) use 5 to 30 seconds; high-precision (large-scale) GSU allocations (for example 50 GSUs or more) use 1 to 5 seconds. The GSU thresholds and context windows vary based on the model.
 - Source examples for `gemini-2.5-flash` (2,690 tokens per second per GSU): with 1 GSU, total usage over any 120-second window can't exceed 322,800 tokens, so a 70,000-token per second burst still counts as Provisioned Throughput if the 120-second total stays below that; with 25 GSUs (67,250 tokens per second), total usage over any 30-second window can't exceed 2,017,500 tokens; with 250 GSUs (672,500 tokens per second), total usage over any 5-second window can't exceed 3,362,500 tokens, so a request that uses 5,000,000 tokens per second won't be processed as Provisioned Throughput, while one that uses 1,000,000 tokens per second can be if the 5-second average doesn't exceed 672,500 tokens per second.
 - The enforcement window is dynamic (model type and provisioned GSUs); per-second bursts above quota can be prioritized, but you must not exceed quota over the window. Windows follow the Agent Platform internal clock, independent of request times.
@@ -160,7 +160,7 @@ curl -q --fail-with-body \
 - The source also shows the Go, Node.js and Java samples, Console steps and figures. The Python sample is cut after `print(response.text)` (trailing example-response comments omitted).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/use-provisioned-throughput (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the original REST sample was `-H "X-Vertex-AI-LLM-Request-Type: dedicated" \ # Options: dedicated, shared` followed by `$URL \`; a comment after a line continuation breaks the shell command, and `$URL` is not defined in the source, so the example uses the `generateContent` path of the source's API-key example on the same page instead; the source's API-key example uses `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`; the examples use that path with the regional host, `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`, and the prose gives the `global` URL.
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`, and its Python example sends `shared`, which bypasses Provisioned Throughput.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`, and its Python example sends `shared`, which bypasses Provisioned Throughput, with the model fixed to `gemini-3.8-flash`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Source inconsistency, kept as written: the `request_type` dimension says the `spillover` metric isn't supported for Gemini 2.0 models with explicit caching "because these models don't support explicit caching", while the context cache overview says "on Gemini 2.0 models, this discount is 75%" for explicit caching (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview); check the `spillover` / `shared` condition in the monitoring docs before you rely on it.

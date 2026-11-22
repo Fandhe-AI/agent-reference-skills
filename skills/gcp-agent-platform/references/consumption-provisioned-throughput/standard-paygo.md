@@ -84,7 +84,7 @@ client = genai.Client(
 - Verify your tier on the Agent Platform Dashboard: you need `roles/aiplatform.viewer` on the project and `roles/billing.viewer` on the billing account. Spend is aggregated at the organization level in Cloud Billing. Monitor token consumption in Cloud Monitoring Metrics Explorer; tiers apply at organization level, so use observability scopes for multi-project charts.
 - The source shows Console links only for the dashboard, billing and Metrics Explorer; no code of its own, hence the borrowed snippet from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/standard-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Role scope (not in the official docs): `roles/aiplatform.viewer` is granted on the project (applying to all its resources), `roles/billing.viewer` on the billing account.
 - Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`. Its `location="global"` is written `"LOCATION"`, so a regional client keeps its processing location; `X-Vertex-AI-LLM-Request-Type: shared` (from the Provisioned Throughput example) is added.
 
 ## Related
