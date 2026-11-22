@@ -10,14 +10,16 @@ Query metrics about the conversation data in CX Insights, for example total conv
 
 ### Request
 
-Adapted (not in the official docs): the source sends `-X GET` with a request body (`-d @request.json`); the `contactcenterinsights.v1` Discovery document defines `projects.locations.queryMetrics` as `POST`, so the command uses `-X POST`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Pick one of the JSON examples below, replace its time-range placeholders (`MIN_TIMESTAMP`, `MAX_TIMESTAMP`), and save it as `query-metrics-request.json`.
+
+Adapted (not in the official docs): the command reads `query-metrics-request.json` instead of the source's `request.json`. The source sends `-X GET` with a request body (`-d @request.json`); the `contactcenterinsights.v1` Discovery document defines `projects.locations.queryMetrics` as `POST`, so the command uses `-X POST`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
-     -d @request.json \
+     -d @query-metrics-request.json \
      "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1:queryMetrics" )
 ```
 

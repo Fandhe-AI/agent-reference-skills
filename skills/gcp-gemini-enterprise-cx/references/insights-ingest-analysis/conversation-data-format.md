@@ -10,7 +10,7 @@ CX Insights uses conversation data that you upload to a Cloud Storage bucket. Yo
 
 ### Example conversation data file
 
-```text
+```json
 {
   "conversation_info":{
     "categories":[
@@ -74,7 +74,7 @@ CX Insights uses conversation data that you upload to a Cloud Storage bucket. Yo
 - Entry: Data for a single conversation message.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/conversation-data-format (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
-- The example is valid JSON except that the `text` values contain a literal `...` from the source; it is tagged `text` for that reason.
+- The `...` in the example's `text` values is part of the source's example text, inside the JSON strings; the example is valid JSON and is tagged `json`.
 
 ## Related
 
