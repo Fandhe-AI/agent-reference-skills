@@ -81,7 +81,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 | Switching between Google Identity and a third-Party identity provider | Yes |
 | Completely changing to a new Workforce Identity Federation pool | Yes |
 | Editing attribute mapping within the current identity provider | No |
-| Switching to a new provider within the same Workforce Identity Federation pool. For example, using Entra instead of Okta. | No (not in the official docs: the single-user principal `principal://.../workforcePools/POOL_ID/subject/...` names no provider, so before adding or switching a provider in a pool, confirm that the normalized `google.subject` is unique across the pool and that providers issuing the same value mean the same person; if you can't confirm that, use a separate pool) |
+| Switching to a new provider within the same Workforce Identity Federation pool. For example, using Entra instead of Okta. | No (not in the official docs: the single-user principal `principal://.../workforcePools/POOL_ID/subject/...` names no provider, so before adding or switching a provider in a pool, confirm that the normalized `google.subject` is unique across the pool and that providers issuing the same value mean the same person, and, because the group principal `principalSet://.../workforcePools/POOL_ID/group/GROUP_ID` names no provider either, that the `google.groups` values used in IAM bindings mean the same group across providers; if you can't confirm that, use a separate pool) |
 
 ### Limitations (data stores created through connectors)
 
