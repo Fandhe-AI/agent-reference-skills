@@ -75,7 +75,7 @@ Not in the official docs: the source does this with a `Settings.analysisConfig` 
 
 ### View summaries in BigQuery
 
-The latest summary of each conversation is in the `latest_summary` field of a BigQuery export:
+The latest summary of each conversation is in the `latest_summary` field of a BigQuery export (not in the official docs: in the v19 export schema the column is `latestSummary`, with the text in `latestSummary.text`, as the query below uses; this assumes a table exported with `EXPORT_V19`):
 
 ```bash
 bq query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM DATASET.TABLE'

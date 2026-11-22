@@ -37,6 +37,8 @@ Calibrating requires example conversations with answers for each question. Witho
 
 CSV format: the first line must be the header and the file must contain `ConversationId`, `QaScorecardId`, `QaQuestionId`, and `QaAnswerLabel` or individual fields such as `QaAnswerScore` and `QaAnswerValue`. `true` is displayed as a Yes/No answer type; `"Yes"` is displayed as a text answer type.
 
+Not in the official docs: the rows of the three CSV fragments below only illustrate the value formats of each answer type; in a real file each `ConversationId` / `QaScorecardId` / `QaQuestionId` combination appears once, with the answer type that question uses, because uploading the same IDs again updates the existing label (see Edit example conversations and recalibrate in [qai-setup-guide.md](./qai-setup-guide.md)).
+
 The individual header `QaAnswerValue` does not assign a score:
 
 ```text
