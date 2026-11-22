@@ -1,0 +1,173 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery
+---
+
+# Batch inference from BigQuery
+
+Get Gemini batch inferences with BigQuery tables as input and output: prepare a table with a `request` column, submit a job (console, Google Gen AI SDK or REST), monitor it, and read results from the output table.
+
+## Signature / Usage
+
+### 1. Prepare inputs
+
+Grant the service account the BigQuery User role:
+
+```bash
+gcloud projects add-iam-policy-binding PROJECT_ID \
+    --member="serviceAccount:SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com" \
+    --role="roles/bigquery.user"
+```
+
+A `request` column is required and must be valid JSON matching a `GenerateContentRequest`. The source's example input row is a `GenerateContentRequest` with one user content ("Give me a recipe for banana bread.") and a system instruction ("You are a chef.").
+
+### 2. Submit a job (REST)
+
+Method `projects.locations.batchPredictionJobs.create`:
+
+```text
+POST https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
+```
+
+```json
+{
+  "displayName": "my-bigquery-batch-inference-job",
+  "model": "MODEL_PATH",
+  "inputConfig": {
+    "instancesFormat": "bigquery",
+    "bigquerySource":{
+      "inputUri" : "INPUT_URI"
+    }
+  },
+  "outputConfig": {
+    "predictionsFormat": "OUTPUT_FORMAT",
+    "DESTINATION": {
+      "OUTPUT_URI_FIELD_NAME": "OUTPUT_URI"
+    }
+  }
+}
+```
+
+Save the body as `request.json`, then:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs" )
+```
+
+### Submit and poll (Python, Google Gen AI SDK)
+
+Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out.
+
+```python
+import time
+
+from google import genai
+from google.genai.types import CreateBatchJobConfig, HttpOptions, JobState
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+# TODO(developer): Update and un-comment below line
+output_uri = f"bq://your-project.your_dataset.your_table"
+
+job = client.batches.create(
+    # To use a tuned model, set the model param to your tuned model using the following format:
+    # model="projects/{PROJECT_ID}/locations/{LOCATION}/models/{MODEL_ID}
+    model="gemini-3.5-flash",
+    src="bq://storage-samples.generative_ai.batch_requests_for_multimodal_input",
+    config=CreateBatchJobConfig(dest=output_uri),
+)
+print(f"Job name: {job.name}")
+print(f"Job state: {job.state}")
+# Example response:
+# Job name: projects/.../locations/.../batchPredictionJobs/9876453210000000000
+# Job state: JOB_STATE_PENDING
+
+# See the documentation: https://googleapis.github.io/python-genai/genai.html#genai.types.BatchJob
+completed_states = {
+    JobState.JOB_STATE_SUCCEEDED,
+    JobState.JOB_STATE_FAILED,
+    JobState.JOB_STATE_CANCELLED,
+    JobState.JOB_STATE_PAUSED,
+}
+
+while job.state not in completed_states:
+    time.sleep(30)
+    job = client.batches.get(name=job.name)
+    print(f"Job state: {job.state}")
+```
+
+### 3. Monitor (REST)
+
+Use `projects.locations.batchPredictionJobs.get` and read the `CompletionStats` field:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs/BATCH_JOB_ID" )
+```
+
+### 4. Retrieve output
+
+Successful row (`response` column):
+
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "In a medium bowl, whisk together the flour, baking soda, baking powder."
+          }
+        ]
+      },
+      "finishReason": "STOP",
+      "safetyRatings": [
+        {
+          "category": "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+          "probability": "NEGLIGIBLE",
+          "probabilityScore": 0.14057204,
+          "severity": "HARM_SEVERITY_NEGLIGIBLE",
+          "severityScore": 0.14270912
+        }
+      ]
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 8,
+    "candidatesTokenCount": 396,
+    "totalTokenCount": 404
+  }
+}
+```
+
+## Notes
+
+- REST replacements: `ENDPOINT_PREFIX` (the region of the model resource followed by `-`, for example `us-central1-`; leave blank for the global endpoint, which isn't supported for batch inference using tuned models); `LOCATION` (a region that supports Gemini models, or `global`); `PROJECT_ID`; `MODEL_PATH` (a publisher model name such as `publishers/google/models/gemini-2.0-flash-001`, or a tuned endpoint name `projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID`); `INPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.input_table` in the same region as the job; multi-region datasets are not supported); `OUTPUT_FORMAT` (`bigquery`, or `jsonl` for a Cloud Storage bucket); `DESTINATION` (`bigqueryDestination` or `gcsDestination`); `OUTPUT_URI_FIELD_NAME` (`outputUri` for BigQuery, `outputUriPrefix` for Cloud Storage); `OUTPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.output_result` in the same region as the job, or `gs://mybucket/path/to/output`).
+- Job states: `JOB_STATE_PENDING` (queued for capacity, up to 72 hours before entering the running state); `JOB_STATE_RUNNING` (input validated, the batch is being run); `JOB_STATE_SUCCEEDED` (completed, results ready); `JOB_STATE_FAILED` (input failed validation, or couldn't complete within 24 hours after entering `RUNNING`); `JOB_STATE_CANCELLING`; `JOB_STATE_CANCELLED`. The Python polling loop also treats `JobState.JOB_STATE_PAUSED` as a completed state.
+- Adapted from the official docs: the Python sample has `# output_uri = f"bq://your-project.your_dataset.your_table"` commented out, so `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs; the line is un-commented, as the sample's own TODO comment instructs.
+- Don't use `response` or `status` as input column names; they are reserved for job outcome. Other columns (except array, struct, range, datetime, geography types) are ignored for generation but copied to the output table.
+- The job and the table must be in the same region. Custom service account, live progress, CMEK and VPC Service Controls reports are not supported.
+- For succeeded rows the model response is in the `response` column; otherwise error details are in the `status` column. Example failed request `{"contents":[{"parts":{"text":"Explain how AI works in a few words."},"role":"tester"}]}` returned `Bad Request` with "Please use a valid role: user, model.".
+- Resume: if a job fails, is cancelled or expires, create a new job supplying the previous Cloud Storage output file or BigQuery output table as input; only incomplete or failed requests are processed and results are merged. The system doesn't validate whether the output file was modified before resuming.
+- The source's command text mentions `gcloud iam service-accounts add-iam-policy-binding` but the example uses `gcloud projects add-iam-policy-binding` (kept verbatim).
+- The Python sample is the source block through the polling loop; the `# Example response:` comment lines inside it (with the source's own `...`) are part of the source code.
+- The source also shows Console steps, PowerShell, a REST response sample, and a Python `client.batches.get` sample (omitted: its indentation is inconsistent in the source).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+
+## Related
+
+- [batch-inference.md](./batch-inference.md)

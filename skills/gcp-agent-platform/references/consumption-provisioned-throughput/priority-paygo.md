@@ -1,0 +1,183 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo
+---
+
+# Priority pay-as-you-go (Priority PayGo)
+
+Priority PayGo gives more consistent performance than Standard PayGo without the upfront commitment of Provisioned Throughput. You are charged per token at a higher rate than Standard PayGo. It suits business-critical workloads with fluctuating or unpredictable traffic (customer-facing virtual assistants, agentic workflows and cross-agent interactions, research simulations).
+
+## Signature / Usage
+
+Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use the `global` endpoint; for a multi-region endpoint replace `global` with `us` or `eu`, and for REST also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`.
+
+### Use Provisioned Throughput first, spill over to Priority PayGo
+
+Python (Google Gen AI SDK; `pip install --upgrade google-genai`):
+
+```bash
+# Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
+# with appropriate values for your project.
+export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
+export GOOGLE_CLOUD_LOCATION=global
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+client = genai.Client(
+  vertexai=True, project='your_project_id', location='global',
+  http_options=HttpOptions(
+    api_version="v1",
+      headers={
+        "X-Vertex-AI-LLM-Shared-Request-Type": "priority"
+      },
+  )
+)
+```
+
+REST (`PROJECT_ID`, `MODEL_ID` from the supported list, `PROMPT_TEXT`):
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -H "X-Vertex-AI-LLM-Shared-Request-Type: priority" \
+  "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent" -d \
+  $'{
+      "contents": {
+        "role": "model",
+        "parts": { "text": "PROMPT_TEXT" }
+    }
+  }' )
+```
+
+### Use only Priority PayGo
+
+Add `X-Vertex-AI-LLM-Request-Type: shared` as well:
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+client = genai.Client(
+  vertexai=True, project='your_project_id', location='global',
+  http_options=HttpOptions(
+    api_version="v1",
+      headers={
+        "X-Vertex-AI-LLM-Request-Type": "shared",
+        "X-Vertex-AI-LLM-Shared-Request-Type": "priority"
+      },
+  )
+)
+```
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -H "X-Vertex-AI-LLM-Request-Type: shared" \
+  -H "X-Vertex-AI-LLM-Shared-Request-Type: priority" \
+  "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent" -d \
+  $'{
+      "contents": {
+        "role": "model",
+        "parts": { "text": "PROMPT_TEXT" }
+    }
+  }' )
+```
+
+### Verify Priority PayGo usage (REST response)
+
+`trafficType` is `ON_DEMAND_PRIORITY` when the request was processed with Priority PayGo (Python: `traffic_type`).
+
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "text": "Response to sample request."
+          }
+        ]
+      },
+      "finishReason": "STOP"
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3,
+    "candidatesTokenCount": 900,
+    "totalTokenCount": 1957,
+    "trafficType": "ON_DEMAND_PRIORITY",
+    "thoughtsTokenCount": 1054
+  }
+}
+```
+
+## Options / Props
+
+### Request headers
+
+| Header | Value | Effect |
+|---|---|---|
+| `X-Vertex-AI-LLM-Shared-Request-Type` | `priority` | Use Provisioned Throughput quota if available and spill over to Priority PayGo |
+| `X-Vertex-AI-LLM-Request-Type` | `shared` (together with the header above) | Use only Priority PayGo |
+
+### Throughput limits (organization level, per model)
+
+| Model family | Baseline limit |
+|---|---|
+| Gemini Pro, Carbon, and Argon models | 10,000,000 tokens per minute |
+| Gemini Flash, Flash-Lite, and Hydrogen models | 50,000,000 tokens per minute |
+
+### Supported models
+
+| Model ID |
+|---|
+| `gemini-4-hydrogen` |
+| `gemini-4-carbon` |
+| `gemini-4-carbon-cyber-permissive` |
+| `gemini-4-argon` |
+| `gemini-4-argon-cyber-permissive` |
+| `gemini-3.8-flash-cyber` |
+| `gemini-3.8-flash` |
+| `gemini-3.7-flash` |
+| `gemini-3.6-flash` |
+| `gemini-3.5-flash-lite` |
+| `gemini-3.1-flash-lite-image` |
+| `gemini-3-pro-image` |
+| `gemini-nano-banana-2.1` |
+| `gemini-3.1-flash-image` |
+| `gemini-3.5-flash` |
+| `gemini-3.1-flash-lite` |
+| `gemini-3.1-pro-preview` |
+| `gemini-3-flash-preview` |
+| `gemini-2.5-pro` |
+| `gemini-2.5-flash` |
+| `gemini-2.5-flash-lite` |
+
+## Notes
+
+- Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models.
+- Limits are available to the organization immediately, with no ramp-up period. The limit for a family applies independently to each model in that family (as for Standard PayGo).
+- Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
+- The request bodies are verbatim from the source, including `"role": "model"` in `contents`; the source does not explain it.
+- The official examples pass a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays. The examples are kept as written.
+- Prices are not copied; see the Agent Platform pricing page. The source also shows a Python response repr, left out here.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [standard-paygo.md](./standard-paygo.md)
+- [provisioned-throughput.md](./provisioned-throughput.md)
+- [use-provisioned-throughput.md](./use-provisioned-throughput.md)
+- [consumption-options.md](./consumption-options.md)

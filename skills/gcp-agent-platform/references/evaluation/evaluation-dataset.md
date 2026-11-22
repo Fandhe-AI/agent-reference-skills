@@ -1,0 +1,131 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset
+---
+
+# Prepare an evaluation dataset
+
+The Gen AI evaluation service (Preview) automatically detects and handles several common data formats: a flattened Pandas DataFrame, the Gemini batch prediction format (JSONL) and the OpenAI Chat Completion format (JSONL). Multi-turn history is extracted into `conversation_history`.
+
+## Signature / Usage
+
+### Pandas DataFrame
+
+The snippets on this page assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `types` (`from vertexai import types`); the official guide does not define them on this page.
+
+```python
+import pandas as pd
+
+# Example DataFrame with prompts and ground truth references
+prompts_df = pd.DataFrame({
+    "prompt": [
+        "What is the capital of France?",
+        "Who wrote 'Hamlet'?",
+    ],
+    "reference": [
+        "Paris",
+        "William Shakespeare",
+    ]
+})
+
+# You can use this DataFrame directly with run_inference or evaluate
+eval_dataset = client.evals.run_inference(model="gemini-2.5-flash", src=prompts_df)
+eval_result = client.evals.evaluate(
+    dataset=eval_dataset,
+    metrics=[types.PrebuiltMetric.GENERAL_QUALITY]
+)
+eval_result.show()
+```
+
+### Gemini batch prediction format (JSONL)
+
+One line of a JSONL file (typically in Cloud Storage):
+
+```json
+{"request": {"contents": [{"role": "user", "parts": [{"text": "Why is the sky blue?"}]}]}, "response": {"candidates": [{"content": {"role": "model", "parts": [{"text": "The sky appears blue to the human eye as a result of a phenomenon known as Rayleigh scattering."}]}}]}}
+```
+
+Evaluate pre-generated responses from a batch job:
+
+```python
+# Cloud Storage path to your batch prediction output file
+batch_job_output_uri = "gs://path/to/your/batch_output.jsonl"
+
+# Evaluate the pre-generated responses directly
+eval_result = client.evals.evaluate(
+    dataset=batch_job_output_uri,
+    metrics=[types.PrebuiltMetric.GENERAL_QUALITY]
+)
+eval_result.show()
+```
+
+### OpenAI Chat Completion format (JSONL)
+
+```json
+{"request": {"messages": [{"role": "system", "content": "You are a helpful assistant."}, {"role": "user", "content": "What's the capital of France?"}], "model": "gpt-4o"}}
+```
+
+```python
+# Ensure your third-party API key is set
+# e.g., os.environ['OPENAI_API_KEY'] = 'Your API Key'
+
+openai_request_uri = "gs://path/to/your/openai_requests.jsonl"
+
+# Generate responses using a LiteLLM-supported model string
+openai_responses = client.evals.run_inference(
+    model="gpt-4o",  # LiteLLM compatible model string
+    src=openai_request_uri,
+)
+
+# The resulting openai_responses object can then be evaluated
+eval_result = client.evals.evaluate(
+    dataset=openai_responses,
+    metrics=[types.PrebuiltMetric.GENERAL_QUALITY]
+)
+eval_result.show()
+```
+
+### Multi-turn conversations (Gemini format)
+
+```json
+{
+  "request": {
+    "contents": [
+      {"role": "user", "parts": [{"text": "I'm planning a trip to Paris."}]},
+      {"role": "model", "parts": [{"text": "That sounds wonderful! What time of year are you going?"}]},
+      {"role": "user", "parts": [{"text": "I'm thinking next spring. What are some must-see sights?"}]}
+    ]
+  },
+  "response": {
+    "candidates": [
+      {"content": {"role": "model", "parts": [{"text": "For spring in Paris, you should definitely visit the Eiffel Tower, the Louvre Museum, and wander through Montmartre."}]}}
+    ]
+  }
+}
+```
+
+Parsing: the last user message becomes `prompt`, the preceding messages become `conversation_history`, and the model reply is taken from `response`. The same applies to `request.messages` in the OpenAI format.
+
+## Options / Props
+
+### Required data by goal
+
+| Goal | Required data | SDK workflow |
+|------|---------------|--------------|
+| Generate new responses and then evaluate them | `prompt` | `run_inference()` → `evaluate()` |
+| Evaluate existing responses | `prompt` and `response` | `evaluate()` |
+| Generate new agent running results and then evaluate them | `prompt` | `run_inference()` → `evaluate()` |
+| Evaluate existing agent responses and intermediate events | `prompt`, `response`, and `intermediate_events` | `evaluate()` |
+
+## Notes
+
+- Dataset fields (from the source) that `client.evals.evaluate()` and `client.evals.create_evaluation_run()` look for: `prompt` (required; the input to the model, ideally representative of production inputs); `response` (required; the output of the model or application being evaluated); `reference` (optional; the ground truth or "golden" answer, "often required for computation-based metrics like `bleu` and `rouge`"); `conversation_history` (optional; preceding turns, extracted automatically from supported formats); `session_inputs` (optional; input to initialize a session to run an agent; the source says "This is only optional for the `run_inference()` → `evaluate()` workflow"); `intermediate_events` (optional; agent traces of a single turn including function calls, function responses and intermediate model responses; "not required for the `run_inference()` → `evaluate()` workflow").
+- Preview: this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support.
+- The source's examples use `types.PrebuiltMetric.GENERAL_QUALITY`, while other pages of the same section use `types.RubricMetric.GENERAL_QUALITY`; both are kept as written. In google-cloud-aiplatform 2.10.0 (`vertexai/_genai/_evals_metric_loaders.py`) and google-cloud-agentplatform 2.10.0, `RubricMetric = PrebuiltMetric`, so the two names are the same object.
+- Third-party model calls go through LiteLLM and need the provider API key in an environment variable (for example `OPENAI_API_KEY`).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [determine-eval.md](./determine-eval.md)
+- [run-evaluation.md](./run-evaluation.md)
+- [evaluation-agents-client.md](./evaluation-agents-client.md)

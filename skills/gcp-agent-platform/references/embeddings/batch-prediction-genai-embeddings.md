@@ -1,0 +1,217 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings
+---
+
+# Batch embeddings inference
+
+Send many non-latency-sensitive embedding requests in one asynchronous batch job: you set an output location, add input, and responses are populated into the output location. Gemini embedding models (`gemini-embedding-001`, `gemini-embedding-2`) use Gemini Batch Inference with a JSONL schema in Cloud Storage; legacy text embedding models use a different workflow (JSONL or BigQuery).
+
+## Signature / Usage
+
+### Gemini embedding: input rows (`gemini-embedding-001`)
+
+Each line is one JSON object with a `request` field; `key` is optional but recommended so output vectors can be mapped back to input rows. `task_type` and `title` go inside `embed_content_config`.
+
+```text
+{"key": "id_1", "request": {"content": {"parts": [{"text": "Hello World"}]}, "embed_content_config": {"output_dimensionality": 768, "title": "some_title", "task_type": "RETRIEVAL_DOCUMENT"}}}
+{"key": "id_2", "request": {"content": {"parts": [{"text": "Hello World again"}]}, "embed_content_config": {"output_dimensionality": 768, "title": "some_title_2", "task_type": "RETRIEVAL_DOCUMENT"}}}
+```
+
+### Gemini embedding: input rows (`gemini-embedding-2`)
+
+Task type and title are inlined in the prompt text; if `task_type` or `title` are passed inside `embed_content_config`, they are silently ignored.
+
+```text
+{"key": "id_1", "request": {"content": {"parts": [{"text": "title: sample | text: Hello World"}]}, "embed_content_config": {"output_dimensionality": 768}}}
+{"key": "id_2", "request": {"content": {"parts": [{"fileData": {"fileUri": "gs://cloud-samples-data/generative-ai/image/benchmark.jpeg", "mimeType": "image/jpeg"}}]}, "embed_content_config": {"output_dimensionality": 768}}}
+```
+
+### Create a Gemini embedding batch job (REST)
+
+```text
+POST https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
+```
+
+```json
+{
+  "displayName": "BP_JOB_NAME",
+  "model": "publishers/google/models/MODEL_ID",
+  "inputConfig": {
+    "instancesFormat": "jsonl",
+    "gcsSource": {
+      "uris": [
+        "INPUT_URI"
+      ]
+    }
+  },
+  "outputConfig": {
+    "predictionsFormat": "jsonl",
+    "gcsDestination": {
+      "outputUriPrefix": "OUTPUT_URI_PREFIX"
+    }
+  }
+}
+```
+
+Save the body as `request.json`, then create the job and poll its status:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d @request.json \
+    "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs" )
+```
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    -H "Content-Type: application/json; charset=utf-8" \
+    "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs/BATCH_JOB_ID" )
+```
+
+### Python (Google Gen AI SDK)
+
+```bash
+# Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
+# with appropriate values for your project.
+export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
+export GOOGLE_CLOUD_LOCATION=us-central1
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs.
+
+```python
+import time
+
+from google import genai
+from google.genai.types import CreateBatchJobConfig, JobState, HttpOptions
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+# TODO(developer): Update and un-comment below line
+output_uri = "gs://your-bucket/your-prefix"
+
+# See the documentation: https://googleapis.github.io/python-genai/genai.html#genai.batches.Batches.create
+job = client.batches.create(
+    model="gemini-embedding-001",
+    # Source link: https://storage.cloud.google.com/cloud-samples-data/generative-ai/embeddings/embeddings_input.jsonl
+    src="gs://cloud-samples-data/generative-ai/embeddings/embeddings_input.jsonl",
+    config=CreateBatchJobConfig(dest=output_uri),
+)
+print(f"Job name: {job.name}")
+print(f"Job state: {job.state}")
+# Example response:
+# Job name: projects/.../locations/.../batchPredictionJobs/9876453210000000000
+# Job state: JOB_STATE_PENDING
+
+# See the documentation: https://googleapis.github.io/python-genai/genai.html#genai.types.BatchJob
+completed_states = {
+    JobState.JOB_STATE_SUCCEEDED,
+    JobState.JOB_STATE_FAILED,
+    JobState.JOB_STATE_CANCELLED,
+    JobState.JOB_STATE_PAUSED,
+}
+
+while job.state not in completed_states:
+    time.sleep(30)
+    job = client.batches.get(name=job.name)
+    print(f"Job state: {job.state}")
+    if job.state == JobState.JOB_STATE_FAILED:
+        print(f"Error: {job.error}")
+        break
+
+# Example response:
+# Job state: JOB_STATE_PENDING
+# Job state: JOB_STATE_RUNNING
+# Job state: JOB_STATE_RUNNING
+# ...
+# Job state: JOB_STATE_SUCCEEDED
+```
+
+### Retrieve Gemini batch output
+
+Output JSONL files are written to the Cloud Storage output directory (`...` elisions are in the source):
+
+```text
+{"key": "id_1", "request": {...}, "response": {"tokenCount": "2", "embedding": {"values": [-0.015, 0.024, ...]}}}
+{"key": "id_2", "request": {...}, "response": {"tokenCount": "3", "embedding": {"values": [-0.075, 0.031, ...]}}}
+```
+
+### Legacy models: JSONL input
+
+```text
+{"content":"Give a short description of a machine learning model:"}
+{"content":"Best recipe for banana bread:"}
+```
+
+### Legacy models: create a BigQuery batch job (REST)
+
+```text
+POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
+```
+
+```json
+{
+    "name": "BP_JOB_NAME",
+    "displayName": "BP_JOB_NAME",
+    "model": "publishers/google/models/text-embedding-005",
+    "inputConfig": {
+      "instancesFormat":"bigquery",
+      "bigquerySource":{
+        "inputUri" : "INPUT_URI"
+      }
+    },
+    "outputConfig": {
+      "predictionsFormat":"bigquery",
+      "bigqueryDestination":{
+        "outputUri": "OUTPUT_URI"
+    }
+  }
+}
+```
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs" )
+```
+
+## Options / Props
+
+### Gemini embedding batch: supported models and locations
+
+| Model | Model ID | Supported locations |
+|---|---|---|
+| Gemini Embedding 001 | `gemini-embedding-001` | `us-central1`, `us-east1`, `us-east4`, `us-west1`, `us-west4`, `europe-west1`, `europe-west4` |
+| Gemini Embedding 2 | `gemini-embedding-2` | Global (`global`), US multi-region (`us`), EU multi-region (`eu`) |
+
+## Notes
+
+- Gemini embedding batch limits (from the source): "Inputs and outputs must be formatted as JSON Lines (JSONL) files stored in Cloud Storage. (BigQuery tables are not supported for Gemini embedding models.)" "Each batch job supports up to **1,000,000 rows** and an input file size of up to **1 GB**." "There are no predefined concurrency quotas. Batch jobs are dynamically scheduled based on resource availability and can remain queued for up to 72 hours, with a target turnaround time of under 24 hours."
+- REST placeholders (Gemini embedding batch): `ENDPOINT_PREFIX` is "The region or multi-region prefix followed by `-` (for example, `us-central1-`, `us-`, or `eu-`). If using the `global` endpoint, leave blank (`aiplatform.googleapis.com`)."; `INPUT_URI` is the Cloud Storage URI of the input JSONL file (for example, `gs://my-bucket/path/to/input.jsonl`); `OUTPUT_URI_PREFIX` is the Cloud Storage bucket and directory prefix where output JSONL files are written (for example, `gs://my-bucket/path/to/output/`); `LOCATION` is "A supported location for the model (for example, `us-central1` for `gemini-embedding-001`, or `global`, `us`, or `eu` for `gemini-embedding-2`)"; `MODEL_ID` is the publisher model ID (`gemini-embedding-001` or `gemini-embedding-2`).
+- Legacy models (`text-embedding-004`, `text-embedding-005`, `text-multilingual-embedding-002`) are "built on a different architecture than Gemini embedding models". "All stable versions of legacy text embedding models support batch inferences and are fully supported for production environments." Legacy input is a list of prompts in a BigQuery table or a JSONL file in Cloud Storage; "Each request can include up to 30,000 prompts." For legacy jobs, `INPUT_URI` is "either a BigQuery table URI or a JSONL file URI in Cloud Storage."
+- Corrected from the official docs: the Python sample has `# output_uri = "gs://your-bucket/your-prefix"` commented out under "TODO(developer): Update and un-comment below line"; the line is un-commented here so `output_uri` is defined. Replace the value with your own Cloud Storage prefix.
+- `gemini-embedding-2` batch input: multimodal limits are in "Multimodal Embeddings API limits" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/get-multimodal-embeddings#api-limits). Configuration options: `gemini-embedding-001` in get-text-embeddings.md, `gemini-embedding-2` in the multimodal guide; batch features and quotas: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference.
+- Legacy BigQuery output has `content`, `predictions`, `status` columns; legacy JSONL output rows carry `instance`, `predictions[].embeddings.{statistics,values}` and `status` (the source's output samples contain `....` elisions and are not reproduced).
+- Omitted: the source also shows Go, Java, Node.js, PowerShell, the full JSON response examples, and a legacy-model example curl.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [get-text-embeddings.md](./get-text-embeddings.md)
+- [task-types.md](./task-types.md)
+- [embeddings.md](./embeddings.md)

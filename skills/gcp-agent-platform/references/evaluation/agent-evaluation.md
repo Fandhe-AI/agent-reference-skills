@@ -1,0 +1,50 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+---
+
+# Agent evaluation overview
+
+Agent evaluation measures and improves the performance, safety and quality of agents. It follows an iterative workflow from eval cases through inference, traces, metrics, analysis and optimization, and supports scenario generation with user simulation, environment simulation, multi-turn autoraters and prompt optimization.
+
+## Signature / Usage
+
+### Install an evaluation skill for an AI coding assistant
+
+Agents CLI eval skill (CLI-driven evaluation and optimization of ADK agents using `agents-cli eval` commands):
+
+```bash
+npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval
+```
+
+Agent Platform Gen AI evaluation service flywheel skill (SDK-driven playbook around `client.evals.evaluate()`):
+
+```bash
+npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel
+```
+
+## Options / Props
+
+### Procedure summary
+
+| Phase | Activity | Goal |
+|---|---|---|
+| **Design** | Define eval cases | Specify agent tasks and expected outcomes. |
+| **Execution** | Run inferences | Generate real-world or simulated conversation traces. |
+| **Scoring** | Compute metrics | Grade traces using automated raters (Task Success, Safety). |
+| **Refinement** | Optimize agent | Propose and verify improvements to instructions or tools. |
+
+## Notes
+
+- Evaluation process (from the source): 1. define eval cases (an eval case specifies an agent's task: one or multiple conversation steps, the conversation context (the agent's state) and a specification for simulating user responses during inference); 2. run inferences (if an eval case contains a conversation plan, user responses are simulated); 3. generate traces (a trace is "a factual, immutable record of the agent's behavior, including model inputs, responses, and tool calls"); 4. compute metrics (prebuilt or custom raters; reference-based metrics such as Exact Match require a reference answer, reference-free metrics such as Helpfulness evaluate the trace on its own, so traces from production traffic or external logs can be scored); 5. conduct analysis (metrics, rubrics and verdicts); 6. optimize the agent (analyzes results, proposes improvements and iteratively reruns to verify gains).
+- Core capabilities (from the source): scenario generation and user simulation (multi-turn synthetic test scenarios from the agent's instructions and tool definitions); environment simulation (intercept tool calls to inject custom behaviors, mocked data or simulated errors such as HTTP 503 errors or latency spikes); multi-turn evaluation (multi-turn autoraters over entire conversation histories); prompt optimization (generate and validate refined system instructions).
+- Workflow stages (from the source): local development iteration (evaluate an ADK-based agent locally to iterate on prompt engineering and tool configurations) and deployed agent assessment (analyze historical traces or run synthetic benchmarks against agent endpoints).
+- The source says the skills teach "your assistant the agent evaluation methodology"; `npx skills add` installs third-party content from the named GitHub repositories into the assistant. Review the repository before installing. These are Agent Skills for coding assistants (Gemini CLI or others), not part of this repository's skills.
+- Agent evaluation here concerns Google's ADK / Agent Runtime agents, not Claude Code or the Claude Agent SDK.
+- The source also links Simulate agent behavior, Run evaluation, Manage evaluation metrics and View evaluation results pages and an end-to-end notebook (multi-turn evaluation with user simulation, metric registration and auto loss analysis).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [evaluate-agents.md](./evaluate-agents.md)
+- [evaluate-online.md](./evaluate-online.md)
+- [view-results.md](./view-results.md)
