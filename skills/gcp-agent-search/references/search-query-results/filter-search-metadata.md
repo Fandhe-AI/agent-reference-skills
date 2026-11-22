@@ -102,7 +102,7 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 --data @- )
 ```
 
-Not in the official docs: the field path depends on the data: the example uses `category`, as for unstructured data with metadata, while for structured data the source asks for the full path `structData.category` (see Notes); check the field name in your data store's schema before you filter.
+Not in the official docs: `category` is the field name that the example uses; the source also mentions `structData.category` for structured data without settling which form each data type needs (see Notes), so check the actual field path in your data store's schema before you filter.
 
 Query for "claims" restricted to `category` value `persona_A` (a fragment of the request body above):
 
