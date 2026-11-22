@@ -87,12 +87,12 @@ Request URL (`POST`):
 POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel
 ```
 
-Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; the unquoted `*_COUNT` / traffic placeholders are replaced by numbers before sending.
+Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; the unquoted `*_COUNT` / traffic placeholders are replaced by numbers before sending. The model path uses `PROJECT_ID` and `LOCATION_ID`, as the request URL does (Notes).
 
 ```text
 {
   "deployedModel": {
-    "model": "projects/PROJECT/locations/us-central1/models/MODEL_ID",
+    "model": "projects/PROJECT_ID/locations/LOCATION_ID/models/MODEL_ID",
     "displayName": "DEPLOYED_MODEL_NAME",
     "dedicatedResources": {
        "machineSpec": {
@@ -233,7 +233,7 @@ def deploy_model_with_dedicated_resources_sample(
 - Corrected from the official docs: the gcloud traffic-split sample writes `--display-name=DEPLOYED_MODEL_NAME` followed by a backslash and a space, so the backslash escapes the space instead of continuing the line and bash ends the command there; the space was removed.
 - Corrected from the official docs: the REST request body ends the `dedicatedResources` and `trafficSplit` objects with `},` (trailing commas); the commas were removed.
 - Corrected from the official docs: the Python deploy sample (`def deploy_model_with_dedicated_resources_sample(` with `Optional[aiplatform.Endpoint]` and `Optional[explain.ExplanationMetadata]`) had no imports; `from typing import Dict, Optional, Sequence, Tuple`, `from google.cloud import aiplatform` and `from google.cloud.aiplatform import explain` were added.
-- The REST body's model path is written `projects/PROJECT/locations/us-central1/models/MODEL_ID` in the source while the request URL uses `PROJECT_ID` and `LOCATION_ID`; replace both parts with your project and the model's location.
+- Adapted from the official docs: the source's REST body writes the model as `projects/PROJECT/locations/us-central1/models/MODEL_ID` while the request URL uses `PROJECT_ID` and `LOCATION_ID`; the example uses `PROJECT_ID` and `LOCATION_ID` in both, so the model and the endpoint are named in the same project and region.
 - Inference logging defaults can be changed (see "online inference logging" in the Agent Platform docs).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.

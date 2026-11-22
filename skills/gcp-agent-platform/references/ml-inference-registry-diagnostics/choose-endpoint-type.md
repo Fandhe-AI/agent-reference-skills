@@ -16,8 +16,8 @@ Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
 gcloud beta ai endpoints create \
   --display-name=ENDPOINT_DISPLAY_NAME \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
-  --region=REGION
-  --project=PROJECT_ID \
+  --region=REGION \
+  --project=PROJECT_ID
 ```
 
 ## Options / Props

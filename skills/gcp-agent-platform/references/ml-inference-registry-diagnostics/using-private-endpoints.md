@@ -45,14 +45,15 @@ gcloud beta ai endpoints create \
 
 ### Get the inference URI after deploying
 
-Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint matches (Notes).
+Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint has that exact display name (Notes).
 
 ```bash
 ENDPOINT_ID=$(gcloud ai endpoints list \
           --region=REGION \
           --project=PROJECT_ID \
-          --filter=displayName:ENDPOINT_DISPLAY_NAME \
-          --format="value(name.basename())") &&
+          --filter='displayName="ENDPOINT_DISPLAY_NAME"' \
+          --format="value(name.basename(),displayName)" |
+  awk -F '\t' -v n="ENDPOINT_DISPLAY_NAME" '$2 == n {print $1}') &&
 [ -n "$ENDPOINT_ID" ] && [ "$(printf '%s\n' "$ENDPOINT_ID" | wc -l)" -eq 1 ] ||
 { echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; }
 ```
@@ -70,10 +71,10 @@ gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
 
 Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then send to the `predictHttpUri` that the command above prints ("use the inference URL obtained from model deployment"):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json` (Notes).
 
 ```bash
-curl --fail-with-body -X POST -d@PATH_TO_JSON_FILE  http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict
+curl --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE  http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict
 ```
 
 ### Shared VPC example
@@ -129,6 +130,8 @@ gcloud beta ai endpoints create \
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do.
 - Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
+- Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example also keeps only rows whose `displayName` equals the name exactly (`awk`).
+- Adapted from the official docs: the source's inference `curl` sends the JSON file with `-d` and no `Content-Type`; `man curl` (8.7.1) says `-d` sends "application/x-www-form-urlencoded", so the example sets `Content-Type: application/json`.
 
 ## Related
 
