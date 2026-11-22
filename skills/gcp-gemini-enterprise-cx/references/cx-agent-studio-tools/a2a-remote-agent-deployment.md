@@ -12,6 +12,8 @@ Custom remote agents can be deployed on Google Cloud services to act as sub-agen
 
 Create a `Dockerfile` in your agent project directory:
 
+Not in the official docs: the Dockerfile's `CMD` runs `python -m app.a2a_rest_server`, but the official docs do not show `app/a2a_rest_server.py` or say which sample provides it. Supply a module there that serves the A2A app on Cloud Run's port (the container contract: "The ingress container within an instance must listen for requests on `0.0.0.0` on the port to which requests are sent."; `PORT` is "The port your HTTP server should listen on."), or use the `to_a2a()` app on [a2a-pass-through.md](./a2a-pass-through.md#configure-an-adk-remote-agent-for-token-streaming-to_a2a) with the streaming `CMD` shown below.
+
 Adapted (not in the official docs): the source's two `RUN pip install` lines (`-r requirements.txt`, then the `google-adk` and `a2a-sdk` pins) are merged into one, so pip resolves the app's requirements and the pins together and the build fails on a conflict instead of a later install replacing a version that `requirements.txt` needs; the Agent Runtime install below does the same. `COPY . .` became `COPY app ./app`, so the image gets only the `app` package that `CMD` runs (`python -m app.a2a_rest_server`) besides `pyproject.toml` and `requirements.txt`. `COPY app ./app` copies everything under `app/` that is in the build context, so files such as `app/key.json` or `app/.env` stay out of the image only if they are kept out of the context: with `gcloud run deploy --source`, by the `.gcloudignore` below (it decides what is uploaded); with a local `docker build`, by the `.dockerignore` below (the `.gcloudignore` does not apply there).
 
 ```dockerfile
@@ -125,6 +127,8 @@ Deploy the engine using the Vertex AI SDK:
 
 Not in the official docs: run the script below with `PYTHONDONTWRITEBYTECODE=1` set (or with `python -B`), so that importing `app.agent_runtime_app` does not write `__pycache__` files into `app/` after the `find` check, and do not change `app/` after the final `find` check; if anything under `app/` changed, run the `find` commands again.
 
+Adapted (not in the official docs): the source's `"env_vars": {"GOOGLE_CLOUD_LOCATION": "us-central1"}` is removed from `agent_config`, because the Agent Runtime deployment page says not to set `GOOGLE_CLOUD_LOCATION`; the location comes from `vertexai.Client(project="PROJECT_ID", location="us-central1")` in the same script.
+
 ```python
 import os
 import sys
@@ -154,9 +158,6 @@ agent_config = {
     "requirements_file": "requirements.txt",
     "class_methods": class_methods_list,
     "agent_framework": "google-adk",
-    "env_vars": {
-        "GOOGLE_CLOUD_LOCATION": "us-central1",
-    },
     "min_instances": 1,
     "max_instances": 10,
     "resource_limits": {"cpu": "4", "memory": "8Gi"},
@@ -177,6 +178,9 @@ Then grant the `roles/aiplatform.user` role on the target project to your callin
 - Adapted from the official docs: before the deploy, the page states a stop condition (only intended principals may invoke the service, counting inherited and conditional bindings and impersonation) instead of giving a verification procedure. The Agent Runtime staging step also lists symbolic links (`find ... -type l`), which `source_packages` would add as links.
 - Source: https://adk.dev/deploy/cloud-run/ ("Deploy using `gcloud`", `--set-env-vars`; retrieved 2026-11-22 JST)
 - Adapted from the official docs: the env-var step uses `--update-env-vars` instead of the ADK page's `--set-env-vars`. GA `gcloud run deploy` help (gcloud 593.0.0): `--set-env-vars` "List of key-value pairs to set as environment variables. All existing environment variables will be removed first."; `--update-env-vars` "List of key-value pairs to set as environment variables." The CX Agent Studio source sets no environment variables.
+- Corrected from the official docs: the source's Agent Runtime deploy script sets `"env_vars": {"GOOGLE_CLOUD_LOCATION": "us-central1"}`, while the Agent Runtime deployment page says: "You shouldn't set the following environment variables: `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `GOOGLE_CLOUD_LOCATION`, `PORT`, `K_SERVICE`, `K_REVISION`, `K_CONFIGURATION`, and `GOOGLE_APPLICATION_CREDENTIALS`. Also, you should avoid the prefix `GOOGLE_CLOUD_AGENT_ENGINE` to avoid naming conflicts with Agent Runtime environment variables." The page removes `env_vars`; the script sets neither `GOOGLE_CLOUD_PROJECT` nor `GOOGLE_GENAI_USE_VERTEXAI`.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent (Define environment variables, the warning on variables not to set; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/run/docs/container-contract ("Container deployed to services must listen for requests on the correct port", `PORT`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://adk.dev/get-started/google-cloud/ (`GOOGLE_GENAI_USE_ENTERPRISE`, `Agent Platform User` role; retrieved 2026-11-22 JST)
 - Source: https://docs.python.org/3/using/cmdline.html#envvar-PYTHONDONTWRITEBYTECODE ("If this is set to a non-empty string, Python won’t try to write .pyc files on the import of source modules. This is equivalent to specifying the -B option."; retrieved 2026-11-22 JST)
 - Source: https://docs.python.org/3/library/tarfile.html (`dereference`; retrieved 2026-11-22 JST)
