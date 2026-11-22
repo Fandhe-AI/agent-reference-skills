@@ -67,20 +67,10 @@ Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `
 
 Not in the official docs: this body sets no `redactionConfig` (Discovery, `IngestConversationsRequest.redactionConfig`: "Optional, will default to the config specified in Settings."), so before you run the command, set or confirm the project's redaction default (Configure project redaction and speech defaults below), or redact the transcripts yourself (see Notes).
 
-Adapted (not in the official docs): before the bulk import, list everything in the bucket that `bulk-request.json` names (the bucket of its `gcsSource.bucketUri`, the whole bucket even when the URI has a prefix; needs `jq`) and confirm that it holds only the files to ingest:
+Adapted (not in the official docs): one flow lists the bucket that `bulk-request.json` names (the whole bucket of its `gcsSource.bucketUri`, even with a prefix; needs `jq`), stops if the listing fails, and sends the bulk import only after you answer `y` to the prompt; it runs in a subshell, so you can paste it whole. the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and, instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`, you set `LOCATION` and a `case` allowlist of the regionalization page's resource locations chooses the host: `us-central1` uses the global `contactcenterinsights.googleapis.com`, each regional location uses `LOCATION-contactcenterinsights.googleapis.com`, and any other value stops the command before a token is fetched. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
-URI=$(jq -r '.gcsSource.bucketUri // empty' bulk-request.json)
-case "$URI" in
-  gs://?*) BUCKET=${URI#gs://}; BUCKET=${BUCKET%%/*} ;;
-  *) BUCKET=""; echo "bulk-request.json has no gs:// bucketUri" >&2 ;;
-esac
-[ -n "$BUCKET" ] && gcloud storage ls --recursive "gs://$BUCKET"
-```
-
-Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and, instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`, you set `LOCATION` and a `case` allowlist of the regionalization page's resource locations chooses the host: `us-central1` uses the global `contactcenterinsights.googleapis.com`, each regional location uses `LOCATION-contactcenterinsights.googleapis.com`, and any other value stops the command before a token is fetched. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
-
-```bash
+(
 LOCATION=us-central1
 case "$LOCATION" in
   us-central1) INSIGHTS_HOST=contactcenterinsights.googleapis.com ;;
@@ -88,13 +78,24 @@ case "$LOCATION" in
     INSIGHTS_HOST="${LOCATION}-contactcenterinsights.googleapis.com" ;;
   *) INSIGHTS_HOST=""; echo "unsupported LOCATION: ${LOCATION}" >&2 ;;
 esac
-[ -n "$INSIGHTS_HOST" ] &&
+URI=$(jq -r '.gcsSource.bucketUri // empty' bulk-request.json)
+case "$URI" in
+  gs://?*) BUCKET=${URI#gs://}; BUCKET=${BUCKET%%/*} ;;
+  *) BUCKET=""; echo "bulk-request.json has no gs:// bucketUri" >&2 ;;
+esac
+ans=n
+[ -n "$INSIGHTS_HOST" ] && [ -n "$BUCKET" ] &&
+  gcloud storage ls --recursive "gs://$BUCKET" &&
+  printf 'Ingest all objects listed above? [y/N] ' && read -r ans
+[ "$ans" = y ] || echo "not ingested" >&2
+[ "$ans" = y ] &&
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @bulk-request.json \
      "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/conversations:ingest" )
+)
 ```
 
 ### Configure project redaction and speech defaults
@@ -179,7 +180,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/ingest-conversations-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Adapted from the official docs: the bulk-ingest and settings commands choose the host with a `case` allowlist of the resource locations on the regionalization page (the global `contactcenterinsights.googleapis.com` for `us-central1`, `LOCATION-contactcenterinsights.googleapis.com` for the 16 regional locations), so the token is sent only to a listed Google API host; the source uses the fixed global host. The command also reads `bulk-request.json` instead of the source's `request.json`.
-- Adapted from the official docs: the page adds `gcloud storage ls --recursive` (gcloud 593.0.0) on the bucket taken from `bulk-request.json` before the bulk import, because the table says "All files in a bucket" and the official docs do not say that a prefix limits the import.
+- Adapted from the official docs: the bulk-import flow first runs `gcloud storage ls --recursive` (gcloud 593.0.0) on the bucket taken from `bulk-request.json` and sends the import only if the listing succeeds and you confirm, because the table says "All files in a bucket" and the official docs do not say that a prefix limits the import.
 - Adapted from the official docs: the source metadata example lacks the commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"`; they were added so the block is valid JSON, and the `start_time` format string `"%Y-%m-%d%ET%H:%M:%E*S%Ez"` is replaced with the example timestamp `"2026-01-15T09:30:00.000Z"`.
 - Adapted from the official docs: the source's single-file upload body leaves `AUDIO_URI`, `DEIDENTIFY_TEMPLATE`, `INSPECT_TEMPLATE` and `RECOGNIZER_NAME` unquoted; the page quotes them so the body is valid JSON.
 - Prerequisites: enable the Cloud Storage, Speech-to-Text, Sensitive Data Protection and CX Insights APIs; save dual-channel audio and transcript files in a Cloud Storage bucket with the standard storage class, in a location nearest to you; give the Speech-to-Text and CX Insights service agents access to the bucket objects. Metadata files must be in their own bucket with names matching the conversation file (`gs://transcript-bucket-name/conversation.mp3` and `gs://metadata-bucket-name/conversation.json`).
