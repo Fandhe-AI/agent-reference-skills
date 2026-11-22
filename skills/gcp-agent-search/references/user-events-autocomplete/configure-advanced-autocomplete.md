@@ -171,7 +171,7 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 | `PROJECT_ID` | ID of the project that hosts the app (`APP_ID`): in the `completeQuery` URLs, and in the `userEvents:write` URL and its `engine` name. |
 | `APP_ID` | ID of the Agent Search app (the **ID** column on the Apps page). |
 | `QUERY_STRING` | The typeahead input used to fetch suggestions. |
-| `LANG_CODE` | Two-letter code for one or more languages (BCP 47, for example `en`, `fr`, `hi`, `zh`), in escaped quotes, for example `\"fr\", \"es\"`. |
+| `LANG_CODE` | Two-letter code for one or more languages (BCP 47, for example `en`, `fr`, `hi`, `zh`), in escaped quotes, for example `\"fr\", \"es\"`. These values are shown in the form of a JSON request body; in the language boost command above, the condition is written the same way inside the `jq` program, for example `"condition": "(langCode: ANY(\"en\", \"ja\"))",`. |
 | `BOOST_VALUE` | Floating point number between -1 and 1. Negative demotes ("buries") suggestions in that language; positive promotes them. |
 | `suggestionTypes` | `["RECENT_SEARCH"]` to return recent queries. |
 | `userPseudoId` | Pseudonymized user identifier; must match the `userPseudoId` of the recorded `search` events. Required for recent search. Not in the official docs: when a backend makes these calls with the app's shared credentials, the server must derive `userPseudoId` from the signed-in user or a server-managed session and use that same ID for both recording the events and looking up the history, not pass on an ID that the client sends. |

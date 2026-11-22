@@ -209,8 +209,8 @@ curl -q --fail-with-body -X PATCH \
 
 | Field | Description |
 |-------|-------------|
-| `queryTerms` | Applied when a value matches a term in `SearchRequest.query`. Only when the control's `useCases` is `SEARCH_USE_CASE_SEARCH` (with `solutionType` `SOLUTION_TYPE_SEARCH`). Up to 10 different `queryTerms` per `Control.condition`. For promote controls, can't be used with `queryRegex`; for basic website search `fullMatch` must be `true`; for all other search apps `fullMatch` can be `true` or `false`. |
-| `activeTimeRange` | Applied when the request time is between `activeTimeRange.startTime` and `activeTimeRange.endTime`. Up to 10 ranges per `Control.condition`. |
+| `queryTerms` | Applied when a value matches a term in `SearchRequest.query`. Only when the control's `useCases` is `SEARCH_USE_CASE_SEARCH` (with `solutionType` `SOLUTION_TYPE_SEARCH`). Up to 10 different `queryTerms` per element of `Control.conditions[]`. For promote controls, can't be used with `queryRegex`; for basic website search `fullMatch` must be `true`; for all other search apps `fullMatch` can be `true` or `false`. |
+| `activeTimeRange` | Applied when the request time is between `activeTimeRange.startTime` and `activeTimeRange.endTime`. Up to 10 ranges per element of `Control.conditions[]`. |
 | `queryRegex` | Promote controls for basic website search only. Applies when the query matches the regular expression; can't be used with `queryTerms`. |
 
 ### Create request placeholders

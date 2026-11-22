@@ -35,7 +35,7 @@ For structured data the same `acl_info` object is used without `content`. When c
 
 ### Predefined BigQuery schema (structured data)
 
-Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`. In the console, choose BigQuery as the data source and select the table that holds the ACL metadata column ("Include your ACL metadata as a column in your BigQuery table."); for the kind of data, the source names **JSONL for structured data with metadata** (see Notes).
+Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`. In the console, choose BigQuery as the data source and select the table that holds the ACL metadata column ("Include your ACL metadata as a column in your BigQuery table."), and for the kind of data choose **BigQuery table with metadata**, the BigQuery option that the official BigQuery connector page names (see `references/gemini-enterprise-connectors-data-stores/connect-bigquery.md` in this skill; this source's own wording is quoted in Notes).
 
 ```json
 [
@@ -87,7 +87,7 @@ Use exactly this schema (no custom schema) and include the ACL metadata as a col
 
 ### Workforce pool attribute mappings (third-party identity providers)
 
-For third-party connectors, the source says "the `google.subject` attribute must map to the email address field in the external identity provider" (see Notes). Not in the official docs: the Microsoft Entra ID SAML example (`.../claims/name`) and the Okta SAML example (`assertion.subject`) fit only where those values are the user's email address. The examples also give different `google.subject` values for the same provider, so pick one mapping per workforce pool; in an existing pool, keep the current subject mapping, because a different value, even a letter-case change, is a different principal and existing IAM grants and licenses don't carry over (see the `google.subject` note in [configure-identity-provider.md](./configure-identity-provider.md)).
+For third-party connectors, the source says "the `google.subject` attribute must map to the email address field in the external identity provider" (see Notes). Not in the official docs: the Microsoft Entra ID SAML example (`.../claims/name`) and the Okta SAML example (`assertion.subject`) fit only where those values are the user's email address. The examples come from different source pages and give different `google.subject` values for the same provider (a different claim, with or without `.lowerAscii()`, and configure-identity-provider.md shows other forms), so pick one mapping per workforce pool and use exactly the same value form, including letter case, in document ACLs and IAM bindings; in an existing pool, keep the current subject mapping, because a different value, even a letter-case change, is a different principal and existing IAM grants and licenses don't carry over (see the `google.subject` note in [configure-identity-provider.md](./configure-identity-provider.md)).
 
 Microsoft Entra ID with OIDC:
 
