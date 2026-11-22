@@ -12,14 +12,21 @@ Use authorized views to: let a manager view and analyze only conversations for a
 
 Authorized views are resources with built-in identities and require permissions to access CX Insights data. Group them into authorized view sets to organize permissions, for example to grant a role to all authorized views in a set instead of to each view using principal identifiers for sets of resources.
 
-Steps to grant a user fine-grained access:
+Steps to grant a user fine-grained access (not in the official docs: reordered so the view exists before it is granted a role, and with a completion check; see Notes):
 
 1. Create an authorized view set to group the authorized views.
-2. Grant a role on the project to the authorized view, to allow access to CX Insights data.
-   Not in the official docs: the principal here is the authorized view, so grant the role after you create that view in step 3, to the view `projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID` (see Notes for set-level grants).
-3. Create an authorized view to define the data restrictions.
+2. Create an authorized view to define the data restrictions.
+3. Grant a role on the project to the authorized view, to allow access to CX Insights data. The principal is the view `projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID` (see Notes for set-level grants).
 4. Grant the user a different role on the authorized view, to allow the user to perform actions through it.
-   Not in the official docs: check the user's effective IAM permissions on the project and remove direct grants such as `roles/contactcenterinsights.viewer`, or the view does not restrict the user.
+5. Not in the official docs: find every grant of conversation read access, including folder, organization and group grants, as an administrator with `cloudasset.assets.analyzeIamPolicy` (for example Cloud Asset Viewer, `roles/cloudasset.viewer`). Remove every grant that reaches the user, directly or through a group; keep the grant to the authorized view from step 3. The setup is complete only when the user, signed in as themselves with **No view**, cannot list or get conversations.
+
+Adapted (not in the official docs): Policy Analyzer (gcloud 593.0.0 `gcloud asset analyze-iam-policy`) over the organization, so policies on the organization, its folders and the project are included, with `--expand-groups` ("expand any Google groups appearing in an IAM policy binding"):
+
+```bash
+gcloud asset analyze-iam-policy --organization=ORGANIZATION_ID \
+  --permissions=contactcenterinsights.conversations.get,contactcenterinsights.conversations.list \
+  --expand-groups
+```
 
 Example: to allow view access to conversations, grant the `contactcenterinsights.conversations.get` permission to the authorized view through the `roles/contactcenterinsights.viewer` role at the project level, and grant the user the corresponding `contactcenterinsights.authorizedConversations.get` permission through the `roles/contactcenterinsights.authorizedViewer` role on the authorized view. The user's access is the combination of: the user has `contactcenterinsights.authorizedConversations.get` on the authorized view; the authorized view filter doesn't restrict the conversation; the authorized view has `contactcenterinsights.conversations.get` on the project.
 
@@ -40,6 +47,7 @@ curl -q --fail-with-body -X GET \
 
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/overview-of-fine-grained-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source lists the steps as create the view set, grant a role on the project to the authorized view, create the view, grant the user; the page creates the view before granting it a role, because the view is the principal, and adds step 5 (Policy Analyzer, help: "Only policies defined at or below this organization will be targeted in the analysis.").
 - Not in the official docs: the source says "you can grant a role to all authorized views in an authorized view set instead of individual authorized views using principal identifiers for sets of resources", but it gives no CX Insights-specific principal identifier for a view set, so the page omits a set-level grant.
 - Source: https://docs.cloud.google.com/iam/docs/resources-with-built-in-identities (Principal identifiers for sets of resources; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views (the source page has no code).
