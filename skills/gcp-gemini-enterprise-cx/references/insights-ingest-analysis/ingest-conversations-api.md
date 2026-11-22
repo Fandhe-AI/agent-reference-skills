@@ -73,15 +73,23 @@ Adapted (not in the official docs): before the bulk import, list everything in t
 gcloud storage ls --recursive gs://BUCKET_NAME
 ```
 
-Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and the host and the path location are the paired placeholders `INSIGHTS_HOST` and `LOCATION` instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`: for the global endpoint, `INSIGHTS_HOST` is `contactcenterinsights.googleapis.com` and `LOCATION` is `us-central1`; for a regional instance, `INSIGHTS_HOST` is `LOCATION-contactcenterinsights.googleapis.com` (regionalization page, for example `us-east1-contactcenterinsights.googleapis.com`) with the same `LOCATION`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and, instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`, you set `LOCATION` and a `case` allowlist of the regionalization page's resource locations chooses the host: `us-central1` uses the global `contactcenterinsights.googleapis.com`, each regional location uses `LOCATION-contactcenterinsights.googleapis.com`, and any other value stops the command before a token is fetched. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
+LOCATION=us-central1
+case "$LOCATION" in
+  us-central1) INSIGHTS_HOST=contactcenterinsights.googleapis.com ;;
+  us-east1|us-west1|northamerica-northeast1|us|europe-west1|europe-west2|europe-west3|europe-west4|europe-west6|eu|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|asia-southeast2|australia-southeast1)
+    INSIGHTS_HOST="${LOCATION}-contactcenterinsights.googleapis.com" ;;
+  *) INSIGHTS_HOST=""; echo "unsupported LOCATION: ${LOCATION}" >&2 ;;
+esac
+[ -n "$INSIGHTS_HOST" ] &&
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @bulk-request.json \
-     "https://INSIGHTS_HOST/v1/projects/PROJECT_ID/locations/LOCATION/conversations:ingest" )
+     "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/conversations:ingest" )
 ```
 
 ### Configure project redaction and speech defaults
@@ -99,15 +107,23 @@ Adapted (not in the official docs): a minimal `Settings` body with only `redacti
 }
 ```
 
-Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. The `updateMask` keeps only `redaction_config` of the source's mask (see above), is written in lowerCamelCase (`redactionConfig`, see Notes), and the body is read from `settings-request.json`; the host and location are the same `INSIGHTS_HOST` and `LOCATION` pair as the bulk-ingest command above. Before the bulk ingest, confirm the settings with a `GET` to the same URL without `?updateMask=...`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. The `updateMask` keeps only `redaction_config` of the source's mask (see above), is written in lowerCamelCase (`redactionConfig`, see Notes), and the body is read from `settings-request.json`; `LOCATION` and the host allowlist are the same as in the bulk-ingest command above. Before the bulk ingest, confirm the settings with a `GET` to the same URL without `?updateMask=...`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
+LOCATION=us-central1
+case "$LOCATION" in
+  us-central1) INSIGHTS_HOST=contactcenterinsights.googleapis.com ;;
+  us-east1|us-west1|northamerica-northeast1|us|europe-west1|europe-west2|europe-west3|europe-west4|europe-west6|eu|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|asia-southeast2|australia-southeast1)
+    INSIGHTS_HOST="${LOCATION}-contactcenterinsights.googleapis.com" ;;
+  *) INSIGHTS_HOST=""; echo "unsupported LOCATION: ${LOCATION}" >&2 ;;
+esac
+[ -n "$INSIGHTS_HOST" ] &&
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X PATCH \
     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
     -H "Content-Type: application/json; charset=utf-8" \
     -d @settings-request.json \
-    "https://INSIGHTS_HOST/v1/projects/PROJECT_ID/locations/LOCATION/settings?updateMask=redactionConfig" )
+    "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/settings?updateMask=redactionConfig" )
 ```
 
 To change the speech default as a separate step, save the body below as `speech-settings-request.json` and run the command above with `-d @speech-settings-request.json` and `?updateMask=speechConfig`.
@@ -157,6 +173,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/ingest-conversations-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Adapted from the official docs: the bulk-ingest and settings commands choose the host with a `case` allowlist of the resource locations on the regionalization page (the global `contactcenterinsights.googleapis.com` for `us-central1`, `LOCATION-contactcenterinsights.googleapis.com` for the 16 regional locations), so the token is sent only to a listed Google API host; the source uses the fixed global host.
 - Adapted from the official docs: the page adds `gcloud storage ls --recursive gs://BUCKET_NAME` (gcloud 593.0.0) before the bulk import, because the table says "All files in a bucket" and the official docs do not say that a prefix limits the import.
 - Adapted from the official docs: the source metadata example lacks the commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"`; they were added so the block is valid JSON.
 - Prerequisites: enable the Cloud Storage, Speech-to-Text, Sensitive Data Protection and CX Insights APIs; save dual-channel audio and transcript files in a Cloud Storage bucket with the standard storage class, in a location nearest to you; give the Speech-to-Text and CX Insights service agents access to the bucket objects. Metadata files must be in their own bucket with names matching the conversation file (`gs://transcript-bucket-name/conversation.mp3` and `gs://metadata-bucket-name/conversation.json`).
