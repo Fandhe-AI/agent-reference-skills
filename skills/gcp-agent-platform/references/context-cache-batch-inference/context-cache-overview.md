@@ -47,9 +47,11 @@ A request then references the cache by its resource name (`cached_content` in th
 
 ### Limits
 
+Adapted (not in the official docs): the 6,144-token entry is reworded (Notes).
+
 | Context caching limits ||
 |---|---|
-| Minimum cache token count for implicit and explicit caching | - **Gemini 3 (with exceptions) and Gemini 4 models:** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only):** 6,144 tokens (Adapted: 6,144 tokens is these models' minimum for implicit caching; their explicit-caching support is not settled, because the source also lists them as explicit-caching models; see Notes) - **Gemini 2 family models:** 2,048 tokens |
+| Minimum cache token count for implicit and explicit caching | - **Gemini 3 (with exceptions) and Gemini 4 models:** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash:** 6,144 tokens: minimum for implicit caching; explicit-caching support not settled (check each model's page) - **Gemini 2 family models:** 2,048 tokens |
 | Maximum size of content you can cache using a blob or text | 10 MB |
 | Minimum time before a cache expires after it's created | 1 minute |
 | Maximum time before a cache expires after it's created | There isn't a maximum cache duration |
@@ -76,7 +78,7 @@ A request then references the cache by its resource name (`cached_content` in th
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The source says "Gemini Enterprise API" for the Agent Platform API (formerly the Vertex AI API).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's list of models with explicit caching is "Gemini Robotics ER 2 (preview), Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash", while its limits table says "Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only)" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview). Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.1 Pro (preview) and Gemini 3 Flash (preview) are left out of the list above because their explicit-caching support is unconfirmed (the limits table marks them implicit caching only); check the current model page (for example https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash) before you use `cachedContents.create` with them.
+- Adapted from the official docs: the source's list of models with explicit caching is "Gemini Robotics ER 2 (preview), Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash", while its limits table says "Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only)" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview). Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.1 Pro (preview) and Gemini 3 Flash (preview) are left out of the list above because their explicit-caching support is unconfirmed (the limits table marks them implicit caching only); check the current model page (for example https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash) before you use `cachedContents.create` with them. The limits table's entry for them, "**Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only):** 6,144 tokens", is reworded for the same reason.
 
 ## Related
 
