@@ -12,9 +12,15 @@ Google Cloud ML Diagnostics is an end-to-end managed platform for optimizing, mo
 
 Model metrics and performance metrics time-series charts use an Observability Analytics query against the project's `_Default` log bucket. Enable it once per project (the upgrade is non-destructive, doesn't incur additional cost, and can't be disabled):
 
+Adapted (not in the official docs): the bucket's location is read first instead of assuming `global` (Notes).
+
 ```bash
-gcloud logging buckets update _Default --location=global \
-  --enable-analytics --project=PROJECT_ID
+LOC=$(gcloud logging buckets list --project=PROJECT_ID \
+  --filter='name~"/buckets/_Default$"' --format='value(name.segment(3))') &&
+[ -n "$LOC" ] &&
+gcloud logging buckets update _Default --location="$LOC" \
+  --enable-analytics --project=PROJECT_ID ||
+{ echo "_Default log bucket not found or update failed" >&2; false; }
 ```
 
 ## Options / Props
@@ -73,6 +79,7 @@ gcloud logging buckets update _Default --location=global \
 - Getting-started guides: Monitor workloads, Get started with SDK, Get started with CLI (https://docs.cloud.google.com/tpu/docs/ml-diagnostics/workload-monitoring, https://docs.cloud.google.com/tpu/docs/ml-diagnostics/sdk, https://docs.cloud.google.com/tpu/docs/ml-diagnostics/cli).
 - Source: https://docs.cloud.google.com/tpu/docs/ml-diagnostics/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project. Grant `roles/storage.objectUser` on the bucket specified in `machinelearning_run` instead (its lowest-level grant resource is a managed folder; https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14).
+- Adapted from the official docs: the source passes `--location=global`; a `_Default` bucket can be in another location (`logging settings update --storage-location`: "Update the storage location for `_Default` bucket and `_Required` bucket."), so the example reads it from the bucket name (`projects/PROJECT_ID/locations/LOCATION/buckets/_Default`; `segment()`: "Returns the index-th URI path segment.", gcloud 593.0.0 `topic projections`).
 
 ## Related
 
