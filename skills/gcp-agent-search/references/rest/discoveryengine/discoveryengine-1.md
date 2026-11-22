@@ -79,7 +79,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1alpha
 - `GET https://discoveryengine.googleapis.com/v1alpha/{+parent}/authorizations`
-- Lists all Authorizations under an Engine.
+- Lists all Authorizations in the location that `parent` names (`projects/{project}/locations/{location}`, from the path pattern). (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1alphaListAuthorizationsResponse`
 
@@ -1369,7 +1369,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Fully qualified name `projects/*/locations/global/dataStore/*/controls/*` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/controls/{controlsId}`. |
+| `name` | path | string | yes | Immutable. Fully qualified name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/controls/{controlsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. Indicates which fields in the provided Control to update. The following are NOT supported: \* Control.name \* Control.solution_type If not set or empty, all supported fields are updated. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.conversations.converse` parameters
@@ -1410,7 +1410,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/conversations/{conversationsId}`. |
+| `name` | path | string | yes | Immutable. Fully qualified name or. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/conversations/{conversationsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Indicates which fields in the provided Conversation to update. The following are NOT supported: \* Conversation.name If not set or empty, all supported fields are updated. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.create` parameters
@@ -1620,7 +1620,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Fully qualified name `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}/servingConfigs/{serving_config_id}` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/servingConfigs/{servingConfigsId}`. |
+| `name` | path | string | yes | Immutable. Fully qualified name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/servingConfigs/{servingConfigsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Indicates which fields in the provided ServingConfig to update. The following are NOT supported: \* ServingConfig.name If not set, all supported fields are updated. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.servingConfigs.recommend` parameters
@@ -1687,7 +1687,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/engines/{engine}/sessions/*` Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/sessions/{sessionsId}`. |
+| `name` | path | string | yes | Immutable. Fully qualified name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/sessions/{sessionsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Indicates which fields in the provided Session to update. The following are NOT supported: \* Session.name If not set or empty, all supported fields are updated. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.setIamPolicy` parameters
@@ -1706,13 +1706,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `siteSearchEngine` | path | string | yes | Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. |
+| `siteSearchEngine` | path | string | yes | Required. Full resource name of the SiteSearchEngine, such as. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.enableAdvancedSiteSearch` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `siteSearchEngine` | path | string | yes | Required. Full resource name of the SiteSearchEngine, such as `projects/{project}/locations/{location}/dataStores/{data_store_id}/siteSearchEngine`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. |
+| `siteSearchEngine` | path | string | yes | Required. Full resource name of the SiteSearchEngine, such as. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.fetchDomainVerificationStatus` parameters
 
@@ -1766,7 +1766,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Full resource name of Sitemap, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/sitemaps/{sitemap}`. If the caller does not have permission to access the Sitemap, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested Sitemap does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/sitemaps/{sitemapsId}`. |
+| `name` | path | string | yes | Required. Full resource name of Sitemap, such as If the caller does not have permission to access the Sitemap, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested Sitemap does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/sitemaps/{sitemapsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.sitemaps.fetch` parameters
 
@@ -1779,7 +1779,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource shared by all TargetSites being created. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. The parent field in the CreateBookRequest messages must either be empty or match this field. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. |
+| `parent` | path | string | yes | Required. The parent resource shared by all TargetSites being created. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine`. The `parent` field in the `CreateTargetSiteRequest` messages of `requests` must either be empty or match this field (corrected from the Discovery document, which names `CreateBookRequest`; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine`. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.create` parameters
 
@@ -1791,13 +1791,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. |
+| `name` | path | string | yes | Required. Full resource name of TargetSite, such as If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. Full resource name of TargetSite, such as `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}`. If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. |
+| `name` | path | string | yes | Required. Full resource name of TargetSite, such as If the caller does not have permission to access the TargetSite, regardless of whether or not it exists, a PERMISSION_DENIED error is returned. If the requested TargetSite does not exist, a NOT_FOUND error is returned. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.siteSearchEngine.targetSites.list` parameters
 
@@ -1827,19 +1827,19 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The fully qualified resource name of the target site. `projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/siteSearchEngine/targetSites/{target_site}` The `target_site_id` is system-generated. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. |
+| `name` | path | string | yes | Required in the URL: names the resource that this method acts on. The fully qualified resource name of the target site. The `target_site_id` is system-generated. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}/siteSearchEngine/targetSites/{targetSitesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.dataStores.suggestionDenyListEntries.import` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/\*/locations/\*/collections/\*/dataStores/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}`. |
+| `parent` | path | string | yes | Required. The data store whose suggestion denylist entries are all permanently deleted (corrected from the Discovery document, which says "for which to import denylist entries"; see Notes). Follows pattern projects/\*/locations/\*/collections/\*/dataStores/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}`. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.suggestionDenyListEntries.purge` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent data store resource name for which to import denylist entries. Follows pattern projects/\*/locations/\*/collections/\*/dataStores/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}`. |
+| `parent` | path | string | yes | Required. The data store whose suggestion denylist entries are all permanently deleted (corrected from the Discovery document, which says "for which to import denylist entries"; see Notes). Follows pattern projects/\*/locations/\*/collections/\*/dataStores/\*. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/dataStores/{dataStoresId}`. |
 
 ### `discoveryengine.projects.locations.collections.dataStores.trainCustomModel` parameters
 
@@ -1903,6 +1903,9 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `parent` in `discoveryengine.projects.locations.collections.dataStores.servingConfigs.list` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `discoveryengine.projects.locations.collections.dataStores.sessions.answers.get` gives the resource name format `projects/{project}/locations/{location}/collections/{collection}/engines/{engine_id}/sessions/{session_id}/answers/{answer_id}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/sessions/[^/]+/answers/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery document (`discoveryengine` v1, revision 20261106) also lists 1 endpoint of the form `https://discoveryengine.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://discoveryengine.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://discoveryengine.us.rep.googleapis.com/`) and keep the path.
+- Corrected from the Discovery document: the `parent` description of `siteSearchEngine.targetSites.batchCreate` says "The parent field in the CreateBookRequest messages must either be empty or match this field.", but the `requests` field of `BatchCreateTargetSitesRequest` is an array of `CreateTargetSiteRequest` (v1, v1beta and v1alpha), and no `CreateBookRequest` type exists in these Discovery documents.
+- Corrected from the Discovery document: the `parent` description of `suggestionDenyListEntries.purge` says "The parent data store resource name for which to import denylist entries.", but the method description is "Permanently deletes all SuggestionDenyListEntry for a DataStore.", so `parent` names the data store whose entries are deleted; the import wording is copied from `suggestionDenyListEntries.import`.
+- Corrected from the Discovery document: the `authorizations.list` description says "Lists all Authorizations under an Engine.", but its `parent` is "Format: `projects/{project}/locations/{location}`" with the path pattern `^projects/[^/]+/locations/[^/]+$` (v1alpha), which names a location, not an engine.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes `name` names a resource below the location (the form from the method's `flatPath` in the table), so the example value does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose `Format:` names the resource of another route of the API (for example a name without the `collections/` segment, or one under `engines/` where the method takes a route under `dataStores/`); the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Corrected from the Discovery document: the `userEvents.purge` description says "To test a filter, use the list command first.", but the `discoveryengine` Discovery documents (v1, v1beta, v1alpha) define no `userEvents.list` method (the `userEvents` methods are `collect`, `import`, `purge` and `write`), and the `force` field of `PurgeUserEventsRequest` is "currently not supported. Purge user event requests will permanently delete all purgeable events.", so a filter cannot be tested this way before the purge. Confirm the project, data store and time range in `filter`, and try the purge in a disposable project on a narrow time range first (see `references/user-events-autocomplete/manage-user-events.md`).
