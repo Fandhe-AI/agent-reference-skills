@@ -18,6 +18,8 @@ Services that support Agent Identity: Gemini Enterprise Agent Platform Runtime (
 
 Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
 
+Before you run it (not in the official docs): `--condition=None` adds an unconditional binding ("When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", gcloud 593.0.0 help). Run it as shown only if an unconditional grant of `roles/agentregistry.viewer` to this principal is approved. If the grant should be time-limited or otherwise conditioned, or the policy already has a conditional grant of this role for this principal, pass that condition with `--condition=[KEY=VALUE,...]` instead of `None` (help: "When using the --condition flag, include the following key-value pairs:" `expression`, "(Required) Condition expression that evaluates to True or False.", and `title`, "(Required) A short string describing the purpose of the expression.").
+
 Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`. Also added `--condition=None`, so that the command does not stop at a condition prompt when the policy already has conditional bindings (Notes).
 
 ```bash
@@ -26,8 +28,6 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
     --role="roles/agentregistry.viewer" \
     --condition=None
 ```
-
-If your organization requires an IAM condition on this binding, pass that condition instead of `None` (not in the official docs).
 
 ### Identifier formats
 

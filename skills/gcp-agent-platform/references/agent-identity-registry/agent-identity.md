@@ -93,10 +93,12 @@ print(f"Effective Identity: {remote_app.api_resource.spec.effective_identity}")
 
 ### Deploy with the Agents CLI
 
-Before you run it (not in the official docs for this page): per the Agents CLI deployment guide (https://google.github.io/agents-cli/guide/deployment/), run it in an agent project created with `agents-cli create` (install the CLI as in https://google.github.io/agents-cli/guide/getting-started/); the command "reads your deployment_target from agents-cli-manifest.yaml (under create_params)", so run it from that project's directory. "Without --project, the deploy reads the project from gcloud config and stops to ask you to confirm it." The guide's examples pass `--region` (for example `--region us-east1`) but do not say which region is used without it, so confirm the target project and region before running.
+Before you run it (not in the official docs for this page): per the Agents CLI deployment guide (https://google.github.io/agents-cli/guide/deployment/), run it in an agent project created with `agents-cli create` (install the CLI as in https://google.github.io/agents-cli/guide/getting-started/); the command "reads your deployment_target from agents-cli-manifest.yaml (under create_params)", so run it from that project's directory.
+
+Adapted (not in the official docs): `--project PROJECT_ID --region LOCATION` added, in the Agents CLI guide's syntax (Notes).
 
 ```bash
-agents-cli deploy --agent-identity
+agents-cli deploy --agent-identity --project PROJECT_ID --region LOCATION
 ```
 
 ### Principal identifier format
@@ -113,6 +115,8 @@ principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatfor
 
 Agent Registry has no registry-level IAM method: in gcloud 593.0.0 only `gcloud agent-registry skills` has `add-iam-policy-binding`, and in the `agentregistry.v1` Discovery document only `projects.locations.skills` and `projects.locations.aiApplications` have `setIamPolicy`. So this grant of `roles/agentregistry.viewer` stays on the project, and project-level grants apply to all resources in the project (not in the official docs).
 
+Before you run it (not in the official docs): `--condition=None` adds an unconditional binding ("When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", gcloud 593.0.0 help). Run it as shown only if an unconditional grant of `roles/agentregistry.viewer` to this principal is approved. If the grant should be time-limited or otherwise conditioned, or the policy already has a conditional grant of this role for this principal, pass that condition with `--condition=[KEY=VALUE,...]` instead of `None` (help: "When using the --condition flag, include the following key-value pairs:" `expression`, "(Required) Condition expression that evaluates to True or False.", and `title`, "(Required) A short string describing the purpose of the expression.").
+
 Adapted (not in the official docs): the source uses `PROJECT_NUMBER` both for the project that the binding is set on and inside the parent agent's principal; they are split into `GOVERNANCE_PROJECT_ID`, the ID of the governance project that the parent agent's search targets (with a management boundary, the management project), and `PARENT_PROJECT_NUMBER`, the number of the project where the parent agent is deployed. The principal keeps the source's format `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/...`. Also added `--condition=None`, so that the command does not stop at a condition prompt when the policy already has conditional bindings (Notes).
 
 ```bash
@@ -121,8 +125,6 @@ gcloud projects add-iam-policy-binding GOVERNANCE_PROJECT_ID \
     --role="roles/agentregistry.viewer" \
     --condition=None
 ```
-
-If your organization requires an IAM condition on this binding, pass that condition instead of `None` (not in the official docs).
 
 ### Grant a role to all agents in a project or an organization
 
@@ -167,13 +169,13 @@ deniedPermissions:
 
 ### Effective identity in the REST response
 
-Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity` is written `projects/PROJECT_NUMBER`, the form of the `principal://` members on this page.
+The `principal://` member that you grant roles to uses the format of the IAM steps above, for example the source's "Example agent identity" `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID`. The official docs do not say whether the `projects/` segment of the REST `effectiveIdentity` field holds the project ID or the project number (the response example below writes `PROJECT_ID`), so read the value from the actual response instead of constructing it (not in the official docs).
 
 ```text
 {
   ...
   spec: {
-    "effectiveIdentity": "agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID"
+    "effectiveIdentity": "agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID"
   }
   ...
 }
@@ -226,7 +228,6 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Corrected from the official docs: the requirement `"google-cloud-agentplatform[adk,runtimes]"` names an extra that does not exist. The 2.10.0 package metadata declares the extras `a2a`, `adk`, `ag2`, `agent-engines`, `all`, `bigquery`, `evaluation`, `langchain`, `live` and `llama-index` (pip warns about an unknown extra and ignores it); `client.runtimes` raises "The 'runtimes' module requires 'additional packages'. Please install them using pip install google-cloud-aiplatform[agent_engines]" (`agentplatform/_genai/client.py`), and the `adk` extra itself requires `google-cloud-agentplatform[agent_engines]`, so the page uses `[adk,agent-engines]`, the spelling the metadata declares (pip normalizes extra names (PEP 685; pip 25.0.1 applies `canonicalize_name` to requested extras in `pip/_internal/resolution/resolvelib/requirements.py`), so both spellings install the same packages, and the wheel's own `Requires-Dist` writes `google-cloud-agentplatform[agent_engines]`).
 - The Agent Identity API REST reference is in `gcp-foundation`.
 - Source inconsistency: the source's A2A delegation role list says "Let the parent agent send messages to the subagent: Agent Platform User (`roles/aiplatform.user`) on the target subagent's reasoning engine resource", while the same page's A2A steps say "do not grant project-wide permissions" and grant a custom role with only `aiplatform.reasoningEngines.query` and `aiplatform.reasoningEngines.get` on Agent B's resource, and the page's note says not to grant `roles/aiplatform.user` to agent identities because it "allows agents to modify or delete other agents in the project". The table above therefore lists the `agentInvoker` custom role for sending messages, and the source's `roles/aiplatform.user` row is only quoted here (not in the official docs): granting `roles/aiplatform.user` on the subagent's resource limits which resource it applies to, not which of its permissions the parent agent gets.
-- Corrected from the official docs: the `effectiveIdentity` example used `projects/PROJECT_ID`, while the same page builds agent principals as `principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/...` (the `add-iam-policy-binding` examples above).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: `requirements` was `["google-cloud-agentplatform[adk,agent-engines]"]` without versions; it now pins `google-cloud-agentplatform`, `google-adk` and `cloudpickle` to the local versions. The SDK accepts a list of strings (`requirements`: "an ordered list of strings corresponding to each line of the requirements file", `google-cloud-agentplatform` 2.10.0 `agentplatform/_genai/types/common.py`), and the deploy configuration page says "Pin your package versions for reproducible builds."
 - `reasoningEngines.getIamPolicy` is `POST` in the Discovery documents (`aiplatform.v1`: `httpMethod: POST`, path `v1/{+resource}:getIamPolicy`; `aiplatform.v1beta1`: `httpMethod: POST`, path `v1beta1/{+resource}:getIamPolicy`; query parameter `options.requestedPolicyVersion` in both), method `projects.locations.reasoningEngines.getIamPolicy` (https://aiplatform.googleapis.com/$discovery/rest?version=v1 and https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1).
@@ -240,7 +241,8 @@ Adapted (not in the official docs): `projects/PROJECT_ID` in `effectiveIdentity`
 - Token binding: the source says the CAA policy enforces mTLS binding "to ensure that the agent's credentials in the form of certificate-bound tokens can only be used from their intended, trusted runtime environment (for example, a Cloud Run container). This security baseline makes stolen credentials un-replayable, protecting against Credential Theft and Account Takeover (ATO)." The intro states the condition under which that holds instead.
 - `roles/browser`: the source's purpose for it is "Grant access to basic Google Cloud functionalities." The IAM roles page describes Browser (`roles/browser`) as "Read access to browse the hierarchy for a project, including the folder, organization, and allow policy. This role doesn't include permission to view resources in the project.", with `resourcemanager.folders.get`, `resourcemanager.folders.list`, `resourcemanager.organizations.get`, `resourcemanager.projects.get`, `resourcemanager.projects.getIamPolicy` and `resourcemanager.projects.list` (https://docs.cloud.google.com/iam/docs/roles-permissions/browser); the table uses that description.
 - Policy inheritance: "Resources inherit the allow policies of the parent resource." (https://docs.cloud.google.com/iam/docs/resource-hierarchy-access-control); inheritance goes from a parent to its children, so a project grant of `roles/browser` does not give access to the project's folder or organization (not in the official docs).
-- Adapted from the official docs: `--condition=None` is added to `gcloud projects add-iam-policy-binding`. The gcloud 593.0.0 help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", and gcloud (`googlecloudsdk/command_lib/iam/iam_util.py`) prompts "The policy contains bindings with conditions, so specifying a condition is required when adding a binding. Please specify a condition." or, when it cannot prompt, fails with "Adding a binding without specifying a condition to a policy containing conditions is prohibited in non-interactive mode. Run the command again with `--condition=None`". If your organization requires an IAM condition on this binding, pass that condition instead of `None`.
+- Adapted from the official docs: `--condition=None` is added to `gcloud projects add-iam-policy-binding`. The gcloud 593.0.0 help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added.", and gcloud (`googlecloudsdk/command_lib/iam/iam_util.py`) prompts "The policy contains bindings with conditions, so specifying a condition is required when adding a binding. Please specify a condition." or, when it cannot prompt, fails with "Adding a binding without specifying a condition to a policy containing conditions is prohibited in non-interactive mode. Run the command again with `--condition=None`". If your organization requires an IAM condition on this binding, pass that condition instead of `None`.- Adapted from the official docs: `agents-cli deploy --agent-identity` gets `--project PROJECT_ID --region LOCATION` so that the target is explicit. The Agents CLI deployment guide (https://google.github.io/agents-cli/guide/deployment/) shows both flags with a space, for Agent Runtime "Deploy with: agents-cli deploy --project my-gcp-project --region us-east1", and says "Without --project, the deploy reads the project from gcloud config and stops to ask you to confirm it."
+
 ## Related
 
 - [agent-identity-overview.md](./agent-identity-overview.md)
