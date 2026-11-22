@@ -26,6 +26,8 @@ curl -q --fail-with-body -X POST \
 
 ### Place a standard order (console steps)
 
+To only review the steps, stop at the estimate or confirmation screen, and submit only if the cost is approved: "you can't cancel the order in the middle of your term", and "term fees are not cancelable for the duration of the term and will apply regardless of actual usage or if the model is discontinued".
+
 1. Provisioned Throughput page, **New order**; enter an **Order name**, select the **Model** and **Region**.
 2. **Estimation tool**: select the model, enter the model-specific inputs, review the estimated GSUs and monthly prices, then **Use calculated**; optionally modify **Number of generative AI scale units (GSUs) per month**.
 3. Select the **Term**, optionally a **Start date and time**, and a **Renewal** option; **Continue**.

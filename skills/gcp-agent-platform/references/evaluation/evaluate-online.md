@@ -10,6 +10,8 @@ Online Monitors continuously assess the quality of deployed agents in production
 
 ### Enable telemetry for the Agent Development Kit
 
+Enable message-content capture only in an environment approved for recording that data, or remove sensitive fields before export: viewer restrictions alone don't keep credentials or personal data out of Trace, Logging or Cloud Storage (not in the official docs).
+
 Set these in the environment of the agent's process or its deployment (not in the official docs).
 
 Adapted (not in the official docs): each assignment is prefixed with `export`, so an agent started from this shell receives it (Notes).
