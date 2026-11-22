@@ -8,7 +8,7 @@ Agent identity on Agent Runtime gives each deployed agent a secure, per-agent id
 
 ## Signature / Usage
 
-The Python examples on this page use the `agentplatform` package from `google-cloud-agentplatform[agent-engines]`, and the ADK example also needs the `adk` extra (`google-cloud-agentplatform[adk,agent-engines]`), as setup.md in agent-runtime-develop describes.
+The Python examples on this page use the `agentplatform` module of the `google-cloud-agentplatform` package, which the official docs call "a lightweight, decoupled package (`google-cloud-agentplatform`) tailored for agent workloads" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime). The ADK example also needs the package's `adk` and `agent-engines` extras (the extras that google-cloud-agentplatform 2.10.0 declares; Notes). Not in the official docs: the official docs show no install command for this package, and the first `pip install` command in setup.md in agent-runtime-develop installs a different package, `google-cloud-aiplatform`, so install `google-cloud-agentplatform` itself.
 
 ### Create an Agent Runtime instance without deploying agent code
 
@@ -51,7 +51,7 @@ This example also sets `gcs_dir_name` to `GCS_DIR_NAME`, a folder name unique to
 
 Deploy from a supported Python minor version, and if you set `python_version` in `config`, it must match your local one (not in the official docs): runtime.md in agent-runtime-develop says "the agent object is pickled with your local Python, so run the deployment from a supported Python minor version".
 
-The deploy example also uses `PROJECT_ID` and `LOCATION` as already defined Python strings, as above (not in the official docs).
+The deploy example also uses `PROJECT_ID` and `LOCATION` as already defined Python strings, as above (not in the official docs). It reads the installed versions of `google-cloud-agentplatform`, `google-adk` and `cloudpickle` with `version(...)`, which raises `PackageNotFoundError` for a package that is not installed in your environment, so run it where `google-cloud-agentplatform` (not only `google-cloud-aiplatform`) is installed (not in the official docs).
 
 Adapted (not in the official docs): the staging bucket line was written as `f"gs://"BUCKET_NAME",` (a syntax error); it is now the string `"gs://BUCKET_NAME"`, where `BUCKET_NAME` is the name of your Cloud Storage bucket. The requirement `google-cloud-agentplatform[adk,runtimes]` is now `google-cloud-agentplatform[adk,agent-engines]`, because 2.10.0 has no `runtimes` extra and `client.runtimes` needs the `agent-engines` extra. Also, `requirements` pins `google-cloud-agentplatform`, `google-adk` and `cloudpickle` to the locally installed versions (`importlib.metadata.version`), because the agent object is pickled locally and restored in Agent Runtime. The pins assume that the local distribution is `google-cloud-agentplatform`, the one this `requirements` installs: google-cloud-aiplatform 2.10.0 also ships the `agentplatform` module (its `top_level.txt` lists `agentplatform`), and with only that installed, `version('google-cloud-agentplatform')` raises `PackageNotFoundError`. Also added `"gcs_dir_name": "GCS_DIR_NAME"`, which must be unique per deployment.
 
