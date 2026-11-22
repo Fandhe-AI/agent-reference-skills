@@ -26,14 +26,14 @@ Create a data file with the input parameters, using `gcsSource` to point to your
 
 Then POST to `userEvents:import` with the data file.
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The source's `-v` option is removed, because verbose output prints the request headers, including the `Authorization` header with the token, to standard error. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): the data file path is read at the `DATA_FILE` prompt with `IFS= read -r` (nothing is sent if the input ends first or the line is empty) and sent as `--data-binary "@${DATA_FILE}"` instead of the source's `--data @DATA_FILE.json`, so the path stays one argument and the file is sent unchanged. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The source's `-v` option is removed, because verbose output prints the request headers, including the `Authorization` header with the token, to standard error. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN DATA_FILE; printf '%s: ' DATA_FILE >&2 && IFS= read -r DATA_FILE && [ -n "${DATA_FILE}" ] && TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
     -H "Content-Type: application/json; charset=utf-8" \
     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-    --data @DATA_FILE.json \
+    --data-binary "@${DATA_FILE}" \
 "https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/global/userEvents:import" )
 ```
 
@@ -118,6 +118,7 @@ Not in the official docs: each `userEvents:import` request above returns a long-
 - Corrected from the official docs: the source's BigQuery import URL is `https://discoveryengine.googleapis.com/v1/projects/[PROJECT_NUMBER]/locations/global/userEvents:import`; the brackets would be read by curl as a URL glob, so the page uses `projects/PROJECT_NUMBER` as in its other import URLs.
 - Corrected from the official docs: the source's local JSON import sends `--data @[JSON_FILE]`; the example reads the path at a `JSON_FILE` prompt and sends `--data-binary "@${JSON_FILE}"`, so the path is quoted and the file is sent unchanged.
 - Corrected from the official docs: the source gives the `INPUT_FILE` format as `gs://<bucket>/<path-to-file>/`; a file URI has no trailing slash, so the row writes `gs://<bucket>/<path-to-file>`.
+- Adapted from the official docs: the import from a data file reads its path at a `DATA_FILE` prompt and sends `--data-binary "@${DATA_FILE}"` instead of the source's `--data @DATA_FILE.json`, as the local JSON import does.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/import-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the source's `-v` option is removed from the two `userEvents:import` requests, because curl's verbose output shows each request header line, so `> Authorization: Bearer ...` with the token is printed to standard error (checked with curl 8.7.1 against a local 127.0.0.1 server).

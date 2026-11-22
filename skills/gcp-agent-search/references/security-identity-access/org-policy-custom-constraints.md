@@ -27,8 +27,11 @@ description: DESCRIPTION
 
 Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own.
 
+Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"`, instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+
 ```bash
-gcloud org-policies set-custom-constraint CONSTRAINT_PATH
+( unset CONSTRAINT_PATH; printf '%s: ' CONSTRAINT_PATH >&2 && IFS= read -r CONSTRAINT_PATH && [ -n "${CONSTRAINT_PATH}" ] &&
+gcloud org-policies set-custom-constraint "${CONSTRAINT_PATH}" )
 ```
 
 ```bash
@@ -46,14 +49,20 @@ dryRunSpec:
   - enforce: true
 ```
 
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"`, instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+
 ```bash
-gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
+( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=dryRunSpec )
 ```
 
 After verifying the dry-run result, add the `spec` block (`spec:` with the same `rules: - enforce: true`) to the policy file and set the live policy (takes up to 15 minutes to take effect):
 
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"`, instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+
 ```bash
-gcloud org-policies set-policy POLICY_PATH --update-mask=spec
+( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=spec )
 ```
 
 ### Example: block creation of chat apps
@@ -124,6 +133,7 @@ spec:
 - Example constraints in the source are flattened into table cells; they are summarized in the table above instead of copied as YAML. The source also shows Console steps.
 - Corrected from the official docs: the source writes `resourceTypes` as a scalar in the constraint template and in the chat-app example; `GoogleCloudOrgpolicyV2CustomConstraint.resourceTypes` is `"type": "array"` with string items in the `orgpolicy` `v2` Discovery document, so both are lists here.
 - Corrected from the official docs: the source's dry-run policy file holds both `spec` (`enforce: true`) and `dryRunSpec` and is first sent with `--update-mask=dryRunSpec`; when the policy does not exist yet, `set-policy` creates it ("The policy will be created if it does not exist, or updated if it already exists.", gcloud CLI 593.0.0 help) and `policies.create` takes no `updateMask` (`orgpolicy` `v2` Discovery document), so the `spec` block would be enforced at once. The first file here holds only `dryRunSpec`, and `spec` is added before the live `set-policy`.
+- Adapted from the official docs: the `set-custom-constraint` and `set-policy` commands read the file path at a prompt and pass it quoted (`"${CONSTRAINT_PATH}"`, `"${POLICY_PATH}"`) instead of the source's bare `CONSTRAINT_PATH` / `POLICY_PATH`.
 - Source: https://orgpolicy.googleapis.com/$discovery/rest?version=v2 (revision 20260723; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

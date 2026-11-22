@@ -92,7 +92,7 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 
 ### Python client library
 
-Adapted (not in the official docs): the serving config ID is `default_search` instead of the source's `default_config`, because the official serving configs page says "For search apps, the default serving config's ID is `default_search`." and the REST examples above use it; if your app uses another serving config, use its actual ID. The sample ends with a commented call of `search_sample` with the four variables (the source only defines the function); uncomment it together with the variables.
+Adapted (not in the official docs): the serving config ID is `default_search` instead of the source's `default_config`, because the official serving configs page says "For search apps, the default serving config's ID is `default_search`." and the REST examples above use it; if your app uses another serving config, use its actual ID. The sample ends with a commented call of `search_sample` with the four variables (the source only defines the function); uncomment it together with the variables. The function collects the results it prints into a list and returns that list, instead of the source's returning the `SearchPager` after its loop has already iterated it (the return type is `list`, not `SearchPager`).
 
 ```python
 from google.api_core.client_options import ClientOptions
@@ -110,7 +110,7 @@ def search_sample(
     location: str,
     engine_id: str,
     search_query: str,
-) -> discoveryengine.services.search_service.pagers.SearchPager:
+) -> list:
     #  For more information, refer to:
     # https://cloud.google.com/generative-ai-app-builder/docs/locations#specify_a_multi-region_for_your_data_store
     client_options = (
@@ -172,10 +172,12 @@ def search_sample(
     page_result = client.search(request)
 
     # Handle the response
+    results = []
     for response in page_result:
         print(response)
+        results.append(response)
 
-    return page_result
+    return results
 
 
 # After uncommenting the variables above, run the search:
@@ -220,6 +222,7 @@ def search_sample(
 - Corrected from the official docs: the source's Python sample builds the serving config with `servingConfigs/default_config`, while its REST examples use `default_search` and the official serving configs page says "For search apps, the default serving config's ID is `default_search`."; the Python sample here uses `default_search`.
 - Corrected from the official docs: the source's structured-data `search` body sends `"pageSize": "PAGE_SIZE"` and `"offset": "OFFSET"`; left as they are, these placeholders would be sent as strings, so the example leaves both fields out (defaults: the page size under "Page size" in Notes, and `offset` "Default 0.").
 - Adapted from the official docs: the Python sample defines `search_sample(project_id, location, engine_id, search_query)` but never calls it; a commented call with the four commented-out variables is added at its end.
+- Adapted from the official docs: the source's Python sample prints each result by iterating the `SearchPager` and then returns that same pager; the sample here collects the printed results into a list and returns it.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/serving-configs (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the structured-data curl in the source ends with `"dataStoreSpecs": [{"DATA_STORE_SPEC"}],` (trailing comma and invalid element); see the Adapted line above.
 - The source also shows Console steps, website-data curl, the `searchLite` Python sample, and C#, Java, Node.js (identifiers replaced by documentation URLs in the twin, left out), PHP and Ruby samples.
