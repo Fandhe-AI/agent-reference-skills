@@ -45,30 +45,30 @@ gcloud beta ai endpoints create \
 
 ### Get the inference URI after deploying
 
-Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint has that exact display name (Notes).
+Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint has that exact display name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
 ```bash
-ENDPOINT_ID=$(gcloud ai endpoints list \
+ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
           --region=REGION \
           --project=PROJECT_ID \
           --filter='displayName="ENDPOINT_DISPLAY_NAME"' \
           --format="value(name.basename(),displayName)" |
   awk -F '\t' -v n="ENDPOINT_DISPLAY_NAME" '$2 == n {print $1}') &&
 [ -n "$ENDPOINT_ID" ] && [ "$(printf '%s\n' "$ENDPOINT_ID" | wc -l)" -eq 1 ] ||
-{ echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; }
+{ echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; false; }
 ```
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `"${ENDPOINT_ID}"`, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `"${ENDPOINT_ID}"`, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID`, or is cleared with a non-zero status (Notes).
 
 ```bash
-PREDICT_URI=$(gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
+PREDICT_URI=$(set -o pipefail; gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
   --region=REGION \
   --project=PROJECT_ID \
   --format=json |
   jq -r --arg id "DEPLOYED_MODEL_ID" \
     '.deployedModels[]? | select(.id == $id) | .privateEndpoints.predictHttpUri // empty') &&
 [ -n "$PREDICT_URI" ] && echo "$PREDICT_URI" ||
-{ echo "no predictHttpUri for DEPLOYED_MODEL_ID" >&2; PREDICT_URI=; }
+{ echo "no predictHttpUri for DEPLOYED_MODEL_ID" >&2; PREDICT_URI=; false; }
 ```
 
 ### Send an inference

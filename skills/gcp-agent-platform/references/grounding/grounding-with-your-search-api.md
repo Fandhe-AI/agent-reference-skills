@@ -124,7 +124,7 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 The command builds this body with `jq` and pipes it to `curl`; `EXTERNAL_API_KEY` must be exported in your shell:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the prompt from a here-document, the key from `env.EXTERNAL_API_KEY`, not an argument; the subshell then unsets `EXTERNAL_API_KEY`, so `gcloud` and `curl` do not inherit it) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the prompt from `prompt.txt`, the key from `env.EXTERNAL_API_KEY`, not an argument; the subshell then unsets `EXTERNAL_API_KEY`, so `gcloud` and `curl` do not inherit it) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -136,12 +136,8 @@ case "${LOCATION}" in
 esac
 [ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 [ -n "${EXTERNAL_API_KEY:-}" ] || { echo "EXTERNAL_API_KEY is not set" >&2; exit 1; }
-IFS= read -r -d '' PROMPT <<'END_OF_PROMPT' || true
-PROMPT
-END_OF_PROMPT
-PROMPT=${PROMPT%?}
-BODY=$(jq -n --arg prompt "$PROMPT" --arg endpoint "EXTERNAL_API_ENDPOINT" '{
-  contents: [{role: "user", parts: [{text: $prompt}]}],
+BODY=$(jq -n --rawfile prompt prompt.txt --arg endpoint "EXTERNAL_API_ENDPOINT" '{
+  contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
   tools: [{retrieval: {externalApi: {api_spec: "SIMPLE_SEARCH", endpoint: $endpoint,
     apiAuth: {apiKeyConfig: {apiKeyString: (env.EXTERNAL_API_KEY // error("EXTERNAL_API_KEY is not exported"))}}}}}]}') || exit 1
 unset EXTERNAL_API_KEY
@@ -155,7 +151,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body without `Content-Length` (`411`) or over `MAX_BODY_BYTES` (`413`) is refused before parsing, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
 
 ```python
 import functions_framework
@@ -164,6 +160,8 @@ from flask import jsonify
 
 # Set to your search backend's documented maximum query length.
 MAX_QUERY_CHARS = 1000
+# Placeholder: the largest request body you expect.
+MAX_BODY_BYTES = 16384
 
 @functions_framework.http
 def custom_search_wrapper(request):
@@ -172,6 +170,11 @@ def custom_search_wrapper(request):
     """
     if request.method != 'POST':
         return 'Only POST requests are accepted', 405
+
+    if request.content_length is None:
+        return 'Content-Length is required', 411
+    if request.content_length > MAX_BODY_BYTES:
+        return 'Request body too large', 413
 
     request_json = request.get_json(silent=True)
 
@@ -367,7 +370,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0. The deploy and invoker commands get `--project=YOUR_PROJECT_ID`, which the source sets only on the API Gateway commands.
 - Adapted from the official docs: in gcloud 593.0.0 `services api-keys create` prints the finished operation, including the response's `keyString`, to stderr ("Operation [...] complete. Result: ...") and returns it for display on stdout, and gcloud also writes console output to its log files; `--format` does not affect the stderr line. The example sets `--key-id` (`[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, unique in the project) so the key name is known, uses `--no-user-output-enabled` (errors still print), reads the key with `get-key-string --format='value(keyString)'` into `EXTERNAL_API_KEY`, and sets `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true` (`core/disable_file_logging`: "If True, gcloud will not store logs to a file") on both commands. The commands run as the condition of `if`, so a failure prints a message and the statement returns non-zero (`false`) without `exit`, which would close an interactive shell.
 - Adapted from the official docs: the source says "After deployment, the hostname (gateway URL) has the following format: `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`"; the API Gateway `Gateway.defaultHostname` is "The default API Gateway host name of the form `{gateway_id}-{hash}.{region_code}.gateway.dev`" (`apigateway` v1), so `nw` is one region code. The example reads it with `gcloud api-gateway gateways describe --format='value(defaultHostname)'` (gcloud 593.0.0).
-- Adapted from the official docs: the source REST body has `"text": "PROMPT"` in `request.json`; the example reads the prompt from a quoted here-document (`IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'`, nothing in it is expanded; replace the line between the markers; `${PROMPT%?}` drops the final newline; `read -d ''` returns 1 at the end of the here-document, so `|| true` keeps `set -e` scripts going) and builds the body with `jq -n --arg`, so an apostrophe, a double quote or a newline in the prompt cannot end the shell quoting or break the JSON.
+- Adapted from the official docs: the source REST body has `"text": "PROMPT"` in `request.json`; the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so the prompt is neither shell code nor a process argument, and quotes or newlines in it cannot break the JSON.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system, returning excerpts of the retrieved documents, each with that document's URI. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
 - Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (the commands above do this with gcloud: the API Gateway API key page says to run `gcloud services enable MANAGED_SERVICE_NAME`, the name being "listed with the `gcloud api-gateway apis describe` command", and `--api-target=service=SERVICE` restricts the key) (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
@@ -378,7 +381,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
-- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` is a placeholder, not a documented limit. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
+- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` and `MAX_BODY_BYTES` (`16384`) are placeholders, not documented limits; the size is checked with `request.content_length` (Werkzeug 3.1.3: `int | None`) before `get_json()` reads the body. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`, and stops with an error if the variable is set but not exported), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. Use a key made only for this gateway, limit who can read the gateway's and the backend's logs, and replace the key if it appears in them.
 - Adapted from the official docs: step 0 enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable "$MANAGED_SERVICE"` enables the managed service of this API.

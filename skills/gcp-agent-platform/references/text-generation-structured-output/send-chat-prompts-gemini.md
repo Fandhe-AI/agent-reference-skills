@@ -61,7 +61,7 @@ for chunk in chat_session.send_message_stream("Why is the sky blue?"):
 
 Request body (the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders are replaced before sending):
 
-Adapted (not in the official docs): each `parts` is an array (Notes).
+Adapted (not in the official docs): each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
 
 ```bash
 cat > request.json << 'EOF'
