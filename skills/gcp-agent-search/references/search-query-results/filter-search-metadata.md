@@ -21,15 +21,17 @@ Metadata for four PDF files, stored as a JSON Lines file in a Cloud Storage buck
 
 ### Filter expression syntax
 
-The source summarizes the syntax in Extended Backus-Naur form. Source inconsistency: as written, the grammar attaches `expression` only to the `OR` side (`{ " AND " | "OR", expression }`), and the negation prefix `[ "-" | "NOT " ],` is followed by alternatives without grouping, so it does not derive the page's own `category: ANY("persona_A") AND score: IN(*, 100.0e)` example; treat it as informal and rely on the examples.
+The source summarizes the syntax in Extended Backus-Naur form.
+
+Adapted (not in the official docs): only the grouping of the source's grammar is changed, so that it parses: in `filter`, both operators take a following `expression` (`{ ( " AND " | "OR" ), expression }`), and in `expression` the alternatives after the negation prefix are one parenthesized group that opens after `[ "-" | "NOT " ],` and closes at the source's existing `)` before the last `;` (the first alternative no longer starts with `|`). Every terminal and rule name is the source's; see Notes for the original.
 
 ```text
   # A single expression or multiple expressions that are joined by "AND" or "OR".
-  filter = expression, { " AND " | "OR", expression };
+  filter = expression, { ( " AND " | "OR" ), expression };
   # Expressions can be prefixed with "-" or "NOT" to express a negation.
-  expression = [ "-" | "NOT " ],
+  expression = [ "-" | "NOT " ], (
     # A parenthetical expression.
-    | "(", expression, ")"
+    "(", expression, ")"
     # A simple expression applying to a text field.
     # Function "ANY" returns true if the field exactly matches any of the literals.
     | text_field, ":", "ANY", "(", literal, { ",", literal }, ")"
@@ -148,7 +150,7 @@ Query for "claims" restricted to `category` value `persona_A` (a fragment of the
 - Corrected from the official docs: the source writes free-text placeholders inside the single-quoted `curl -d '{...}'` body (`"filter": "FILTER"`). Replacing them with text that contains an apostrophe ends the shell quoting, and text with `"` or `\` makes the JSON invalid, so the body is built with `jq -Rn` from the values, which the `printf` builtin writes to its standard input (not its arguments), and sent with `--data @-` (`man jq` 1.7.1: `--raw-input / -R` "each line of text is passed to the filter as a string"; `inputs` "Outputs all remaining inputs, one by one.").
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
-- Source inconsistency: the EBNF block is kept as the source writes it, but it does not parse as written (only the `OR` side takes an `expression`, and the alternatives after the negation prefix are not grouped), so it does not derive the source's `AND` example; the examples are the reliable reference.
+- Corrected from the official docs: the source's grammar reads `filter = expression, { " AND " | "OR", expression };` (only the `OR` side takes an `expression`) and `expression = [ "-" | "NOT " ],` followed by `| "(", expression, ")"` and the other alternatives without an opening parenthesis for the `);` that ends them; the grammar above only regroups these so that it derives the source's `category: ANY("persona_A") AND score: IN(*, 100.0e)` example.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/filter-search-metadata (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results (retrieved 2026-11-21; CC BY 4.0; the `FILTER` default quoted above)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).

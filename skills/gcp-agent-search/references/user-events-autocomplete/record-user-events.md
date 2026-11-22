@@ -10,7 +10,7 @@ Record user events in real time with a JavaScript pixel (browser, authenticated 
 
 ### JavaScript pixel (`userEvents.collect`)
 
-Create an API key for calls to `userEvents.collect`, then add a tag like this one.
+Create an API key for calls to `userEvents.collect`, then add a tag like this one. This example is for an app with a single data store: it sets `_gre.dataStoreId` and sends only `documents[].id`. For an app with multiple data stores, use the location-level `userEvents.write` request below, which sends `documents[].name`.
 
 Adapted (not in the official docs): `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string).
 
