@@ -54,7 +54,7 @@ def create_analysis(conversation_name: str) -> contact_center_insights_v1.Analys
 
 ### Configure an analysis (annotatorSelector body)
 
-Include the annotators to run in `annotatorSelector` and set them to `true`; annotators not included default to `false`. If you specify no annotators, all annotators run.
+Include the annotators to run in `annotatorSelector` and set them to `true`; annotators not included default to `false`. If you specify no annotators, all annotators run. Not in the official docs: to run the default analysis, omit `annotatorSelector` (the `contactcenterinsights.v1` Discovery document: "If not specified, all annotators will be run."); if you send one, only the annotators set to `true` in it run, so summarization stays off unless you set `run_summarization_annotator` to `true` (as on [summarization.md](./summarization.md)).
 
 Adapted (not in the official docs): added the missing comma after `"run_issue_model_annotator": {true/false}`; the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
 
