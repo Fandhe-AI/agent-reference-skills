@@ -22,6 +22,7 @@ Customer Experience Insights (CX Insights) detects and visualizes patterns in co
 4. In **Customer Experience Insights Project ID**, enter your CCAI Platform project ID (the source's wording). Use lowercase letters. These steps assume CCAI Platform and CX Insights use the same project, where you enabled CX Insights and created the service account, so that one project ID applies. The official docs do not cover CX Insights in a different project from CCAI Platform; before enabling such a setup, confirm with Google (for example your account team or Support) that it is supported and which project ID this field expects (see Notes).
 5. In **Region**, select the region.
 6. To send call recordings, turn on **Send call recordings**. To send chat transcripts, turn on **Send chat transcripts**.
+   Not in the official docs: before you turn either on, confirm what is sent (call recordings, chat transcripts and the session metadata described below), where it is stored (the Cloud Storage bucket and CX Insights), who can view it (IAM on the bucket and on CX Insights) and how long it is kept; the source states no retention period for this data. If any of these does not meet your data policy, do not turn it on.
 7. For **Server Setup**, select **New Google Cloud Storage**.
 8. In **GCS Bucket Name**, enter a name for your Cloud Storage bucket.
 9. In **Service Account Key**, enter the service account key you created.
