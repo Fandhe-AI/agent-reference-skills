@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の検索・アンサー生成・社内エージェント基盤スキル。Agent Search（旧 Vertex AI Search。API は引き続き Discovery Engine、`discoveryengine.googleapis.com`）と Gemini Enterprise（旧 Agentspace）を扱う。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest` / `rest-schemas` / `iam` / `search-query-results` / `user-events-autocomplete` / `ranking-serving-controls` / `security-identity-access`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest` / `rest-schemas` / `iam` / `search-query-results`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Agent Search: app（engine）・data store・取り込み（website / 非構造化 / 構造化 / FHIR）・スキーマ・parse と chunk・ドメイン検証・search / `searchLite`・filter・boost・`streamAnswer`・check grounding・`summarySpec`・snippets・ranking API・custom ranking・serving controls・user events・autocomplete・CMEK・データソースのアクセス制御・VPC Service Controls・Organization Policy
 - Gemini Enterprise: エディションとライセンス・app 作成・Assistant 設定・コネクタと data store（Cloud Storage・BigQuery・Knowledge Catalog・custom MCP server）・ADK / A2A agent の登録と共有・`streamAssist` による agent 呼び出し（登録した ADK / A2A agent は非対応）・Agent Registry からの取り込み・app 単位の IAM policy・identity provider（Workforce Identity Federation）
@@ -34,6 +34,15 @@ skills/gcp-agent-search/
     answers-summaries/                   # 7 ページ: streamAnswer・grounding・summary・snippets・モデル
       README.md
       <page>.md
+    user-events-autocomplete/            # 5 ページ: user events・autocomplete
+      README.md
+      <page>.md
+    ranking-serving-controls/            # 5 ページ: ranking・serving controls・relevance filter
+      README.md
+      <page>.md
+    security-identity-access/            # 8 ページ: CMEK・ACL・VPC-SC・identity・Organization Policy
+      README.md
+      <page>.md
     gemini-enterprise-overview-apps/     # 7 ページ: クイックスタート・エディション・app・ライセンス・agents 概要
       README.md
       <page>.md
@@ -52,11 +61,11 @@ skills/gcp-agent-search/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（各カテゴリ（サブディレクトリ）に README.md がある。ガイド直下に README.md は無い）。Agent Search（検索 app）は `agent-search-overview-setup` から、Gemini Enterprise（社内アシスタント・agent）は、agent の登録・共有・呼び出しなら `gemini-enterprise-agents-admin`、app の作成・設定・アシスタントの機能なら `gemini-enterprise-overview-apps` から入る
-2. gcloud コマンド → 製品専用のコマンドグループとカテゴリは無い（手順は REST・クライアントライブラリ・コンソール）。認証・セットアップ用の共通コマンドの例は次のページにある: ADC・サービスアカウント・IAM（`gcloud auth application-default login`・`gcloud iam service-accounts`・`gcloud projects add-iam-policy-binding`）は `references/agent-search-overview-setup/authentication.md`、`gcloud init` は `references/agent-search-overview-setup/before-you-begin.md`、`gcloud org-policies` は `references/security-identity-access/org-policy-custom-constraints.md`（後続 PR で投入）、`gcloud access-context-manager` は `references/security-identity-access/use-vpc-service-controls.md`（後続 PR で投入）、A2A agent の `gcloud run services add-iam-policy-binding` は `references/gemini-enterprise-agents-admin/register-and-manage-an-a2a-agent.md`。REST を `curl` で呼ぶときの bearer token は `gcloud auth print-access-token` で得て `TOKEN` 経由のヘッダーファイルで渡し、`set +x; set +a; unset TOKEN;` で始まるサブシェルの中で `curl -q`（第 1 引数で `.curlrc` を読まない）として実行する。gcloud 全般は `gcp-cli`
-3. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results`（後続 PR で投入） と `ranking-serving-controls`（後続 PR で投入）、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
+2. gcloud コマンド → 製品専用のコマンドグループとカテゴリは無い（手順は REST・クライアントライブラリ・コンソール）。認証・セットアップ用の共通コマンドの例は次のページにある: ADC・サービスアカウント・IAM（`gcloud auth application-default login`・`gcloud iam service-accounts`・`gcloud projects add-iam-policy-binding`）は `references/agent-search-overview-setup/authentication.md`、`gcloud init` は `references/agent-search-overview-setup/before-you-begin.md`、`gcloud org-policies` は `references/security-identity-access/org-policy-custom-constraints.md`、`gcloud access-context-manager` は `references/security-identity-access/use-vpc-service-controls.md`、A2A agent の `gcloud run services add-iam-policy-binding` は `references/gemini-enterprise-agents-admin/register-and-manage-an-a2a-agent.md`。REST を `curl` で呼ぶときの bearer token は `gcloud auth print-access-token` で得て `TOKEN` 経由のヘッダーファイルで渡し、`set +x; set +a; unset TOKEN;` で始まるサブシェルの中で `curl -q`（第 1 引数で `.curlrc` を読まない）として実行する。gcloud 全般は `gcp-cli`
+3. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results`（後続 PR で投入） と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
 4. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
 
-未投入カテゴリ（`rest` / `rest-schemas` / `iam` / `search-query-results` / `user-events-autocomplete` / `ranking-serving-controls` / `security-identity-access`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。gcloud コマンド・REST・IAM ロールは公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference 、https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（`rest` / `rest-schemas` / `iam` / `search-query-results`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。gcloud コマンド・REST・IAM ロールは公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference 、https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -69,18 +78,24 @@ skills/gcp-agent-search/
 | スキーマの指定・ドキュメントの parse と chunk（RAG 向け）・advanced website indexing・ドメイン検証 | data-stores-ingestion | [references/data-stores-ingestion/README.md](references/data-stores-ingestion/README.md) |
 | `streamAnswer` による生成回答・check grounding・検索の要約（`summarySpec`）・snippets・extractive content | answers-summaries | [references/answers-summaries/README.md](references/answers-summaries/README.md) |
 | agentic retrieval のストリーミング・回答生成モデルのバージョン・safety settings と fallback | answers-summaries | [references/answers-summaries/README.md](references/answers-summaries/README.md) |
+| user events の種類と必須項目・記録（JavaScript pixel・`userEvents.write`）・過去分の import・purge | user-events-autocomplete | [references/user-events-autocomplete/README.md](references/user-events-autocomplete/README.md) |
+| autocomplete（`completeQuery`）の設定・denylist・言語 boost | user-events-autocomplete | [references/user-events-autocomplete/README.md](references/user-events-autocomplete/README.md) |
+| retrieval と ranking の仕組み・Ranking API（`rankingConfigs.rank`）・custom ranking | ranking-serving-controls | [references/ranking-serving-controls/README.md](references/ranking-serving-controls/README.md) |
+| serving controls（boost・filter・synonyms・redirect・promote）・relevance filter（`relevanceFilterSpec`） | ranking-serving-controls | [references/ranking-serving-controls/README.md](references/ranking-serving-controls/README.md) |
+| CMEK・データソースの ACL・VPC Service Controls・Organization Policy の custom constraints | security-identity-access | [references/security-identity-access/README.md](references/security-identity-access/README.md) |
+| コンプライアンス・データ ガバナンス・Gemini Enterprise のセキュリティ概要・identity provider の設定 | security-identity-access | [references/security-identity-access/README.md](references/security-identity-access/README.md) |
 | Gemini Enterprise のクイックスタート・エディション・app 作成・app と data store の関係・blended search（複数 data store を接続した app の検索と制限）・ライセンスの配布と割り当て | gemini-enterprise-overview-apps | [references/gemini-enterprise-overview-apps/README.md](references/gemini-enterprise-overview-apps/README.md) |
 | agent の種類・Agent Gallery・Assistant の設定とチャット | gemini-enterprise-overview-apps | [references/gemini-enterprise-overview-apps/README.md](references/gemini-enterprise-overview-apps/README.md) |
 | コネクタと data store の概念・同期の種類とスケジュール・Cloud Storage / BigQuery / Knowledge Catalog の接続・custom MCP server | gemini-enterprise-connectors-data-stores | [references/gemini-enterprise-connectors-data-stores/README.md](references/gemini-enterprise-connectors-data-stores/README.md) |
 | ADK agent・A2A agent の登録と管理・Agent Registry からの取り込み・agent の共有と所有権の移転 | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 | `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent は非対応）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam` / `search-query-results` / `user-events-autocomplete` / `ranking-serving-controls` / `security-identity-access`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam` / `search-query-results`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
 - `google-gemini-api` — Gemini Developer API（aistudio.google.com、Google AI Studio の API キー）と Gen AI SDK。本スキルは Google Cloud 上の Agent Search / Gemini Enterprise
-- `gcp-agent-platform`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Agent Platform（旧 Vertex AI）。Gemini モデルの呼び出し・RAG Engine・Vector Search（Agent Retrieval）・Agent Runtime（旧 Agent Engine）での ADK agent の開発とデプロイ・Agent Registry / Agent Gateway・Agent Identity。本スキルは登録済み agent を Gemini Enterprise の app から使う側
+- `gcp-agent-platform` — Agent Platform（旧 Vertex AI）。Gemini モデルの呼び出し・RAG Engine・Vector Search（Agent Retrieval）・Agent Runtime（旧 Agent Engine）での ADK agent の開発とデプロイ・Agent Registry / Agent Gateway・Agent Identity。本スキルは登録済み agent を Gemini Enterprise の app から使う側
 - `gcp-gemini-enterprise-cx` — Gemini Enterprise for Customer Experience（CX Agent Studio）・Customer Experience Insights・CCAI Platform。名称が似ているが別製品で、本スキルの Gemini Enterprise はナレッジワーカー向けの社内アシスタント・検索
 - `gcp-integration` — Application Integration と Integration Connectors。Gemini Enterprise のコネクタとは別製品（名称が近い）
 - `gcp-knowledge-catalog` — Knowledge Catalog。本スキルは Gemini Enterprise からの federated query 接続のページのみ
