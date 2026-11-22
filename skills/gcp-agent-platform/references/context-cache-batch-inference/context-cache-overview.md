@@ -49,7 +49,7 @@ A request then references the cache by its resource name (`cached_content` in th
 
 | Context caching limits ||
 |---|---|
-| Minimum cache token count for implicit and explicit caching | - **Gemini 3 (with exceptions) and Gemini 4 models:** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only):** 6,144 tokens - **Gemini 2 family models:** 2,048 tokens |
+| Minimum cache token count for implicit and explicit caching | - **Gemini 3 (with exceptions) and Gemini 4 models:** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only):** 6,144 tokens (Adapted: implicit caching only per this table; explicit-caching support conflicts elsewhere in the source; check the model page, see Notes) - **Gemini 2 family models:** 2,048 tokens |
 | Maximum size of content you can cache using a blob or text | 10 MB |
 | Minimum time before a cache expires after it's created | 1 minute |
 | Maximum time before a cache expires after it's created | There isn't a maximum cache duration |

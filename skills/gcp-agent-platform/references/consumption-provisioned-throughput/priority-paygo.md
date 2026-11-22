@@ -12,7 +12,7 @@ Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use
 
 ### Use Provisioned Throughput first, spill over to Priority PayGo
 
-In this section, use the location and host that match your Provisioned Throughput order (a region, the `us` or `eu` multi-region, or `global`) (not in the official docs).
+This section needs a Provisioned Throughput order in `global`, `us` or `eu`, with the location and host of the examples matching it: "in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints" (Notes), so an order in a single region has no Priority PayGo to spill over to (not in the official docs).
 
 Python (Google Gen AI SDK; `pip install --upgrade google-genai`):
 
