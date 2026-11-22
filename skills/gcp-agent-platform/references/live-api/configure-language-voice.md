@@ -40,7 +40,7 @@ Guide voice tone and accent with system instructions (for example, "English with
 
 Configure the custom voice in the initial `setup` payload sent over the WebSocket connection. Replace `VOICE_SAMPLE` with a base64-encoded PCM audio string (10-20s sample) and `VOICE_MIME_TYPE` with the MIME type for PCM audio, for example `"audio/pcm;rate=24000"`.
 
-Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name (Notes).
+Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name, and a sample outside 10 to 20 seconds is rejected before its frames are read (Notes).
 
 ```python
 import base64
@@ -53,6 +53,8 @@ with wave.open("/path/to/your/audio_sample.wav", "rb") as w:
     if w.getsampwidth() != 2:
         raise ValueError("expected 16-bit PCM")
     sample_rate = w.getframerate()
+    if not 10 <= w.getnframes() / sample_rate <= 20:
+        raise ValueError("the sample must be 10 to 20 seconds long")
     pcm_b64 = base64.b64encode(w.readframes(w.getnframes())).decode("utf-8")
 
 # Setup generation config with custom voice
@@ -141,11 +143,11 @@ config = {
 ## Notes
 
 - Voices supported (`voice_name`, 30 options): The source table has no header row; the header is added for Markdown, and the voice list stays in the three cells of the source.
-- Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds."
+- Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds." The example checks the duration (frames / sample rate) before reading the frames (not in the official docs).
 - Custom voices (`replicated_voice_config` in `voice_config`, configured per session, nothing to upload or train in advance) are only available to select customers; request access through your Google Cloud account team. You are responsible for securing all consents and rights for processing face and/or voice samples, and must comply with the GenAI Prohibited Use Policy, the Google Cloud Acceptable Use Policy and Section 32 of the Service Specific Terms.
 - Recording tips: speak naturally (no "radio voice"), limit background noise, smile slightly. Recommended scripts: a phonetic standard script (best overall quality) and a storyteller script (emotion and dynamic range); see the source page for the texts. A custom voice can be paired with a prebuilt or custom avatar (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-live-avatars).
 - Corrected from the official docs: `"mime_type": "VOICE_MIME_TYPEaudio/pcm;rate=24000"` mixes the placeholder with an example value. Adapted from the official docs: the source reads the whole WAV file into `wav_b64` but sends the `VOICE_SAMPLE` placeholder; the example sends the base64 of the PCM frames only (without the WAV header, which `wave` separates), with `mime_type` `audio/pcm;rate=` and the file's sample rate.
-- When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The server sends a `BidiGenerateContentServerContent` message reporting the interruption, discards pending function calls and sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls.
+- When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The source says the server reports the interruption in a `BidiGenerateContentServerContent` message and then "sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls"; the Live API reference defines the canceled call IDs in `BidiGenerateContentToolCallCancellation` (the `toolCallCancellation` server message) and the interruption as `serverContent.interrupted`, so stop playback on `interrupted` and cancel tool calls on `toolCallCancellation` (not in the official docs for this page).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the VAD example sets both sensitivities to `"low"`. In google-genai 3.6.1, `StartSensitivity` and `EndSensitivity` have only `*_UNSPECIFIED`, `*_HIGH` and `*_LOW` values (`START_SENSITIVITY_LOW`, `END_SENSITIVITY_LOW`), and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid StartSensitivity".
 - Adapted from the official docs: the source's setup message sets `"model": "gemini-3.8-live"`; the Live API reference describes `BidiGenerateContentSetup.model` as "The fully qualified name of the publisher model. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*`", so the example uses that form.

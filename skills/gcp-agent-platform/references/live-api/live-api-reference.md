@@ -68,13 +68,12 @@ Adapted (not in the official docs): the top-level `inputTranscription` / `output
 }
 ```
 
+Adapted (not in the official docs): every frame, text or `Blob`, is parsed as a JSON server message (Notes).
+
 ```javascript
 ws.addEventListener("message", async (evt) => {
-  if (evt.data instanceof Blob) {
-    // Process the received data (audio, video, etc.)
-  } else {
-    // Process JSON response
-  }
+  const message = JSON.parse(evt.data instanceof Blob ? await evt.data.text() : evt.data);
+  // Process JSON response
 });
 ```
 
@@ -340,6 +339,7 @@ Use incremental updates to send text input, establish session context, or restor
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the session configuration shows `"systemInstruction": string`, but `BidiGenerateContentSetup.system_instruction` is a `Content` ("only text should be used in parts"), so the example shows `{ "parts": [ { "text": string } ] }`; the source shows the configuration without the `setup` field that a client message needs (it "must have *exactly one* of the fields"), so the example wraps it. The server messages table describes `BidiGenerateContentSetupComplete` as "A `BidiGenerateContentSetup` message from the client, sent when setup is complete", while its definition says "Sent in response to a `BidiGenerateContentSetup` message from the client."; the table follows the definition.
 - Corrected from the official docs: the server message list shows top-level `inputTranscription` and `outputTranscription`, but `BidiGenerateContentServerContent` defines `input_transcription` and `output_transcription` ("The transcription is independent of the model turn"), so transcriptions are read from `serverContent.inputTranscription` / `serverContent.outputTranscription`; the `BidiGenerateContentTranscription` row of the server messages table is kept as written.
+- Adapted from the official docs: the source's handler treats a `Blob` frame as media ("Process the received data (audio, video, etc.)"); server messages are JSON objects with one of the fields above (audio arrives as `inlineData` in `serverContent.modelTurn.parts`), and google-genai 3.6.1 `AsyncSession._receive` reads every frame with `recv(decode=False)` and parses it with `json.loads`, so the example parses both frame types as JSON.
 
 ## Related
 
