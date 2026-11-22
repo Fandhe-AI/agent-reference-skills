@@ -89,7 +89,7 @@ client = genai.Client(
 | `exp_base` | Base for the exponential backoff calculation | `2` |
 | `max_delay` | Maximum delay in seconds between retries | `60` |
 | `jitter` | Factor that adds a random delay to the backoff | `1` |
-| `http_status_codes` | List of status codes that trigger a retry | — |
+| `http_status_codes` | List of status codes that trigger a retry | `408, 429, 500, 502, 503, 504` (`_RETRY_HTTP_STATUS_CODES`, google-genai 3.6.1); with `retry_options` omitted, HTTP errors aren't retried (see the introduction) |
 
 ### Adjust for the payment model
 

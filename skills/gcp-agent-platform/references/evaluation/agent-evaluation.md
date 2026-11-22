@@ -23,13 +23,13 @@ echo "agents-cli-eval is at the reviewed commit"
 
 Review the files in `agents-cli-eval`, and continue only if they are what you expect (not in the official docs).
 
-Adapted (not in the official docs): the skill is installed from the local checkout, only if its `HEAD` is still the reviewed commit and its working tree is clean (Notes).
+Adapted (not in the official docs): the skill is installed from the local checkout with the skills CLI pinned to 1.7.6, only if its `HEAD` is still the reviewed commit and its working tree is clean (Notes).
 
 ```bash
 [ "$(git -C agents-cli-eval rev-parse HEAD)" = 2fa159a803aceec3b4df808901e53a08a6f1fb2a ] &&
 EVAL_SKILL_STATUS=$(git -C agents-cli-eval status --porcelain) &&
 [ -z "${EVAL_SKILL_STATUS}" ] &&
-npx skills add ./agents-cli-eval --skill google-agents-cli-eval
+npx skills@1.7.6 add ./agents-cli-eval --skill google-agents-cli-eval
 ```
 
 Agent Platform Gen AI evaluation service flywheel skill (SDK-driven playbook around `client.evals.evaluate()`):
@@ -45,13 +45,13 @@ echo "google-skills-eval is at the reviewed commit"
 
 Review the files in `google-skills-eval`, and continue only if they are what you expect (not in the official docs).
 
-Adapted (not in the official docs): the skill is installed from the local checkout, only if its `HEAD` is still the reviewed commit and its working tree is clean (Notes).
+Adapted (not in the official docs): the skill is installed from the local checkout with the skills CLI pinned to 1.7.6, only if its `HEAD` is still the reviewed commit and its working tree is clean (Notes).
 
 ```bash
 [ "$(git -C google-skills-eval rev-parse HEAD)" = 4bb21ebfa085f6307d5d62bc21765e1d3433f11d ] &&
 EVAL_SKILL_STATUS=$(git -C google-skills-eval status --porcelain) &&
 [ -z "${EVAL_SKILL_STATUS}" ] &&
-npx skills add ./google-skills-eval --skill agent-platform-eval-flywheel
+npx skills@1.7.6 add ./google-skills-eval --skill agent-platform-eval-flywheel
 ```
 
 ## Options / Props
@@ -74,7 +74,7 @@ npx skills add ./google-skills-eval --skill agent-platform-eval-flywheel
 - Agent evaluation here concerns Google's ADK / Agent Runtime agents, not Claude Code or the Claude Agent SDK.
 - The source also links Simulate agent behavior, Run evaluation, Manage evaluation metrics and View evaluation results pages and an end-to-end notebook (multi-turn evaluation with user simulation, metric registration and auto loss analysis).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source runs `npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval` and `npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel`, which install whatever the default branch holds at that moment. The examples pin commits resolved with `git ls-remote https://github.com/<owner>/<repo> HEAD` on 2026-11-22 (`google/agents-cli` 2fa159a803aceec3b4df808901e53a08a6f1fb2a, `google/skills` 4bb21ebfa085f6307d5d62bc21765e1d3433f11d); review the repository at the commit you use and update the SHA after your own review. The skills CLI supports a local directory as the source: its command reference at tag v1.9.0 (https://github.com/vercel-labs/skills/blob/v1.9.0/docs/commands.md) says "Install skills from a repository, URL, or local directory" and shows `npx skills add ./my-local-skills` under "# Local path". Each install command checks `HEAD` and that `git status --porcelain` succeeds with empty output again in its own `&&` chain, so it doesn't install a leftover or modified directory when the clone block failed or was skipped.
+- Adapted from the official docs: the source runs `npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval` and `npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel`, which install whatever the default branch holds at that moment. The examples pin commits resolved with `git ls-remote https://github.com/<owner>/<repo> HEAD` on 2026-11-22 (`google/agents-cli` 2fa159a803aceec3b4df808901e53a08a6f1fb2a, `google/skills` 4bb21ebfa085f6307d5d62bc21765e1d3433f11d); review the repository at the commit you use and update the SHA after your own review. The skills CLI supports a local directory as the source: the examples pin the CLI to `skills@1.7.6` (published to npm on 2026-11-03), whose command reference (https://github.com/vercel-labs/skills/blob/v1.7.6/docs/commands.md) says "Install skills from a repository, URL, or local directory" and shows `npx skills add ./my-local-skills` under "# Local path". Each install command checks `HEAD` and that `git status --porcelain` succeeds with empty output again in its own `&&` chain, so it doesn't install a leftover or modified directory when the clone block failed or was skipped.
 
 ## Related
 
