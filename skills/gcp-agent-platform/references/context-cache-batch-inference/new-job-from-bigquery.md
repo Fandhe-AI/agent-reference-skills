@@ -127,10 +127,16 @@ while job.state not in completed_states:
 
 Use `projects.locations.batchPredictionJobs.get` and read the `completionStats` field (type `CompletionStats`; Discovery `aiplatform.v1`: "Statistics on completed and failed prediction instances."):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Run it in the shell that ran the create command.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It reuses `LOCATION` and rebuilds the host with the same allowlist.
 
 ```bash
-( set +x; set +a; unset TOKEN; [ -n "$API_HOST" ] || exit 1
+( set +x; set +a; unset TOKEN API_HOST
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "$API_HOST" ] || exit 1
 TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
@@ -175,7 +181,7 @@ Successful row (`response` column):
 
 ## Notes
 
-- REST replacements: `ENDPOINT_PREFIX` (the region followed by `-`, for example `us-central1-`, matching `LOCATION`); `LOCATION` (a supported region that matches the input and output datasets, because "The dataset must be located in the same region as the batch inference job. Multi-region datasets are not supported."; the source also allows `global` with a blank `ENDPOINT_PREFIX`, but doesn't say how that meets this rule, so a region is the reliable choice; Adapted, see Notes); `PROJECT_ID`; `MODEL_PATH` (a publisher model name such as `publishers/google/models/gemini-3.5-flash`, or the tuned model's full resource name `projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID` (the source says "tuned endpoint name"; Corrected, Notes), within the tuned-model limits stated before the Python example); `INPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.input_table` in the same region as the job; multi-region datasets are not supported); `OUTPUT_FORMAT` (`bigquery`, or `jsonl` for a Cloud Storage bucket); `DESTINATION` (`bigqueryDestination` or `gcsDestination`); `OUTPUT_URI_FIELD_NAME` (`outputUri` for BigQuery, `outputUriPrefix` for Cloud Storage); `OUTPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.output_result` in the same region as the job, or `gs://mybucket/path/to/output`).
+- REST replacements: `LOCATION` (a supported region that matches the input and output datasets, because "The dataset must be located in the same region as the batch inference job. Multi-region datasets are not supported."; the source also allows `global` with a blank `ENDPOINT_PREFIX`, but doesn't say how that meets this rule, so a region is the reliable choice; Adapted, see Notes); `PROJECT_ID`; `MODEL_PATH` (a publisher model name such as `publishers/google/models/gemini-3.5-flash`, or the tuned model's full resource name `projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID` (the source says "tuned endpoint name"; Corrected, Notes), within the tuned-model limits stated before the Python example); `INPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.input_table` in the same region as the job; multi-region datasets are not supported); `OUTPUT_FORMAT` (`bigquery`, or `jsonl` for a Cloud Storage bucket); `DESTINATION` (`bigqueryDestination` or `gcsDestination`); `OUTPUT_URI_FIELD_NAME` (`outputUri` for BigQuery, `outputUriPrefix` for Cloud Storage); `OUTPUT_URI` (a BigQuery table such as `bq://myproject.mydataset.output_result` in the same region as the job, or `gs://mybucket/path/to/output`).
 - Job states: `JOB_STATE_PENDING` (queued for capacity, up to 72 hours before entering the running state); `JOB_STATE_RUNNING` (input validated, the batch is being run); `JOB_STATE_SUCCEEDED` (completed, results ready); `JOB_STATE_FAILED` (input failed validation, or couldn't complete within 24 hours after entering `RUNNING`); `JOB_STATE_CANCELLING`; `JOB_STATE_CANCELLED`.
 - Adapted from the official docs: the Python sample has `# output_uri = f"bq://your-project.your_dataset.your_table"` commented out, so `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs; the line is un-commented, as the sample's own TODO comment instructs.
 - Don't use `response` or `status` as input column names; they are reserved for job outcome. Other columns (except array, struct, range, datetime, geography types) are ignored for generation but copied to the output table.
