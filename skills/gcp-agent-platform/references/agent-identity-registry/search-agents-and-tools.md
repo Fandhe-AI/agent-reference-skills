@@ -63,6 +63,16 @@ curl -q --fail-with-body -X POST \
     "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/mcpServers:search" )
 ```
 
+The two commands above are the one example per endpoint. The source shows each of the following request bodies as its own `curl` command; to run one, put it in the `-d` argument of the example for the same endpoint (not in the official docs; the bodies are verbatim from the source):
+
+| `-d` body (from the source) | Endpoint | What it matches (the source's description) |
+|---|---|---|
+| `{"searchString": "flight OR booking"}` | `agents:search` | "search for an agent that can handle flight bookings" |
+| `{"searchString": "database"}` | `mcpServers:search` | "Search for an MCP server that provides database tools" |
+| `{"searchString": "displayName:Best_A2A_*"}` | `agents:search` | Prefix search on the display name |
+| `{"searchString": "agentId:\"urn:agent:googleapis.com:*\""}` | `agents:search` | "Built-in Google agents" |
+| `{"searchString": "agentId:\"urn:agent:projects-*\""}` | `agents:search` | "Project-scoped agents"; the source says to use `urn:agent:projects-PROJECT_NUMBER:*` "to target a specific project" |
+
 ### Search by prefix
 
 Prefix searches use the `*` suffix wildcard and are optimized for low latency (for example autocomplete).
@@ -81,16 +91,7 @@ gcloud agent-registry mcp-servers search \
     --search-string="displayName:Prod_Server_*"
 ```
 
-Adapted (not in the official docs): `--fail-with-body`, the `TOKEN` header file, `-q` and the subshell, as described before the first REST example (Notes).
-
-```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
-    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-    -H "Content-Type: application/json" \
-    -d '{"searchString": "displayName:Best_A2A_*"}' \
-    "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/agents:search" )
-```
+Over REST, pass the prefix expression in `searchString` of the `agents:search` request (see the table in Search by keyword (REST)).
 
 ### Find components by source prefix
 
@@ -119,16 +120,7 @@ gcloud agent-registry agents search \
     --search-string='agentId:"urn:agent:projects-PROJECT_NUMBER:*"'
 ```
 
-Adapted (not in the official docs): `--fail-with-body`, the `TOKEN` header file, `-q` and the subshell, as described before the first REST example (Notes).
-
-```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
-    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-    -H "Content-Type: application/json" \
-    -d '{"searchString": "agentId:\"urn:agent:googleapis.com:*\""}' \
-    "https://agentregistry.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/agents:search" )
-```
+Over REST, pass the `agentId` prefix in `searchString` of the `agents:search` request (see the table in Search by keyword (REST)).
 
 ### Search across a management boundary (Preview)
 
@@ -236,7 +228,7 @@ gcloud agent-registry skills search \
 - What each search covers: the Agent and MCP server search fields table lists the fields you can target with a field filter (for agents `displayName`, `name`, `agentId`, `description` and the inline A2A `skills` fields from the Agent Card; for MCP servers `displayName`, `name` and `mcpServerId`), while a search without a field filter checks all indexed fields, which on MCP servers also include tool names and descriptions (previous items); keyword skill search scans the basic metadata attributes, and semantic skill search the whole `SKILL.md` payload, as the two items above say. The source's overview sentence is "Search queries evaluate agent, MCP server, and skill capability descriptions, tool schemas, and skill instructions."; the page does not say which of these a given search type covers beyond the items above (not in the official docs). Custom fields inside the Agent Card and transport `protocols` aren't indexed; inspect them with metadata filters when you list or describe agents. `Endpoint` resources don't support search queries: use the Endpoints tab, `gcloud agent-registry endpoints list --filter` or the `endpoints.list` REST method. To filter lists, use `--filter` in `gcloud agent-registry agents list`, `mcp-servers list` or `skills list`, for example `--filter='protocols.type="A2A_AGENT"'`, and `gcloud agent-registry agents describe` for the full Agent Card.
 - `REGION` / `LOCATION` can be a region such as `us-central1`, a multi-region such as `us` or `eu`, or `global` (the registry location). With a management boundary, a search from the management project covers auto-discovered agents and MCP servers in that same location from all member projects, and `Service` resources registered in that location in the management project itself; manually registered resources in member projects are not included (see the next item).
 - Management boundary search (Preview) is subject to the "Pre-GA Offerings Terms"; Pre-GA features are available "as is" and might have limited support. In search results from the management project each resource name uses the project in the request URL and keeps the registered ID; the registry identifier retains the member project. The source says "manually registered `Service` resources and `Binding` resources created in a member project remain scoped to that member project and don't appear in management project search results. To make them visible across the management boundary, create them in the management project." The searches on this page return agents and MCP servers (and skills); Bindings are not returned by them (not in the official docs). To inspect Bindings, list them with `gcloud agent-registry bindings list --location=LOCATION` (gcloud 593.0.0: "Enumerate connections between source agents and target resources (downstream agents, MCP servers, endpoints) or auth providers in a targeted location.") or the REST `projects.locations.bindings.list` method (`GET v1/projects/{projectsId}/locations/{locationsId}/bindings`, Discovery `agentregistry.v1`).
-- Skill search runs against the default skill revision and filters results by IAM: only skills for which you have `agentregistry.skills.get` (project level or resource-level IAM policy on the skill) are returned. Syntax elements: boolean operators `AND` / `OR` / `NOT`, field filters with `:` (for example `displayName:database`) and the `*` suffix wildcard for prefixes (for example `displayName:cloud-*`).
+- Skill search runs against the default skill revision and filters results by IAM: "A search request returns only the skills for which you have the `agentregistry.skills.get` permission, whether granted at the project level or through a resource-level IAM policy on the skill" (resource-level skill access: https://docs.cloud.google.com/agent-registry/manage-skills#manage-skill-access). Running the search request itself needs the roles in the Required roles item below; the page does not say whether agent and MCP server results are filtered the same way (not in the official docs). Syntax elements: boolean operators `AND` / `OR` / `NOT`, field filters with `:` (for example `displayName:database`) and the `*` suffix wildcard for prefixes (for example `displayName:cloud-*`).
 - Google-managed skills are discoverable from any project; the list is in the `google/skills` repository on GitHub (https://github.com/google/skills/tree/main).
 - Required roles on the governance project: the source names Agent Registry API Viewer (`roles/agentregistry.viewer`) to "Search for agents, tools, and skills" and Agent Registry User (`roles/agentregistry.user`) to "Search for and view standalone skills". The IAM roles page for Agent Registry (https://docs.cloud.google.com/iam/docs/roles-permissions/agentregistry) lists `agentregistry.skills.search`, `agentregistry.skills.get` and `agentregistry.skills.list` in both roles, so either role can search and view standalone skills; the User role ("Create, update, and delete skills and skill revisions.") adds `agentregistry.skills.create`, `agentregistry.skills.update` and `agentregistry.skills.delete`.
 - Source inconsistency: this page lists `roles/agentregistry.user` for "Search for and view standalone skills", while the Agent Registry setup page defines `roles/agentregistry.viewer` as able to "view and search agents, MCP servers, tools, standalone skills, skill revisions, publishers, endpoints, and bindings" and `roles/agentregistry.user` as adding create, update and delete on skills (setup.md; https://docs.cloud.google.com/agent-registry/setup, retrieved 2026-11-21).
