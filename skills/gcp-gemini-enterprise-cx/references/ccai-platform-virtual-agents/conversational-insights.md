@@ -25,6 +25,7 @@ Customer Experience Insights (CX Insights) detects and visualizes patterns in co
 7. For **Server Setup**, select **New Google Cloud Storage**.
 8. In **GCS Bucket Name**, enter a name for your Cloud Storage bucket.
 9. In **Service Account Key**, enter the service account key you created.
+   Not in the official docs: after you have confirmed that the integration works, delete the local key file. When you rotate the key, create the new key, enter it here, and confirm that the integration works with it; replacing a key in the portal does not revoke the old key in IAM, so then disable or delete the old key with `gcloud iam service-accounts keys disable KEY_ID --iam-account=SA_EMAIL` or `gcloud iam service-accounts keys delete KEY_ID --iam-account=SA_EMAIL` (both in gcloud 593.0.0), as on [create-a-dialogflow-agent.md](./create-a-dialogflow-agent.md).
 10. Optional: in **Folder Path**, edit the folder path. Your edits appear in the paths in the **File Destinations** section. Variables are described in https://docs.cloud.google.com/contact-center/ccai-platform/docs/external-storage#dynamic-folder-path-and-file-names.
 11. Click **Save**.
 
