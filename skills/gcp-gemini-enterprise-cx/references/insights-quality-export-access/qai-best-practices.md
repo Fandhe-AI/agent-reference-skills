@@ -72,7 +72,7 @@ convo_id,scorecard_test_id,question_id_q8,true
 
 ### Consistency of annotations
 
-Ask multiple annotators to evaluate the same conversation independently and compute agreement with Cohen's kappa coefficient; you want a coefficient of no less than 0.2. If consistency is low: refine the question and instructions, let annotators resolve discrepancies, monitor consistency continuously, or train annotators who frequently differ.
+Ask multiple annotators to evaluate the same conversation independently and compute agreement with Cohen's kappa coefficient (two annotators; see Notes); you want a coefficient of no less than 0.2. If consistency is low: refine the question and instructions, let annotators resolve discrepancies, monitor consistency continuously, or train annotators who frequently differ.
 
 ## Options / Props
 
@@ -110,6 +110,7 @@ Ask multiple annotators to evaluate the same conversation independently and comp
 
 ## Notes
 
+- Not in the official docs: Cohen's kappa measures agreement between two raters; with three or more annotators, compute it for each pair of annotators, or use a multi-rater measure such as Fleiss' kappa. The source applies Cohen's kappa to "multiple annotators" and gives the threshold ("no less than 0.2") for Cohen's kappa only.
 - Adapted from the official docs: the source's `QaAnswerLabel` row `score: 1.0 "NO"` has double quotes in an unquoted field; RFC 4180 section 2 (https://www.rfc-editor.org/rfc/rfc4180#section-2) says in item 6 "Fields containing line breaks (CRLF), double quotes, and commas should be enclosed in double-quotes." and in item 7 "If double-quotes are used to enclose fields, then a double-quote appearing inside a field must be escaped by preceding it with another double quote.", so the page writes `"score: 1.0 ""NO"""`, which a CSV reader decodes as `score: 1.0 "NO"`.
 - Adapted from the official docs: the CSV examples use one question ID per row; the source reuses `question_id_q6` (and, in the `QaAnswerLabel` example, `question_id_q3`) for several rows, which would update the same label. The source's `QaAnswerLabel` example also gives `question_id_q6` the numeric answer `score: 0.5 40.5` while the other examples give it the text answer `"YES"`; the page uses `question_id_q9` for that row.
 - Source inconsistency: the best-practices page says that a score of 0 "has no effect on the conversation score calculation", but the scoring rule on [qai-basics.md](./qai-basics.md) (https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics) divides the total received score by the maximum possible score, so a 0-point answer adds no points while its question still counts toward the maximum (two 10-point questions answered 10 and 0 give 50%; the source's own example scores 7 "Yes" and 2 "No" as 7 out of 9). Only an N/A answer removes the question from the calculation.
