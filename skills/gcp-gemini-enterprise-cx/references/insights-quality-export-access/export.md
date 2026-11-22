@@ -70,7 +70,7 @@ Response:
 
 ### Export (Python)
 
-Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). Not in the official docs: if it times out, check the long-running operation later by its name (`export_operation.operation.name`) with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document). `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
+Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). The operation name (`export_operation.operation.name`) is printed before `result()` is called. Not in the official docs: if the wait times out, check the long-running operation later by that name with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document), and do not send the `WRITE_APPEND` export again until you have checked it, or the rows may be appended twice. `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -117,6 +117,7 @@ def export_to_bigquery(
     # Call the Insights client to export data to BigQuery.
     insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
     export_operation = insights_client.export_insights_data(request=request)
+    print(f"Export operation: {export_operation.operation.name}")
     export_operation.result(timeout=3600)
     print("Exported data to BigQuery")
 ```
