@@ -68,7 +68,7 @@ def create_analysis(conversation_name: str) -> contact_center_insights_v1.Analys
 
 The source says: "Include any annotators that you want to run in the `annotatorSelector` object and set them to `true`. Any annotators not included will default to `false`. If you don't specify any annotators in the `annotatorSelector` object all annotators will be run." For an omitted `annotatorSelector`, the `contactcenterinsights.v1` Discovery document says "If not specified, all annotators will be run." Not in the official docs: whether the selectors of existing analysis rules apply when you omit `annotatorSelector` is not settled (see Notes on [analysis-rule.md](./analysis-rule.md)); with a selector that sets some annotators to `true`, summarization runs only if `run_summarization_annotator` is `true` (as on [summarization.md](./summarization.md)). Not in the official docs: the sources do not settle whether summarization runs, and may be billed, when `annotatorSelector` is omitted: the summarization page says "Unlike other analysis annotators, the summarization annotator is disabled by default. Enable it by setting `AnnotatorSelector.run_summarization_annotator` to `true`.", while the `contactcenterinsights.v1` Discovery document says of `annotatorSelector` "If not specified, all annotators will be run." To be sure, set `annotatorSelector` explicitly, with `run_summarization_annotator` set to the value you want.
 
-Adapted (not in the official docs): added the missing comma after `"run_issue_model_annotator": {true/false}`; the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
+Adapted (not in the official docs): added the missing comma after `"run_issue_model_annotator": {true/false}`; `PHRASE_MATCHER(s)` and `ISSUE_MODEL(s)` are shown as JSON string arrays of resource names (Discovery: both are `array` of `string`); the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
 
 ```text
 {
@@ -76,12 +76,12 @@ Adapted (not in the official docs): added the missing comma after `"run_issue_mo
     "run_interruption_annotator": {true/false},
     "run_silence_annotator": {true/false},
     "run_phrase_matcher_annotator": {true/false},
-    "phrase_matchers": PHRASE_MATCHER(s),
+    "phrase_matchers": ["projects/PROJECT_ID/locations/us-central1/phraseMatchers/PHRASE_MATCHER_ID"],
     "run_sentiment_annotator": {true/false},
     "run_entity_annotator": {true/false},
     "run_intent_annotator": {true/false},
     "run_issue_model_annotator": {true/false},
-    "issue_models": ISSUE_MODEL(s)
+    "issue_models": ["projects/PROJECT_ID/locations/us-central1/issueModels/ISSUE_MODEL_ID"]
   }
 }
 ```
@@ -105,7 +105,7 @@ curl -q --fail-with-body -X POST \
 - Adapted from the official docs: the Python sample's docstring adds the default-host note for `conversation_name`; `ContactCenterInsightsClient` in `google-cloud-contact-center-insights` 1.29.0 takes `client_options: Optional[Union[client_options_lib.ClientOptions, dict]]`, and the regionalization page sets the regional host with `ClientOptions(api_endpoint="us-east1-contactcenterinsights.googleapis.com")`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/create-analyze-conversation-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Placeholders: `CONVERSATION_ID` is the ID of the conversation you want to analyze. `PHRASE_MATCHER(s)` are the fully qualified phrase matcher resource names for the phrase matcher annotator; if left empty, all active phrase matchers run. `ISSUE_MODEL(s)` are the fully qualified issue model resource names; only works if `run_issue_model_annotator` is true, if left empty all deployed issue models run, currently limited to 1 deployed model.
-- Adapted from the official docs: the source template reads `"run_issue_model_annotator": {true/false}` followed directly by `"issue_models": ISSUE_MODEL(s)` without a comma.
+- Adapted from the official docs: the source template reads `"run_issue_model_annotator": {true/false}` followed directly by `"issue_models": ISSUE_MODEL(s)` without a comma, and gives `PHRASE_MATCHER(s)` and `ISSUE_MODEL(s)` unquoted; `AnnotatorSelector.phraseMatchers` and `issueModels` are arrays of strings, so the page shows one-element arrays (add more names as needed).
 - Prerequisites: enable the Cloud Storage and Insights APIs and import your conversation data first.
 - Chat conversation: import the chat transcript as a Cloud Storage object (`gs://<bucket>/<object>`) in the CCAI conversation data format. Voice conversation: audio and transcript files must be imported as objects in the bucket; the transcript must be the returned result of a Cloud Speech-to-Text transcription (the `recognize` response, identical for synchronous and asynchronous recognition across API versions). Other transcription formats are unsupported and cause an error during analysis. Only audio with two channels is supported.
 - Source inconsistency: for voice transcripts, the create-analysis page (Before you begin, Voice conversation) says "The transcript files must be the returned result of a Cloud Speech-to-Text API transcription. ... Other transcription formats are unsupported and will result in an error during conversation analysis.", while the ingest page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/ingest-conversations-api) says "Voice transcripts can be supplied in the conversation data format or as the returned speech recognition result of a Speech-to-Text API transcription." Neither page says which import method (`UploadConversation`, `IngestConversations`) or analysis path the restriction applies to, so this page does not settle it; see [ingest-conversations-api.md](./ingest-conversations-api.md).

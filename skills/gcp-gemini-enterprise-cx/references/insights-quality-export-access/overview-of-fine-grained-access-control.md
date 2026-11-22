@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/overview-of-
 
 # Fine-Grained Access Control Overview
 
-Preview. Authorized views let an administrator grant individual users access to a specific portion of Customer Experience Insights data without access to all the data. An authorized view has full access to the data and uses a filter expression to restrict what the user can access; if each user gets access to only one authorized view, the user sees only the portion that the view's filter allows.
+Preview. Authorized views let an administrator grant individual users access to a specific portion of Customer Experience Insights data without access to all the data. An authorized view has full access to the data and uses a filter expression to restrict what the user can access; if each user gets access to only one authorized view, the user sees only the portion that the view's filter allows. Not in the official docs: the filter applies to requests made through the view; **No view** uses "your assigned Identity and Access Management (IAM) permissions" (use-authorized-views.md), so a user who also holds direct CX Insights permissions, for example through a project, folder or group grant, can still read the data.
 
 ## Signature / Usage
 
@@ -19,6 +19,7 @@ Steps to grant a user fine-grained access:
    Not in the official docs: the principal here is the authorized view, so either grant the role after you create that view in step 3 (the view `projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID`), or grant it now to a principal set that covers every view in the set `projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID`, using a principal identifier for sets of resources (IAM pattern "All resources with the specified ancestor": `principalSet://RESOURCE_SERVICE/projects/PROJECT_NUMBER/ancestor.name/ANCESTOR_RESOURCE_TYPE/ANCESTOR_RESOURCE_NAME`); the official docs do not give the exact principal identifier values for CX Insights authorized views, and a set-level grant applies to every view in the set.
 3. Create an authorized view to define the data restrictions.
 4. Grant the user a different role on the authorized view, to allow the user to perform actions through it.
+   Not in the official docs: check the user's effective IAM permissions on the project and remove direct grants such as `roles/contactcenterinsights.viewer`, or the view does not restrict the user.
 
 Example: to allow view access to conversations, grant the `contactcenterinsights.conversations.get` permission to the authorized view through the `roles/contactcenterinsights.viewer` role at the project level, and grant the user the corresponding `contactcenterinsights.authorizedConversations.get` permission through the `roles/contactcenterinsights.authorizedViewer` role on the authorized view. The user's access is the combination of: the user has `contactcenterinsights.authorizedConversations.get` on the authorized view; the authorized view filter doesn't restrict the conversation; the authorized view has `contactcenterinsights.conversations.get` on the project.
 
