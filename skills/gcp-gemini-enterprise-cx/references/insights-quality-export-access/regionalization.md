@@ -84,7 +84,7 @@ for conversation in client.list_conversations(request=request):
 - For historical reasons, Customer Experience Insights uses the resource location ID `us-central1` for the global endpoint, instead of `global` used by newer APIs.
 - You need to change both the host and the resource location, for example host `us-east1-contactcenterinsights.googleapis.com` with a resource location of `us-east1`.
 - The source table lists the `eu` endpoint twice, in the rows "Multi Region" and "EU (multi-region)", with the same host `eu-contactcenterinsights.googleapis.com` and resource location `eu`; the table above keeps only the "EU (multi-region)" row.
-- CMEK is available in all locations except `global`. A BigQuery dataset in the `EU` multi-region can only receive exports from `europe-*` locations (see the export page).
+- CMEK is available in all locations except `global`, the global configuration (`contactcenterinsights.googleapis.com` with the resource location ID `us-central1`, see above); use a regional host and location for CMEK. A BigQuery dataset in the `EU` multi-region can only receive exports from `europe-*` locations (see the export page).
 - Adapted from the official docs: the source's Python snippet is a fragment that assumes `ClientOptions`, `contact_center_insights_v1` and `project_id` are defined and never sends `request`; the page adds the imports, `project_id` and `ContactCenterInsightsClient.list_conversations(request=...)`, which returns a pager that "will yield results and resolve additional pages automatically" (`google-cloud-contact-center-insights` 1.29.0). The source also shows PowerShell and says to see the Cloud Logging documentation on regionalized logs to control the region where your logs are stored.
 
 ## Related
