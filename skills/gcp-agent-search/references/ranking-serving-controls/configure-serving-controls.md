@@ -10,16 +10,18 @@ Serving controls (controls) change the default behavior of how a request is serv
 
 ### Condition example (two query terms)
 
-The condition is satisfied for `SearchRequest.query="gShoe"` or `"gBoot"`, not for `"gSandal"`.
+The condition is satisfied for `SearchRequest.query="gshoe"` or `"gboot"`, not for `"gsandal"`.
+
+Adapted (not in the official docs): the query term values are `gshoe` and `gboot` instead of the source's `gShoe` and `gBoot`, because a query term value must be lowercase (see `VALUE` in Options / Props).
 
 ```text
 "queryTerms": [
   {
-    "value": "gShoe",
+    "value": "gshoe",
     "fullMatch": true
   },
   {
-    "value": "gBoot",
+    "value": "gboot",
     "fullMatch": true
   }
 ]
@@ -102,9 +104,12 @@ curl -q --fail-with-body -X PATCH \
 
 The create request is the same as the boost request above (same URL, `displayName`, `solutionType`, `useCases`, `conditions`); only the action object changes. With the `jq` form of the boost request, write the free-text values as `jq` variables in the same way (for example `"filter": $filter`, read by `IFS= read -r FILTER`, added to the `printf` list and named in `[inputs] as [...]`). Filter action:
 
+Adapted (not in the official docs): `dataStore` is added with the same `DATA_STORE_RESOURCE_PATH` placeholder as the boost action, because the `discoveryengine` Discovery document marks `FilterAction.dataStore` as required; the official snippet sends only `filter`.
+
 ```text
 "filterAction": {
-  "filter": "FILTER"
+  "filter": "FILTER",
+  "dataStore": "DATA_STORE_RESOURCE_PATH"
  }
 ```
 
@@ -257,6 +262,8 @@ curl -q --fail-with-body -X PATCH \
 - Corrected from the official docs: the source says "Query terms can only be used when the `Control.searchUseCase` is set as `SOLUTION_TYPE_SEARCH`."; the `discoveryengine` `v1` Discovery document has no `searchUseCase` field on `Control` (its fields include `solutionType` and `useCases`, whose values are `SEARCH_USE_CASE_SEARCH` and `SEARCH_USE_CASE_BROWSE`), and the source's own `USE_CASE` text says that with `SEARCH_USE_CASE_BROWSE` "`Condition.queryTerms` can't be used", so the row says `useCases` `SEARCH_USE_CASE_SEARCH`.
 - Adapted from the official docs: the boost example sets `useCases` to `SEARCH_USE_CASE_SEARCH` because it sends `queryTerms`, and accepts an empty `FILTER` line, which the source describes as boosting all documents in the data store.
 - Corrected from the official docs: the source's on/off request body sends `"enabled": ENABLED_TRUE|FALSE`, which is not valid JSON; the command sends `true` and the prose says to change it to `false` to turn the control off.
+- Adapted from the official docs: the source's condition example uses `"value": "gShoe"` and `"value": "gBoot"` and the queries `SearchRequest.query="gShoe"`, `"gBoot"` and `"gSandal"`, while the same page says for `VALUE` "It's a lowercase UTF-8 string with length `[1, 5000]`." and the `discoveryengine` `v1` Discovery document says for `Condition.QueryTerm.value` "Must be lowercase, must be UTF-8."; the example here uses `gshoe`, `gboot` and `gsandal`.
+- Corrected from the official docs: the source's filter control body sends `"filterAction": {"filter": "FILTER"}` without `dataStore`, while the `discoveryengine` `v1`, `v1beta` and `v1alpha` Discovery documents say for `FilterAction.dataStore` "Required. Specifies which data store's documents can be filtered by this control. Full data store name e.g. projects/123/locations/global/collections/default_collection/dataStores/default_data_store"; the example here adds it.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-serving-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: in the boost control example, `FULL_MATCH` and `BOOST_VALUE` are read at prompts, checked (`true` / `false`; a decimal from -1 to 1) and passed to `jq` with `--argjson`, so the values are not written into the `jq` program; `fullMatch` is a `boolean` in the `discoveryengine.v1` Discovery document, which says for `ControlBoostAction.boost` "Strength of the boost, which should be in [-1, 1]."
