@@ -78,7 +78,7 @@ skills/gcp-agent-search/
 5. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results` と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
 6. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
 
-分割投入中のカテゴリ（`rest/discoveryengine`: 1 / 4 ページ）は、その README に載っているページだけが収録済み。載っていないコマンド・メソッド・ロールは公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference 、https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+分割投入中のカテゴリ（`rest/discoveryengine`: 1 / 4 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://discoveryengine.googleapis.com/$discovery/rest?version=v1 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha ）を引く。
 
 分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の Source にある Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
