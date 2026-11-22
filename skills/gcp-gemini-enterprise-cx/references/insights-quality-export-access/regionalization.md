@@ -57,7 +57,6 @@ client = contact_center_insights_v1.ContactCenterInsightsClient(client_options=o
 | Europe | Belgium | `europe-west1-contactcenterinsights.googleapis.com` | `europe-west1` |
 | Europe | London | `europe-west2-contactcenterinsights.googleapis.com` | `europe-west2` |
 | Europe | Frankfurt | `europe-west3-contactcenterinsights.googleapis.com` | `europe-west3` |
-| Europe | Multi Region | `eu-contactcenterinsights.googleapis.com` | `eu` |
 | Europe | Netherlands | `europe-west4-contactcenterinsights.googleapis.com` | `europe-west4` |
 | Europe | Zurich | `europe-west6-contactcenterinsights.googleapis.com` | `europe-west6` |
 | Europe | EU (multi-region) | `eu-contactcenterinsights.googleapis.com` | `eu` |
@@ -75,7 +74,7 @@ client = contact_center_insights_v1.ContactCenterInsightsClient(client_options=o
 - Calls to the `global` region might have higher latency when called from outside of the US; select a region closer to your services and end users if possible.
 - For historical reasons, Customer Experience Insights uses the resource location ID `us-central1` for the global endpoint, instead of `global` used by newer APIs.
 - You need to change both the host and the resource location, for example host `us-east1-contactcenterinsights.googleapis.com` with a resource location of `us-east1`.
-- The source table lists the `eu` endpoint twice (rows "Multi Region" and "EU (multi-region)"); both rows are kept as written.
+- The source table lists the `eu` endpoint twice, in the rows "Multi Region" and "EU (multi-region)", with the same host `eu-contactcenterinsights.googleapis.com` and resource location `eu`; the table above keeps only the "EU (multi-region)" row.
 - CMEK is available in all locations except `global`. A BigQuery dataset in the `EU` multi-region can only receive exports from `europe-*` locations (see the export page).
 - The Python snippet is a fragment and is tagged `text`: it assumes `ClientOptions`, `contact_center_insights_v1` and `project_id` are already defined. The source also shows PowerShell and says to see the Cloud Logging documentation on regionalized logs to control the region where your logs are stored.
 

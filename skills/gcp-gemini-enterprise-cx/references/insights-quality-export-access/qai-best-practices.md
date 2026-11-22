@@ -60,12 +60,12 @@ convo_id,scorecard_test_id,question_id_q6,"YES",score: 1.0
 
 The `QaAnswerLabel` header encompasses both a score and an answer but does not separate them with a comma:
 
-Adapted (not in the official docs): distinct question IDs, so no row overwrites another; each ID must be a question of the matching answer type.
+Adapted (not in the official docs): distinct question IDs, so no row overwrites another, and the numeric answer uses `question_id_q9`, the numeric question of the first example; each ID must be a question of the matching answer type.
 
 ```text
 ConversationId,QaScorecardId,QaQuestionId,QaAnswerLabel
 convo_id,scorecard_test_id,question_id_q3,score: 1.0 "NO"
-convo_id,scorecard_test_id,question_id_q6,score: 0.5 40.5
+convo_id,scorecard_test_id,question_id_q9,score: 0.5 40.5
 convo_id,scorecard_test_id,question_id_q7,na_value:true
 convo_id,scorecard_test_id,question_id_q8,true
 ```
@@ -110,7 +110,7 @@ Ask multiple annotators to evaluate the same conversation independently and comp
 
 ## Notes
 
-- Adapted from the official docs: the CSV examples use one question ID per row; the source reuses `question_id_q6` (and, in the `QaAnswerLabel` example, `question_id_q3`) for several rows, which would update the same label.
+- Adapted from the official docs: the CSV examples use one question ID per row; the source reuses `question_id_q6` (and, in the `QaAnswerLabel` example, `question_id_q3`) for several rows, which would update the same label. The source's `QaAnswerLabel` example also gives `question_id_q6` the numeric answer `score: 0.5 40.5` while the other examples give it the text answer `"YES"`; the page uses `question_id_q9` for that row.
 - Corrected from the official docs: the best-practices page says that a score of 0 "has no effect on the conversation score calculation", but the scoring rule on [qai-basics.md](./qai-basics.md) (https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics) divides the total received score by the maximum possible score, so a 0-point answer adds no points while its question still counts toward the maximum (two 10-point questions answered 10 and 0 give 50%; the source's own example scores 7 "Yes" and 2 "No" as 7 out of 9). Only an N/A answer removes the question from the calculation.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The 40.5 answer in the first CSV and the 75% / 25% split are examples; the source says this specific split isn't required.

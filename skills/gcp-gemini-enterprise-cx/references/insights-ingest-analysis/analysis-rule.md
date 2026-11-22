@@ -59,7 +59,7 @@ curl -q --fail-with-body -X GET \
 "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules" )
 ```
 
-Edit a rule with `UpdateAnalysisRule`.
+Edit a rule with `UpdateAnalysisRule`. Not in the official docs: with `updateMask=annotatorSelector` the request replaces the rule's whole annotator selector, so the example below leaves only the silence annotator on (after the create example above, sentiment is turned off). To add an annotator, first get the rule with `GetAnalysisRule` (above), and send an `annotator_selector` that has every field already set to `true` plus the new one.
 
 Adapted (not in the official docs): the source body has unquoted keys, which is not valid JSON, and the `updateMask` query value is written in lowerCamelCase, `annotatorSelector` (see Notes). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
