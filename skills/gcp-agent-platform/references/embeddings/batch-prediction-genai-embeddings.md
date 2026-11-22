@@ -143,18 +143,19 @@ completed_states = {
 }
 
 MAX_WAIT_SECONDS = 60 * 60
+GET_TIMEOUT_SECONDS = 10
 deadline = time.monotonic() + MAX_WAIT_SECONDS
 while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
         break
-    if time.monotonic() >= deadline:
-        print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
+    remaining = deadline - time.monotonic()
+    if remaining <= GET_TIMEOUT_SECONDS:
+        print(f"Still {job.state} at the {MAX_WAIT_SECONDS} s limit: {job.name}")
         break
-    time.sleep(min(30, max(0, deadline - time.monotonic())))
-    timeout_ms = max(1000, int((deadline - time.monotonic()) * 1000))
+    time.sleep(min(30, remaining - GET_TIMEOUT_SECONDS))
     job = client.batches.get(
-        name=job.name, config=GetBatchJobConfig(http_options=HttpOptions(timeout=timeout_ms))
+        name=job.name, config=GetBatchJobConfig(http_options=HttpOptions(timeout=GET_TIMEOUT_SECONDS * 1000))
     )
     print(f"Job state: {job.state}")
 
@@ -252,7 +253,7 @@ curl -q --fail-with-body -X POST \
 - Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). How they relate is not settled.
 - Source inconsistency, kept as written: this page's `ENDPOINT_PREFIX` gives multi-region hosts as "`us-`, or `eu-`" (`us-aiplatform.googleapis.com`), while the Priority PayGo page says "For REST requests, you must also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo). The batch pages give no `rep.googleapis.com` host, so the examples follow this page (`us-aiplatform.googleapis.com` / `eu-aiplatform.googleapis.com`); check the batch API's locations page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) before you use a multi-region endpoint.
 - Adapted from the official docs: the source builds the host as `ENDPOINT_PREFIXaiplatform.googleapis.com`; the examples choose the whole host name from `LOCATION` with a `case` allowlist inside the subshell (`global`, `us`, `eu` or a region name, otherwise stop), so the access token goes only to those Google API hosts.
-- Adapted from the official docs: after `MAX_WAIT_SECONDS` (1 hour) the loop prints the last state and `job.name`; each `get()` has an HTTP timeout of the time left, at least 1 s (`HttpOptions.timeout`, in milliseconds in google-genai 3.6.1), and one that times out raises. The job keeps running: resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` and run the loop again instead of creating a new job.
+- Adapted from the official docs: each `get()` starts at least `GET_TIMEOUT_SECONDS` before `MAX_WAIT_SECONDS` (1 hour) ends and has that HTTP timeout (`HttpOptions.timeout`, in milliseconds in google-genai 3.6.1); then the loop prints the last state and `job.name` (a timed-out `get()` raises). The job keeps running: resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` and run the loop again instead of creating a new job.
 
 ## Related
 

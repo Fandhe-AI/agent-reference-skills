@@ -98,18 +98,19 @@ completed_states = {
 }
 
 MAX_WAIT_SECONDS = 60 * 60
+GET_TIMEOUT_SECONDS = 10
 deadline = time.monotonic() + MAX_WAIT_SECONDS
 while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
         break
-    if time.monotonic() >= deadline:
-        print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
+    remaining = deadline - time.monotonic()
+    if remaining <= GET_TIMEOUT_SECONDS:
+        print(f"Still {job.state} at the {MAX_WAIT_SECONDS} s limit: {job.name}")
         break
-    time.sleep(min(30, max(0, deadline - time.monotonic())))
-    timeout_ms = max(1000, int((deadline - time.monotonic()) * 1000))
+    time.sleep(min(30, remaining - GET_TIMEOUT_SECONDS))
     job = client.batches.get(
-        name=job.name, config=GetBatchJobConfig(http_options=HttpOptions(timeout=timeout_ms))
+        name=job.name, config=GetBatchJobConfig(http_options=HttpOptions(timeout=GET_TIMEOUT_SECONDS * 1000))
     )
     print(f"Job state: {job.state}")
 ```
@@ -184,7 +185,7 @@ Successful row (`response` column):
 - Adapted from the official docs: the source's `MODEL_PATH` example is `publishers/google/models/gemini-2.0-flash-001`; the model versions page lists `gemini-2.0-flash` under "Retired models" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions), so the example uses `publishers/google/models/gemini-3.5-flash`, a model that the batch inference page lists among the Gemini models that support batch inference ("Gemini 3.5 Flash", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference).
 - Corrected from the official docs: the source's step 1 says "Your service account must have have appropriate BigQuery permissions. To grant the service account the BigQuery User role" and runs `gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com" --role="roles/bigquery.user"`, while the same page says "Custom Service account, live progress, CMEK, and VPCSC reports are not supported." The command is removed because the job runs as the system-generated account, not that service account. The failed-request example's `"parts":{...}` object is written as an array.
 - Adapted from the official docs: the source's replacements are `ENDPOINT_PREFIX` "The region of the model resource followed by `-`. For example, `us-central1-`. If using the global endpoint, leave blank." and `LOCATION` "A region that supports Gemini models. If using the global endpoint, enter `global`."; the BigQuery step drops the `global` option because the source requires the datasets and the job to be in the same region and doesn't say how `global` meets that.
-- Adapted from the official docs: after `MAX_WAIT_SECONDS` (1 hour) the loop prints the last state and `job.name`; each `get()` has an HTTP timeout of the time left, at least 1 s (`HttpOptions.timeout`, in milliseconds in google-genai 3.6.1), and one that times out raises. The job keeps running: resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` and run the loop again instead of creating a new job.
+- Adapted from the official docs: each `get()` starts at least `GET_TIMEOUT_SECONDS` before `MAX_WAIT_SECONDS` (1 hour) ends and has that HTTP timeout (`HttpOptions.timeout`, in milliseconds in google-genai 3.6.1); then the loop prints the last state and `job.name` (a timed-out `get()` raises). The job keeps running: resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` and run the loop again instead of creating a new job.
 
 ## Related
 
