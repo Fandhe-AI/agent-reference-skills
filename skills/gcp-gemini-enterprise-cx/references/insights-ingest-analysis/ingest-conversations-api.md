@@ -67,7 +67,9 @@ Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `
 
 Not in the official docs: this body sets no `redactionConfig` (Discovery, `IngestConversationsRequest.redactionConfig`: "Optional, will default to the config specified in Settings."), so before you run the command, set or confirm the project's redaction default (Configure project redaction and speech defaults below), or redact the transcripts yourself (see Notes).
 
-Adapted (not in the official docs): one flow lists the bucket that `bulk-request.json` names (the whole bucket of its `gcsSource.bucketUri`, even with a prefix; needs `jq`), reads that file once (`jq -c`, which also checks that it is JSON) and sends the same content with `--data-binary @-`, stops if the listing fails, and sends the bulk import only if the listing succeeds, `read` succeeds and you answer `y`; it runs in a subshell, so you can paste it whole. the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and, instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`, you set `LOCATION` and a `case` allowlist of the regionalization page's resource locations chooses the host: `us-central1` uses the global `contactcenterinsights.googleapis.com`, each regional location uses `LOCATION-contactcenterinsights.googleapis.com`, and any other value stops the command before a token is fetched. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Not in the official docs: the import reads the bucket URI, not the listed objects, so objects added after the listing are ingested too; use a dedicated bucket that holds only the objects to ingest, and stop writes to it from the listing until the import completes.
+
+Adapted (not in the official docs): one flow lists the bucket that `bulk-request.json` names (the whole bucket of its `gcsSource.bucketUri`, even with a prefix; needs `jq`), reads that file once (`jq -c`, which also checks that it is JSON) and sends the same content with `--data-binary @-`, stops if the listing fails, and sends the bulk import only if the listing succeeds, `read` succeeds and you answer `y`. The subshell ends with status 0 after the import request succeeds, 2 if you answer anything but `y`, and 1 on any other error; `exit` there leaves only the subshell, not your shell; it runs in a subshell, so you can paste it whole. the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and, instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`, you set `LOCATION` and a `case` allowlist of the regionalization page's resource locations chooses the host: `us-central1` uses the global `contactcenterinsights.googleapis.com`, each regional location uses `LOCATION-contactcenterinsights.googleapis.com`, and any other value stops the command before a token is fetched. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 (
@@ -84,18 +86,24 @@ case "$URI" in
   gs://?*) BUCKET=${URI#gs://}; BUCKET=${BUCKET%%/*} ;;
   *) BUCKET=""; echo "bulk-request.json has no gs:// bucketUri" >&2 ;;
 esac
-if [ -n "$INSIGHTS_HOST" ] && [ -n "$BUCKET" ] &&
-   gcloud storage ls --recursive "gs://$BUCKET" &&
-   printf 'Ingest all objects listed above? [y/N] ' && read -r ans && [ "$ans" = y ]; then
-  ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-  printf '%s' "$REQ" | curl -q --fail-with-body -X POST \
-       -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-       -H "Content-Type: application/json; charset=utf-8" \
-       --data-binary @- \
-       "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/conversations:ingest" )
-else
-  echo "not ingested" >&2
+rc=1
+if [ -n "$INSIGHTS_HOST" ] && [ -n "$BUCKET" ] && gcloud storage ls --recursive "gs://$BUCKET"; then
+  printf 'Ingest all objects listed above? [y/N] '
+  if read -r ans; then
+    if [ "$ans" = y ]; then
+      ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+      printf '%s' "$REQ" | curl -q --fail-with-body -X POST \
+           -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+           -H "Content-Type: application/json; charset=utf-8" \
+           --data-binary @- \
+           "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/conversations:ingest" ) && rc=0
+    else
+      rc=2
+    fi
+  fi
 fi
+[ "$rc" = 0 ] || echo "not ingested" >&2
+exit "$rc"
 )
 ```
 
