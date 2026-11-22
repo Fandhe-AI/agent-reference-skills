@@ -22,7 +22,7 @@ You can create different scorecards for different business units. In **Scorecard
 - Enter the question and an optional tag (business, customer, or compliance).
 - Add instructions that define the interpretation of each answer choice (for example Yes / No / NA).
 - Enable **Tracing**.
-- Select an answer type, enter answer choices and their scores, and optionally check the box to include `N/A` (if selected, the question is not included in the total score calculation). Use **+ Add answer choice** for more choices.
+- Select an answer type, enter answer choices and their scores, and optionally check the box to include `N/A` (if selected, the question is not included in the total score calculation; not in the official docs: that is, for a conversation whose answer to the question is N/A, not merely because the N/A option is enabled, as the scoring rule in [qai-basics.md](./qai-basics.md) says: "Questions answered N/A are removed from the calculation."). Use **+ Add answer choice** for more choices.
 - Click **Save**, repeat for each question, then click **Next**.
 
 ### Default scorecard

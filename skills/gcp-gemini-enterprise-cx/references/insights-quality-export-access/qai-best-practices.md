@@ -29,7 +29,7 @@ Google's recommendations for scorecards, questions, instructions, answer types, 
 - Yes/No: recorded in example conversations as `true` / `false`.
 - Numbers: recorded as the number, for example `40.5`.
 - Text: recorded in quotation marks, for example `"CONCLUDED"`.
-- Scores: a useful range is 0-10; a score of 0 has no effect, 10 has the most impact, 5 raises the conversation score half as much as 10. Enable **N/A** when a question doesn't apply; the question is then removed from the score calculation.
+- Scores: a useful range is 0-10; a score of 0 has no effect, 10 has the most impact, 5 raises the conversation score half as much as 10. Enable **N/A** when a question doesn't apply; the question is then removed from the score calculation (not in the official docs: for a conversation whose answer is N/A, not because the option is enabled; see [qai-basics.md](./qai-basics.md): "Questions answered N/A are removed from the calculation.").
 
 ### Example conversations
 

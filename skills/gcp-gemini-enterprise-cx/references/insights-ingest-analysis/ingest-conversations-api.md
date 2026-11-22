@@ -46,7 +46,7 @@ curl -q --fail-with-body -X POST \
 
 ### Bulk import (`conversations:ingest`)
 
-Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional.
+Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional. Not in the official docs: save this body as `bulk-request.json`, not `request.json`, so it is not confused with the single-file body above.
 
 ```json
 {
@@ -59,14 +59,14 @@ Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `
 }
 ```
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
-     -d @request.json \
+     -d @bulk-request.json \
      "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:ingest" )
 ```
 
@@ -125,7 +125,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 - `IngestConversations` does not support importing transcripts together with audio or linking audio with transcripts: store audio and transcripts in separate buckets. Audio ingest skips JSON files in the bucket.
 - Chat transcripts are JSON files, one conversation each, in the conversation data format. Voice transcripts use that format or a Speech-to-Text `SpeechRecognitionResult`.
 - Audio is transcribed with Speech-to-Text batch recognition. If no recognizer is set in Settings or the request, CX Insights creates a default `ccai-insights-recognizer` in the project; it transcribes English speech with the telephony model, default language en-US. Word-time offsets are required.
-- Redaction: Sensitive Data Protection does not redact transcripts unless you supply redaction configs in project Settings, the `UploadConversationRequest` or the `IngestConversationsRequest` (inspection and de-identification templates are supported). Sanitize data yourself to avoid importing personally identifiable information. Speech and redaction settings can be overridden per request; without speech settings the defaults are used and transcripts are not redacted.
+- Redaction: Sensitive Data Protection does not redact transcripts unless you supply redaction configs in project Settings, the `UploadConversationRequest` or the `IngestConversationsRequest` (inspection and de-identification templates are supported). Sanitize data yourself to avoid importing personally identifiable information. Speech and redaction settings can be overridden per request. Speech recognition: "If you don't specify any speech settings, CX Insights will use the default speech settings" (`speech_config`). Redaction is a separate setting: "Sensitive Data Protection does not redact transcripts unless you explicitly supply redaction configs in the project Settings, the UploadConversationRequest, or in the IngestConversationsRequest", so transcripts are redacted only when `redaction_config` is set in the project settings or in the request. (The source's speech sentence ends "and won't redact the transcripts", which describes the case where no redaction config is set either.)
 - Corrected from the official docs: the source settings command reads `curl -X POST \` for `.../settings?updateMask=redaction_config,speech_config,analysis_config.upload_conversation_analysis_percentage`; the Discovery document has no `POST` method on `settings` and uses `PATCH v1/projects/{projectsId}/locations/{locationsId}/settings` (`updateSettings`). The source shows no request body for this command. If other fields are set, the source says the `updateMask` can be reduced to `redaction_config`, `speech_config` or `analysis_config.upload_conversation_analysis_percentage`.
 - Adapted from the official docs: the analysis rules page says CX Insights denies updates to the old analysis configuration settings in favor of analysis rules, so the page's `updateMask` leaves out `analysis_config.upload_conversation_analysis_percentage` and covers only `redaction_config` and `speech_config`; the two official pages are not reconciled.
 - `contactcenterinsights.settings.update` is needed to change project settings; `analysis_percentage` in an analysis rule overrides `upload_conversation_analysis_percentage` from project settings.

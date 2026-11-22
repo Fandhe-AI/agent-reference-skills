@@ -281,7 +281,7 @@ bq query --use_legacy_sql=false \
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/bigquery-v19-schema (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (the source page has no code).
-- Column names in the table are copied as the source writes them, including the spaces and line breaks the source inserts inside long names (for example `sentences.isCoveredBySmart ReplyAllowlist`). The spaces look like line-wrapping artifacts of the source page; that the exported column names contain no spaces is not confirmed in the official docs. Fields marked "will be deprecated" are quoted from the source.
+- Fields marked "will be deprecated" are quoted from the source.
 - To get this schema set `exportSchemaVersion` to `EXPORT_V19` in the export request (listed in the `contactcenterinsights.v1` Discovery document); see the export page for the `EXPORT_VERSION_LATEST_AVAILABLE` caveat.
 
 ## Related
