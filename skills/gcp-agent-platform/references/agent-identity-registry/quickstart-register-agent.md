@@ -10,7 +10,7 @@ Manually register a mock agent in Agent Registry with the Google Cloud console b
 
 ### Sample Agent Card to paste
 
-In the console, first select the target project in the project picker: a disposable test project, or, with a management boundary, the management project "for boundary-wide discovery and registration" or a member project "for single-project operations" (the source's words; not in the official docs for this step). Then choose **Agent Registry** > **Agents** tab > **Add agent**, set **Type** to **A2A** and **Region** to `global` (Global), select the **Paste JSON** tab, paste the card and click **Save**:
+In the console, first select a disposable test project in the project picker. To try boundary-wide behaviour, use a test management boundary, not a live management project, because the mock `example.com` agent appears in boundary-wide search until you delete it (not in the official docs). Then choose **Agent Registry** > **Agents** tab > **Add agent**, set **Type** to **A2A** and **Region** to `global` (Global), select the **Paste JSON** tab, paste the card and click **Save**:
 
 ```json
 {
@@ -66,7 +66,7 @@ Delete the registered agent: on the **Agents** tab open the **More options** men
 ## Notes
 
 - Prerequisites: set up Agent Registry. For a single project, use the ID of the governance project; with a management boundary use the management project ID for boundary-wide discovery and registration, or a member project ID for single-project operations. If prompted in the console, click **Enable** to enable the Agent Registry API. Not in the official docs: registering needs only `roles/agentregistry.editor`, but enabling the API needs `serviceusage.services.enable` (for example through Service Usage Admin, `roles/serviceusage.serviceUsageAdmin`, as setup.md quotes the source), so an administrator should enable the API beforehand; otherwise a registrant with only the editor role is blocked at that prompt.
-- The mock agent URL `https://example.com/mock-travel-agent` is a placeholder; use a disposable project and delete the mock agent when done.
+- The mock agent URL `https://example.com/mock-travel-agent` is a placeholder; use a disposable project (or a test management boundary for boundary-wide behaviour, not a live management project) and delete the mock agent when done.
 - The source only shows the Console flow; for automatic registration of agents on managed runtimes see https://docs.cloud.google.com/agent-registry/automatic-registration and for management see https://docs.cloud.google.com/agent-registry/manage-agents.
 - Source: https://docs.cloud.google.com/agent-registry/quickstart-register-agent (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.

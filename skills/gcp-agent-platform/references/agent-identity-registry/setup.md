@@ -8,6 +8,8 @@ To register and discover agents, MCP servers, standalone skills and endpoints in
 
 ## Signature / Usage
 
+Placeholders (not in the official docs): `PROJECT_ID` is the governance project: with a single project, the project where Agent Registry is enabled; with a management boundary, the management project, on which "Resource Manager automatically enables `agentregistry.googleapis.com`" when you create a `CapabilityConfig` resource with `agent-management`. `CALLER_PROJECT_ID` is used only to enable the Resource Manager API on "the project that you use for configuration".
+
 ### Set up the gcloud CLI environment
 
 Update the gcloud CLI to the most recent version (not in the official docs: `gcloud components update` and `gcloud components install alpha` below work only when the gcloud CLI component manager is enabled; "gcloud CLI component manager is disabled" when the CLI was installed with a package manager such as APT or `yum`, so update it and add components with that package manager instead, https://docs.cloud.google.com/sdk/docs/components):
@@ -37,8 +39,6 @@ Adapted (not in the official docs): `--project=PROJECT_ID` is written as `--proj
 gcloud services enable cloudresourcemanager.googleapis.com \
     --project=CALLER_PROJECT_ID
 ```
-
-`PROJECT_ID` is the ID of your standalone governance project, or of the project you want to use as the management project for your management boundary.
 
 ### Disable the Agent Registry API
 
