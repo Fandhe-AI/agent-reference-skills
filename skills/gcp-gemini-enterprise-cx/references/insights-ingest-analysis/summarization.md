@@ -38,7 +38,7 @@ curl -q --fail-with-body -X GET \
     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID" )
 ```
 
-The summary is stored as a `runtimeAnnotation` with the `conversationSummarizationSuggestion` field populated, and the conversation `latestSummary` field is populated. Subsequent analyses add new runtime annotations, and the latest summary is overwritten. Source response (the `...` is in the source):
+The summary is stored as a `runtimeAnnotation` with the `conversationSummarizationSuggestion` field populated, and the conversation `latestSummary` field is populated. Subsequent analyses add new runtime annotations, and the latest summary is overwritten. Source response (the `...` elisions and the missing commas after the `text` lines are in the source, so it is not valid JSON; see Notes):
 
 ```text
 {
