@@ -1122,11 +1122,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `boolValue` | boolean | A Boolean value: `true` or `false`. |
-| `distributionValue` | GoogleApiDistribution | A distribution value. |
-| `doubleValue` | number (double) | A 64-bit double-precision floating-point number. Its magnitude is approximately ±10^±300 (superscript restored from the source proto; see Notes) and it has 16 significant digits of precision. |
-| `int64Value` | string (int64) | A 64-bit integer. Its range is approximately ±9.2x10^18 (superscript restored from the source proto; see Notes). |
-| `stringValue` | string | A variable-length string value. |
+| `boolValue` | boolean | A Boolean value: `true` or `false`. Mutually exclusive with `int64Value`, `doubleValue`, `stringValue`, `distributionValue` (proto `oneof value`; set at most one; see Notes). |
+| `distributionValue` | GoogleApiDistribution | A distribution value. Mutually exclusive with `boolValue`, `int64Value`, `doubleValue`, `stringValue` (proto `oneof value`; set at most one; see Notes). |
+| `doubleValue` | number (double) | A 64-bit double-precision floating-point number. Its magnitude is approximately ±10^±300 (superscript restored from the source proto; not in the official docs: as an IEEE 754 binary64 value, a finite value lies between `-1.7976931348623157e308` and `1.7976931348623157e308`; see Notes) and it has 16 significant digits of precision. Mutually exclusive with `boolValue`, `int64Value`, `stringValue`, `distributionValue` (proto `oneof value`; set at most one; see Notes). |
+| `int64Value` | string (int64) | A 64-bit integer. Its range is approximately ±9.2x10^18 (superscript restored from the source proto; see Notes). Mutually exclusive with `boolValue`, `doubleValue`, `stringValue`, `distributionValue` (proto `oneof value`; set at most one; see Notes). |
+| `stringValue` | string | A variable-length string value. Mutually exclusive with `boolValue`, `int64Value`, `doubleValue`, `distributionValue` (proto `oneof value`; set at most one; see Notes). |
 
 ### `GoogleRpcStatus` fields
 
@@ -1195,6 +1195,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the `corpusDataPath` and `queryDataPath` descriptions (`GcsTrainingInput`) give the data path format as `gs:///`, with the placeholders dropped; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) both comments read "The data path format is `gs://<bucket_to_data>/<jsonl_file_name>`.", which this page shows.
 - Corrected from the Discovery document: the `trainDataPath` description (`GcsTrainingInput`) gives the format as `gs:///`; in google/cloud/discoveryengine/v1beta/search_tuning_service.proto (and the v1 and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_tuning_service.proto) the comment reads "`gs://<bucket_to_data>/<tsv_file_name>`", which this page shows.
 - Corrected from the Discovery document: the `corpusDataPath` example line reads `{"_id": "doc1", title: "relevant doc", "text": "relevant text"}`, with the key `title` unquoted (the source proto comment is the same); a JSONL line must be valid JSON, where object keys are strings in double quotes, so this page quotes it.
+- Mutually exclusive fields of `GoogleMonitoringV3TypedValue`: `boolValue`, `int64Value`, `doubleValue`, `stringValue`, `distributionValue` are the members of `oneof value` in the proto (`google/monitoring/v3/common.proto`, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/monitoring/v3/common.proto, commit `56eddd2`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
