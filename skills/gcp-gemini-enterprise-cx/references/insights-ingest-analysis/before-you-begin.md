@@ -24,6 +24,8 @@ Not in the official docs: this command replaces your ADC file (gcloud 593.0.0 he
 gcloud auth application-default login
 ```
 
+Not in the official docs: this command sets up Application Default Credentials (ADC), which the client libraries and the check below (`gcloud auth application-default print-access-token`) use; the REST examples on the other CX Insights pages take their token from the gcloud CLI login instead (`gcloud auth print-access-token`, signed in with `gcloud auth login`). Run the login that each example needs, and check the active account with `gcloud auth list`.
+
 ### Verify the setup by listing conversations
 
 Not in the official docs: the REST examples on this page use the `contactcenterinsights.googleapis.com` host, which serves the resource location `us-central1` (regionalization page: "For historical reasons, Customer Experience Insights uses the resource location ID `us-central1` for the global endpoint, instead of `global` which is used by newer APIs."). For another region, change both the host to `LOCATION_ID-contactcenterinsights.googleapis.com` and the `LOCATION_ID` in the path ("You need to change both the host of the URL and the resource location to use the regional instance."); see regionalization.md in insights-quality-export-access.

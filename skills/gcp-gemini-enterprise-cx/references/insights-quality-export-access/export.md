@@ -32,7 +32,7 @@ The source warns: "CX Insights export will truncate any data in the provided tab
 
 Requires the `contactcenterinsights.conversations.list` permission on the parent resource. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `PROJECT_ID`, `DATASET`, `TABLE`, `FILTER_QUERY` (for example, to export only conversations of agent 007, the body line reads `"filter": "agent_id=\"007\""`; adapted, see Notes). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export` with body:
 
-Adapted (not in the official docs): `"writeDisposition": "WRITE_APPEND"` (a `writeDisposition` enum value of `ExportInsightsDataRequest` in the `contactcenterinsights.v1` Discovery document) is added, so an existing table is appended to instead of truncated, and `"exportSchemaVersion": "EXPORT_V19"` ("Export schema version 19.") selects the v19 schema that the summary query on summarization.md in insights-ingest-analysis assumes; without it the export uses an earlier version (the source: "Sending a query with a schema but no version provides an early version by default.").
+Adapted (not in the official docs): the `filter` value is the concrete example for agent 007, escaped for JSON (`"agent_id=\"007\""`), in place of `FILTER_QUERY` (replace it with your own filter, escaping each inner `"` as `\"`); `"writeDisposition": "WRITE_APPEND"` (a `writeDisposition` enum value of `ExportInsightsDataRequest` in the `contactcenterinsights.v1` Discovery document) is added, so an existing table is appended to instead of truncated, and `"exportSchemaVersion": "EXPORT_V19"` ("Export schema version 19.") selects the v19 schema that the summary query on summarization.md in insights-ingest-analysis assumes; without it the export uses an earlier version (the source: "Sending a query with a schema but no version provides an early version by default.").
 
 ```json
 {
@@ -41,7 +41,7 @@ Adapted (not in the official docs): `"writeDisposition": "WRITE_APPEND"` (a `wri
     "dataset": "DATASET",
     "table": "TABLE"
   },
-  "filter": "FILTER_QUERY",
+  "filter": "agent_id=\"007\"",
   "writeDisposition": "WRITE_APPEND",
   "exportSchemaVersion": "EXPORT_V19"
 }
