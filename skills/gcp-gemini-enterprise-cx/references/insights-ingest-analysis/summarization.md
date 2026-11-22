@@ -88,7 +88,7 @@ Adapted (not in the official docs): to summarize with a generator, the rule's `a
 
 ### View summaries in BigQuery
 
-The latest summary of each conversation is in the `latestSummary` column of a v19 BigQuery export, with the text in `latestSummary.text`, as the query below uses (this assumes a table exported with `EXPORT_V19`; see Notes for `latest_summary`):
+The latest summary of each conversation is in the `latestSummary` column of a v19 BigQuery export, with the text in `latestSummary.text`, as the query below uses (this assumes a table exported with `EXPORT_V19`; see Notes for `latest_summary`). Not in the official docs: the query returns every row, so it assumes a table written by a single export (`WRITE_TRUNCATE`); after appended exports, keep only the newest row per `conversationName`, for example by `conversationExportTime` ("Conversation export time.", bigquery-v19-schema.md):
 
 Adapted (not in the official docs): the table is named as `` `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` `` (the export destination project) instead of the source's `DATASET.TABLE`, so the query does not depend on the active gcloud project, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
