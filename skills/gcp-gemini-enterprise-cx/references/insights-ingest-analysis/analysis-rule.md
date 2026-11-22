@@ -1,0 +1,109 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule
+---
+
+# Analysis rules
+
+Analysis rules provide flexible automatic analysis of contact center conversations: use filters to choose which conversations to analyze, set the percentage of the dataset to analyze, and designate the analysis types per portion of the dataset. CX Insights applies the rules automatically when ingesting conversations. Analysis rules replace the analysis configuration settings.
+
+## Signature / Usage
+
+### Create a rule with `CreateAnalysisRule`
+
+Adapted (not in the official docs): the source passes an unquoted-key body inside double quotes with unescaped inner quotes; the body is now valid JSON in single quotes. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json; charset=utf-8" \
+  -d '{"display_name": "runtime", "conversation_filter": "data_source.gcs_source: \"*\"", "annotator_selector": {"run_silence_annotator": true, "run_sentiment_annotator": true}, "analysis_percentage": 0.4, "active": true}' \
+  "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules" )
+```
+
+### JSON representation of a rule
+
+```text
+{
+"display_name": string ,
+"conversation_filter": string,
+"annotator_selector": object (AnnotatorSelector),
+"analysis_percentage": number,
+"active": boolean
+}
+```
+
+### Get, list, edit and delete rules
+
+Find a rule with `GetAnalysisRule`:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+"https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules/ANALYSIS_RULE_ID" )
+```
+
+List all rules with `ListAnalysisRules`:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+"https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules" )
+```
+
+Edit a rule with `UpdateAnalysisRule`.
+
+Adapted (not in the official docs): the source body has unquoted keys, which is not valid JSON. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X PATCH \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json; charset=utf-8" \
+-d '{"annotator_selector": {"run_silence_annotator": true}}' \
+"https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules/ANALYSIS_RULE_ID?updateMask=annotator_selector" )
+```
+
+Remove a rule with `DeleteAnalysisRule`:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X DELETE \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+"https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/analysisRules/ANALYSIS_RULE_ID" )
+```
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source create command passes `{ display_name: 'runtime' , conversation_filter: 'data_source.gcs_source: "*"', ...}` inside double quotes, and the update command passes `{annotator_selector: {run_silence_annotator: true}}` (unquoted JSON keys); only the quoting was changed.
+- The source tags the JSON representation block `sh`; it is not valid JSON (type names in place of values), so it is tagged `text` here.
+- CX Insights denies updates to the old analysis configuration settings and disregards that configuration in favor of analysis rules.
+- On-demand analysis: `CreateAnalysis` always analyzes the conversation and disregards the percentage in matching rules. `BulkAnalyzeConversations` uses the percentage in the request over the one in the rules.
+- Automatic analysis: CX Insights matches conversations against all active rules; a conversation matching no rule is not analyzed automatically. Supported for conversations uploaded with the console, the `UploadConversations` API, the Dialogflow runtime ingestion `AnalyzeContent` API, and the `CreateAnalysis` API. Not supported for Dialogflow runtime ingestion `DetectIntent` (no notion of conversation completion) and the `IngestConversations` API (bulk upload); use `BulkAnalyzeConversations` for those.
+- Filters (`conversation_filter`): the value must be an alphanumeric string; an empty value applies the rule to all conversations. The filter criteria cannot depend on the analysis result.
+- `analysis_percentage` must be a number between 0 and 1, where 1 means 100%. It only configures automatic analysis and does not apply to `CreateAnalysis` or `BulkAnalyzeConversations`.
+- `annotator_selector` must be an `AnnotatorSelector` object; a valid active rule must contain at least one enabled annotator.
+- Rule name: the source says `display_name` is a non-empty string of less than 64 characters (API), and **Rule Name** may contain a maximum of 100 characters (console).
+- If a conversation matches multiple rules, CX Insights applies a combination of all requirements in all matching rules; if it matches conflicting rules, it does not analyze that conversation.
+- Analysis types: custom and smart highlights, entity extraction, intent extraction, interruptions, sentiment, silence, Quality AI, summarization, topic modeling.
+- Follow-up analysis: a console rule type (**Rule type** > **Follow-up analysis**) whose filter uses previous analysis results; its conversation percentage is automatically 100%.
+- Try `DeleteAnalysisRule` in a disposable project first.
+- The source also shows Console steps for creating a rule and a follow-up analysis.
+
+## Related
+
+- [bulk-analyze-api.md](./bulk-analyze-api.md)
+- [create-analyze-conversation-api.md](./create-analyze-conversation-api.md)
+- [ingest-conversations-api.md](./ingest-conversations-api.md)
+- [summarization.md](./summarization.md)
+- [topic-modeling.md](./topic-modeling.md)

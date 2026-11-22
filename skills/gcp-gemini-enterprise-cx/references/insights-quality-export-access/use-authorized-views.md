@@ -1,0 +1,140 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views
+---
+
+# Use Authorized Views
+
+Preview. Use an authorized view to retrieve conversation data, perform analysis, or edit feedback labels within the data scope the view defines. You can't use authorized views to edit or import conversation data, train topic models, or create scorecards. Choose **No view** in the console to use your assigned IAM permissions (the default state).
+
+## Signature / Usage
+
+Placeholders: `PROJECT_ID`, `LOCATION` / `LOCATION_ID` (the location of your Customer Experience Insights data), `AUTHORIZED_VIEW_SET_ID` (a user-defined identifier, or the wildcard `-` when searching), `AUTHORIZED_VIEW_ID`, `CONVERSATION_ID`, `OPERATION_ID`.
+
+### Search your authorized views
+
+Retrieves all authorized views you have access to. Query parameters: `PAGE_SIZE` (maximum views to return; zero lets the service choose a default; a non-empty `next_page_token` in the response means more data), `PAGE_TOKEN` (from the last `SearchAuthorizedViewsResponse`), `QUERY` (the source calls it `FILTER`: a filter expression on the fields `authorized_view_id`, `display_name`, `conversation_filter`, `create_time`, `update_time`; arbitrary and/or expressions; regular expressions for string fields) and `ORDER_BY` (examples `create_time`, `update_time desc`). Filter examples from the source: `display_name = "My View"`, `conversation_filter =~ ".*agent-1.*"`, `create_time > "2022-01-01T00:00:00Z"`, `display_name =~ ".*View.*"`, `create_time > "2022-01-01T00:00:00Z" AND create_time <= "2022-01-02T00:00:00Z"`.
+
+Adapted (not in the official docs): the filter query parameter is `query` (the `contactcenterinsights.v1` Discovery document has no `filter` parameter on `authorizedViews.search`), so `filter=FILTER` became `query=QUERY`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews:search?page_size=PAGE_SIZE&page_token=PAGE_TOKEN&query=QUERY&order_by=ORDER_BY" )
+```
+
+Response:
+
+```json
+{
+  "authorizedViews": [
+    {
+      "name": "projects/my-project/locations/us-central1/authorizedViewSets/my-view-set/authorizedViews/my-view-1",
+      "displayName": "My First View",
+      "conversationFilter": "agent_id = \"agent-1\"",
+      "createTime": "2022-01-01T00:00:00.000000Z",
+      "updateTime": "2022-01-01T00:00:00.000000Z"
+    },
+    {
+      "name": "projects/my-project/locations/us-central1/authorizedViewSets/my-view-set/authorizedViews/my-view-2",
+      "displayName": "My Second View",
+      "conversationFilter": "agent_id = \"agent-2\"",
+      "createTime": "2022-01-01T00:00:00.000000Z",
+      "updateTime": "2022-01-01T00:00:00.000000Z"
+    }
+  ],
+  "nextPageToken": "next-page-token"
+}
+```
+
+### Get an authorized conversation
+
+Requires `contactcenterinsights.authorizedConversations.get`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/conversations/CONVERSATION_ID" )
+```
+
+### List authorized conversations
+
+Requires `contactcenterinsights.authorizedConversations.list`. `PAGE_SIZE` is the number of conversations per page.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/conversations?pageSize=PAGE_SIZE" )
+```
+
+### Get an authorized operation
+
+Requires `contactcenterinsights.authorizedOperations.get`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/operations/OPERATION_ID" )
+```
+
+### List authorized operations
+
+Requires `contactcenterinsights.authorizedOperations.list`.
+
+Adapted (not in the official docs): removed the trailing `/` after `operations` to match the `authorizedViews.operations.list` path. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations" )
+```
+
+## Options / Props
+
+### Permissions for authorized conversations
+
+| Permission | Description |
+|---|---|
+| `contactcenterinsights.authorizedConversations.get` | Use an authorized view to get a conversation. |
+| `contactcenterinsights.authorizedConversations.list` | Use an authorized view to list conversations. |
+
+### Permissions for authorized operations
+
+| Permission | Description |
+|---|---|
+| `contactcenterinsights.authorizedOperations.get` | Use an authorized view to get an operation. |
+| `contactcenterinsights.authorizedOperations.list` | Use an authorized view to list operations. |
+
+### Predefined roles
+
+| Role | Description |
+|---|---|
+| `roles/contactcenterinsights.authorizeEditor` (IAM role ID `roles/contactcenterinsights.authorizedEditor`) | Provides read/write access to all authorized Customer Experience Insights resources. |
+| `roles/contactcenterinsights.authorizedViewer` | Provides full access to all Customer Experience Insights authorized resources. |
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Preview: the source states this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
+- The source's Predefined roles table writes `roles/contactcenterinsights.authorizeEditor`; the IAM roles and permissions reference names the role `roles/contactcenterinsights.authorizedEditor` (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
+- Managers and agents need view access on the project (`resourcemanager.projects.get`) to use the console; the source suggests `roles/browser` for basic access. Authorized view users only need `contactcenterinsights.authorizedViews.get` plus the corresponding `authorized` permissions. Grant these on specific authorized views with the `SetIamPolicy` methods.
+- Warning from the source: "Granting authorized view permissions and roles at the project level, rather than the authorized view level, results in agents having access to all authorized views." Also: "Don't give agents permissions to manage authorized views."
+- Corrected from the official docs: the search example used `filter=FILTER`, but the `contactcenterinsights.v1` Discovery document lists the query parameters `orderBy`, `pageSize`, `pageToken` and `query` for `authorizedViews.search`. The list operations example used `.../authorizedViews/AUTHORIZED_VIEW_ID/operations/` (trailing slash), which does not match the Discovery path of `authorizedViews.operations.list` (`.../authorizedViews/{authorizedViewsId}/operations`).
+- The get authorized operation example is kept as the source writes it: its URL `.../locations/LOCATION_ID/operations/OPERATION_ID` is the project-level `projects.locations.operations.get` path, not the authorized view path. The Discovery document also has `projects.locations.authorizedViewSets.authorizedViews.operations.get` (`GET v1/projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/operations/{operationsId}`), which matches the list example; which path checks `contactcenterinsights.authorizedOperations.get` is not confirmed in the official docs.
+- The source also shows PowerShell forms and a list-conversations response sample that is not valid JSON (it contains a trailing comma and an empty entry), so it was left out.
+
+## Related
+
+- [overview-of-fine-grained-access-control.md](./overview-of-fine-grained-access-control.md)

@@ -1,0 +1,98 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/bulk-analyze-api
+---
+
+# Bulk analyze conversations with the API
+
+Analyze a random subset of conversations, a filtered subset, or a combination in a single `conversations:bulkAnalyze` request. The request returns a long-running operation that you can poll or cancel.
+
+## Signature / Usage
+
+### Analyze a percentage of conversations
+
+`ANALYSIS_PERCENTAGE` is the percentage of the conversations to randomly analyze. The body is a template with an unquoted placeholder.
+
+```text
+{
+  "analysisPercentage": ANALYSIS_PERCENTAGE
+}
+```
+
+Save the body in `request.json` and run:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:bulkAnalyze" )
+```
+
+### Analyze conversations using a filter
+
+Adapted (not in the official docs): replaced the malformed `'FILTER''` in the source body with `"FILTER"`; the block remains a template, so it is tagged `text`.
+
+```text
+{
+  "analysisPercentage": ANALYSIS_PERCENTAGE,
+  "filter": "FILTER"
+}
+```
+
+### Configure the analysis
+
+Adapted (not in the official docs): added the missing commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`; the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
+
+```text
+{
+  "analysisPercentage": ANALYSIS_PERCENTAGE,
+  "annotatorSelector": {
+    "run_interruption_annotator": {true/false},
+    "run_silence_annotator": {true/false},
+    "run_phrase_matcher_annotator": {true/false},
+    "phrase_matchers": PHRASE_MATCHER(s),
+    "run_sentiment_annotator": {true/false},
+    "run_entity_annotator": {true/false},
+    "run_intent_annotator": {true/false},
+    "run_issue_model_annotator": {true/false},
+    "issue_models": ISSUE_MODEL(s)
+  }
+}
+```
+
+### Cancel the operation
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d "" \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/operations/OPERATION_ID:cancel" )
+```
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/bulk-analyze-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Adapted from the official docs: the source filter body reads `"filter": 'FILTER''` and the configure-analysis body omits the commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`.
+- Limits: a maximum of 10k conversations can be analyzed per API request, and only one concurrent bulk analysis operation is allowed.
+- Prerequisites: the Cloud Storage, Speech-to-Text and Insights APIs are enabled and your conversation data is uploaded into CX Insights.
+- Permission for analyzing: `contactcenterinsights.analyses.create`. The source lists `contactcenteraiplatform.operations.cancel` (a CCAI Platform permission) as the permission for cancelling the operation; the IAM roles and permissions reference also has `contactcenterinsights.operations.cancel` (in `roles/contactcenterinsights.admin` and `roles/ces.admin`, among others); which one this request checks is not confirmed in the official docs (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
+- Filters are listed on the Conversation filtering page; `PHRASE_MATCHER(s)` and `ISSUE_MODEL(s)` behave as on the create-analysis page (empty phrase matchers run all active ones; empty issue models run all deployed ones, currently limited to 1 deployed model).
+- Per the `contactcenterinsights.v1` Discovery document, `analysisPercentage` (between 0 and 100) and `filter` are required in the request body.
+- The examples use the `us-central1` location of the global instance; see the regionalization page for regional instances. Poll the returned operation until it completes.
+- The cancel example posts to `operations/OPERATION_ID:cancel` with the operation ID returned when the operation was created; try bulk analysis and cancel in a disposable project first.
+- The source also shows PowerShell and the JSON response of each request.
+
+## Related
+
+- [create-analyze-conversation-api.md](./create-analyze-conversation-api.md)
+- [analysis-rule.md](./analysis-rule.md)
+- [ingest-conversations-api.md](./ingest-conversations-api.md)

@@ -1,0 +1,129 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/pub-sub
+---
+
+# Pub/Sub Notifications
+
+Enabling Pub/Sub notifications sends a notification each time a CX Insights event completes. You can configure notifications for all events or only specified events.
+
+## Signature / Usage
+
+### Prerequisite
+
+Create a Pub/Sub topic and a pull subscription.
+
+### Enable notifications for specific events (REST)
+
+Requires the `contactcenterinsights.settings.update` permission. The sample configures notifications only when a conversation or an analysis is created. Examples use the global instance (resource location `us-central1`). Placeholders: `PROJECT_ID`, `TOPIC_ID` (a unique ID per notification topic). Request: `PATCH https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsub_notification_settings` with body:
+
+Adapted (not in the official docs): removed the trailing comma after the closing brace so the body is valid JSON.
+
+```json
+{
+  "pubsub_notification_settings": {
+    "create-conversation": "projects/PROJECT_ID/topics/TOPIC_ID_1",
+    "create-analysis": "projects/PROJECT_ID/topics/TOPIC_ID_2"
+  }
+}
+```
+
+Save the body in `request.json` and run:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X PATCH \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsub_notification_settings" )
+```
+
+Response:
+
+```json
+{
+  "name": "projects/PROJECT_ID/locations/us-central1/settings",
+  "createTime": "2021-01-20T10:10:10.123000Z",
+  "updateTime": "2021-01-20T11:11:11.456000Z",
+  "pubsubNotificationSettings": {
+    "create-conversation": "projects/PROJECT_ID/topics/TOPIC_ID_1",
+    "create-analysis": "projects/PROJECT_ID/topics/TOPIC_ID_2"
+  }
+}
+```
+
+### Enable notifications (Python)
+
+```python
+from google.api_core import protobuf_helpers
+from google.cloud import contact_center_insights_v1
+
+
+def enable_pubsub_notifications(
+    project_id: str, topic_create_conversation: str, topic_create_analysis: str
+) -> None:
+    """Enables Cloud Pub/Sub notifications for specified events.
+
+    Args:
+        project_id:
+            The project identifier. For example, 'my-project'.
+        topic_create_conversation:
+            The Cloud Pub/Sub topic to notify of conversation creation events.
+            Format is 'projects/{project_id}/topics/{topic_id}'.
+            For example, 'projects/my-project/topics/my-topic'.
+        topic_create_analysis:
+            The Cloud Pub/Sub topic to notify of analysis creation events.
+            Format is 'projects/{project_id}/topics/{topic_id}'.
+            For example, 'projects/my-project/topics/my-topic'.
+
+    Returns:
+        None.
+    """
+    # Construct a settings resource.
+    settings = contact_center_insights_v1.Settings()
+    settings.name = (
+        contact_center_insights_v1.ContactCenterInsightsClient.settings_path(
+            project_id, "us-central1"
+        )
+    )
+    settings.pubsub_notification_settings = {
+        "create-conversation": topic_create_conversation,
+        "create-analysis": topic_create_analysis,
+    }
+
+    update_mask = protobuf_helpers.field_mask(None, type(settings).pb(settings))
+
+    # Call the Insights client to enable Pub/Sub notifications.
+    insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
+    insights_client.update_settings(settings=settings, update_mask=update_mask)
+    print("Enabled Pub/Sub notifications")
+```
+
+## Options / Props
+
+### Content of the Pub/Sub message
+
+| Trigger | Message Data | Message Attributes |
+|---|---|---|
+| create-analysis | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is an [analysis](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Analysis) | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| create-conversation | [Conversation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Conversation) | `{"conversation_name": "projects/{project}/locations/{location}/conversations/{conversation}"}` |
+| export-insights-data | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| ingest-conversations | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+| update-conversation | [Conversation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.cloud.contactcenterinsights.v1#google.cloud.contactcenterinsights.v1.Conversation) | `{"conversation_name": "projects/{project}/locations/{location}/conversations/{conversation}"}` |
+| upload-conversation | [Long-running operation](https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rpc/google.longrunning#google.longrunning.Operation) whose response is empty | `{"operation_name": "projects/{project}/locations/{location}/operations/{operation}"}` |
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/pub-sub (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Adapted from the official docs: the original request body ends with `},` after the `pubsub_notification_settings` object, which is invalid JSON; the trailing comma was removed.
+- The event names (for example `create-conversation`) are the keys of the `pubsubNotificationSettings` map (`contactcenterinsights.v1` Discovery document: a string-to-string map on `Settings`); the source's request body uses the snake_case field name and the response shows camelCase.
+- The source also shows PowerShell, Java and Node.js forms.
+
+## Related
+
+- [export.md](./export.md)
+- [regionalization.md](./regionalization.md)

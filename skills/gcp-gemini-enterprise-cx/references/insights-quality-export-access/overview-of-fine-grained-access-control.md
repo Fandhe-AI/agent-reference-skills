@@ -1,0 +1,46 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/overview-of-fine-grained-access-control
+---
+
+# Fine-Grained Access Control Overview
+
+Preview. Authorized views let an administrator grant individual users access to a specific portion of Customer Experience Insights data without access to all the data. An authorized view has full access to the data and uses a filter expression to restrict what the user can access; if each user gets access to only one authorized view, the user sees only the portion that the view's filter allows.
+
+## Signature / Usage
+
+Use authorized views to: let a manager view and analyze only conversations for agents in their reporting chain; allow an agent to view only their own conversations; retrieve conversation data; perform analysis; edit feedback labels. You can't use them to: edit or import conversation data, train topic models, or create score cards.
+
+Authorized views are resources with built-in identities and require permissions to access CX Insights data. Group them into authorized view sets to organize permissions, for example to grant a role to all authorized views in a set instead of to each view using principal identifiers for sets of resources.
+
+Steps to grant a user fine-grained access:
+
+1. Create an authorized view set to group the authorized views.
+2. Grant a role on the project to the authorized view, to allow access to CX Insights data.
+3. Create an authorized view to define the data restrictions.
+4. Grant the user a different role on the authorized view, to allow the user to perform actions through it.
+
+Example: to allow view access to conversations, grant the `contactcenterinsights.conversations.get` permission to the authorized view through the `contactcenterinsights/viewer` role (IAM role ID `roles/contactcenterinsights.viewer`) at the project level, and grant the user the corresponding `contactcenterinsights.authorizedConversations.get` permission through the `contactcenterinsights/authorizedViewer` role (IAM role ID `roles/contactcenterinsights.authorizedViewer`) on the authorized view. The user's access is the combination of: the user has `contactcenterinsights.authorizedConversation.get` on the authorized view; the authorized view filter doesn't restrict the conversation; the authorized view has `contactcenterinsights.conversation.get` on the project.
+
+Reading a conversation through an authorized view (snippet borrowed from the use-authorized-views page):
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/conversations/CONVERSATION_ID" )
+```
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/overview-of-fine-grained-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views (the source page has no code).
+- Preview: the source states this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
+- The source writes permission names both as `contactcenterinsights.authorizedConversations.get` and `contactcenterinsights.authorizedConversation.get` (singular), and role names as `contactcenterinsights/viewer` and `contactcenterinsights/authorizedViewer`; the use-authorized-views page lists `roles/contactcenterinsights.authorizedViewer` and `roles/contactcenterinsights.authorizeEditor`. Both forms are kept as written. The IAM roles and permissions reference uses the role IDs `roles/contactcenterinsights.viewer`, `roles/contactcenterinsights.authorizedViewer` and `roles/contactcenterinsights.authorizedEditor` and the plural permission `contactcenterinsights.authorizedConversations.get` (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
+- Further pages: create and manage authorized views (https://docs.cloud.google.com/gemini-enterprise-cx/insights/create-and-manage-authorized-views) and best practices (https://docs.cloud.google.com/gemini-enterprise-cx/insights/best-practices-for-fine-grained-access-control).
+
+## Related
+
+- [use-authorized-views.md](./use-authorized-views.md)

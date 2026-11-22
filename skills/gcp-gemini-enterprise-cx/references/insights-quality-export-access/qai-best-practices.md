@@ -1,0 +1,117 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices
+---
+
+# Quality AI Best Practices
+
+Google's recommendations for scorecards, questions, instructions, answer types, trace data and example conversations so that Quality AI gives accurate evaluations.
+
+## Signature / Usage
+
+### Conversation data
+
+- Conversation data are transcripts of voice or chat conversations with personally identifiable information redacted. Upload at least 2,000 conversations for each business unit or call center.
+- Audio recordings of voice conversations: two channels; 16,000 Hz sampling rate (or 8,000-48,000 Hz); lossless encoding FLAC or LINEAR16; for WAV files lossless encoding LINEAR16 or MULAW.
+- Audio metadata should include channel labels (agent and customer), Agent ID, name, location, team and CSAT, and the audio language as a BCP-47 language tag such as en-US.
+- Each conversation is automatically evaluated against a scorecard.
+
+### Questions, instructions, tags, tracing
+
+- Write questions with clarity, specificity, details and examples. Useful templates: "Did the agent...?", "Did the customer...?", or question words such as *what* / *why* (evaluate the whole conversation).
+- Use multiple answers where a question might not apply (N/A) or could be read as yes or no in different circumstances.
+- Quality AI evaluates transcripts and cannot perform acoustic analysis; exclude questions that require it (for example tone of voice).
+- Tags (business, customer, or compliance) group questions; Quality AI also calculates a score per tag.
+- Instructions: a brief description of the question's purpose followed by the precise criteria for each answer choice.
+- Enable tracing to capture system events and metadata (tool calls and Dialogflow intents); it improves accuracy for tool-dependent questions.
+
+### Answer types
+
+- Yes/No: recorded in example conversations as `true` / `false`.
+- Numbers: recorded as the number, for example `40.5`.
+- Text: recorded in quotation marks, for example `"CONCLUDED"`.
+- Scores: a useful range is 0-10; a score of 0 has no effect, 10 has the most impact, 5 raises the conversation score half as much as 10. Enable **N/A** when a question doesn't apply; the question is then removed from the score calculation.
+
+### Example conversations
+
+Calibrating requires example conversations with answers for each question. Without them Quality AI uses a foundational model that doesn't know the expected answers. The source recommends at least 100 example conversations per question and 40 example conversations per answer choice; with fewer than 100 for a single question, the model won't learn to score that question accurately (examples are stored until enough exist).
+
+CSV format: the first line must be the header and the file must contain `ConversationId`, `QaScorecardId`, `QaQuestionId`, and `QaAnswerLabel` or individual fields such as `QaAnswerScore` and `QaAnswerValue`. `true` is displayed as a Yes/No answer type; `"Yes"` is displayed as a text answer type.
+
+The individual header `QaAnswerValue` does not assign a score:
+
+```text
+ConversationId,QaScorecardId,QaQuestionId,QaAnswerValue
+convo_id,scorecard_test_id,question_id_q3,"NO"
+convo_id,scorecard_test_id,question_id_q6,"YES"
+convo_id,scorecard_test_id,question_id_q6,true
+convo_id,scorecard_test_id,question_id_q6,false
+convo_id,scorecard_test_id,question_id_q6,40.5
+```
+
+Includes both `QaAnswerValue` and `QaAnswerScore` headers:
+
+```text
+ConversationId,QaScorecardId,QaQuestionId,QaAnswerValue,QaAnswerScore
+convo_id,scorecard_test_id,question_id_q3,"NO",score: 1.0
+convo_id,scorecard_test_id,question_id_q6,"YES",score: 1.0
+```
+
+The `QaAnswerLabel` header encompasses both a score and an answer but does not separate them with a comma:
+
+```text
+ConversationId,QaScorecardId,QaQuestionId,QaAnswerLabel
+convo_id,scorecard_test_id,question_id_q3,score: 1.0 "NO"
+convo_id,scorecard_test_id,question_id_q6,score: 0.5 40.5
+convo_id,scorecard_test_id,question_id_q6,na_value:true
+convo_id,scorecard_test_id,question_id_q3,true
+```
+
+### Consistency of annotations
+
+Ask multiple annotators to evaluate the same conversation independently and compute agreement with Cohen's kappa coefficient; you want a coefficient of no less than 0.2. If consistency is low: refine the question and instructions, let annotators resolve discrepancies, monitor consistency continuously, or train annotators who frequently differ.
+
+## Options / Props
+
+### Example 1 answer choices (text answer type)
+
+| Answer choice | Score |
+|---|---|
+| Concluded | 1 |
+| Transferred | 1 |
+| Redirected | 1 |
+| Escalated | 0 |
+
+### Example 3 answer choices (yes/no answer type)
+
+| Answer choice | Score |
+|---|---|
+| "Yes" | 1 |
+| "No" | 0 |
+
+### Share of example conversations per answer choice
+
+| Question | Possible answers | Share of conversations |
+|---|---|---|
+| Did the agent exhibit empathy towards the customer? | "Yes" | 75% |
+|   | "No" | 25% |
+
+### Example conversations as a table
+
+| Conversation ID | Scorecard ID | Question ID | Answer |
+|---|---|---|---|
+| 44748735396 | 5727080762913918243 | 4097398336657302301 | `"YES"` |
+| 44748735396 | 5727080762913918243 | 3576133206121890384 | `"NO"` |
+| 3495523396 | 5727080762913918243 | 4097398336657302301 | `"YES"` |
+| 3495523396 | 5727080762913918243 | 3576133206121890384 | `"NO"` |
+
+## Notes
+
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The 40.5 answer in the first CSV and the 75% / 25% split are examples; the source says this specific split isn't required.
+- Example conversations are uploaded as the `FeedbackLabel` resource: https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.conversations.feedbackLabels
+- The source also gives Example 2 (a 0-5 numeric communication-effectiveness question, answer choices 0-5 scored 0-5) and long instruction texts, not reproduced here.
+
+## Related
+
+- [qai-basics.md](./qai-basics.md)
+- [qai-setup-guide.md](./qai-setup-guide.md)

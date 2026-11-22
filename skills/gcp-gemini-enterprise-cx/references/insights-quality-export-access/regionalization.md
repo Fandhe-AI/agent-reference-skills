@@ -1,0 +1,86 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/regionalization
+---
+
+# Regionalization
+
+Specifying a region helps when regulatory or policy requirements govern where data must reside, or when keeping data in the same region as your customers improves network latency (for example, customers in Belgium using `europe-west1`). To use a regional instance you change both the URL host and the resource location.
+
+## Signature / Usage
+
+### REST (regional analysis example)
+
+Requires the `contactcenterinsights.analyses.create` permission. Placeholders: `PROJECT_ID`, `LOCATION_ID` (regional location), `CONVERSATION_ID` (the ID returned in the `createConversation` response). Request: `POST https://LOCATION_ID-contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID/analyses`.
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d "" \
+     "https://LOCATION_ID-contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID/analyses" )
+```
+
+Response:
+
+```json
+{
+  "name": "projects/PROJECT_ID/locations/LOCATION_ID/operations/OPERATION_ID"
+}
+```
+
+### Python client
+
+With the Python client, both the host and the resource location must be updated to point to the regional instance.
+
+```text
+options = ClientOptions(api_endpoint="us-east1-contactcenterinsights.googleapis.com" )
+request = contact_center_insights_v1.ListConversationsRequest(
+    parent=f"projects/{project_id}/locations/us-east1",
+)
+client = contact_center_insights_v1.ContactCenterInsightsClient(client_options=options)
+```
+
+## Options / Props
+
+### Available regions
+
+| Country grouping | Geographical location | Endpoint | Resource Location |
+|---|---|---|---|
+| Global | Global serving, data-at-rest in US | `contactcenterinsights.googleapis.com` | `us-central1` |
+| Americas | South Carolina | `us-east1-contactcenterinsights.googleapis.com` | `us-east1` |
+| Americas | Oregon | `us-west1-contactcenterinsights.googleapis.com` | `us-west1` |
+| Americas | Montréal | `northamerica-northeast1-contactcenterinsights.googleapis.com` | `northamerica-northeast1` |
+| Americas | USA (multi-region) | `us-contactcenterinsights.googleapis.com` | `us` |
+| Europe | Belgium | `europe-west1-contactcenterinsights.googleapis.com` | `europe-west1` |
+| Europe | London | `europe-west2-contactcenterinsights.googleapis.com` | `europe-west2` |
+| Europe | Frankfurt | `europe-west3-contactcenterinsights.googleapis.com` | `europe-west3` |
+| Europe | Multi Region | `eu-contactcenterinsights.googleapis.com` | `eu` |
+| Europe | Netherlands | `europe-west4-contactcenterinsights.googleapis.com` | `europe-west4` |
+| Europe | Zurich | `europe-west6-contactcenterinsights.googleapis.com` | `europe-west6` |
+| Europe | EU (multi-region) | `eu-contactcenterinsights.googleapis.com` | `eu` |
+| Asia Pacific | Tokyo | `asia-northeast1-contactcenterinsights.googleapis.com` | `asia-northeast1` |
+| Asia Pacific | Seoul | `asia-northeast3-contactcenterinsights.googleapis.com` | `asia-northeast3` |
+| Asia Pacific | Mumbai | `asia-south1-contactcenterinsights.googleapis.com` | `asia-south1` |
+| Asia Pacific | Singapore | `asia-southeast1-contactcenterinsights.googleapis.com` | `asia-southeast1` |
+| Asia Pacific | Jakarta | `asia-southeast2-contactcenterinsights.googleapis.com` | `asia-southeast2` |
+| Asia Pacific | Sydney | `australia-southeast1-contactcenterinsights.googleapis.com` | `australia-southeast1` |
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/regionalization (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Calls to the `global` region might have higher latency when called from outside of the US; select a region closer to your services and end users if possible.
+- For historical reasons, Customer Experience Insights uses the resource location ID `us-central1` for the global endpoint, instead of `global` used by newer APIs.
+- You need to change both the host and the resource location, for example host `us-east1-contactcenterinsights.googleapis.com` with a resource location of `us-east1`.
+- The source table lists the `eu` endpoint twice (rows "Multi Region" and "EU (multi-region)"); both rows are kept as written.
+- CMEK is available in all locations except `global`. A BigQuery dataset in the `EU` multi-region can only receive exports from `europe-*` locations (see the export page).
+- The Python snippet is a fragment and is tagged `text`: it assumes `ClientOptions`, `contact_center_insights_v1` and `project_id` are already defined. The source also shows PowerShell and says to see the Cloud Logging documentation on regionalized logs to control the region where your logs are stored.
+
+## Related
+
+- [cmek.md](./cmek.md)
+- [export.md](./export.md)
+- [pub-sub.md](./pub-sub.md)

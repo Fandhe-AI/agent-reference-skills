@@ -1,0 +1,77 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/topic-modeling
+---
+
+# Topic modeling
+
+Create, fine-tune, deploy, undeploy and delete a topic model (the `issueModels` resource) in CX Insights, and use a deployed model to infer topics in conversations. The create call needs the model type `TYPE_V2`.
+
+## Signature / Usage
+
+### Create a topic model (REST)
+
+Call `create` on the `issueModel` resource with a display name, a training data configuration and `modelType` `TYPE_V2`; optionally set `languageCode` to train a model for a specific language. `MODEL_NAME` is a human-readable name for the new issue model.
+
+```json
+{
+  "displayName": "MODEL_NAME",
+  "inputDataConfig": {
+    "filter": "medium=\"CHAT\"",
+    "customTaxonomy": {
+      "taxonomyEntries": [
+        {
+          "displayName": "reschedule car service"
+        },
+        {
+          "displayName": "problem with windshield wipers"
+        }
+      ]
+    },
+    "industry": "auto",
+    "issueGranularity": "STANDARD"
+  },
+  "modelType": "TYPE_V2",
+  "languageCode": "en-US"
+}
+```
+
+Save the body in `request.json` and run:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/issueModels" )
+```
+
+### Other operations
+
+- Deploy: use the console (**Topic Models** > the model > **Deploy**) so the model can analyze future conversations.
+- Undeploy: call `undeploy` on the `issueModel` resource (long-running operation).
+- Delete: call `delete` on the `issueModel` resource (long-running operation).
+- Infer topics in real time: call `create` on the `analyses` resource; omit the annotator selector to run all annotators. The result is in `analysisResult`.
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/topic-modeling (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- The `contactcenterinsights.v1` Discovery document defines `IssueModelInputDataConfig` with `filter`, `medium` (deprecated) and `trainingConversationsCount` only; it has no `customTaxonomy`, `industry` or `issueGranularity` field. A search of all the Discovery documents checked found no `customTaxonomy`, `taxonomyEntries` or `issueGranularity` in any of them, and no `industry` property anywhere in the `contactcenterinsights.v1` document (including the `V1alpha1` and `V1main` schemas embedded in it). The request body above is kept verbatim from the source; those three fields are not confirmed by the Discovery document (revision `20261104`), and the request may be rejected if the service does not accept them.
+- Data recommendations: V2 models can work with small datasets with a minimum of 100 conversations, each with at least 5 back-and-forth turns between an agent and a customer; 1,000 to 10,000 conversations are recommended. Import data as audio files or JSON-formatted text files (see the conversation data format page).
+- Console create: **Topic models** > **Create New**, enter **Model display name**, select **Model size**; optional language (French, German, Italian, Spanish and Portuguese are supported for non-English models); choose all or filtered conversations; optional **Industry template**; enter or upload custom topics; **Start Training**.
+- Permissions: `contactcenterinsights.issueModels.create` (create; the console also needs `resourcemanager.projects.get`), `contactcenterinsights.analyses.create` (infer), `contactcenterinsights.issueModels.undeploy`, `contactcenterinsights.issueModels.delete`.
+- Before you begin: the service account roles must allow write access to the project and read access to the Cloud Storage API. The source names Project > Owner and Project > Editor (`roles/owner`, `roles/editor`) as the roles that provide write access; both are broad primitive roles that grant far more than topic modeling needs, so prefer narrower roles with the permissions above.
+- Creating a topic model is a long-running operation: you cannot create one during a conversation with an end user at runtime, and a job with the minimum 1,000 conversations can take up to an hour or more (the source gives the minimum as 100 conversations in its data recommendations and as 1,000 here; both are kept as written). Poll the operation to see if it has completed (the response is `projects/PROJECT_ID/locations/us-central1/operations/OPERATION_ID`). The example uses the `us-central1` location of the global instance.
+- Fine-tuning (console): add a topic with **Topic Name** and **Topic Description**, edit a topic name or description, or remove a topic from the final topic list and the inference results. After removing a topic, re-analyze previously labeled conversations to overwrite the previous result. Re-analyze from **Conversation Hub** (single conversation: **Re-analyze**; bulk: filter **Analysis Status = Has been analyzed**, then **Analyze**).
+- Undeploying is needed to change a deployed topic model before using it on new conversations. Try undeploy and delete in a disposable project first.
+- The source also shows PowerShell.
+
+## Related
+
+- [analysis-rule.md](./analysis-rule.md)
+- [create-analyze-conversation-api.md](./create-analyze-conversation-api.md)
+- [query-metrics-api.md](./query-metrics-api.md)

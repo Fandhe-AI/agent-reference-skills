@@ -1,0 +1,142 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/ingest-conversations-api
+---
+
+# Ingest conversations with the API
+
+Import audio and transcript files with their metadata. Import a single file with the `UploadConversation` API, or bulk import all the files in a Cloud Storage bucket with the `IngestConversations` API. Both return a long-running operation.
+
+## Signature / Usage
+
+### Import a single audio file (`conversations:upload`)
+
+An audio file is transcribed if the conversation contains only an `audio_uri` in the `DataSource`; otherwise the provided `transcript_uri` is read and used. Request JSON body (placeholders are unquoted in the source):
+
+```text
+{ 
+  "conversation": { 
+    "data_source": { 
+      "gcs_source": { "audio_uri": AUDIO_URI }
+    }
+  },
+  "redaction_config": {
+    "deidentify_template": DEIDENTIFY_TEMPLATE,
+    "inspect_template": INSPECT_TEMPLATE
+  },
+  "speech_config": {
+    "speech_recognizer": RECOGNIZER_NAME
+  }
+}
+```
+
+Save the request body in `request.json` and run:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d @request.json \
+    "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/conversations:upload" )
+```
+
+### Bulk import (`conversations:ingest`)
+
+Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional.
+
+```json
+{
+  "gcsSource":  {
+    "bucketUri": "GCS_BUCKET_URI",
+    "bucketObjectType": "TRANSCRIPT"
+  },
+  "transcriptObjectConfig": { "medium": "MEDIUM" },
+  "conversationConfig": {"agentId": "AGENT_ID"}
+}
+```
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:ingest" )
+```
+
+### Configure project redaction, speech and analysis defaults
+
+Save the request body (a `Settings` object with the fields named in `updateMask`; the source does not show one) in `request.json` and run:
+
+Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X PATCH \
+    -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+    -H "Content-Type: application/json; charset=utf-8" \
+    -d @request.json \
+    "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/settings?updateMask=redaction_config,speech_config,analysis_config.upload_conversation_analysis_percentage" )
+```
+
+### Metadata file
+
+Adapted (not in the official docs): added the two missing commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"` so the example is valid JSON.
+
+```json
+{
+  "customer_satisfaction_rating": 5,
+  "agent_info": [
+    {
+      "agent_id": "123456",
+      "display_name": "Agent Name",
+      "team": "Agent Team",
+      "disposition_code": "resolved"
+    }
+  ],
+  "custom_key": "custom value",
+  "conversation_id": "custom-conversation-id",
+  "start_time": "%Y-%m-%d%ET%H:%M:%E*S%Ez"
+}
+```
+
+## Options / Props
+
+### Request command capabilities
+
+| Request command | Number of files | Speech-to-Text | Redaction | Metadata ingestion | Automatic analysis |
+|---|---|---|---|---|---|
+| UploadConversation | 1 | ✔ | ✔ | ✔ | With analysis rules or the upload conversation analysis percentage in project settings |
+| IngestConversations | All files in a bucket | ✔ | ✔ | ✔ | With analysis rules only |
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/ingest-conversations-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Adapted from the official docs: the source metadata example lacks the commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"`; they were added so the block is valid JSON.
+- Prerequisites: enable the Cloud Storage, Speech-to-Text, Sensitive Data Protection and CX Insights APIs; save dual-channel audio and transcript files in a Cloud Storage bucket with the standard storage class, in a location nearest to you; give the Speech-to-Text and CX Insights service agents access to the bucket objects. Metadata files must be in their own bucket with names matching the conversation file (`gs://transcript-bucket-name/conversation.mp3` and `gs://metadata-bucket-name/conversation.json`).
+- `IngestConversations` does not support importing transcripts together with audio or linking audio with transcripts: store audio and transcripts in separate buckets. Audio ingest skips JSON files in the bucket.
+- Chat transcripts are JSON files, one conversation each, in the conversation data format. Voice transcripts use that format or a Speech-to-Text `SpeechRecognitionResult`.
+- Audio is transcribed with Speech-to-Text batch recognition. If no recognizer is set in Settings or the request, CX Insights creates a default `ccai-insights-recognizer` in the project; it transcribes English speech with the telephony model, default language en-US. Word-time offsets are required.
+- Redaction: Sensitive Data Protection does not redact transcripts unless you supply redaction configs in project Settings, the `UploadConversationRequest` or the `IngestConversationsRequest` (inspection and de-identification templates are supported). Sanitize data yourself to avoid importing personally identifiable information. Speech and redaction settings can be overridden per request; without speech settings the defaults are used and transcripts are not redacted.
+- Corrected from the official docs: the source settings command reads `curl -X POST \` for `.../settings?updateMask=redaction_config,speech_config,analysis_config.upload_conversation_analysis_percentage`; the Discovery document has no `POST` method on `settings` and uses `PATCH v1/projects/{projectsId}/locations/{locationsId}/settings` (`updateSettings`). The source shows no request body for this command. If other fields are set, the source says the `updateMask` can be reduced to `redaction_config`, `speech_config` or `analysis_config.upload_conversation_analysis_percentage`.
+- The analysis rules page says CX Insights denies updates to the old analysis configuration settings in favor of analysis rules, so the `analysis_config.upload_conversation_analysis_percentage` part of this update may be rejected; the two pages are not reconciled in the official docs.
+- `contactcenterinsights.settings.update` is needed to change project settings; `analysis_percentage` in an analysis rule overrides `upload_conversation_analysis_percentage` from project settings.
+- Permissions: `contactcenterinsights.conversations.upload` for single import, `contactcenterinsights.conversations.create` for bulk import.
+- Bulk import limits: conversations already ingested are skipped in later attempts (contents are not scanned for duplicates), and CX Insights allows only one bulk import operation.
+- Metadata: set `gcs_source.metadata_bucket_uri` (bulk) or `data_source.metadata_uri` (single). Custom conversation ID: set the key `ccai_insights_conversation_id` as Cloud Storage custom metadata, or `conversation_id` in the metadata file. Custom keys listed in `custom_metadata_keys` are stored as conversation labels (up to 100). The source also shows quality metadata included directly in a single-file `conversations:upload` curl call (not reproduced here; the source command embeds a literal access-token placeholder).
+- Speech-to-Text quotas: `BatchRecognize` and `GetOperation`, each per-minute per-region. One `UploadConversation` consumes one `BatchRecognize` and possibly more `GetOperation` requests; a bulk import consumes 100 requests of each type.
+- Both requests return a long-running operation: poll it until complete. The examples use the `us-central1` location of the global instance; see the regionalization page for regional instances.
+- The source ingest body also shows an `AUDIO` variant with `agentChannel` and `customerChannel` as strings; the `contactcenterinsights.v1` Discovery document types both as int32 (1 or 2), and the source response example (an Operation with `IngestConversationsMetadata`) is not reproduced. The source also shows PowerShell.
+
+## Related
+
+- [conversation-data-format.md](./conversation-data-format.md)
+- [create-analyze-conversation-api.md](./create-analyze-conversation-api.md)
+- [analysis-rule.md](./analysis-rule.md)
+- [bulk-analyze-api.md](./bulk-analyze-api.md)

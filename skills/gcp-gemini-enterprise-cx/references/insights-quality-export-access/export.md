@@ -1,0 +1,150 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export
+---
+
+# Export Conversation Data to BigQuery
+
+Customer Experience Insights (CX Insights) exports conversation and analysis data to BigQuery for raw queries. The export writes a schema similar to the speech analysis framework and runs as a long-running `Operation` that you can poll.
+
+## Signature / Usage
+
+### Create a target dataset and table
+
+A target table is required. You don't need to specify a schema because the export writes one; if you do specify a schema, you must explicitly define the version. The `EXPORT_VERSION_LATEST_AVAILABLE` value doesn't reliably provide the most recent version and might remove columns from your table. Sending a query with a schema but no version provides an early version by default.
+
+```bash
+bq mk --dataset --location=LOCATION PROJECT:DATASET
+
+bq mk --table PROJECT:DATASET.TABLE
+```
+
+BigQuery has restrictions on the location of its data source, and the restrictions that apply to Cloud Storage buckets also apply to CX Insights. For example, if your BigQuery dataset is in the `EU` multi-region, you can only export CX Insights data from one of the `europe-*` locations.
+
+### Optional request settings
+
+- Filter: export supports all filter combinations of conversation queries. Example (conversations with 10 or more turns handled by `agent_id` "007" between January 1st 2021 and January 2nd 2021 PST): `FILTER='create_time>"2021-01-01T00:00:00-08:00" create_time<"2021-01-02T00:00:00-08:00" agent_id="007" turn_count>="10"'`
+- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name: `KMS_KEY='projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>'`
+- Write disposition: `WRITE_TRUNCATE` (default; if the table exists BigQuery overwrites the table data and uses the schema from the query result) or `WRITE_APPEND` (appends). Example: `WRITE_DISPOSITION='WRITE_APPEND'`
+
+### Export (REST)
+
+Requires the `contactcenterinsights.conversations.list` permission on the parent resource. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `PROJECT_ID`, `DATASET`, `TABLE`, `FILTER_QUERY` (for example `"agent_id=\\"007\\""` exports only conversations of agent 007). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export` with body:
+
+```json
+{
+  "bigQueryDestination": {
+    "projectId": "PROJECT_ID",
+    "dataset": "DATASET",
+    "table": "TABLE"
+  },
+  "filter": "FILTER_QUERY"
+}
+```
+
+Save the body in `request.json` and run:
+
+Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export" )
+```
+
+Response:
+
+```json
+{
+  "name": "projects/PROJECT_ID/locations/us-central1/operations/OPERATION_ID"
+}
+```
+
+### Export (Python)
+
+```python
+from google.cloud import contact_center_insights_v1
+
+
+def export_to_bigquery(
+    project_id: str,
+    bigquery_project_id: str,
+    bigquery_dataset_id: str,
+    bigquery_table_id: str,
+) -> None:
+    """Exports data to BigQuery.
+
+    Args:
+        project_id:
+            The project identifier that owns the data source to be exported.
+            For example, 'my-project'.
+        bigquery_project_id:
+            The project identifier that owns the BigQuery sink to export data to.
+            For example, 'my-project'.
+        bigquery_dataset_id:
+            The BigQuery dataset identifier. For example, 'my-dataset'.
+        bigquery_table_id:
+            The BigQuery table identifier. For example, 'my-table'.
+
+    Returns:
+        None.
+    """
+    # Construct an export request.
+    request = contact_center_insights_v1.ExportInsightsDataRequest()
+    request.parent = (
+        contact_center_insights_v1.ContactCenterInsightsClient.common_location_path(
+            project_id, "us-central1"
+        )
+    )
+    request.big_query_destination.project_id = bigquery_project_id
+    request.big_query_destination.dataset = bigquery_dataset_id
+    request.big_query_destination.table = bigquery_table_id
+    request.filter = 'agent_id="007"'
+
+    # Call the Insights client to export data to BigQuery.
+    insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
+    export_operation = insights_client.export_insights_data(request=request)
+    export_operation.result(timeout=600000)
+    print("Exported data to BigQuery")
+```
+
+### Export to another project
+
+By default the export writes to the project that owns the CX Insights data. To export elsewhere, give the CX Insights service account BigQuery access to the recipient project and put the recipient project ID in the `project_id` field of `BigQueryDestination`:
+
+```bash
+gcloud projects add-iam-policy-binding RECEIVER_PROJECT \
+    --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com \
+    --role=roles/bigquery.admin
+```
+
+### Query the exported data
+
+```bash
+gcloud config set project PROJECT
+bq show DATASET.TABLE
+```
+
+```bash
+bq query --use_legacy_sql=false \
+   "SELECT conversationName FROM DATASET.TABLE"
+```
+
+## Notes
+
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Destructive: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`; try the export into a disposable table first or use `WRITE_APPEND`.
+- Permissive: the source grants `roles/bigquery.admin` to the CX Insights service account on the recipient project; the source says you can restrict access further by granting the service account access to a specific BigQuery dataset instead.
+- REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`, which includes a key version unlike the format shown in the source prose) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
+- The source also shows PowerShell, Java and Node.js forms and the console. For the service account format see the source's known issues page.
+
+## Related
+
+- [bigquery-v19-schema.md](./bigquery-v19-schema.md)
+- [regionalization.md](./regionalization.md)
+- [cmek.md](./cmek.md)
+- [pub-sub.md](./pub-sub.md)
