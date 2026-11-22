@@ -141,10 +141,10 @@ Adapted (not in the official docs): the table is named in full as `PROJECT:DATAS
 bq show --format=prettyjson PROJECT:DATASET.TABLE
 ```
 
-Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`.
+Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
-bq query --use_legacy_sql=false \
+bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
    'SELECT conversationName FROM `PROJECT.DATASET.TABLE`'
 ```
 

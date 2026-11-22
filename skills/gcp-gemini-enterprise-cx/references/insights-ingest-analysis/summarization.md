@@ -77,18 +77,18 @@ Not in the official docs: the source does this with a `Settings.analysisConfig` 
 
 The latest summary of each conversation is in the `latest_summary` field of a BigQuery export (not in the official docs: in the v19 export schema the column is `latestSummary`, with the text in `latestSummary.text`, as the query below uses; this assumes a table exported with `EXPORT_V19`):
 
-Adapted (not in the official docs): the table is named as `` `PROJECT.DATASET.TABLE` `` (the export destination project) instead of the source's `DATASET.TABLE`, so the query does not depend on the active gcloud project.
+Adapted (not in the official docs): the table is named as `` `PROJECT.DATASET.TABLE` `` (the export destination project) instead of the source's `DATASET.TABLE`, so the query does not depend on the active gcloud project, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
-bq query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM `PROJECT.DATASET.TABLE`'
+bq --project_id=JOB_PROJECT query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM `PROJECT.DATASET.TABLE`'
 ```
 
 All summaries (latest and past) are available as sentence-level annotations.
 
-Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, the table is named as `` `PROJECT.DATASET.TABLE` ``, and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
+Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, the table is named as `` `PROJECT.DATASET.TABLE` `` with `--project_id=JOB_PROJECT` (as above), and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
 
 ```bash
-bq query --use_legacy_sql=false <<'EOF'
+bq --project_id=JOB_PROJECT query --use_legacy_sql=false <<'EOF'
 SELECT
   conversationName,
   sen.sentence,

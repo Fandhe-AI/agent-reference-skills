@@ -10,10 +10,10 @@ Column definitions of the BigQuery table written by the Customer Experience Insi
 
 Query an exported table (snippet borrowed from the export page):
 
-Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` (the export destination project) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`.
+Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` (the export destination project) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
-bq query --use_legacy_sql=false \
+bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
    'SELECT conversationName FROM `PROJECT.DATASET.TABLE`'
 ```
 
