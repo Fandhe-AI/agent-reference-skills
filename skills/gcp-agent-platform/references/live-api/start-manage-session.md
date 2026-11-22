@@ -1,0 +1,254 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session
+---
+
+# Start and manage Gemini Live API sessions
+
+A session is a continuous stream of audio or text exchanged with a Gemini Live model. Session lifecycle, from handshake to graceful termination, is controlled by the developer. This page covers starting a session (Agent Studio, Google Gen AI SDK, or WebSockets), extending and resuming sessions, updating system instructions and tools, context window compression, transcription and CMEK.
+
+## Signature / Usage
+
+### Start a session (Gen AI SDK)
+
+Authenticate with an API key or application default credentials (ADC) first:
+
+```bash
+gcloud auth application-default login
+```
+
+```python
+import asyncio
+from google import genai
+
+# Replace the PROJECT_ID and LOCATION with your Project ID and location.
+client = genai.Client(vertexai=True, project="PROJECT_ID", location="LOCATION")
+
+# Configuration
+MODEL = "gemini-3.8-live"
+config = {
+   "response_modalities": ["audio"],
+}
+
+async def main():
+   # Establish WebSocket session
+   async with client.aio.live.connect(model=MODEL, config=config) as session:
+       print("Session established. Sending audio...")
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### Detect an impending termination (goAway)
+
+This snippet runs inside the `async with client.aio.live.connect(...) as session:` block of an `async` function, as in the session example above.
+
+```python
+async for response in session.receive():
+    if response.go_away is not None:
+        # The connection will soon be terminated
+        print(response.go_away.time_left)
+```
+
+### Resume a previous session
+
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`.
+
+```python
+import asyncio
+from google import genai
+from google.genai import types
+import websockets
+
+# Replace the PROJECT_ID and LOCATION with your Project ID and location.
+client = genai.Client(vertexai=True, project="PROJECT_ID", location="LOCATION")
+
+# Configuration
+MODEL = "gemini-3.8-live"
+
+async def resumable_session_example():
+    """Demonstrates session resumption by connecting, disconnecting, and reconnecting."""
+    session_handle = None
+
+    print("Starting a new session...")
+    try:
+        async with client.aio.live.connect(
+            model=MODEL,
+            config=types.LiveConnectConfig(
+                response_modalities=["audio"],
+                session_resumption=types.SessionResumptionConfig(handle=None),
+            ),
+        ) as session:
+            await session.send_client_content(
+                turns=types.Content(role="user", parts=[types.Part(text="Hello!")])
+            )
+            async for message in session.receive():
+                if message.session_resumption_update:
+                    update = message.session_resumption_update
+                    if update.resumable and update.new_handle:
+                        session_handle = update.new_handle
+                        print(f"Received session handle: {session_handle}")
+                        # For demonstration, we break to simulate a disconnect
+                        # after receiving a handle.
+                        break
+                if message.server_content and message.server_content.turn_complete:
+                    break
+    except websockets.exceptions.WebSocketException as e:
+        print(f"Initial connection failed: {e}")
+        return
+
+    if not session_handle:
+        print("Did not receive a session handle. Cannot demonstrate resumption.")
+        return
+
+    print(f"\nSimulating disconnect and reconnecting with handle {session_handle}...")
+
+    try:
+        async with client.aio.live.connect(
+            model=MODEL,
+            config=types.LiveConnectConfig(
+                response_modalities=["audio"],
+                session_resumption=types.SessionResumptionConfig(handle=session_handle),
+            ),
+        ) as session:
+            print("Successfully resumed session.")
+            await session.send_client_content(
+                turns=types.Content(role="user", parts=[types.Part(text="I am back!")])
+            )
+            async for message in session.receive():
+                if message.session_resumption_update:
+                    update = message.session_resumption_update
+                    if update.resumable and update.new_handle:
+                        session_handle = update.new_handle
+                        print(f"Received updated session handle: {session_handle}")
+                if message.server_content:
+                    print(f"Received server content: {message.server_content}")
+                    if message.server_content.turn_complete:
+                        break
+            print("Resumed session finished.")
+    except websockets.exceptions.WebSocketException as e:
+        print(f"Failed to resume session: {e}")
+
+if __name__ == "__main__":
+    asyncio.run(resumable_session_example())
+```
+
+Transparent mode returns the index of the client message that corresponds with the context snapshot, so you know which client message to send again:
+
+Adapted (not in the official docs): the config key `"session_resumption_config"` became `"session_resumption"`, the `LiveConnectConfig` field name in google-genai 3.6.1 (a dict config is validated as `LiveConnectConfig(**config)`, which forbids unknown keys).
+
+```python
+config = {
+   "response_modalities": ["audio"],
+   "session_resumption": {
+    "transparent": True,
+   }
+}
+```
+
+### Update system instructions during a session
+
+Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`): send text content with the `system` role.
+
+This and the next snippet run inside the `async with client.aio.live.connect(...) as session:` block of an `async` function, as in the session example above.
+
+Adapted (not in the official docs): the call is awaited and its keyword is `turns` instead of `content`; in google-genai 3.6.1 `send_client_content` is a coroutine (`async def`) whose content parameter is `turns`.
+
+```python
+await session.send_client_content(
+      turns=types.Content(
+          role="system", parts=[types.Part(text="new system instruction")]
+      ),
+      turn_complete=False
+  )
+```
+
+Gemini 3.8 Live (`gemini-3.8-live`): send a `BidiGenerateContentContextUpdate` message (Gen AI SDK `send_context_update`; WebSockets `context_update` field). Do not send client content with the `system` role to Gemini 3.8 Live.
+
+```python
+from google.genai import types
+
+# Replace the system instruction.
+await session.send_context_update(
+    system_instruction="Respond only in Spanish."
+)
+
+# Replace the tool list.
+get_current_weather = types.FunctionDeclaration(
+    name="get_current_weather",
+    description="Get the current weather in a given location",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={"location": types.Schema(type=types.Type.STRING)},
+    ),
+)
+await session.send_context_update(
+    tools=[types.Tool(function_declarations=[get_current_weather])]
+)
+
+# Remove all tools.
+await session.send_context_update(tools=[])
+```
+
+### Context window compression
+
+```python
+config = {
+   "response_modalities": ["audio"],
+   # Configures compression
+   "context_window_compression" : {
+    "trigger_tokens": 10000,
+    "sliding_window": {"target_tokens" : 512}
+   }
+}
+```
+
+### Audio transcription
+
+Add `input_audio_transcription` and `output_audio_transcription` and include `text` in `response_modalities`. `language_codes` accepts BCP-47 codes as hints (recommended, especially for short prompts).
+
+```python
+config = {
+    "response_modalities": ["audio", "text"],
+    "input_audio_transcription": {
+        "language_codes": ["en-US"]
+    },
+    "output_audio_transcription": {},
+}
+```
+
+## Options / Props
+
+### Context window compression ranges
+
+| Setting (API flag) | Minimum value | Maximum value |
+|---|---|---|
+| Maximum context length (`trigger_tokens`) | 5,000 | 128,000 |
+| Target context size (`target_tokens`) | 0 | 128,000 |
+
+## Notes
+
+- Session lifetime (from the source): "Without context window compression, audio-only sessions are limited to 15 minutes, and audio-video sessions are limited to 2 minutes due to token limits." Context window compression can extend sessions to an unlimited amount of time. "The lifetime of a connection is limited to around 10 minutes due to WebSocket connection constraints"; a `GoAway` message arrives before the connection ends ("60 seconds before the session ends", per the extend section).
+- Concurrent sessions: "For `gemini-live-2.5-flash-native-audio`, you can have up to 1,000 concurrent sessions per project by default." For `gemini-3.8-live`, concurrent session quotas apply to both Gemini Live API sessions and Live Avatar sessions; see the Quotas and System Limits page filtered for `gemini-3.8-live` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-live#concurrent-session-quotas).
+- Session resumption: "You can resume a previous session within 24 hours." "The resumption window is finite (typically around 10 minutes). If the client does not reconnect within this timeframe, the session state is discarded to free up server resources."
+- Context window: real-time streamed data uses 25 tokens per second (TPS) for audio and 258 TPS for video; all Gemini Live API models have a context window limit of 128k tokens.
+- WebSockets (from the source): the connection uses a standard WebSocket handshake; "The endpoint is regional and uses OAuth 2.0 bearer tokens for authentication", typically passed in the WebSocket headers (`Authorization: Bearer [TOKEN]`). The source's example connects to `wss://{LOCATION}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent` with the model `projects/{PROJECT_ID}/locations/{LOCATION}/publishers/google/models/{MODEL_ID}` and sends `{"setup": {"model": MODEL, "generation_config": config}}` first.
+- Gemini 3.8 Live context update fields: `system_instruction` "Replaces the system instruction from the setup message for the rest of the session."; `tools` "Replaces the session's entire list of tools. Include every tool that the model should still be able to use. To remove all tools, send an empty list."
+- `genai.Client(vertexai=True, ...)` as written in the source: google-genai 3.6.1 documents `vertexai` as "Legacy flag for `enterprise`" (`google/genai/client.py`), so both `vertexai=True` and `enterprise=True` select Agent Platform.
+- Session extension is only available with the Google Gen AI SDK, not Agent Studio.
+- If you need zero data retention, do not enable session resumption (default: disabled). Enable it with the `sessionResumption` field of `BidiGenerateContentSetup`; the server then sends periodic `SessionResumptionUpdate` messages.
+- The model and most parameters are immutable once the setup message is processed; system instructions can be adjusted mid-session.
+- Updating system instruction or tools invalidates the prompt cache and can increase latency of the next response. Fields not set keep their values; updates are processed in order.
+- A tools update that includes server-side tools: declare `google_search` in the setup message to use Grounding with Google Search after a tools update. Web Grounding for Enterprise, Agent Search and RAG Engine tools can only be declared in the setup message; a `context_update` including them returns `INVALID_ARGUMENT`. Function declarations can be added in any tools update.
+- Concurrent session quotas are checked at session start and apply to both Standard pay-as-you-go and Provisioned Throughput.
+- CMEK: session resumption data can be encrypted with a serving profile (supported in the `us` and `eu` multi-regions; `global` is not supported). Steps: enable the Cloud KMS API and Agent Platform API; create a Cloud KMS key in `us` or `eu`; grant the Gemini Enterprise Agent Platform service agent `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key; create a serving profile with `scope` set to `GEMINI_LIVE` and `cmekConfig.encryptionSpec.kmsKeyName` set to your key. Data stored before the profile exists is not re-encrypted. Details: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
+- The source also shows Console (Agent Studio > Stream realtime), a WebSocket Python handshake example (omitted: it uses IPython `!gcloud` syntax and does not import `json`, so it is not runnable as written) and a response-processing loop for transcriptions. The WebSocket details are in the Notes above.
+- Corrected from the official docs: the resumption example called `await session.send_content(content=types.Content(...))` twice; google-genai 3.6.1 (`google/genai/live.py`) defines `send_client_content(*, turns=..., turn_complete=True)`, `send_realtime_input`, `send_tool_response` and `send_context_update` on `AsyncSession` but no `send_content`. (ADK's `LiveRequestQueue.send_content`, used in configure-gemini-capabilities.md, is a different class.)
+- Corrected from the official docs: the transparent-mode config used `"session_resumption_config": {"transparent": True}`; the google-genai 3.6.1 `LiveConnectConfig` field is `session_resumption` (`SessionResumptionConfig` has `handle` and `transparent`).
+- Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [live-api-reference.md](./live-api-reference.md)
+- [send-audio-video-streams.md](./send-audio-video-streams.md)
+- [configure-gemini-capabilities.md](./configure-gemini-capabilities.md)

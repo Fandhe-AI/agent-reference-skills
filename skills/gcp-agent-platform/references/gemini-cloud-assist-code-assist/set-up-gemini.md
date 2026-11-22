@@ -1,0 +1,121 @@
+---
+source: https://docs.cloud.google.com/cloud-assist/set-up-gemini
+---
+
+# Set Up Gemini Cloud Assist
+
+An administrator must complete initial setup for a project or a folder before team members can use Gemini Cloud Assist (Preview). Project setup can use the console, gcloud or the REST API; folder setup is console only.
+
+## Signature / Usage
+
+### Enable APIs and grant roles with gcloud (project)
+
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration.
+
+```bash
+gcloud services enable geminicloudassist.googleapis.com --project=PROJECT_ID
+```
+
+```bash
+gcloud services enable geminicloudassist.googleapis.com --project PROJECT_ID
+```
+
+```bash
+gcloud services enable cloudasset.googleapis.com designcenter.googleapis.com appoptimize.googleapis.com apphub.googleapis.com --project PROJECT_ID
+```
+
+```text
+Waiting for async operation operations/acf.2e2fcfce-8327-4984-9040-a67777082687 to complete...
+Operation finished successfully.
+```
+
+```bash
+gcloud projects add-iam-policy-binding PROJECT_ID \
+  --member=PRINCIPAL --role=roles/geminicloudassist.user
+```
+
+Repeat the grant for `roles/cloudasset.viewer`.
+
+### Enable the API and grant roles with REST (project)
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  "https://serviceusage.googleapis.com/v1/projects/PROJECT_ID/services/geminicloudassist.googleapis.com:enable" )
+```
+
+Request body for `getIamPolicy`:
+
+```json
+{
+  "options": {
+    "requestedPolicyVersion": 3
+  }
+}
+```
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json" \
+  "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy" )
+```
+
+Bindings to add to the `bindings` array of the policy returned by `getIamPolicy` (copy that policy to a new JSON file first):
+
+```text
+{
+  "role": "roles/geminicloudassist.user",
+  "members": [
+    "PRINCIPAL"
+  ]
+},
+{
+  "role": "roles/cloudasset.viewer",
+  "members": [
+    "PRINCIPAL"
+  ]
+}
+```
+
+Apply the updated policy with `setIamPolicy`. The request body must wrap the policy in a `policy` object (see Notes):
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json" \
+  "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy" )
+```
+
+## Notes
+
+- Caution: Gemini Cloud Assist can store data in any Google Cloud data center globally. Do not enable the Gemini Cloud Assist API for projects that have data residency or customer-managed encryption key (CMEK) requirements.
+- Important: projects added to a configured folder later do not automatically have Gemini Cloud Assist enabled; enable it for each new project.
+- At folder level, API enablement applies to all existing projects in the folder; block exceptions with the "Restrict Resource Service Usage" organization policy constraint on those projects.
+- The REST `services:enable` call returns a long-running operation whose `name` can be used to check the status; the source does not show polling it.
+- The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `setIamPolicy` replaces the project's whole allow policy, so try it in a disposable project first. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
+- Required APIs: `geminicloudassist.googleapis.com` (enabling it also enables the Gemini for Google Cloud API, `cloudaicompanion.googleapis.com`), plus `cloudasset.googleapis.com`, `designcenter.googleapis.com`, `appoptimize.googleapis.com` and `apphub.googleapis.com`. Roles to grant: Gemini Cloud Assist User (`roles/geminicloudassist.user`) and Cloud Asset Viewer (`roles/cloudasset.viewer`).
+- Folder setup is console only; the gcloud CLI and the API can't set up folders. In folder setup, grant the same two roles on the folder. For applications in a folder, also enable application management at the folder level (this creates a management project linked to a billing account) and grant the same roles on the management project.
+- If the organization uses custom constraints, check the "Permissions required for chat" section of the IAM requirements page so chat is not blocked.
+- The source also shows Console steps for project and folder setup and links to optional "recommended APIs".
+- Optional: configure project settings at https://docs.cloud.google.com/gemini/docs/admin-settings
+- Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Source: https://docs.cloud.google.com/cloud-assist/set-up-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+
+## Related
+
+- [iam-requirements.md](./iam-requirements.md)
+- [overview.md](./overview.md)
+- [chat-panel.md](./chat-panel.md)

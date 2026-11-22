@@ -1,0 +1,74 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-sdk
+---
+
+# Get started with Gemini Live API using the Gen AI SDK
+
+Tutorial that connects to Gemini Live API with the Google Gen AI SDK for Python. You run a demo app with a FastAPI backend (WebSocket endpoint) that wraps `genai.Client` and a plain JavaScript frontend capturing audio and video.
+
+## Signature / Usage
+
+### Clone the demo app
+
+Prerequisites: Git and Python 3.
+
+```bash
+git clone https://github.com/GoogleCloudPlatform/generative-ai.git &&
+cd generative-ai/gemini/multimodal-live-api/native-audio-websocket-demo-apps/plain-js-python-sdk-demo-app
+```
+
+### Configure environment variables
+
+The only variable needed is the project ID. Replace `PROJECT_ID` with your Google Cloud project ID.
+
+```bash
+echo "PROJECT_ID=PROJECT_ID" > .env
+```
+
+### Backend connection
+
+The `GeminiLive` class in `gemini_live.py` wraps `genai.Client`:
+
+The excerpt below comes from inside an `async` method of that class; the official guide does not reproduce the whole file, so `self`, `config`, `send_audio`, `send_video` and `receive_responses` come from the surrounding code, and `asyncio` must be imported.
+
+```python
+# Connects using the SDK
+async with self.client.aio.live.connect(model=self.model, config=config) as session:
+    # Manages input/output queues
+    await asyncio.gather(
+        send_audio(),
+        send_video(),
+        receive_responses()
+    )
+```
+
+### Run the backend server
+
+```bash
+pip3 install -r requirements.txt
+```
+
+```bash
+gcloud auth application-default login
+```
+
+```bash
+python3 main.py
+```
+
+Then open http://localhost:8000 and click **Connect**.
+
+## Notes
+
+- Project structure (from the source): `main.py` (FastAPI server and WebSocket endpoint), `gemini_live.py` (Gemini Live API wrapper using Gen AI SDK), `requirements.txt` (Python dependencies), and under `frontend/`: `index.html` (User Interface), `main.js` (Application logic), `gemini-client.js` (WebSocket client for backend communication), `media-handler.js` (Audio/Video capture and playback), `pcm-processor.js` (AudioWorklet for PCM processing).
+- The frontend sends base64-encoded media chunks to the backend and plays back audio responses. Interactions: text input (**Send**), voice input (**Start mic**), video input (**Start camera**); Gemini responds using audio.
+- Authentication uses Application Default Credentials (`gcloud auth application-default login`) on the backend.
+- The demo app is on GitHub, not part of the docs; review it before running.
+- This uses the Agent Platform endpoint with ADC; Gemini Developer API keys belong to the `google-gemini-api` skill.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-sdk (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [get-started-websocket.md](./get-started-websocket.md)
+- [configure-language-voice.md](./configure-language-voice.md)
+- [configure-gemini-capabilities.md](./configure-gemini-capabilities.md)

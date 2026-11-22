@@ -1,0 +1,118 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini
+---
+
+# Send chat prompts to Gemini
+
+How to send text and multi-turn chat prompts to a Gemini model on Gemini Enterprise Agent Platform (formerly Vertex AI) with the Google Gen AI SDK or the REST API. The page also covers streaming versus non-streaming responses and how multi-turn chat is billed.
+
+## Signature / Usage
+
+### Python: set up and generate text
+
+```
+pip install --upgrade google-genai
+```
+
+```bash
+# Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
+# with appropriate values for your project.
+export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
+export GOOGLE_CLOUD_LOCATION=global
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+response = client.models.generate_content(
+    model="gemini-3.8-flash",
+    contents="How does AI work?",
+)
+print(response.text)
+# Example response:
+# Okay, let's break down how AI works. It's a broad field, so I'll focus on the ...
+#
+# Here's a simplified overview:
+# ...
+```
+
+### Python: streaming chat
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+chat_session = client.chats.create(model="gemini-3.5-flash")
+
+for chunk in chat_session.send_message_stream("Why is the sky blue?"):
+    print(chunk.text, end="")
+# Example response:
+# The
+#  sky appears blue due to a phenomenon called **Rayleigh scattering**. Here's
+#  a breakdown of why:
+# ...
+```
+
+### REST: multi-turn request
+
+Request body (the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders are replaced before sending):
+
+```bash
+cat > request.json << 'EOF'
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": { "text": "TEXT1" }
+    },
+    {
+      "role": "model",
+      "parts": { "text": "What a great question!" }
+    },
+    {
+      "role": "user",
+      "parts": { "text": "TEXT2" }
+    }
+  ],
+  "generation_config": {
+    "temperature": TEMPERATURE
+  }
+}
+EOF
+```
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD" )
+```
+
+## Notes
+
+- The official example passes a single object for `parts`; the Discovery document (`aiplatform.v1`) defines `Content.parts` as an array. The example is kept as written.
+- REST replacements: `GENERATE_RESPONSE_METHOD` is `streamGenerateContent` (streamed as it's generated, to reduce perceived latency) or `generateContent` (returned after it's fully generated); `LOCATION` is the region to process the request; `PROJECT_ID` is your project ID; `MODEL_ID` is the model ID of the multimodal model; `TEXT1` is the first prompt of the multi-turn conversation (for example `What are all the colors in a rainbow?`); `TEXT2` is the second prompt (for example `Why does it appear when it rains?`); `TEMPERATURE` controls randomness in token selection during sampling when `topP` and `topK` are applied (`1.0` is the recommended starting value; increase it if the response is too generic, too short or a fallback response; increasing it to at least `0.1` may help if the model enters infinite generation).
+- Agent Studio console parameters: Model; Region; Temperature; Output token limit (maximum tokens generated; a token is approximately four characters, 100 tokens are roughly 60-80 words); Add stop sequence (optional, up to five; generation stops when one is met and it isn't included in the response); under Advanced, Top-K (`1` is greedy decoding, `3` selects from the three most probable tokens using temperature), Top-P (tokens are selected from most to least probable until their probabilities sum to top-P; `0` gives the least variable results), and Enable Grounding.
+- Multi-turn behavior: Agent Platform locally stores the initial content and prompts and sends all of it with each subsequent request, so the input cost of each message is a running total of everything already sent. For a sufficiently large initial content, use context caching when you create the initial model object.
+- System instructions can steer the model (for example a persona for a customer-service chatbot); see the system instructions code samples page.
+- The source states the Google Gen AI SDK can be used if you are using Gemini 2.5 Flash. The source examples use differing model IDs (`gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-2.5-flash`, `gemini-3-flash-preview`); they are copied as written.
+- The host `LOCATION-aiplatform.googleapis.com` must agree with `LOCATION` in the path; for `global` the host is `aiplatform.googleapis.com`.
+- The source shows the REST request with `generation_config` (snake_case) in the body.
+- The Python example uses Application Default Credentials and the Google Gen AI SDK (`google-genai`) against Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`); Gemini Developer API keys of Google AI Studio belong to the `google-gemini-api` skill.
+- The source also shows Console steps, Go, Node.js, Java, C#, PowerShell and a sample JSON response. For mobile and web apps the source points to the Firebase AI Logic client SDKs.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [control-generated-output.md](./control-generated-output.md)
+- [system-instruction-introduction.md](./system-instruction-introduction.md)

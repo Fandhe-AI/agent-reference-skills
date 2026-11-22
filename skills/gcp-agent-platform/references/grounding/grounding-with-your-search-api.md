@@ -1,0 +1,310 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api
+---
+
+# Grounding with your search API
+
+Ground Gemini in any search service you own. During a generation request Gemini calls an external API endpoint you provide with a search query; your API returns snippets that Gemini uses as the source of truth. A generation request supports up to 10 grounding sources and multi-tool queries, so this can be combined with other grounding sources such as Google Search.
+
+## Signature / Usage
+
+### Search API contract
+
+Gemini sends `POST` requests with this body:
+
+```json
+{
+  "query": "the user's search query string"
+}
+```
+
+Your API returns a JSON array; each object must contain `snippet` and `uri`. Return an empty array when no results are found.
+
+```json
+[
+  {
+    "snippet": "A text snippet containing the answer or relevant information.",
+    "uri": "A URI/URL linking to the source of the information, or a relevant identifier."
+  },
+  {
+    "snippet": "Another piece of information.",
+    "uri": "https://example.com/another-source"
+  }
+]
+```
+
+### Python (Google Gen AI SDK)
+
+```bash
+pip install --upgrade google-genai
+```
+
+```bash
+# Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
+# with appropriate values for your project.
+export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
+export GOOGLE_CLOUD_LOCATION=global
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+Adapted (not in the official docs): the API key is read from an environment variable instead of being a string literal in code.
+
+```python
+import os
+
+from google import genai
+from google.genai.types import (
+    GenerateContentConfig,
+    ExternalApi,
+    Retrieval,
+    Tool,
+    HttpOptions,
+)
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+# Replace with your API details
+EXTERNAL_API_ENDPOINT = "YOUR_EXTERNAL_API_ENDPOINT"  # e.g., https://YOUR_GATEWAY_HOSTNAME/v0/search
+EXTERNAL_API_KEY = os.environ["EXTERNAL_API_KEY"]
+
+tool = Tool(
+    retrieval=Retrieval(
+        external_api=ExternalApi(
+            api_spec="SIMPLE_SEARCH",
+            endpoint=EXTERNAL_API_ENDPOINT,
+            api_auth={
+                "apiKeyConfig": {
+                    "apiKeyString": EXTERNAL_API_KEY
+                }
+            }
+        )
+    )
+)
+
+response = client.models.generate_content(
+    model="gemini-2.5-flash",  # Or another supported model
+    contents="What can you tell me about product Y based on my API?", # Your query
+    config=GenerateContentConfig(
+        tools=[tool],
+    ),
+)
+
+print(response.text)
+```
+
+### REST
+
+```text
+POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent
+```
+
+```json
+{
+  "contents": [{
+      "role": "user",
+      "parts": [{
+          "text": "PROMPT"
+      }]
+  }],
+  "tools": [{
+      "retrieval": {
+        "externalApi": {
+          "api_spec": "SIMPLE_SEARCH",
+          "endpoint": "EXTERNAL_API_ENDPOINT",
+          "apiAuth": {
+            "apiKeyConfig": {
+              "apiKeyString": "EXTERNAL_API_KEY"
+            }
+          }
+        }
+      }
+  }]
+}
+```
+
+Save the body as `request.json` and run:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+-d @request.json \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent" )
+```
+
+### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
+
+```python
+import functions_framework
+import json
+from flask import jsonify
+
+@functions_framework.http
+def custom_search_wrapper(request):
+    """
+    HTTP Cloud Function to provide a minimal, fixed response for Gemini grounding.
+    """
+    if request.method != 'POST':
+        return 'Only POST requests are accepted', 405
+
+    request_json = request.get_json(silent=True)
+
+    if not request_json or 'query' not in request_json:
+        return jsonify({"error": "Invalid request. JSON body with 'query' field is required."}), 400
+
+    user_query = request_json['query']
+    print(f"Received query: '{user_query}'. Responding with fixed data.")
+
+    # --- FIXED RESPONSE ---
+    # This is a hardcoded response. In a real scenario, you would
+    # use the 'user_query' to fetch relevant data.
+    fixed_results = [
+        {
+            "snippet": "This is a fixed snippet from your custom Search API. The original query was: " + user_query,
+            "uri": "https://example.com/docs/fixed-test-data"
+        },
+        {
+            "snippet": "Another piece of fixed information to demonstrate the list format.",
+            "uri": "https://example.com/another-fixed-source"
+        }
+    ]
+    # --- END OF FIXED RESPONSE ---
+
+    return jsonify(fixed_results)
+```
+
+`requirements.txt`:
+
+```text
+functions-framework>=3.0.0
+Flask>=2.0.0
+```
+
+From the directory containing `main.py` and `requirements.txt`:
+
+```bash
+gcloud functions deploy custom_search_wrapper \
+  --runtime python311 \
+  --trigger-http \
+  --entry-point custom_search_wrapper \
+  --region YOUR_REGION \
+  --allow-unauthenticated \
+  --gen2
+```
+
+### Secure with API Gateway and an API key
+
+`openapi-spec.yaml` (replace `YOUR_CLOUD_FUNCTION_TRIGGER_URL` with the function's trigger URL, format `https://....run.app`):
+
+```yaml
+swagger: '2.0'
+info:
+  title: Custom Search API for Gemini Grounding
+  description: Wraps an internal search function, secured by API Key for Gemini.
+  version: 1.0.0
+schemes:
+  - https
+produces:
+  - application/json
+consumes:
+  - application/json
+paths:
+  /v0/search: # TODO: This will be part of API endpoint URL change if necessary
+    post:
+      summary: Custom search endpoint for Gemini
+      operationId: customSearchForGemini # TODO: Change if needed
+      x-google-backend:
+        address: YOUR_CLOUD_FUNCTION_TRIGGER_URL # TODO: Replace with your Cloud Function trigger URL
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            type: object
+            properties:
+              query:
+                type: string
+      security:
+        - api_key_query: []
+      responses:
+        '200':
+          description: Search results
+          schema:
+            type: array
+            items:
+              type: object
+              properties:
+                snippet:
+                  type: string
+                uri:
+                  type: string
+        '400':
+          description: Invalid request
+        '401':
+          description: Unauthorized (Missing or invalid API key)
+        '500':
+          description: Internal server error
+securityDefinitions:
+  api_key_query:
+    type: apiKey
+    name: key # Gemini will send its API key using this query parameter name
+    in: query
+```
+
+```bash
+# 1. Create an API
+gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_ID
+
+# 2. Create an API Config from your OpenAPI spec
+gcloud api-gateway api-configs create v1 \
+  --api=custom-search-gemini-api \
+  --openapi-spec=openapi-spec.yaml \
+  --project=YOUR_PROJECT_ID \
+  --display-name="Version 1"
+
+# 3. Create a Gateway
+gcloud api-gateway gateways create custom-search-gateway \
+  --api=custom-search-gemini-api \
+  --api-config=v1 \
+  --location=YOUR_REGION \
+  --project=YOUR_PROJECT_ID
+```
+
+The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`; the full endpoint is `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev/v0/search`, and a call with the key is `.../v0/search?key=YOUR_GENERATED_API_KEY`.
+
+## Options / Props
+
+### `externalApi` tool fields
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `api_spec` | — | — | `"SIMPLE_SEARCH"` tells Gemini to use the predefined input and output schema. |
+| `endpoint` | — | — | The full URL to your API Gateway endpoint, such as `https://YOUR_GATEWAY_HOSTNAME/v0/search`. |
+| `apiAuth.apiKeyConfig.apiKeyString` | — | — | The API key Gemini uses to authenticate with your API, appended as `?key=<YOUR_API_KEY>` to the endpoint URL. |
+
+## Notes
+
+- Search API requirements: `POST` with a JSON body `{"query": ...}`; the response is a JSON array of objects, each with `snippet` and `uri`, or an empty array when no results are found; authentication is an API key sent as a query parameter named `key`; a generation request supports up to 10 grounding sources.
+- Supported models: Gemini Robotics ER 2 (preview), Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Live, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image, Gemini 3 Pro Image, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash with Gemini Live API native audio, Gemini 2.5 Flash.
+- Before you begin: enable the Agent Platform API (`aiplatform.googleapis.com`) in the project; install and initialize the Google Cloud CLI to follow the endpoint setup.
+- Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
+- Corrected from the official docs: the source labels the dependency file `requirements.py` but the deployment step refers to `requirements.txt`; the contents are pip requirements.
+- The function name `custom_search_wrapper` in `gcloud functions deploy` is kept as written; the gcloud 593.0.0 help for `functions deploy` describes `NAME` only as the "ID of the function or fully qualified identifier for the function" and states no character rules, and `--gen2` / `--runtime` are current (not deprecated) flags there.
+- The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
+- Permissive setting: `--allow-unauthenticated` makes the Cloud Run function publicly invokable; the source adds it because API Gateway handles authentication, and the function's trigger URL (`https://....run.app`) is therefore reachable without credentials. Try it in a disposable project first.
+- API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
+- The Discovery document for `aiplatform` v1 marks `apiAuth` as deprecated in favor of `authConfig` on `ExternalApi`; the source examples use `apiAuth`, copied as written. The source REST body writes `api_spec` in snake case (the Discovery field name is `apiSpec`).
+- The source REST uses API version `v1beta1`; the Python example sets `api_version="v1"`.
+- The source also shows PowerShell and response examples (with `"..."` placeholders); they are omitted.
+- Distance line: the Gen AI SDK here targets the Agent Platform endpoint with ADC; Gemini Developer API keys are the `google-gemini-api` skill.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [overview.md](./overview.md)
+- [grounding-with-google-search.md](./grounding-with-google-search.md)

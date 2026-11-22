@@ -1,0 +1,302 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities
+---
+
+# Configure Gemini capabilities in Live API
+
+Configure tool use (function calling, Model Context Protocol tools, Grounding with Google Search) and live audio capabilities (affective dialog, proactive audio) for Gemini Live API sessions.
+
+## Signature / Usage
+
+### Function calling
+
+All functions must be declared at the start of the session by sending tool definitions as part of the `LiveConnectConfig` message. Gemini Live API supports asynchronous function calling (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/asynchronous-function-calling).
+
+Adapted (not in the official docs): removed a stray `)` after `await session.send_realtime_input(text=text_input)` that made the sample a syntax error.
+
+```python
+import asyncio
+
+from google import genai
+from google.genai.types import (
+    Content,
+    LiveConnectConfig,
+    Part,
+)
+
+# Initialize the client.
+client = genai.Client(
+    enterprise=True,
+    project="GOOGLE_CLOUD_PROJECT",  # Replace with your project ID
+    location="LOCATION",  # Replace with your location
+)
+
+MODEL_ID = "gemini-3.8-live"
+
+
+def get_current_weather(location: str) -> str:
+    """Example method. Returns the current weather.
+
+    Args:
+        location: The city and state, e.g. San Francisco, CA
+    """
+    weather_map: dict[str, str] = {
+        "Boston, MA": "snowing",
+        "San Francisco, CA": "foggy",
+        "Seattle, WA": "raining",
+        "Austin, TX": "hot",
+        "Chicago, IL": "windy",
+    }
+    return weather_map.get(location, "unknown")
+
+
+async def main():
+    config = LiveConnectConfig(
+        response_modalities=["AUDIO"],
+        tools=[get_current_weather],
+    )
+
+    async with client.aio.live.connect(
+        model=MODEL_ID,
+        config=config,
+    ) as session:
+        text_input = "Get the current weather in Boston."
+        print(f"Input: {text_input}")
+
+        await session.send_realtime_input(text=text_input)
+
+        async for message in session.receive():
+            if message.tool_call:
+                function_responses = []
+                for function_call in message.tool_call.function_calls:
+                    print(f"FunctionCall > {function_call}")
+                    # Execute the tool and send the response back to the model.
+                    result = get_current_weather(**function_call.args)
+                    function_responses.append(
+                        {
+                            "name": function_call.name,
+                            "response": {"result": result},
+                            "id": function_call.id,
+                        }
+                    )
+                if function_responses:
+                    await session.send_tool_response(function_responses=function_responses)
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### Grounding with Google Search
+
+Include `google_search` in the `tools` list. "Unlike function calling, the server-side integration handles the retrieval of information automatically."
+
+```python
+import asyncio
+
+from google import genai
+from google.genai.types import (
+    Content,
+    LiveConnectConfig,
+    Part,
+)
+
+# Initialize the client.
+client = genai.Client(
+    enterprise=True,
+    project="GOOGLE_CLOUD_PROJECT",  # Replace with your project ID
+    location="LOCATION",  # Replace with your location
+)
+
+MODEL_ID = "gemini-3.8-live"
+
+
+async def main():
+    config = LiveConnectConfig(
+        response_modalities=["AUDIO"],
+        tools=[{"google_search": {}}],
+    )
+
+    async with client.aio.live.connect(
+        model=MODEL_ID,
+        config=config,
+    ) as session:
+        text_input = "What is the current weather in Toronto, Canada?"
+        print(f"Input: {text_input}")
+
+        await session.send_realtime_input(text=text_input)
+
+        async for message in session.receive():
+            # Consume the messages from the model.
+            # In native audio, the model response is in audio format.
+            pass
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
+```
+
+### MCP tools with the Agent Development Kit (ADK)
+
+Install ADK with the `mcp` extra:
+
+```bash
+pip install "google-adk[mcp]"
+```
+
+Replace `PROJECT_ID` with your Google Cloud project ID and `MCP_SERVER_URL` with your Streamable HTTP MCP server URL (for example, `http://127.0.0.1:8765/mcp`).
+
+```python
+import asyncio
+import contextlib
+import os
+
+from google.adk.agents import Agent, LiveRequestQueue, RunConfig
+from google.adk.agents.run_config import StreamingMode
+from google.adk.runners import InMemoryRunner
+from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
+from google.genai import types
+
+os.environ.setdefault("GOOGLE_GENAI_USE_ENTERPRISE", "TRUE")
+os.environ.setdefault("GOOGLE_CLOUD_PROJECT", "PROJECT_ID")
+os.environ.setdefault("GOOGLE_CLOUD_LOCATION", "us-central1")
+
+async def main() -> None:
+  # 1. Connect to the Streamable HTTP MCP service
+  mcp_toolset = McpToolset(
+      connection_params=StreamableHTTPConnectionParams(
+          url="MCP_SERVER_URL",
+      )
+  )
+
+  # 2. Create the ADK Agent with a Gemini Live model and the MCP toolset
+  agent = Agent(
+      name="mcp_live_agent",
+      model="gemini-3.8-live",
+      instruction="You are a helpful assistant. Use the provided MCP tools when needed.",
+      tools=[mcp_toolset],
+  )
+
+  runner = InMemoryRunner(agent=agent, app_name="mcp_live_demo")
+  session = await runner.session_service.create_session(
+      app_name="mcp_live_demo",
+      user_id="user_1",
+  )
+
+  # 3. Configure bidirectional streaming and send a prompt
+  live_request_queue = LiveRequestQueue()
+  run_config = RunConfig(
+      streaming_mode=StreamingMode.BIDI,
+      response_modalities=[types.Modality.AUDIO],
+      output_audio_transcription=types.AudioTranscriptionConfig(),
+  )
+
+  live_request_queue.send_content(
+      types.Content(
+          role="user",
+          parts=[types.Part.from_text(text="What is the weather in Paris?")],
+      )
+  )
+
+  # 4. Stream Live events (ADK automatically executes MCP tools)
+  awaiting_post_tool_response = False
+  saw_function_response = False
+  has_model_output = False
+
+  try:
+    async with contextlib.aclosing(
+        runner.run_live(
+            user_id="user_1",
+            session_id=session.id,
+            live_request_queue=live_request_queue,
+            run_config=run_config,
+        )
+    ) as live_events:
+      async for event in live_events:
+        for call in event.get_function_calls():
+          print(f"[MCP Tool Call] {call.name}({call.args})")
+          awaiting_post_tool_response = True
+          saw_function_response = False
+          has_model_output = False
+
+        for resp in event.get_function_responses():
+          print(f"[MCP Tool Response] {resp.name} -> {resp.response}")
+          saw_function_response = True
+
+        if event.output_transcription and event.output_transcription.text:
+          if not awaiting_post_tool_response or saw_function_response:
+            has_model_output = True
+            awaiting_post_tool_response = False
+          if event.output_transcription.finished:
+            print(f"[Transcript] {event.output_transcription.text}")
+
+        # Wait for the final response turn after tool execution completes
+        if event.turn_complete:
+          if awaiting_post_tool_response or not has_model_output:
+            continue
+          live_request_queue.close()
+          break
+  finally:
+    await mcp_toolset.close()
+    await runner.close()
+
+if __name__ == "__main__":
+  asyncio.run(main())
+```
+
+### Affective dialog
+
+```python
+config = LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    enable_affective_dialog=True,
+)
+```
+
+### Proactive audio
+
+`ProactivityConfig` is in `google.genai.types` (google-genai 3.6.1), like `LiveConnectConfig`; the official sample does not import it.
+
+```python
+config = LiveConnectConfig(
+    response_modalities=["AUDIO"],
+    proactivity=ProactivityConfig(proactive_audio=True),
+)
+```
+
+Example conversation from the source:
+
+```text
+Prompt: "You are an AI assistant in Italian cooking; only chime in when the topic is about Italian cooking."
+
+Speaker A: "I really love cooking!" (No response from Gemini.)
+
+Speaker B: "Oh yes, me too! My favorite is French cuisine." (No response from
+Gemini.)
+
+Speaker A: "I really like Italian food; do you know how to make a pizza?"
+
+(Italian cooking topic triggers response from Gemini.)
+Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
+```
+
+## Notes
+
+- Function calling: "To enable function calling, include `function_declarations` in the `tools` list in the setup message". The model generates a function call; your application executes the code and sends the results back to the model.
+- MCP tools: "The Google Gen AI SDK doesn't automatically execute Model Context Protocol (MCP) tool calls in Gemini Live API sessions." Either manage MCP tool calls directly (your application manages the MCP client session, executes tool calls and returns results with `send_tool_response`) or use the ADK `McpToolset` class, which discovers tools from your MCP server, converts their schemas into function declarations, runs MCP tool calls during the bidirectional stream, and sends the tool responses back to the model. The ADK sample's `live_request_queue.send_content(...)` is the ADK `LiveRequestQueue` method (google-adk 2.15.0 `google/adk/live/live_request_queue.py`), not the Gen AI SDK session method `send_client_content`.
+- Affective dialog: "Affective dialog configuration is only required for `gemini-live-2.5-flash-native-audio`. This section doesn't apply to `gemini-3.8-live`." When enabled, the model attempts to understand and respond based on the tone of voice and emotional expressions of the user.
+- Proactive audio: "Proactive audio configuration is only required for `gemini-live-2.5-flash-native-audio`. Proactive audio is included in `gemini-3.8-live`." Configure the `proactivity` field in the setup message and set `proactive_audio` to `true`.
+- The Gemini API does not support combining search tools (such as `googleSearch`) with non-search tools (such as function calling or the Agent Platform RAG Engine `retrieval` tool) in the same setup request. Multiple tools are supported only when they are all search tools.
+- Risk: tool calls are chosen by the model. The function-calling sample runs a local lookup only; the MCP sample lets ADK run whatever tools your MCP server exposes, so expose only tools you trust the model to call and point `MCP_SERVER_URL` at a server you control (the source example uses plain `http://` on localhost).
+- Affective Dialog "can produce unexpected results".
+- Proactive audio billing: input audio tokens are charged while Gemini listens; output audio tokens are charged only when Gemini responds. Pricing: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
+- Proactive audio behaviors: responds with minimal latency after the user finishes, avoids interruptions from background noise or external chatter, handles back-channel interruptions, and can co-listen to an audio file and answer questions about it later.
+- Corrected from the official docs: removed a stray `)` line (`        )`) after `await session.send_realtime_input(text=text_input)` in the function-calling sample.
+- The source also shows several Colab notebook links.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [start-manage-session.md](./start-manage-session.md)
+- [live-api-reference.md](./live-api-reference.md)
+- [configure-language-voice.md](./configure-language-voice.md)

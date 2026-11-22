@@ -1,0 +1,160 @@
+---
+source: https://docs.cloud.google.com/cloud-assist/configure-mcp
+---
+
+# Configure MCP for Gemini Cloud Assist
+
+Model Context Protocol (MCP) exposes Gemini Cloud Assist and Application Design Center agentic capabilities to third-party tools such as Antigravity, Gemini CLI and Cursor. The Gemini Cloud Assist MCP tools use the agents-as-tools pattern: each tool call starts an agent that makes its own Google Cloud calls.
+
+## Signature / Usage
+
+### Authenticate with Application Default Credentials
+
+```bash
+gcloud auth application-default login
+```
+
+### Antigravity (`mcp_config.json`, uses ADC)
+
+```json
+{
+  "mcpServers": {
+    "gemini_cloud_assist": {
+      "serverUrl": "https://geminicloudassist.googleapis.com/mcp",
+      "headers": {},
+      "authProviderType": "google_credentials"
+    },
+    "application_design_center": {
+      "serverUrl": "https://designcenter.googleapis.com/mcp",
+      "headers": {},
+      "authProviderType": "google_credentials"
+    }
+  }
+}
+```
+
+### Cursor (static OAuth, credentials from environment variables)
+
+```json
+{
+  "mcpServers": {
+    "gemini_cloud_assist": {
+      "url": "https://geminicloudassist.googleapis.com/mcp",
+      "auth": {
+        "CLIENT_ID": "${env:OAUTH_CLIENT_ID}",
+        "CLIENT_SECRET": "${env:OAUTH_CLIENT_SECRET}",
+        "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+      }
+    },
+    "application_design_center": {
+      "url": "https://designcenter.googleapis.com/mcp",
+      "auth": {
+        "CLIENT_ID": "${env:OAUTH_CLIENT_ID}",
+        "CLIENT_SECRET": "${env:OAUTH_CLIENT_SECRET}",
+        "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+      }
+    }
+  }
+}
+```
+
+### Gemini CLI
+
+Install as an extension:
+
+```bash
+gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp
+```
+
+Or add to `~/.gemini/settings.json` (user scope) or `.gemini/settings.json` (workspace scope):
+
+```json
+{
+  "mcpServers": {
+    "gemini_cloud_assist": {
+      "httpUrl": "https://geminicloudassist.googleapis.com/mcp",
+      "authProviderType": "google_credentials",
+      "oauth": {
+        "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+      },
+      "timeout": 600000
+    },
+    "application_design_center": {
+      "httpUrl": "https://designcenter.googleapis.com/mcp",
+      "authProviderType": "google_credentials",
+      "oauth": {
+        "scopes": ["https://www.googleapis.com/auth/cloud-platform"]
+      },
+      "timeout": 600000
+    }
+  }
+}
+```
+
+Skill file layout for Gemini CLI:
+
+```text
+.gemini/
+└── skills/
+    ├── design-and-deploy/
+    │   └── SKILL.md
+    └── google-gemini-cloud-assist/
+        └── SKILL.md
+```
+
+### Example `manage_application` request from the recommended skill (read-only get)
+
+```json
+{
+  "project": "my-project",
+  "location": "us-central1",
+  "spaceId": "my-space",
+  "applicationId": "my-app",
+  "operation": "APPLICATION_OPERATION_GET"
+}
+```
+
+## Options / Props
+
+### Gemini Cloud Assist MCP tools (server `https://geminicloudassist.googleapis.com/mcp`)
+
+| Tool | Purpose |
+|---|---|
+| `ask_cloud_assist` | Primary interface for Google Cloud assistance and the Gemini Cloud Assist agent; encompasses the other tools |
+| `design_infra` | Design and architect infrastructure; works with App Design Center MCP server tools |
+| `investigate_issue` | Troubleshooting, quick or deeper through an Investigation resource |
+| `invoke_operation` | Create, update and delete resources; functional only when Agent Actions are enabled; the only path for write operations |
+| `optimize_costs` | Analyze, track and optimize costs; read-only analysis |
+
+### App Design Center MCP tools (server `https://designcenter.googleapis.com/mcp`)
+
+| Tool | Purpose |
+|---|---|
+| `setup_adc` | One-time initialization of the App Design Center environment |
+| `manage_application` | Deploy a verified design or get the status and details of an existing deployment |
+| `manage_application_template` | Save the design as a template, export Terraform files, or update the design |
+| `assess_best_practices` | Security and configuration audit of a design before deployment against Security Command Center frameworks |
+| `list_application_templates` | List available application designs |
+
+## Notes
+
+- Required permission: `mcp.googleapis.com/tools.call`, included in roles such as `roles/geminicloudassist.user`, `roles/geminicloudassist.editor` and `roles/geminicloudassist.admin`. The IAM requirements page lists the same permission as `mcp.tools.call`; both spellings are copied from the official pages.
+- OAuth redirect URIs for client tools: ChatGPT `https://chatgpt.com/connector_platform_oauth_redirect` (origin `https://chatgpt.com`); Claude.ai, Claude Code and Claude Desktop `https://claude.ai/api/mcp/auth_callback`; Cursor web `https://www.cursor.com/agents/mcp/oauth/callback`; Cursor desktop `http://localhost:8787/callback`; Gemini Enterprise `https://vertexaisearch.cloud.google.com/oauth-redirect`.
+- Recommended skill routing in the source's `SKILL.md`: `design_infra` commands are `manage_app_design`, `generate_terraform`, `generate_gcloud`, `generate_bigquery`, `generate_kubernetes_yaml` and `debug_deployment`; `invoke_operation` operation types are `GKE_APPLY` (raw YAML manifests) and `GKE_PATCH` (JSON patches), with `userQuery` as a stringified JSON object holding `operation_type` and `gke_apply` or `gke_patch` details; every Gemini Cloud Assist tool returns a `contextId` to pass on later turns.
+- `gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp` installs a Gemini CLI extension from that GitHub repository; review the repository before installing it.
+- Private preview: integrating Gemini Cloud Assist with third-party tools using MCP requires requesting access from your Google Cloud account team. Preview terms apply (Pre-GA Offering Terms).
+- Do not treat these MCP tools as stable APIs or configure them through procedural API clients; tool names and parameters may be renamed, redefined, removed or added. The capabilities stay stable but the invocation interface changes.
+- The source step "Enable the MCP service in your project" uses `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`; that command is not present in the gcloud 593.0.0 help (only a removed `gcloud beta api-registry mcp enable` exists), so it is not reproduced in a fence. Verify it against your installed gcloud. Also install the gcloud CLI beta components.
+- Creating an OAuth 2.0 client needs `oauthconfig.clients.create`, which `roles/geminicloudassist.user` normally lacks; for third-party clients that need OAuth credentials (Claude, ChatGPT, Cursor) the source recommends that an administrator creates one shared client ID and secret per client tool. Treat client secrets like passwords; the secret can be copied only once. Keep secrets in environment variables as the Cursor block does.
+- Gemini Enterprise is an organization-wide configuration: an administrator registers both MCP servers once as custom MCP server data stores (Gemini Enterprise > Data stores > Custom MCP Server, entering the OAuth client ID and secret). This is distinct from Integration Connectors (`gcp-integration`); the Gemini Enterprise side is covered by `gcp-agent-search`.
+- Codex Enterprise uses the same `mcp_config.json` block as Antigravity. The skills described here (`SKILL.md` for Gemini Cloud Assist and App Design Center) are Google's agent skills for these MCP tools; Claude Code and Claude.ai connectors configured here only connect to Google's MCP servers (Claude Code's own MCP settings are in `anthropic-claude-code-extend`).
+- Using `invoke_operation` through a client agent can mutate Google Cloud resources (for example GKE apply and patch); the recommended skill asks the user to confirm before applying YAML.
+- The source also shows Console and client UI steps for ChatGPT, Claude.ai, Claude Code, Claude Desktop, Cursor and Gemini Enterprise, and two full `SKILL.md` texts (Design and deploy infrastructure, Operate on Google Cloud) whose workflow phases (design, best-practices assessment, deploy, troubleshoot up to 5 retries, verify) are not reproduced.
+- Source: https://docs.cloud.google.com/cloud-assist/configure-mcp (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+
+## Related
+
+- [overview.md](./overview.md)
+- [iam-requirements.md](./iam-requirements.md)
+- [custom-instructions.md](./custom-instructions.md)

@@ -1,0 +1,41 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions
+---
+
+# Get inferences overview
+
+An inference is the output of a trained ML model. Agent Platform offers two methods: online inferences (synchronous, against a model deployed to an `Endpoint`) and batch inferences (asynchronous, against a `Model` that isn't deployed to an endpoint).
+
+## Signature / Usage
+
+Online inference from a deployed model:
+
+```bash
+gcloud ai endpoints predict ENDPOINT_ID \
+  --region=LOCATION_ID \
+  --json-request=request.json
+```
+
+### Test your model locally
+
+Deploy a `LocalModel` to a `LocalEndpoint` with the Agent Platform SDK for Python during development and testing. This iterates faster and avoids online endpoint deployment and inference costs. Local deployment is for local development and testing, not for production. Even if your client is not written in Python, you can use the Agent Platform SDK for Python to launch the container and server and test requests from your client.
+
+### Get inferences from custom trained models
+
+Import your model first; it becomes a `Model` resource visible in Model Registry. Then either get batch inferences, or deploy the model to an endpoint and get online inferences.
+
+## Notes
+
+- Method:
+  - Online inference: Request target: Synchronous request to a model deployed to an `Endpoint`; Resource: `Endpoint`, `Model`; When to use: Requests in response to application input or timely inference; compute resources are associated with the model for low latency
+  - Batch inference: Request target: Asynchronous request sent directly to the `Model` resource; Resource: `BatchPredictionJob`; When to use: No immediate response needed; process accumulated data with a single request
+- Before sending an online request you must deploy the `Model` resource to an endpoint.
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (same scope; this page has no code).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-predictions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [get-online-predictions.md](./get-online-predictions.md)
+- [deploy-model-api.md](./deploy-model-api.md)
+- [choose-endpoint-type.md](./choose-endpoint-type.md)
+- [model-registry-introduction.md](./model-registry-introduction.md)

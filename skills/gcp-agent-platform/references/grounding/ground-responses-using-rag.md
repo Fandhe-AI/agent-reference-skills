@@ -1,0 +1,79 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+---
+
+# Ground responses using RAG Engine
+
+Grounding connects model responses to verifiable sources; the recommended best practice is retrieval-augmented generation (RAG), where retrieval is usually done with a search engine over an index embedded with the semantic meaning of the source text. RAG Engine on Gemini Enterprise Agent Platform is selected as the grounding source in Agent Studio by choosing a corpus, or passed as a `retrieval` tool in a `generateContent` request.
+
+## Signature / Usage
+
+### Agent Studio (Google Cloud console)
+
+1. Go to the **Agent Studio** page.
+2. In the side panel, under **Model settings**, go to the **Grounding** section and turn on the **Your data** toggle.
+3. In the configuration pane, select **RAG Engine** as the grounding source.
+4. From the **Corpus** list, select your corpus name.
+5. In the **Top-K Similarity** field, select **20**, which is the default.
+6. Click **Save**.
+
+### REST
+
+Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (a `GenerateContent` call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking):
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" \
+-d '{
+  "contents": {
+    "role": "user",
+    "parts": {
+      "text": "INPUT_PROMPT"
+    }
+  },
+  "tools": {
+    "retrieval": {
+      "disable_attribution": false,
+      "vertex_rag_store": {
+        "rag_resources": {
+            "rag_corpus": "RAG_CORPUS_RESOURCE"
+          },
+        "rag_retrieval_config": {
+          "top_k": SIMILARITY_TOP_K,
+          "ranking": {
+            "rank_service": {
+              "model_name": "RANKER_MODEL_NAME"
+            }
+          }
+        }
+      }
+    }
+  }
+}' )
+```
+
+## Notes
+
+- Mix-and-match building: services and component APIs that implement the RAG lifecycle, such as the Agent Search on Gemini Enterprise Agent Platform Builder API, let you implement a RAG solution with the Grounding generation API (implement grounding, or link to a retrieval provider for the complete RAG lifecycle), the Document layout parser (Document AI and Gemini for document understanding, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/layout-parser-integration), Gemini Enterprise Agent Platform Vector Search (a highly performant search service with a high-quality vector database), and the Check grounding API (compares RAG output with the retrieved facts so that all statements are grounded before the response is returned).
+- REST replacements (from the retrieval and ranking page): `PROJECT_ID`; `LOCATION` (the region to process the request); `MODEL_NAME` (for example `gemini-3.8-flash`); `GENERATION_METHOD` (`generateContent` or `streamGenerateContent`); `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `SIMILARITY_TOP_K` (optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
+- The official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays. The example is kept as written.
+- The snippet also uses snake_case field names, and `SIMILARITY_TOP_K` is an unquoted numeric placeholder inside the JSON string.
+- Search tools such as `googleSearch` can't be combined with non-search tools such as the RAG Engine `retrieval` tool in one `generateContent` request (see grounding-with-google-search.md).
+- RAG Engine itself (corpora, import, retrieval) is documented at https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview.
+- Responsible AI and safety filters: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+- The source page has no code block; the snippet is borrowed from the RAG Engine retrieval and ranking page.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [overview.md](./overview.md)
+- [grounding-with-vertex-ai-search.md](./grounding-with-vertex-ai-search.md)
+- [grounding-with-google-search.md](./grounding-with-google-search.md)

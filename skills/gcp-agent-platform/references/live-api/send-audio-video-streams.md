@@ -1,0 +1,132 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams
+---
+
+# Send audio and video streams to Gemini Live API
+
+How to configure and transmit audio and video data for real-time, bidirectional communication with Gemini models. Real-time audio needs strict adherence to sample rates and careful buffer management for low latency and natural interruptibility.
+
+## Signature / Usage
+
+### Send streaming audio
+
+The send and receive snippets on this page are fragments: run inside an `async` function that holds an active Live API `session` (as in the `async with client.aio.live.connect(...) as session:` examples in [start-manage-session.md](./start-manage-session.md)), with `chunk_data` or `audio_queue` prepared as their comments say.
+
+```python
+import asyncio
+# Assumes session is an active Live API session
+# and chunk_data contains bytes of raw 16-bit PCM audio at 16 kHz.
+from google.genai import types
+# Send audio input data in chunks
+await session.send_realtime_input(
+    audio=types.Blob(data=chunk_data, mime_type="audio/pcm;rate=16000")
+)
+```
+
+### Process streaming audio
+
+The client must maintain a playback buffer. The server streams audio in chunks within `server_content` messages; the client decodes, buffers and plays the data.
+
+```python
+import asyncio
+# Assumes session is an active Live API session
+# and audio_queue is an asyncio.Queue for buffering audio for playback.
+import numpy as np
+
+async for msg in session.receive():
+    server_content = msg.server_content
+    if server_content:
+        # 1. Handle Interruption
+        if server_content.interrupted:
+            print("\n[Interrupted] Flushing buffer...")
+            # Clear the Python queue
+            while not audio_queue.empty():
+                try: audio_queue.get_nowait()
+                except asyncio.QueueEmpty: break
+            # Send signal to worker to reset hardware buffers if needed
+            await audio_queue.put(None)
+            continue
+
+        # 2. Process Audio chunks
+        if server_content.model_turn:
+            for part in server_content.model_turn.parts:
+                if part.inline_data:
+                    # Add PCM data to playback queue
+                    await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='int16'))
+```
+
+### Send streaming video
+
+Like the audio snippets, the first video snippet must run inside an `async` function that holds an active Live API `session` (as in the `async with client.aio.live.connect(...) as session:` examples in [start-manage-session.md](./start-manage-session.md)).
+
+```python
+import asyncio
+# Assumes session is an active Live API session
+# and chunk_data contains bytes of a JPEG image.
+from google.genai import types
+# Send video input data in chunks
+await session.send_realtime_input(
+    media=types.Blob(data=chunk_data, mime_type="image/jpeg")
+)
+```
+
+Capture a frame, encode it as a JPEG blob and transmit it using the `realtime_input` message structure:
+
+```python
+import cv2
+import asyncio
+from google.genai import types
+
+async def send_video_stream(session):
+    # Open webcam
+    cap = cv2.VideoCapture(0)
+
+    while True:
+        ret, frame = cap.read()
+        if not ret: break
+
+        # 1. Resize to optimal resolution (768x768 max)
+        frame = cv2.resize(frame, (768, 768))
+
+        # 2. Encode as JPEG
+        _, buffer = cv2.imencode('.jpg', frame,)
+
+        # 3. Send as realtime input
+        await session.send_realtime_input(
+            media=types.Blob(data=buffer.tobytes(), mime_type="image/jpeg")
+        )
+
+        # 4. Wait 1 second (1 FPS)
+        await asyncio.sleep(1.0)
+
+    cap.release()
+```
+
+### Configure media resolution
+
+```python
+config = {
+    "response_modalities": ["audio"],
+    "media_resolution": "low",
+}
+```
+
+## Options / Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `media_resolution` | — | — | "Lower resolution reduces token usage and latency, while higher resolution improves detail recognition. Supported values include `low`, `medium`, and `high`." |
+
+## Notes
+
+- Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
+- Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
+- `media_resolution`: google-genai 3.6.1 names the `MediaResolution` enum members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`; the source's short values are kept as written.
+- The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [start-manage-session.md](./start-manage-session.md)
+- [configure-gemini-capabilities.md](./configure-gemini-capabilities.md)
+- [live-api-reference.md](./live-api-reference.md)

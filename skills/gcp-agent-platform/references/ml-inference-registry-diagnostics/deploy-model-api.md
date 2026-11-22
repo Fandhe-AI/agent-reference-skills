@@ -1,0 +1,238 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api
+---
+
+# Deploy a model with gcloud or the API
+
+To deploy a model to a public endpoint with the gcloud CLI or the API, get the ID of an existing endpoint and then deploy the model to it. A deployed model gets an ID that distinguishes it from other models on the endpoint.
+
+## Signature / Usage
+
+### Get the endpoint ID (gcloud)
+
+```bash
+  gcloud ai endpoints list \
+      --region=LOCATION_ID \
+      --filter=display_name=ENDPOINT_NAME
+```
+
+Note the number in the `ENDPOINT_ID` column.
+
+### Get the endpoint ID (REST)
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints?filter=display_name=ENDPOINT_NAME" )
+```
+
+```json
+{
+  "endpoints": [
+    {
+      "name": "projects/PROJECT_NUMBER/locations/LOCATION_ID/endpoints/ENDPOINT_ID",
+      "displayName": "ENDPOINT_NAME",
+      "etag": "AMEw9yPz5pf4PwBHbRWOGh0PcAxUdjbdX2Jm3QO_amguy3DbZGP5Oi_YUKRywIE-BtLx",
+      "createTime": "2020-04-17T18:31:11.585169Z",
+      "updateTime": "2020-04-17T18:35:08.568959Z"
+    }
+  ]
+}
+```
+
+### Deploy the model (gcloud)
+
+Deploys without GPUs and without splitting traffic between multiple `DeployedModel` resources:
+
+```bash
+gcloud ai endpoints deploy-model ENDPOINT_ID\
+  --region=LOCATION_ID \
+  --model=MODEL_ID \
+  --display-name=DEPLOYED_MODEL_NAME \
+  --min-replica-count=MIN_REPLICA_COUNT \
+  --max-replica-count=MAX_REPLICA_COUNT \
+  --traffic-split=0=100
+```
+
+`--traffic-split=0=100` sends 100% of traffic to the new `DeployedModel` (temporary ID `0`). If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one:
+
+Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash).
+
+```bash
+gcloud ai endpoints deploy-model ENDPOINT_ID\
+  --region=LOCATION_ID \
+  --model=MODEL_ID \
+  --display-name=DEPLOYED_MODEL_NAME \
+  --min-replica-count=MIN_REPLICA_COUNT \
+  --max-replica-count=MAX_REPLICA_COUNT \
+  --traffic-split=0=20,OLD_DEPLOYED_MODEL_ID=80
+```
+
+### Deploy the model (REST)
+
+Request URL (`POST`):
+
+```text
+POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel
+```
+
+Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; the unquoted `*_COUNT` / traffic placeholders are replaced by numbers before sending.
+
+```text
+{
+  "deployedModel": {
+    "model": "projects/PROJECT/locations/us-central1/models/MODEL_ID",
+    "displayName": "DEPLOYED_MODEL_NAME",
+    "dedicatedResources": {
+       "machineSpec": {
+         "machineType": "MACHINE_TYPE",
+         "acceleratorType": "ACCELERATOR_TYPE",
+         "acceleratorCount": "ACCELERATOR_COUNT"
+       },
+       "minReplicaCount": MIN_REPLICA_COUNT,
+       "maxReplicaCount": MAX_REPLICA_COUNT,
+       "requiredReplicaCount": REQUIRED_REPLICA_COUNT
+     }
+  },
+  "trafficSplit": {
+    "0": TRAFFIC_SPLIT_THIS_MODEL,
+    "DEPLOYED_MODEL_ID_1": TRAFFIC_SPLIT_MODEL_1,
+    "DEPLOYED_MODEL_ID_2": TRAFFIC_SPLIT_MODEL_2
+  }
+}
+```
+
+Save the body as `request.json` and run:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @request.json \
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel" )
+```
+
+The response is a long-running operation:
+
+```json
+{
+  "name": "projects/PROJECT_ID/locations/LOCATION/endpoints/ENDPOINT_ID/operations/OPERATION_ID",
+  "metadata": {
+    "@type": "type.googleapis.com/google.cloud.aiplatform.v1.DeployModelOperationMetadata",
+    "genericMetadata": {
+      "createTime": "2020-10-19T17:53:16.502088Z",
+      "updateTime": "2020-10-19T17:53:16.502088Z"
+    }
+  }
+}
+```
+
+### Deploy the model (Python)
+
+Adapted (not in the official docs): the source sample has no import lines although it uses `Optional`, `Dict`, `Sequence`, `Tuple`, `aiplatform` and `explain`; the imports were added (`from google.cloud import aiplatform` as in the source's endpoint-list sample, `explain` from `google.cloud.aiplatform.explain` in google-cloud-aiplatform 2.10.0).
+
+```python
+from typing import Dict, Optional, Sequence, Tuple
+
+from google.cloud import aiplatform
+from google.cloud.aiplatform import explain
+
+
+def deploy_model_with_dedicated_resources_sample(
+    project,
+    location,
+    model_name: str,
+    machine_type: str,
+    endpoint: Optional[aiplatform.Endpoint] = None,
+    deployed_model_display_name: Optional[str] = None,
+    traffic_percentage: Optional[int] = 0,
+    traffic_split: Optional[Dict[str, int]] = None,
+    min_replica_count: int = 1,
+    max_replica_count: int = 1,
+    accelerator_type: Optional[str] = None,
+    accelerator_count: Optional[int] = None,
+    explanation_metadata: Optional[explain.ExplanationMetadata] = None,
+    explanation_parameters: Optional[explain.ExplanationParameters] = None,
+    metadata: Optional[Sequence[Tuple[str, str]]] = (),
+    sync: bool = True,
+):
+    """
+    model_name: A fully-qualified model resource name or model ID.
+          Example: "projects/123/locations/us-central1/models/456" or
+          "456" when project and location are initialized or passed.
+    """
+
+    aiplatform.init(project=project, location=location)
+
+    model = aiplatform.Model(model_name=model_name)
+
+    # The explanation_metadata and explanation_parameters should only be
+    # provided for a custom trained model and not an AutoML model.
+    model.deploy(
+        endpoint=endpoint,
+        deployed_model_display_name=deployed_model_display_name,
+        traffic_percentage=traffic_percentage,
+        traffic_split=traffic_split,
+        machine_type=machine_type,
+        min_replica_count=min_replica_count,
+        max_replica_count=max_replica_count,
+        accelerator_type=accelerator_type,
+        accelerator_count=accelerator_count,
+        explanation_metadata=explanation_metadata,
+        explanation_parameters=explanation_parameters,
+        metadata=metadata,
+        sync=sync,
+    )
+
+    model.wait()
+
+    print(model.display_name)
+    print(model.resource_name)
+    return model
+```
+
+## Notes
+
+- Placeholders:
+  - `LOCATION_ID`: The region where you are using Agent Platform
+  - `PROJECT_ID`: Your project ID
+  - `PROJECT_NUMBER`: Your project's automatically generated project number
+  - `ENDPOINT_NAME`: The display name for the endpoint
+  - `ENDPOINT_ID`: The ID for the endpoint
+  - `MODEL_ID`: The ID for the model to be deployed
+  - `DEPLOYED_MODEL_NAME`: A name for the `DeployedModel`; you can use the display name of the `Model`
+  - `MIN_REPLICA_COUNT`: Minimum number of nodes. The node count can be increased or decreased as required by the inference load, up to the maximum and never fewer than this number. REST: must be greater than or equal to 1
+  - `MAX_REPLICA_COUNT`: Maximum number of nodes. If you omit `--max-replica-count` in gcloud, the maximum is set to the value of `--min-replica-count`
+  - `REQUIRED_REPLICA_COUNT`: Optional (REST). Required number of nodes for the deployment to be marked successful; at least 1 and at most the minimum number of nodes; default is the minimum number of nodes
+  - `MACHINE_TYPE`: Optional (REST). Machine resources for each node; default `n1-standard-2`
+  - `ACCELERATOR_TYPE`: Type of accelerator attached; optional if `ACCELERATOR_COUNT` is unspecified or zero; not recommended for AutoML models or custom-trained models using non-GPU images
+  - `ACCELERATOR_COUNT`: Optional. Accelerators per replica; zero or unspecified for AutoML models or custom-trained models using non-GPU images
+  - `TRAFFIC_SPLIT_THIS_MODEL`: Percentage of endpoint traffic routed to the model being deployed; defaults to 100; all percentages must add up to 100
+  - `DEPLOYED_MODEL_ID_N`: Optional. If other models are deployed, update their traffic split so all add up to 100
+  - `TRAFFIC_SPLIT_MODEL_N`: Traffic split percentage for that deployed model ID key
+  - `OLD_DEPLOYED_MODEL_ID`: ID of the existing `DeployedModel` (gcloud traffic split example)
+- The deploy request is a long-running operation; use the operation name to view status or cancel it (see "Working with long-running operations" in the Agent Platform docs). The Python sample awaits it with `model.wait()`.
+- Deploying creates billed compute resources; try it in a disposable project first and undeploy when finished.
+- `gcloud ai endpoints list` uses `display_name` in `--filter` here and `displayName` in the private-endpoint page; both are written as the source has them.
+- The source also shows PowerShell, `cmd.exe`, Java and the Python endpoint-list snippet. The Python `Endpoint.list(filter='display_name=ENDPOINT_NAME', )` sample was left out because it assigns the returned list to `endpoint` and then reads `endpoint.name`.
+- The Python deploy sample is indented (not fenced) in the source; it is shown dedented.
+- Corrected from the official docs: the gcloud traffic-split sample writes `--display-name=DEPLOYED_MODEL_NAME` followed by a backslash and a space, so the backslash escapes the space instead of continuing the line and bash ends the command there; the space was removed.
+- Corrected from the official docs: the REST request body ends the `dedicatedResources` and `trafficSplit` objects with `},` (trailing commas); the commas were removed.
+- Corrected from the official docs: the Python deploy sample (`def deploy_model_with_dedicated_resources_sample(` with `Optional[aiplatform.Endpoint]` and `Optional[explain.ExplanationMetadata]`) had no imports; `from typing import Dict, Optional, Sequence, Tuple`, `from google.cloud import aiplatform` and `from google.cloud.aiplatform import explain` were added.
+- The REST body's model path is written `projects/PROJECT/locations/us-central1/models/MODEL_ID` in the source while the request URL uses `PROJECT_ID` and `LOCATION_ID`; replace both parts with your project and the model's location.
+- Inference logging defaults can be changed (see "online inference logging" in the Agent Platform docs).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+
+## Related
+
+- [get-online-predictions.md](./get-online-predictions.md)
+- [using-private-endpoints.md](./using-private-endpoints.md)
+- [using-dedicated-endpoints.md](./using-dedicated-endpoints.md)

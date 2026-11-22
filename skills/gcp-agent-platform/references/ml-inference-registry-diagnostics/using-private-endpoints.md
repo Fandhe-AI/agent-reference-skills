@@ -1,0 +1,116 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints
+---
+
+# Private endpoints (private services access)
+
+Private services access endpoints serve online inferences over a low-latency, secure connection by peering your network with the Agent Platform online inference service through VPC Network Peering. Only one model is supported per private endpoint; AutoML tabular and custom trained models are supported.
+
+## Signature / Usage
+
+Prerequisite: configure private services access to create peering connections between your network and Agent Platform (or reuse existing ones).
+
+### Check peering status
+
+```bash
+gcloud compute networks peerings list --network NETWORK_NAME
+```
+
+The state of your peering connections should be `ACTIVE`.
+
+### Enable the necessary APIs
+
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration.
+
+```bash
+gcloud services enable aiplatform.googleapis.com --project=PROJECT_ID
+gcloud services enable dns.googleapis.com --project=PROJECT_ID
+```
+
+### Create a private endpoint
+
+Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
+
+```bash
+gcloud beta ai endpoints create \
+  --display-name=ENDPOINT_DISPLAY_NAME \
+  --network=FULLY_QUALIFIED_NETWORK_NAME \
+  --region=REGION
+```
+
+### Get the inference URI after deploying
+
+```bash
+ENDPOINT_ID=$(gcloud ai endpoints list \
+          --region=REGION \
+          --filter=displayName:ENDPOINT_DISPLAY_NAME \
+          --format="value(ENDPOINT_ID.scope())")
+```
+
+```bash
+gcloud beta ai endpoints describe ENDPOINT_ID \
+  --region=REGION \
+  --format="value(deployedModels.privateEndpoints.predictHttpUri)"
+```
+
+### Send an inference
+
+Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then:
+
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success.
+
+```bash
+curl --fail-with-body -X POST -d@PATH_TO_JSON_FILE  http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict
+```
+
+### Shared VPC example
+
+Create the peering connections in the host project, then the endpoint in the client project using the host project's network name, and send requests from the client project's Compute Engine instance (it must be in the host project's custom Shared VPC subnet, in the same region as the deployed model).
+
+```bash
+gcloud services vpc-peerings connect \
+  --service=servicenetworking.googleapis.com \
+  --network=HOST_SHARED_VPC_NAME \
+  --ranges=PREDICTION_RESERVED_RANGE_NAME \
+  --project=HOST_PROJECT_ID
+```
+
+```bash
+gcloud beta ai endpoints create \
+  --display-name=ENDPOINT_DISPLAY_NAME \
+  --network=HOST_SHARED_VPC_NAME \
+  --region=REGION \
+  --project=CLIENT_PROJECT_ID
+```
+
+## Notes
+
+- Limitations of private endpoints:
+  - Traffic splitting: Not supported; workaround: deploy to multiple private endpoints and split traffic among the resulting inference URLs
+  - SSL/TLS: Not supported
+  - Access logging: To enable, contact vertex-ai-feedback@google.com
+  - Networks: Only one network for all private endpoints in a Google Cloud project; to change, contact `vertex-ai-feedback@google.com`
+  - Retries: Client side retry on recoverable errors is highly recommended: empty response (HTTP error code `0`, possibly a transient broken connection) and HTTP `5xx`
+  - HTTP 429: System overloaded; slow down traffic instead of retrying
+  - Prediction service clients: Requests from `PredictionServiceClient` (Python, Java) aren't supported
+  - Tuned foundation models: Not supported on private services access endpoints; deploy via a Private Service Connect endpoint
+  - Deployment: Any deployment option except traffic splitting and manually enabling access logging
+- Cloud Monitoring metrics:
+  - `aiplatform.googleapis.com/prediction/online/private/response_count`: Number of inference responses; filter by `deployed_model_id` or HTTP response code
+  - `aiplatform.googleapis.com/prediction/online/private/prediction_latencies`: Latency of the inference request in milliseconds; filter by `deployed_model_id`, only for successful requests
+- Inference URI format:
+  - Current: `http://ENDPOINT_ID.aiplatform.googleapis.com/v1/models/DEPLOYED_MODEL_ID:predict`
+  - Older private endpoints: `http://aiplatformHASH_ID.googleapis.com/v1/models/DEPLOYED_MODEL_HASH_ID:predict` (`HASH_ID`: six alphanumeric characters; `DEPLOYED_MODEL_HASH_ID`: 21 characters, two sets of 10 alphanumeric characters connected by a hyphen)
+- Private endpoints do not support SSL/TLS (encryption in transit: None per the endpoint comparison), so the `http://` URI is used inside the peered VPC network; the example sends no credentials.
+- If you undeploy the current model and redeploy a new one, the domain name is reused but the path includes a different deployed model ID.
+- Undeploy models and delete private endpoints the same way as for public endpoints; undeploying and deleting are destructive, so try them in a disposable project first.
+- Create the model first with `gcloud ai models upload` or deploy an existing model.
+- Snippets use `gcloud beta ai endpoints create` as the source writes it (the flag `--network` also exists on the GA command in gcloud 593.0.0).
+- Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
+
+## Related
+
+- [choose-endpoint-type.md](./choose-endpoint-type.md)
+- [deploy-model-api.md](./deploy-model-api.md)
