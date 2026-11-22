@@ -82,7 +82,7 @@ curl -q --fail-with-body -X GET \
 "https://LOCATION-discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/ENGINE_ID" )
 ```
 
-If the `cmekConfig` field is in the output and `kmsKey` shows the registered key, the fetched app or data store is protected. Example data store response:
+If the `cmekConfig` field is in the output and `kmsKey` shows the registered key, the fetched app or data store is bound to that key; this GET doesn't show whether the key is usable. For that, check in [View registered keys](#view-registered-keys) that the registered CmekConfig's `state` is `ACTIVE` (`CmekConfig.state` in the `discoveryengine` `v1` Discovery document: `ACTIVE` "The CmekConfig can be used with DataStores."; other values include `KEY_ISSUE` "The CmekConfig is unavailable, most likely due to the KMS Key being revoked." and `UNUSABLE`). Example data store response:
 
 ```json
 {
