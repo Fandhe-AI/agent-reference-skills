@@ -47,6 +47,8 @@ An A2A skill is listed inline within an agent's `agent-card.json` Agent Card. Th
 }
 ```
 
+This card is the Agent Registry registration example. To import the agent into a Gemini Enterprise app, the Gemini Enterprise docs require: "The A2A agent that you want to import must be registered in Agent Registry with a valid Agent Card. The Agent Card must follow the A2A 0.3.0 specification and explicitly set the `protocolVersion` field to `0.3.0`." (https://docs.cloud.google.com/gemini/enterprise/docs/import-govern-agent-registry). Not in the official docs: this card's only `protocolVersion` is `"1.0.0"`, inside `supportedInterfaces`.
+
 ## Options / Props
 
 ### Glossary
