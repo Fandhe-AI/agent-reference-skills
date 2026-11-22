@@ -12,10 +12,12 @@ Customer Experience Insights (CX Insights) exports conversation and analysis dat
 
 A target table is required. You don't need to specify a schema because the export writes one; if you do specify a schema, you must explicitly define the version. The `EXPORT_VERSION_LATEST_AVAILABLE` value doesn't reliably provide the most recent version and might remove columns from your table. Sending a query with a schema but no version provides an early version by default.
 
+Adapted (not in the official docs): the table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way.
+
 ```bash
 bq mk --dataset --location=LOCATION PROJECT:DATASET
 
-bq mk --table PROJECT:DATASET.TABLE
+bq mk --table PROJECT:DATASET.TABLE_V19
 ```
 
 BigQuery has restrictions on the location of its data source, and the restrictions that apply to Cloud Storage buckets also apply to CX Insights. For example, if your BigQuery dataset is in the `EU` multi-region, you can only export CX Insights data from one of the `europe-*` locations.
@@ -159,7 +161,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Not settled in the official docs: a least-privilege alternative to the project-level `roles/bigquery.admin` grant. The source only says "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset."; it names no dataset-level role and no command, so which dataset-level role is enough for the export (for example `roles/bigquery.dataEditor`, which the BigQuery access control page describes for datasets) has not been verified.
 - REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
 - Adapted from the official docs: the source gives the `FILTER_QUERY` example as `"agent_id=\\"007\\""`; written into the JSON body with two backslashes, `\\` is one literal backslash and the next `"` ends the string, so the request cannot be parsed. The page shows the JSON body line with one backslash before each inner quote, `"filter": "agent_id=\"007\""`.
-- Adapted from the official docs: the source uses one `TABLE` for every example; the page uses separate tables per schema version (`TABLE_V19`, `TABLE_V3`).
+- Adapted from the official docs: the source uses one `TABLE` for every example; the page uses separate tables per schema version (`TABLE_V19`, `TABLE_V3`), and the creation step creates `TABLE_V19`.
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
 - Source: https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
