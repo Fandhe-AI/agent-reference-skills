@@ -29,7 +29,7 @@ skills/gcp-agent-search/
       README.md
       discoveryengine/  # 分割投入中（1 / 4 ページ。収録済みは README 掲載分のみ）
         README.md
-        discoveryengine-1.md ... discoveryengine-4.md   # 4 ページ
+        discoveryengine-1.md   # 収録済み 1 ページ（全 4 ページ。残りは後続 PR で投入）
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
