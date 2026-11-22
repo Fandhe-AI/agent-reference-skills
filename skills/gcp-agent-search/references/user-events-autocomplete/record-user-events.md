@@ -53,7 +53,7 @@ _gre.dataStoreId = 'DATA_STORE_ID';
 
 Send a POST request to `userEvents:write` from your backend. For location-level recording use `https://discoveryengine.googleapis.com/v1/projects/PROJECT_NUMBER/locations/LOCATION/userEvents:write`.
 
-Adapted (not in the official docs): `documents[]` also sends the full document resource `name` (`projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`, `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document), because this request writes at location level, where the source's user events page says "you must supply the document's resource name (`name`)"; the source example sends only `"id": "abc"`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
+Adapted (not in the official docs): `eventTime` is the `EVENT_TIME` placeholder instead of the source's fixed `"2020-01-01T03:33:33.000001Z"`, so that each recorded event carries its actual time. `documents[]` also sends the full document resource `name` (`projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}/branches/{branch_id}/documents/{document_id}`, `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document), because this request writes at location level, where the source's user events page says "you must supply the document's resource name (`name`)"; the source example sends only `"id": "abc"`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -65,7 +65,7 @@ curl -q --fail-with-body -X POST \
          "eventType": "view-item",
          "userPseudoId": "visitor0",
          "engine": "projects/PROJECT_NUMBER/locations/global/collections/default_collection/engines/APP_ID",
-         "eventTime": "2020-01-01T03:33:33.000001Z",
+         "eventTime": "EVENT_TIME",
          "tagIds": ["321"],
          "attributionToken": "ABC",
          "attributes": {
@@ -101,6 +101,7 @@ curl -q --fail-with-body -X POST \
 | `PROJECT_NUMBER` | In the REST examples, the number of the project that hosts the app: in the `userEvents:write` URL, in the `engine` name and in the document `name`. |
 | `DATA_STORE_ID` | In the REST example, the ID of the data store that contains the document `abc`, in `documents[].name`. |
 | `LOCATION` | The location in the location-level `userEvents:write` URL. |
+| `EVENT_TIME` | In the REST example, the actual time of the event in RFC 3339 format, for example `2026-11-22T10:15:00Z`. |
 
 ## Notes
 
@@ -121,6 +122,7 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the source does not define `PROJECT_ID`, `LOCATION_ID`, `PROJECT_NUMBER` or `LOCATION`; the table names the resource each one belongs to. The `discoveryengine.v1` Discovery document describes `UserEvent.engine` as "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`." and the `userEvents.write` parent for location-level recording as `projects/{project}/locations/{location}`.
 - Corrected from the official docs: the source's location-level `userEvents:write` example sends `"documents": [{"id": "abc"}]`, while the source's user events page says "When you ingest or record events at a location level, you must supply the document's resource name (`name`)"; the example here adds the full `name` (form from `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document) and keeps `id`.
+- Adapted from the official docs: the source's `userEvents:write` example sends the fixed `"eventTime": "2020-01-01T03:33:33.000001Z"`; the example here sends `EVENT_TIME`, the actual time of the event.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/record-user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

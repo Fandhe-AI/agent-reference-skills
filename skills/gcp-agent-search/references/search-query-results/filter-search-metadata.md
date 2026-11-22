@@ -23,7 +23,7 @@ Metadata for four PDF files, stored as a JSON Lines file in a Cloud Storage buck
 
 The source summarizes the syntax in Extended Backus-Naur form.
 
-Adapted (not in the official docs): only the grouping of the source's grammar is changed, so that it parses: in `filter`, both operators take a following `expression` (`{ ( " AND " | "OR" ), expression }`), and in `expression` the alternatives after the negation prefix are one parenthesized group that opens after `[ "-" | "NOT " ],` and closes at the source's existing `)` before the last `;` (the first alternative no longer starts with `|`). Every terminal and rule name is the source's; see Notes for the original.
+Adapted (not in the official docs): only the grouping of the source's grammar is changed, so that it parses: in `filter`, both operators take a following `expression` (`{ ( " AND " | "OR" ), expression }`), and in `expression` the alternatives after the negation prefix are one parenthesized group that opens after `[ "-" | "NOT " ],` and closes at the source's existing `)` before the last `;` (the first alternative no longer starts with `|`). Every terminal and rule name is the source's; see Notes for the original. The grammar covers only part of the syntax: it does not derive parenthesized compound expressions such as `(price<175 AND pet-friendly = "true") OR (...)` or comparisons of boolean fields such as `non-smoking = "true"`, which the examples under "Filter examples" use; rely on the examples for those.
 
 ```text
   # A single expression or multiple expressions that are joined by "AND" or "OR".
