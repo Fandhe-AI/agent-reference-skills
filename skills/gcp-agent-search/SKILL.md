@@ -27,9 +27,9 @@ skills/gcp-agent-search/
   references/
     rest/                                # 機械生成: Discovery 由来のメソッド表
       README.md
-      discoveryengine/  # 分割投入中（1 / 4 ページ。収録済みは README 掲載分のみ）
+      discoveryengine/  # 分割投入中（2 / 4 ページ。収録済みは README 掲載分のみ）
         README.md
-        discoveryengine-1.md   # 収録済み 1 ページ（全 4 ページ。残りは後続 PR で投入）
+        discoveryengine-1.md, discoveryengine-2.md   # 収録済み 2 ページ（全 4 ページ。残りは後続 PR で投入）
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
@@ -78,7 +78,7 @@ skills/gcp-agent-search/
 5. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results` と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
 6. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
 
-分割投入中のカテゴリ（`rest/discoveryengine`: 1 / 4 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://discoveryengine.googleapis.com/$discovery/rest?version=v1 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha ）を引く。
+分割投入中のカテゴリ（`rest/discoveryengine`: 2 / 4 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://discoveryengine.googleapis.com/$discovery/rest?version=v1 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha ）を引く。
 
 分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の Source にある Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
@@ -109,7 +109,7 @@ skills/gcp-agent-search/
 | ADK agent・A2A agent の登録と管理・Agent Registry からの取り込み・agent の共有と所有権の移転 | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 | `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent は非対応）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。一部だけ収録済み: `rest/discoveryengine`（1 / 4 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。一部だけ収録済み: `rest/discoveryengine`（2 / 4 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
