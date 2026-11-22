@@ -21,7 +21,7 @@ Metadata for four PDF files, stored as a JSON Lines file in a Cloud Storage buck
 
 ### Filter expression syntax
 
-The source summarizes the syntax in Extended Backus-Naur form. Not in the official docs: the grammar is an excerpt: it does not derive parenthesized conjunctions such as `(price<175 AND pet-friendly = "true") OR (...)` or comparisons of boolean fields such as `non-smoking = "true"`, which the examples under "Filter examples" use and which are also accepted, so don't validate filter input against the grammar alone.
+The source summarizes the syntax in Extended Backus-Naur form. Not in the official docs: the grammar is an excerpt: it does not derive parenthesized conjunctions such as `(price<175 AND pet-friendly = "true") OR (...)` or comparisons of boolean fields such as `non-smoking = "true"`, which the examples under "Filter examples" use and which are also accepted, so don't validate filter input against the grammar alone. It also doesn't state how whitespace is handled: as in the source, it writes `" AND "` with spaces and `"OR"` without and has no whitespace rule, so it does not derive forms such as `GEO_DISTANCE(...) OR ...` either.
 
 Adapted (not in the official docs): only the grouping of the source's grammar is changed, so that it parses: in `filter`, both operators take a following `expression` (`{ ( " AND " | "OR" ), expression }`), and in `expression` the alternatives after the negation prefix are one parenthesized group that opens after `[ "-" | "NOT " ],` and closes at the source's existing `)` before the last `;` (the first alternative no longer starts with `|`). Every terminal and rule name is the source's; see Notes for the original.
 
