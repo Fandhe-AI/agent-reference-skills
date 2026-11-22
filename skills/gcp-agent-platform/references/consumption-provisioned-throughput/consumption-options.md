@@ -34,7 +34,7 @@ client = genai.Client(
 ### Combine options for latency-sensitive workloads
 
 1. Cover baseline traffic with Provisioned Throughput: analyze minute- or second-level traffic patterns and cover the highest priority traffic.
-2. Manage spillover traffic with Standard PayGo (the default for traffic above the Provisioned Throughput baseline) or Priority PayGo (reliable performance at a premium price, subject to the ramp limit; the Priority PayGo page says its limits apply immediately with no ramp-up, see Notes and [priority-paygo.md](./priority-paygo.md)).
+2. Manage spillover traffic with Standard PayGo (the default for traffic above the Provisioned Throughput baseline) or Priority PayGo (reliable performance at a premium price; Adapted, see Notes).
 
 ## Options / Props
 
@@ -62,7 +62,8 @@ client = genai.Client(
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`.
-- Source inconsistency, kept as written: the consumption options page says Priority PayGo gives "reliable performance at a premium price, subject to the ramp limit" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options), while the Priority PayGo page says "These limits are available to your organization immediately. There's no ramp-up period" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo).
+- Source inconsistency: the consumption options page says Priority PayGo gives "reliable performance at a premium price, subject to the ramp limit" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options), while the Priority PayGo page says "These limits are available to your organization immediately. There's no ramp-up period" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo).
+- Adapted from the official docs: the procedure step drops the source's "subject to the ramp limit" because the Priority PayGo page says its limits apply immediately with no ramp-up (see the Source inconsistency line above and [priority-paygo.md](./priority-paygo.md)).
 
 ## Related
 

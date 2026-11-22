@@ -35,6 +35,8 @@ auth.authenticate_user()
 
 ### Run inference and evaluate
 
+`bleu` and `rouge_1` compare the response with a reference answer, so the input JSONL must also have a `reference` field for them (not in the official docs for this page; see the input formats in [evaluation-dataset.md](./evaluation-dataset.md#required-data-by-goal)).
+
 The snippets from here on assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `types` (`from vertexai import types`); the official guide does not define them on this page.
 
 ```python
