@@ -47,6 +47,7 @@ Request body shape for a BigQuery-based batch job (see the BigQuery page for the
 - The source page has no code block; the snippet is the BigQuery batch job request body from the BigQuery page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). The sources don't reconcile them; they may refer to queued and running jobs respectively.
 
 ## Related
 
