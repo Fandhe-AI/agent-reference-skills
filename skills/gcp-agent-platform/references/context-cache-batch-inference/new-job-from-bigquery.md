@@ -62,6 +62,8 @@ curl -q --fail-with-body -X POST \
 
 ### Submit and poll (Python, Google Gen AI SDK)
 
+Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview; sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
+
 Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out.
 
 ```python

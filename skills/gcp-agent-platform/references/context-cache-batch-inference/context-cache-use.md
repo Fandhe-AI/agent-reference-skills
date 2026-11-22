@@ -8,7 +8,11 @@ Reference content stored in a context cache from a prompt by passing the cache's
 
 ## Signature / Usage
 
+Use the cache's model (not in the official docs): the SDK and REST examples below name `gemini-3.5-flash`; replace it, in the SDK's `model=` and in the REST URL, with the model in the cache's `model` field, which the source describes as "The resource name for the model used to create the cache".
+
 ### Python (Google Gen AI SDK)
+
+Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview; sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
 Adapted (not in the official docs): the source leaves `cache_name` undefined and only shows its format in a comment (`# E.g cache_name = 'projects/.../locations/.../cachedContents/1111111111111111111'`); the comment is replaced by an assignment with the resource-name placeholders of the REST example on this page, and the example-response comment lines after `print(response.text)` are left out.
 

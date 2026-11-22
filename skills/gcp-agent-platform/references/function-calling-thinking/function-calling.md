@@ -56,6 +56,8 @@ For the `global` location the source uses `https://aiplatform.googleapis.com/v1/
 
 ### Send a function declaration (Google Gen AI SDK for Python)
 
+Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview; sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
+
 ```python
 from google import genai
 from google.genai.types import GenerateContentConfig, HttpOptions
@@ -207,8 +209,8 @@ POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/glo
 | type | `string` Enum. The type of the data. Must be one of: - `STRING` - `INTEGER` - `BOOLEAN` - `NUMBER` - `ARRAY` - `OBJECT` |
 | `description` | Optional: `string` Description of the data. |
 | `enum` | Optional: `string[]` Possible values of the element of primitive type with enum format. |
-| `items` | Optional: `Schema[]` Schema of the elements of `Type.ARRAY` |
-| `properties` | Optional: `Schema` Schema of the properties of `Type.OBJECT` |
+| `items` | Optional: `Schema` Schema of the elements of `Type.ARRAY` |
+| `properties` | Optional: `map<string, Schema>` Schema of the properties of `Type.OBJECT` |
 | `required` | Optional: `string[]` Required properties of `Type.OBJECT`. |
 | `nullable` | Optional: `bool` Indicates if the value may be `null`. |
 
@@ -227,7 +229,12 @@ POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/glo
 | `name` | `string` The name of the function to call. |
 | `args` | `Struct` The function parameters and values in JSON object format. |
 | `id` | Optional: `string` The unique ID of the function call. Supported in the `v1beta1` API for Gemini 3 and later models. If populated, execute the `functionCall` and return the response with the matching `id`. |
-| `thought_signature` | Optional: `string` An opaque token that encapsulates the model's internal reasoning state. If present, it must be included in the next turn of the conversation to maintain context for multi-step tool use. |
+
+### `Part` (thought signature)
+
+| Parameters ||
+|---|---|
+| `thoughtSignature` | Optional: `string` (`format: byte`) "An opaque signature for the thought so it can be reused in subsequent requests." It is a field of the `Part` that holds the `functionCall`, at the same level as `functionCall`, not inside it (Discovery `aiplatform.v1`, `Part.thoughtSignature`). When you build the history yourself, send back the whole original `Part` with its `thoughtSignature` (Notes). |
 
 ### `functionResponse`
 
@@ -276,6 +283,8 @@ POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/glo
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Corrected from the official docs: the source's `Schema` table gives `items` as "Optional: `Schema[]`" and `properties` as "Optional: `Schema`". In the Discovery document (`aiplatform.v1`), `Schema.items` is a single `Schema` ("If type is `ARRAY`, `items` specifies the schema of elements in the array.") and `Schema.properties` is an object whose values are `Schema` ("a map of property names to schema definitions for each property of the object"); the table uses `Schema` and `map<string, Schema>`.
+- Corrected from the official docs: the source lists `thought_signature` in the `functionCall` table ("An opaque token that encapsulates the model's internal reasoning state. If present, it must be included in the next turn of the conversation to maintain context for multi-step tool use."). In the Discovery document (`aiplatform.v1`), `FunctionCall` has `args`, `id`, `name`, `partialArgs` and `willContinue` only, and `thoughtSignature` is a field of `Part`; the thought signatures page shows `"thoughtSignature": "<SIGNATURE_A>"` next to `"functionCall"` in the same element of `parts` (its Turn 1, Step 1 model response) and says "The simplest way to handle thought signatures is to include all `Part`s from all previous messages in the conversation history when sending a new request, exactly as they were returned by the model." and "If a required thought signature is not returned when using Gemini 3 models, the model will return a `400` error." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures)
 
 ## Related
 

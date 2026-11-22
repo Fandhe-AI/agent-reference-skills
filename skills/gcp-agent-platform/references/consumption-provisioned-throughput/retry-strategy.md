@@ -79,7 +79,7 @@ client = genai.Client(
 | Name | Description | Default |
 |---|---|---|
 | `initial_delay` | Initial delay in seconds before the first retry | `1.0` |
-| `attempts` | Maximum number of retry attempts | `5` |
+| `attempts` | Maximum number of attempts, including the original request (`5` means up to four retries; Notes) | `5` |
 | `exp_base` | Base for the exponential backoff calculation | `2` |
 | `max_delay` | Maximum delay in seconds between retries | `60` |
 | `jitter` | Factor that adds a random delay to the backoff | `1` |
@@ -96,7 +96,7 @@ client = genai.Client(
 
 ## Notes
 
-- The source says the Python SDK automatically retries transient errors "up to four times" with an initial delay of about 1 second and a maximum delay of 60 seconds, while its parameter list gives `attempts` a default of `5` and calls it "the maximum number of retry attempts". In google-genai 3.6.1 (`types.py`), `HttpRetryOptions.attempts` is the "Maximum number of attempts, including the original request" (default 5), so 5 attempts means up to four retries; when `http_status_codes` is not set, `_api_client.py` retries on 408, 429, 500, 502, 503, and 504. `HttpOptions.timeout` is in milliseconds.
+- The source says the Python SDK automatically retries transient errors "up to four times" with an initial delay of about 1 second and a maximum delay of 60 seconds, while its parameter list gives `attempts` a default of `5` and calls it "the maximum number of retry attempts" (Corrected from the official docs: the table uses the SDK's definition instead). In google-genai 3.6.1 (`types.py`), `HttpRetryOptions.attempts` is the "Maximum number of attempts, including the original request" (default 5), so 5 attempts means up to four retries; when `http_status_codes` is not set, `_api_client.py` retries on 408, 429, 500, 502, 503, and 504. `HttpOptions.timeout` is in milliseconds.
 - Retryable errors: HTTP `408` (Request Timeout), `429` (Too Many Requests), and `5xx` (Server Errors), plus network issues (socket timeouts and TCP disconnects). Permanent errors (for example `401` Authorization, `400` Bad Request) indicate issues with the request itself and shouldn't be retried without changes; do not retry client errors (`4xx` other than `429` / `408`). `499` (Client Closed Request) typically means the client closed the connection before the server could respond; check logs and increase the client-side timeout.
 - Idempotency: always idempotent are list operations, get requests, token count requests, and embeddings requests; never idempotent are operations that create unique resources each time they succeed, such as creating a new tuned model. `generateContent` is not strictly idempotent because generative models are stochastic, but it is generally safe to retry for transient errors as it does not modify server-side state.
 - Endpoints: the `global` endpoint is recommended for availability; with regional endpoints, immediate retries may fail in an overloaded region, so consider failover.
