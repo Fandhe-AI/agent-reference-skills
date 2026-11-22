@@ -62,7 +62,7 @@ Tuned models (not in the official docs for this page): the batch inference page 
 
 The sample reads the source's sample table `bq://storage-samples.generative_ai.batch_requests_for_multimodal_input`; replace `src` with your prepared input table, and set `GOOGLE_CLOUD_LOCATION` to the region of both the input and the output dataset (not in the official docs).
 
-Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and the job name, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). The commented tuned-model line `# model="projects/{PROJECT_ID}/locations/{LOCATION}/models/{MODEL_ID}` gets its missing closing quote and a trailing comma, so it can replace the `model=` line as is (replace the `{...}` placeholders).
+Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and the job name, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). A `MAX_WAIT_SECONDS` deadline ends the wait with the state and job name, so you can resume monitoring (Notes). The commented tuned-model line `# model="projects/{PROJECT_ID}/locations/{LOCATION}/models/{MODEL_ID}` gets its missing closing quote and a trailing comma, so it can replace the `model=` line as is (replace the `{...}` placeholders).
 
 ```python
 import time
@@ -97,9 +97,14 @@ completed_states = {
     JobState.JOB_STATE_PARTIALLY_SUCCEEDED,
 }
 
+MAX_WAIT_SECONDS = 60 * 60
+deadline = time.monotonic() + MAX_WAIT_SECONDS
 while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
+        break
+    if time.monotonic() > deadline:
+        print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
         break
     time.sleep(30)
     job = client.batches.get(name=job.name)
@@ -175,6 +180,7 @@ Successful row (`response` column):
 - Adapted from the official docs: the source's `MODEL_PATH` example is `publishers/google/models/gemini-2.0-flash-001`; the model versions page lists `gemini-2.0-flash` under "Retired models" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions), so the example uses `publishers/google/models/gemini-3.5-flash`, a model that the batch inference page lists among the Gemini models that support batch inference ("Gemini 3.5 Flash", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference).
 - Corrected from the official docs: the source's step 1 says "Your service account must have have appropriate BigQuery permissions. To grant the service account the BigQuery User role" and runs `gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com" --role="roles/bigquery.user"`, while the same page says "Custom Service account, live progress, CMEK, and VPCSC reports are not supported." The command is removed because the job runs as the system-generated account, not that service account. The failed-request example's `"parts":{...}` object is written as an array.
 - Adapted from the official docs: the source's replacements are `ENDPOINT_PREFIX` "The region of the model resource followed by `-`. For example, `us-central1-`. If using the global endpoint, leave blank." and `LOCATION` "A region that supports Gemini models. If using the global endpoint, enter `global`."; the BigQuery step drops the `global` option because the source requires the datasets and the job to be in the same region and doesn't say how `global` meets that.
+- Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (1 hour) and prints the last state and `job.name`; the job keeps running, so resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` (google-genai 3.6.1 `Batches.get(self, *, name, config=None)`) and run the loop again instead of creating a new job.
 
 ## Related
 

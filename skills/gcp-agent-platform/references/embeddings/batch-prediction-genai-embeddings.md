@@ -108,7 +108,7 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and the job name, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and the job name, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). A `MAX_WAIT_SECONDS` deadline ends the wait with the state and job name, so you can resume monitoring (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
 
 ```python
 import time
@@ -142,9 +142,14 @@ completed_states = {
     JobState.JOB_STATE_PARTIALLY_SUCCEEDED,
 }
 
+MAX_WAIT_SECONDS = 60 * 60
+deadline = time.monotonic() + MAX_WAIT_SECONDS
 while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
+        break
+    if time.monotonic() > deadline:
+        print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
         break
     time.sleep(30)
     job = client.batches.get(name=job.name)
@@ -244,6 +249,7 @@ curl -q --fail-with-body -X POST \
 - Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). The sources don't reconcile them; they may refer to queued and running jobs respectively.
 - Source inconsistency, kept as written: this page's `ENDPOINT_PREFIX` gives multi-region hosts as "`us-`, or `eu-`" (`us-aiplatform.googleapis.com`), while the Priority PayGo page says "For REST requests, you must also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo). The batch pages give no `rep.googleapis.com` host, so the examples follow this page (`us-aiplatform.googleapis.com` / `eu-aiplatform.googleapis.com`); check the batch API's locations page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) before you use a multi-region endpoint.
 - Adapted from the official docs: the source builds the host as `ENDPOINT_PREFIXaiplatform.googleapis.com`; the examples choose the whole host name from `LOCATION` with a `case` allowlist inside the subshell (`global`, `us`, `eu` or a region name, otherwise stop), so the access token goes only to those Google API hosts.
+- Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (1 hour) and prints the last state and `job.name`; the job keeps running, so resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` (google-genai 3.6.1 `Batches.get(self, *, name, config=None)`) and run the loop again instead of creating a new job.
 
 ## Related
 

@@ -17,7 +17,7 @@ Adapted (not in the official docs): the brackets are a shell glob pattern (the m
 %pip install --upgrade --force-reinstall -q "google-cloud-aiplatform[evaluation]"
 ```
 
-Adapted (not in the official docs): `PROJECT_ID` and `LOCATION` (undefined in the source) are written as the string placeholders `"PROJECT_ID"` and `"LOCATION"`; replace them with your project ID and region (Notes). `GCS_DEST` gets a run-specific suffix (`uuid.uuid4().hex`) and is printed, so the clean-up can delete only this run's output.
+Adapted (not in the official docs): `PROJECT_ID` and `LOCATION` (undefined in the source) are written as the string placeholders `"PROJECT_ID"` and `"LOCATION"`; replace them with your project ID and region (Notes). `GCS_DEST` gets a run-specific suffix (`uuid.uuid4().hex`) and is printed, so the clean-up can delete only this run's output. The source's `BUCKET_NAME` is written `EVAL_BUCKET_NAME` here and `STAGING_BUCKET_NAME` for `staging_bucket`, two separate buckets (Notes).
 
 ```python
 import uuid
@@ -26,7 +26,7 @@ import vertexai
 from vertexai import Client
 from google.genai import types as genai_types
 
-GCS_DEST = f"gs://BUCKET_NAME/output-path/{uuid.uuid4().hex}"
+GCS_DEST = f"gs://EVAL_BUCKET_NAME/output-path/{uuid.uuid4().hex}"
 print(GCS_DEST)
 vertexai.init(
     project="PROJECT_ID",
@@ -76,7 +76,7 @@ my_agent = Agent(
 
 ### Deploy to Agent Runtime
 
-Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://BUCKET_NAME"`); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`). Also added a `gcs_dir_name` that is unique per call (`f"eval-agent-{uuid.uuid4().hex}"`, as in quickstart-adk.md in agent-runtime-develop), assigned to a variable and printed so that the clean-up can use it and pinned `requirements` to the locally installed versions (`importlib.metadata.version`), as deploy-an-agent-configuration.md does (see below).
+Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://STAGING_BUCKET_NAME"`, a bucket separate from the evaluation output; Notes); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`). Also added a `gcs_dir_name` that is unique per call (`f"eval-agent-{uuid.uuid4().hex}"`, as in quickstart-adk.md in agent-runtime-develop), assigned to a variable and printed so that the clean-up can use it and pinned `requirements` to the locally installed versions (`importlib.metadata.version`), as deploy-an-agent-configuration.md does (see below).
 
 ```python
 import uuid
@@ -97,7 +97,7 @@ def deploy_adk_agent(root_agent):
   remote_app = client.agent_engines.create(
       agent=app,
       config = {
-          "staging_bucket": "gs://BUCKET_NAME",
+          "staging_bucket": "gs://STAGING_BUCKET_NAME",
           "gcs_dir_name": gcs_dir_name,
           "requirements": [
               f"google-cloud-aiplatform[adk,agent-engines]=={version('google-cloud-aiplatform')}",
@@ -190,7 +190,7 @@ evaluation_run.show()
 
 ## Notes
 
-- Replace (from the source): `BUCKET_NAME` is the Cloud Storage bucket name (used in `GCS_DEST` and the staging bucket; not in the official docs: use a separate bucket for `GCS_DEST`, or grant write access only on its output prefix, because write access for evaluation output would also reach the staged files that Agent Runtime loads, and a random `gcs_dir_name` is not an IAM boundary); `PROJECT_ID` is your project ID; `LOCATION` is your selected region. Adapted from the official docs: the initialization sample passes `PROJECT_ID` and `LOCATION` without defining them (a `NameError`); the example uses the string placeholders `"PROJECT_ID"` and `"LOCATION"`.
+- Replace: `EVAL_BUCKET_NAME` (in `GCS_DEST`) and `STAGING_BUCKET_NAME` (the staging bucket). Adapted from the official docs: the source uses one `BUCKET_NAME` for both; the examples use separate buckets, because write access for evaluation output would also reach the staged files that Agent Runtime loads, and a random `gcs_dir_name` is not an IAM boundary; `PROJECT_ID` is your project ID; `LOCATION` is your selected region. Adapted from the official docs: the initialization sample passes `PROJECT_ID` and `LOCATION` without defining them (a `NameError`); the example uses the string placeholders `"PROJECT_ID"` and `"LOCATION"`.
 - Preview: this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support.
 - Corrected from the official docs: the source calls `types.evals.AgentInfo.load_from_agent(my_agent, agent_engine_resource_name)`; google-cloud-aiplatform 2.10.0 (`vertexai/_genai/types/evals.py`) and google-cloud-agentplatform 2.10.0 define `load_from_agent(cls, agent)` with a single `agent` argument. `client.evals.create_evaluation_run` in the same SDK has a separate optional `agent` (string) parameter; the source does not pass it.
 - The client is created with `api_version="v1beta1"` as the source shows.
