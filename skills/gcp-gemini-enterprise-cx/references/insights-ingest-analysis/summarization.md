@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/summarizatio
 
 # Summarization
 
-The summarization annotator returns summaries of your CX Insights conversations. Summarization is an Agent Assist feature that can be used with CX Insights only or together with existing Agent Assist conversation profiles. Unlike other annotators it is disabled by default: enable it with `AnnotatorSelector.run_summarization_annotator` set to `true`.
+The summarization annotator returns summaries of your CX Insights conversations. Summarization is an Agent Assist feature that can be used with CX Insights only or together with existing Agent Assist conversation profiles. Unlike other annotators it is disabled by default: enable it with `AnnotatorSelector.run_summarization_annotator` set to `true`. Not in the official docs: the sources do not settle whether summarization runs, and may be billed, when `annotatorSelector` is omitted: the summarization page says "Unlike other analysis annotators, the summarization annotator is disabled by default. Enable it by setting `AnnotatorSelector.run_summarization_annotator` to `true`.", while the `contactcenterinsights.v1` Discovery document says of `annotatorSelector` "If not specified, all annotators will be run." To be sure, set `annotatorSelector` explicitly, with `run_summarization_annotator` set to the value you want.
 
 ## Signature / Usage
 
