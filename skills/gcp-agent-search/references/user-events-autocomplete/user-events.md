@@ -168,7 +168,7 @@ Adapted (not in the official docs): the `documents` record has a `name` field (`
 
 - Field rules:
   - `userPseudoId`: Unique user identifier; required when you record a user event.
-  - `userId`: Optional; persistent identifier across devices when a user logs in. Enables more personalized results across devices.
+  - `userInfo.userId`: Optional; persistent identifier across devices when a user logs in. Enables more personalized results across devices. Set it only for logged-in users, on the backend from the authenticated user, as a hashed value (the `discoveryengine` `v1` Discovery document for `UserInfo.userId`: "Don't set for anonymous users. Always use a hashed value for this ID."), as in record-user-events.md.
   - `tagIds`: Needed only if you run an A/B experiment.
   - `attributionToken`: Optional; used to measure performance. `search` and `view-item` events generated from recommendation clicks should carry one to link back to the recommendations.
   - `searchQuery` / `pageCategory` (`search` events): At least one is required: `searchQuery` for a text query, `pageCategory` when the user browsed by clicking categories. The `attributionToken` is returned with the search query or browse results.

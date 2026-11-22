@@ -145,7 +145,7 @@ print(response)
 | `records` | Yes | Array of records (an `id`, a `title`, and `content`); include a title, content, or both. Up to 1000 records per request. |
 | `topN` | No | Maximum number of records to return; by default all records are returned. All records are ranked regardless of the value. |
 | `ignoreRecordDetailsInResponse` | No | `true` returns only the record ID (and score), not title or content. Default: the full record is returned. Reduces response payload size. |
-| `model` | No | Model name. Default `semantic-ranker-default@latest` (points to the latest available model). The sources disagree on the default (see Notes); set `model` explicitly. |
+| `model` | No | Model name. The sources disagree on the default: the official page says `semantic-ranker-default@latest` (points to the latest available model), the `v1` Discovery document says `semantic-ranker-512@latest` (see Notes); set `model` explicitly when you need a specific model. |
 
 ### Output
 
