@@ -8,6 +8,8 @@ Preview. Data source access control limits the documents users can see in a sear
 
 ## Signature / Usage
 
+Prerequisite for both the Cloud Storage and the BigQuery sections below: turn on access control when you create the data store, with `"aclEnabled": true` (a JSON boolean) in the JSON payload of the API request, or by selecting **This data store contains access control information** in the console; it can't be changed afterwards (see "Access-controlled setting" under Limitations).
+
 ### ACL metadata for Cloud Storage (unstructured data)
 
 ```json
@@ -31,11 +33,11 @@ Preview. Data source access control limits the documents users can see in a sear
  }
 ```
 
-For structured data the same `acl_info` object is used without `content`. When creating the data store through the API, include the flag `"aclEnabled": true` (a JSON boolean) in the JSON payload; in the console select **This data store contains access control information**. On import set `GcsSource.dataSchema` (v1alpha reference) to `document` and upload the metadata from the same bucket as the data.
+For structured data the same `acl_info` object is used without `content`. On import set `GcsSource.dataSchema` (v1alpha reference) to `document` and upload the metadata from the same bucket as the data.
 
 ### Predefined BigQuery schema (structured data)
 
-Use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`. In the console, choose BigQuery as the data source and select the table that holds the ACL metadata column ("Include your ACL metadata as a column in your BigQuery table."), and for the kind of data choose **BigQuery table with metadata**, the BigQuery option that the official BigQuery connector page names (see `references/gemini-enterprise-connectors-data-stores/connect-bigquery.md` in this skill; this source's own wording is quoted in Notes).
+With access control turned on at data store creation (see the prerequisite above), use exactly this schema (no custom schema) and include the ACL metadata as a column in the table. On import through the API set `BigQuerySource.dataSchema` to `document`. In the console, choose BigQuery as the data source and select the table that holds the ACL metadata column ("Include your ACL metadata as a column in your BigQuery table."), and for the kind of data choose **BigQuery table with metadata**, the BigQuery option that the official BigQuery connector page names (see `references/gemini-enterprise-connectors-data-stores/connect-bigquery.md` in this skill; this source's own wording is quoted in Notes).
 
 ```json
 [
