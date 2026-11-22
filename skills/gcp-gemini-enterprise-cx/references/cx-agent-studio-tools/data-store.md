@@ -16,12 +16,16 @@ The **Asynchronous execution** setting makes the agent continue the session whil
 <context>function [<tool_name>] completed with response <response JSON></context>
 ```
 
-### Settings
+## Options / Props
 
-- Configuration: **Name** (tool name), **Description** (tool description), **Data stores** (select or create one or more data stores).
-- Advanced, **Asynchronous execution**: when enabled, the agent continues the session while the tool runs in the background.
-- Advanced, **Filter** (enable the LLM to filter only results that match the filter parameter): Never (Default) = agent never uses the filter parameter; Always = LLM can decide or not to use a filter; Auto (legacy) = agent uses the filter for connector data stores, but not for other types of data stores.
-- Advanced, **Modalities** (optimize the experience of Text or Voice): Rewriter model, Rewriter prompt, Summarization model, Summarization prompt, Grounding score.
+| Name | Options | Default | Description |
+|---|---|---|---|
+| **Name** | — | — | Tool name |
+| **Description** | — | — | Tool description |
+| **Data stores** | — | — | Select or create one or more data stores |
+| **Asynchronous execution** (Advanced) | — | — | When enabled, the agent will continue the session while the tool runs in the background. |
+| **Filter** (Advanced) | Never: Agent will never use the filter parameter; Always: LLM can decide or not to use a filter; Auto (legacy): Agent will use filter for connector data store, but not for other types of data stores | Never | Enable the LLM to filter only results that match the filter parameter. |
+| **Modalities** (Advanced) | **Text**, **Voice**: **Rewriter model**, **Rewriter prompt**, **Summarization model**, **Summarization prompt**, **Grounding score** | **Text**, unless the agent application is deployed to a telephony channel or the request originated from a voice session with the simulator | The following settings are provided for optimizing the experience of **Text** or **Voice**. |
 
 ## Notes
 
