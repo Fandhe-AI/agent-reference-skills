@@ -12,7 +12,7 @@ Task types are labels that optimize the embeddings a model generates for an inte
 
 `text-embedding-005` supports `CODE_RETRIEVAL_QUERY`: embed code blocks with `RETRIEVAL_DOCUMENT` and text queries with `CODE_RETRIEVAL_QUERY`.
 
-Adapted (not in the official docs): removed the trailing comma after the `instances` array, which made the JSON body invalid. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): removed the trailing comma after the `instances` array, which made the JSON body invalid, and the URL uses `${PROJECT_ID}` (the variable that the first line sets) instead of the literal `PROJECT_ID`, double-quoted (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -22,7 +22,7 @@ curl -q --fail-with-body \
 -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
-https://us-central1-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/publishers/google/models/text-embedding-005:predict -d \
+"https://us-central1-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/us-central1/publishers/google/models/text-embedding-005:predict" -d \
 $'{
   "instances": [
     {
@@ -144,6 +144,7 @@ embed_test()
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's Python sample defines `embed_test()` but never calls it; the example adds `embed_test()` at the end.
+- Adapted from the official docs: the source's REST example sets `PROJECT_ID=PROJECT_ID` but sends the request to the literal `.../projects/PROJECT_ID/...` URL, unquoted; the example expands `${PROJECT_ID}` in a double-quoted URL.
 
 ## Related
 

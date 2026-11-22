@@ -63,6 +63,8 @@ curl -q --fail-with-body -X POST \
 
 Include the project ID, model, location and API key in the request.
 
+This request sends no `X-Vertex-AI-LLM-Request-Type` header, so the default behavior applies: "If a request exceeds the remaining Provisioned Throughput quota, the entire request is processed as an on-demand request by default and is billed at the pay-as-you-go rate." To use only Provisioned Throughput, add `-H "X-Vertex-AI-LLM-Request-Type: dedicated"` as in the previous example (not in the official docs).
+
 Adapted (not in the official docs): the host is the regional `LOCATION-aiplatform.googleapis.com` instead of the source's `aiplatform.googleapis.com` (for `global`, see the host and path line above), and the API key is sent in the `x-goog-api-key` header instead of the `key` query parameter, so it is not in the URL or in curl's arguments. It is read with `read -rs` (not echoed) into `API_KEY` inside a subshell that starts with `set +x` and `set +a`, and passed with `-H @<(printf ...)`; `-q` comes first so that curl does not read `.curlrc`. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero (Notes).
 
 ```bash
