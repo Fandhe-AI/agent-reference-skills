@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine
 
 ## Signature / Usage
 
-Predefined roles of `discoveryengine` (role ID, description, included permissions) and, for each permission, the roles that contain it.
+Predefined roles of `discoveryengine` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `discoveryengine.*` namespace). Roles can also include permissions of other services (for example `cloudaicompanion.aiDevToolsSettings.create` in `roles/discoveryengine.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
