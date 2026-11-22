@@ -26,6 +26,8 @@ data_with_rubrics.show()
 
 ### Visualize inference results
 
+Set `OPENAI_API_KEY` in the runtime environment before you run this `gpt-4o` example, as for the third-party models in run-evaluation.md (not in the official docs).
+
 Adapted (not in the official docs): `src=prompt_df` is written `src=prompts_df`, the DataFrame name of the other examples on this page (Notes).
 
 ```python
