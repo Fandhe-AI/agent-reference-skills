@@ -48,7 +48,7 @@ curl -q --fail-with-body -X POST \
 
 ### Bulk import (`conversations:ingest`)
 
-Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional. Not in the official docs: save this body as `bulk-request.json`, not `request.json`, so it is not confused with the single-file body above. Before you run the command, either de-identify the source files, or confirm that a `redactionConfig` is set in the request or in the project settings: the source says "Sensitive Data Protection does not redact transcripts unless you explicitly supply redaction configs in the project Settings, the UploadConversationRequest, or in the IngestConversationsRequest". If neither is true, do not run it.
+Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional. Not in the official docs: save this body as `bulk-request.json`, not `request.json`, so it is not confused with the single-file body above. Before you run the command, either de-identify the source files, or confirm that a `redactionConfig` is in effect for that destination, that is, in the project settings of the same `LOCATION` (the request body above sets none): the source says "Sensitive Data Protection does not redact transcripts unless you explicitly supply redaction configs in the project Settings, the UploadConversationRequest, or in the IngestConversationsRequest". If neither is true, do not run it.
 
 ```json
 {
@@ -61,7 +61,7 @@ Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `
 }
 ```
 
-Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the command reads `bulk-request.json` instead of `request.json`, the file that holds the single-file body above, and the host and the path location are the paired placeholders `INSIGHTS_HOST` and `LOCATION` instead of the source's fixed `contactcenterinsights.googleapis.com` and `us-central1`: for the global endpoint, `INSIGHTS_HOST` is `contactcenterinsights.googleapis.com` and `LOCATION` is `us-central1`; for a regional instance, `INSIGHTS_HOST` is `LOCATION-contactcenterinsights.googleapis.com` (regionalization page, for example `us-east1-contactcenterinsights.googleapis.com`) with the same `LOCATION`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -69,7 +69,7 @@ curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @bulk-request.json \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:ingest" )
+     "https://INSIGHTS_HOST/v1/projects/PROJECT_ID/locations/LOCATION/conversations:ingest" )
 ```
 
 ### Configure project redaction and speech defaults

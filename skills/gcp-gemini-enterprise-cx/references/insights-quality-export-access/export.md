@@ -72,7 +72,7 @@ Response:
 
 This request exports the default schema (`EXPORT_V3`; Discovery: "Unspecified. Defaults to EXPORT_V3."), not v19; for the summary query on summarization.md in insights-ingest-analysis, use the REST export above.
 
-Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). The operation name (`export_operation.operation.name`) is printed before `result()` is called. Not in the official docs: if the wait times out, check the long-running operation later by that name with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document), and do not send the `WRITE_APPEND` export again until you have checked it, or the rows may be appended twice. `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
+Adapted (not in the official docs): the source's fixed `request.filter = 'agent_id="007"'` becomes the argument `filter_` (no default), so the caller chooses which conversations to export; the `contactcenterinsights.v1` Discovery document describes `ExportInsightsDataRequest.filter` only as "A filter to reduce results to a specific subset. Useful for exporting conversations with specific properties.", and the official docs do not say what an empty filter exports, so this page gives no way to export every conversation. `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated, and `export_operation.result()` waits `timeout=3600` seconds instead of the source's `600000` (about a week). The operation name (`export_operation.operation.name`) is printed before `result()` is called. Not in the official docs: if the wait times out, check the long-running operation later by that name with the operations get method (`GET v1/projects/{projectsId}/locations/{locationsId}/operations/{operationsId}` in the `contactcenterinsights.v1` Discovery document), and do not send the `WRITE_APPEND` export again until you have checked it, or the rows may be appended twice. `ExportInsightsDataRequest` in `google-cloud-contact-center-insights` 1.29.0 has no `export_schema_version` field, so this Python request cannot select `EXPORT_V19`; use the REST request above for a v19 export.
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -83,6 +83,7 @@ def export_to_bigquery(
     bigquery_project_id: str,
     bigquery_dataset_id: str,
     bigquery_table_id: str,
+    filter_: str,
 ) -> None:
     """Exports data to BigQuery.
 
@@ -97,6 +98,9 @@ def export_to_bigquery(
             The BigQuery dataset identifier. For example, 'my-dataset'.
         bigquery_table_id:
             The BigQuery table identifier. For example, 'my-table'.
+        filter_:
+            The filter for the conversations to export. For example,
+            'agent_id="007"'. There is no default.
 
     Returns:
         None.
@@ -111,7 +115,7 @@ def export_to_bigquery(
     request.big_query_destination.project_id = bigquery_project_id
     request.big_query_destination.dataset = bigquery_dataset_id
     request.big_query_destination.table = bigquery_table_id
-    request.filter = 'agent_id="007"'
+    request.filter = filter_
     request.write_disposition = (
         contact_center_insights_v1.ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND
     )
@@ -156,6 +160,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
 - Source: https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's Python sample hard-codes `request.filter = 'agent_id="007"'`; the page takes the filter as the argument `filter_`. What an empty `filter` exports is not stated in the Discovery document or the export page.
 - Source: https://pypi.org/project/google-cloud-contact-center-insights/1.29.0/ (`google/cloud/contact_center_insights_v1/types/contact_center_insights.py`, `ExportInsightsDataRequest.WriteDisposition` and `kms_key`; retrieved 2026-11-22 JST)
 - The source's filter example is written as the shell variable `FILTER='create_time>"2021-01-01T00:00:00-08:00" ...'`; the page gives the filter string for the body instead.
 - Source: https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam (BigQuery Data Editor on a dataset; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
