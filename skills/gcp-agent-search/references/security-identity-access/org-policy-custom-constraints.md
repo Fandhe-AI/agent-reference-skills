@@ -41,6 +41,8 @@ gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 
 ### Enforce it with an organization policy (dry run first)
 
+Not in the official docs: these policy steps only create the policy for the new constraint ID chosen above, so no policy for it can exist yet; if a policy for `CONSTRAINT_NAME` already exists on `PROJECT_ID`, stop and don't use this example to update it, because `--update-mask=spec` overwrites its whole `spec` (the `gcloud org-policies set-policy` help: "Field mask used to specify the fields to be overwritten in the policy by the set."), which would drop its other rules; read its current rules first.
+
 Adapted (not in the official docs): the first policy file carries only `dryRunSpec`, without the source's `spec` block. `gcloud org-policies set-policy` says "The policy will be created if it does not exist", and in the `orgpolicy` `v2` Discovery document only `policies.patch` takes `updateMask` (`policies.create` has no such parameter), so on the first run `--update-mask=dryRunSpec` would not keep the `spec` block from being enforced right away.
 
 ```yaml
