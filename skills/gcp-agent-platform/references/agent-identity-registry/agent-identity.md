@@ -89,6 +89,8 @@ print(f"Effective Identity: {remote_app.api_resource.spec.effective_identity}")
 
 ### Deploy with the Agents CLI
 
+Before you run it (not in the official docs for this page): per the Agents CLI deployment guide (https://google.github.io/agents-cli/guide/deployment/), run it in an agent project created with `agents-cli create` (install the CLI as in https://google.github.io/agents-cli/guide/getting-started/); the command "reads your deployment_target from agents-cli-manifest.yaml (under create_params)", so run it from that project's directory. "Without --project, the deploy reads the project from gcloud config and stops to ask you to confirm it." The guide's examples pass `--region` (for example `--region us-east1`) but do not say which region is used without it, so confirm the target project and region before running.
+
 ```bash
 agents-cli deploy --agent-identity
 ```
