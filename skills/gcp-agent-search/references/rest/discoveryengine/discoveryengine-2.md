@@ -338,7 +338,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/controls`
-- Lists all Controls by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
+- Lists all Controls by their parent Engine (corrected from the Discovery document, which names a data store; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListControlsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListControlsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListControlsResponse` (v1alpha)
 
@@ -386,7 +386,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/conversations`
-- Lists all Conversations by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
+- Lists all Conversations by their parent Engine (corrected from the Discovery document, which names a data store; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListConversationsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListConversationsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListConversationsResponse` (v1alpha)
 
@@ -541,7 +541,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/servingConfigs`
-- Lists all ServingConfigs linked to this dataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
+- Lists all ServingConfigs linked to this Engine (corrected from the Discovery document, which names a data store; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)
 
@@ -728,7 +728,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/sessions`
-- Lists all Sessions by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
+- Lists all Sessions by their parent Engine (corrected from the Discovery document, which names a data store; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)
 
@@ -1022,7 +1022,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 ### Example request
 
-Generated from the Discovery entry of `discoveryengine.projects.locations.collections.dataStores.widgetConfigs.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `discoveryengine.projects.locations.collections.dataStores.widgetConfigs.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. For a `us` or `eu` resource, also set `Host` to `us-discoveryengine.googleapis.com` or `eu-discoveryengine.googleapis.com` (Notes). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 GET /v1/projects/PROJECT/locations/LOCATION/collections/COLLECTION/dataStores/DATA_STORE/widgetConfigs/WIDGET_CONFIG HTTP/1.1
@@ -1078,62 +1078,62 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.send` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.cancel` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 | `name` | path | string | yes | The resource name of the task to cancel. Format: tasks/{task_id} |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-| `name` | path | string | yes | Required. The resource name of the task. Format: tasks/{task_id} |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `name` | path | string | yes | Required. The resource name of the task. Format: tasks/{task_id} Format for this method (from its `flatPath`): `tasks/{tasksId}`. |
 | `historyLength` | query | integer (int32) | no | The number of most recent messages from the task's history to retrieve. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.create` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-| `parent` | path | string | yes | Required. The parent task resource for this config. Format: tasks/{task_id} |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `parent` | path | string | yes | Required. The parent task resource for this config. Format: tasks/{task_id} Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs`. |
 | `configId` | query | string | yes | Required. The ID for the new config. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.delete` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 | `name` | path | string | yes | The resource name of the config to delete. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.get` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
-| `name` | path | string | yes | The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
+| `name` | path | string | yes | The resource name of the config to retrieve. Format: tasks/{task_id}/pushNotificationConfigs/{config_id} Format for this method (from its `flatPath`): `tasks/{tasksId}/pushNotificationConfigs/{pushNotificationConfigsId}`. |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.a2a.v1.tasks.pushNotificationConfigs.list` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 | `parent` | path | string | yes | The parent task resource. Format: tasks/{task_id} |
 | `pageSize` | query | integer (int32) | no | For AIP-158 these fields are present. Usually not used/needed. The maximum number of configurations to return. If unspecified, all configs will be returned. |
 | `pageToken` | query | string | no | A page token received from a previous ListTaskPushNotificationConfigRequest call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to `ListTaskPushNotificationConfigRequest` must match the call that provided the page token. |
@@ -1142,7 +1142,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional tenant, provided as a path parameter. Experimental, might still change for 1.0 release. |
+| `tenant` | path | string | yes | The tenant, provided as a path parameter: required on these routes, whose URL templates contain `{+tenant}` (corrected from the Discovery document, which says "Optional tenant"; see Notes). Experimental, might still change for 1.0 release. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}/assistants/{assistantsId}/agents/{agentsId}`. |
 | `name` | path | string | yes | The resource name of the task to subscribe to. Format: tasks/{task_id} |
 
 ### `discoveryengine.projects.locations.collections.engines.assistants.agents.create` parameters
@@ -1289,7 +1289,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.create`) names another route, not this method (see Notes). For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. Full resource name of the parent Engine (corrected from the Discovery document, which names a data store; see Notes). Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.create`) names another route, not this method (see Notes). |
 | `controlId` | query | string | yes | Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value must be within 1-63 characters. Valid characters are /a-z-\_/. |
 
 ### `discoveryengine.projects.locations.collections.engines.controls.delete` parameters
@@ -1308,7 +1308,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.list`) names another route, not this method (see Notes). For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. The Engine resource name (corrected from the Discovery document, which names a data store; see Notes). Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.list`) names another route, not this method (see Notes). |
 | `filter` | query | string | no | Optional. A filter to apply on the list results. Currently this field is unsupported; omit it (corrected from the Discovery document, which also says it lists the products under the parent branch; see Notes). |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous `ListControls` call. Provide this to retrieve the subsequent page. |
@@ -1330,7 +1330,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. Full resource name of the parent Engine (corrected from the Discovery document, which names a data store; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `discoveryengine.projects.locations.collections.engines.conversations.delete` parameters
 
@@ -1348,7 +1348,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. The Engine resource name (corrected from the Discovery document, which names a data store; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | A filter to apply on the list results. The supported features are: user_pseudo_id, state. Example: "user_pseudo_id = some_id" |
 | `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `update_time` \* `create_time` \* `conversation_name` Example: `update_time desc,create_time` (corrected from the Discovery document, which shows two quoted strings; see Notes) |
 | `pageSize` | query | integer (int32) | no | Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
@@ -1601,7 +1601,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. Full resource name of the parent Engine (corrected from the Discovery document, which names a data store; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `sessionId` | query | string | no | Optional. The ID to use for the session, which will become the final component of the session's resource name. This value should be 1-63 characters, and valid characters are /a-z0-9{0,61}\[a-z0-9\]/. If not specified, a unique ID will be generated. |
 
 ### `discoveryengine.projects.locations.collections.engines.sessions.delete` parameters
@@ -1631,7 +1631,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
+| `parent` | path | string | yes | Required. The Engine resource name (corrected from the Discovery document, which names a data store; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `filter` | query | string | no | A comma-separated list of fields to filter by, in EBNF grammar. The supported fields are: \* `user_pseudo_id` \* `state` \* `display_name` \* `starred` \* `is_pinned` \* `labels` \* `create_time` \* `update_time` \* `collaborative_project` Examples: \* `user_pseudo_id = some_id` \* `display_name = "some_name"` \* `starred = true` \* `is_pinned=true AND (NOT labels:hidden)` \* `create_time > "1970-01-01T12:00:00Z"` \* `collaborative_project = "projects/123/locations/global/collections/default_collection/engines/default_engine/collaborative_projects/cp1"` (corrected from the Discovery document, which splits the name into two quoted strings; see Notes) |
 | `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `update_time` \* `create_time` \* `session_name` \* `is_pinned` \* `display_name` Example: \* `update_time desc` \* `create_time` \* `is_pinned desc,update_time desc`: list sessions by is_pinned first, then by update_time. |
 | `pageSize` | query | integer (int32) | no | Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
@@ -1925,6 +1925,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the `orderBy` example of the `conversations.list` methods reads `"update_time desc" "create_time"`, while the text asks for a comma-separated list; the table gives the single value `update_time desc,create_time`.
 - Added to the Discovery document: the `setIamPolicy` descriptions do not say that the request replaces the existing policy. The official guide says "The `setIamPolicy` method replaces the existing policy. To avoid removing existing permissions, your request must include all the policy bindings you want to retain, in addition to any new or modified bindings." and, for the `getIamPolicy` response, "Copy the `etag` value from the response. This value is required to update the IAM policy." (https://docs.cloud.google.com/gemini/enterprise/docs/iam-policy-for-apps , retrieved 2026-11-21; see `gemini-enterprise-agents-admin/iam-policy-for-apps.md`). For conditions, this Discovery document says for `options.requestedPolicyVersion` "Requests for policies with any conditional role bindings must specify version 3." and for `GoogleIamV1Policy.version` "Any operation that affects conditional role bindings must specify version `3`." and "If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost.".
 - Added to the Discovery document: the `searchLite` entries list only OAuth scopes. The official guide calls `searchLite` with `?key=API_KEY` (https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results , retrieved 2026-11-21), and the Google Cloud system parameters page maps the `key` URL query parameter to the `X-Goog-Api-Key` HTTP header (https://docs.cloud.google.com/apis/docs/system-parameters , retrieved 2026-11-22; see `search-query-results/preview-search-results.md`).
+- Corrected from the Discovery document: `tenant` of the `a2a.v1` methods is described as "Optional tenant, provided as a path parameter.", but it is a path parameter marked `required` whose `{+tenant}` is part of every URL template of these methods, so a request without it does not match the route.
 - Corrected from the Discovery document: on the `discoveryengine.projects.locations.collections.engines.*` routes, some method descriptions ("by their parent DataStore", "linked to this dataStore") and `parent` descriptions ("parent data store", "The data store resource name") name a data store, but the `flatPath` of `parent` on these routes ends in `/engines/{enginesId}`, so `parent` is an Engine (`projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`). A data store name in their text belongs to the `dataStores` routes of the same methods.
 - Corrected from the Discovery document: the `parent` description of `collections.list` reads "The parent data store resource name, in the format of `projects/{project}/locations/{location}`.", while its path pattern is `^projects/[^/]+/locations/[^/]+$`: `parent` is a location, not a data store.
 - Corrected from the Discovery document: `stateFilter` of `alphaEvolvePrograms.list` is a query parameter of type string with the enum values `PROGRAM_STATE_UNSPECIFIED`, `INITIALIZED`, `GENERATING`, `EVALUATING` and `COMPLETED`, but its description gives the examples "state_filter = \'COMPLETED\'" "state_filter = \'INITIALIZED\' OR "state_filter = \'EVALUATING\'" (quoted as in the document), expressions whose quotes do not pair; the table asks for one enum value.
