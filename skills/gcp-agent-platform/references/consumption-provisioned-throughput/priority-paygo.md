@@ -44,10 +44,10 @@ client = genai.Client(
 
 REST (`PROJECT_ID`, `MODEL_ID` from the supported list; set the shell variable `PROMPT_TEXT` to your prompt first, for example with `IFS= read -r PROMPT_TEXT`; needs `jq`; `jq -Rs` keeps a trailing newline only if `PROMPT_TEXT` ends with one):
 
-Adapted (not in the official docs): the URL is the `global` one (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`); for a `us` or `eu` order replace both the host, with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and the path location, with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the URL is the `global` one (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`); for a `us` or `eu` order replace both the host, with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and the path location, with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, an empty `PROMPT_TEXT` stops the command before the token fetch, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
-( set +x; set +a; unset TOKEN BODY; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
+( set +x; set +a; unset TOKEN BODY; [ -n "$PROMPT_TEXT" ] || { echo "PROMPT_TEXT is empty" >&2; exit 1; }; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
 BODY=$(printf '%s' "$PROMPT_TEXT" | jq -Rs '{contents: [{role: "user", parts: [{text: .}]}]}') && [ -n "$BODY" ] || exit 1
 printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
@@ -61,7 +61,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 Add `X-Vertex-AI-LLM-Request-Type: shared` as well:
 
-Adapted (not in the official docs): `project='your_project_id'` is written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` (with `import os`).
+Adapted (not in the official docs): `project='your_project_id'` and `location='global'` are written `project=os.environ["GOOGLE_CLOUD_PROJECT"]` and `location=os.environ["GOOGLE_CLOUD_LOCATION"]` (with `import os`); set `GOOGLE_CLOUD_LOCATION` to `global`, `us` or `eu`.
 
 ```python
 import os
@@ -69,7 +69,7 @@ import os
 from google import genai
 from google.genai.types import HttpOptions
 client = genai.Client(
-  vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location='global',
+  vertexai=True, project=os.environ["GOOGLE_CLOUD_PROJECT"], location=os.environ["GOOGLE_CLOUD_LOCATION"],
   http_options=HttpOptions(
     api_version="v1",
       headers={
@@ -80,10 +80,12 @@ client = genai.Client(
 )
 ```
 
-Adapted (not in the official docs): `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+REST (`PROJECT_ID`, `MODEL_ID` from the supported list; set the shell variable `PROMPT_TEXT` to your prompt first, for example with `IFS= read -r PROMPT_TEXT`; needs `jq`):
+
+Adapted (not in the official docs): the URL is the `global` one (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/...`); for `us` or `eu` replace both the host, with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`, and the path location, with `locations/us` or `locations/eu`. Also, `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires, an empty `PROMPT_TEXT` stops the command before the token fetch, and the body is built first into `BODY` by `printf '%s' "$PROMPT_TEXT" | jq -Rs` (the subshell exits before `curl` if `jq` fails or is missing; `printf` is a shell builtin, so the prompt is not in any process's arguments) and then piped to `curl --data-binary @-`, so quotes or newlines in the prompt cannot break the shell quoting or the JSON (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
-( set +x; set +a; unset TOKEN BODY; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
+( set +x; set +a; unset TOKEN BODY; [ -n "$PROMPT_TEXT" ] || { echo "PROMPT_TEXT is empty" >&2; exit 1; }; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
 BODY=$(printf '%s' "$PROMPT_TEXT" | jq -Rs '{contents: [{role: "user", parts: [{text: .}]}]}') && [ -n "$BODY" ] || exit 1
 printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \

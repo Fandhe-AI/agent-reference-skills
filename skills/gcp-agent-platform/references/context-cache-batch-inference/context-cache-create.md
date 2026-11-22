@@ -122,7 +122,7 @@ Response:
 
 ### Create a context cache with CMEK
 
-Use a regional `LOCATION` here: "CMEK isn't supported when using the global endpoint."
+Use a regional `LOCATION` here: "CMEK isn't supported when using the global endpoint." Use a Cloud KMS key in that same region (not in the official docs for caches; the Agent Platform CMEK page says "When you create your key ring, specify a region that supports Agent Platform operations as the key ring's location." and "You must not specify a dual-regional, multi-regional, or global location for your key ring.", https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek).
 
 Create a CMEK and make sure the Agent Platform per-product, per-project service account (P4SA) has the Cloud Key Management Service CryptoKey Encrypter/Decrypter permissions on the key (the Cloud KMS CryptoKey Encrypter/Decrypter role is `roles/cloudkms.cryptoKeyEncrypterDecrypter`). After that you can create the cache and call `List`, `Update`, `Delete`, `Get` on `CachedContent` without repeatedly specifying a Cloud KMS key.
 
