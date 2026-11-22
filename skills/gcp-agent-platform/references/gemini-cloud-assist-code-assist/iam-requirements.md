@@ -58,7 +58,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 - Permissions required for chat: the chat panel uses a backend resource called a topic. Starting a chat creates a topic and grants you `roles/cloudaicompanion.topicAdmin` on it (includes `cloudaicompanion.topics.update`), so only the creating user can view and update that chat.
 - If an organization custom constraint prevents Gemini Cloud Assist from granting `roles/cloudaicompanion.topicAdmin`, starting a chat fails; ask the administrator to update the custom constraints to allow specific roles to be granted.
 - The Investigation Creator role (`roles/geminicloudassist.investigationCreator`) is required for investigations; see the chat panel and investigations pages.
-- The MCP configuration page writes the MCP permission as `mcp.googleapis.com/tools.call`; this page writes `mcp.tools.call`. Both are copied from the official pages.
+- The MCP configuration page writes the MCP permission as `mcp.googleapis.com/tools.call`; the IAM permission name is `mcp.tools.call`, as on this page and in the IAM roles and permissions reference (https://docs.cloud.google.com/iam/docs/roles-permissions/mcp).
 - Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini
 - Source: https://docs.cloud.google.com/cloud-assist/iam-requirements (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
