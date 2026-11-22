@@ -10,7 +10,7 @@ Standard PayGo is the default consumption option for Gemini models on Gemini Ent
 
 ### Handle `429` with the Gen AI SDK retry options
 
-Snippet taken from the retry-strategy page (see Notes). A `429` alone doesn't tell you whether it comes from temporary contention or from the system rate limits for multimodal inputs (see Notes): back off for contention, and review request frequency and input composition for rate limits (not in the official docs). Switch to `global` or fail over only to endpoints that meet your data-residency requirements, because `global` routes requests worldwide (see the Endpoint types item in Notes; not in the official docs for this page).
+Snippet taken from the retry-strategy page (see Notes). A `429` alone doesn't tell you whether it comes from temporary contention or from the system rate limits for multimodal inputs (see Notes): back off for contention, and review request frequency and input composition for rate limits (not in the official docs). Select `global` only if your data-residency requirements allow worldwide routing, because `global` routes requests worldwide; otherwise use or fail over only to endpoints that meet them (see the Endpoint types item in Notes; not in the official docs for this page).
 
 Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
 
