@@ -31,19 +31,7 @@ gcloud access-context-manager perimeters dry-run describe \
     PERIMETER_ID --policy=ACCESS_POLICY_ID
 ```
 
-The diff shows only the configuration, not which requests it would deny. Not in the official docs: every restricted service of the perimeter applies to every project in it, so while the dry-run mode configuration is in place, send these requests and check the expected result of each:
-
-- The regular requests of each workload that uses a restricted service in the `dry-run describe` output (in the added project, including the app, and, for `discoveryengine.googleapis.com`, in the projects already in the perimeter): each succeeds, and no dry-run violation is logged for it.
-- One test request that should be denied, for example a Discovery Engine request to the added project from a client outside the perimeter that no ingress rule allows: it succeeds today, under the enforced configuration, and is logged as a dry-run violation.
-
-Enforce the configuration only if both hold; if a regular request fails, check its response and the enforced-mode audit logs, and if the test request is not logged, review the ingress rules. Read the dry-run violations with the official command below ("In the audit logs of a dry run mode policy check, the `metadata.dryRun` field's value in the audit log is set to `True`."), once for each project in the perimeter whose resources the requests touch, starting with `PROJECT_ID`, the project that hosts the Gemini Enterprise app ("Your Google Cloud projects contain only the audit logs for resources that are directly within the Google Cloud project."). By default it returns only entries from the last day (`--freshness`: default `"1d"`), so an empty result from the wrong project or from an older time window is not evidence that the test passed.
-
-Adapted (not in the official docs): `--project=PROJECT_ID` is added to the official command, which names no project (the help: "`--project=PROJECT_ID` Project of the log entries to read."), so that the logs are read from the project that you name.
-
-```bash
-gcloud logging read 'log_id("cloudaudit.googleapis.com/policy") AND severity="error" AND protoPayload.metadata.dryRun="true"' \
-    --project=PROJECT_ID
-```
+Not in the official docs: the diff shows only the configuration, not which requests it would deny, so before you enforce, follow the official dry-run verification guidance (https://docs.cloud.google.com/vpc-service-controls/docs/dry-run-mode and its "Identifying blocked requests" section at https://docs.cloud.google.com/vpc-service-controls/docs/manage-dry-run-configurations). Enforce only after you have found the dry-run violation entry for your own test request, matched by time, service, caller and perimeter, and have seen no violation for your regular requests; if you can't match it, don't enforce.
 
 `gcloud access-context-manager perimeters dry-run enforce` "Copies a Service Perimeter's dry-run mode configuration to its enforcement mode configuration and unsets the explicit dry-run spec." Check the existing data store items in Notes before you enforce the perimeter. Not in the official docs: because it copies the dry-run mode configuration as it is when you run it, run the `dry-run describe` command above again immediately before you enforce and confirm that the diff still matches what you verified; if it changed (for example, another administrator edited the perimeter), don't enforce it, verify it again, and if you can, make sure that no one else edits the perimeter in the meantime.
 
@@ -59,11 +47,9 @@ gcloud logging read 'log_id("cloudaudit.googleapis.com/policy") AND severity="er
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/update and https://docs.cloud.google.com/sdk/gcloud/reference/access-context-manager/perimeters/dry-run/describe (gcloud 593.0.0 help): the `dry-run update` and `dry-run describe` examples, with the changes in the Adapted lines above; for Gemini Enterprise, the protected resource is the project that contains the app. The source page itself shows no command.
 - Adapted from the official docs: the source page shows no command. For an existing perimeter this page uses `dry-run update` with `--add-resources` and `--add-restricted-services`, whose help says they append to the current configuration and that a perimeter without an explicit dry-run mode configuration starts from a clone of its enforcement mode configuration. It does not use the `dry-run create` help example "To create a dry-run configuration for an existing Service Perimeter:", which sets `--resources`, `--access-levels` and `--restricted-services`: that help does not say that the current resources, access levels, ingress policies or egress policies of the perimeter are kept. Both commands were parsed with that gcloud CLI.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/use-vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/vpc-service-controls/docs/manage-dry-run-configurations ("Identifying blocked requests", gcloud): the `gcloud logging read` command, with `--project=PROJECT_ID` added (see the Adapted line). Its criteria ("The request is *not* already denied by the perimeter's dry run or enforced configuration.", "The request violates the perimeter's dry run configuration.") are read, as in the bullets, by its example: "The dry run mode only logs the differences in violations compared to the enforced mode."
+- The dry run mode page says "In the dry run mode, requests that violate the perimeter policy are not denied, only logged." and "The dry run mode only logs the differences in violations compared to the enforced mode."
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/dry-run-mode (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/manage-dry-run-configurations (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
-- Source: https://docs.cloud.google.com/vpc-service-controls/docs/audit-logging (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the official `gcloud logging read` command for dry-run violations has no `--project`; the example adds `--project=PROJECT_ID`, and the prose says to repeat it for each project in the perimeter whose resources the requests touch and to keep within the default `--freshness` of `1d`, because an empty result from the wrong project or an older time window does not show that the requests passed.
 
 ## Related
 
