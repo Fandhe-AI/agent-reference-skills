@@ -8,6 +8,8 @@ Bulk-import past user events with `userEvents.import` from Cloud Storage, BigQue
 
 ## Signature / Usage
 
+All the examples below import at the location level (`locations/global/userEvents:import`), so each user event must carry the location-level fields: the `engine` field, and for each document its full resource name in `documents[].name`, not only `documents[].id` ([user-events.md](./user-events.md): "At location level, `name` is required (it carries the full path and identifies the data store); `id` is optional extra information.").
+
 ### From Cloud Storage (REST)
 
 Create a data file with the input parameters, using `gcsSource` to point to your Cloud Storage bucket.

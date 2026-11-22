@@ -25,7 +25,7 @@ displayName: DISPLAY_NAME
 description: DESCRIPTION
 ```
 
-Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own.
+Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own. Before you run `set-custom-constraint`, run the `list-custom-constraints` command below for `ORGANIZATION_ID` and check that no custom constraint with this ID exists in the organization; if one does, stop.
 
 Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
 
