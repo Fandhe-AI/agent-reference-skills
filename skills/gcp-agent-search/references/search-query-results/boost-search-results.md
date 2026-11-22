@@ -8,11 +8,11 @@ Specify `boostSpec` in a `servingConfigs.search` request to promote or demote do
 
 ## Signature / Usage
 
-In the Discovery document (`discoveryengine.v1`), `boostSpec.conditionBoostSpecs` is an array of condition boost specifications (maximum 20) and `condition` is a string. The source writes `conditionBoostSpecs` as a single object in every example.
+In the Discovery document (`discoveryengine.v1`), `boostSpec.conditionBoostSpecs` is an array of condition boost specifications (maximum 20) and `condition` is a string. The source writes `conditionBoostSpecs` as a single object in every example; the examples on this page write it as an array with one element, as the Discovery document defines it (see Notes).
 
 ### Boost with a fixed condition
 
-Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object). Placeholders (`BOOST_CONDITION`, `BOOST_VALUE`) are shown as `text`, not valid JSON.
+Adapted (not in the official docs): `conditionBoostSpecs` is an array, as explained above. Placeholders (`BOOST_CONDITION`, `BOOST_VALUE`) are shown as `text`, not valid JSON.
 
 ```text
 {
@@ -29,7 +29,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 
 Example: boost hotels with `star_rating` of 3.0 or higher by 0.7.
 
-Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object).
+Adapted (not in the official docs): `conditionBoostSpecs` is an array, as explained above.
 
 ```json
 {
@@ -46,7 +46,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 
 ### Boost using custom numerical attributes (piecewise linear)
 
-Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object).
+Adapted (not in the official docs): `conditionBoostSpecs` is an array, as explained above.
 
 ```text
 {
@@ -77,7 +77,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 
 Example: boost hotel results in proportion to star rating.
 
-Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object).
+Adapted (not in the official docs): `conditionBoostSpecs` is an array, as explained above.
 
 ```json
 {
@@ -112,7 +112,7 @@ Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the ar
 
 ### Boost according to freshness
 
-Adapted (not in the official docs): `conditionBoostSpecs` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `boostSpec.conditionBoostSpecs` (the official example passes a single object).
+Adapted (not in the official docs): `conditionBoostSpecs` is an array, as explained above.
 
 ```text
 {
