@@ -30,9 +30,9 @@ skills/gcp-agent-search/
         discoveryengine-1.md ... discoveryengine-4.md   # 4 ページ
     rest-schemas/                        # 機械生成: メッセージスキーマ
       README.md
-      discoveryengine/  # 分割投入中（10 / 12 ページ。収録済みは README 掲載分のみ）
+      discoveryengine/
         README.md
-        discoveryengine-1.md, discoveryengine-2.md, discoveryengine-3.md, discoveryengine-4.md, discoveryengine-5.md, discoveryengine-6.md, discoveryengine-7.md, discoveryengine-10.md, discoveryengine-11.md, discoveryengine-12.md   # 収録済み 10 ページ（全 12 ページ。残りは後続 PR で投入）
+        discoveryengine-1.md ... discoveryengine-12.md  # 12 ページ
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
@@ -83,8 +83,6 @@ skills/gcp-agent-search/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
-分割投入中のカテゴリ（`rest-schemas/discoveryengine`: 10 / 12 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の Source にある Discovery document の `schemas` を引く。
-
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
@@ -113,8 +111,6 @@ skills/gcp-agent-search/
 | コネクタと data store の概念・同期の種類とスケジュール・Cloud Storage / BigQuery / Knowledge Catalog の接続・custom MCP server | gemini-enterprise-connectors-data-stores | [references/gemini-enterprise-connectors-data-stores/README.md](references/gemini-enterprise-connectors-data-stores/README.md) |
 | ADK agent・A2A agent の登録と管理・Agent Registry からの取り込み・agent の共有と所有権の移転 | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 | `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent は非対応）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
-
-分割投入中。一部だけ収録済み: `rest-schemas/discoveryengine`（10 / 12 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
