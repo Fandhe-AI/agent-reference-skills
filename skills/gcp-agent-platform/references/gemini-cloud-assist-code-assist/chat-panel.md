@@ -8,6 +8,14 @@ The Cloud Assist panel (Preview) in the Google Cloud console takes natural langu
 
 ## Signature / Usage
 
+### Before you begin
+
+From the source: "Verify that Gemini Cloud Assist is set up for your Google Cloud project". Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini (enabling the Gemini Cloud Assist API):
+
+```bash
+gcloud services enable geminicloudassist.googleapis.com --project PROJECT_ID
+```
+
 ### Example prompts
 
 ```text
@@ -45,6 +53,7 @@ Change that to editor access.
 - Users with `cloudaicompanion.topics.get` on a project (for example Owner) can read history created by other project users through the API, though the console does not surface this.
 - Validate all output; Gemini for Google Cloud can produce plausible but incorrect output.
 - The source also shows Console click-paths for opening the panel, chat history management and page context sharing.
+- Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/cloud-assist/chat-panel (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 

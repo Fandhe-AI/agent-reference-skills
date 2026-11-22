@@ -317,10 +317,11 @@ gcloud api-gateway gateways create custom-search-gateway \
 
 Enable the API's managed service and create a key restricted to it, in the project where you create the key:
 
-Adapted (not in the official docs): these commands follow the API Gateway API key steps; this page gives them only as Console steps. The key is created with `--key-id` and `--no-user-output-enabled`, so its `keyString` is not printed, and `get-key-string` reads it into the exported `EXTERNAL_API_KEY` used above, with gcloud file and HTTP logging off (Notes).
+Adapted (not in the official docs): these commands follow the API Gateway API key steps; this page gives them only as Console steps. The key is created with `--key-id` and `--no-user-output-enabled`, so its `keyString` is not printed, and `get-key-string` reads it into `EXTERNAL_API_KEY` (unset first, exported only on success) used above, with gcloud file and HTTP logging off (Notes).
 
 ```bash
 set +x
+unset EXTERNAL_API_KEY
 if MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
     --project=YOUR_PROJECT_ID --format='value(managedService)') &&
   gcloud services enable "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&

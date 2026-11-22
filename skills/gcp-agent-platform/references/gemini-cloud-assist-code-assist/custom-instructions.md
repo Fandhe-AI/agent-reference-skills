@@ -8,6 +8,14 @@ Administrators can set persistent custom instructions that shape Gemini Cloud As
 
 ## Signature / Usage
 
+### Before you begin
+
+From the source: "Verify that Gemini Cloud Assist is set up for your Google Cloud project". Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini (enabling the Gemini Cloud Assist API):
+
+```bash
+gcloud services enable geminicloudassist.googleapis.com --project PROJECT_ID
+```
+
 ### Act as a site reliability engineer
 
 ```text
@@ -51,6 +59,7 @@ Knowledge Delivery:
 - Setting custom instructions reduces repeating directions in every prompt, for example acting as a senior security architect that mandates customer-managed encryption keys (CMEK). If an instruction does not behave as expected, edit or delete it and try again.
 - Gemini Cloud Assist must already be set up for the project.
 - Product names in the second example (Vertex AI Workbenches) are copied as written in the source; Vertex AI is now named Gemini Enterprise Agent Platform.
+- Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/cloud-assist/custom-instructions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
