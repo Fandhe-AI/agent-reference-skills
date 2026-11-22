@@ -25,7 +25,7 @@ curl -q --fail-with-body -X POST \
 
 ### Create an analysis (Python)
 
-Not in the official docs: this example omits `annotatorSelector`, so which annotators run, and what is billed, is not settled (see Configure an analysis below); to limit cost, specify the selector as shown there.
+Not in the official docs: as with the REST example, `annotatorSelector` is omitted; to limit cost, specify it (see Configure an analysis below).
 
 Adapted (not in the official docs): the docstring of `conversation_name` also says that the example uses the client's default host (the global endpoint, location `us-central1`) and that a regional location needs the host as well, in the `ClientOptions(api_endpoint=...)` form of the regionalization page (regionalization.md in insights-quality-export-access); the code is unchanged.
 
