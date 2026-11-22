@@ -12,7 +12,7 @@ The Python examples on this page use the `agentplatform` package from `google-cl
 
 ### Create an Agent Runtime instance without deploying agent code
 
-Requires the `v1beta1` API version. Add agent code later with `client.runtimes.update(...)`. Not in the official docs: that update call must pass `name`, `agent`, `config.staging_bucket` and a unique `gcs_dir_name`, because the SDK requires a staging bucket whenever a call sends an agent object; without it, google-cloud-agentplatform 2.10.0 raises `ValueError` with "Please provide a `staging_bucket` in `client.runtimes.create(...)`." (`_validate_staging_bucket_or_raise` in `_runtimes_utils.py`, which `_set_package_spec` calls for both `create` and `update`). See manage-deployed-agents.md in agent-runtime-deploy-manage.
+Requires the `v1beta1` API version. Add agent code later with `client.runtimes.update(...)`. Not in the official docs: that update call must pass `name`, `agent` and `config.staging_bucket`, because the SDK requires a staging bucket whenever a call sends an agent object; a unique `config.gcs_dir_name` is optional but recommended so that the call does not overwrite other artifacts in a shared bucket (the default prefix is `agent_engine/`, see the deploy example below). Without `config.staging_bucket`, google-cloud-agentplatform 2.10.0 raises `ValueError` with "Please provide a `staging_bucket` in `client.runtimes.create(...)`." (`_validate_staging_bucket_or_raise` in `_runtimes_utils.py`, which `_set_package_spec` calls for both `create` and `update`). See manage-deployed-agents.md in agent-runtime-deploy-manage.
 
 ```python
 import agentplatform

@@ -10,7 +10,7 @@ Manually register a mock agent in Agent Registry with the Google Cloud console b
 
 ### Sample Agent Card to paste
 
-In the console choose **Agent Registry** > **Agents** tab > **Add agent**, set **Type** to **A2A** and **Region** to `global` (Global), select the **Paste JSON** tab, paste the card and click **Save**:
+In the console, first select the target project in the project picker: a disposable test project, or, with a management boundary, the management project "for boundary-wide discovery and registration" or a member project "for single-project operations" (the source's words; not in the official docs for this step). Then choose **Agent Registry** > **Agents** tab > **Add agent**, set **Type** to **A2A** and **Region** to `global` (Global), select the **Paste JSON** tab, paste the card and click **Save**:
 
 ```json
 {
