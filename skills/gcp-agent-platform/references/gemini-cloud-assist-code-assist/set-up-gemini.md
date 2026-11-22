@@ -63,7 +63,7 @@ curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
   "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy" )
 ```
 
-Bindings to add to the `bindings` array of the policy returned by `getIamPolicy` (copy that policy to a new JSON file first):
+Copy the policy returned by `getIamPolicy` to a new JSON file. For each role below, add `PRINCIPAL` to the `members` of an existing binding for that role that has no `condition`; if there is none, add the binding as shown. Leave bindings that have a `condition` unchanged:
 
 ```text
 {

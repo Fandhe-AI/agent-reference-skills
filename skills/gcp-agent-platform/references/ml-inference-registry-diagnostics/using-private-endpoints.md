@@ -45,6 +45,8 @@ gcloud beta ai endpoints create \
 
 ### Get the inference URI after deploying
 
+Deploy the model to the private endpoint first, with the gcloud command on deploy-model-api.md but without `--traffic-split`: private endpoints do not support traffic splitting (Notes).
+
 Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint has that exact display name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
 ```bash

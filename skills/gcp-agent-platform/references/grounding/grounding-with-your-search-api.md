@@ -289,6 +289,8 @@ securityDefinitions:
     in: query
 ```
 
+The principal that runs `api-configs create` needs `iam.serviceAccounts.actAs` on `GATEWAY_SA_EMAIL`: "the user creating or updating an API config or gateway requires the `iam.serviceAccounts.actAs` permission on the service account object", included in Service Account User; grant it on that service account only with `gcloud iam service-accounts add-iam-policy-binding "${GATEWAY_SA_EMAIL}" --member=user:USER_EMAIL --role=roles/iam.serviceAccountUser --project=YOUR_PROJECT_ID` (quote and role from https://docs.cloud.google.com/api-gateway/docs/configure-dev-env; `--project` added).
+
 Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the private function as that service account, and step 0 enables the services API Gateway needs (Notes).
 
 ```bash
