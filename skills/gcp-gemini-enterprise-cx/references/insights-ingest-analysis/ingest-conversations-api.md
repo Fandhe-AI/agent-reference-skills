@@ -48,7 +48,7 @@ curl -q --fail-with-body -X POST \
 
 ### Bulk import (`conversations:ingest`)
 
-Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional. Not in the official docs: save this body as `bulk-request.json`, not `request.json`, so it is not confused with the single-file body above.
+Request JSON body for transcripts. `MEDIUM` is `PHONE_CALL` or `CHAT` (default `PHONE_CALL` if unspecified); `GCS_BUCKET_URI` is `gs://BUCKET_NAME` or `gs://BUCKET_NAME/PREFIX` (wildcards not supported); `AGENT_ID` is optional. Not in the official docs: save this body as `bulk-request.json`, not `request.json`, so it is not confused with the single-file body above. Before you run the command, either de-identify the source files, or confirm that a `redactionConfig` is set in the request or in the project settings: the source says "Sensitive Data Protection does not redact transcripts unless you explicitly supply redaction configs in the project Settings, the UploadConversationRequest, or in the IngestConversationsRequest". If neither is true, do not run it.
 
 ```json
 {
