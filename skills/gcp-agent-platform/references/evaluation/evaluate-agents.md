@@ -40,7 +40,7 @@ eval_dataset = client.evals.generate_conversation_scenarios(
 
 ### 2. Run inferences
 
-`my_agent` is the agent under test (for example an ADK `Agent`, see [evaluation-agents-client.md](./evaluation-agents-client.md)); the official guide does not define it. Run the simulated scenarios only against a test agent whose side-effecting tools (refunds, order updates) are stubbed, in a test environment with test credentials, never against an agent connected to production tools (not in the official docs).
+`my_agent` is the agent under test (for example an ADK `Agent`); the official guide does not define it either. Run the simulated scenarios only against a test agent whose side-effecting tools (refunds, order updates) are stubbed, in a test environment with test credentials, never against an agent connected to production tools (not in the official docs).
 
 ```python
 # Generate behavior traces using a multi-turn user simulator
