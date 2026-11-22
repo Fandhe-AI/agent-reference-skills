@@ -68,11 +68,11 @@ curl -q --fail-with-body -X POST \
      "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:ingest" )
 ```
 
-### Configure project redaction, speech and analysis defaults
+### Configure project redaction and speech defaults
 
-Save the request body (a `Settings` object with the fields named in `updateMask`; the source does not show one) in `request.json` and run:
+Save the request body (a `Settings` object with the fields named in `updateMask`; the source does not show one) in `request.json` and run. Not in the official docs: the mask covers only `redaction_config` and `speech_config`; the source notes that "you can replace the updateMask with `redaction_config`, `speech_config`, or `analysis_config` `upload_conversation_analysis_percentage` to modify only those fields", and the analysis rules page says "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules.", so set the analysis percentage with an analysis rule ([analysis-rule.md](./analysis-rule.md)).
 
-Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the source sends `-X POST`; the `contactcenterinsights.v1` Discovery document defines `projects.locations.updateSettings` as `PATCH`, so the command uses `-X PATCH`. The `updateMask` drops `analysis_config.upload_conversation_analysis_percentage` (see above). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -80,7 +80,7 @@ curl -q --fail-with-body -X PATCH \
     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
     -H "Content-Type: application/json; charset=utf-8" \
     -d @request.json \
-    "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/settings?updateMask=redaction_config,speech_config,analysis_config.upload_conversation_analysis_percentage" )
+    "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/settings?updateMask=redaction_config,speech_config" )
 ```
 
 ### Metadata file
@@ -125,7 +125,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 - Audio is transcribed with Speech-to-Text batch recognition. If no recognizer is set in Settings or the request, CX Insights creates a default `ccai-insights-recognizer` in the project; it transcribes English speech with the telephony model, default language en-US. Word-time offsets are required.
 - Redaction: Sensitive Data Protection does not redact transcripts unless you supply redaction configs in project Settings, the `UploadConversationRequest` or the `IngestConversationsRequest` (inspection and de-identification templates are supported). Sanitize data yourself to avoid importing personally identifiable information. Speech and redaction settings can be overridden per request; without speech settings the defaults are used and transcripts are not redacted.
 - Corrected from the official docs: the source settings command reads `curl -X POST \` for `.../settings?updateMask=redaction_config,speech_config,analysis_config.upload_conversation_analysis_percentage`; the Discovery document has no `POST` method on `settings` and uses `PATCH v1/projects/{projectsId}/locations/{locationsId}/settings` (`updateSettings`). The source shows no request body for this command. If other fields are set, the source says the `updateMask` can be reduced to `redaction_config`, `speech_config` or `analysis_config.upload_conversation_analysis_percentage`.
-- The analysis rules page says CX Insights denies updates to the old analysis configuration settings in favor of analysis rules, so the `analysis_config.upload_conversation_analysis_percentage` part of this update may be rejected; the two pages are not reconciled in the official docs.
+- Adapted from the official docs: the analysis rules page says CX Insights denies updates to the old analysis configuration settings in favor of analysis rules, so the page's `updateMask` leaves out `analysis_config.upload_conversation_analysis_percentage` and covers only `redaction_config` and `speech_config`; the two official pages are not reconciled.
 - `contactcenterinsights.settings.update` is needed to change project settings; `analysis_percentage` in an analysis rule overrides `upload_conversation_analysis_percentage` from project settings.
 - Permissions: `contactcenterinsights.conversations.upload` for single import, `contactcenterinsights.conversations.create` for bulk import.
 - Bulk import limits: conversations already ingested are skipped in later attempts (contents are not scanned for duplicates), and CX Insights allows only one bulk import operation.

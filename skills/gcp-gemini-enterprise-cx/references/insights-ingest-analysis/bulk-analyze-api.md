@@ -10,11 +10,14 @@ Analyze a random subset of conversations, a filtered subset, or a combination in
 
 ### Analyze a percentage of conversations
 
-`ANALYSIS_PERCENTAGE` is the percentage of the conversations to randomly analyze. The body is a template with an unquoted placeholder.
+`ANALYSIS_PERCENTAGE` is the percentage of the conversations to randomly analyze, and `FILTER` filters the conversations (the filters are listed on the Conversation filtering page). The body is a template with an unquoted placeholder. Not in the official docs: the percentage applies to the conversations that match the filter (`contactcenterinsights.v1` Discovery document: `analysisPercentage` is the "Percentage of selected conversation to analyze, between [0, 100]", and `filter` is the "Filter used to select the subset of conversations to analyze"); the official docs do not say whether an empty filter is accepted.
+
+Adapted (not in the official docs): `"filter": "FILTER"` is added, because the Discovery document marks `filter` as required; the source's first body has only `analysisPercentage`. The source's separate filter body (with the malformed `'FILTER''` replaced by `"FILTER"`) is the same as this one, so it is not repeated. The block remains a template, so it is tagged `text`.
 
 ```text
 {
-  "analysisPercentage": ANALYSIS_PERCENTAGE
+  "analysisPercentage": ANALYSIS_PERCENTAGE,
+  "filter": "FILTER"
 }
 ```
 
@@ -31,24 +34,14 @@ curl -q --fail-with-body -X POST \
      "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/conversations:bulkAnalyze" )
 ```
 
-### Analyze conversations using a filter
-
-Adapted (not in the official docs): replaced the malformed `'FILTER''` in the source body with `"FILTER"`; the block remains a template, so it is tagged `text`.
-
-```text
-{
-  "analysisPercentage": ANALYSIS_PERCENTAGE,
-  "filter": "FILTER"
-}
-```
-
 ### Configure the analysis
 
-Adapted (not in the official docs): added the missing commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`; the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
+Adapted (not in the official docs): added the missing commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`, and added the required `"filter": "FILTER"` (as above); the block remains a template (replace `{true/false}` and the placeholders), so it is tagged `text`.
 
 ```text
 {
   "analysisPercentage": ANALYSIS_PERCENTAGE,
+  "filter": "FILTER",
   "annotatorSelector": {
     "run_interruption_annotator": {true/false},
     "run_silence_annotator": {true/false},
@@ -81,12 +74,13 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/bulk-analyze-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
-- Adapted from the official docs: the source filter body reads `"filter": 'FILTER''` and the configure-analysis body omits the commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`.
+- Adapted from the official docs: the source's percentage body and configure-analysis body have no `filter`, its filter body reads `"filter": 'FILTER''`, and the configure-analysis body omits the commas after `ANALYSIS_PERCENTAGE` and after `"run_issue_model_annotator": {true/false}`; both bodies on the page include `"filter": "FILTER"`, and the separate filter body is merged into the first one.
 - Limits: a maximum of 10k conversations can be analyzed per API request, and only one concurrent bulk analysis operation is allowed.
 - Prerequisites: the Cloud Storage, Speech-to-Text and Insights APIs are enabled and your conversation data is uploaded into CX Insights.
 - Permission for analyzing: `contactcenterinsights.analyses.create`. The source lists `contactcenteraiplatform.operations.cancel` (a CCAI Platform permission) as the permission for cancelling the operation; the IAM roles and permissions reference also has `contactcenterinsights.operations.cancel` (in `roles/contactcenterinsights.admin` and `roles/ces.admin`, among others); which one this request checks is not confirmed in the official docs (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
 - Filters are listed on the Conversation filtering page; `PHRASE_MATCHER(s)` and `ISSUE_MODEL(s)` behave as on the create-analysis page (empty phrase matchers run all active ones; empty issue models run all deployed ones, currently limited to 1 deployed model).
 - Per the `contactcenterinsights.v1` Discovery document, `analysisPercentage` (between 0 and 100) and `filter` are required in the request body.
+- Source inconsistency: the source titles its filter section "(Optional) Analyze conversations using a filter", while the Discovery document marks `filter` as "Required"; the page includes `filter` in both bodies.
 - The examples use the `us-central1` location of the global instance; see the regionalization page for regional instances. Poll the returned operation until it completes.
 - The cancel example posts to `operations/OPERATION_ID:cancel` with the operation ID returned when the operation was created; try bulk analysis and cancel in a disposable project first.
 - The source also shows PowerShell and the JSON response of each request.

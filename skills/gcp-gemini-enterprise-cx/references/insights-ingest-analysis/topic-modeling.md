@@ -12,23 +12,13 @@ Create, fine-tune, deploy, undeploy and delete a topic model (the `issueModels` 
 
 Call `create` on the `issueModel` resource with a display name, a training data configuration and `modelType` `TYPE_V2`; optionally set `languageCode` to train a model for a specific language. `MODEL_NAME` is a human-readable name for the new issue model.
 
+Adapted (not in the official docs): the source's `customTaxonomy`, `industry` and `issueGranularity` are left out of `inputDataConfig`, because the public `contactcenterinsights.v1` Discovery document does not define them (see Notes); set an industry template and custom topics in the console steps in Notes instead.
+
 ```json
 {
   "displayName": "MODEL_NAME",
   "inputDataConfig": {
-    "filter": "medium=\"CHAT\"",
-    "customTaxonomy": {
-      "taxonomyEntries": [
-        {
-          "displayName": "reschedule car service"
-        },
-        {
-          "displayName": "problem with windshield wipers"
-        }
-      ]
-    },
-    "industry": "auto",
-    "issueGranularity": "STANDARD"
+    "filter": "medium=\"CHAT\""
   },
   "modelType": "TYPE_V2",
   "languageCode": "en-US"
@@ -60,7 +50,8 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/topic-modeling (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
-- The `contactcenterinsights.v1` Discovery document defines `IssueModelInputDataConfig` with `filter`, `medium` (deprecated) and `trainingConversationsCount` only; it has no `customTaxonomy`, `industry` or `issueGranularity` field. A search of all the Discovery documents checked found no `customTaxonomy`, `taxonomyEntries` or `issueGranularity` in any of them, and no `industry` property anywhere in the `contactcenterinsights.v1` document (including the `V1alpha1` and `V1main` schemas embedded in it). The request body above is kept verbatim from the source; those three fields are not confirmed by the Discovery document (revision `20261104`), and the request may be rejected if the service does not accept them.
+- The `contactcenterinsights.v1` Discovery document defines `IssueModelInputDataConfig` with `filter`, `medium` (deprecated) and `trainingConversationsCount` only; it has no `customTaxonomy`, `industry` or `issueGranularity` field. A search of all the Discovery documents checked found no `customTaxonomy`, `taxonomyEntries` or `issueGranularity` in any of them, and no `industry` property anywhere in the `contactcenterinsights.v1` document (including the `V1alpha1` and `V1main` schemas embedded in it). The request body above leaves those three fields out (see the Adapted line); the Discovery document checked is revision `20261104`.
+- Adapted from the official docs: the source's request body also sets, inside `inputDataConfig`, `"customTaxonomy": { "taxonomyEntries": [ { "displayName": "reschedule car service" }, { "displayName": "problem with windshield wipers" } ] }`, `"industry": "auto"` and `"issueGranularity": "STANDARD"`. They are not in the public v1 schema; whether the API accepts them is not stated in the official docs.
 - Data recommendations: V2 models can work with small datasets with a minimum of 100 conversations, each with at least 5 back-and-forth turns between an agent and a customer; 1,000 to 10,000 conversations are recommended. Import data as audio files or JSON-formatted text files (see the conversation data format page).
 - Console create: **Topic models** > **Create New**, enter **Model display name**, select **Model size**; optional language (French, German, Italian, Spanish and Portuguese are supported for non-English models); choose all or filtered conversations; optional **Industry template**; enter or upload custom topics; **Start Training**.
 - Permissions: `contactcenterinsights.issueModels.create` (create; the console also needs `resourcemanager.projects.get`), `contactcenterinsights.analyses.create` (infer), `contactcenterinsights.issueModels.undeploy`, `contactcenterinsights.issueModels.delete`.

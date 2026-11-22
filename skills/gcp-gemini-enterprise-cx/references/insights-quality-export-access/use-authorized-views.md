@@ -77,13 +77,13 @@ curl -q --fail-with-body -X GET \
 
 Requires `contactcenterinsights.authorizedOperations.get`.
 
-Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the URL uses the authorized view's operations path (`projects.locations.authorizedViewSets.authorizedViews.operations.get` in the `contactcenterinsights.v1` Discovery document) instead of the source's project-level `.../locations/LOCATION_ID/operations/OPERATION_ID`, to match the list example below. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/operations/OPERATION_ID" )
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations/OPERATION_ID" )
 ```
 
 ### List authorized operations
@@ -119,7 +119,7 @@ curl -q --fail-with-body -X GET \
 
 | Role | Description |
 |---|---|
-| `roles/contactcenterinsights.authorizeEditor` (IAM role ID `roles/contactcenterinsights.authorizedEditor`) | Provides read/write access to all authorized Customer Experience Insights resources. |
+| `roles/contactcenterinsights.authorizedEditor` | Provides read/write access to all authorized Customer Experience Insights resources. |
 | `roles/contactcenterinsights.authorizedViewer` | Provides full access to all Customer Experience Insights authorized resources. |
 
 ## Notes
@@ -128,11 +128,11 @@ curl -q --fail-with-body -X GET \
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Preview: the source states this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
-- The source's Predefined roles table writes `roles/contactcenterinsights.authorizeEditor`; the IAM roles and permissions reference names the role `roles/contactcenterinsights.authorizedEditor` (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
+- The source's Predefined roles table writes `roles/contactcenterinsights.authorizeEditor`; the table above uses the role ID from the IAM roles and permissions reference, `roles/contactcenterinsights.authorizedEditor` (https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterinsights, retrieved 2026-11-21).
 - Managers and agents need view access on the project (`resourcemanager.projects.get`) to use the console; the source suggests `roles/browser` for basic access. Authorized view users only need `contactcenterinsights.authorizedViews.get` plus the corresponding `authorized` permissions. Grant these on specific authorized views with the `SetIamPolicy` methods.
 - Warning from the source: "Granting authorized view permissions and roles at the project level, rather than the authorized view level, results in agents having access to all authorized views." Also: "Don't give agents permissions to manage authorized views."
 - Corrected from the official docs: the search example used `filter=FILTER`, but the `contactcenterinsights.v1` Discovery document lists the query parameters `orderBy`, `pageSize`, `pageToken` and `query` for `authorizedViews.search`. The list operations example used `.../authorizedViews/AUTHORIZED_VIEW_ID/operations/` (trailing slash), which does not match the Discovery path of `authorizedViews.operations.list` (`.../authorizedViews/{authorizedViewsId}/operations`).
-- The get authorized operation example is kept as the source writes it: its URL `.../locations/LOCATION_ID/operations/OPERATION_ID` is the project-level `projects.locations.operations.get` path, not the authorized view path. The Discovery document also has `projects.locations.authorizedViewSets.authorizedViews.operations.get` (`GET v1/projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/operations/{operationsId}`), which matches the list example; which path checks `contactcenterinsights.authorizedOperations.get` is not confirmed in the official docs.
+- Adapted from the official docs: the source's get authorized operation URL `.../locations/LOCATION_ID/operations/OPERATION_ID` is the project-level `projects.locations.operations.get` path, not the authorized view path; the page uses the Discovery document's `projects.locations.authorizedViewSets.authorizedViews.operations.get` (`GET v1/projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/operations/{operationsId}`), which matches the list example. That this path is the one that checks `contactcenterinsights.authorizedOperations.get` is not stated in the official docs.
 - The source also shows PowerShell forms and a list-conversations response sample that is not valid JSON (it contains a trailing comma and an empty entry), so it was left out.
 
 ## Related

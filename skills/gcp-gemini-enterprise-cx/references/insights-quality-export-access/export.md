@@ -22,13 +22,17 @@ BigQuery has restrictions on the location of its data source, and the restrictio
 
 ### Optional request settings
 
-- Filter: export supports all filter combinations of conversation queries. Example (conversations with 10 or more turns handled by `agent_id` "007" between January 1st 2021 and January 2nd 2021 PST): `FILTER='create_time>"2021-01-01T00:00:00-08:00" create_time<"2021-01-02T00:00:00-08:00" agent_id="007" turn_count>="10"'`
-- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name: `KMS_KEY='projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>'`
-- Write disposition: `WRITE_TRUNCATE` (default; if the table exists BigQuery overwrites the table data and uses the schema from the query result) or `WRITE_APPEND` (appends). Example: `WRITE_DISPOSITION='WRITE_APPEND'`
+- Filter: export supports all filter combinations of conversation queries. Example (conversations with 10 or more turns handled by `agent_id` "007" between January 1st 2021 and January 2nd 2021 PST), to put in the request body's `"filter"` (`FILTER_QUERY` below): `create_time>"2021-01-01T00:00:00-08:00" create_time<"2021-01-02T00:00:00-08:00" agent_id="007" turn_count>="10"`
+- CMEK-protected table: grant your CX Insights service account the Cloud Key Management Service CryptoKey Encrypter/Decrypter role (`roles/cloudkms.cryptoKeyEncrypterDecrypter`), then add the fully-qualified KMS key name to the request body below as `"kmsKey": "projects/PROJECT/locations/LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME/cryptoKeyVersions/VERSION"` (the `kmsKey` format of the `contactcenterinsights.v1` Discovery document; the source's form differs, see Notes).
+- Write disposition: `WRITE_TRUNCATE` (default; if the table exists BigQuery overwrites the table data and uses the schema from the query result) or `WRITE_APPEND` (appends). The examples below set `writeDisposition` (REST) and `write_disposition` (Python) to `WRITE_APPEND`.
 
 ### Export (REST)
 
+The source warns: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`, so the examples below set `WRITE_APPEND`; the official docs do not say whether running the same export again with `WRITE_APPEND` skips rows that are already in the table.
+
 Requires the `contactcenterinsights.conversations.list` permission on the parent resource. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `PROJECT_ID`, `DATASET`, `TABLE`, `FILTER_QUERY` (for example `"agent_id=\\"007\\""` exports only conversations of agent 007). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/insightsdata:export` with body:
+
+Adapted (not in the official docs): `"writeDisposition": "WRITE_APPEND"` (a `writeDisposition` enum value of `ExportInsightsDataRequest` in the `contactcenterinsights.v1` Discovery document) is added, so an existing table is appended to instead of truncated.
 
 ```json
 {
@@ -37,7 +41,8 @@ Requires the `contactcenterinsights.conversations.list` permission on the parent
     "dataset": "DATASET",
     "table": "TABLE"
   },
-  "filter": "FILTER_QUERY"
+  "filter": "FILTER_QUERY",
+  "writeDisposition": "WRITE_APPEND"
 }
 ```
 
@@ -63,6 +68,8 @@ Response:
 ```
 
 ### Export (Python)
+
+Adapted (not in the official docs): `request.write_disposition` is set to `ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND` (`google-cloud-contact-center-insights` 1.29.0), so an existing table is appended to instead of truncated.
 
 ```python
 from google.cloud import contact_center_insights_v1
@@ -102,6 +109,9 @@ def export_to_bigquery(
     request.big_query_destination.dataset = bigquery_dataset_id
     request.big_query_destination.table = bigquery_table_id
     request.filter = 'agent_id="007"'
+    request.write_disposition = (
+        contact_center_insights_v1.ExportInsightsDataRequest.WriteDisposition.WRITE_APPEND
+    )
 
     # Call the Insights client to export data to BigQuery.
     insights_client = contact_center_insights_v1.ContactCenterInsightsClient()
@@ -112,12 +122,14 @@ def export_to_bigquery(
 
 ### Export to another project
 
-By default the export writes to the project that owns the CX Insights data. To export elsewhere, give the CX Insights service account BigQuery access to the recipient project and put the recipient project ID in the `project_id` field of `BigQueryDestination`:
+By default the export writes to the project that owns the CX Insights data. To export elsewhere, give the CX Insights service account BigQuery access to the recipient project and put the recipient project ID in the `project_id` field of `BigQueryDestination`. Not in the official docs: grant that access on the destination dataset only, not on the recipient project (the source: "If you want to restrict access further, you can also grant the service account access to a specific BigQuery dataset."). The official docs do not say which dataset-level role the export needs; the statement below uses BigQuery Data Editor, which "When granted on a dataset" lets a principal "Create, update, get, list, and delete the dataset's tables and views" and "Read (query), export, replicate, and update table data" (BigQuery access control page). If the export fails with a permission error, stop and check the required permissions; do not widen the grant to the whole project.
 
-```bash
-gcloud projects add-iam-policy-binding RECEIVER_PROJECT \
-    --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com \
-    --role=roles/bigquery.admin
+Adapted (not in the official docs): the BigQuery `GRANT ... ON SCHEMA` statement, with the BigQuery Data Editor role, the destination dataset and the CX Insights service account, instead of the source's project-level `roles/bigquery.admin` grant. Run it in the BigQuery query editor.
+
+```sql
+GRANT `roles/bigquery.dataEditor`
+ON SCHEMA `RECEIVER_PROJECT`.DATASET
+TO "serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com"
 ```
 
 ### Query the exported data
@@ -137,9 +149,14 @@ bq query --use_legacy_sql=false \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
-- Destructive: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`; try the export into a disposable table first or use `WRITE_APPEND`.
-- Permissive: the source grants `roles/bigquery.admin` to the CX Insights service account on the recipient project; the source says you can restrict access further by granting the service account access to a specific BigQuery dataset instead.
-- REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`, which includes a key version unlike the format shown in the source prose) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
+- Adapted from the official docs: the source's REST body and Python request set no write disposition, so an existing table is truncated (`WRITE_DISPOSITION_UNSPECIFIED`: "Write disposition is not specified. Defaults to WRITE_TRUNCATE.", `google-cloud-contact-center-insights` 1.29.0); both examples set `WRITE_APPEND`. The source's prose shows the shell variables `KMS_KEY='projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>'` and `WRITE_DISPOSITION='WRITE_APPEND'`, which none of its requests use; the page writes them as request body fields instead.
+- Adapted from the official docs: the source grants the role on the recipient project with `gcloud projects add-iam-policy-binding RECEIVER_PROJECT --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com --role=roles/bigquery.admin`; the page grants `roles/bigquery.dataEditor` on the destination dataset with the `GRANT` statement of the BigQuery access control page (`GRANT` `ROLE_LIST` `ON SCHEMA RESOURCE_NAME` `TO "USER_LIST"`; a service account in `user_list` is written `serviceAccount:$user@$project.iam.gserviceaccount.com`). That the Data Editor role is enough for the export is not stated in the official docs.
+- REST reference (`contactcenterinsights.v1` Discovery document): the request body also has `exportSchemaVersion` (enum `EXPORT_V1` to `EXPORT_V19` and `EXPORT_VERSION_LATEST_AVAILABLE`; unspecified defaults to `EXPORT_V3`), `kmsKey` (format `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`) and `writeDisposition` (`WRITE_TRUNCATE`, `WRITE_APPEND`). The `dataset` and `table` must already exist or the call returns `INVALID_ARGUMENT`.
+- Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
+- Source: https://pypi.org/project/google-cloud-contact-center-insights/1.29.0/ (`google/cloud/contact_center_insights_v1/types/contact_center_insights.py`, `ExportInsightsDataRequest.WriteDisposition` and `kms_key`; retrieved 2026-11-22 JST)
+- Snippet taken from https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam (the SQL `GRANT ... ON SCHEMA` statement for a dataset); the CX Insights export page has no dataset-level grant command. The source's filter example is written as the shell variable `FILTER='create_time>"2021-01-01T00:00:00-08:00" ...'`; the page gives the filter string for the body instead.
+- Source: https://docs.cloud.google.com/bigquery/docs/control-access-to-resources-iam (Grant access to a dataset, SQL `GRANT`, BigQuery Data Editor on a dataset; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-control-language (`user_list`; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - The source also shows PowerShell, Java and Node.js forms and the console. For the service account format see the source's known issues page.
 
 ## Related
