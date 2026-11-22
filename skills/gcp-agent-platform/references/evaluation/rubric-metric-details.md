@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ru
 
 # Managed rubric-based metric details
 
-Full list of managed rubric-based metrics of the Gen AI evaluation service for the GenAI Client in Agent Platform SDK, with type, SDK accessor, required inputs, output and the number of judge LLM calls. Each metric has a version number; the latest version is used by default and you can pin a specific version.
+Full list of managed rubric-based metrics of the Gen AI evaluation service for the GenAI Client in Agent Platform SDK, with type, SDK accessor, required inputs, output and the number of judge LLM calls. Each metric has a version number; the source says "The metric uses the latest version by default", but the SDK defaults differ (Notes), so pin a version to compare runs.
 
 ## Signature / Usage
 
@@ -256,7 +256,7 @@ fluency = types.RubricMetric.FLUENCY
 - Regional availability: the latest versions are only available in locations where Gemini 3.5 Flash is available. In a location where it is not, pin the metric to its previous version (for example `types.RubricMetric.GENERAL_QUALITY(version='v1')`).
 - Overview (from the source): for metrics with adaptive rubrics, most include both the workflow for rubric generation for each prompt and rubric validation, which can be run separately; for metrics with static rubrics, no per-prompt rubrics are generated.
 - Corrected from the official docs: the source's multi-turn text quality table gives `types.RubricMetric.TEXT_QUALITY` as the SDK accessor, the same as single-turn text quality. In google-cloud-aiplatform 2.10.0, both `vertexai/_genai/_evals_metric_loaders.py` and `agentplatform/_genai/_evals_metric_loaders.py` define a separate `MULTI_TURN_TEXT_QUALITY` property on the loader (`def MULTI_TURN_TEXT_QUALITY(self) -> LazyLoadedPrebuiltMetric`), so the table gives `types.RubricMetric.MULTI_TURN_TEXT_QUALITY` for `multi_turn_text_quality_v2`.
-- In google-cloud-aiplatform 2.10.0, calling an accessor with `version='v1'` pins a version (`LazyLoadedPrebuiltMetric.__call__(version=None, **kwargs)`). The `agentplatform` loader sets default versions on some properties (for example `GENERAL_QUALITY` passes `version="v1"`), while the `vertexai` loader passes none for `GENERAL_QUALITY`; how the service maps these to the "latest version" in the tables is not stated in the official docs.
+- In google-cloud-aiplatform 2.10.0, `version='v1'` pins a version (`LazyLoadedPrebuiltMetric.__call__(version=None, **kwargs)`). The `agentplatform` loader's `GENERAL_QUALITY` passes `version="v1"` by default, not the table's latest `general_quality_v2`; the `vertexai` loader passes none. To compare under the same conditions, pin the version as in Pin a metric version.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/rubric-metric-details (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
