@@ -10,7 +10,7 @@ Enabling Pub/Sub notifications sends a notification each time a CX Insights even
 
 ### Prerequisite
 
-Create a Pub/Sub topic and a pull subscription.
+Create a Pub/Sub topic and a pull subscription. Not in the official docs: the source does not say which principal publishes the notifications; if it is the CX Insights service agent (`service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com`, the service account named on the export page), it needs `pubsub.topics.publish` on the target topic, which Pub/Sub Publisher (`roles/pubsub.publisher`, "Provides access to publish messages to a topic. Lowest-level resources where you can grant this role: - Topic") grants; grant it on that topic only, for example with `gcloud pubsub topics add-iam-policy-binding TOPIC_ID --member=serviceAccount:service-PROJECT_NUMBER@gcp-sa-contactcenterinsights.iam.gserviceaccount.com --role=roles/pubsub.publisher`, not on the project.
 
 ### Enable notifications for specific events (REST)
 
@@ -117,6 +117,8 @@ def enable_pubsub_notifications(
 ## Notes
 
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
+- Source: https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub (Pub/Sub Publisher; retrieved 2026-11-22 JST)
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/pubsub/topics/add-iam-policy-binding (checked against the gcloud 593.0.0 help; retrieved 2026-11-22 JST)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/pub-sub (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
 - Adapted from the official docs: the original request body ends with `},` after the `pubsub_notification_settings` object, which is invalid JSON; the trailing comma was removed.
