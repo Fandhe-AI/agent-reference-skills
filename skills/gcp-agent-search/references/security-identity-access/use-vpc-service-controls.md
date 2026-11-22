@@ -38,7 +38,7 @@ gcloud logging read 'log_id("cloudaudit.googleapis.com/policy") AND severity="er
     --project=PROJECT_ID
 ```
 
-`gcloud access-context-manager perimeters dry-run enforce` "Copies a Service Perimeter's dry-run mode configuration to its enforcement mode configuration and unsets the explicit dry-run spec." Check the existing data store items in Notes before you enforce the perimeter.
+`gcloud access-context-manager perimeters dry-run enforce` "Copies a Service Perimeter's dry-run mode configuration to its enforcement mode configuration and unsets the explicit dry-run spec." Check the existing data store items in Notes before you enforce the perimeter. Not in the official docs: because it copies the dry-run mode configuration as it is when you run it, run the `dry-run describe` command above again immediately before you enforce and confirm that the diff still matches what you verified; if it changed (for example, another administrator edited the perimeter), don't enforce it, verify it again, and if you can, make sure that no one else edits the perimeter in the meantime.
 
 ## Notes
 
