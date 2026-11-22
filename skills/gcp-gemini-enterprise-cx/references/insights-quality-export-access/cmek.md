@@ -69,7 +69,7 @@ curl -q --fail-with-body -X GET \
 
 ### Revoke keys
 
-To revoke Insights access to the key, disable the KMS key version or remove the service account's Cloud KMS CryptoKey Encrypter/Decrypter role from the KMS key.
+The source warns: "If you have revoked the key for more than 30 days, the Insights data encrypted by that key will be lost." To revoke Insights access to the key, disable the KMS key version or remove the service account's Cloud KMS CryptoKey Encrypter/Decrypter role from the KMS key.
 
 ## Notes
 
