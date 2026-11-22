@@ -12,14 +12,22 @@ Agent evaluation measures and improves the performance, safety and quality of ag
 
 Agents CLI eval skill (CLI-driven evaluation and optimization of ADK agents using `agents-cli eval` commands):
 
+Adapted (not in the official docs): instead of installing from the repository's moving default branch, the commands clone it, check out a reviewed commit and install from the local checkout (Notes). Run the first two commands, review the files in the checkout, and run `npx skills add` only if they are what you expect (not in the official docs).
+
 ```bash
-npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval
+git clone https://github.com/google/agents-cli
+git -C agents-cli checkout 2fa159a803aceec3b4df808901e53a08a6f1fb2a
+npx skills add ./agents-cli --skill google-agents-cli-eval
 ```
 
 Agent Platform Gen AI evaluation service flywheel skill (SDK-driven playbook around `client.evals.evaluate()`):
 
+Adapted (not in the official docs): as above, clone, check out a reviewed commit and install from the local checkout (Notes). Run the first two commands, review the files in the checkout, and run `npx skills add` only if they are what you expect (not in the official docs).
+
 ```bash
-npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel
+git clone https://github.com/google/skills
+git -C skills checkout 4bb21ebfa085f6307d5d62bc21765e1d3433f11d
+npx skills add ./skills --skill agent-platform-eval-flywheel
 ```
 
 ## Options / Props
@@ -42,6 +50,7 @@ npx skills add https://github.com/google/skills --skill agent-platform-eval-flyw
 - Agent evaluation here concerns Google's ADK / Agent Runtime agents, not Claude Code or the Claude Agent SDK.
 - The source also links Simulate agent behavior, Run evaluation, Manage evaluation metrics and View evaluation results pages and an end-to-end notebook (multi-turn evaluation with user simulation, metric registration and auto loss analysis).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source runs `npx skills add https://github.com/google/agents-cli --skill google-agents-cli-eval` and `npx skills add https://github.com/google/skills --skill agent-platform-eval-flywheel`, which install whatever the default branch holds at that moment. The examples pin commits resolved with `git ls-remote https://github.com/<owner>/<repo> HEAD` on 2026-11-22 (`google/agents-cli` 2fa159a803aceec3b4df808901e53a08a6f1fb2a, `google/skills` 4bb21ebfa085f6307d5d62bc21765e1d3433f11d); review the repository at the commit you use and update the SHA after your own review. The skills CLI supports a local directory as the source: its command reference at tag v1.9.0 (https://github.com/vercel-labs/skills/blob/v1.9.0/docs/commands.md) says "Install skills from a repository, URL, or local directory" and shows `npx skills add ./my-local-skills` under "# Local path".
 
 ## Related
 
