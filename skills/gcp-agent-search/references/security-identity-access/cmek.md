@@ -56,7 +56,9 @@ curl -q --fail-with-body -X DELETE \
 "https://LOCATION-discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/cmekConfigs/CMEK_CONFIG_ID" )
 ```
 
-### Verify that an app or data connector is protected
+### Verify that an app (Engine) or data store is protected
+
+The requests below fetch the app (`Engine`) and the data store; for a data connector, check the data store associated with it (the source: "`DATA_STORE_ID`: the ID of the data store associated with your app or data connector.").
 
 Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `set +a` turns off `set -a` (allexport) inherited from your shell, so values assigned in the subshell are not exported to `curl` and the other commands. `-q` comes first so that curl does not read `.curlrc`, whose `trace` option could write the request headers to a file. The whole command runs in a subshell that starts with `set +x`, so shell tracing (`set -x`) does not print the token, and `TOKEN` does not stay in your shell. `unset` at its start also drops an `export` of the variables it sets in your shell, so their new values are not put in the environment of `curl` and the other commands it runs.
 
@@ -80,7 +82,7 @@ curl -q --fail-with-body -X GET \
 "https://LOCATION-discoveryengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/ENGINE_ID" )
 ```
 
-If the `cmekConfig` field is in the output and `kmsKey` shows the registered key, the resource is protected. Example data store response:
+If the `cmekConfig` field is in the output and `kmsKey` shows the registered key, the fetched app or data store is protected. Example data store response:
 
 ```json
 {
