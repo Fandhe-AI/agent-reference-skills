@@ -14,7 +14,7 @@ Create a Pub/Sub topic and a pull subscription. Not in the official docs: the RE
 
 ### Enable notifications for specific events (REST)
 
-Requires the `contactcenterinsights.settings.update` permission. The sample configures notifications only when a conversation or an analysis is created. Examples use the global instance (resource location `us-central1`). Placeholders: `PROJECT_ID`, `TOPIC_ID` (a unique ID per notification topic). Request: `PATCH https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsubNotificationSettings` (the source writes the mask in snake_case; see Notes) with body:
+Requires the `contactcenterinsights.settings.update` permission. Not in the official docs: the Python example below also needs `contactcenterinsights.settings.get` (listed in the IAM roles and permissions reference), because it reads the current settings first. The sample configures notifications only when a conversation or an analysis is created. Examples use the global instance (resource location `us-central1`). Placeholders: `PROJECT_ID`, `TOPIC_ID` (a unique ID per notification topic). Request: `PATCH https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsubNotificationSettings` (the source writes the mask in snake_case; see Notes) with body:
 
 Not in the official docs: the update mask replaces the whole `pubsubNotificationSettings` map, so these examples are for a project with no notifications set yet; if others already exist, get the current settings first and include every entry that you want to keep.
 
