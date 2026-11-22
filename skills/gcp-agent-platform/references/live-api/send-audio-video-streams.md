@@ -72,7 +72,7 @@ await session.send_realtime_input(
 
 Capture a frame, encode it as a JPEG blob and transmit it using the `realtime_input` message structure:
 
-Adapted (not in the official docs): the loop runs in `try` and `cap.release()` in `finally` (Notes).
+Adapted (not in the official docs): the loop runs in `try` and `cap.release()` in `finally`, and a failed JPEG encoding raises instead of sending (Notes).
 
 ```python
 import cv2
@@ -92,7 +92,9 @@ async def send_video_stream(session):
             frame = cv2.resize(frame, (768, 768))
 
             # 2. Encode as JPEG
-            _, buffer = cv2.imencode('.jpg', frame,)
+            ok, buffer = cv2.imencode('.jpg', frame,)
+            if not ok:
+                raise RuntimeError("JPEG encoding failed")
 
             # 3. Send as realtime input
             await session.send_realtime_input(
@@ -129,7 +131,7 @@ config = {
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table keeps the source's short values.
-- Adapted from the official docs: the capture example calls `cap.release()` after the loop, so an exception or cancellation in `send_realtime_input` or `asyncio.sleep` leaves the webcam open; the loop is wrapped in `try` / `finally`.
+- Adapted from the official docs: the capture example calls `cap.release()` after the loop, so an exception or cancellation in `send_realtime_input` or `asyncio.sleep` leaves the webcam open; the loop is wrapped in `try` / `finally`. The source also discards the success flag of `cv2.imencode` (`_, buffer = ...`); the example raises `RuntimeError` when it is false.
 
 ## Related
 

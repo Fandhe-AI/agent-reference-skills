@@ -146,6 +146,8 @@ pip install "google-adk[mcp]"
 
 Replace `PROJECT_ID` with your Google Cloud project ID and `MCP_SERVER_URL` with your Streamable HTTP MCP server URL (for example, `http://127.0.0.1:8765/mcp`).
 
+Adapted (not in the official docs): the loop ends on the `turn_complete` that follows any tool response, whether or not a transcription arrived; `asyncio.timeout(120)` (Python 3.11 or later) bounds it, and `live_request_queue.close()` runs in `finally` (Notes).
+
 ```python
 import asyncio
 import contextlib
@@ -201,10 +203,9 @@ async def main() -> None:
   # 4. Stream Live events (ADK automatically executes MCP tools)
   awaiting_post_tool_response = False
   saw_function_response = False
-  has_model_output = False
 
   try:
-    async with contextlib.aclosing(
+    async with asyncio.timeout(120), contextlib.aclosing(
         runner.run_live(
             user_id="user_1",
             session_id=session.id,
@@ -217,26 +218,23 @@ async def main() -> None:
           print(f"[MCP Tool Call] {call.name}({call.args})")
           awaiting_post_tool_response = True
           saw_function_response = False
-          has_model_output = False
 
         for resp in event.get_function_responses():
           print(f"[MCP Tool Response] {resp.name} -> {resp.response}")
           saw_function_response = True
 
-        if event.output_transcription and event.output_transcription.text:
-          if not awaiting_post_tool_response or saw_function_response:
-            has_model_output = True
-            awaiting_post_tool_response = False
-          if event.output_transcription.finished:
-            print(f"[Transcript] {event.output_transcription.text}")
+        if event.output_transcription and event.output_transcription.finished:
+          print(f"[Transcript] {event.output_transcription.text}")
 
         # Wait for the final response turn after tool execution completes
         if event.turn_complete:
-          if awaiting_post_tool_response or not has_model_output:
+          if awaiting_post_tool_response and not saw_function_response:
             continue
-          live_request_queue.close()
           break
+  except TimeoutError:
+    print("No final turn within 120 seconds.")
   finally:
+    live_request_queue.close()
     await mcp_toolset.close()
     await runner.close()
 
@@ -294,6 +292,7 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 - Corrected from the official docs: removed a stray `)` line (`        )`) after `await session.send_realtime_input(text=text_input)` in the function-calling sample.
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), stops after 120 seconds, and closes the queue in `finally`.
 
 ## Related
 

@@ -54,6 +54,8 @@ A client message is a JSON object over an open WebSocket connection with exactly
 
 Listen for the WebSocket 'message' event and parse the result. Server messages have exactly one of these fields:
 
+Adapted (not in the official docs): the top-level `inputTranscription` / `outputTranscription` lines are left out; transcriptions arrive in `serverContent` (Notes).
+
 ```text
 {
   "setupComplete": BidiGenerateContentSetupComplete,
@@ -63,8 +65,6 @@ Listen for the WebSocket 'message' event and parse the result. Server messages h
   "usageMetadata": UsageMetadata
   "goAway": GoAway
   "sessionResumptionUpdate": SessionResumptionUpdate
-  "inputTranscription": BidiGenerateContentTranscription
-  "outputTranscription": BidiGenerateContentTranscription
 }
 ```
 
@@ -339,6 +339,7 @@ Use incremental updates to send text input, establish session context, or restor
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the session configuration shows `"systemInstruction": string`, but `BidiGenerateContentSetup.system_instruction` is a `Content` ("only text should be used in parts"), so the example shows `{ "parts": [ { "text": string } ] }`; the source shows the configuration without the `setup` field that a client message needs (it "must have *exactly one* of the fields"), so the example wraps it. The server messages table describes `BidiGenerateContentSetupComplete` as "A `BidiGenerateContentSetup` message from the client, sent when setup is complete", while its definition says "Sent in response to a `BidiGenerateContentSetup` message from the client."; the table follows the definition.
+- Corrected from the official docs: the server message list shows top-level `inputTranscription` and `outputTranscription`, but `BidiGenerateContentServerContent` defines `input_transcription` and `output_transcription` ("The transcription is independent of the model turn"), so transcriptions are read from `serverContent.inputTranscription` / `serverContent.outputTranscription`; the `BidiGenerateContentTranscription` row of the server messages table is kept as written.
 
 ## Related
 

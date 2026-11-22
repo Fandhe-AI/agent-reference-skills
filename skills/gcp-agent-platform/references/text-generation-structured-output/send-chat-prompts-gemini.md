@@ -87,15 +87,23 @@ cat > request.json << 'EOF'
 EOF
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+LOCATION="LOCATION"
+( set +x; set +a; unset TOKEN API_HOST
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD" )
+     "https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD" )
 ```
 
 ## Notes
@@ -106,13 +114,13 @@ curl -q --fail-with-body -X POST \
 - Multi-turn behavior: Agent Platform locally stores the initial content and prompts and sends all of it with each subsequent request, so the input cost of each message is a running total of everything already sent. For a sufficiently large initial content, use context caching when you create the initial model object.
 - System instructions can steer the model (for example a persona for a customer-service chatbot); see the system instructions code samples page.
 - The source states the Google Gen AI SDK can be used if you are using Gemini 2.5 Flash. The source examples use differing model IDs (`gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-2.5-flash`, `gemini-3-flash-preview`); they are copied as written.
-- The host `LOCATION-aiplatform.googleapis.com` must agree with `LOCATION` in the path; for `global` the host is `aiplatform.googleapis.com`.
 - The source shows the REST request with `generation_config` (snake_case) in the body.
 - The Python example uses Application Default Credentials and the Google Gen AI SDK (`google-genai`) against Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`); Gemini Developer API keys of Google AI Studio belong to the `google-gemini-api` skill.
 - The source also shows Console steps, Go, Node.js, Java, C#, PowerShell and a sample JSON response. For mobile and web apps the source points to the Firebase AI Logic client SDKs.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`) and stops for other values.
 
 ## Related
 
