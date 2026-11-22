@@ -73,9 +73,11 @@ my_agent = Agent(
 
 ### Deploy to Agent Runtime
 
-Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://BUCKET_NAME"`); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`).
+Adapted (not in the official docs): the staging bucket is quoted as a string (`"gs://BUCKET_NAME"`); the source writes `gs://BUCKET_NAME` unquoted, which is a Python syntax error. An `import vertexai.agent_engines` line is added before the function, because `vertexai.agent_engines` is a subpackage that the earlier `import vertexai` does not load. The extras are written `agent-engines` (as the package metadata declares; the source writes `agent_engines`). Also added a unique `gcs_dir_name` and pinned `requirements` to the locally installed versions (`importlib.metadata.version`), as deploy-an-agent-configuration.md does (see below).
 
 ```python
+from importlib.metadata import version
+
 import vertexai.agent_engines
 
 def deploy_adk_agent(root_agent):
@@ -90,7 +92,12 @@ def deploy_adk_agent(root_agent):
       agent=app,
       config = {
           "staging_bucket": "gs://BUCKET_NAME",
-          "requirements": ['google-cloud-aiplatform[adk,agent-engines]'],
+          "gcs_dir_name": "GCS_DIR_NAME",
+          "requirements": [
+              f"google-cloud-aiplatform[adk,agent-engines]=={version('google-cloud-aiplatform')}",
+              f"google-adk=={version('google-adk')}",
+              f"cloudpickle=={version('cloudpickle')}",
+          ],
           "env_vars": {"GOOGLE_CLOUD_AGENT_ENGINE_ENABLE_TELEMETRY": "true"}
       }
   )
@@ -100,7 +107,7 @@ agent_engine = deploy_adk_agent(my_agent)
 agent_engine_resource_name = agent_engine.api_resource.name
 ```
 
-This example sets only `staging_bucket`, so the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0, `vertexai/_genai/_agent_engines_utils.py`), where a later deployment to the same bucket overwrites them: use a bucket dedicated to this deployment, or add a unique `"gcs_dir_name"` to `config` for each deployment (not in the official docs). The agent object is pickled locally and restored in Agent Runtime, so pin the same versions of `google-cloud-aiplatform` (or `google-cloud-agentplatform`) and `cloudpickle` locally and in `requirements`, as `pip freeze` shows them locally (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
+Without `gcs_dir_name`, the SDK writes the deployment artifacts under its default `agent_engine/` prefix (`_DEFAULT_GCS_DIR_NAME` in google-cloud-aiplatform 2.10.0, `vertexai/_genai/_agent_engines_utils.py`), where a later deployment to the same bucket overwrites them, so set a unique `GCS_DIR_NAME` for each deployment, or use a bucket dedicated to it (not in the official docs). The agent object is pickled locally and restored in Agent Runtime, so the example pins `requirements` to the locally installed versions (not in the official docs; see Package requirements in deploy-an-agent-configuration.md).
 
 ### Generate responses
 

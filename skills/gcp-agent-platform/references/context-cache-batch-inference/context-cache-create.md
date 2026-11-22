@@ -67,7 +67,7 @@ print(content_cache.usage_metadata)
 
 Request URL and body: `POST` to the `cachedContents` collection of the project and location (`projects/PROJECT_ID/locations/LOCATION/cachedContents`); the model goes in the body's `model` field:
 
-Host and path (not in the official docs): `LOCATION` appears both as the host's region prefix (`LOCATION-aiplatform.googleapis.com`) and in the path (`locations/LOCATION`). For `global`, drop the host prefix and keep `locations/global` in the path; the locations page says "When using the global endpoint, use `https://aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT}/locations/global/publishers/google/models/${MODEL_ID}:generateContent` instead of a service endpoint prepended with `https://${GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com`." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations). This applies to both `cachedContents` URLs on this page.
+Host and path (not in the official docs): `LOCATION` appears both as the host's region prefix (`LOCATION-aiplatform.googleapis.com`) and in the path (`locations/LOCATION`). For `global`, drop the host prefix and keep `locations/global` in the path; the locations page says "When using the global endpoint, use `https://aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT}/locations/global/publishers/google/models/${MODEL_ID}:generateContent` instead of a service endpoint prepended with `https://${GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com`." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations). This applies to the non-CMEK `cachedContents` URL; the CMEK example needs a regional endpoint (see that section).
 
 ```text
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/cachedContents
@@ -121,6 +121,8 @@ Response:
 ```
 
 ### Create a context cache with CMEK
+
+Use a regional `LOCATION` here: "CMEK isn't supported when using the global endpoint."
 
 Create a CMEK and make sure the Agent Platform per-product, per-project service account (P4SA) has the Cloud Key Management Service CryptoKey Encrypter/Decrypter permissions on the key (the Cloud KMS CryptoKey Encrypter/Decrypter role is `roles/cloudkms.cryptoKeyEncrypterDecrypter`). After that you can create the cache and call `List`, `Update`, `Delete`, `Get` on `CachedContent` without repeatedly specifying a Cloud KMS key.
 
