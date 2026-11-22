@@ -72,6 +72,7 @@ CX Insights uses conversation data that you upload to a Cloud Storage bucket. Yo
 - ConversationInfo: The metadata for a conversation.
 - Category: Conversation data category. If you provide categories with your conversation data, they will be used to identify topics in your conversations. If you don't provide categories, the system will automatically categorize conversations based on the content.
 - Entry: Data for a single conversation message.
+- Not in the official docs: under the `start_timestamp_usec` definition ("microseconds of UTC time since Unix epoch"), the example's values `1000000` and `5000000` are 1970-01-01T00:00:01Z and 1970-01-01T00:00:05Z; real data uses the actual UTC time of each turn in microseconds since the Unix epoch.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/conversation-data-format (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 - The `...` in the example's `text` values is part of the source's example text, inside the JSON strings; the example is valid JSON and is tagged `json`.
