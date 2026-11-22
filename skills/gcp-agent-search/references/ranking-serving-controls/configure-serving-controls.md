@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/generative-ai-app-builder/docs/configure-s
 
 # Configure Serving Controls for Search Apps
 
-Serving controls (controls) change the default behavior of how a request is served: boost and bury results, filter entries, associate strings as synonyms, redirect to a URI, or promote a link. Create a control, then attach it to the serving config of a search app; a control only affects requests served by the app if it is attached to the app's serving config. This page covers search apps; media recommendations use serving configs described at https://docs.cloud.google.com/generative-ai-app-builder/docs/serving-configs.
+Serving controls (controls) change the default behavior of how a request is served: boost and bury results, filter entries, associate strings as synonyms, redirect to a URI, or promote a link. Create a control, then attach it to the serving config of a search app; a control only affects requests served by the app if it is attached to the app's serving config. The exception is a promote control for basic website search, which needs no attach step: creating and enabling it activates it (see [Turn a basic website search promote control on or off](#turn-a-basic-website-search-promote-control-on-or-off)). This page covers search apps; media recommendations use serving configs described at https://docs.cloud.google.com/generative-ai-app-builder/docs/serving-configs.
 
 ## Signature / Usage
 
