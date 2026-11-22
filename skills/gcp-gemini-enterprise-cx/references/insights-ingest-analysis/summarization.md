@@ -83,7 +83,7 @@ Adapted (not in the official docs): the table is named as `` `PROJECT.DATASET.TA
 bq --project_id=JOB_PROJECT query --use_legacy_sql=false 'SELECT conversationName, latestSummary.text FROM `PROJECT.DATASET.TABLE`'
 ```
 
-All summaries (latest and past) are available as sentence-level annotations.
+All summaries (latest and past) are available as sentence-level annotations. Not in the official docs: the query reads only `sentences.annotations` (bigquery-v19-schema.md: "The list of annotations from Dialogflow Runtime Integration"), so it returns summaries that were in those runtime annotations at export time.
 
 Adapted (not in the official docs): the heredoc delimiter is quoted (`<<'EOF'`) so the shell does not run the backticked `sentences` and `sen.annotations` as command substitutions, the table is named as `` `PROJECT.DATASET.TABLE` `` with `--project_id=JOB_PROJECT` (as above), and `UNNEST(`sen.annotations`)` becomes `UNNEST(sen.annotations)` (see Notes), and the source's `JSON_QUERY(JSON_VALUE(ant.annotationRecord), '$.text')` is replaced with a `COALESCE` of two expressions: `JSON_VALUE(ant.annotationRecord, '$.text')` reads `text` when the record's root is a JSON object, and `JSON_VALUE(SAFE.PARSE_JSON(JSON_VALUE(ant.annotationRecord)), '$.text')` reads it when the root is a JSON-encoded string, the form the source's query assumes (see Notes).
 
