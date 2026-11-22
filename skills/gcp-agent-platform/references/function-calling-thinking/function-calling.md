@@ -10,7 +10,7 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 ### Send a function declaration (REST, `v1`)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 PROJECT_ID=myproject
@@ -21,7 +21,7 @@ MODEL_ID=gemini-3.5-flash
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  https://${LOCATION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent \
+  "https://${LOCATION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
   -d '{
     "contents": [{
       "role": "user",
@@ -95,7 +95,7 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 PROJECT_ID=myproject
@@ -106,7 +106,7 @@ MODEL_ID=gemini-3.5-flash
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent \
+  "https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
   -d '{
     "contents": [{
       "role": "user",
@@ -160,6 +160,8 @@ Function calling can also be called through the OpenAI library or REST (see "Cal
 POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/global/endpoints/openapi/chat/completions
 ```
 
+Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is written `"type": "object"`, the JSON Schema type name (Notes).
+
 ```json
 {
   "model": "google/MODEL_ID",
@@ -176,7 +178,7 @@ POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/glo
         "name": "get_current_weather",
         "description": "Get the current weather in a given location",
         "parameters": {
-          "type": "OBJECT",
+          "type": "object",
           "properties": {
             "location": {
               "type": "string",
@@ -285,6 +287,8 @@ POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/glo
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Corrected from the official docs: the source's `Schema` table gives `items` as "Optional: `Schema[]`" and `properties` as "Optional: `Schema`". In the Discovery document (`aiplatform.v1`), `Schema.items` is a single `Schema` ("If type is `ARRAY`, `items` specifies the schema of elements in the array.") and `Schema.properties` is an object whose values are `Schema` ("a map of property names to schema definitions for each property of the object"); the table uses `Schema` and `map<string, Schema>`.
 - Corrected from the official docs: the source lists `thought_signature` in the `functionCall` table ("An opaque token that encapsulates the model's internal reasoning state. If present, it must be included in the next turn of the conversation to maintain context for multi-step tool use."). In the Discovery document (`aiplatform.v1`), `FunctionCall` has `args`, `id`, `name`, `partialArgs` and `willContinue` only, and `thoughtSignature` is a field of `Part`; the thought signatures page shows `"thoughtSignature": "<SIGNATURE_A>"` next to `"functionCall"` in the same element of `parts` (its Turn 1, Step 1 model response) and says "The simplest way to handle thought signatures is to include all `Part`s from all previous messages in the conversation history when sending a new request, exactly as they were returned by the model." and "If a required thought signature is not returned when using Gemini 3 models, the model will return a `400` error." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures)
+- Adapted from the official docs: the source's two `curl` commands pass the `https://${LOCATION}-aiplatform.googleapis.com/...` URL unquoted; the examples double-quote it, so the expanded variables are not split into several arguments or expanded as patterns.
+- Corrected from the official docs: the source's OpenAI-compatible REST body gives `parameters` as `"type": "OBJECT"`. The same source page's Python (OpenAI) sample passes `"type": "object"` in `parameters`, and the OpenAI library overview says the OpenAI `parameters` field "is described as a JSON Schema object" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview); the example uses `object`, the JSON Schema type name.
 
 ## Related
 

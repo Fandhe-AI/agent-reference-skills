@@ -10,6 +10,8 @@ Online Monitors continuously assess the quality of deployed agents in production
 
 ### Enable telemetry for the Agent Development Kit
 
+Not in the official docs: the source says to set these as environment variables; set them in the environment of the agent's process or of its deployment (a plain shell assignment like the lines below is not passed to a program that the shell starts; `export` them first if you start the agent from that shell).
+
 ```bash
 OTEL_SEMCONV_STABILITY_OPT_IN='gen_ai_latest_experimental'
 OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT='EVENT_ONLY'
@@ -18,6 +20,8 @@ OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT='EVENT_ONLY'
 ### Record multimodal data in Cloud Storage
 
 Recommended for images or large documents instead of embedding them in trace spans:
+
+Not in the official docs: the source says to set these as environment variables; set them in the environment of the agent's process or of its deployment (a plain shell assignment like the lines below is not passed to a program that the shell starts; `export` them first if you start the agent from that shell).
 
 ```bash
 OTEL_INSTRUMENTATION_GENAI_UPLOAD_FORMAT='jsonl'

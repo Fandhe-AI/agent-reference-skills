@@ -64,7 +64,7 @@ curl -q --fail-with-body -X POST \
 
 Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview; sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
-Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out.
+Adapted (not in the official docs): the `output_uri` line, which the source leaves commented out under "TODO(developer): Update and un-comment below line", is un-commented so that `output_uri` is defined (replace the table name with your own); the example-response comment lines after the polling loop are left out. Also added `JobState.JOB_STATE_EXPIRED` to `completed_states`, so polling stops when the job expires; the last `Job state:` line shows which state ended it (Notes).
 
 ```python
 import time
@@ -96,6 +96,7 @@ completed_states = {
     JobState.JOB_STATE_FAILED,
     JobState.JOB_STATE_CANCELLED,
     JobState.JOB_STATE_PAUSED,
+    JobState.JOB_STATE_EXPIRED,
 }
 
 while job.state not in completed_states:
@@ -169,6 +170,7 @@ Successful row (`response` column):
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Adapted from the official docs: the source's `completed_states` has `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED` and `JOB_STATE_PAUSED` only. The Discovery document (`aiplatform.v1`, `BatchPredictionJob.state`) also defines `JOB_STATE_EXPIRED` ("The job has expired."), and google-genai 3.6.1 has `JobState.JOB_STATE_EXPIRED`; without it the loop polls an expired job forever. An expired job is not a success: check the final state before reading results.
 
 ## Related
 
