@@ -62,6 +62,7 @@ client = genai.Client(
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`.
+- Source inconsistency, kept as written: the consumption options page says Priority PayGo gives "reliable performance at a premium price, subject to the ramp limit" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options), while the Priority PayGo page says "These limits are available to your organization immediately. There's no ramp-up period" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo).
 
 ## Related
 

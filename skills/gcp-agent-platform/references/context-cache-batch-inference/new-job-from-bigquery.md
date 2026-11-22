@@ -10,7 +10,7 @@ Get Gemini batch inferences with BigQuery tables as input and output: prepare a 
 
 ### 1. Prepare inputs
 
-Grant the service account the BigQuery User role:
+Grant the service account the BigQuery User role (the source's step; source conflict, not in the official docs: this flow doesn't support a custom service account, so the job runs as the system-generated account, and this grant alone gives the job no data access; grant the read and write access in the sentence below to the principal that runs the job):
 
 ```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \

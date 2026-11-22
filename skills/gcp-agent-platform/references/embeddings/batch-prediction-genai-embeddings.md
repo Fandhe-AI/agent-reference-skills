@@ -86,7 +86,7 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states`, so polling stops when the job expires or partially succeeds; the last `Job state:` line shows which state ended it (Notes).
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states`, so polling stops when the job expires or partially succeeds; the last `Job state:` line shows which state ended it (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
 
 ```python
 import time
@@ -125,9 +125,9 @@ while job.state not in completed_states:
     time.sleep(30)
     job = client.batches.get(name=job.name)
     print(f"Job state: {job.state}")
-    if job.state == JobState.JOB_STATE_FAILED:
-        print(f"Error: {job.error}")
-        break
+
+if job.state == JobState.JOB_STATE_FAILED:
+    print(f"Error: {job.error}")
 
 # Example response:
 # Job state: JOB_STATE_PENDING
