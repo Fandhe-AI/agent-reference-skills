@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/re
 
 # Retry strategy
 
-The Google Gen AI SDK client libraries retry transient errors with exponential backoff; in google-genai 3.6.1, `HttpRetryOptions` retries network errors and, by default, HTTP `408`, `429`, `500`, `502`, `503` and `504`, a list that `http_status_codes` changes (Notes). This page explains when to retry per consumption option and how to configure retries through client parameters or `HttpRetryOptions`.
+The source says the Google Gen AI SDK client libraries "include automatic retry logic with exponential backoff for handling transient errors". Corrected from the official docs: in google-genai 3.6.1 this needs `retry_options` (`HttpRetryOptions`); without it `retry_args` stops after one attempt, so HTTP errors such as `429` aren't retried. With it, the SDK retries network errors and, by default, HTTP `408`, `429`, `500`, `502`, `503` and `504`, a list that `http_status_codes` changes (Notes). This page explains when to retry per consumption option and how to configure retries through client parameters or `HttpRetryOptions`.
 
 ## Signature / Usage
 
@@ -82,7 +82,7 @@ client = genai.Client(
 
 ### Retry parameters
 
-| Name | Description | Default |
+| Name | Description | Default when `retry_options` is set |
 |---|---|---|
 | `initial_delay` | Initial delay in seconds before the first retry | `1.0` |
 | `attempts` | Maximum number of attempts, including the original request (`5` means up to four retries; Notes) | `5` |
