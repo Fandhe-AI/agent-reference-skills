@@ -77,10 +77,12 @@ gcloud services vpc-peerings connect \
   --project=HOST_PROJECT_ID
 ```
 
+Adapted (not in the official docs): `--network` is the host network's full name (Notes).
+
 ```bash
 gcloud beta ai endpoints create \
   --display-name=ENDPOINT_DISPLAY_NAME \
-  --network=HOST_SHARED_VPC_NAME \
+  --network=projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME \
   --region=REGION \
   --project=CLIENT_PROJECT_ID
 ```
@@ -112,6 +114,7 @@ gcloud beta ai endpoints create \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
+- Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 
 ## Related
 

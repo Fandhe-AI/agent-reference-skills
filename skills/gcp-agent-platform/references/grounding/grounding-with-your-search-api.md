@@ -122,17 +122,30 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 }
 ```
 
-Save the body as `request.json` and run:
+The command builds this body with `jq` and pipes it to `curl`; `EXTERNAL_API_KEY` must be exported in your shell:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the key comes from `env.EXTERNAL_API_KEY`, not an argument) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+LOCATION="LOCATION"
+( set +x; set +a; unset TOKEN API_HOST BODY
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+[ -n "${EXTERNAL_API_KEY:-}" ] || { echo "EXTERNAL_API_KEY is not set" >&2; exit 1; }
+BODY=$(jq -n --arg prompt "PROMPT" --arg endpoint "EXTERNAL_API_ENDPOINT" '{
+  contents: [{role: "user", parts: [{text: $prompt}]}],
+  tools: [{retrieval: {externalApi: {api_spec: "SIMPLE_SEARCH", endpoint: $endpoint,
+    apiAuth: {apiKeyConfig: {apiKeyString: env.EXTERNAL_API_KEY}}}}}]}') || exit 1
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
--d @request.json \
-"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent" )
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${LOCATION}/publishers/google/models/MODEL_ID:generateContent" )
 ```
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
@@ -187,7 +200,7 @@ Flask>=2.0.0
 
 From the directory containing `main.py` and `requirements.txt`, with `GATEWAY_SA_EMAIL` set to a service account that you create for the gateway backend:
 
-Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, and only `GATEWAY_SA_EMAIL` gets the invoker role (Notes).
+Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, only `GATEWAY_SA_EMAIL` gets the invoker role, and both commands name `--project=YOUR_PROJECT_ID`, as the API Gateway commands do (Notes).
 
 ```bash
 gcloud functions deploy custom-search-wrapper \
@@ -196,11 +209,13 @@ gcloud functions deploy custom-search-wrapper \
   --entry-point custom_search_wrapper \
   --region YOUR_REGION \
   --no-allow-unauthenticated \
-  --gen2
+  --gen2 \
+  --project=YOUR_PROJECT_ID
 
 gcloud functions add-invoker-policy-binding custom-search-wrapper \
   --region=YOUR_REGION \
-  --member=serviceAccount:GATEWAY_SA_EMAIL
+  --member=serviceAccount:GATEWAY_SA_EMAIL \
+  --project=YOUR_PROJECT_ID
 ```
 
 ### Secure with API Gateway and an API key
@@ -303,7 +318,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Before you begin: enable the Agent Platform API (`aiplatform.googleapis.com`) in the project; install and initialize the Google Cloud CLI to follow the endpoint setup.
 - Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
 - Corrected from the official docs: the source labels the dependency file `requirements.py` but the deployment step refers to `requirements.txt`; the contents are pip requirements.
-- Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0.
+- Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0. The deploy and invoker commands get `--project=YOUR_PROJECT_ID`, which the source sets only on the API Gateway commands.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
 - Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
@@ -315,6 +330,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs.
+- Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
 
 ## Related
 
