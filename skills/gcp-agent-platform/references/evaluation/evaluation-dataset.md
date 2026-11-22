@@ -86,6 +86,8 @@ eval_result.show()
 
 ### Multi-turn conversations (Gemini format)
 
+The record is pretty-printed for display; put each record on a single line before you save it to a JSONL file, for example with `jq -c . record.json >> dataset.jsonl` (not in the official docs).
+
 ```json
 {
   "request": {
