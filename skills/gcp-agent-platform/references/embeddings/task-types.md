@@ -35,9 +35,9 @@ $'{
 
 ### Code retrieval (Python)
 
-Model (not in the official docs): the source's supported-model statement for `CODE_RETRIEVAL_QUERY` names `text-embedding-005`; it doesn't confirm that task type for `gemini-embedding-001`, the sample's default `MODEL_NAME`, so set `MODEL_NAME=text-embedding-005` if in doubt.
+Model (not in the official docs): the source's supported-model statement for `CODE_RETRIEVAL_QUERY` names `text-embedding-005` and doesn't confirm that task type for `gemini-embedding-001`, the source sample's default `MODEL_NAME`.
 
-Adapted (not in the official docs): the two `print` calls use `embeddings[0].values` for the vector length and the first three values; the source's `len(...embeddings)` and `embeddings[:3]` count and slice the list of embeddings instead (Notes). The source only defines `embed_test`; the call `embed_test()` is added at the end, so the block runs.
+Adapted (not in the official docs): the two `print` calls use `embeddings[0].values` for the vector length and the first three values; the source's `len(...embeddings)` and `embeddings[:3]` count and slice the list of embeddings instead (Notes). The source only defines `embed_test`; the call `embed_test()` is added at the end, so the block runs. The default `MODEL_NAME` is `text-embedding-005` instead of the source's `gemini-embedding-001`.
 
 ```python
 import os
@@ -47,7 +47,7 @@ from google import genai
 # TODO (Developer) set the following environment variables.
 PROJECT_ID = os.getenv("PROJECT_ID")
 LOCATION_ID = os.getenv("LOCATION_ID", "us-central1")
-MODEL_NAME = os.getenv("MODEL_NAME", "gemini-embedding-001")
+MODEL_NAME = os.getenv("MODEL_NAME", "text-embedding-005")
 
 QUERY_LINES = ["Retrieve a function that adds two numbers"]
 CODE_RETRIEVAL_QUERY = "CODE_RETRIEVAL_QUERY"
@@ -141,7 +141,7 @@ embed_test()
 - `QUESTION_ANSWERING`: use when all queries are expected to be proper questions. `FACT_VERIFICATION`: retrieve a document that proves or disproves a statement.
 - Limitations stated at the end of the source's similarity section (kept as written, the page does not name the models): "Don't use these preview models on mission critical or production systems." "These models are available in `us-central1` only." "Batch predictions are not supported." "Customization is not supported."
 - Corrected from the official docs: the REST sample's body ended with `],` before the closing brace (`"instances": [ ... ],`); the trailing comma was removed.
-- Kept as written: the page's Python sample names `gemini-embedding-001` while the prose says `text-embedding-005` supports `CODE_RETRIEVAL_QUERY`; both are kept as written. Corrected from the official docs: the source's Python sample prints `len(...embeddings)` labelled "Vector length" and `embeddings[:3]` as "Preview"; `embed_content` returns `embeddings` as a list of `ContentEmbedding` objects, one per input (google-genai 3.6.1 `EmbedContentResponse.embeddings`, `ContentEmbedding.values`), so the example prints `len(...embeddings[0].values)` and `...embeddings[0].values[:3]`.
+- Adapted from the official docs: the page's Python sample defaults to `gemini-embedding-001` while the prose says `text-embedding-005` supports `CODE_RETRIEVAL_QUERY`; the example defaults to `text-embedding-005`. Corrected from the official docs: the source's Python sample prints `len(...embeddings)` labelled "Vector length" and `embeddings[:3]` as "Preview"; `embed_content` returns `embeddings` as a list of `ContentEmbedding` objects, one per input (google-genai 3.6.1 `EmbedContentResponse.embeddings`, `ContentEmbedding.values`), so the example prints `len(...embeddings[0].values)` and `...embeddings[0].values[:3]`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
