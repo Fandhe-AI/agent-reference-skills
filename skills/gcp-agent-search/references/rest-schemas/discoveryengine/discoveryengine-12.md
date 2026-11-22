@@ -69,17 +69,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTargetSite`
 
 - A target site for the SiteSearchEngine.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTargetSiteFailureReason`
 
 - Site search indexing failure reasons.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTargetSiteFailureReasonQuotaFailure`
 
 - Failed due to insufficient quota.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTextInput`
 
@@ -89,7 +89,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelMetadata`
 
 - Metadata related to the progress of the TrainCustomModel operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelRequest`
 
@@ -104,7 +104,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTrainCustomModelResponse`
 
 - Response of the TrainCustomModelRequest. This message is returned by the google.longrunning.Operations.response field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTransactionInfo`
 
@@ -114,7 +114,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineMetadata`
 
 - Metadata associated with a tune operation.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineRequest`
 
@@ -124,17 +124,17 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaTuneEngineResponse`
 
 - Response associated with a tune operation.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUpdateSchemaMetadata`
 
 - Metadata for UpdateSchema LRO.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUpdateTargetSiteMetadata`
 
 - Metadata related to the progress of the SiteSearchEngineService.UpdateTargetSite operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUserEvent`
 
@@ -144,27 +144,27 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaUserInfo`
 
 - Information of an end user.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUserInfoPreciseLocation`
 
 - Precise location info with multiple representation options.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUserLicense`
 
 - User License information assigned by the admin.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaUserStore`
 
 - Configures metadata that is used for End User entities.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaWorkspaceConfig`
 
 - Config to store data store type configuration for workspace data
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudNotebooklmV1alphaAccountAndRole`
 
@@ -1184,6 +1184,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta, v1alpha of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1beta 20261106, v1alpha 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; find that name in this category's README.md, and do not assume that a type of another version applies to the method.
 - Rewritten from the Discovery document: the `content` field of `GoogleCloudNotebooklmV1alphaUserContentTextContent` reads "The name to be displayed for the source.", which repeats its sibling `sourceName` ("The display name of the text source."), while the type itself and the parent field `textContent` are "The text content uploaded as source."; this page describes `content` as the text of the source, an inference from those descriptions that the Discovery document does not state.
 - Adapted from the Discovery document: the JSON and YAML examples of the `Policy` description grant `roles/resourcemanager.organizationAdmin` to `domain:google.com`, a real domain; this page writes that member as `domain:example.com`, a domain reserved for examples (RFC 2606). The examples show the policy format only: do not apply them as they are, and grant each principal only the narrowest role it needs on the target resource.
 - Source inconsistency: the `feedback` field of the `UserEvent` schemas is described as "optional except for the `add-feedback` event types", but the `eventType` description of the same schemas, which lists the allowed values, does not include `add-feedback`; the source proto has the same two comments (google/cloud/discoveryengine/v1beta/user_event.proto, googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/user_event.proto). Neither says whether `add-feedback` is accepted, so check it against the current user event documentation before you send or validate it.

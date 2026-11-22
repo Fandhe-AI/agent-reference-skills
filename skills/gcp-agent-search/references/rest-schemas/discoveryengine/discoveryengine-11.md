@@ -23,12 +23,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaNaturalLanguageQueryUnderstandingConfig`
 
 - Configuration for Natural Language Query Understanding.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaObservabilityConfig`
 
 - Observability config for a resource.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaObtainCrawlRateRequest`
 
@@ -38,12 +38,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaObtainCrawlRateResponse`
 
 - Response message for CrawlRateManagementService.ObtainCrawlRate method. The response contains organcic or dedicated crawl rate time series data for monitoring, depending on whether dedicated crawl rate is set.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaOrganicCrawlRateTimeSeries`
 
 - The historical organic crawl rate timeseries data, used for monitoring. Organic crawl is auto-determined by Google to crawl the user's website when dedicate crawl is not set. Crawl rate is the QPS of crawl request Google sends to the user's website.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaPageInfo`
 
@@ -68,57 +68,57 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaProject`
 
 - Metadata and configurations for a Google Cloud project in the service.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectConfigurableBillingStatus`
 
 - Represents the currently effective configurable billing parameters. These values are derived from the customer's subscription history stored internally and reflect the thresholds actively being used for billing purposes at the time of the GetProject call. This includes the start_time of the subscription and may differ from the values in `customer_provided_config` due to billing rules (e.g., scale-downs taking effect only at the start of a new month). We also include the update type to indicate the type of update performed on the configurable billing configuration in the UpdateProject operation.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectConfigurableBillingStatusAgentSearchTokenSubscriptionStatus`
 
 - Per-model Agent Search TPM subscription status. One entry per active `core_subscription.agent_search_token_subscriptions[*]` entry in the customer-provided config; populated by UpdateProject and GetProject. The lifecycle scalars on this message (`start_time`, `terminate_time`, `update_type`, `tpm_threshold_next_update_time`) are per (project, model_version) — siblings of the whole-relationship `start_time` / `terminate_time` / `update_type` on the enclosing ConfigurableBillingStatus, but scoped to this specific Agent Search TPM subscription instead of to the overall customer-configurable- pricing relationship. This per-instance granularity is intentional: the underlying SubV3 storage is per-(project, model_version), so each model has its own activation, termination, and deferred-update clock; surfacing that on the response gives customers the granularity they need to manage per-model commitments independently. QPM / IndexingCore differ — their storage is one row per (project, location), so their lifecycle is represented only by the whole- relationship scalars on ConfigurableBillingStatus.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfig`
 
 - Customer provided configurations.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfigNotebooklmConfig`
 
 - Configuration for NotebookLM.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfigNotebooklmConfigDataProtectionPolicy`
 
 - Data protection policy config for NotebookLM.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfigNotebooklmConfigDataProtectionPolicySensitiveDataProtectionPolicy`
 
 - Specifies a Sensitive Data Protection (https://cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview) policy.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfigNotebooklmConfigModelArmorConfig`
 
 - Configuration for customer defined Model Armor templates to be used for sanitizing user prompts and LLM responses.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectCustomerProvidedConfigResourceAccessControlConfig`
 
 - Controls resource-level access control for Gemini Enterprise users.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProjectServiceTerms`
 
 - Metadata about the terms of service.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProvisionProjectMetadata`
 
 - Metadata associated with a project provision operation.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaProvisionProjectRequest`
 
@@ -138,7 +138,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaPurgeDocumentsMetadata`
 
 - Metadata related to the progress of the PurgeDocuments operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaPurgeDocumentsRequest`
 
@@ -153,7 +153,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaPurgeDocumentsResponse`
 
 - Response message for DocumentService.PurgeDocuments method. If the long running operation is successfully done, then this message is returned by the google.longrunning.Operations.response field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaPurgeErrorConfig`
 
@@ -173,7 +173,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaPurgeSuggestionDenyListEntriesMetadata`
 
 - Metadata related to the progress of the PurgeSuggestionDenyListEntries operation. This is returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaPurgeSuggestionDenyListEntriesRequest`
 
@@ -183,7 +183,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaPurgeSuggestionDenyListEntriesResponse`
 
 - Response message for CompletionService.PurgeSuggestionDenyListEntries method.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaPurgeUserEventsRequest`
 
@@ -193,12 +193,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaQualityMetrics`
 
 - Describes the metrics produced by the evaluation.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaQualityMetricsTopkMetrics`
 
 - Stores the metric values at specific top-k levels.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaQuery`
 
@@ -243,7 +243,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaRemoveDedicatedCrawlRateMetadata`
 
 - Metadata related to the progress of the CrawlRateManagementService.RemoveDedicatedCrawlRate operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaRemoveDedicatedCrawlRateRequest`
 
@@ -253,7 +253,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaRemoveDedicatedCrawlRateResponse`
 
 - Response message for CrawlRateManagementService.RemoveDedicatedCrawlRate method. It simply returns the state of the response, and an error message if the state is FAILED.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaRemoveSuggestionRequest`
 
@@ -318,7 +318,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSchema`
 
 - Defines the structure and layout of a type of document data.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchInfo`
 
@@ -328,172 +328,172 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSearchLinkPromotion`
 
 - Promotion proto includes uri and other helping information to display the promotion.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequest`
 
 - Request message for SearchService.Search method.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpec`
 
 - Boost specification to boost certain documents.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpecConditionBoostSpec`
 
 - Boost applies to documents which match a condition.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpecConditionBoostSpecBoostControlSpec`
 
 - Specification for custom ranking based on customer specified attribute value. It provides more controls for customized ranking than the simple (condition, boost) combination above.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestBoostSpecConditionBoostSpecBoostControlSpecControlPoint`
 
 - The control points used to define the curve. The curve defined through these control points can only be monotonically increasing or decreasing(constant values are acceptable).
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpec`
 
 - A specification for configuring the behavior of content search.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecChunkSpec`
 
 - Specifies the chunk spec to be returned from the search response. Only available if the SearchRequest.ContentSearchSpec.search_result_mode is set to CHUNKS
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecExtractiveContentSpec`
 
 - A specification for configuring the extractive content in a search response.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecSnippetSpec`
 
 - A specification for configuring snippets in a search response.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecSummarySpec`
 
 - A specification for configuring a summary returned in a search response.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecSummarySpecModelPromptSpec`
 
 - Specification of the prompt to use with the model.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecSummarySpecModelSpec`
 
 - Specification of the model.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestContentSearchSpecSummarySpecMultiModalSpec`
 
 - Multimodal specification: Will return an image from specified source. If multiple sources are specified, the pick is a quality based decision.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestCrowdingSpec`
 
 - Specification for crowding. Crowding improves the diversity of search results by limiting the number of results that share the same field value. For example, crowding on the color field with a max_count of 3 and mode DROP_CROWDED_RESULTS will return at most 3 results with the same color across all pages.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestCustomRankingParams`
 
 - Configuration parameters for the Custom Ranking feature.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestDataStoreSpec`
 
 - A struct to define data stores to filter on in a search call and configurations for those data stores. Otherwise, an `INVALID_ARGUMENT` error is returned.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestDisplaySpec`
 
 - Specifies features for display, like match highlighting.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestEmbeddingSpec`
 
 - The specification that uses customized query embedding vector to do semantic document retrieval.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestEmbeddingSpecEmbeddingVector`
 
 - Embedding vector.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestFacetSpec`
 
 - A facet specification to perform faceted search.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestFacetSpecFacetKey`
 
 - Specifies how a facet is computed.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestImageQuery`
 
 - Specifies the image query input.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestNaturalLanguageQueryUnderstandingSpec`
 
 - Specification to enable natural language understanding capabilities for search requests.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestPersonalizationSpec`
 
 - The specification for personalization.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestQueryExpansionSpec`
 
 - Specification to determine under which conditions query expansion should occur.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceFilterSpec`
 
 - Relevance filtering specification.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceFilterSpecRelevanceThresholdSpec`
 
 - Specification for relevance filtering on a specific sub-search.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceScoreSpec`
 
 - The specification for returning the document relevance score.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestSearchAddonSpec`
 
 - SearchAddonSpec is used to disable add-ons for search as per new repricing model. By default if the SearchAddonSpec is not specified, we consider that the customer wants to enable them wherever applicable.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestSearchAsYouTypeSpec`
 
 - Specification for search as you type in search requests.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestSearchAsYouTypeSpecField`
 
 - A schema field to be used for Search As You Type scoring on this request. Overrides any data-store-level Search As You Type field configuration for the duration of the request.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestSessionSpec`
 
 - Session specification.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchRequestSpellCorrectionSpec`
 
 - The specification for query spell correction.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSearchResponse`
 
@@ -673,12 +673,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSessionConfig`
 
 - Configuration for the session.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSessionConfigSessionTtl`
 
 - Defines the TTL for sessions.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSessionTurn`
 
@@ -688,7 +688,7 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSetDedicatedCrawlRateMetadata`
 
 - Metadata related to the progress of the CrawlRateManagementService.SetDedicatedCrawlRate operation. This will be returned by the google.longrunning.Operation.metadata field.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSetDedicatedCrawlRateRequest`
 
@@ -698,12 +698,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSetDedicatedCrawlRateResponse`
 
 - Response message for CrawlRateManagementService.SetDedicatedCrawlRate method. It simply returns the state of the response, and an error message if the state is FAILED.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSingleRegionKey`
 
 - Metadata for single-regional CMEKs.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSiteSearchEngine`
 
@@ -713,12 +713,12 @@ Message types referenced by the methods listed under `references/rest/discoverye
 ### `GoogleCloudDiscoveryengineV1betaSiteVerificationInfo`
 
 - Verification information for target sites in advanced site search.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSitemap`
 
 - A sitemap for the SiteSearchEngine.
-- Version: v1
+- Version: v1 (the Discovery document version; the type name carries `V1beta`, see Notes)
 
 ### `GoogleCloudDiscoveryengineV1betaSpannerSource`
 
@@ -1266,7 +1266,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `personalizationSpec` | GoogleCloudDiscoveryengineV1betaSearchRequestPersonalizationSpec | The specification for personalization. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set, SearchRequest.personalization_spec overrides ServingConfig.personalization_spec. |
 | `query` | string | Raw search query. |
 | `queryExpansionSpec` | GoogleCloudDiscoveryengineV1betaSearchRequestQueryExpansionSpec | The query expansion specification that specifies the conditions under which query expansion occurs. |
-| `rankingExpression` | string | Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides ServingConfig.ranking_expression. The syntax and supported features depend on the `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to `RANK_BY_EMBEDDING`. If ranking_expression_backend is not provided or set to `RANK_BY_EMBEDDING`, it should be a single function or multiple functions that are joined by "+". \* ranking_expression = function, { " + ", function }; Supported functions: \* double \* relevance_score \* double \* dotProduct(embedding_field_path) Function variables: \* `relevance_score`: pre-defined keywords, used for measure relevance between query and document (the custom ranking guide writes it as `relevanceScore` for `RANK_BY_EMBEDDING`; which spelling the API accepts is not stated, see Notes). \* `embedding_field_path`: the document embedding field used with query embedding vector. \* `dotProduct`: embedding function between `embedding_field_path` and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. If ranking_expression_backend is set to `RANK_BY_FORMULA`, the following expression types (and combinations of those chained using + or \* operators) are supported: \* `double` \* `signal` \* `log(signal)` \* `exp(signal)` \* `rr(signal, double > 0)` -- reciprocal rank transformation with second argument being a denominator constant. \* `is_nan(signal)` -- tests whether signal is NaN; the value it returns for a NaN signal is unconfirmed, because the Discovery text and the custom ranking guide give opposite values (rewritten; see Notes). \* `fill_nan(signal1, signal2 \| double)` -- if signal1 is NaN, returns signal2 \| double, else returns signal1. Here are a few examples of ranking formulas that use the supported ranking expression types: - `0.2 * semantic_similarity_score + 0.8 * log(keyword_similarity_score)` -- mostly rank by the logarithm of `keyword_similarity_score` with slight `semantic_similarity_score` (spelling corrected; see Notes) adjustment. - `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)` -- rank by the exponent of `semantic_similarity_score` filling the value with 0 if it's NaN, also add the term `0.3 * is_nan(keyword_similarity_score)`, which tests `keyword_similarity_score` (corrected; the Discovery text names `semantic_similarity_score`; whether the term adds 0.3 for a NaN or a non-NaN value depends on the `is_nan` return value, see Notes). - `0.2 * rr(semantic_similarity_score, 16) + 0.8 * rr(keyword_similarity_score, 16)` -- mostly rank by the reciprocal rank of `keyword_similarity_score` with slight adjustment of reciprocal rank of `semantic_similarity_score` (spelling corrected; see Notes). The following signals are supported: \* `semantic_similarity_score`: semantic similarity adjustment that is calculated using the embeddings generated by a proprietary Google model. This score determines how semantically similar a search query is to a document. \* `keyword_similarity_score`: keyword match adjustment uses the Best Match 25 (BM25) ranking function. This score is calculated using a probabilistic model to estimate the probability that a document is relevant to a given query. \* `relevance_score`: semantic relevance adjustment that uses a proprietary Google model to determine the meaning and intent behind a user's query in context with the content in the documents. \* `pctr_rank`: predicted conversion rate adjustment as a rank use predicted Click-through rate (pCTR) to gauge the relevance and attractiveness of a search result from a user's perspective. A higher pCTR suggests that the result is more likely to satisfy the user's query and intent, making it a valuable signal for ranking. \* `freshness_rank`: freshness adjustment as a rank \* `document_age`: The time in hours elapsed since the document was last updated, a floating-point number (e.g., 0.25 means 15 minutes). \* `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google model to determine the keyword-based overlap between the query and the document. \* `base_rank`: the default rank of the result \* `media_actor_match`: whether the media actor matches the query \* `media_director_match`: whether the media director matches the query \* `media_genre_match`: whether the media genre matches the query \* `media_language_match`: whether the media language matches the query \* `media_title_match`: whether the media title matches the query \* `media_prefix_similarity_rank`: prefix similarity rank for media results \* `media_semantic_similarity_rank`: semantic similarity rank for media results |
+| `rankingExpression` | string | Optional. The ranking expression controls the customized ranking on retrieval documents. This overrides ServingConfig.ranking_expression. The syntax and supported features depend on the `ranking_expression_backend` value. If `ranking_expression_backend` is not provided, it defaults to `RANK_BY_EMBEDDING`. If ranking_expression_backend is not provided or set to `RANK_BY_EMBEDDING`, it should be a single function or multiple functions that are joined by "+". \* ranking_expression = function, { " + ", function }; Supported functions: `double * relevance_score` and `double * dotProduct(embedding_field_path)` (list restored from the source proto; each item is one product term; see Notes) Function variables: \* `relevance_score`: pre-defined keywords, used for measure relevance between query and document (the custom ranking guide writes it as `relevanceScore` for `RANK_BY_EMBEDDING`; which spelling the API accepts is not stated, see Notes). \* `embedding_field_path`: the document embedding field used with query embedding vector. \* `dotProduct`: embedding function between `embedding_field_path` and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. If ranking_expression_backend is set to `RANK_BY_FORMULA`, the following expression types (and combinations of those chained using + or \* operators) are supported: \* `double` \* `signal` \* `log(signal)` \* `exp(signal)` \* `rr(signal, double > 0)` -- reciprocal rank transformation with second argument being a denominator constant. \* `is_nan(signal)` -- tests whether signal is NaN; the value it returns for a NaN signal is unconfirmed, because the Discovery text and the custom ranking guide give opposite values (rewritten; see Notes). \* `fill_nan(signal1, signal2 \| double)` -- if signal1 is NaN, returns signal2 \| double, else returns signal1. Here are a few examples of ranking formulas that use the supported ranking expression types: - `0.2 * semantic_similarity_score + 0.8 * log(keyword_similarity_score)` -- mostly rank by the logarithm of `keyword_similarity_score` with slight `semantic_similarity_score` (spelling corrected; see Notes) adjustment. - `0.2 * exp(fill_nan(semantic_similarity_score, 0)) + 0.3 * is_nan(keyword_similarity_score)` -- rank by the exponent of `semantic_similarity_score` filling the value with 0 if it's NaN, also add the term `0.3 * is_nan(keyword_similarity_score)`, which tests `keyword_similarity_score` (corrected; the Discovery text names `semantic_similarity_score`; whether the term adds 0.3 for a NaN or a non-NaN value depends on the `is_nan` return value, see Notes). - `0.2 * rr(semantic_similarity_score, 16) + 0.8 * rr(keyword_similarity_score, 16)` -- mostly rank by the reciprocal rank of `keyword_similarity_score` with slight adjustment of reciprocal rank of `semantic_similarity_score` (spelling corrected; see Notes). The following signals are supported: \* `semantic_similarity_score`: semantic similarity adjustment that is calculated using the embeddings generated by a proprietary Google model. This score determines how semantically similar a search query is to a document. \* `keyword_similarity_score`: keyword match adjustment uses the Best Match 25 (BM25) ranking function. This score is calculated using a probabilistic model to estimate the probability that a document is relevant to a given query. \* `relevance_score`: semantic relevance adjustment that uses a proprietary Google model to determine the meaning and intent behind a user's query in context with the content in the documents. \* `pctr_rank`: predicted conversion rate adjustment as a rank use predicted Click-through rate (pCTR) to gauge the relevance and attractiveness of a search result from a user's perspective. A higher pCTR suggests that the result is more likely to satisfy the user's query and intent, making it a valuable signal for ranking. \* `freshness_rank`: freshness adjustment as a rank \* `document_age`: The time in hours elapsed since the document was last updated, a floating-point number (e.g., 0.25 means 15 minutes). \* `topicality_rank`: topicality adjustment as a rank. Uses proprietary Google model to determine the keyword-based overlap between the query and the document. \* `base_rank`: the default rank of the result \* `media_actor_match`: whether the media actor matches the query \* `media_director_match`: whether the media director matches the query \* `media_genre_match`: whether the media genre matches the query \* `media_language_match`: whether the media language matches the query \* `media_title_match`: whether the media title matches the query \* `media_prefix_similarity_rank`: prefix similarity rank for media results \* `media_semantic_similarity_rank`: semantic similarity rank for media results |
 | `rankingExpressionBackend` | string enum | Optional. The backend to use for the ranking expression evaluation. Values: `RANKING_EXPRESSION_BACKEND_UNSPECIFIED`, `BYOE` (deprecated; use `RANK_BY_EMBEDDING`, see Notes), `CLEARBOX` (deprecated; use `RANK_BY_FORMULA`, see Notes), `RANK_BY_EMBEDDING`, `RANK_BY_FORMULA`. |
 | `regionCode` | string | The Unicode country/region code (CLDR) of a location, such as "US" and "419". For more information, see Standard fields (https://cloud.google.com/apis/design/standard_fields). If set, then results will be boosted based on the region_code provided. |
 | `relevanceFilterSpec` | GoogleCloudDiscoveryengineV1betaSearchRequestRelevanceFilterSpec | Optional. The granular relevance filtering specification. If not specified, the global `relevance_threshold` will be used for all sub-searches. If specified, this overrides the global `relevance_threshold` to use thresholds on a per sub-search basis. This feature is currently supported only for custom and site search. |
@@ -1811,7 +1811,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `onewaySynonymsControlIds` | `array<string>` | Condition oneway synonyms specifications. If multiple oneway synonyms conditions match, all matching oneway synonyms controls in the list will execute. Maximum number of specifications is 100. Can only be set if SolutionType is SOLUTION_TYPE_SEARCH. |
 | `personalizationSpec` | GoogleCloudDiscoveryengineV1betaSearchRequestPersonalizationSpec | The specification for personalization spec. Notice that if both ServingConfig.personalization_spec and SearchRequest.personalization_spec are set, SearchRequest.personalization_spec overrides ServingConfig.personalization_spec. |
 | `promoteControlIds` | `array<string>` | Condition promote specifications. Maximum number of specifications is 100. |
-| `rankingExpression` | string | The ranking expression controls the customized ranking on retrieval documents. To leverage this, document embedding is required. The ranking expression setting in ServingConfig applies to all search requests served by the serving config. However, if `SearchRequest.ranking_expression` is specified, it overrides the ServingConfig ranking expression. The ranking expression is a single function or multiple functions that are joined by "+". \* ranking_expression = function, { " + ", function }; Supported functions: \* double \* relevance_score \* double \* dotProduct(embedding_field_path) Function variables: \* `relevance_score`: pre-defined keywords, used for measure relevance between query and document (the custom ranking guide writes it as `relevanceScore` for `RANK_BY_EMBEDDING`; which spelling the API accepts is not stated, see Notes). \* `embedding_field_path`: the document embedding field used with query embedding vector. \* `dotProduct`: embedding function between embedding_field_path and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. |
+| `rankingExpression` | string | The ranking expression controls the customized ranking on retrieval documents. To leverage this, document embedding is required. The ranking expression setting in ServingConfig applies to all search requests served by the serving config. However, if `SearchRequest.ranking_expression` is specified, it overrides the ServingConfig ranking expression. The ranking expression is a single function or multiple functions that are joined by "+". \* ranking_expression = function, { " + ", function }; Supported functions: `double * relevance_score` and `double * dotProduct(embedding_field_path)` (list restored from the source proto; each item is one product term; see Notes) Function variables: \* `relevance_score`: pre-defined keywords, used for measure relevance between query and document (the custom ranking guide writes it as `relevanceScore` for `RANK_BY_EMBEDDING`; which spelling the API accepts is not stated, see Notes). \* `embedding_field_path`: the document embedding field used with query embedding vector. \* `dotProduct`: embedding function between embedding_field_path and query embedding vector. Example ranking expression: If document has an embedding field doc_embedding, the ranking expression could be `0.5 * relevance_score + 0.3 * dotProduct(doc_embedding)`. |
 | `redirectControlIds` | `array<string>` | IDs of the redirect controls. Only the first triggered redirect action is applied, even if multiple apply. Maximum number of specifications is 100. Can only be set if SolutionType is SOLUTION_TYPE_SEARCH. |
 | `replacementControlIds` | `array<string>` | Condition replacement specifications. Applied according to the order in the list. A previously replaced term can not be re-replaced. Maximum number of specifications is 100. Can only be set if SolutionType is SOLUTION_TYPE_SEARCH. |
 | `solutionType` | string enum | Required. Immutable. Specifies the solution type that a serving config can be associated with. Values: `SOLUTION_TYPE_UNSPECIFIED`, `SOLUTION_TYPE_RECOMMENDATION`, `SOLUTION_TYPE_SEARCH`, `SOLUTION_TYPE_CHAT`, `SOLUTION_TYPE_GENERATIVE_CHAT`, `SOLUTION_TYPE_AI_MODE`. |
@@ -1959,10 +1959,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1beta 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Type names and versions: the `Version` line of a type names the Discovery document it was taken from. A type name carries the API version the type belongs to (for example `V1`, `V1alpha` or `V1beta`), and a Discovery document can also define types of other versions, so a `v1` document can contain a type whose name carries `V1beta`. A method uses the exact type name its request or response names in the REST reference; find that name in this category's README.md, and do not assume that a type of another version applies to the method.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Source inconsistency: the `rankingExpression` descriptions say "`is_nan(signal)` -- returns 0 if signal is NaN, 1 otherwise.", while the custom ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking, see `custom-ranking.md`) says "`is_nan(expression)`: When the expression evaluates to being NaN, such as when a signal is missing for a document, `1` is returned. Otherwise, `0` is returned."; the two are opposite, and neither text says which is current, so check the return value with the API version you use before a formula relies on it (for example the `0.3 * is_nan(keyword_similarity_score)` term of the first formula example).
+- Corrected from the Discovery document: the `rankingExpression` descriptions flatten the list of supported functions into `Supported functions: * double * relevance_score * double * dotProduct(embedding_field_path)`; google/cloud/discoveryengine/v1beta/search_service.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/search_service.proto) has two list items, `double * relevance_score` and `double * dotProduct(embedding_field_path)`, each a coefficient multiplied by a function.
 - Source inconsistency: the `query` description of the `StreamAssistRequest` schemas says "Empty query is only supported if `file_ids` are provided", but the `StreamAssistRequest` and `Query` schemas of the v1, v1alpha and v1beta Discovery documents have no `file_ids` / `fileIds` field; do not send an empty `query` relying on this sentence until you find where the API takes the file IDs.
-- Source inconsistency: for `RANK_BY_EMBEDDING`, the `rankingExpression` descriptions use `relevance_score` (the list "Supported functions:" with the items `double`, `relevance_score`, `double` and `dotProduct(embedding_field_path)`), while the custom ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking, see `custom-ranking.md`) writes "(`double * relevanceScore`)"; the same guide lists `relevance_score` among the signals for `RANK_BY_FORMULA`. Check which spelling the API version you use accepts before you rely on it.
+- Source inconsistency: for `RANK_BY_EMBEDDING`, the `rankingExpression` descriptions use `relevance_score` (the `Supported functions:` items `double * relevance_score` and `double * dotProduct(embedding_field_path)`), while the custom ranking guide (https://docs.cloud.google.com/generative-ai-app-builder/docs/custom-ranking, see `custom-ranking.md`) writes "(`double * relevanceScore`)"; the same guide lists `relevance_score` among the signals for `RANK_BY_FORMULA`. Check which spelling the API version you use accepts before you rely on it.
 - Added to the Discovery description: the `force` description of `PurgeUserEventsRequest` says the field "is currently not supported" and that purge requests "will permanently delete all purgeable events", and describes what `force: false` will do "once the development is complete"; the table therefore states that today `force: false` or an omitted `force` still deletes the matching events. Confirm the `filter` before you send the request (see `references/user-events-autocomplete/manage-user-events.md`).
 - Corrected from the Discovery document: the freshness `attributeValue` descriptions (boost control points) read "The value must be formatted as an XSD `dayTimeDuration` value (a restricted subset of an ISO 8601 duration value). The pattern for this is: `nDnM]`."; the bracketed parts of the pattern were dropped, and google/cloud/discoveryengine/v1beta/control.proto and search_service.proto (googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1beta/control.proto) read "The pattern for this is: `[nD][T[nH][nM][nS]]`.". The XSD wording does not match the pattern: the lexical form of the XSD `dayTimeDuration` type (https://www.w3.org/TR/xmlschema11-2/#dayTimeDuration) requires a leading `P`, while the pattern, the examples of some of the same descriptions (`5D`, `3DT12H30M`, `T24H`) and the boost search results guide (`2DT12H`, https://docs.cloud.google.com/generative-ai-app-builder/docs/boost-search-results, see `boost-search-results.md`) have none, so this page states the product notation; neither source says whether the API also accepts the `P` form.
 - Adapted from the Discovery document: `mediaProgressDuration` is a `google.protobuf.Duration` (`format: google-duration`); the description sets its proto field `seconds`, and in REST JSON a Duration is a string of seconds ending in `s` (the protobuf JSON mapping, https://protobuf.dev/programming-guides/json/), so this page adds `"mediaProgressDuration": "90s"`.
