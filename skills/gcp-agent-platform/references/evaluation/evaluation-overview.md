@@ -10,12 +10,14 @@ The Gen AI evaluation service provides tools for objective, data-driven assessme
 
 ### Quick evaluation with the GenAI Client in Agent Platform SDK
 
+Adapted (not in the official docs): `PROJECT_ID` and `LOCATION` (undefined in the source) are written as the string placeholders `"PROJECT_ID"` and `"LOCATION"`; replace them with your project ID and region (Notes).
+
 ```python
 from vertexai import Client
 from vertexai import types
 import pandas as pd
 
-client = Client(project=PROJECT_ID, location=LOCATION)
+client = Client(project="PROJECT_ID", location="LOCATION")
 
 # Create an evaluation dataset
 prompts_df = pd.DataFrame({
@@ -60,7 +62,7 @@ The result is an aggregated pass rate plus a breakdown per rubric. Example from 
 - Supported interfaces (from the source): the Google Cloud console (guided, end-to-end workflow with datasets, evaluations and interactive reports) and the Python SDK (side-by-side model comparisons in Colab or Jupyter).
 - SDK interfaces (from the source): "GenAI Client in Agent Platform SDK (Recommended) (Preview)", written as `from vertexai import client`, which "supports all evaluation methods"; and "Evaluation module in Agent Platform SDK (GA)", `from vertexai.evaluation import EvalTask`, "maintained for backward compatibility with existing workflows but no longer under active development". In google-cloud-aiplatform 2.10.0 the client class is `vertexai.Client` (capital C, as in the sample above); `vertexai` has no lowercase `client` attribute.
 - Supported regions (from the source): Iowa (`us-central1`), South Carolina (`us-east1`), Northern Virginia (`us-east4`), Columbus, Ohio (`us-east5`), Dallas, Texas (`us-south1`), Oregon (`us-west1`), Las Vegas, Nevada (`us-west4`), Warsaw, Poland (`europe-central2`), Finland (`europe-north1`), Madrid, Spain (`europe-southwest1`), Belgium (`europe-west1`), Netherlands (`europe-west4`), Milan, Italy (`europe-west8`), Paris, France (`europe-west9`), Global (`global`).
-- In the sample, `PROJECT_ID` and `LOCATION` are bare names to replace with your project ID and region before running.
+- Adapted from the official docs: the source's sample passes `project=PROJECT_ID, location=LOCATION` without defining them (a `NameError`); the example uses the string placeholders `"PROJECT_ID"` and `"LOCATION"`.
 - The source also shows Colab notebook links, a notebook table (quick start, third-party models, model migration, Gecko text-to-image and text-to-video) and a Console path.
 - Use cases named in the source: model migrations, finding the best model (head-to-head with third-party models), prompt improvement, model fine-tuning, agent evaluation.
 - Naming: the Python module is still `vertexai` (Vertex AI SDK name); the product is Gemini Enterprise Agent Platform.

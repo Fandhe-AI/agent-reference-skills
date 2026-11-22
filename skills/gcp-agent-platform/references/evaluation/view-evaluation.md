@@ -26,13 +26,13 @@ data_with_rubrics.show()
 
 ### Visualize inference results
 
-This example passes `src=prompt_df`, while the other examples on this page use `prompts_df`; the official guide defines neither, so pass your own prompts DataFrame.
+Adapted (not in the official docs): `src=prompt_df` is written `src=prompts_df`, the DataFrame name of the other examples on this page (Notes).
 
 ```python
 # First, run inference to get an EvaluationDataset
 gpt_response = client.evals.run_inference(
     model='gpt-4o',
-    src=prompt_df
+    src=prompts_df
 )
 
 # Now, visualize the inference results
@@ -102,6 +102,7 @@ comparison_result.show()
 - The source mixes `types.RubricMetric.*` and `types.PrebuiltMetric.*` accessors across pages; examples are kept as written. In google-cloud-aiplatform 2.10.0 and google-cloud-agentplatform 2.10.0, `RubricMetric = PrebuiltMetric` (the same loader object).
 - Corrected from the official docs: the first candidate was `model="gemini-2.0-flash",`. The model versions page lists `gemini-2.0-flash` in its "Retired models" table with retirement date June 1, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21), so the example uses `gemini-3.5-flash` (listed there as available, "May 19, 2026 | May 19, 2027 or later"; the model of the Agent Runtime ADK quickstart). The second candidate, `gemini-2.5-flash`, is kept, so the two candidates still differ.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/view-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's inference example passes `src=prompt_df`, while its other examples and evaluation-dataset.md use `prompts_df`; the example uses `prompts_df`.
 
 ## Related
 

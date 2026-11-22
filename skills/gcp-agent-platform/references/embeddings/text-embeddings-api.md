@@ -65,6 +65,8 @@ curl -q --fail-with-body -X POST \
 
 Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does ("Set environment variables to use the Google Gen AI SDK with Vertex AI", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview; sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). The google-genai 3.6.1 `Client` docstring says Agent Platform users can define "`GOOGLE_GENAI_USE_ENTERPRISE=true`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` environment variables"; the SDK also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's.
+
 ```python
 from google import genai
 from google.genai.types import EmbedContentConfig
@@ -74,8 +76,6 @@ response = client.models.embed_content(
     model="gemini-embedding-001",
     contents=[
         "How do I get a driver's license/learner's permit?",
-        "How long is my driver's license valid for?",
-        "Driver's knowledge test study guide",
     ],
     config=EmbedContentConfig(
         task_type="RETRIEVAL_DOCUMENT",  # Optional
@@ -164,6 +164,7 @@ print(response)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/text-embeddings-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's Python example sends three texts to `gemini-embedding-001` in one `embed_content` call; the example sends one, as the REST limits on this page require for that model.
 
 ## Related
 

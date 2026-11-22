@@ -10,13 +10,15 @@ The Google Gen AI SDK client libraries retry transient errors (timeouts, network
 
 ### Client-level configuration (Python)
 
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+
 ```python
 from google import genai
 from google.genai import types
 
 client = genai.Client(
     vertexai=True,
-    project=PROJECT_ID,
+    project="PROJECT_ID",
     location="global",
     http_options=types.HttpOptions(
         retry_options=types.HttpRetryOptions(
@@ -31,11 +33,13 @@ client = genai.Client(
 
 ### Request-level configuration (Python)
 
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+
 ```python
 from google import genai
 from google.genai import types
 
-client = genai.Client(vertexai=True, project=PROJECT_ID, location="global")
+client = genai.Client(vertexai=True, project="PROJECT_ID", location="global")
 
 response = client.models.generate_content(
     model="gemini-3-flash-preview",
@@ -55,12 +59,14 @@ response = client.models.generate_content(
 
 ### Flex PayGo (Python)
 
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+
 ```python
 from google import genai
 from google.genai import types
 
 client = genai.Client(
-  vertexai=True, project=PROJECT_ID, location='global',
+  vertexai=True, project="PROJECT_ID", location='global',
   http_options=types.HttpOptions(
     api_version="v1",
       headers={
@@ -102,7 +108,7 @@ client = genai.Client(
 - Endpoints: the `global` endpoint is recommended for availability; with regional endpoints, immediate retries may fail in an overloaded region, so consider failover.
 - Latency tolerance: for real-time (chat) workloads fail fast and limit attempts. For Batch Inference don't retry individual items; the Batch service retries requests within the job, and you only need to submit the job once.
 - Best practices: exponential backoff (1s, 2s, 4s, 8s), jitter, retry only transient errors, set a maximum number of retries, log retries. Anti-patterns: retrying without backoff, retrying unretryable errors, unconditionally retrying non-idempotent operations, ignoring retry limits.
-- The source also shows a Java example of client-level configuration and links a Colab notebook. The Python blocks reference `PROJECT_ID` without defining it (as the source does).
+- The source also shows a Java example of client-level configuration and links a Colab notebook. Adapted from the official docs: the source's Python blocks pass `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the examples use the string placeholder `"PROJECT_ID"`.
 - `vertexai=True` is documented in google-genai 3.6.1 (`client.py`) as the legacy flag for `enterprise`; both forms are accepted.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

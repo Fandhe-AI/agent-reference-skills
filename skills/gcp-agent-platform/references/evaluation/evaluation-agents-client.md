@@ -17,6 +17,8 @@ Adapted (not in the official docs): the brackets are a shell glob pattern (the m
 %pip install --upgrade --force-reinstall -q "google-cloud-aiplatform[evaluation]"
 ```
 
+Adapted (not in the official docs): `PROJECT_ID` and `LOCATION` (undefined in the source) are written as the string placeholders `"PROJECT_ID"` and `"LOCATION"`; replace them with your project ID and region (Notes).
+
 ```python
 import vertexai
 from vertexai import Client
@@ -24,13 +26,13 @@ from google.genai import types as genai_types
 
 GCS_DEST = "gs://BUCKET_NAME/output-path"
 vertexai.init(
-    project=PROJECT_ID,
-    location=LOCATION,
+    project="PROJECT_ID",
+    location="LOCATION",
 )
 
 client = Client(
-    project=PROJECT_ID,
-    location=LOCATION,
+    project="PROJECT_ID",
+    location="LOCATION",
     http_options=genai_types.HttpOptions(api_version="v1beta1"),
   )
 ```
@@ -173,7 +175,7 @@ evaluation_run.show()
 
 ## Notes
 
-- Replace (from the source): `BUCKET_NAME` is the Cloud Storage bucket name (used in `GCS_DEST` and the staging bucket); `PROJECT_ID` is your project ID; `LOCATION` is your selected region. In the initialization sample they are bare names to replace before running.
+- Replace (from the source): `BUCKET_NAME` is the Cloud Storage bucket name (used in `GCS_DEST` and the staging bucket); `PROJECT_ID` is your project ID; `LOCATION` is your selected region. Adapted from the official docs: the initialization sample passes `PROJECT_ID` and `LOCATION` without defining them (a `NameError`); the example uses the string placeholders `"PROJECT_ID"` and `"LOCATION"`.
 - Preview: this feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support.
 - Corrected from the official docs: the source calls `types.evals.AgentInfo.load_from_agent(my_agent, agent_engine_resource_name)`; google-cloud-aiplatform 2.10.0 (`vertexai/_genai/types/evals.py`) and google-cloud-agentplatform 2.10.0 define `load_from_agent(cls, agent)` with a single `agent` argument. `client.evals.create_evaluation_run` in the same SDK has a separate optional `agent` (string) parameter; the source does not pass it.
 - The client is created with `api_version="v1beta1"` as the source shows.

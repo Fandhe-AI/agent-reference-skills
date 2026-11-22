@@ -12,12 +12,14 @@ Gemini Enterprise Agent Platform (formerly Vertex AI) offers five consumption op
 
 Snippet taken from the retry-strategy page (see Notes); it shows how a request is routed to a PayGo tier with HTTP headers.
 
+Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+
 ```python
 from google import genai
 from google.genai import types
 
 client = genai.Client(
-  vertexai=True, project=PROJECT_ID, location='global',
+  vertexai=True, project="PROJECT_ID", location='global',
   http_options=types.HttpOptions(
     api_version="v1",
       headers={
@@ -59,6 +61,7 @@ client = genai.Client(
 - `vertexai=True` is documented in google-genai 3.6.1 (`client.py`) as the legacy flag for `enterprise`; both forms are accepted.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deploy/consumption-options (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's Python example passes `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the example uses the string placeholder `"PROJECT_ID"`.
 
 ## Related
 

@@ -145,18 +145,13 @@ batch_eval_job  = client.evals.batch_evaluate(
 
 The service uses the `litellm` library to call the model API. Set the required API key as an environment variable (such as `OPENAI_API_KEY`):
 
-This example passes `src=prompt_df`, while the other examples on this page use `prompts_df`; the official guide defines neither, so pass your own prompts DataFrame.
+Adapted (not in the official docs): the source's `import os` and `os.environ['OPENAI_API_KEY'] = 'YOUR_OPENAI_API_KEY'` lines are removed, so a key that you set in the environment beforehand is not overwritten by the placeholder, and `src=prompt_df` is written `src=prompts_df`, the DataFrame name of the other examples (Notes).
 
 ```python
-import os
-
-# Set your third-party model API key
-os.environ['OPENAI_API_KEY'] = 'YOUR_OPENAI_API_KEY'
-
 # Run inference on an OpenAI model
 gpt_response = client.evals.run_inference(
     model='gpt-4o',
-    src=prompt_df
+    src=prompts_df
 )
 
 # You can now evaluate the responses
@@ -186,7 +181,7 @@ eval_result.show()
 - The service account is "automatically provisioned on the first request to the Gen AI evaluation service" (source); it is used to get predictions from the Gemini API in Gemini Enterprise Agent Platform for model-based evaluation metrics.
 - The `!pip` line is Colab / Jupyter shell-escape syntax as written in the source, so the block is shown as `text`; it is not a shell command as written.
 - The first `run_inference` example keeps the source's line indentation of `src=`.
-- Third-party API keys: `'YOUR_OPENAI_API_KEY'` is a placeholder in the source, which says to "set the required API key as an environment variable (such as `OPENAI_API_KEY`)"; do not commit a real key.
+- Adapted from the official docs: the source sets `os.environ['OPENAI_API_KEY'] = 'YOUR_OPENAI_API_KEY'` in the sample, which overwrites a key already set in the environment with the placeholder; the source also says to "set the required API key as an environment variable (such as `OPENAI_API_KEY`)", so the example relies on that variable instead. Do not commit a real key. The source's `src=prompt_df` is written `src=prompts_df`, the name the other examples and evaluation-dataset.md use.
 - Naming: the module `vertexai` and the role / service agent names keep their Vertex AI names.
 - Corrected from the official docs: the first candidate was `model="gemini-2.0-flash",`. The model versions page lists `gemini-2.0-flash` in its "Retired models" table with retirement date June 1, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21), so the example uses `gemini-3.5-flash` (listed there as available, "May 19, 2026 | May 19, 2027 or later"; the model of the Agent Runtime ADK quickstart). The second candidate, `gemini-2.5-flash`, is kept, so the two candidates still differ.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/run-evaluation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
