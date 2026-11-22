@@ -105,7 +105,7 @@ curl -q --fail-with-body \
 | Dimension | Values |
 |---|---|
 | `type` | `input` `output` |
-| `request_type` | `dedicated`: Traffic is processed using Provisioned Throughput. `spillover` : Traffic is processed as pay-as-you-go quota after you exceed your Provisioned Throughput quota. Note that the `spillover` metric isn't supported for Provisioned Throughput for Gemini 2.0 models if explicit caching is enabled, because these models don't support explicit caching. In this case, the traffic appears as `shared`. `shared` : If Provisioned Throughput is active, then traffic is processed as pay-as-you-go quota using the shared HTTP header. If Provisioned Throughput isn't active, then traffic is processed as pay-as-you-go, by default. |
+| `request_type` | `dedicated`: Traffic is processed using Provisioned Throughput. `spillover` : Traffic is processed as pay-as-you-go quota after you exceed your Provisioned Throughput quota. Note that the `spillover` metric isn't supported for Provisioned Throughput for Gemini 2.0 models if explicit caching is enabled, because these models don't support explicit caching. In this case, the traffic appears as `shared`. **Not settled (not in the official docs):** the context cache overview says Gemini 2.0 models support explicit caching, so whether their over-quota traffic appears as `spillover` or `shared` is not settled (Notes). `shared` : If Provisioned Throughput is active, then traffic is processed as pay-as-you-go quota using the shared HTTP header. If Provisioned Throughput isn't active, then traffic is processed as pay-as-you-go, by default. |
 
 ### Metrics (path prefix `aiplatform.googleapis.com/publisher/online_serving`)
 

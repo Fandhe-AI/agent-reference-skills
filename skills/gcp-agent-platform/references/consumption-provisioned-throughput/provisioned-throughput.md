@@ -48,7 +48,7 @@ print(throughput_per_second, gsus)  # 30000 45
 | Term | Meaning |
 |---|---|
 | Generative AI Scale Unit (GSU) | A measure of throughput for prompts and responses; how much throughput to provision a model with |
-| Burndown rate | Ratio that converts input and output units (tokens, characters, images) to input tokens, characters or images per second, producing a standard unit across models |
+| Burndown rate | Ratio that converts each input and output unit (tokens, characters, images) to standard input units (tokens, characters or images) per request, the same unit across models; the converted amount per query times QPS is the throughput in tokens, characters or images per second (corrected, Notes) |
 
 ### Burndown rates for Gemini 3.8 Flash
 
@@ -77,6 +77,7 @@ print(throughput_per_second, gsus)  # 30000 45
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/measure-provisioned-throughput (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0). This page merges the overview and measure twins.
 - Corrected from the official docs: the source says "if you send 1,000 cached tokens to Gemini 2.5 Pro, this results in a burndown of your Provisioned Throughput by 100 tokens per second" without a request rate (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/measure-provisioned-throughput); with "1 input cached text token = 0.1 tokens" the value is per request, which equals 100 tokens per second at one such request per second.
+- Corrected from the official docs: the source defines a burndown rate as converting units "to input tokens per second, input characters per second, or input images per second", but its equation and example apply the rates per query (`inputs_per_query`, "1,500 burndown adjusted input tokens per query") and get the per-second throughput only after multiplying by `queries_per_second`; the Concepts table follows the equation.
 
 ## Related
 
