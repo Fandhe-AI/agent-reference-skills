@@ -42,7 +42,7 @@ client = genai.Client(
 
 | Consumption option | Description | Ideal for | Pricing |
 |---|---|---|---|
-| Provisioned Throughput | Provides guaranteed throughput for a commitment period | Critical, steady-state, always-on workloads where an SLA is needed | Commitment-based (available in 1-week, 1-month, 3-month, and 1-year plans) |
+| Provisioned Throughput | Provides guaranteed throughput for a commitment period | Critical, steady-state, always-on workloads where an SLA is needed | Commitment-based (available in 1-week, 1-month, 3-month, and 1-year plans; 1 week only for Google models) |
 | PayGo: Standard PayGo | Flexible, pay-per-use option with no upfront commitment | Default option for everyday use cases with flexibility for variable traffic demand | Per-token (standard rate) |
 | PayGo: Priority | Delivers higher reliability through priority processing while maintaining PayGo flexibility | Important workloads that require higher reliability and limits than Standard PayGo | Per-token (premium rate) |
 | PayGo: Flex | Cost-effective option for latency-tolerant workloads | Tasks that can tolerate slower response times and higher throttling in exchange for lower pricing | Per-token (discounted rate) |

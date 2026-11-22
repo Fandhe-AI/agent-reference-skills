@@ -122,7 +122,7 @@ Parsing: the last user message becomes `prompt`, the preceding messages become `
 | Generate new responses and then evaluate them | `prompt` | `run_inference()` → `evaluate()` |
 | Evaluate existing responses | `prompt` and `response` | `evaluate()` |
 | Generate new agent running results and then evaluate them | `prompt`; also `session_inputs` for traces (Added, Notes) | `run_inference()` → `evaluate()` |
-| Evaluate existing agent responses and intermediate events | `prompt`, `response`, and `intermediate_events` | `evaluate()` |
+| Evaluate existing agent responses and intermediate events | `prompt`, `response`, and `intermediate_events`; some metrics (e.g. `TOOL_USE_QUALITY`) also need `developer_instruction` and `tool_declarations` (Added, Notes) | `evaluate()` |
 
 ## Notes
 
@@ -132,7 +132,7 @@ Parsing: the last user message becomes `prompt`, the preceding messages become `
 - Third-party model calls go through LiteLLM and need the provider API key in an environment variable (for example `OPENAI_API_KEY`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's comment `# You can use this DataFrame directly with run_inference or evaluate` is written `# Use with run_inference(); evaluate() needs a response column`, because this DataFrame has no `response` column.
-- Added to the source's table: responses alone need only `prompt`, but traces also need `session_inputs`, because the agent evaluation page says "Session inputs are required for traces." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-agents-client).
+- Added to the source's table: responses alone need only `prompt`, but traces also need `session_inputs`, because the agent evaluation page says "Session inputs are required for traces." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-agents-client). Per-metric inputs: the **Input** rows in [rubric-metric-details.md](./rubric-metric-details.md#agent-tools-usage-quality).
 
 ## Related
 

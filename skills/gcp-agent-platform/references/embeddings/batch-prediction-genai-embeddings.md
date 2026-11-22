@@ -108,13 +108,13 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and removed `JobState.JOB_STATE_PAUSED`, which a separate branch at the top of the loop reports before it waits or polls (it prints that the job is paused and the job name, then stops), so a job that is already paused exits at once, so polling stops when the job expires or partially succeeds and a paused job is not taken for a finished one; the last `Job state:` line shows which state ended it (Notes). A `MAX_WAIT_SECONDS` deadline ends the wait with the state and job name, so you can resume monitoring (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
+Adapted (not in the official docs): the line `# output_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_uri` is undefined when `CreateBatchJobConfig(dest=output_uri)` runs. Also added `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED` to `completed_states` and moved `JobState.JOB_STATE_PAUSED` to a branch at the top of the loop that prints the job name and stops, so a paused job is not taken for a finished one. A `MAX_WAIT_SECONDS` deadline and a timeout on each `get()` bound the wait (Notes). The `job.error` check moves from inside the loop to after it, so it also runs when the job is already `JOB_STATE_FAILED` before the loop.
 
 ```python
 import time
 
 from google import genai
-from google.genai.types import CreateBatchJobConfig, JobState, HttpOptions
+from google.genai.types import CreateBatchJobConfig, GetBatchJobConfig, JobState, HttpOptions
 
 client = genai.Client(http_options=HttpOptions(api_version="v1"))
 # TODO(developer): Update and un-comment below line
@@ -152,7 +152,10 @@ while job.state not in completed_states:
         print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
         break
     time.sleep(min(30, max(0, deadline - time.monotonic())))
-    job = client.batches.get(name=job.name)
+    timeout_ms = max(1000, int((deadline - time.monotonic()) * 1000))
+    job = client.batches.get(
+        name=job.name, config=GetBatchJobConfig(http_options=HttpOptions(timeout=timeout_ms))
+    )
     print(f"Job state: {job.state}")
 
 if job.state == JobState.JOB_STATE_FAILED:
@@ -249,7 +252,7 @@ curl -q --fail-with-body -X POST \
 - Source inconsistency, kept as written: the batch inference page says Gemini embedding models support up to 10,000 concurrent batch jobs in the queue per project ("each project supports up to 10,000 concurrent batch jobs in the queue", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference), while the Gemini embedding batch page says "There are no predefined concurrency quotas." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/batch-prediction-genai-embeddings). How they relate is not settled.
 - Source inconsistency, kept as written: this page's `ENDPOINT_PREFIX` gives multi-region hosts as "`us-`, or `eu-`" (`us-aiplatform.googleapis.com`), while the Priority PayGo page says "For REST requests, you must also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo). The batch pages give no `rep.googleapis.com` host, so the examples follow this page (`us-aiplatform.googleapis.com` / `eu-aiplatform.googleapis.com`); check the batch API's locations page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) before you use a multi-region endpoint.
 - Adapted from the official docs: the source builds the host as `ENDPOINT_PREFIXaiplatform.googleapis.com`; the examples choose the whole host name from `LOCATION` with a `case` allowlist inside the subshell (`global`, `us`, `eu` or a region name, otherwise stop), so the access token goes only to those Google API hosts.
-- Adapted from the official docs: the loop waits at most `MAX_WAIT_SECONDS` (1 hour) plus one final `get()` call, which the example doesn't time-limit, then prints the last state and `job.name`; the job keeps running, so resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` (google-genai 3.6.1 `Batches.get(self, *, name, config=None)`) and run the loop again instead of creating a new job.
+- Adapted from the official docs: after `MAX_WAIT_SECONDS` (1 hour) the loop prints the last state and `job.name`; each `get()` has an HTTP timeout of the time left, at least 1 s (`HttpOptions.timeout`, in milliseconds in google-genai 3.6.1), and one that times out raises. The job keeps running: resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` and run the loop again instead of creating a new job.
 
 ## Related
 

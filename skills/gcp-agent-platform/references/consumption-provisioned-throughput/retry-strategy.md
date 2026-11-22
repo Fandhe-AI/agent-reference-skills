@@ -10,7 +10,7 @@ The source says the Google Gen AI SDK client libraries "include automatic retry 
 
 ### Client-level configuration (Python)
 
-Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+Adapted (not in the official docs): `"PROJECT_ID"` and `"LOCATION"` replace the source's undefined `PROJECT_ID` and `location="global"`; keep your client's location, and select `global` only if your data-residency requirements allow worldwide routing (Notes).
 
 ```python
 from google import genai
@@ -19,7 +19,7 @@ from google.genai import types
 client = genai.Client(
     vertexai=True,
     project="PROJECT_ID",
-    location="global",
+    location="LOCATION",
     http_options=types.HttpOptions(
         retry_options=types.HttpRetryOptions(
             initial_delay=1.0,
@@ -33,13 +33,13 @@ client = genai.Client(
 
 ### Request-level configuration (Python)
 
-Adapted (not in the official docs): `project=PROJECT_ID` (undefined in the source) is written `project="PROJECT_ID"`; replace it with your project ID (Notes).
+Adapted (not in the official docs): `"PROJECT_ID"` and `"LOCATION"` replace the source's undefined `PROJECT_ID` and `location="global"`; keep your client's location, and select `global` only if your data-residency requirements allow worldwide routing (Notes).
 
 ```python
 from google import genai
 from google.genai import types
 
-client = genai.Client(vertexai=True, project="PROJECT_ID", location="global")
+client = genai.Client(vertexai=True, project="PROJECT_ID", location="LOCATION")
 
 response = client.models.generate_content(
     model="gemini-3-flash-preview",
@@ -102,13 +102,13 @@ client = genai.Client(
 
 ## Notes
 
-- The source says the Python SDK automatically retries transient errors "up to four times" with an initial delay of about 1 second and a maximum delay of 60 seconds, while its parameter list gives `attempts` a default of `5` and calls it "the maximum number of retry attempts" (Corrected from the official docs: the table uses the SDK's definition instead). In google-genai 3.6.1 (`types.py`), `HttpRetryOptions.attempts` is the "Maximum number of attempts, including the original request" (default 5), so 5 attempts means up to four retries; when `http_status_codes` is not set, `_api_client.py` retries on 408, 429, 500, 502, 503, and 504 (so not on `501`), and with no `retry_options` at all `retry_args` stops after one attempt. `HttpOptions.timeout` is in milliseconds.
-- Retryable errors (source): HTTP `408` (Request Timeout), `429` (Too Many Requests), and `5xx` (Server Errors), plus network issues (socket timeouts and TCP disconnects); the SDK's default codes are only those in the previous item, and `http_status_codes` changes them. Permanent errors (for example `401` Authorization, `400` Bad Request) indicate issues with the request itself and shouldn't be retried without changes; do not retry client errors (`4xx` other than `429` / `408`). `499` (Client Closed Request) typically means the client closed the connection before the server could respond; check logs and increase the client-side timeout.
+- The source says the Python SDK automatically retries transient errors "up to four times" with an initial delay of about 1 second and a maximum delay of 60 seconds, while its parameter list gives `attempts` a default of `5` and calls it "the maximum number of retry attempts" (Corrected from the official docs: the table uses the SDK's definition instead). In google-genai 3.6.1 (`types.py`), `HttpRetryOptions.attempts` is the "Maximum number of attempts, including the original request" (default 5), so 5 attempts means up to four retries; when `http_status_codes` is not set, `_api_client.py` retries on 408, 429, 500, 502, 503, and 504 (so not on `501`). `HttpOptions.timeout` is in milliseconds.
+- Retryable errors (source): HTTP `408` (Request Timeout), `429` (Too Many Requests), and `5xx` (Server Errors), plus network issues (socket timeouts and TCP disconnects). Permanent errors (for example `401` Authorization, `400` Bad Request) indicate issues with the request itself and shouldn't be retried without changes; do not retry client errors (`4xx` other than `429` / `408`). `499` (Client Closed Request) typically means the client closed the connection before the server could respond; check logs and increase the client-side timeout.
 - Idempotency: always idempotent are list operations, get requests, token count requests, and embeddings requests; never idempotent are operations that create unique resources each time they succeed, such as creating a new tuned model. `generateContent` is not strictly idempotent because generative models are stochastic, but it is generally safe to retry for transient errors as it does not modify server-side state. Not in the official docs: that is about resource state; after a timeout or disconnect, a resent `generateContent` or embeddings request may be processed again, so inference and token usage can be duplicated and billed again.
 - Endpoints: the `global` endpoint is recommended for availability; with regional endpoints, immediate retries may fail in an overloaded region, so consider failover. Select `global` only if your data-residency requirements allow worldwide routing, because `global` routes requests worldwide; otherwise use or fail over only to endpoints that meet them (see [standard-paygo.md](./standard-paygo.md); not in the official docs for this page).
 - Latency tolerance: for real-time (chat) workloads fail fast and limit attempts. For Batch Inference don't retry individual items; the Batch service retries requests within the job, and you only need to submit the job once.
 - Best practices: exponential backoff (1s, 2s, 4s, 8s), jitter, retry only transient errors, set a maximum number of retries, log retries. Anti-patterns: retrying without backoff, retrying unretryable errors, unconditionally retrying non-idempotent operations, ignoring retry limits.
-- The source also shows a Java example of client-level configuration and links a Colab notebook. Adapted from the official docs: the source's Python blocks pass `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the examples use the string placeholder `"PROJECT_ID"`.
+- The source also shows a Java example of client-level configuration and links a Colab notebook. Adapted from the official docs: the source's Python blocks pass `project=PROJECT_ID` without defining `PROJECT_ID` (a `NameError`); the examples use the string placeholder `"PROJECT_ID"`; the first two also replace `location="global"` with `"LOCATION"`.
 - `vertexai=True` is documented in google-genai 3.6.1 (`client.py`) as the legacy flag for `enterprise`; both forms are accepted.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/retry-strategy (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
