@@ -65,6 +65,7 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: source `YYYY-MM-DDT00:00:00+00` (not RFC 3339).
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/query-metrics-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
+- Adapted from the official docs: the command reads `query-metrics-request.json` instead of the source's `request.json`.
 - Corrected from the official docs: the source shows `GET https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1:queryMetrics` and `curl -X GET ... -d @request.json`; the Discovery document uses `POST` for this method.
 - Preview: "This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support."
 - Prerequisite: contact your Google representative to enable this feature in your project.

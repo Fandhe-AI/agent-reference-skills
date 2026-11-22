@@ -10,11 +10,11 @@ Column definitions of the BigQuery table written by the Customer Experience Insi
 
 Query an exported table (snippet borrowed from the export page):
 
-Adapted (not in the official docs): the query names the table as `` `PROJECT.DATASET.TABLE` `` (the export destination project) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
+Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` `` (the export destination project) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
 bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
-   'SELECT conversationName FROM `PROJECT.DATASET.TABLE`'
+   'SELECT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE_V19`'
 ```
 
 ## Options / Props
@@ -279,6 +279,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 
 ## Notes
 
+- Adapted from the official docs: the query names the table in full as `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` in single quotes instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and adds `--project_id=JOB_PROJECT`.
 - Corrected from the official docs: whitespace from the source page's line wrapping removed inside column paths (143 rows, for example `sentences.dialogflowIntent MatchData` and `sentences.dialogflow IntentMatchData.intentName`, both now `sentences.dialogflowIntentMatchData...`); description cells are unchanged. The official docs publish no machine-readable v19 schema that this page could be checked against, so the names were reconstructed by joining the wrapped segments; every child path's parent is also a row of the table. Of the 12 names that were split inside a word, `qaScorecardRevision`, `qaTagResults` and `qaAnswers` also appear as field names in the `contactcenterinsights.v1` Discovery document; `isCoveredBySmartReplyAllowlist`, `dialogflowIntentMatchData`, `qaAnswerStringValue`, `qaAnswerNumericValue`, `qaAnswerBoolValue`, `qaAnswerNaValue`, `drillDownParentName`, `drillDownParentDiscoveryGoal` and `drillDownParentResultDisplayName` do not, so check them against your exported table (for example its `INFORMATION_SCHEMA.COLUMN_FIELD_PATHS`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/bigquery-v19-schema (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)

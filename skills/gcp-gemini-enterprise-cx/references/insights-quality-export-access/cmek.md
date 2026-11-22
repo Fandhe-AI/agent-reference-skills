@@ -81,6 +81,7 @@ The source warns: "If you have revoked the key for more than 30 days, the Insigh
 - Irreversible: "You cannot change encryption key settings for a location after that location has been enabled for CMEK. If you already have CX Insights data for a Google Cloud project, then you cannot configure a customer-managed key for that project." Configure the key before creating the project's first Insights data.
 - Source inconsistency: Enable CMEK says to set the key "Before you create any Insights data in a specific location"; the warning above is project-wide, and the page follows it.
 - Limitations: for features that send data to customer-owned instances of another Google Cloud product, configure CMEK in that product. Upload audio with transcription: enable CMEK in Cloud Speech-to-Text. Export conversation to BigQuery: enable CMEK on the BigQuery table.
+- Adapted from the official docs: the source sends the CMEK requests to the global `contactcenterinsights.googleapis.com` host; the page uses the regional `LOCATION_ID-contactcenterinsights.googleapis.com`, because CMEK is not available on the global host.
 - Corrected from the official docs: the second command had a trailing space after the final `\` (`\ `) and the initialize body was written as `{ encryption_spec: { kms_key: "KMS_KEY_NAME" } }`.
 - The source shows the commands as indented blocks without a language tag.
 
