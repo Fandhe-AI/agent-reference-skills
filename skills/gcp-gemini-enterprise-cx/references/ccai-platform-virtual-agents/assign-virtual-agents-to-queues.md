@@ -36,6 +36,7 @@ How to create virtual agents for the IVR, web, mobile, and SMS channels in the C
 9. To add data parameters, turn on **Pass Data Parameters**, click **Add Parameter**, fill in the fields (see the pass data parameters page), click **Save**, and use **Data Records** to choose whether parameters go in metadata files or CRM records.
 10. Click **Save**.
 11. Click **Back to Settings**, and select the **Virtual Agent Chat** checkbox. This lets incoming SMS sessions be routed to the virtual agent.
+   Not in the official docs: the source describes the effect of this checkbox only for SMS ("This lets incoming SMS sessions be routed to the virtual agent.") and does not say whether **Web** or **Mobile** queues need it; for those channels, confirm in the queue settings whether the virtual agent receives sessions without it.
 
 ### Assign a voice virtual agent to a queue
 
