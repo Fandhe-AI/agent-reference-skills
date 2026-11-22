@@ -10,7 +10,7 @@ Analyze agent evaluation results at three levels: aggregate trends in the dashbo
 
 ### View results with the SDK
 
-The snippets assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `eval_dataset`, an evaluation dataset of agent responses (see [evaluation-dataset.md](./evaluation-dataset.md)); the official guide does not define them on this page.
+The snippets assume `client` (a `vertexai.Client`, created as in [evaluation-genai-sdk.md](./evaluation-genai-sdk.md)) and `eval_dataset`, an evaluation dataset of agent traces (see [evaluation-dataset.md](./evaluation-dataset.md)); the official guide does not define them on this page. The agent metrics in the example read more than responses: per rubric-metric-details.md they take `developer_instruction`, `tool_declarations` and `intermediate_events` (function calls and responses) as well as `prompt` / `response`; get such a dataset with the agent inference example in [evaluation-agents-client.md](./evaluation-agents-client.md#generate-responses) (not in the official docs).
 
 Adapted (not in the official docs): `from vertexai import evals, types` became `from vertexai import types`; `vertexai` in google-cloud-aiplatform 2.10.0 has no `evals` attribute or submodule (its `__getattr__` serves only `preview`, `Client` and `types`), so the original import raises `ImportError`, and `evals` is unused (the sample calls `client.evals`).
 
