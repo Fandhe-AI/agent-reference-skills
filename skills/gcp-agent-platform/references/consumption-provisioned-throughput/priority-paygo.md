@@ -8,7 +8,7 @@ Priority PayGo gives more consistent performance than Standard PayGo without the
 
 ## Signature / Usage
 
-Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use the `global` endpoint (select it only if data residency allows worldwide routing); for a multi-region endpoint replace `global` with `us` or `eu`, and for REST also replace the `aiplatform.googleapis.com` hostname with `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`.
+Send the `X-Vertex-AI-LLM-Shared-Request-Type: priority` header. The samples use the `global` endpoint (select it only if data residency allows worldwide routing); for a multi-region endpoint replace `global` with `us` or `eu` (REST host and path: the Adapted lines of the REST examples).
 
 ### Use Provisioned Throughput first, spill over to Priority PayGo
 
