@@ -124,7 +124,7 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 The command builds this body with `jq` and pipes it to `curl`; `EXTERNAL_API_KEY` must be exported in your shell:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the key comes from `env.EXTERNAL_API_KEY`, not an argument) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the prompt from a here-document, the key from `env.EXTERNAL_API_KEY`, not an argument) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -136,7 +136,11 @@ case "${LOCATION}" in
 esac
 [ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 [ -n "${EXTERNAL_API_KEY:-}" ] || { echo "EXTERNAL_API_KEY is not set" >&2; exit 1; }
-BODY=$(jq -n --arg prompt "PROMPT" --arg endpoint "EXTERNAL_API_ENDPOINT" '{
+IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'
+PROMPT
+END_OF_PROMPT
+PROMPT=${PROMPT%?}
+BODY=$(jq -n --arg prompt "$PROMPT" --arg endpoint "EXTERNAL_API_ENDPOINT" '{
   contents: [{role: "user", parts: [{text: $prompt}]}],
   tools: [{retrieval: {externalApi: {api_spec: "SIMPLE_SEARCH", endpoint: $endpoint,
     apiAuth: {apiKeyConfig: {apiKeyString: (env.EXTERNAL_API_KEY // error("EXTERNAL_API_KEY is not exported"))}}}}}]}') || exit 1
@@ -309,22 +313,34 @@ Adapted (not in the official docs): these commands follow the API Gateway API ke
 
 ```bash
 set +x
-MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
-  --project=YOUR_PROJECT_ID --format='value(managedService)') &&
-gcloud services enable "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&
-CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true gcloud services api-keys create \
-  --key-id=custom-search-gemini-key \
-  --display-name="Gemini grounding search" \
-  --api-target=service="$MANAGED_SERVICE" \
-  --project=YOUR_PROJECT_ID --no-user-output-enabled &&
-EXTERNAL_API_KEY=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true \
-  gcloud services api-keys get-key-string custom-search-gemini-key \
-  --project=YOUR_PROJECT_ID --format='value(keyString)') &&
-[ -n "$EXTERNAL_API_KEY" ] && export EXTERNAL_API_KEY ||
-echo "API key setup failed" >&2
+if MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
+    --project=YOUR_PROJECT_ID --format='value(managedService)') &&
+  gcloud services enable "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&
+  CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true gcloud services api-keys create \
+    --key-id=custom-search-gemini-key \
+    --display-name="Gemini grounding search" \
+    --api-target=service="$MANAGED_SERVICE" \
+    --project=YOUR_PROJECT_ID --no-user-output-enabled &&
+  EXTERNAL_API_KEY=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true \
+    gcloud services api-keys get-key-string custom-search-gemini-key \
+    --project=YOUR_PROJECT_ID --format='value(keyString)') &&
+  [ -n "$EXTERNAL_API_KEY" ]; then
+  export EXTERNAL_API_KEY
+else
+  echo "API key setup failed" >&2; false
+fi
 ```
 
-The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`; the full endpoint is `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev/v0/search`, and a call with the key is `.../v0/search?key=YOUR_GENERATED_API_KEY`.
+The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`; the full endpoint is `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev/v0/search`, and a call with the key is `.../v0/search?key=YOUR_GENERATED_API_KEY`. Read the real hostname from the gateway:
+
+Adapted (not in the official docs): the hostname is read from the gateway's `defaultHostname` instead of assuming `nw` (Notes).
+
+```bash
+GATEWAY_HOST=$(gcloud api-gateway gateways describe custom-search-gateway \
+  --location=YOUR_REGION --project=YOUR_PROJECT_ID \
+  --format='value(defaultHostname)') && [ -n "$GATEWAY_HOST" ] &&
+echo "https://${GATEWAY_HOST}/v0/search"
+```
 
 ## Options / Props
 
@@ -344,7 +360,9 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
 - Corrected from the official docs: the source labels the dependency file `requirements.py` but the deployment step refers to `requirements.txt`; the contents are pip requirements.
 - Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0. The deploy and invoker commands get `--project=YOUR_PROJECT_ID`, which the source sets only on the API Gateway commands.
-- Adapted from the official docs: in gcloud 593.0.0 `services api-keys create` prints the finished operation, including the response's `keyString`, to stderr ("Operation [...] complete. Result: ...") and returns it for display on stdout, and gcloud also writes console output to its log files; `--format` does not affect the stderr line. The example sets `--key-id` (`[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, unique in the project) so the key name is known, uses `--no-user-output-enabled` (errors still print), reads the key with `get-key-string --format='value(keyString)'` into `EXTERNAL_API_KEY`, and sets `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true` (`core/disable_file_logging`: "If True, gcloud will not store logs to a file") on both commands.
+- Adapted from the official docs: in gcloud 593.0.0 `services api-keys create` prints the finished operation, including the response's `keyString`, to stderr ("Operation [...] complete. Result: ...") and returns it for display on stdout, and gcloud also writes console output to its log files; `--format` does not affect the stderr line. The example sets `--key-id` (`[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, unique in the project) so the key name is known, uses `--no-user-output-enabled` (errors still print), reads the key with `get-key-string --format='value(keyString)'` into `EXTERNAL_API_KEY`, and sets `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true` (`core/disable_file_logging`: "If True, gcloud will not store logs to a file") on both commands. The commands run as the condition of `if`, so a failure prints a message and the statement returns non-zero (`false`) without `exit`, which would close an interactive shell.
+- Adapted from the official docs: the source says "After deployment, the hostname (gateway URL) has the following format: `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`"; the API Gateway `Gateway.defaultHostname` is "The default API Gateway host name of the form `{gateway_id}-{hash}.{region_code}.gateway.dev`" (`apigateway` v1), so `nw` is one region code. The example reads it with `gcloud api-gateway gateways describe --format='value(defaultHostname)'` (gcloud 593.0.0).
+- Adapted from the official docs: the source REST body has `"text": "PROMPT"` in `request.json`; the example reads the prompt from a quoted here-document (`IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'`, nothing in it is expanded; replace the line between the markers; `${PROMPT%?}` drops the final newline) and builds the body with `jq -n --arg`, so an apostrophe, a double quote or a newline in the prompt cannot end the shell quoting or break the JSON.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
 - Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (the commands above do this with gcloud: the API Gateway API key page says to run `gcloud services enable MANAGED_SERVICE_NAME`, the name being "listed with the `gcloud api-gateway apis describe` command", and `--api-target=service=SERVICE` restricts the key) (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.

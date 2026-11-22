@@ -49,32 +49,25 @@ print(response.text)
 
 ### REST
 
-Adapted (not in the official docs): `PROMPT` is quoted so the JSON body is valid. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`).
+Adapted (not in the official docs): the prompt comes from a here-document and the body is built with `jq` and sent on standard input (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`).
 
 ```bash
-  LOCATION="LOCATION"
-  ( set +x; set +a; unset TOKEN API_HOST
-  case "${LOCATION}" in
-    global) API_HOST="aiplatform.googleapis.com" ;;
-    *[!a-z0-9-]*) ;;
-    [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-  esac
-  [ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-  TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-  curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") -H "Content-Type: application/json" -H "x-server-timeout: 60" "https://${API_HOST}/v1/projects/PROJECT_NUMBER/locations/${LOCATION}/publishers/google/models/gemini-2.5-flash:generateContent" -d '
-  {
-    "contents": [{
-      "role": "user",
-      "parts": [{
-        "text": "PROMPT"
-      }]
-    }],
-    "tools": [{
-      "enterpriseWebSearch": {
-      }
-    }]
-  }
-  ' )
+LOCATION="LOCATION"
+( set +x; set +a; unset TOKEN API_HOST BODY
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'
+PROMPT
+END_OF_PROMPT
+PROMPT=${PROMPT%?}
+BODY=$(jq -n --arg prompt "$PROMPT" '{contents: [{role: "user", parts: [{text: $prompt}]}],
+  tools: [{enterpriseWebSearch: {}}]}') || exit 1
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") -H "Content-Type: application/json" -H "x-server-timeout: 60" --data-binary @- "https://${API_HOST}/v1/projects/PROJECT_NUMBER/locations/${LOCATION}/publishers/google/models/gemini-2.5-flash:generateContent" )
 ```
 
 ### Search Suggestions payload
@@ -104,7 +97,7 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - Supported models: Gemini Robotics ER 2 (preview), Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Live, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image, Gemini 3 Pro Image, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash with Gemini Live API native audio, Gemini 2.5 Flash.
 - A response that comes with Web Grounding for Enterprise suggestions is a "Grounded Result" (Google Cloud web index) under the Web Grounding for Enterprise terms in subsection 20k of the Service Specific Terms (https://docs.cloud.google.com/terms/service-terms). Search suggestions must be displayed in production: show the queries in `webSearchQueries` and render `renderedContent` (compliant HTML and CSS, light / dark via `@media(prefers-color-scheme)`).
 - Search suggestion requirements: display exactly as provided (no changes to colors, fonts or appearance), keep it visible whenever the grounded response is shown, chip field the same width as the grounded response, follow Google's brand guidelines, take the user directly to the Search results page on tap with no extra screens, and show no other search results or suggestions next to it.
-- Corrected from the official docs: the source REST body writes `"text": PROMPT` without quotes; it is quoted here.
+- Corrected from the official docs: the source REST body writes `"text": PROMPT` without quotes inside a single-quoted `-d '...'` body; the example reads the prompt from a quoted here-document (`IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'`, nothing in it is expanded; replace the line between the markers; `${PROMPT%?}` drops the final newline) and builds the body with `jq -n --arg`, so an apostrophe, a double quote or a newline in the prompt cannot end the shell quoting or break the JSON, sent with `--data-binary @-`.
 - The source's REST example uses `gemini-2.5-flash` and the Python example `gemini-3.5-flash`; both are copied as written. VPC Service Controls details: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls
 - The Search suggestions payload fragment (source tags it JSON, but it has a trailing comma and no enclosing object) is tagged `text`.
 - Distance line: the Gen AI SDK here targets the Agent Platform endpoint with ADC; Gemini Developer API keys are the `google-gemini-api` skill.

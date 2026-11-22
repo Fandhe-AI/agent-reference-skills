@@ -42,11 +42,21 @@ if __name__ == "__main__":
 
 This snippet runs inside the `async with client.aio.live.connect(...) as session:` block of an `async` function, as in the session example above.
 
+Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes (`errors.APIError`), and also reports each completed turn (Notes).
+
 ```python
-async for response in session.receive():
-    if response.go_away is not None:
-        # The connection will soon be terminated
-        print(response.go_away.time_left)
+from google.genai import errors
+
+try:
+    while True:
+        async for response in session.receive():
+            if response.go_away is not None:
+                # The connection will soon be terminated
+                print(response.go_away.time_left)
+            elif response.server_content and response.server_content.turn_complete:
+                print("Turn complete")
+except errors.APIError as e:
+    print(f"Connection closed: {e.code}")
 ```
 
 ### Resume a previous session
@@ -249,6 +259,7 @@ config = {
 - Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
+- Adapted from the official docs: the source's goAway snippet is a single `async for response in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn (`receive()` breaks when `_is_interaction_complete`), so a later `go_away` would not be read; the example repeats `receive()` in `while True` and ends when `_receive` raises `errors.APIError` on `ConnectionClosed`.
 - Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example calls `receive()` again until a resumable handle arrives, gives up after 30 seconds (`asyncio.wait_for`), and catches `errors.APIError` with the WebSocket errors.
 
 ## Related

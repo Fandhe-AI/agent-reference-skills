@@ -21,47 +21,33 @@ Grounding connects model responses to verifiable sources; the recommended best p
 
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (a `GenerateContent` call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents`, `parts`, `tools` and `rag_resources` are arrays (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from a here-document prompt and sent on standard input (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+( set +x; set +a; unset TOKEN BODY
+IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'
+INPUT_PROMPT
+END_OF_PROMPT
+PROMPT=${PROMPT%?}
+BODY=$(jq -n --arg prompt "$PROMPT" --argjson top_k SIMILARITY_TOP_K '{
+  contents: [{role: "user", parts: [{text: $prompt}]}],
+  tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
+    rag_resources: [{rag_corpus: "RAG_CORPUS_RESOURCE"}],
+    rag_retrieval_config: {top_k: $top_k,
+      ranking: {rank_service: {model_name: "RANKER_MODEL_NAME"}}}}}}]}') || exit 1
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" \
--d '{
-  "contents": [{
-    "role": "user",
-    "parts": [{
-      "text": "INPUT_PROMPT"
-    }]
-  }],
-  "tools": [{
-    "retrieval": {
-      "disable_attribution": false,
-      "vertex_rag_store": {
-        "rag_resources": [{
-            "rag_corpus": "RAG_CORPUS_RESOURCE"
-          }],
-        "rag_retrieval_config": {
-          "top_k": SIMILARITY_TOP_K,
-          "ranking": {
-            "rank_service": {
-              "model_name": "RANKER_MODEL_NAME"
-            }
-          }
-        }
-      }
-    }
-  }]
-}' )
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
 ```
 
 ## Notes
 
 - Mix-and-match building: services and component APIs that implement the RAG lifecycle, such as the Agent Search on Gemini Enterprise Agent Platform Builder API, let you implement a RAG solution with the Grounding generation API (implement grounding, or link to a retrieval provider for the complete RAG lifecycle), the Document layout parser (Document AI and Gemini for document understanding, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/layout-parser-integration), Gemini Enterprise Agent Platform Vector Search (a highly performant search service with a high-quality vector database), and the Check grounding API (compares RAG output with the retrieved facts so that all statements are grounded before the response is returned).
 - REST replacements (from the retrieval and ranking page): `PROJECT_ID`; `LOCATION` (the region to process the request); `MODEL_NAME` (for example `gemini-3.8-flash`); `GENERATION_METHOD` (`generateContent` or `streamGenerateContent`); `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `SIMILARITY_TOP_K` (optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
-- Adapted from the official docs: the official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays, so the example wraps each in an array.
+- Adapted from the official docs: the official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays, so the example wraps each in an array. The source puts `INPUT_PROMPT` in a single-quoted `-d '{...}'` body; the example reads the prompt from a quoted here-document (`IFS= read -r -d '' PROMPT <<'END_OF_PROMPT'`, nothing in it is expanded; replace the line between the markers; `${PROMPT%?}` drops the final newline) and builds the body with `jq -n --arg`, so an apostrophe, a double quote or a newline in the prompt cannot end the shell quoting or break the JSON; `SIMILARITY_TOP_K` goes in with `--argjson` (a number; jq stops if it is not valid JSON), and the body is sent with `--data-binary @-`.
 - The snippet also uses snake_case field names, and `SIMILARITY_TOP_K` is an unquoted numeric placeholder inside the JSON string.
 - Search tools such as `googleSearch` can't be combined with non-search tools such as the RAG Engine `retrieval` tool in one `generateContent` request (see grounding-with-google-search.md).
 - RAG Engine itself (corpora, import, retrieval) is documented at https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview.
