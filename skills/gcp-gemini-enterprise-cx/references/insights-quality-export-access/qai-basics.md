@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics
 
 # Quality AI Basics
 
-Quality AI uses an AI model to automatically analyze customer service conversations (chat or voice transcripts between contact center agents and users). Each contact center has its own scorecards of questions; Quality AI answers each question per conversation and computes conversation scores.
+Quality AI uses an AI model to automatically analyze customer service conversations (chat or voice transcripts between contact center agents and users; not in the official docs: automatic only under the analysis-rule conditions in [qai-best-practices.md](./qai-best-practices.md)). Each contact center has its own scorecards of questions; Quality AI answers each question per conversation and computes conversation scores.
 
 ## Signature / Usage
 
