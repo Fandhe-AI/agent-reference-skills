@@ -129,8 +129,6 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Request headers
 
-Adapted (not in the official docs): the second row's effect is reworded (Notes).
-
 | Header | Value | Effect |
 |---|---|---|
 | `X-Vertex-AI-LLM-Shared-Request-Type` | `priority` | Use Provisioned Throughput quota if available and spill over to Priority PayGo |

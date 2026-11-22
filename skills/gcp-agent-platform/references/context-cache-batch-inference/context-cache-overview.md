@@ -47,8 +47,6 @@ A request then references the cache by its resource name (`cached_content` in th
 
 ### Limits
 
-Adapted (not in the official docs): the 6,144-token entry is reworded (Notes).
-
 | Context caching limits ||
 |---|---|
 | Minimum cache token count for implicit and explicit caching | - **Gemini 3 (with exceptions) and Gemini 4 models:** 4,096 tokens - **Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash:** 6,144 tokens: minimum for implicit caching; explicit-caching support not settled (check each model's page) - **Gemini 2 family models:** 2,048 tokens |

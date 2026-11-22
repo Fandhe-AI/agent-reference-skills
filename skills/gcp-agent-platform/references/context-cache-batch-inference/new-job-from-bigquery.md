@@ -103,10 +103,10 @@ while job.state not in completed_states:
     if job.state == JobState.JOB_STATE_PAUSED:
         print(f"The job is paused: {job.name}")
         break
-    time.sleep(min(30, max(0, deadline - time.monotonic())))
     if time.monotonic() >= deadline:
         print(f"Still {job.state} after {MAX_WAIT_SECONDS} s: {job.name}")
         break
+    time.sleep(min(30, max(0, deadline - time.monotonic())))
     job = client.batches.get(name=job.name)
     print(f"Job state: {job.state}")
 ```
@@ -181,7 +181,7 @@ Successful row (`response` column):
 - Adapted from the official docs: the source's `MODEL_PATH` example is `publishers/google/models/gemini-2.0-flash-001`; the model versions page lists `gemini-2.0-flash` under "Retired models" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions), so the example uses `publishers/google/models/gemini-3.5-flash`, a model that the batch inference page lists among the Gemini models that support batch inference ("Gemini 3.5 Flash", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference).
 - Corrected from the official docs: the source's step 1 says "Your service account must have have appropriate BigQuery permissions. To grant the service account the BigQuery User role" and runs `gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com" --role="roles/bigquery.user"`, while the same page says "Custom Service account, live progress, CMEK, and VPCSC reports are not supported." The command is removed because the job runs as the system-generated account, not that service account. The failed-request example's `"parts":{...}` object is written as an array.
 - Adapted from the official docs: the source's replacements are `ENDPOINT_PREFIX` "The region of the model resource followed by `-`. For example, `us-central1-`. If using the global endpoint, leave blank." and `LOCATION` "A region that supports Gemini models. If using the global endpoint, enter `global`."; the BigQuery step drops the `global` option because the source requires the datasets and the job to be in the same region and doesn't say how `global` meets that.
-- Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (1 hour) and prints the last state and `job.name`; the job keeps running, so resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` (google-genai 3.6.1 `Batches.get(self, *, name, config=None)`) and run the loop again instead of creating a new job. The deadline only decides whether to start another poll; the last sleep is shortened to the time left, and a `get()` call in progress is not cut off.
+- Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (1 hour) and prints the last state and `job.name`; the job keeps running, so resume with `job = client.batches.get(name="PRINTED_JOB_NAME")` (google-genai 3.6.1 `Batches.get(self, *, name, config=None)`) and run the loop again instead of creating a new job. The last sleep is shortened to end at the deadline and is followed by one more `get()`, whose state the loop checks; no new poll starts after the deadline.
 
 ## Related
 
