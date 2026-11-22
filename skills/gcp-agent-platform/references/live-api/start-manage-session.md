@@ -162,9 +162,11 @@ Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`): s
 
 This and the next snippet run inside the `async with client.aio.live.connect(...) as session:` block of an `async` function, as in the session example above.
 
-Adapted (not in the official docs): the call is awaited and its keyword is `turns` instead of `content`; in google-genai 3.6.1 `send_client_content` is a coroutine (`async def`) whose content parameter is `turns`.
+Adapted (not in the official docs): the call is awaited and its keyword is `turns` instead of `content`; in google-genai 3.6.1 `send_client_content` is a coroutine (`async def`) whose content parameter is `turns`. Added the `types` import.
 
 ```python
+from google.genai import types
+
 await session.send_client_content(
       turns=types.Content(
           role="system", parts=[types.Part(text="new system instruction")]
@@ -258,7 +260,7 @@ config = {
 - The source also shows Console (Agent Studio > Stream realtime), a WebSocket Python handshake example (omitted: it uses IPython `!gcloud` syntax and does not import `json`, so it is not runnable as written) and a response-processing loop for transcriptions. The WebSocket details are in the Notes above.
 - Corrected from the official docs: the resumption example called `await session.send_content(content=types.Content(...))` twice; google-genai 3.6.1 (`google/genai/live.py`) defines `send_client_content(*, turns=..., turn_complete=True)`, `send_realtime_input`, `send_tool_response` and `send_context_update` on `AsyncSession` but no `send_content`. (ADK's `LiveRequestQueue.send_content`, used in configure-gemini-capabilities.md, is a different class.)
 - Corrected from the official docs: the transparent-mode config used `"session_resumption_config": {"transparent": True}`; the google-genai 3.6.1 `LiveConnectConfig` field is `session_resumption` (`SessionResumptionConfig` has `handle` and `transparent`).
-- Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter.
+- Corrected from the official docs: the system-instruction update was `session.send_client_content(content=types.Content(...), turn_complete=False)`, which is neither awaited nor uses the `turns` parameter, and `types` was not imported in it or in the session example it goes into.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
 - Adapted from the official docs: the source's goAway snippet is a single `async for response in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn (`receive()` breaks when `_is_interaction_complete`), so a later `go_away` would not be read; the example repeats `receive()` in `while True` and ends when `_receive` raises `errors.APIError` on `ConnectionClosed`.

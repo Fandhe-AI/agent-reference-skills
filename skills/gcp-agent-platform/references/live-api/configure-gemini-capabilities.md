@@ -150,7 +150,7 @@ pip install "google-adk[mcp]"
 
 Replace `PROJECT_ID` with your Google Cloud project ID and `MCP_SERVER_URL` with your Streamable HTTP MCP server URL (for example, `http://127.0.0.1:8765/mcp`).
 
-Adapted (not in the official docs): the loop ends on the `turn_complete` that follows any tool response, whether or not a transcription arrived; `asyncio.timeout(120)` (Python 3.11 or later) bounds it, and `live_request_queue.close()` runs in `finally` (Notes).
+Adapted (not in the official docs): the loop ends on the `turn_complete` that follows any tool response, whether or not a transcription arrived; `asyncio.timeout(120)` (Python 3.11 or later) bounds it, and `live_request_queue.close()` runs in `finally`; tool calls and responses are logged by name only, not with their arguments or results (Notes).
 
 ```python
 import asyncio
@@ -219,12 +219,12 @@ async def main() -> None:
     ) as live_events:
       async for event in live_events:
         for call in event.get_function_calls():
-          print(f"[MCP Tool Call] {call.name}({call.args})")
+          print(f"[MCP Tool Call] {call.name}")
           awaiting_post_tool_response = True
           saw_function_response = False
 
         for resp in event.get_function_responses():
-          print(f"[MCP Tool Response] {resp.name} -> {resp.response}")
+          print(f"[MCP Tool Response] {resp.name}: received")
           saw_function_response = True
 
         if event.output_transcription and event.output_transcription.finished:
@@ -257,9 +257,11 @@ config = LiveConnectConfig(
 
 ### Proactive audio
 
-`ProactivityConfig` is in `google.genai.types` (google-genai 3.6.1), like `LiveConnectConfig`; the official sample does not import it.
+Adapted (not in the official docs): added the import; `ProactivityConfig` and `LiveConnectConfig` are in `google.genai.types` (google-genai 3.6.1).
 
 ```python
+from google.genai.types import LiveConnectConfig, ProactivityConfig
+
 config = LiveConnectConfig(
     response_modalities=["AUDIO"],
     proactivity=ProactivityConfig(proactive_audio=True),
@@ -296,7 +298,7 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 - Corrected from the official docs: removed a stray `)` line (`        )`) after `await session.send_realtime_input(text=text_input)` in the function-calling sample.
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), stops after 120 seconds, and closes the queue in `finally`.
+- Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), stops after 120 seconds, and closes the queue in `finally`. The source printed `call.args` and `resp.response`, which can put user input or tool data in logs; only the names are printed. The proactive audio sample used `ProactivityConfig` without importing it.
 - Adapted from the official docs: the function-calling loop handled only `message.tool_call`, so the model's spoken answer after the tool response was dropped; it now appends `message.data` (google-genai 3.6.1 `LiveServerMessage.data`: "Returns the concatenation of all inline data parts in the response.") until `receive()` ends at the turn's end.
 
 ## Related
