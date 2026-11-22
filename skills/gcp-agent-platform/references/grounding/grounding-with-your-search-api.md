@@ -155,12 +155,15 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a string, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
 
 ```python
 import functions_framework
 import json
 from flask import jsonify
+
+# Set to your search backend's documented maximum query length.
+MAX_QUERY_CHARS = 1000
 
 @functions_framework.http
 def custom_search_wrapper(request):
@@ -172,7 +175,8 @@ def custom_search_wrapper(request):
 
     request_json = request.get_json(silent=True)
 
-    if not isinstance(request_json, dict) or not isinstance(request_json.get('query'), str):
+    if (not isinstance(request_json, dict) or not isinstance(request_json.get('query'), str)
+            or not request_json['query'].strip() or len(request_json['query']) > MAX_QUERY_CHARS):
         return jsonify({"error": "Invalid request. JSON body with 'query' field is required."}), 400
 
     user_query = request_json['query']
@@ -374,7 +378,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
-- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
+- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` is a placeholder, not a documented limit. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`, and stops with an error if the variable is set but not exported), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. Use a key made only for this gateway, limit who can read the gateway's and the backend's logs, and replace the key if it appears in them.
 - Adapted from the official docs: step 0 enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable "$MANAGED_SERVICE"` enables the managed service of this API.
