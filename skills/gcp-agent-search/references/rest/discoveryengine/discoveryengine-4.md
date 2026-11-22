@@ -221,10 +221,10 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 ### Example request
 
-Generated from the Discovery entry of `discoveryengine.projects.locations.userEvents.collect` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`, and required query parameters; URL-encode query values) and `ACCESS_TOKEN`. For a `us` or `eu` resource, send the request to `https://us-discoveryengine.googleapis.com` or `https://eu-discoveryengine.googleapis.com` (connect to that host and set `Host` to it) with `locations/us` or `locations/eu` in the path (Notes). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `discoveryengine.projects.locations.userStores.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. For a `us` or `eu` resource, send the request to `https://us-discoveryengine.googleapis.com` or `https://eu-discoveryengine.googleapis.com` (connect to that host and set `Host` to it) with `locations/us` or `locations/eu` in the path (Notes). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
-GET /v1/projects/PROJECT/locations/LOCATION/userEvents:collect?userEvent=USER_EVENT HTTP/1.1
+GET /v1/projects/PROJECT/locations/LOCATION/userStores/USER_STORE HTTP/1.1
 Host: discoveryengine.googleapis.com
 Authorization: Bearer ACCESS_TOKEN
 ```
