@@ -147,7 +147,7 @@ Use the full URL of the MCP endpoint that your server exposes, for example one e
 
 ### MCP tools: custom headers
 
-Custom headers are included in HTTP requests to the MCP server (tool list requests as well as tool execution). Header values must be supplied by variables, so define a variable that contains the header value first. Variables from the session context can also be injected into these headers (see the built-in session context variables on the variables page). The MCP tools page configures a header as a header name plus a variable in the console; it does not show the `x-ces-session-context` extension, which belongs to the OpenAPI schema above.
+Custom headers are included in HTTP requests to the MCP server (tool list requests as well as tool execution). Header values must be supplied by variables, so define a variable that contains the header value first. Variables from the session context can also be injected into these headers (see the built-in session context variables on the variables page). The MCP tools page configures a header as a header name plus a variable in the console; it does not show the `x-ces-session-context` extension, which belongs to the OpenAPI schema above. Not in the official docs: use custom-header variables only for values that are not secret. The credential stop condition under "Injecting session context variables" (the source's `state update` quote) applies to these variables too, so for a token or an API key use the authentication type of step 5 ("Select an authentication type.") under "MCP tools: create the tool from the console" instead.
 
 ### MCP tools: create the tool from the console
 
@@ -157,6 +157,7 @@ Custom headers are included in HTTP requests to the MCP server (tool list reques
 4. Provide the server address for the MCP server.
 5. Select an authentication type.
 6. Optionally define custom headers by providing header names and variables that are used as header values.
+   Not in the official docs: only for values that are not secret; for a credential, use step 5 (see "MCP tools: custom headers").
 7. Click **Create**.
 
 ## Notes

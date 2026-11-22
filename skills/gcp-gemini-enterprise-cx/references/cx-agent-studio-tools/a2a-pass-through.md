@@ -171,40 +171,19 @@ Not in the official docs: this example needs `google-adk` 2.15.0 (the version it
 
 Not in the official docs: this sample keeps its sessions in memory in a single process. `to_a2a()` is called without `runner`, and the `google-adk` 2.15.0 docstring says: "runner: Optional pre-built Runner object. If not provided, a default runner will be created using in-memory services." The source says that "Each outbound request includes only the delta conversation history since `RemoteA2aAgent` last responded", so a later turn that reaches another or a restarted Cloud Run instance would not have the earlier conversation. Use this sample only for single-instance testing. Before you rely on it for multi-turn traffic on Cloud Run, configure a shared persistent session store; `google-adk` 2.15.0 has `DatabaseSessionService` and `VertexAiSessionService` in `google/adk/sessions/`, but the official docs for this page do not show how to build a `runner` with one and pass it to `to_a2a()`, so stop and check the ADK documentation first.
 
-Not in the official docs: the source's `dedupe_final_snapshot` (kept as in the source) returns `None` for the first non-partial `TaskArtifactUpdateEvent` of an `artifact_id` after any `partial=True` event with that ID, without comparing its content. In `a2a-sdk` 0.3.26 that event also carries `last_chunk` ("If true, this is the final chunk of the artifact.") and `metadata`, so any text in the final event that the partial chunks did not contain, and its `last_chunk` and `metadata`, do not reach the client. The official docs do not say whether ADK's final snapshot can hold text that was not streamed, or which fields ADK sets on it. Stop before you rely on this interceptor unless you have checked, with your own agent, that the streamed partial chunks contain all of the final snapshot's text and that your client does not need `last_chunk` or `metadata` from the dropped event; otherwise do not use it.
+Not in the official docs: this sample forwards every event, including ADK's final non-partial `TaskArtifactUpdateEvent` after the `partial=True` chunks, so a client can receive the final snapshot after the streamed chunks (see Notes).
 
-Adapted (not in the official docs): `to_a2a()` gets `host="SERVICE_HOST"` and `port=443` instead of the source's `host="0.0.0.0"` and `port=8080`, because `google-adk` 2.15.0 builds the Agent Card URL from them (`rpc_url = f"{protocol}://{host}:{port}{prefix}/"`), so the source's values advertise `https://0.0.0.0:8080/`; `SERVICE_HOST` is the host name of the deployed Cloud Run service URL (for example `my-adk-agent-12345-uc.a.run.app`), and uvicorn still listens on `0.0.0.0:$PORT` as on `a2a-remote-agent-deployment.md`. Also, the set of streamed artifact IDs is created for each request and discarded when the request ends, also after an exception or a cancellation, instead of living in the executor's closure for every request. A `contextvars.ContextVar` holds it, and a subclass of `A2aAgentExecutor` sets a fresh set in `execute()` and resets it in `finally`. In `google-adk` 2.15.0, `A2aAgentExecutor.execute()` with `force_new_version=True` awaits the new implementation's `execute()`, which calls the `after_event` interceptors in the same task (`google/adk/a2a/executor/a2a_agent_executor.py`, `a2a_agent_executor_impl.py`).
+Adapted (not in the official docs): `to_a2a()` gets `host="SERVICE_HOST"` and `port=443` instead of the source's `host="0.0.0.0"` and `port=8080`, because `google-adk` 2.15.0 builds the Agent Card URL from them (`rpc_url = f"{protocol}://{host}:{port}{prefix}/"`), so the source's values advertise `https://0.0.0.0:8080/`; `SERVICE_HOST` is the host name of the deployed Cloud Run service URL (for example `my-adk-agent-12345-uc.a.run.app`), and uvicorn still listens on `0.0.0.0:$PORT` as on `a2a-remote-agent-deployment.md`. Also, the source's `after_event` `ExecuteInterceptor` (`dedupe_final_snapshot`), which returns `None` for the first non-partial `TaskArtifactUpdateEvent` of an artifact after its `partial=True` chunks, is removed, so that event reaches the client with its text, `last_chunk` and `metadata`; with it go the `TaskArtifactUpdateEvent` and `ExecuteInterceptor` imports and the `execute_interceptors` registration.
 
 ```python
-import contextvars
-
-from a2a.types import TaskArtifactUpdateEvent
 from google.adk.a2a.converters.request_converter import (
     convert_a2a_request_to_agent_run_request,
 )
 from google.adk.a2a.executor.a2a_agent_executor import A2aAgentExecutor
-from google.adk.a2a.executor.config import (
-    A2aAgentExecutorConfig,
-    ExecuteInterceptor,
-)
+from google.adk.a2a.executor.config import A2aAgentExecutorConfig
 from google.adk.a2a.utils.agent_to_a2a import to_a2a
 from google.adk.agents import LlmAgent
 from google.adk.agents.run_config import RunConfig, StreamingMode
-
-_streamed_ids: contextvars.ContextVar[set[str]] = contextvars.ContextVar(
-    "streamed_ids"
-)
-
-
-class StreamingA2aAgentExecutor(A2aAgentExecutor):
-
-  async def execute(self, context, event_queue):
-    token = _streamed_ids.set(set())
-    try:
-      await super().execute(context, event_queue)
-    finally:
-      _streamed_ids.reset(token)
-
 
 def create_streaming_executor(runner):
   def request_converter(req, part_converter):
@@ -213,25 +192,11 @@ def create_streaming_executor(runner):
     run_req.run_config.streaming_mode = StreamingMode.SSE
     return run_req
 
-  async def dedupe_final_snapshot(ctx, a2a_event, adk_event):
-    streamed_ids = _streamed_ids.get(None)
-    if streamed_ids is not None and isinstance(a2a_event, TaskArtifactUpdateEvent):
-      aid = a2a_event.artifact.artifact_id
-      if adk_event.partial:
-        streamed_ids.add(aid)
-      elif aid in streamed_ids:
-        streamed_ids.discard(aid)
-        return None
-    return a2a_event
-
-  return StreamingA2aAgentExecutor(
+  return A2aAgentExecutor(
       runner=runner,
       force_new_version=True,
       config=A2aAgentExecutorConfig(
           request_converter=request_converter,
-          execute_interceptors=[
-              ExecuteInterceptor(after_event=dedupe_final_snapshot)
-          ],
       ),
   )
 
@@ -275,12 +240,12 @@ app = to_a2a(
 - Adapted from the official docs: the source's `to_a2a(..., host="0.0.0.0", port=8080, protocol="https", ...)` would advertise `https://0.0.0.0:8080/` in the generated Agent Card; the page passes `host="SERVICE_HOST"` (the host of the deployed Cloud Run service URL) and `port=443`.
 - Not in the official docs: in the `to_a2a()` sample, `host`, `port` and `protocol` set the URL written into the generated Agent Card (`google-adk` 2.15.0 docstring: "host: The host for the A2A RPC URL", "protocol: The protocol for the A2A RPC URL"); `to_a2a()` only builds a Starlette app and starts no listener. On Cloud Run, the uvicorn command in the deploy step on `a2a-remote-agent-deployment.md` starts a plain HTTP listener in the container, and Cloud Run serves the external HTTPS (container contract: "TLS is terminated by Cloud Run for HTTPS and gRPC, and then requests are proxied as HTTP/1 or gRPC to the container without TLS."). Keep Cloud Run authentication enabled and grant invoker access only to the CX Agent Studio service agent.
 - Source: https://docs.cloud.google.com/run/docs/container-contract ("Transport layer encryption (TLS)"; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
-- The ADK names in the Python sample exist in `google-adk` 2.15.0: `convert_a2a_request_to_agent_run_request` (`google/adk/a2a/converters/request_converter.py`), `A2aAgentExecutor` with `force_new_version` (`google/adk/a2a/executor/a2a_agent_executor.py`), `A2aAgentExecutorConfig` with `request_converter` and `ExecuteInterceptor` with the `after_event` and `after_agent` hooks (`google/adk/a2a/executor/config.py`), and `to_a2a(..., host, protocol, agent_executor_factory)` (`google/adk/a2a/utils/agent_to_a2a.py`). `a2a.types.TaskArtifactUpdateEvent` comes from `a2a-sdk` and was not checked.
+- The ADK names in the Python sample exist in `google-adk` 2.15.0: `convert_a2a_request_to_agent_run_request` (`google/adk/a2a/converters/request_converter.py`), `A2aAgentExecutor` with `force_new_version` (`google/adk/a2a/executor/a2a_agent_executor.py`), `A2aAgentExecutorConfig` with `request_converter` (`google/adk/a2a/executor/config.py`; `execute_interceptors` defaults to `None`), and `to_a2a(..., host, protocol, agent_executor_factory)` (`google/adk/a2a/utils/agent_to_a2a.py`).
 - Corrected from the official docs: the source's create example sets `"protocolVersion": "1.0"`, while its Cloud Run Dockerfile pins `a2a-sdk[all]==0.3.26` and its `to_a2a()` steps say "Set `"protocolVersion": "1.0"` when using `a2a-sdk` version 1.0 or later, or `"0.3"` for `a2a-sdk` 0.3.x"; the page uses `"0.3"` to match that Dockerfile.
 - Adapted from the official docs: the source's `childAgents` example PATCHes a list with only the new agent with `updateMask=childAgents`. AIP-144 says a standard Update method can "only ... update the entire list" of a repeated field, so the user "must read the resource, make modifications to the repeated field value as needed, and send it back"; whether the `ces` API follows AIP-144 is not stated in the CX Agent Studio docs. The page reads the parent agent (`projects.locations.apps.agents.get`), builds the full list with `jq`, requires a non-empty `etag` (Discovery `Agent.etag`), and PATCHes only if the read and the `jq` step succeeded. Field names and paths are from the `ces` v1 Discovery document (`Agent.childAgents`, `Agent.etag`, `projects.locations.apps.agents.get` / `patch`). Checked with jq 1.7.1 and stub `gcloud` / `curl` commands in bash: a parent with an `etag` produced the full list and a PATCH; a parent without an `etag`, or with `"etag": ""`, made `jq` exit non-zero and no PATCH was sent; a failed GET sent no PATCH. With an existing `parent-agent.json` and `child-agents.json` in the current directory, both files were unchanged after a successful run and after a failed one, and the temporary directory was removed in both cases (bash 3.2 and zsh 5.9).
 - Source: https://google.aip.dev/144 (Repeated fields, Update strategies; retrieved 2026-11-22 JST)
 - Source: https://google.aip.dev/161 (repeated fields in field masks; retrieved 2026-11-22 JST)
-- Adapted from the official docs: the source's `create_streaming_executor` keeps `streamed_ids` in the executor's closure, so an ID added by a partial event stays if the request ends with an error or a cancellation before the final snapshot, and the set is shared by every request that the executor handles. The page keeps the set in a `contextvars.ContextVar` that a subclass `StreamingA2aAgentExecutor` sets for each `execute()` call and resets in `finally`. Checked with Python 3 and stub `a2a` / `google.adk` modules whose `execute()` calls the interceptor in the same task: after a normal run, an exception and a cancellation, `_streamed_ids.get(None)` is `None` again, and two concurrent requests each saw only their own IDs. That `google-adk` itself runs the interceptors in the request's task was read from the 2.15.0 source, not run.
+- Adapted from the official docs: the source attaches `ExecuteInterceptor(after_event=dedupe_final_snapshot)`, whose code drops the final event (`if adk_event.partial: streamed_ids.add(aid)` / `elif aid in streamed_ids: streamed_ids.discard(aid)` / `return None`) without comparing its content. In `a2a-sdk` 0.3.26, `TaskArtifactUpdateEvent` carries the artifact, `last_chunk` ("If true, this is the final chunk of the artifact.") and `metadata` ("Optional metadata for extensions."), so dropping it can lose text that the partial chunks did not contain and the end-of-artifact signal. The page removes the interceptor and forwards the event as is. Trade-off: the client can receive the final aggregated snapshot after the partial chunks, which the source's interceptor was meant to suppress ("preventing duplicate text at the end of a turn"); handle it with the A2A artifact update fields, `append` ("If true, the content of this artifact should be appended to a previously sent artifact with the same ID.") and `last_chunk`. How CX Agent Studio renders a final snapshot that repeats streamed text is not stated in the official docs. Checked with Python 3, pyflakes and stub `google.adk` modules: the executor gets no `execute_interceptors`, and two partial events followed by a final event with `last_chunk=True` all reach the event queue, the final one with `last_chunk` still `True`.
 - Adapted from the official docs: the handoff signal example is kept as the source writes it, and a 0.3 form with `"kind": "data"` is added for `a2a-sdk` 0.3.x (`DataPart.kind` in `a2a-sdk` 0.3.26 `a2a/types.py`).
 - Not in the official docs: the token-streaming example's dependencies are `google-adk[a2a]==2.15.0` with `a2a-sdk[all]==0.3.26` (from the 2.15.0 METADATA `Requires-Dist`); the Cloud Run pin on `a2a-remote-agent-deployment.md` (1.32.0) has to be replaced for it, because `google-adk` 1.32.0's `to_a2a()` has no `agent_executor_factory`. The example is for Cloud Run only: the Agent Runtime deploy script needs `agent_runtime` from `app.agent_runtime_app` and its `register_operations()`, which the example does not define.
 - Source: https://pypi.org/project/a2a-sdk/0.3.26/ (`a2a/types.py` in the wheel; retrieved 2026-11-22 JST)
