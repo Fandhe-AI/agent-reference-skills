@@ -45,6 +45,8 @@ print(response.text)
 
 ### Use only Provisioned Throughput (REST)
 
+Host and path (not in the official docs): the REST URLs on this page use the host `aiplatform.googleapis.com` with `locations/LOCATION` in the path. For `global`, use that host with no prefix and keep `locations/global` in the path; for a region, use the host `LOCATION-aiplatform.googleapis.com` with the same region in the path. The locations page says "When using the global endpoint, use `https://aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT}/locations/global/publishers/google/models/${MODEL_ID}:generateContent` instead of a service endpoint prepended with `https://${GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com`." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations).
+
 Adapted (not in the official docs): the trailing `# Options: dedicated, shared` comment after the `\` continuation broke the command, and the undefined `$URL` is replaced by the URL of the API-key example on this page (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`), so the token goes only to that Google Cloud API host; replace `PROJECT_ID`, `LOCATION` and `MODEL_ID`. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash

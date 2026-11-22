@@ -35,7 +35,7 @@ $'{
 
 ### Code retrieval (Python)
 
-Adapted (not in the official docs): the two `print` calls use `embeddings[0].values` for the vector length and the first three values; the source's `len(...embeddings)` and `embeddings[:3]` count and slice the list of embeddings instead (Notes).
+Adapted (not in the official docs): the two `print` calls use `embeddings[0].values` for the vector length and the first three values; the source's `len(...embeddings)` and `embeddings[:3]` count and slice the list of embeddings instead (Notes). The source only defines `embed_test`; the call `embed_test()` is added at the end, so the block runs.
 
 ```python
 import os
@@ -97,6 +97,9 @@ def embed_test() -> (
         )
 
     return index_response, query_response
+
+
+embed_test()
 ```
 
 ## Options / Props
@@ -140,6 +143,7 @@ def embed_test() -> (
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings/task-types (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's Python sample defines `embed_test()` but never calls it; the example adds `embed_test()` at the end.
 
 ## Related
 

@@ -31,6 +31,8 @@ OTEL_INSTRUMENTATION_GENAI_UPLOAD_BASE_PATH='gs://STORAGE_BUCKET_NAME/PATH'
 
 ### Find monitor errors in Logs Explorer
 
+These are three alternative queries, by monitor, by trace or by agent: run one line at a time (not in the official docs). Logs Explorer joins lines with an implicit `AND`, so pasting the whole block shows only entries that match all three.
+
 ```text
 resource.labels.online_evaluator="projects/YOUR_PROJECT_ID/locations/YOUR_REGION/onlineEvaluators/YOUR_MONITOR_ID"
 # Or search by trace or agent

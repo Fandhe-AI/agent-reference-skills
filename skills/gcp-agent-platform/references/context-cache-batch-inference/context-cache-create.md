@@ -18,6 +18,8 @@ export GOOGLE_CLOUD_LOCATION=us-central1
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+Adapted (not in the official docs): The commented `kms_key_name` line ends with a comma, so un-commenting it does not cause a `SyntaxError` before `display_name` (Notes).
+
 ```python
 from google import genai
 from google.genai.types import Content, CreateCachedContentConfig, HttpOptions, Part
@@ -51,7 +53,7 @@ content_cache = client.caches.create(
         contents=contents,
         system_instruction=system_instruction,
         # (Optional) For enhanced security, the content cache can be encrypted using a Cloud KMS key
-        # kms_key_name = "projects/.../locations/.../keyRings/.../cryptoKeys/..."
+        # kms_key_name = "projects/.../locations/.../keyRings/.../cryptoKeys/...",
         display_name="example-cache",
         ttl="86400s",
     ),
@@ -154,6 +156,7 @@ Adapted (not in the official docs): the source body uses `CONTENT_TO_CACHE_URI` 
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
+- Adapted from the official docs: the source's commented `# kms_key_name = "projects/.../locations/.../keyRings/.../cryptoKeys/..."` line has no trailing comma; it is added so the argument can be un-commented as is.
 
 ## Related
 
