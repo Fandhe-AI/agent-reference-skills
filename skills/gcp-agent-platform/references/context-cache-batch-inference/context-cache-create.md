@@ -65,7 +65,7 @@ print(content_cache.usage_metadata)
 
 ### REST
 
-Request URL and body (`POST` to the publisher model's `cachedContents` collection):
+Request URL and body: `POST` to the `cachedContents` collection of the project and location (`projects/PROJECT_ID/locations/LOCATION/cachedContents`); the model goes in the body's `model` field:
 
 Host and path (not in the official docs): `LOCATION` appears both as the host's region prefix (`LOCATION-aiplatform.googleapis.com`) and in the path (`locations/LOCATION`). For `global`, drop the host prefix and keep `locations/global` in the path; the locations page says "When using the global endpoint, use `https://aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT}/locations/global/publishers/google/models/${MODEL_ID}:generateContent` instead of a service endpoint prepended with `https://${GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com`." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations). This applies to both `cachedContents` URLs on this page.
 
@@ -157,6 +157,7 @@ Adapted (not in the official docs): the source body uses `CONTENT_TO_CACHE_URI` 
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's commented `# kms_key_name = "projects/.../locations/.../keyRings/.../cryptoKeys/..."` line has no trailing comma; it is added so the argument can be un-commented as is.
+- Corrected from the official docs: the source says to "send a POST request to the publisher model endpoint", but its URL is `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/cachedContents`. In the Discovery document (`aiplatform.v1`), `cachedContents.create` is `POST v1/{+parent}/cachedContents` with `parent` "The parent resource where the cached content will be created", and `CachedContent.model` is "The name of the `Model` to use for cached content" ("in form of projects/{PROJECT}/locations/{LOCATION}/publishers/google/models/{MODEL}").
 
 ## Related
 

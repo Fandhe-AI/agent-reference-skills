@@ -76,6 +76,7 @@ A request then references the cache by its resource name (`cached_content` in th
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-create (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The source says "Gemini Enterprise API" for the Agent Platform API (formerly the Vertex AI API).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency, kept as written: the limits table says "Gemini 3.0 Flash Preview, 3.1 Pro Preview, 3.7 Flash, and 3.8 Flash (implicit caching only)", while the list of models with explicit caching on the same page includes "Gemini 3.8 Flash" (and "Gemini 3.7 Flash"); both are from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview. Check the current model page (for example https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/3-8-flash) before you use `cachedContents.create` with that model.
 
 ## Related
 

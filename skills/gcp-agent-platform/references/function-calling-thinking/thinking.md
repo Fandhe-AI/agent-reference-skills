@@ -77,6 +77,8 @@ Install the SDK with `pip install --upgrade google-genai` (Python) or `npm insta
 
 Thought summaries are supported in Gemini 2.5 and later models. Set `include_thoughts=True`, then read parts with `part.thought`.
 
+Adapted (not in the official docs): the loop over `response.candidates[0].content.parts` runs only if the response has a candidate with `content` and `parts`, so a response without them (for example a blocked prompt) does not raise an exception (Notes).
+
 ```python
 from google import genai
 from google.genai.types import GenerateContentConfig, ThinkingConfig
@@ -97,9 +99,10 @@ print(response.text)
 #     **Answer:**
 #     The solution to the equation x² + 4x + 4 = 0 is x = -2. This is a repeated root (or a root with multiplicity 2).
 
-for part in response.candidates[0].content.parts:
-    if part and part.thought:  # show thoughts
-        print(part.text)
+if response.candidates and response.candidates[0].content and response.candidates[0].content.parts:
+    for part in response.candidates[0].content.parts:
+        if part and part.thought:  # show thoughts
+            print(part.text)
 ```
 
 A response might return a thought signature without thought summary text for low-complexity requests, when summaries were not requested or were turned off, or for non-text modalities (such as image analysis). Handle empty or missing thought summary fields while preserving any accompanying thought signatures.
@@ -166,6 +169,7 @@ Thought signatures are encrypted representations of the model's internal reasoni
 - The source also shows Console steps, Node.js, Go and Java examples; these were left out. The thought-summary example is one contiguous source block, cut after the `print(part.text)` loop; its `# Example Response:` comment lines (including the source's own `#     ...` line) are part of the source code. Example response comments of the other examples were left out.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `thinking_level` example comment reads `# Options: MINIMAL, LOW, MEDIUM, HIGH, XHIGH` for `model="gemini-3.5-flash"`; the per-model table lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` for Gemini 3.5 Flash and `XHIGH` only for Gemini 4 Hydrogen, so the comment drops `XHIGH`.
+- Adapted from the official docs: the source's thought summary loop reads `response.candidates[0].content.parts` directly; in google-genai 3.6.1 `GenerateContentResponse.candidates`, `Candidate.content` and `Content.parts` are all `Optional`, so the example checks them before the loop.
 
 ## Related
 
