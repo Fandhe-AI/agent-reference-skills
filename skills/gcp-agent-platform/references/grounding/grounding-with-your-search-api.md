@@ -198,7 +198,7 @@ functions-framework>=3.0.0
 Flask>=2.0.0
 ```
 
-From the directory containing `main.py` and `requirements.txt`, with `GATEWAY_SA_EMAIL` set to a service account that you create for the gateway backend:
+From the directory containing `main.py` and `requirements.txt`, with the shell variable `GATEWAY_SA_EMAIL` set to a service account that you create for the gateway backend:
 
 Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, only `GATEWAY_SA_EMAIL` gets the invoker role, and both commands name `--project=YOUR_PROJECT_ID`, as the API Gateway commands do (Notes).
 
@@ -214,7 +214,7 @@ gcloud functions deploy custom-search-wrapper \
 
 gcloud functions add-invoker-policy-binding custom-search-wrapper \
   --region=YOUR_REGION \
-  --member=serviceAccount:GATEWAY_SA_EMAIL \
+  --member=serviceAccount:"${GATEWAY_SA_EMAIL}" \
   --project=YOUR_PROJECT_ID
 ```
 
@@ -277,9 +277,13 @@ securityDefinitions:
     in: query
 ```
 
-Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the private function as that service account (Notes).
+Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the private function as that service account, and step 0 enables the services API Gateway needs (Notes).
 
 ```bash
+# 0. Enable the services that API Gateway needs
+gcloud services enable apigateway.googleapis.com servicemanagement.googleapis.com \
+  servicecontrol.googleapis.com --project=YOUR_PROJECT_ID
+
 # 1. Create an API
 gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_ID
 
@@ -287,7 +291,7 @@ gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_I
 gcloud api-gateway api-configs create v1 \
   --api=custom-search-gemini-api \
   --openapi-spec=openapi-spec.yaml \
-  --backend-auth-service-account=GATEWAY_SA_EMAIL \
+  --backend-auth-service-account="${GATEWAY_SA_EMAIL}" \
   --project=YOUR_PROJECT_ID \
   --display-name="Version 1"
 
@@ -346,6 +350,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. Use a key made only for this gateway, limit who can read the gateway's and the backend's logs, and replace the key if it appears in them.
+- Adapted from the official docs: step 0 enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable "$MANAGED_SERVICE"` enables the managed service of this API.
 
 ## Related
 

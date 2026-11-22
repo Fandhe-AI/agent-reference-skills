@@ -53,10 +53,10 @@ ENDPOINT_ID=$(gcloud ai endpoints list \
           --format="value(name.basename())")
 ```
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, and the ID comes from `"${ENDPOINT_ID}"` (Notes).
 
 ```bash
-gcloud beta ai endpoints describe ENDPOINT_ID \
+gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
   --region=REGION \
   --project=PROJECT_ID \
   --format="value(deployedModels.privateEndpoints.predictHttpUri)"
@@ -64,7 +64,7 @@ gcloud beta ai endpoints describe ENDPOINT_ID \
 
 ### Send an inference
 
-Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then:
+Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then send to the `predictHttpUri` that the command above prints ("use the inference URL obtained from model deployment"):
 
 Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success.
 
@@ -123,6 +123,7 @@ gcloud beta ai endpoints create \
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do.
+- Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
 
 ## Related
 

@@ -12,25 +12,27 @@ Reference for the Gemini Live API WebSocket protocol on Agent Platform: session 
 
 The session configuration is sent in the first message after connection and includes the model, generation parameters, system instructions and tools. See `BidiGenerateContentSetup` for the full field list.
 
-Adapted (not in the official docs): `systemInstruction` is shown as a `Content` with text `parts` (Notes).
+Adapted (not in the official docs): the fields are wrapped in `setup`, and `systemInstruction` is shown as a `Content` with text `parts` (Notes).
 
 ```text
 {
-  "model": string,
-  "generationConfig": {
-    "candidateCount": integer,
-    "maxOutputTokens": integer,
-    "temperature": number,
-    "topP": number,
-    "topK": integer,
-    "presencePenalty": number,
-    "frequencyPenalty": number,
-    "responseModalities": [string],
-    "speechConfig": object
-  },
+  "setup": {
+    "model": string,
+    "generationConfig": {
+      "candidateCount": integer,
+      "maxOutputTokens": integer,
+      "temperature": number,
+      "topP": number,
+      "topK": integer,
+      "presencePenalty": number,
+      "frequencyPenalty": number,
+      "responseModalities": [string],
+      "speechConfig": object
+    },
 
-  "systemInstruction": { "parts": [ { "text": string } ] },
-  "tools": [object]
+    "systemInstruction": { "parts": [ { "text": string } ] },
+    "tools": [object]
+  }
 }
 ```
 
@@ -336,7 +338,7 @@ Use incremental updates to send text input, establish session context, or restor
 - Audio formats: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api#supported-audio-formats. Code execution: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/code-execution
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Corrected from the official docs: the session configuration shows `"systemInstruction": string`, but `BidiGenerateContentSetup.system_instruction` is a `Content` ("only text should be used in parts"), so the example shows `{ "parts": [ { "text": string } ] }`. The server messages table describes `BidiGenerateContentSetupComplete` as "A `BidiGenerateContentSetup` message from the client, sent when setup is complete", while its definition says "Sent in response to a `BidiGenerateContentSetup` message from the client."; the table follows the definition.
+- Corrected from the official docs: the session configuration shows `"systemInstruction": string`, but `BidiGenerateContentSetup.system_instruction` is a `Content` ("only text should be used in parts"), so the example shows `{ "parts": [ { "text": string } ] }`; the source shows the configuration without the `setup` field that a client message needs (it "must have *exactly one* of the fields"), so the example wraps it. The server messages table describes `BidiGenerateContentSetupComplete` as "A `BidiGenerateContentSetup` message from the client, sent when setup is complete", while its definition says "Sent in response to a `BidiGenerateContentSetup` message from the client."; the table follows the definition.
 
 ## Related
 

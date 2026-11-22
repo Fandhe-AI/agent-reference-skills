@@ -40,7 +40,7 @@ Guide voice tone and accent with system instructions (for example, "English with
 
 Configure the custom voice in the initial `setup` payload sent over the WebSocket connection. Replace `VOICE_SAMPLE` with a base64-encoded PCM audio string (10-20s sample) and `VOICE_MIME_TYPE` with the MIME type for PCM audio, for example `"audio/pcm;rate=24000"`.
 
-Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate (Notes).
+Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name (Notes).
 
 ```python
 import base64
@@ -71,7 +71,7 @@ GENERATION_CONFIG = {
 # Session setup message
 SETUP_MESSAGE = {
     "setup": {
-        "model": "gemini-3.8-live",
+        "model": "projects/PROJECT_ID/locations/LOCATION/publishers/google/models/gemini-3.8-live",
         "generation_config": GENERATION_CONFIG,
         "system_instruction": {
             "parts": [{"text": "Your system instruction here"}]
@@ -148,6 +148,7 @@ config = {
 - When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The server sends a `BidiGenerateContentServerContent` message reporting the interruption, discards pending function calls and sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the VAD example sets both sensitivities to `"low"`. In google-genai 3.6.1, `StartSensitivity` and `EndSensitivity` have only `*_UNSPECIFIED`, `*_HIGH` and `*_LOW` values (`START_SENSITIVITY_LOW`, `END_SENSITIVITY_LOW`), and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid StartSensitivity".
+- Adapted from the official docs: the source's setup message sets `"model": "gemini-3.8-live"`; the Live API reference describes `BidiGenerateContentSetup.model` as "The fully qualified name of the publisher model. Publisher model format: `projects/{project}/locations/{location}/publishers/*/models/*`", so the example uses that form.
 
 ## Related
 
