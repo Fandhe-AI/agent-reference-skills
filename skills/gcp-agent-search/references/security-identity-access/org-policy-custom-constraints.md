@@ -27,10 +27,11 @@ description: DESCRIPTION
 
 Not in the official docs: for this trial, use a new constraint ID that no policy uses yet. Setting a constraint that already exists changes its definition at once for every policy that uses it, and the later `--update-mask=dryRunSpec` does not hold that back; updating an existing constraint is a separate change to plan on its own.
 
-Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"`, instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `CONSTRAINT_PATH` prompt with `IFS= read -r` and passed as `"${CONSTRAINT_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `CONSTRAINT_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
 
 ```bash
 ( unset CONSTRAINT_PATH; printf '%s: ' CONSTRAINT_PATH >&2 && IFS= read -r CONSTRAINT_PATH && [ -n "${CONSTRAINT_PATH}" ] &&
+case "${CONSTRAINT_PATH}" in /*|./*) ;; *) CONSTRAINT_PATH="./${CONSTRAINT_PATH}" ;; esac &&
 gcloud org-policies set-custom-constraint "${CONSTRAINT_PATH}" )
 ```
 
@@ -49,19 +50,21 @@ dryRunSpec:
   - enforce: true
 ```
 
-Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"`, instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
 
 ```bash
 ( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+case "${POLICY_PATH}" in /*|./*) ;; *) POLICY_PATH="./${POLICY_PATH}" ;; esac &&
 gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=dryRunSpec )
 ```
 
 After verifying the dry-run result, add the `spec` block (`spec:` with the same `rules: - enforce: true`) to the policy file and set the live policy (takes up to 15 minutes to take effect):
 
-Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"`, instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
+Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
 
 ```bash
 ( unset POLICY_PATH; printf '%s: ' POLICY_PATH >&2 && IFS= read -r POLICY_PATH && [ -n "${POLICY_PATH}" ] &&
+case "${POLICY_PATH}" in /*|./*) ;; *) POLICY_PATH="./${POLICY_PATH}" ;; esac &&
 gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=spec )
 ```
 

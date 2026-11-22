@@ -10,14 +10,13 @@ User event types, required fields and example payloads for custom search and rec
 
 ### Minimum required `view-item` object (JavaScript Pixel)
 
-Adapted (not in the official docs): `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
+Adapted (not in the official docs): the source's fixed `"eventTime": "2020-01-01T03:33:33.000001Z"` is left out, because "Timestamps are recorded automatically for events collected using the JavaScript Pixel." (the source); real event times belong in the import examples. `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
 
 ```javascript
 var user_event = {
   "eventType": "view-item",
   "userPseudoId": "USER_PSEUDO_ID",
   "engine": "projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/APP_ID",
-  "eventTime": "2020-01-01T03:33:33.000001Z",
   "documents": [{
     "name": "DOCUMENT_NAME"
   }]
@@ -26,27 +25,25 @@ var user_event = {
 
 ### Minimum required `view-home-page` object (JavaScript Pixel)
 
-Adapted (not in the official docs): `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
+Adapted (not in the official docs): the source's fixed `"eventTime": "2020-01-01T03:33:33.000001Z"` is left out, because "Timestamps are recorded automatically for events collected using the JavaScript Pixel." (the source); real event times belong in the import examples. `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
 
 ```javascript
 var user_event = {
   "eventType": "view-home-page",
   "userPseudoId": "USER_PSEUDO_ID",
   "engine": "projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/APP_ID",
-  "eventTime": "2020-01-01T03:33:33.000001Z",
 };
 ```
 
 ### Minimum required `search` object (JavaScript Pixel)
 
-Adapted (not in the official docs): `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
+Adapted (not in the official docs): the source's fixed `"eventTime": "2020-01-01T03:33:33.000001Z"` is left out, because "Timestamps are recorded automatically for events collected using the JavaScript Pixel." (the source); real event times belong in the import examples. `engine` is the full Engine resource name instead of the source's `"APP_ID"` (`UserEvent.engine` in the `discoveryengine` `v1` Discovery document: "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`."). Replace `PROJECT_ID`, `LOCATION` (`global`, `us` or `eu`) and `APP_ID` with the project, location and ID of the app.
 
 ```javascript
 var user_event = {
   "eventType": "search",
   "userPseudoId": "USER_PSEUDO_ID",
   "engine": "projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/APP_ID",
-  "eventTime": "2020-01-01T03:33:33.000001Z",
   "searchInfo": {
     "searchQuery": "SEARCH_QUERY",
   }, 
@@ -181,6 +178,7 @@ Adapted (not in the official docs): the `documents` record has a `name` field (`
 - Formerly Vertex AI Search; the API is Discovery Engine (`discoveryengine.googleapis.com`).
 - Corrected from the official docs: the source's BigQuery schema for `search` events gives the `documents` record only an `id` field, while the same page requires `name` for location-level imports; the schema here adds `name` (`STRING`, `NULLABLE`), matching `DocumentInfo.name` in the `discoveryengine` `v1` Discovery document.
 - Corrected from the official docs: the source's minimum `view-item`, `view-home-page` and `search` objects set `"engine": "APP_ID"`; `UserEvent.engine` is the full Engine resource name (`projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`) in the `discoveryengine` `v1` Discovery document, so the examples use `projects/PROJECT_ID/locations/LOCATION/collections/default_collection/engines/APP_ID`.
+- Adapted from the official docs: the source's three minimum JavaScript Pixel objects set `"eventTime": "2020-01-01T03:33:33.000001Z"`; it is left out here because the source says "Timestamps are recorded automatically for events collected using the JavaScript Pixel."
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/user-events (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

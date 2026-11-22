@@ -10,7 +10,7 @@ To enforce data source access control in Gemini Enterprise (formerly Agentspace)
 
 ### Attribute mappings for Workforce Identity Federation
 
-Not in the official docs: the examples below give different `google.subject` values (an email, a SAML attribute, the SAML subject) for the same provider, so pick one mapping per workforce pool; in an existing pool, keep the current subject mapping, because a different value, even a letter-case change, is a different principal and existing IAM grants and licenses don't carry over (see the `google.subject` note under Notes).
+With third-party connectors, `google.subject` has to be the user's email: "the `google.subject` attribute must map to the email address field in the external identity provider" (Agent Search data source access control page, see [data-source-access-control.md](./data-source-access-control.md)), and this page's source says "We recommend mapping `google.subject` to the user's email address in lowercase, as license assignment is case sensitive." Not in the official docs: the examples below give different `google.subject` values (an email, a SAML attribute, the SAML subject) for the same provider; the Okta SAML mapping `assertion.subject.lowerAscii()` fits only where the SAML subject is the user's email. Pick one mapping per workforce pool, and in an existing pool keep the current subject mapping: changing `google.subject` after go-live, even its letter case, makes users new principals, and existing IAM grants and licenses don't carry over (see the `google.subject` note under Notes).
 
 Entra ID with OIDC (the email uniquely identifies users):
 
@@ -105,6 +105,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 - The source also shows Console steps.
 - Not in the official docs: in the single-user principal, `USER_EMAIL` must be the value that the provider's attribute mapping assigns to `google.subject` (the source: "the principal identifier includes the value that your attribute mapping assigns to `google.subject`"); it is the user's email only if the mapping uses the email, which the source recommends, while for example the Okta SAML mapping above uses `assertion.subject.lowerAscii()`.
 - Corrected from the official docs: for the Okta SAML mapping the source says "This example uses the subject assertion of the JWT to uniquely identify" users; the mapping reads `assertion.subject` from a SAML assertion, so the page says "the subject of the SAML assertion".
+- Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
