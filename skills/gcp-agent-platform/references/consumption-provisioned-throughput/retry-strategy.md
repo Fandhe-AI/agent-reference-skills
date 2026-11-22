@@ -10,6 +10,8 @@ The source says the Google Gen AI SDK client libraries "include automatic retry 
 
 ### Client-level configuration (Python)
 
+In google-genai 3.6.1 the client's `retry_options` apply to every request it sends (`_request` in `_api_client.py`), so use this client only for calls that are safe to retry, such as `generate_content`, and a client without `retry_options` for non-idempotent creates such as `client.batches.create()` (Idempotency in Notes; not in the official docs).
+
 Adapted (not in the official docs): `"PROJECT_ID"` and `"LOCATION"` replace the source's undefined `PROJECT_ID` and `location="global"`; keep your client's location, and select `global` only if your data-residency requirements allow worldwide routing (Notes).
 
 ```python
