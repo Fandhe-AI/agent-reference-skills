@@ -43,15 +43,23 @@ POST https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/loc
 
 Save the body as `request.json`, then:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` allowlist picks the host from `LOCATION` instead of `ENDPOINT_PREFIX`; for any other value the command stops before the token fetch (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+LOCATION="LOCATION"
+API_HOST=
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+( set +x; set +a; unset TOKEN; [ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs" )
+     "https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/batchPredictionJobs" )
 ```
 
 ### Submit and poll (Python, Google Gen AI SDK)
@@ -119,13 +127,14 @@ while job.state not in completed_states:
 
 Use `projects.locations.batchPredictionJobs.get` and read the `completionStats` field (type `CompletionStats`; Discovery `aiplatform.v1`: "Statistics on completed and failed prediction instances."):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. Run it in the shell that ran the create command.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; [ -n "$API_HOST" ] || exit 1
+TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://ENDPOINT_PREFIXaiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs/BATCH_JOB_ID" )
+     "https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/batchPredictionJobs/BATCH_JOB_ID" )
 ```
 
 ### 4. Retrieve output
@@ -184,7 +193,7 @@ Successful row (`response` column):
 - Corrected from the official docs: `projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID` is a Model resource name, not an endpoint name or ID; Discovery `BatchPredictionJob.model` is "The name of the Model resource that produces the predictions via this job" and "Exactly one of model, unmanaged_container_model, or endpoint must be set."
 - Adapted from the official docs: the source's `MODEL_PATH` example is `publishers/google/models/gemini-2.0-flash-001`; the model versions page lists `gemini-2.0-flash` under "Retired models" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions), so the example uses `publishers/google/models/gemini-3.5-flash`, a model that the batch inference page lists among the Gemini models that support batch inference ("Gemini 3.5 Flash", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference).
 - Corrected from the official docs: the source's step 1 says "Your service account must have have appropriate BigQuery permissions. To grant the service account the BigQuery User role" and runs `gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_ID@PROJECT_ID.iam.gserviceaccount.com" --role="roles/bigquery.user"`, while the same page says "Custom Service account, live progress, CMEK, and VPCSC reports are not supported." The command is removed because the job runs as the system-generated account, not that service account. The failed-request example's `"parts":{...}` object is written as an array.
-- Adapted from the official docs: the source's replacements are `ENDPOINT_PREFIX` "The region of the model resource followed by `-`. For example, `us-central1-`. If using the global endpoint, leave blank." and `LOCATION` "A region that supports Gemini models. If using the global endpoint, enter `global`."; the REST replacements above prefer a region for that reason.
+- Adapted from the official docs: the source's replacements are `ENDPOINT_PREFIX` "The region of the model resource followed by `-`. For example, `us-central1-`. If using the global endpoint, leave blank." and `LOCATION` "A region that supports Gemini models. If using the global endpoint, enter `global`."; the REST replacements above prefer a region for that reason. The commands pick the host from `LOCATION` with a `case` allowlist.
 - Adapted from the official docs: each `get()` starts about `GET_TIMEOUT_SECONDS` before `MAX_WAIT_SECONDS` (1 hour) ends, with that `HttpOptions.timeout`; the hour is approximate, as the timeout applies per httpx phase and a late `sleep()` wake-up can start a `get()` after it. Then it prints the last state and `job.name` (a timed-out `get()` raises). The job keeps running; to resume, run `job = client.batches.get(name="PRINTED_JOB_NAME")`, reset `deadline = time.monotonic() + MAX_WAIT_SECONDS`, and run the loop again.
 
 ## Related

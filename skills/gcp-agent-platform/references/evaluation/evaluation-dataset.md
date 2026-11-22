@@ -132,7 +132,7 @@ Parsing: the last user message becomes `prompt`, the preceding messages become `
 - Third-party model calls go through LiteLLM and need the provider API key in an environment variable (for example `OPENAI_API_KEY`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-dataset (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's comment `# You can use this DataFrame directly with run_inference or evaluate` is written `# Use with run_inference(); evaluate() needs a response column`, because this DataFrame has no `response` column.
-- Added to the source's table: responses alone need only `prompt`, but traces also need `session_inputs`, because the agent evaluation page says "Session inputs are required for traces." ([evaluation-agents-client.md](./evaluation-agents-client.md)). The column is the common minimum; some metrics need more, such as `context` for `GROUNDING`, `reference` for `bleu` / `rouge_1`, and `developer_instruction` / `tool_declarations` for `TOOL_USE_QUALITY` (**Input** rows in [rubric-metric-details.md](./rubric-metric-details.md)).
+- Added to the source's table: responses alone need only `prompt`, but traces also need `session_inputs`, because the agent evaluation page says "Session inputs are required for traces." (evaluation-agents-client.md, linked in Related). The column is the common minimum; some metrics need more, such as `context` for `GROUNDING`, `reference` for `bleu` / `rouge_1`, and `developer_instruction` / `tool_declarations` for `TOOL_USE_QUALITY` (**Input** rows in [rubric-metric-details.md](./rubric-metric-details.md)).
 
 ## Related
 
