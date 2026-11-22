@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/run
 
 # Agent identity on Agent Runtime
 
-Agent identity on Agent Runtime gives each deployed agent a secure, per-agent identity tied to the agent's lifecycle, enabling least-privilege access management through IAM allow and deny policies. Agent identity credentials are secured by default through a Google-managed Context-Aware Access (CAA) policy that enforces mTLS binding, so certificate-bound tokens can only be used from their intended runtime (for example a Cloud Run container), which makes stolen credentials un-replayable.
+Agent identity on Agent Runtime gives each deployed agent a secure, per-agent identity tied to the agent's lifecycle, enabling least-privilege access management through IAM allow and deny policies. Agent identity credentials are secured by default through a Google-managed Context-Aware Access (CAA) policy that enforces mTLS binding, so certificate-bound tokens can only be used from their intended runtime (for example a Cloud Run container), which makes stolen credentials un-replayable (not in the official docs: binding prevents reuse of a leaked token from an environment that does not hold the matching certificate and private key; it does not protect against an attacker who also has the private key).
 
 ## Signature / Usage
 
