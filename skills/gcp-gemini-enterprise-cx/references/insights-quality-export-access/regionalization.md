@@ -35,12 +35,21 @@ Response:
 
 With the Python client, both the host and the resource location must be updated to point to the regional instance.
 
-```text
+Adapted (not in the official docs): the source's fragment gets its imports, a `project_id` placeholder and the `client.list_conversations(request=request)` call that sends the request, and is tagged `python`.
+
+```python
+from google.api_core.client_options import ClientOptions
+from google.cloud import contact_center_insights_v1
+
+project_id = "PROJECT_ID"
+
 options = ClientOptions(api_endpoint="us-east1-contactcenterinsights.googleapis.com" )
 request = contact_center_insights_v1.ListConversationsRequest(
     parent=f"projects/{project_id}/locations/us-east1",
 )
 client = contact_center_insights_v1.ContactCenterInsightsClient(client_options=options)
+for conversation in client.list_conversations(request=request):
+    print(conversation.name)
 ```
 
 ## Options / Props
@@ -76,7 +85,7 @@ client = contact_center_insights_v1.ContactCenterInsightsClient(client_options=o
 - You need to change both the host and the resource location, for example host `us-east1-contactcenterinsights.googleapis.com` with a resource location of `us-east1`.
 - The source table lists the `eu` endpoint twice, in the rows "Multi Region" and "EU (multi-region)", with the same host `eu-contactcenterinsights.googleapis.com` and resource location `eu`; the table above keeps only the "EU (multi-region)" row.
 - CMEK is available in all locations except `global`. A BigQuery dataset in the `EU` multi-region can only receive exports from `europe-*` locations (see the export page).
-- The Python snippet is a fragment and is tagged `text`: it assumes `ClientOptions`, `contact_center_insights_v1` and `project_id` are already defined. The source also shows PowerShell and says to see the Cloud Logging documentation on regionalized logs to control the region where your logs are stored.
+- Adapted from the official docs: the source's Python snippet is a fragment that assumes `ClientOptions`, `contact_center_insights_v1` and `project_id` are defined and never sends `request`; the page adds the imports, `project_id` and `ContactCenterInsightsClient.list_conversations(request=...)`, which returns a pager that "will yield results and resolve additional pages automatically" (`google-cloud-contact-center-insights` 1.29.0). The source also shows PowerShell and says to see the Cloud Logging documentation on regionalized logs to control the region where your logs are stored.
 
 ## Related
 
