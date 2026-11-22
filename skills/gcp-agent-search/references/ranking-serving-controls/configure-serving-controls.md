@@ -102,7 +102,7 @@ curl -q --fail-with-body -X PATCH \
 
 ### Other action bodies
 
-The create request is the same as the boost request above (same URL, `displayName`, `solutionType`, `useCases`, `conditions`); only the action object changes. With the `jq` form of the boost request, write the free-text values as `jq` variables in the same way (for example `"filter": $filter`, read by `IFS= read -r FILTER`, added to the `printf` list and named in `[inputs] as [...]`). Filter action:
+The create request is the same as the boost request above (same URL, `displayName`, `solutionType`, `useCases`, `conditions`); only the action object changes, except that for a basic website search promote control `conditions` follows the rules in [Condition fields](#condition-fields) (with `queryTerms`, `fullMatch` must be `true`; with `queryRegex`, leave out `queryTerms`). With the `jq` form of the boost request, write the free-text values as `jq` variables in the same way (for example `"filter": $filter`, read by `IFS= read -r FILTER`, added to the `printf` list and named in `[inputs] as [...]`). Filter action:
 
 Adapted (not in the official docs): `dataStore` is added with the same `DATA_STORE_RESOURCE_PATH` placeholder as the boost action, because the `discoveryengine` Discovery document marks `FilterAction.dataStore` as required; the official snippet sends only `filter`.
 
