@@ -12,6 +12,8 @@ VPC Service Controls helps mitigate the risk of data exfiltration from a CCAI Pl
 
 These steps restrict only the CCAI Platform API. The source states their effect as control over who can create or edit instances; it does not say that they also restrict Cloud Storage, Dialogflow CX or the other services the instance uses. To keep those services' data in the perimeter, also select them in **Restricted Services** (for example Cloud Storage and Dialogflow CX), and allow the access the agent adapter then needs (see Notes).
 
+Not in the official docs: on a project in use, create the administrators' access level first and add the ingress rule in the same perimeter-creation flow before you click **Create**; the VPC Service Controls "Create a service perimeter" page says "If you want to configure external access to your protected services when you create your perimeter, create one or more access levels before you create the perimeter", and its console steps add ingress rules before the final step ("To allow access to resources within a perimeter from API clients outside the perimeter, do the following: In the **Ingress rules** pane, click **Add an ingress rule**."). The gcloud path below does the same with `--ingress-policies`.
+
 Follow Create a service perimeter in the VPC Service Controls documentation with these requirements:
 
 - In **Resources to protect**, select the project that contains the CCAI Platform instance.
@@ -97,6 +99,7 @@ With Private Service Connect you can set up private ingress into your instance, 
 - Adapted from the official docs: the perimeter-create example's `--resources=projects/12345` (from the GA `gcloud access-context-manager perimeters create` help example) is replaced with `projects/PROJECT_NUMBER`, the same placeholder as in the ingress rule, for the project that contains the CCAI Platform instance.
 - Adapted from the official docs: the access policy ID `9876543` of the help and source examples (in `perimeters create`, `describe`, `update` and in the ingress rule's `accessPolicies/.../accessLevels/...`) is replaced with the placeholder `ACCESS_POLICY_ID` everywhere on the page.
 - Adapted from the official docs: the gcloud steps write `ingress.yaml` before creating the perimeter and pass it with `--ingress-policies=ingress.yaml` to `perimeters create`, so a new perimeter is not enforced without its ingress rules; the `describe` / `update --set-ingress-policies` steps are kept for changing the rules of an existing perimeter later.
+- Source: https://docs.cloud.google.com/vpc-service-controls/docs/create-service-perimeters (access levels before the perimeter, console ingress rules step; retrieved 2026-11-22 JST; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/overview (perimeter and access level behavior; retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vpc-service-controls/docs/private-connectivity (Private Google Access as private connectivity; retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
