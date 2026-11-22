@@ -122,7 +122,7 @@ config = {
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `media_resolution` | — | — | "Lower resolution reduces token usage and latency, while higher resolution improves detail recognition. Supported values include `low`, `medium`, and `high`." |
+| `media_resolution` | — | — | "Lower resolution reduces token usage and latency, while higher resolution improves detail recognition. Supported values include `low`, `medium`, and `high`." In google-genai 3.6.1 set `MEDIA_RESOLUTION_LOW`, `MEDIA_RESOLUTION_MEDIUM` or `MEDIA_RESOLUTION_HIGH` (Notes). |
 
 ## Notes
 
@@ -130,7 +130,7 @@ config = {
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table keeps the source's short values.
+- Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table quotes the source's short values and adds the SDK member names.
 - Adapted from the official docs: the capture example calls `cap.release()` after the loop, so an exception or cancellation in `send_realtime_input` or `asyncio.sleep` leaves the webcam open; the loop is wrapped in `try` / `finally`. The source also discards the success flag of `cv2.imencode` (`_, buffer = ...`); the example raises `RuntimeError` when it is false.
 
 ## Related

@@ -305,16 +305,23 @@ gcloud api-gateway gateways create custom-search-gateway \
 
 Enable the API's managed service and create a key restricted to it, in the project where you create the key:
 
-Adapted (not in the official docs): these commands follow the API Gateway API key steps; this page gives them only as Console steps (Notes).
+Adapted (not in the official docs): these commands follow the API Gateway API key steps; this page gives them only as Console steps. The key is created with `--key-id` and `--no-user-output-enabled`, so its `keyString` is not printed, and `get-key-string` reads it into the exported `EXTERNAL_API_KEY` used above, with gcloud file logging off (Notes).
 
 ```bash
+set +x
 MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
   --project=YOUR_PROJECT_ID --format='value(managedService)') &&
 gcloud services enable "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&
-gcloud services api-keys create \
+CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true gcloud services api-keys create \
+  --key-id=custom-search-gemini-key \
   --display-name="Gemini grounding search" \
   --api-target=service="$MANAGED_SERVICE" \
-  --project=YOUR_PROJECT_ID
+  --project=YOUR_PROJECT_ID --no-user-output-enabled &&
+EXTERNAL_API_KEY=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true \
+  gcloud services api-keys get-key-string custom-search-gemini-key \
+  --project=YOUR_PROJECT_ID --format='value(keyString)') &&
+[ -n "$EXTERNAL_API_KEY" ] && export EXTERNAL_API_KEY ||
+echo "API key setup failed" >&2
 ```
 
 The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`; the full endpoint is `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev/v0/search`, and a call with the key is `.../v0/search?key=YOUR_GENERATED_API_KEY`.
@@ -337,6 +344,7 @@ The gateway hostname has the form `https://custom-search-gateway-UNIQUE_ID.nw.ga
 - Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
 - Corrected from the official docs: the source labels the dependency file `requirements.py` but the deployment step refers to `requirements.txt`; the contents are pip requirements.
 - Adapted from the official docs: the source deploys the function as `custom_search_wrapper`; it is named `custom-search-wrapper` here, with `--entry-point custom_search_wrapper` naming the Python function. `--gen2` / `--runtime` are current (not deprecated) flags in gcloud 593.0.0. The deploy and invoker commands get `--project=YOUR_PROJECT_ID`, which the source sets only on the API Gateway commands.
+- Adapted from the official docs: in gcloud 593.0.0 `services api-keys create` prints the finished operation, including the response's `keyString`, to stderr ("Operation [...] complete. Result: ...") and returns it for display on stdout, and gcloud also writes console output to its log files; `--format` does not affect the stderr line. The example sets `--key-id` (`[a-z]([a-z0-9-]{0,61}[a-z0-9])?`, unique in the project) so the key name is known, uses `--no-user-output-enabled` (errors still print), reads the key with `get-key-string --format='value(keyString)'` into `EXTERNAL_API_KEY`, and sets `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true` (`core/disable_file_logging`: "If True, gcloud will not store logs to a file") on both commands.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses.
 - Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured.").
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (the commands above do this with gcloud: the API Gateway API key page says to run `gcloud services enable MANAGED_SERVICE_NAME`, the name being "listed with the `gcloud api-gateway apis describe` command", and `--api-target=service=SERVICE` restricts the key) (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
