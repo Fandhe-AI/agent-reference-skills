@@ -38,15 +38,17 @@ Calibrate with example conversations (conversations, associated questions and ex
 3. Click **Begin calibration**; it can take from four to eight hours (longer for scorecards with more questions or example conversations).
 4. After calibration, click **Launch new version**.
 
-Example CSV rows (snippet borrowed from the best-practices page). Not in the official docs: the rows only illustrate the value formats of each answer type; in a real file each `ConversationId` / `QaScorecardId` / `QaQuestionId` combination appears once, with the answer type that question uses, because uploading the same IDs again updates the existing label (see Edit example conversations and recalibrate below).
+Example CSV rows (snippet borrowed from the best-practices page):
+
+Adapted (not in the official docs): distinct question IDs, so no row overwrites another; each ID must be a question of the matching answer type.
 
 ```text
 ConversationId,QaScorecardId,QaQuestionId,QaAnswerValue
 convo_id,scorecard_test_id,question_id_q3,"NO"
 convo_id,scorecard_test_id,question_id_q6,"YES"
-convo_id,scorecard_test_id,question_id_q6,true
-convo_id,scorecard_test_id,question_id_q6,false
-convo_id,scorecard_test_id,question_id_q6,40.5
+convo_id,scorecard_test_id,question_id_q7,true
+convo_id,scorecard_test_id,question_id_q8,false
+convo_id,scorecard_test_id,question_id_q9,40.5
 ```
 
 ### Edit example conversations and recalibrate
@@ -56,7 +58,7 @@ convo_id,scorecard_test_id,question_id_q6,40.5
 
 ## Notes
 
-- Not in the official docs: the source's example CSV rows put answers of several types on the same conversation, scorecard and question combination (`convo_id`, `scorecard_test_id`, `question_id_q6`), so they cannot be used as a calibration file as is; use a separate question ID for each answer type, and put different answers to the same question under different conversation IDs.
+- Adapted from the official docs: the CSV examples use one question ID per row; the source reuses `question_id_q6` for several rows, which would update the same label.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-setup-guide (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (the source page has no code).
 - The source describes Console steps only; REST references: https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations.conversations.feedbackLabels and https://docs.cloud.google.com/gemini-enterprise-cx/insights/reference/rest/v1/projects.locations/bulkUploadFeedbackLabels
