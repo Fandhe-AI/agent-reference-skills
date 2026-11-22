@@ -48,11 +48,13 @@ google.groups=assertion.attributes['groups']
 
 After enabling Data Access audit logs (**Admin Read** for the Security Token Service API) and detailed audit logging on the workforce pool provider (`--detailed-audit-logging` of `gcloud iam workforce-pools providers update-oidc` or `update-saml`; the source's console steps select the pool on the **Workforce Identity Pools** page and turn on the **Enable detailed audit logging** toggle), sign in and find the `google.identity.sts.SecurityTokenService.WebSignIn` entry. Its `metadata.mapped_attributes` should match your mapping. These are two separate settings: the first turns on the Data Access audit logs of the Security Token Service API, where the entries are logged, and the second, on the provider, adds debug information to them (the `iam` `v1` Discovery document, `WorkforcePoolProvider.detailedAuditLogging`: "If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs."). The source also says "The Workforce Identity Federation extended groups feature for Microsoft Entra ID doesn't produce detailed audit logging information."
 
+Adapted (not in the official docs): commas are added after the `attributes.as_user_identifier_1` and `google.subject` members, which the source writes without them, so that the members are separated as in JSON.
+
 ```text
     "metadata": {
       "mapped_attributes": {
-        "attributes.as_user_identifier_1": "alex@admin.altostrat.com"
-        "google.subject": "alex@altostrat.com"
+        "attributes.as_user_identifier_1": "alex@admin.altostrat.com",
+        "google.subject": "alex@altostrat.com",
         "google.groups": "[123abc-456d, efg-h789-ijk]"
       }
     },
@@ -109,6 +111,7 @@ After enabling Data Access audit logs (**Admin Read** for the Security Token Ser
 - Corrected from the official docs: for the Okta SAML mapping the source says "This example uses the subject assertion of the JWT to uniquely identify" users; the mapping reads `assertion.subject` from a SAML assertion, so the page says "the subject of the SAML assertion".
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/data-source-access-control (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source says "Enable detailed logging in your workforce pool.", while in the gcloud CLI 593.0.0 help detailed audit logging is a provider setting: `--detailed-audit-logging` of `gcloud iam workforce-pools providers create-oidc`, `update-oidc`, `create-saml` and `update-saml` "Enables detailed audit logging for this provider, which populates additional debug information in STS Cloud Audit Logs. Specify --no-detailed-audit-logging to disable it."; `gcloud iam workforce-pools create` and `update` have no such flag (`gcloud iam workforce-pools update POOL_ID --location=global --detailed-audit-logging` fails to parse with that gcloud CLI), and the `iam` `v1` Discovery document defines the field on `WorkforcePoolProvider`, not on `WorkforcePool`. The body keeps the source's console steps, which start from the pool.
+- Adapted from the official docs: the source's `mapped_attributes` log example has no comma between its members (`"attributes.as_user_identifier_1": "alex@admin.altostrat.com"`, `"google.subject": "alex@altostrat.com"`, `"google.groups": ...`); the example adds the two missing commas.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/iam-policy-for-apps (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://iam.googleapis.com/$discovery/rest?version=v1 (revision 20261023; retrieved 2026-11-14)
