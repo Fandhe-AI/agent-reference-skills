@@ -164,7 +164,6 @@ Successful row (`response` column):
 - The job and the table must be in the same region. Custom service account, live progress, CMEK and VPC Service Controls reports are not supported.
 - For succeeded rows the model response is in the `response` column; otherwise error details are in the `status` column. Example failed request `{"contents":[{"parts":[{"text":"Explain how AI works in a few words."}],"role":"tester"}]}` (Adapted: `parts` is an array, so only `role` is invalid) returned `Bad Request` with "Please use a valid role: user, model.".
 - Resume: if a job fails, is cancelled or expires, create a new job supplying the previous Cloud Storage output file or BigQuery output table as input; only incomplete or failed requests are processed and results are merged. The system doesn't validate whether the output file was modified before resuming.
-- The source's command text mentions `gcloud iam service-accounts add-iam-policy-binding` but the example uses `gcloud projects add-iam-policy-binding` (kept verbatim).
 - The Python sample is the source block through the polling loop; the `# Example response:` comment lines inside it (with the source's own `...`) are part of the source code.
 - The source also shows Console steps, PowerShell, a REST response sample, and a Python `client.batches.get` sample (omitted: its indentation is inconsistent in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
