@@ -124,7 +124,7 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 The command builds this body with `jq` and pipes it to `curl`; `EXTERNAL_API_KEY` must be exported in your shell:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the prompt from a here-document, the key from `env.EXTERNAL_API_KEY`, not an argument) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The body is built with `jq -n` (the prompt from a here-document, the key from `env.EXTERNAL_API_KEY`, not an argument; the subshell then unsets `EXTERNAL_API_KEY`, so `gcloud` and `curl` do not inherit it) and sent on standard input with `--data-binary @-`, and a `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -144,6 +144,7 @@ BODY=$(jq -n --arg prompt "$PROMPT" --arg endpoint "EXTERNAL_API_ENDPOINT" '{
   contents: [{role: "user", parts: [{text: $prompt}]}],
   tools: [{retrieval: {externalApi: {api_spec: "SIMPLE_SEARCH", endpoint: $endpoint,
     apiAuth: {apiKeyConfig: {apiKeyString: (env.EXTERNAL_API_KEY // error("EXTERNAL_API_KEY is not exported"))}}}}}]}') || exit 1
+unset EXTERNAL_API_KEY
 TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \

@@ -75,11 +75,14 @@ PREDICT_URI=$(gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
 
 Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then send to the `predictHttpUri` that the command above prints ("use the inference URL obtained from model deployment"):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json`; the URI is the whole `PREDICT_URI` (on the VM, set it to the value printed above; Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json`; the URI is the whole `PREDICT_URI` (on the VM, set it to the value printed above; if it is empty the command prints a message and returns non-zero; Notes).
 
 ```bash
-[ -n "$PREDICT_URI" ] &&
-curl --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE "$PREDICT_URI"
+if [ -n "$PREDICT_URI" ]; then
+  curl --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE "$PREDICT_URI"
+else
+  echo "Set PREDICT_URI to the URI printed by the describe step" >&2; false
+fi
 ```
 
 ### Shared VPC example
