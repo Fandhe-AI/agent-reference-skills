@@ -22,6 +22,8 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's.
+
 ```python
 from google import genai
 from google.genai.types import EmbedContentConfig
@@ -31,8 +33,6 @@ response = client.models.embed_content(
     model="gemini-embedding-001",
     contents=[
         "How do I get a driver's license/learner's permit?",
-        "How long is my driver's license valid for?",
-        "Driver's knowledge test study guide",
     ],
     config=EmbedContentConfig(
         task_type="RETRIEVAL_DOCUMENT",  # Optional
@@ -53,6 +53,8 @@ print(response)
 npm install @google/genai
 ```
 
+Adapted (not in the official docs): the source sends three texts in one request; this example sends one, because the source says "For `gemini-embedding-001`, each request can only include a single input text" (Notes). The example response comments are the source's.
+
 ```javascript
 const {GoogleGenAI} = require('@google/genai');
 
@@ -68,8 +70,6 @@ async function generateEmbeddingsForRetrieval(
 
   const prompt = [
     "How do I get a driver's license/learner's permit?",
-    "How long is my driver's license valid for?",
-    "Driver's knowledge test study guide",
   ];
 
   const response = await client.models.embedContent({
@@ -158,10 +158,10 @@ Response (`values` truncated to save space):
 
 ## Notes
 
-- API limits (from the source): "For each request, you're limited to 250 input texts. The API has a maximum input token limit of 20,000. Inputs exceeding this limit result in a 400 error. Each individual input text is further limited to 2048 tokens; any excess is silently truncated. You can also disable silent truncation by setting `autoTruncate` to `false`."
+- API limits (from the source; the source does not say which models or API the 250-text limit applies to, and for `gemini-embedding-001` the source's REST replacement list allows only one input text per request (see the contradiction item below), so the 250-text limit does not hold for that model; not in the official docs): "For each request, you're limited to 250 input texts. The API has a maximum input token limit of 20,000. Inputs exceeding this limit result in a 400 error. Each individual input text is further limited to 2048 tokens; any excess is silently truncated. You can also disable silent truncation by setting `autoTruncate` to `false`."
 - Embedding dimension: all models produce a full-length vector by default (3072 dimensions for `gemini-embedding-001`, 768 for the other models); `output_dimensionality` controls the size of the output vector, and a smaller value "can save storage space and increase computational efficiency for downstream applications, while sacrificing little in terms of quality."
 - `AUTO_TRUNCATE`: "If set to `false`, text that exceeds the token limit causes the request to fail. The default value is `true`." For `task_type` and `title`, see [task-types.md](./task-types.md).
-- Contradiction in the source, kept as written: the REST replacement list says "five texts of up to 2,048 tokens per text for all models except `textembedding-gecko@001`" (3072 tokens for `textembedding-gecko@001`) and "For `gemini-embedding-001`, each request can only include a single input text", while the API limits above say 250 input texts per request and the Python / Node.js samples send three texts to `gemini-embedding-001`. See https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#text-embedding-limits.
+- Contradiction in the source, kept as written: the REST replacement list says "five texts of up to 2,048 tokens per text for all models except `textembedding-gecko@001`" (3072 tokens for `textembedding-gecko@001`) and "For `gemini-embedding-001`, each request can only include a single input text", while the API limits above say 250 input texts per request and the source's Python / Node.js samples send three texts to `gemini-embedding-001`; the samples here send one text (Adapted). See https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#text-embedding-limits.
 - The source's SDK examples use the Google Gen AI SDK against Agent Platform (Application Default Credentials, `GOOGLE_GENAI_USE_ENTERPRISE`); Gemini Developer API keys (aistudio.google.com) are covered by the `google-gemini-api` skill.
 - Vertex AI is now called Gemini Enterprise Agent Platform; the REST host stays `aiplatform.googleapis.com`.
 - Omitted: the source also shows Go, Java, PowerShell, an "Example curl command" (omitted because its JSON body ends with a trailing comma, which is invalid JSON), and a Colab notebook link.

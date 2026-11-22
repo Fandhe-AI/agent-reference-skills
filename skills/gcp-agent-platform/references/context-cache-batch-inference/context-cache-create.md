@@ -65,6 +65,8 @@ print(content_cache.usage_metadata)
 
 Request URL and body (`POST` to the publisher model's `cachedContents` collection):
 
+Host and path (not in the official docs): `LOCATION` appears both as the host's region prefix (`LOCATION-aiplatform.googleapis.com`) and in the path (`locations/LOCATION`). For `global`, drop the host prefix and keep `locations/global` in the path; the locations page says "When using the global endpoint, use `https://aiplatform.googleapis.com/v1/projects/${GOOGLE_CLOUD_PROJECT}/locations/global/publishers/google/models/${MODEL_ID}:generateContent` instead of a service endpoint prepended with `https://${GOOGLE_CLOUD_LOCATION}-aiplatform.googleapis.com`." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations). This applies to both `cachedContents` URLs on this page.
+
 ```text
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/cachedContents
 ```

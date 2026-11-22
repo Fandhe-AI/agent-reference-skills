@@ -43,6 +43,7 @@ Request body shape for a BigQuery-based batch job (see the BigQuery page for the
 - Batch inference isn't a Covered Service and is excluded from the SLO of any SLA.
 - Best practices: combine small jobs into one large job (one job with 200,000 requests beats 1,000 jobs with 200 each; avoid jobs under 1,000 requests); plan for queue turnaround; monitor job status; use batch for tasks that don't need an immediate response.
 - Typical uses: content generation, data annotation and classification, offline analysis, embedding generation.
+- Cloud Storage input: this category has no page for it. The official guide is Create a batch job with Cloud Storage (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-cloud-storage): "Batch inference for Gemini models accepts one JSON Lines (JSONL) file stored in Cloud Storage as input data. Each line in the batch input data is a request to the model." The BigQuery flow is in new-job-from-bigquery.md.
 - The source page has no code block; the snippet is the BigQuery batch job request body from the BigQuery page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference/new-job-from-bigquery (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/batch-inference (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

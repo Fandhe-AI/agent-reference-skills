@@ -65,7 +65,7 @@ skills/gcp-agent-platform/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | function calling・thinking | function-calling-thinking | [references/function-calling-thinking/README.md](references/function-calling-thinking/README.md) |
-| context caching の作成と利用・batch inference（BigQuery / Cloud Storage） | context-cache-batch-inference | [references/context-cache-batch-inference/README.md](references/context-cache-batch-inference/README.md) |
+| context caching の作成と利用・batch inference（BigQuery。Cloud Storage の JSONL 入力は batch-inference.md の Notes にある公式ガイドの URL） | context-cache-batch-inference | [references/context-cache-batch-inference/README.md](references/context-cache-batch-inference/README.md) |
 | テキスト embeddings・task type・batch embeddings | embeddings | [references/embeddings/README.md](references/embeddings/README.md) |
 | Gen AI evaluation service（データセット・ルーブリック・agent 評価・online 評価・結果の表示） | evaluation | [references/evaluation/README.md](references/evaluation/README.md) |
 | Provisioned Throughput の購入と利用・pay-as-you-go（standard / priority）・429 エラーとリトライ | consumption-provisioned-throughput | [references/consumption-provisioned-throughput/README.md](references/consumption-provisioned-throughput/README.md) |

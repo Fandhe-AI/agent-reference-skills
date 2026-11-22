@@ -45,7 +45,7 @@ print(response.text)
 
 ### Use only Provisioned Throughput (REST)
 
-Adapted (not in the official docs): the trailing `# Options: dedicated, shared` comment after the `\` continuation broke the command, and `$URL` is quoted. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the trailing `# Options: dedicated, shared` comment after the `\` continuation broke the command, and the undefined `$URL` is replaced by the URL of the API-key example on this page (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`), so the token goes only to that Google Cloud API host; replace `PROJECT_ID`, `LOCATION` and `MODEL_ID`. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -53,7 +53,7 @@ curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   -H "X-Vertex-AI-LLM-Request-Type: dedicated" \
-  "$URL" \
+  "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent" \
   -d '{"contents": [{"role": "user", "parts": [{"text": "Hello."}]}]}' )
 ```
 
@@ -61,13 +61,15 @@ curl -q --fail-with-body -X POST \
 
 Include the project ID, model, location and API key in the request.
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success.
+Adapted (not in the official docs): the API key is sent in the `x-goog-api-key` header instead of the `key` query parameter, so it is not in the URL or in curl's arguments. It is read with `read -rs` (not echoed) into `API_KEY` inside a subshell that starts with `set +x` and `set +a`, and passed with `-H @<(printf ...)`; `-q` comes first so that curl does not read `.curlrc`. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero (Notes).
 
 ```bash
-curl --fail-with-body \
+( set +x; set +a; unset API_KEY; printf 'API key: ' >&2; IFS= read -rs API_KEY; echo >&2; [ -n "$API_KEY" ] &&
+curl -q --fail-with-body \
 -X POST \
+-H @<(printf 'x-goog-api-key: %s\n' "$API_KEY") \
 -H "Content-Type: application/json" \
-"https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent?key=YOUR_API_KEY" \
+"https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent" \
 -d $'{
   "contents": [
     {
@@ -79,7 +81,7 @@ curl --fail-with-body \
       ]
     }
   ]
-}'
+}' )
 ```
 
 ## Options / Props
@@ -145,11 +147,11 @@ curl --fail-with-body \
 - Preview (Pre-GA Offerings Terms): Provisioned Throughput traffic monitoring is a public Preview feature. Anthropic models have a Provisioned Throughput filter only for `tokens` and `token_count`. Monitoring isn't available on Veo models.
 - Dashboards (Provisioned Throughput page, **Utilization summary** tab) show total GSUs, peak GSU throughput, average GSU utilization and the number of times the limit was reached. They report after quota reconciliation, aggregated at 1-minute or longer alignment periods and on a different clock, so spillover can appear while average utilization looks low; spillover confirms quota was fully used when those requests were made. To troubleshoot unexpected spillover or `429`s: set the time range to 12 hours or less, and chart total token throughput for the model and region without filters to see dedicated, spillover and shared together.
 - Detailed metrics compute dashboards from per-request inference logs (second-level resolution; adds throughput, cache hit rate and cached token use charts). Turning them on turns on inference request metadata logging for the whole project: every Gemini and Claude model, on Provisioned Throughput and every pay-as-you-go option the logs support.
-- The API-key request is verbatim; the key is passed in the URL query string. API keys must be bound to a service account (see the Google Cloud API key page). Keep keys out of code and logs.
+- Corrected from the official docs: the source's API-key request passes the key in the URL (`...:generateContent?key=YOUR_API_KEY`), which puts it in curl's arguments and in the request URL. Google Cloud's API key page says "To include an API key with a REST API call, use the `x-goog-api-key` HTTP header" and that the `key` query parameter "includes your API key in the URL, exposing your key to theft through URL scans" (https://docs.cloud.google.com/docs/authentication/api-keys-use); the system parameters page maps the `key` parameter to the HTTP header `X-Goog-Api-Key` (https://docs.cloud.google.com/apis/docs/system-parameters). The example reads the key with `read -rs` and sends that header through a header file (`-H @file`, curl 7.55.0 or later; `--fail-with-body` needs 7.76.0), so it needs Bash or Zsh. API keys must be bound to a service account (see the Google Cloud API key page). Keep keys out of code and logs.
 - Email notifications need the Essential Contacts API enabled (`serviceusage.services.enable`, for example through `roles/serviceusage.serviceUsageAdmin`); then Notifications, Essential contacts, Add contact, select Product updates.
 - The source also shows the Go, Node.js and Java samples, Console steps and figures. The Python sample is cut after `print(response.text)` (trailing example-response comments omitted).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/provisioned-throughput/use-provisioned-throughput (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the original REST sample was `-H "X-Vertex-AI-LLM-Request-Type: dedicated" \ # Options: dedicated, shared` followed by `$URL \`; a comment after a line continuation breaks the shell command, and `$URL` is not defined in the source (set it to the `generateContent` URL of the model in your provisioned region).
+- Adapted from the official docs: the original REST sample was `-H "X-Vertex-AI-LLM-Request-Type: dedicated" \ # Options: dedicated, shared` followed by `$URL \`; a comment after a line continuation breaks the shell command, and `$URL` is not defined in the source, so the example uses the `generateContent` URL of the source's API-key example on the same page instead (`https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent`).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.

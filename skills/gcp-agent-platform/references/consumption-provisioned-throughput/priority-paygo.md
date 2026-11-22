@@ -38,7 +38,7 @@ client = genai.Client(
 
 REST (`PROJECT_ID`, `MODEL_ID` from the supported list, `PROMPT_TEXT`):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -48,10 +48,10 @@ curl -q --fail-with-body -X POST \
   -H "X-Vertex-AI-LLM-Shared-Request-Type: priority" \
   "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent" -d \
   $'{
-      "contents": {
-        "role": "model",
-        "parts": { "text": "PROMPT_TEXT" }
-    }
+      "contents": [{
+        "role": "user",
+        "parts": [{ "text": "PROMPT_TEXT" }]
+    }]
   }' )
 ```
 
@@ -74,7 +74,7 @@ client = genai.Client(
 )
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): `contents` and `parts` are arrays and the role is `user`, as the `aiplatform.v1` request schema requires (Notes). Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -85,10 +85,10 @@ curl -q --fail-with-body -X POST \
   -H "X-Vertex-AI-LLM-Shared-Request-Type: priority" \
   "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent" -d \
   $'{
-      "contents": {
-        "role": "model",
-        "parts": { "text": "PROMPT_TEXT" }
-    }
+      "contents": [{
+        "role": "user",
+        "parts": [{ "text": "PROMPT_TEXT" }]
+    }]
   }' )
 ```
 
@@ -168,8 +168,7 @@ curl -q --fail-with-body -X POST \
 - Supported locations: in general, Priority PayGo is supported on the `global`, `us`, and `eu` endpoints; however, some models (such as Gemini 2.5 models) may not support all three endpoints. Check the individual model pages linked from Google models.
 - Limits are available to the organization immediately, with no ramp-up period. The limit for a family applies independently to each model in that family (as for Standard PayGo).
 - Traffic above the limit isn't automatically downgraded: when capacity is available it is served at priority and billed at Priority PayGo rates. Requests are downgraded to Standard PayGo (billed at Standard rates, traffic type `ON_DEMAND`) only when there isn't spare capacity. Smooth traffic across each minute to reduce downgrades; contact your sales team for a higher limit.
-- The request bodies are verbatim from the source, including `"role": "model"` in `contents`; the source does not explain it.
-- The official examples pass a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays. The examples are kept as written.
+- Corrected from the official docs: the source's request bodies send `contents` and `parts` as single objects and the prompt with `"role": "model"` (`"contents": { "role": "model", "parts": { "text": "PROMPT_TEXT" } }`). In the Discovery document (`aiplatform.v1`), `GenerateContentRequest.contents` is an array of `Content` and `Content.parts` is an array of `Part` ("A list of Part objects that make up a single message."), and `Content.role` "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The examples use arrays and `"role": "user"` for the prompt.
 - Prices are not copied; see the Agent Platform pricing page. The source also shows a Python response repr, left out here.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/priority-paygo (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.

@@ -46,6 +46,8 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+Adapted (not in the official docs): `model="gemini-3.5-flash"` is written `model="gemini-2.5-flash"`, a Gemini 2.5 model from the `thinking_budget` table and the model of the source's Node.js `thinkingBudget` sample (Notes).
+
 ```python
 from google import genai
 from google.genai.types import GenerateContentConfig, ThinkingConfig
@@ -53,7 +55,7 @@ from google.genai.types import GenerateContentConfig, ThinkingConfig
 client = genai.Client()
 
 response = client.models.generate_content(
-    model="gemini-3.5-flash",
+    model="gemini-2.5-flash",
     contents="solve x^2 + 4x + 4 = 0",
     config=GenerateContentConfig(
         thinking_config=ThinkingConfig(
@@ -154,7 +156,7 @@ Thought signatures are encrypted representations of the model's internal reasoni
 - Turning thinking off: set `thinking_budget` to `0` for Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (generated text might still show reasoning-style output). You can't turn off thinking for Gemini 2.5 Pro.
 - Billing: you are billed for tokens generated during thinking; for models where thinking is on by default (such as Gemini 3 Pro and Gemini 2.5 Pro) those tokens are included in billable usage. See the Agent Platform generative AI pricing page for rates.
 - The `thinking_level` Python example keeps the source placeholder `THINKING_LEVEL_VALUE` (not a real enum member); substitute a documented value.
-- The `thinking_budget` Python example in the source uses model `gemini-3.5-flash`, although `thinking_budget` is documented as deprecated for Gemini 3 and later; the code is kept verbatim and the model ID is not changed.
+- Corrected from the official docs: the source's `thinking_budget` Python example uses model `gemini-3.5-flash`, although the source says "The `thinking_budget` parameter is deprecated for Gemini 3 and later models"; the example uses `gemini-2.5-flash`, the model in the source's Node.js `thinkingBudget: 1024` sample (`model: 'gemini-2.5-flash'`) and a Gemini 2.5 Flash entry of the Supported `thinking_budget` values table.
 - Agent Studio (console): thinking level, thinking budget (Manual slider) and the Thoughts panel are available there; thought summaries are enabled by default.
 - The Gen AI SDK examples use the Agent Platform endpoint with ADC (`GOOGLE_GENAI_USE_ENTERPRISE=True`); the Gemini Developer API with API keys is covered by the `google-gemini-api` skill.
 - The source also shows Console steps, Node.js, Go and Java examples; these were left out. The thought-summary example is one contiguous source block, cut after the `print(part.text)` loop; its `# Example Response:` comment lines (including the source's own `#     ...` line) are part of the source code. Example response comments of the other examples were left out.
