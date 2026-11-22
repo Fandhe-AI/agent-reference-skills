@@ -34,13 +34,13 @@ Repeat the grant for `roles/cloudasset.viewer`.
 
 This enables only `geminicloudassist.googleapis.com`; also enable `cloudasset`, `designcenter`, `appoptimize` and `apphub` (`.googleapis.com`), as the gcloud step above does (not in the official docs for the REST steps).
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The URL uses `PROJECT_NUMBER`, which `gcloud projects describe PROJECT_ID --format='value(projectNumber)'` prints (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-  "https://serviceusage.googleapis.com/v1/projects/PROJECT_ID/services/geminicloudassist.googleapis.com:enable" )
+  "https://serviceusage.googleapis.com/v1/projects/PROJECT_NUMBER/services/geminicloudassist.googleapis.com:enable" )
 ```
 
 Request body for `getIamPolicy`:
@@ -106,7 +106,7 @@ curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
 - Optional: configure project settings at https://docs.cloud.google.com/gemini/docs/admin-settings
 - The source first shows `gcloud services enable geminicloudassist.googleapis.com` without `--project` (the current gcloud configuration's project), then the form with `--project PROJECT_ID` "in a different Google Cloud project"; only the `--project` form is kept.
 - Source: https://docs.cloud.google.com/cloud-assist/set-up-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. The `services.enable` URL had `PROJECT_ID`; the Service Usage v1 Discovery describes `name` with "An example name would be: `projects/123/services/serviceusage.googleapis.com` where `123` is the project number.", so the example uses `PROJECT_NUMBER`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
