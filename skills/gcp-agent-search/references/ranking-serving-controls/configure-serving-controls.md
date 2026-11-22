@@ -208,7 +208,7 @@ curl -q --fail-with-body -X PATCH \
 | Filter | `filterControlIds` | `filterControlIds` |
 | Synonyms | `synonymsControlIds` | `synonymsControlIds` |
 | Redirect | `redirectControlIds` | `redirectControlIds` |
-| Promote | `promoteControlIds` | `promoteControlIds` |
+| Promote | `promoteControlIds` (not for basic website search; see [Turn a basic website search promote control on or off](#turn-a-basic-website-search-promote-control-on-or-off)) | `promoteControlIds` |
 
 ### Condition fields
 
