@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/ccaip-cu
 
 # Custom organization policy constraints for CCAI Platform
 
-Organization Policy custom constraints for CCAI Platform give fine-grained control over ingress and egress network paths that VPC Service Controls does not cover, by partitioning traffic into components. Implementing a custom constraint requires the instance to be configured for private access, which restricts public internet access and requires Private Service Connect for agents, managers and administrators.
+Organization Policy custom constraints for CCAI Platform give fine-grained control over ingress and egress network paths that VPC Service Controls does not cover, by partitioning traffic into components. Implementing a custom constraint requires the instance to be configured for private access, which restricts public internet access and requires Private Service Connect for agents, managers and administrators. Not in the official docs: in this page's examples, only the `privateAccess` conditions evaluate network settings (for example `resource.privateAccess.ingressSettings.exists(private_component, private_component.name == 'AGENT')`); the `name` conditions, such as `resource.name.contains("us-central1/contactCenters/myContactCenter")`, check only the instance name. The source states the private access requirement for custom constraints in general and does not say whether a name-only constraint needs it, so if you only restrict instance names, confirm that before you change network settings.
 
 ## Signature / Usage
 
