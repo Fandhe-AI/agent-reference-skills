@@ -72,6 +72,8 @@ Adapted (not in the official docs): the response shows `SOURCE_PROJECT_ID`, the 
 }
 ```
 
+Not in the official docs: this response only means the export was started. Before you query BigQuery, poll the operation with `GET https://contactcenterinsights.googleapis.com/v1/OPERATION_NAME` (the `name` above, on the same host; an operations get request as on cmek.md) until it shows `"done": true` with no `error`.
+
 ### Export (Python, default schema only)
 
 This request exports the default schema (`EXPORT_V3`; Discovery: "Unspecified. Defaults to EXPORT_V3."), not v19; for the summary query on summarization.md in insights-ingest-analysis, use the REST export above. Pass a different table from the REST example (for example `TABLE_V3`); `project_id` is `SOURCE_PROJECT_ID` and `bigquery_project_id` is `DESTINATION_PROJECT_ID`. Not in the official docs: this example is for `us-central1` (global endpoint); for other regions, switch the host and location as in the Python client section of regionalization.md.
