@@ -12,7 +12,7 @@ Record user events in real time with a JavaScript pixel (browser, authenticated 
 
 Create an API key for calls to `userEvents.collect`, then add a tag like this one. This example is for an app with a single data store: it sets `_gre.dataStoreId` and sends only `documents[].id`. For an app with multiple data stores, use the location-level `userEvents.write` request below, which sends `documents[].name`.
 
-Adapted (not in the official docs): `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string).
+Adapted (not in the official docs): `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string). The browser example leaves out the source's `userInfo` object with `"userId": "USER_ID"` and keeps `userPseudoId`; set `userInfo.userId` on the backend from the authenticated user, as described in the REST (`userEvents.write`) section below.
 
 ```html
 <script type="text/javascript">
@@ -20,9 +20,6 @@ var user_event = {
   "eventType" : "view-item",
   "userPseudoId": "USER_PSEUDO_ID",
   "engine": "projects/PROJECT_ID/locations/LOCATION_ID/collections/default_collection/engines/APP_ID",
-  "userInfo": {
-      "userId": "USER_ID"
-  },
   "attributionToken": "ATTRIBUTION_TOKEN",
   "tagIds": ["TAG_ID"],
   "documents": [
@@ -122,6 +119,7 @@ curl -q --fail-with-body -X POST \
 - The API key is embedded in browser code and therefore visible to end users.
 - Corrected from the official docs: the source says "*Don't add any referrer restrictions*. Some user privacy settings don't pass the referrer URL." and then "For increased security, add an HTTP restriction to your API Key to restrict access to the Agent Search service at `https://discoveryengine.googleapis.com/*`." The page it links, https://docs.cloud.google.com/docs/authentication/api-keys#api_key_restrictions, separates API restrictions (which APIs the key can call) from application restrictions (HTTP referrers, IP addresses, Android apps, iOS apps); an HTTP referrer restriction matches the website that sends the request, not the API host, so `https://discoveryengine.googleapis.com/*` as a referrer would reject legitimate calls. The restriction item is rewritten to an API restriction to the Discovery Engine API. API key restrictions are covered in `gcp-foundation`.
 - Adapted from the official docs: the source JavaScript pixel example wrote `"tagIds": "TAG_ID"`; `tagIds` is rewritten to the array form that the Discovery document (`discoveryengine.v1`) defines for `UserEvent.tagIds` (the official example passes a single string).
+- Adapted from the official docs: the source JavaScript pixel example sends `"userInfo": {"userId": "USER_ID"}` from the browser; the example here leaves `userInfo` out of the browser code, because `userInfo.userId` should come from the authenticated user on the backend (see the REST section).
 - The source also shows Console steps for creating the API key and generated client-library templates in C#, Go, Java, Python and Ruby for `WriteUserEvent`; they are omitted here.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token, and `TOKEN` does not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values are not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the source does not define `PROJECT_ID`, `LOCATION_ID`, `PROJECT_NUMBER` or `LOCATION`; the table names the resource each one belongs to. The `discoveryengine.v1` Discovery document describes `UserEvent.engine` as "The Engine resource name, in the form of `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`." and the `userEvents.write` parent for location-level recording as `projects/{project}/locations/{location}`.

@@ -21,7 +21,7 @@ gcloud iam workforce-pools describe my-workforce-pool \
 
 | Framework | Note |
 |---|---|
-| Workforce Identity Federation | Recommended when you send data to Gemini Enterprise using a third-party connector. |
+| Workforce Identity Federation | The source's note: "When you send data to Gemini Enterprise using a third-party connector, we recommend using Workforce Identity Federation (WIF)." The identity provider page instead says "Google recommends using Google Identity for new setups." (see Notes). |
 | Google Identity | — |
 | Workload Identity Federation | — |
 
@@ -49,7 +49,9 @@ gcloud iam workforce-pools describe my-workforce-pool \
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/describe (gcloud 593.0.0 help)
 - The source's list item reads "Default data encryption with Customer Managed Encryption Keys (CMEK)."; the page splits it into Google default encryption at rest and CMEK after key registration, using the Agent Search CMEK page.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/cmek (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: this page's note says "When you send data to Gemini Enterprise using a third-party connector, we recommend using Workforce Identity Federation (WIF).", while the identity provider page (configure-identity-provider.md in this category) says "Google Identity is the recommended identity provider for Gemini Enterprise.", "Microsoft 365 data sources that connect using data ingestion require Microsoft Entra ID and Workforce Identity Federation.", "Google recommends using Google Identity for new setups." and "Existing customers already using Workforce Identity Federation can choose to remain on Workforce Identity Federation." Neither page gives further per-connector conditions.
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/security-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/gemini/enterprise/docs/configure-identity-provider (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
