@@ -338,7 +338,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/controls`
-- Lists all Controls by their parent DataStore.
+- Lists all Controls by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListControlsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListControlsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListControlsResponse` (v1alpha)
 
@@ -386,7 +386,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/conversations`
-- Lists all Conversations by their parent DataStore.
+- Lists all Conversations by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListConversationsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListConversationsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListConversationsResponse` (v1alpha)
 
@@ -541,7 +541,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/servingConfigs`
-- Lists all ServingConfigs linked to this dataStore.
+- Lists all ServingConfigs linked to this dataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListServingConfigsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListServingConfigsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListServingConfigsResponse` (v1alpha)
 
@@ -728,7 +728,7 @@ Base URL: `https://discoveryengine.googleapis.com`. Methods are listed by `id`; 
 
 - Versions: v1, v1beta, v1alpha
 - `GET https://discoveryengine.googleapis.com/v1/{+parent}/sessions`
-- Lists all Sessions by their parent DataStore.
+- Lists all Sessions by their parent DataStore. For this method the parent is the Engine that `parent` names (`.../engines/{enginesId}`, from its `flatPath`), not a data store (corrected; see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/discoveryengine.assist.readwrite`, `https://www.googleapis.com/auth/discoveryengine.readwrite`, `https://www.googleapis.com/auth/discoveryengine.serving.readwrite`
 - Request: —; Response: `GoogleCloudDiscoveryengineV1ListSessionsResponse` (v1), `GoogleCloudDiscoveryengineV1betaListSessionsResponse` (v1beta), `GoogleCloudDiscoveryengineV1alphaListSessionsResponse` (v1alpha)
 
@@ -1289,7 +1289,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.create`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. Full resource name of parent data store. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.create`) names another route, not this method (see Notes). For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 | `controlId` | query | string | yes | Required. The ID to use for the Control, which will become the final component of the Control's resource name. This value must be within 1-63 characters. Valid characters are /a-z-\_/. |
 
 ### `discoveryengine.projects.locations.collections.engines.controls.delete` parameters
@@ -1308,7 +1308,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.list`) names another route, not this method (see Notes). |
+| `parent` | path | string | yes | Required. The data store resource name. Format: `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` or `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. In the text, `projects/{project}/locations/{location}/collections/{collection_id}/dataStores/{data_store_id}` (route of `discoveryengine.projects.locations.collections.dataStores.controls.list`) names another route, not this method (see Notes). For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 | `filter` | query | string | no | Optional. A filter to apply on the list results. Currently this field is unsupported; omit it (corrected from the Discovery document, which also says it lists the products under the parent branch; see Notes). |
 | `pageSize` | query | integer (int32) | no | Optional. Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous `ListControls` call. Provide this to retrieve the subsequent page. |
@@ -1330,7 +1330,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 
 ### `discoveryengine.projects.locations.collections.engines.conversations.delete` parameters
 
@@ -1348,7 +1348,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 | `filter` | query | string | no | A filter to apply on the list results. The supported features are: user_pseudo_id, state. Example: "user_pseudo_id = some_id" |
 | `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `update_time` \* `create_time` \* `conversation_name` Example: `update_time desc,create_time` (corrected from the Discovery document, which shows two quoted strings; see Notes) |
 | `pageSize` | query | integer (int32) | no | Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
@@ -1539,7 +1539,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `orderBy` | query | string | no | Optional. Sorting criterion for the programs. Comma separated list of metrics to sort by and optionally sort order, e.g. "score1 desc, score2". The criteria are applied in the order listed in the field. An implicit criterion of sorting by create_time descending is always applied as the final tie-breaker after all other specified criteria. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of programs to return. The service may return fewer than this value. |
 | `pageToken` | query | string | no | Optional. A page token, received from a previous `ListAlphaEvolvePrograms` call. Provide this to retrieve the subsequent page. |
-| `stateFilter` | query | string enum | no | Optional. Filter to apply to the programs. Examples: "state_filter = \'COMPLETED\'" "state_filter = \'INITIALIZED\' OR "state_filter = \'EVALUATING\'" If empty, the behavior defaults to listing programs in REGISTRATION_COMPLETE state or processing state is NULL. Values: `PROGRAM_STATE_UNSPECIFIED`, `INITIALIZED`, `GENERATING`, `EVALUATING`, `COMPLETED`. |
+| `stateFilter` | query | string enum | no | Optional. Filter to apply to the programs. Send one of the values listed below, for example `stateFilter=COMPLETED` (corrected from the Discovery document, whose examples are `state_filter = ...` expressions with unbalanced quotes; see Notes). If empty, the behavior defaults to listing programs in REGISTRATION_COMPLETE state or processing state is NULL. Values: `PROGRAM_STATE_UNSPECIFIED`, `INITIALIZED`, `GENERATING`, `EVALUATING`, `COMPLETED`. |
 
 ### `discoveryengine.projects.locations.collections.engines.sessions.alphaEvolveExperiments.create` parameters
 
@@ -1601,7 +1601,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. Full resource name of parent data store. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 | `sessionId` | query | string | no | Optional. The ID to use for the session, which will become the final component of the session's resource name. This value should be 1-63 characters, and valid characters are /a-z0-9{0,61}\[a-z0-9\]/. If not specified, a unique ID will be generated. |
 
 ### `discoveryengine.projects.locations.collections.engines.sessions.delete` parameters
@@ -1631,7 +1631,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
+| `parent` | path | string | yes | Required. The data store resource name. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/collections/{collectionsId}/engines/{enginesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) For this method `parent` is an Engine, not a data store (corrected; see Notes). |
 | `filter` | query | string | no | A comma-separated list of fields to filter by, in EBNF grammar. The supported fields are: \* `user_pseudo_id` \* `state` \* `display_name` \* `starred` \* `is_pinned` \* `labels` \* `create_time` \* `update_time` \* `collaborative_project` Examples: \* `user_pseudo_id = some_id` \* `display_name = "some_name"` \* `starred = true` \* `is_pinned=true AND (NOT labels:hidden)` \* `create_time > "1970-01-01T12:00:00Z"` \* `collaborative_project = "projects/123/locations/global/collections/default_collection/engines/default_engine/collaborative_projects/cp1"` (corrected from the Discovery document, which splits the name into two quoted strings; see Notes) |
 | `orderBy` | query | string | no | A comma-separated list of fields to order by, sorted in ascending order. Use "desc" after a field name for descending. Supported fields: \* `update_time` \* `create_time` \* `session_name` \* `is_pinned` \* `display_name` Example: \* `update_time desc` \* `create_time` \* `is_pinned desc,update_time desc`: list sessions by is_pinned first, then by update_time. |
 | `pageSize` | query | integer (int32) | no | Maximum number of results to return. If unspecified, defaults to 50. Max allowed value is 1000. |
@@ -1709,7 +1709,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent data store resource name, in the format of `projects/{project}/locations/{location}`. |
+| `parent` | path | string | yes | Required. The parent location resource name (corrected from the Discovery document, which says "data store"; see Notes), in the format of `projects/{project}/locations/{location}`. |
 | `filter` | query | string | no | Filter returned collections by associated data connector data sources. For example: `filter = 'data_source:jira confluence'`. If the filter is empty, we return all collections under a project and location. |
 | `pageSize` | query | integer (int32) | no | The maximum number of Collections to return. The service may return fewer than this value. If unspecified, at most 100 Collections will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. |
 | `pageToken` | query | string | no | A page token, received from a previous CollectionService.ListCollections call. Provide this to retrieve the subsequent page. When paginating, all other parameters provided to CollectionService.ListCollections must match the call that provided the page token. |
@@ -1925,6 +1925,9 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the `orderBy` example of the `conversations.list` methods reads `"update_time desc" "create_time"`, while the text asks for a comma-separated list; the table gives the single value `update_time desc,create_time`.
 - Added to the Discovery document: the `setIamPolicy` descriptions do not say that the request replaces the existing policy. The official guide says "The `setIamPolicy` method replaces the existing policy. To avoid removing existing permissions, your request must include all the policy bindings you want to retain, in addition to any new or modified bindings." and, for the `getIamPolicy` response, "Copy the `etag` value from the response. This value is required to update the IAM policy." (https://docs.cloud.google.com/gemini/enterprise/docs/iam-policy-for-apps , retrieved 2026-11-21; see `gemini-enterprise-agents-admin/iam-policy-for-apps.md`). For conditions, this Discovery document says for `options.requestedPolicyVersion` "Requests for policies with any conditional role bindings must specify version 3." and for `GoogleIamV1Policy.version` "Any operation that affects conditional role bindings must specify version `3`." and "If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost.".
 - Added to the Discovery document: the `searchLite` entries list only OAuth scopes. The official guide calls `searchLite` with `?key=API_KEY` (https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results , retrieved 2026-11-21), and the Google Cloud system parameters page maps the `key` URL query parameter to the `X-Goog-Api-Key` HTTP header (https://docs.cloud.google.com/apis/docs/system-parameters , retrieved 2026-11-22; see `search-query-results/preview-search-results.md`).
+- Corrected from the Discovery document: on the `discoveryengine.projects.locations.collections.engines.*` routes, some method descriptions ("by their parent DataStore", "linked to this dataStore") and `parent` descriptions ("parent data store", "The data store resource name") name a data store, but the `flatPath` of `parent` on these routes ends in `/engines/{enginesId}`, so `parent` is an Engine (`projects/{project}/locations/{location}/collections/{collection}/engines/{engine}`). A data store name in their text belongs to the `dataStores` routes of the same methods.
+- Corrected from the Discovery document: the `parent` description of `collections.list` reads "The parent data store resource name, in the format of `projects/{project}/locations/{location}`.", while its path pattern is `^projects/[^/]+/locations/[^/]+$`: `parent` is a location, not a data store.
+- Corrected from the Discovery document: `stateFilter` of `alphaEvolvePrograms.list` is a query parameter of type string with the enum values `PROGRAM_STATE_UNSPECIFIED`, `INITIALIZED`, `GENERATING`, `EVALUATING` and `COMPLETED`, but its description gives the examples "state_filter = \'COMPLETED\'" "state_filter = \'INITIALIZED\' OR "state_filter = \'EVALUATING\'" (quoted as in the document), expressions whose quotes do not pair; the table asks for one enum value.
 - Corrected from the Discovery document: in the `filter` description of the `sessions.list` methods, the `collaborative_project` example reads `"projects/123/locations/global/collections/default_collection/engines/" "default_engine/collaborative_projects/cp1"`, which splits one resource name into two quoted strings; the table joins them into one quoted resource name.
 - Deprecated: the patient filter methods marked "must be a healthcare data store" (`addPatientFilter`, `deletePatientFilter`, `removePatientFilter`, `replacePatientFilter`) need a healthcare data store, and "Agent Search for healthcare is deprecated and won't be available after May 15, 2027." (https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data , retrieved 2026-11-21); do not adopt them in new implementations.
 - Multi-region hosts (from the official docs, not in the Discovery documents): resources in the `us` or `eu` multi-region are reached through `us-discoveryengine.googleapis.com` or `eu-discoveryengine.googleapis.com`, with `locations/us` or `locations/eu` in the path, and `global` resources through `discoveryengine.googleapis.com` (the official streamAssist page, https://docs.cloud.google.com/gemini/enterprise/docs/invoke-agent-streamassist: "The multi-region for both the hostname and resource path (`global`, `us`, or `eu`). If your app resides in the `global` location, omit the location prefix from the hostname (`discoveryengine.googleapis.com`)."). The `us-` host is written out in the official CMEK examples; the `eu-` host is the same form with `eu`. These multi-region hosts are separate from the regional endpoint form `discoveryengine.LOCATION.rep.googleapis.com` that the Discovery document lists.
