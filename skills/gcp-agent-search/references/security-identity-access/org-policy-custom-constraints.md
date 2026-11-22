@@ -58,6 +58,8 @@ case "${POLICY_PATH}" in /*|./*) ;; *) POLICY_PATH="./${POLICY_PATH}" ;; esac &&
 gcloud org-policies set-policy "${POLICY_PATH}" --update-mask=dryRunSpec )
 ```
 
+Review the dry-run result before you set the live policy: in `PROJECT_ID`, try one operation that the constraint should allow and one that it should deny, and confirm that only the one that should be denied appears as a dry-run violation in the organization policy audit logs. The organization policy dry-run page says "violations of the policy are audit logged, but the violating actions aren't denied.", and for the **policy** audit log in the Logs Explorer it gives the query `protoPayload.metadata.dryRunResult = "DENIED" AND protoPayload.metadata.liveResult = "ALLOWED"`, the case in which the page's table says "Audit log in dry-run mode only" (live policy allows, dry-run policy denies). Not in the official docs: if the operation that should be denied is not logged, check the constraint's condition and resource types before you set the live policy.
+
 After verifying the dry-run result, add the `spec` block (`spec:` with the same `rules: - enforce: true`) to the policy file and set the live policy (takes up to 15 minutes to take effect):
 
 Adapted (not in the official docs): the file path is read at the `POLICY_PATH` prompt with `IFS= read -r` and passed as `"${POLICY_PATH}"` (a relative path gets a leading `./`, so a name that starts with `-` is not read as an option), instead of the source's bare `POLICY_PATH`, so a path with spaces or shell characters stays one argument and is not run as shell syntax; nothing is run if the input ends first or the line is empty.
@@ -139,6 +141,8 @@ spec:
 - Adapted from the official docs: the `set-custom-constraint` and `set-policy` commands read the file path at a prompt and pass it quoted (`"${CONSTRAINT_PATH}"`, `"${POLICY_PATH}"`) instead of the source's bare `CONSTRAINT_PATH` / `POLICY_PATH`.
 - Source: https://orgpolicy.googleapis.com/$discovery/rest?version=v2 (revision 20260723; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/gemini/enterprise/docs/org-policy-custom-constraints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/resource-manager/docs/organization-policy/dry-run-policy (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the dry-run page's Logs Explorer query writes a `\` line break between its two conditions; the query is shown on one line without it. The page's `gcloud logging read` command is not shown, because its filter is not quoted and it ends with a trailing `\`.
 
 ## Related
 
