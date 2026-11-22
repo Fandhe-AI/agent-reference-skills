@@ -158,9 +158,10 @@ Output JSONL files are written to the Cloud Storage output directory (`...` elis
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/batchPredictionJobs
 ```
 
+Adapted (not in the official docs): the source's `"name": "BP_JOB_NAME",` line is removed, because `name` is output-only; `displayName` stays. The job `name` that you poll comes from the create response (Notes).
+
 ```json
 {
-    "name": "BP_JOB_NAME",
     "displayName": "BP_JOB_NAME",
     "model": "publishers/google/models/text-embedding-005",
     "inputConfig": {
@@ -214,6 +215,7 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
 - Adapted from the official docs: the source's `completed_states` has `JOB_STATE_SUCCEEDED`, `JOB_STATE_FAILED`, `JOB_STATE_CANCELLED` and `JOB_STATE_PAUSED` only. The Discovery document (`aiplatform.v1`, `BatchPredictionJob.state`) also defines `JOB_STATE_EXPIRED` ("The job has expired."), and `JOB_STATE_PARTIALLY_SUCCEEDED` ("The job is partially succeeded, some results may be missing due to errors."); google-genai 3.6.1 has `JobState.JOB_STATE_EXPIRED` and `JobState.JOB_STATE_PARTIALLY_SUCCEEDED`. Both are terminal, and without them the loop polls an ended job forever. Neither is a success: check the final state, and for a partial success check the failed items, before you use the results. `JOB_STATE_PAUSED` is removed from the set, because a paused job "has been stopped, and can be resumed" (Discovery) and isn't complete.
 - Adapted from the official docs: the source saves both the Gemini job body and the legacy-model BigQuery body as `request.json`; the legacy example uses `legacy-request.json`, so running the sections in order does not resubmit the Gemini job body.
+- Corrected from the official docs: the source's legacy BigQuery body sets both `"name"` and `"displayName"`. In the Discovery document (`aiplatform.v1`), `BatchPredictionJob.name` is "Output only. Resource name of the BatchPredictionJob." and `displayName` is "Required. The user-defined name of this BatchPredictionJob."; the body keeps only `displayName`, and the `name` for polling comes from the create response.
 
 ## Related
 
