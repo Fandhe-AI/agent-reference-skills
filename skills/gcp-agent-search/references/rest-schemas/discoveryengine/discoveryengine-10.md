@@ -768,11 +768,11 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudDiscoveryengineV1betaConditionTimeRange` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A time field whose description requires a time in the future takes `2099-01-01T00:00:00Z`; when you send it, use a time later than the time of the request.
 
 ```json
 {
-  "endTime": "2026-01-01T00:00:00Z",
+  "endTime": "2099-01-01T00:00:00Z",
   "startTime": "2026-01-01T00:00:00Z"
 }
 ```
@@ -795,7 +795,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `conditions` | `array<GoogleCloudDiscoveryengineV1betaCondition>` | Determines when the associated action will trigger. Omit to always apply the action. Currently only a single condition may be specified. Otherwise an INVALID ARGUMENT error is thrown. |
 | `displayName` | string | Required. Human readable name. The identifier used in UI views. Must be UTF-8 encoded string. Length limit is 128 characters. Otherwise an INVALID ARGUMENT error is thrown. |
 | `filterAction` | GoogleCloudDiscoveryengineV1betaControlFilterAction | Defines a filter-type control Currently not supported by Recommendation |
-| `name` | string | Immutable. Fully qualified name `projects/*/locations/global/dataStore/*/controls/*` |
+| `name` | string | Immutable. Fully qualified name `projects/*/locations/global/dataStores/*/controls/*` (corrected from the `Control` schema of the Discovery document, which writes `dataStore`; controls are also named under `projects/*/locations/*/collections/*/dataStores/*/controls/*` and `projects/*/locations/*/collections/*/engines/*/controls/*`; see Notes) |
 | `promoteAction` | GoogleCloudDiscoveryengineV1betaControlPromoteAction | Promote certain links based on predefined trigger queries. |
 | `redirectAction` | GoogleCloudDiscoveryengineV1betaControlRedirectAction | Defines a redirect-type control. |
 | `solutionType` | string enum | Required. Immutable. What solution the control belongs to. Must be compatible with vertical of resource. Otherwise an INVALID ARGUMENT error is thrown. Values: `SOLUTION_TYPE_UNSPECIFIED`, `SOLUTION_TYPE_RECOMMENDATION`, `SOLUTION_TYPE_SEARCH`, `SOLUTION_TYPE_CHAT`, `SOLUTION_TYPE_GENERATIVE_CHAT`, `SOLUTION_TYPE_AI_MODE`. |
@@ -860,7 +860,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `endTime` | string (google-datetime) | Output only. The time the conversation finished. |
 | `messages` | `array<GoogleCloudDiscoveryengineV1betaConversationMessage>` | Conversation messages. |
-| `name` | string | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*` or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`. |
+| `name` | string | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStores/*/conversations/*` (corrected from the `Conversation` schema of the Discovery document, where it reads `dataStore`; see Notes) or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`. |
 | `startTime` | string (google-datetime) | Output only. The time the conversation started. |
 | `state` | string enum | The state of the Conversation. Values: `STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`. |
 | `userPseudoId` | string | A unique identifier for tracking users. |
@@ -1972,6 +1972,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta of `discoveryengine` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/discoveryengine.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, https://github.com/googleapis/google-api-python-client/tree/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents; revision v1 20261106, v1beta 20261106); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Corrected from the Discovery document: the `name` field of the `Control` schemas (v1, v1beta and v1alpha) reads "Immutable. Fully qualified name `projects/*/locations/global/dataStore/*/controls/*`"; the `controls` routes of the same documents are `projects/{projectsId}/locations/{locationsId}/dataStores/{dataStoresId}/controls/{controlsId}`, `.../collections/{collectionsId}/dataStores/{dataStoresId}/controls/{controlsId}` and `.../collections/{collectionsId}/engines/{enginesId}/controls/{controlsId}` (their `flatPath`), with the plural `dataStores`, so the table writes `dataStores` and lists the other two forms.
+- Corrected from the Discovery document: the `name` field of the `Conversation` schemas (v1, v1beta and v1alpha) gives the first format as `projects/{project}/locations/global/collections/{collection}/dataStore/*/conversations/*`; the route `discoveryengine.projects.locations.collections.dataStores.conversations.patch` takes `.../collections/{collection}/dataStores/*/conversations/*` (its path pattern is `^projects/[^/]+/locations/[^/]+/collections/[^/]+/dataStores/[^/]+/conversations/[^/]+$`), so the table writes the plural `dataStores`; conversations are also named without `collections/` (`projects/{project}/locations/{location}/dataStores/*/conversations/*`, the `flatPath` of `discoveryengine.projects.locations.dataStores.conversations.patch`).
 - Corrected from the Discovery document: the `dialogflowAgentToLink` (`ChatEngineConfig`) and `dialogflowAgent` (`ChatEngineMetadata`) descriptions give the format `projects//locations//agents/`, with the placeholders dropped; in google/cloud/discoveryengine/v1/engine.proto (and the v1beta and v1alpha files; googleapis commit 56eddd2, https://github.com/googleapis/googleapis/blob/56eddd2a45213efec86ad4a36246923b0b7a1a58/google/cloud/discoveryengine/v1/engine.proto) both comments read "Format: `projects/<Project ID>/locations/<Location ID>/agents/<Agent ID>`.", which this page shows.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudDiscoveryengineV1betaLanguageInfo.region`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Deprecated: `GoogleCloudDiscoveryengineV1betaControlBoostAction.boost` (v1, v1beta, v1alpha) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
