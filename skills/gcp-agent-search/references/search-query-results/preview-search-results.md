@@ -92,9 +92,9 @@ curl -q --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOK
 
 ### Python client library
 
-Not in the official docs: the sample's loop iterates the returned `SearchPager`, so for results on more than one page the pager it returns has already been consumed; response fields such as `summary` stay on the pager, and to reuse the result rows, collect them while iterating or call `search` again.
+Not in the official docs: `search_sample` returns the `SearchPager` from `client.search(request)` unconsumed, so the caller iterates the results from the first page and response fields such as `summary` stay readable on the pager.
 
-Adapted (not in the official docs): the serving config ID is `default_search` instead of the source's `default_config`, because the official serving configs page says "For search apps, the default serving config's ID is `default_search`." and the REST examples above use it; if your app uses another serving config, use its actual ID. The sample ends with a commented call of `search_sample` with the four variables (the source only defines the function); uncomment it together with the variables.
+Adapted (not in the official docs): the serving config ID is `default_search` instead of the source's `default_config`, because the official serving configs page says "For search apps, the default serving config's ID is `default_search`." and the REST examples above use it; if your app uses another serving config, use its actual ID. The function returns the pager from `client.search(request)` without iterating it, and the source's `# Handle the response` print loop moves from the function body to the commented call of `search_sample` at the end, which iterates the returned pager with the four variables (the source only defines the function); uncomment it together with the variables.
 
 ```python
 from google.api_core.client_options import ClientOptions
@@ -173,15 +173,13 @@ def search_sample(
 
     page_result = client.search(request)
 
-    # Handle the response
-    for response in page_result:
-        print(response)
-
     return page_result
 
 
 # After uncommenting the variables above, run the search:
-# search_sample(project_id, location, engine_id, search_query)
+# Handle the response
+# for response in search_sample(project_id, location, engine_id, search_query):
+#     print(response)
 ```
 
 ## Options / Props
@@ -205,7 +203,8 @@ def search_sample(
   - `orderBy`: Attribute to sort on must have a numerical interpretation, for example `date`.
   - `params`: in `v1`, the keys `user_country_code` and `search_type` are defined for public website search only (`SearchRequest.params` in the `discoveryengine` `v1` Discovery document: "For public website search only, supported values are:").
   - The sources disagree on `params`: the guide says for `USER_COUNTRY_CODE` "This key-value pair is the only supported entry for the `params` map field. The default value is empty." and also lists `SEARCH_TYPE` ("The default value is 0 for document search. The other supported value is 1 for image search."), while `SearchRequest.params` in the `discoveryengine` `v1` Discovery document says "For public website search only, supported values are:" `user_country_code` and `search_type` (the guide's request writes `searchType`). So both keys are for public website search; check the key name and behavior before relying on them.
-  - `contentSearchSpec.searchResultMode`: `documents` or `chunks`. Default is `chunks` when document chunking is turned on for the data store, otherwise `documents`. Public preview: the source says to change `v1` to `v1alpha` in the curl command; follow that for this field.
+  - `contentSearchSpec.searchResultMode`: `DOCUMENTS` or `CHUNKS`, the enum values of this field in the `discoveryengine` `v1alpha` Discovery document (the `v1` and `v1beta` documents list the same values); the source writes "Accepted values are `documents` and `chunks`." To get chunks, the data store must have document chunking turned on. This field uses `v1alpha` because the source says "This field is in Public preview; to use it, change `v1` to `v1alpha` in the curl command."
+  - Source inconsistency: the source says "When chunking is turned on for a data store, the default value is `chunks`. Otherwise, the default is `documents`.", while `ContentSearchSpec.searchResultMode` in the `discoveryengine` `v1`, `v1beta` and `v1alpha` Discovery documents says "If unspecified, the search result mode defaults to `DOCUMENTS`."
   - `userPseudoId`: UTF-8 string, maximum 128 characters, pseudonymized visitor identifier (for example an HTTP cookie).
   - `queryExpansionSpec`: Default `DISABLED`.
   - `spellCorrectionSpec`: Default `AUTO`.
@@ -221,7 +220,7 @@ def search_sample(
 - Discovery document check: `contentSearchSpec.searchResultMode` already exists in `discoveryengine.v1` with enum values `DOCUMENTS` and `CHUNKS`; the source text uses lowercase values and the `v1alpha` instruction. Not in the official docs: the `v1` Discovery document lists the field with these enum values, but that does not confirm that the Preview behavior works with `v1`.
 - Corrected from the official docs: the source's Python sample builds the serving config with `servingConfigs/default_config`, while its REST examples use `default_search` and the official serving configs page says "For search apps, the default serving config's ID is `default_search`."; the Python sample here uses `default_search`.
 - Corrected from the official docs: the source's structured-data `search` body sends `"pageSize": "PAGE_SIZE"` and `"offset": "OFFSET"`; left as they are, these placeholders would be sent as strings, so the example leaves both fields out (defaults: the page size under "Page size" in Notes, and `offset` "Default 0.").
-- Adapted from the official docs: the Python sample defines `search_sample(project_id, location, engine_id, search_query)` but never calls it; a commented call with the four commented-out variables is added at its end.
+- Adapted from the official docs: the Python sample defines `search_sample(project_id, location, engine_id, search_query)` but never calls it; a commented call with the four commented-out variables is added at its end. The source iterates `page_result` inside the function (`for response in page_result:` / `print(response)`) before `return page_result`; here the function returns the pager unconsumed and that loop runs over the returned pager in the commented call.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/serving-configs (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the structured-data curl in the source ends with `"dataStoreSpecs": [{"DATA_STORE_SPEC"}],` (trailing comma and invalid element); see the Adapted line above.
 - The source also shows Console steps, website-data curl, the `searchLite` Python sample, and C#, Java, Node.js (identifiers replaced by documentation URLs in the twin, left out), PHP and Ruby samples.
@@ -233,6 +232,8 @@ def search_sample(
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. The command runs in a subshell that starts with `set +x`, so `set -x` tracing does not print the token or the API key, and `TOKEN` and `API_KEY` do not stay in the calling shell. `unset` at its start also drops an `export` of the variables it sets in the calling shell, so their values is not put in the environment of `curl` and the other commands.
 - Adapted from the official docs: the commands that read values print each field name as a prompt on standard error (`printf '%s: ' NAME >&2`, `(hidden)` for a secret read with `-s`) before each `read`; the source commands take no input.
 - Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1 (revision 20261106; retrieved 2026-11-14)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261106; retrieved 2026-11-14)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta (revision 20261106; retrieved 2026-11-14)
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/preview-search-results (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: every `curl` call starts with `-q`, because the curl manual says for `-q, --disable` "If used as the first parameter on the command line, the curlrc config file is not read or used." (`man curl`, curl 8.7.1); without it, a `trace` or `trace-ascii` line in `.curlrc` writes the request headers, including the token or API key, to a file (checked with curl 8.7.1 against a local 127.0.0.1 server).
 - Adapted from the official docs: the subshell starts with `set +a` because it inherits `set -a` from the calling shell. With it on, in bash "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands." (`man bash`, GNU bash 5.3.9), and in zsh "All parameters subsequently defined are automatically exported." (`ALL_EXPORT`, `man zshoptions`, zsh 5.9), so `TOKEN`, `API_KEY` or `BODY` would reach the environment of `curl` and `jq`.
