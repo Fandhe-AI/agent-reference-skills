@@ -8,7 +8,7 @@ Reference content stored in a context cache from a prompt by passing the cache's
 
 ## Signature / Usage
 
-Use the cache's model (not in the official docs): the SDK and REST examples below name `gemini-3.5-flash`; replace it, in the SDK's `model=` and in the REST URL, with the model in the cache's `model` field, which the source describes as "The resource name for the model used to create the cache".
+Use the cache's model (not in the official docs): the SDK and REST examples below name `gemini-3.5-flash`; use the model of the cache instead. The cache's `model` field is "The resource name for the model used to create the cache" (`projects/PROJECT_NUMBER/locations/LOCATION/publishers/PUBLISHER_NAME/models/MODEL_ID`). In the REST URLs, replace only the trailing model ID with the last segment of that name (`MODEL_ID`). In the SDK, `model=` takes that model ID, or the full resource name: google-genai 3.6.1 (`_transformers.py`, `t_model`) passes a name that starts with `projects/`, `models/` or `publishers/` through unchanged and turns a bare ID into `publishers/google/models/ID`.
 
 ### Python (Google Gen AI SDK)
 
