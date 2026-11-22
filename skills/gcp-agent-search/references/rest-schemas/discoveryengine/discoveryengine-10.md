@@ -860,7 +860,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `endTime` | string (google-datetime) | Output only. The time the conversation finished. |
 | `messages` | `array<GoogleCloudDiscoveryengineV1betaConversationMessage>` | Conversation messages. |
-| `name` | string | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStores/*/conversations/*` (corrected from the `Conversation` schema of the Discovery document, where it reads `dataStore`; see Notes) or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`. |
+| `name` | string | Immutable. Fully qualified name `projects/{project}/locations/global/collections/{collection}/dataStores/*/conversations/*` (corrected from the `Conversation` schema of the Discovery document, where it reads `dataStore`; a conversation of a data store outside `collections/` is named `projects/{project}/locations/{location}/dataStores/*/conversations/*`; each format is the name for the `conversations` routes of the same shape; see Notes) or `projects/{project}/locations/global/collections/{collection}/engines/*/conversations/*`. |
 | `startTime` | string (google-datetime) | Output only. The time the conversation started. |
 | `state` | string enum | The state of the Conversation. Values: `STATE_UNSPECIFIED`, `IN_PROGRESS`, `COMPLETED`. |
 | `userPseudoId` | string | A unique identifier for tracking users. |
