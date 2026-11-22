@@ -24,7 +24,7 @@ The **Asynchronous execution** setting makes the agent continue the session whil
 | **Description** | — | — | Tool description |
 | **Data stores** | — | — | Select or create one or more data stores |
 | **Asynchronous execution** (Advanced) | — | — | When enabled, the agent will continue the session while the tool runs in the background. |
-| **Filter** (Advanced) | Never: Agent will never use the filter parameter; Always: LLM can decide or not to use a filter; Auto (legacy): Agent will use filter for connector data store, but not for other types of data stores | Never | Enable the LLM to filter only results that match the filter parameter. |
+| **Filter** (Advanced) | Never: Agent will never use the filter parameter; Always: LLM can decide or not to use a filter; Auto (legacy): Agent will use filter for connector data store, but not for other types of data stores | Never | Enable the LLM to filter only results that match the filter parameter. Not in the official docs: the filter narrows results only for the searches in which it is actually applied; with **Always**, the LLM decides whether to apply it. |
 | **Modalities** (Advanced) | **Text**, **Voice**: **Rewriter model**, **Rewriter prompt**, **Summarization model**, **Summarization prompt**, **Grounding score** | **Text**, unless the agent application is deployed to a telephony channel or the request originated from a voice session with the simulator | The following settings are provided for optimizing the experience of **Text** or **Voice**. |
 
 ## Notes
