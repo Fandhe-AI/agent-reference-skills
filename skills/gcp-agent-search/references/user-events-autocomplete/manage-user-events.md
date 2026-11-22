@@ -43,6 +43,8 @@ curl -q --fail-with-body -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 "https://discoveryengine.googleapis.com/v1/OPERATION_NAME" )
 ```
 
+When the response shows `"done": true`, check for `error` first: `done` "If `true`, the operation is completed, and either `error` or `response` is available.", and `error` is "The error result of the operation in case of failure or cancellation." (`google.longrunning.Operation` in the `discoveryengine` `v1` Discovery document). Without `error`, `response.purgedEventsCount` gives the number of deleted events.
+
 Operation status example:
 
 Adapted (not in the official docs): added the comma after the `@type` member so the example is valid JSON, and the operation `name` uses the same `dataStores/DATA_STORE_ID/operations/...` path as the purge response above (the source writes `catalogs/default_catalog/operations/OPERATION_ID`).

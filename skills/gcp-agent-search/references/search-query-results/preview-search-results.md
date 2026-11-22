@@ -202,7 +202,7 @@ def search_sample(
   - `offset`: Starting index of the results. Default 0.
   - `orderBy`: Attribute to sort on must have a numerical interpretation, for example `date`.
   - `params.user_country_code`: Only supported entry for the `params` map. Default empty.
-  - `params.searchType`: `0` for document search (default), `1` for image search.
+  - `params.search_type`: `0` for document search (default), `1` for image search (the key name in the `discoveryengine` `v1` Discovery document; see the next item).
   - The sources disagree on `params`: the guide calls `user_country_code` "the only supported entry for the `params` map field" and also lists `searchType`, while `SearchRequest.params` in the `discoveryengine` `v1` Discovery document says "For public website search only, supported values are:" `user_country_code` and `search_type` (the guide's request writes `searchType`). So both keys are for public website search; check the key name and behavior before relying on them.
   - `contentSearchSpec.searchResultMode`: `documents` or `chunks`. Default is `chunks` when document chunking is turned on for the data store, otherwise `documents`. Public preview: the source says to change `v1` to `v1alpha` in the curl command. Not in the official docs: in the `v1` REST API the field takes the enum values `DOCUMENTS` or `CHUNKS` (`ContentSearchSpec.searchResultMode` in the `discoveryengine` `v1` Discovery document, see the Discovery document check below), so `v1` requests can set it without switching to `v1alpha`.
   - `userPseudoId`: UTF-8 string, maximum 128 characters, pseudonymized visitor identifier (for example an HTTP cookie).
