@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の検索・アンサー生成・社内エージェント基盤スキル。Agent Search（旧 Vertex AI Search。API は引き続き Discovery Engine、`discoveryengine.googleapis.com`）と Gemini Enterprise（旧 Agentspace）を扱う。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest` / `rest-schemas`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest-schemas`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Agent Search: app（engine）・data store・取り込み（website / 非構造化 / 構造化 / FHIR）・スキーマ・parse と chunk・ドメイン検証・search / `searchLite`・filter・boost・`streamAnswer`・check grounding・`summarySpec`・snippets・ranking API・custom ranking・serving controls・user events・autocomplete・CMEK・データソースのアクセス制御・VPC Service Controls・Organization Policy
 - Gemini Enterprise: エディションとライセンス・app 作成・Assistant 設定・コネクタと data store（Cloud Storage・BigQuery・Knowledge Catalog・custom MCP server）・ADK / A2A agent の登録と共有・`streamAssist` による agent 呼び出し（登録した ADK / A2A agent は非対応）・Agent Registry からの取り込み・app 単位の IAM policy・identity provider（Workforce Identity Federation）
@@ -25,6 +25,11 @@ Google Cloud (GCP) の検索・アンサー生成・社内エージェント基�
 skills/gcp-agent-search/
   SKILL.md
   references/
+    rest/                                # 機械生成: Discovery 由来のメソッド表
+      README.md
+      discoveryengine/  # 分割投入中（1 / 4 ページ。収録済みは README 掲載分のみ）
+        README.md
+        discoveryengine-1.md   # 収録済み 1 ページ（全 4 ページ。残りは後続 PR で投入）
     iam/                                 # 機械生成: IAM roles-permissions reference
       README.md
       discoveryengine-1.md ... discoveryengine-4.md     # 4 ページ
@@ -60,7 +65,7 @@ skills/gcp-agent-search/
       <page>.md
 ```
 
-完成形の収録ページ数は機械生成 20（rest 4・rest-schemas 12・iam 4）と手書き 68 の計 88。`references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 4 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 6、`discoveryengine-2` はロール 11 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
+完成形の収録ページ数は機械生成 20（rest 4・rest-schemas 12・iam 4）と手書き 68 の計 88。`references/rest/` `references/rest-schemas/`（後続 PR で投入） の API は `discoveryengine`（Discovery Engine API）のみ。メソッドは 4 分割（billingAccounts・projects。`projects.locations.collections.dataStores` / `engines`・`userEvents`・`rankingConfigs`・`sampleQuerySets` 等）、IAM は 4 分割（`discoveryengine-1` はロール 6、`discoveryengine-2` はロール 11 と権限、`discoveryengine-3` / `discoveryengine-4` は権限の続き）。
 
 ## 探索手順
 
@@ -68,17 +73,22 @@ skills/gcp-agent-search/
 
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（各カテゴリ（サブディレクトリ）に README.md がある。ガイド直下に README.md は無い）。Agent Search（検索 app）は `agent-search-overview-setup` から、Gemini Enterprise（社内アシスタント・agent）は、agent の登録・共有・呼び出しなら `gemini-enterprise-agents-admin`、app の作成・設定・アシスタントの機能なら `gemini-enterprise-overview-apps` から入る
 2. gcloud コマンド → 製品専用のコマンドグループとカテゴリは無い（手順は REST・クライアントライブラリ・コンソール）。認証・セットアップ用の共通コマンドの例は次のページにある: ADC・サービスアカウント・IAM（`gcloud auth application-default login`・`gcloud iam service-accounts`・`gcloud projects add-iam-policy-binding`）は `references/agent-search-overview-setup/authentication.md`、`gcloud init` は `references/agent-search-overview-setup/before-you-begin.md`、`gcloud org-policies` は `references/security-identity-access/org-policy-custom-constraints.md`、`gcloud access-context-manager` は `references/security-identity-access/use-vpc-service-controls.md`、A2A agent の `gcloud run services add-iam-policy-binding` は `references/gemini-enterprise-agents-admin/register-and-manage-an-a2a-agent.md`。REST を `curl` で呼ぶときの bearer token は `gcloud auth print-access-token` で得て `TOKEN` 経由のヘッダーファイルで渡し、`set +x; set +a; unset TOKEN;` で始まるサブシェルの中で `curl -q`（第 1 引数で `.curlrc` を読まない）として実行する。gcloud 全般は `gcp-cli`
-3. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/discoveryengine.admin`・`roles/discoveryengine.editor`・`roles/discoveryengine.user`・`roles/discoveryengine.viewer`）や権限（例: `discoveryengine.servingConfigs.search`）で `references/iam/` 配下を grep する。ファイルは 4 分割のため全体を grep する
-4. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results` と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
-5. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
+3. REST（メソッド・パス・パラメータ）→ `references/rest/discoveryengine/README.md`、メッセージ型 → 各 REST ページの Notes の Source にある Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。メソッドのパスは `projects.locations.collections.dataStores...` / `engines...` / `dataStores...`（collection 無し）と複数の系統があるため、メソッド ID で grep する
+4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/discoveryengine.admin`・`roles/discoveryengine.editor`・`roles/discoveryengine.user`・`roles/discoveryengine.viewer`）や権限（例: `discoveryengine.servingConfigs.search`）で `references/iam/` 配下を grep する。ファイルは 4 分割のため全体を grep する
+5. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results` と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
+6. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
 
-未投入カテゴリ（`rest` / `rest-schemas`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。gcloud コマンド・REST・IAM ロールは公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference 、https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+分割投入中のカテゴリ（`rest/discoveryengine`: 1 / 4 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://discoveryengine.googleapis.com/$discovery/rest?version=v1 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta 、https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha ）を引く。
+
+分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の Source にある Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | ロール ID の権限一覧・事前定義ロールを調べたい（`roles/discoveryengine.*`） | iam | [references/iam/README.md](references/iam/README.md) |
+| REST のメソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
+| Discovery Engine API（`discoveryengine`）のメソッド（dataStores・engines・documents・userEvents・servingConfigs 等） | rest/discoveryengine | [references/rest/discoveryengine/README.md](references/rest/discoveryengine/README.md) |
 | Agent Search の始め方（プロジェクト・課金・API の有効化）・カスタム検索のチェックリスト・Enterprise edition | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
 | 認証（ADC・API キー・impersonation）・IAM ロール・検索 app（engine）の作成・対応言語 | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
 | long-running operation の確認・Programmable Search Engine からの移行 | agent-search-overview-setup | [references/agent-search-overview-setup/README.md](references/agent-search-overview-setup/README.md) |
@@ -99,7 +109,7 @@ skills/gcp-agent-search/
 | ADK agent・A2A agent の登録と管理・Agent Registry からの取り込み・agent の共有と所有権の移転 | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 | `streamAssist` での agent 呼び出し（Core Assistant・Deep Research・Workflow Builder の chat agent / workflow。登録した ADK / A2A agent は非対応）・app 単位の IAM policy（`getIamPolicy` / `setIamPolicy`） | gemini-enterprise-agents-admin | [references/gemini-enterprise-agents-admin/README.md](references/gemini-enterprise-agents-admin/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。一部だけ収録済み: `rest/discoveryengine`（1 / 4 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -132,9 +142,9 @@ skills/gcp-agent-search/
 ## 鮮度・ライセンス・既知の制約
 
 - 取得日: 2026-11-21（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM。roles-permissions reference）
-- REST・スキーマは `google-api-python-client` 同梱の Discovery document（commit は未取得）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
+- REST・スキーマは `google-api-python-client` 同梱の Discovery document（v2.202.0、commit `ff24987`）。製品専用の gcloud グループは無いため gcloud の機械生成ページは持たない。共通コマンドの例の一部は gcloud 593.0.0 の help から借り、そのページの Notes に `Snippet taken from` で出典を記す
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
+- `references/rest/` `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` 等で理由を残す
 - 終了・非推奨（references で確認したもの）:
   - Agent Search for healthcare は非推奨で 2027-05-15 以降は利用できない（`data-stores-ingestion/prepare-data.md` の出典 https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data ）
