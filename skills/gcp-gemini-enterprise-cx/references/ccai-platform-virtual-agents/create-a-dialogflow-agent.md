@@ -70,7 +70,7 @@ Adapted (not in the official docs): the source's relative `src` is replaced with
 ### Onboard CX Agent Studio agents
 
 1. Create the agent: see Agents at https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/agent.
-2. Create a conversation profile: see "Connect an agent application to a new conversation profile" at https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/ccaas#connect_an_agent_application_to_a_new_conversation_profile.
+2. Create a conversation profile: see "Connect an agent application to a new conversation profile" at https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/ccaas#connect_an_agent_application_to_a_new_conversation_profile. Not in the official docs: enable bidirectional streaming (`useBidiStreaming`) on that conversation profile, or confirm it is enabled, because the paragraph after these steps says it is required.
 3. Create a service account and key in the Google Cloud project used to set up the CX Agent Studio agent, as above (assign the `Dialogflow API Admin` role). If you already have a service key with access to CX Agent Studio, you can skip this step. A service key must be entered into the CCAI Platform Portal to link a CX Agent Studio virtual agent. You can create multiple virtual agent platform entries with specific agents, or one platform with many agents. Not in the official docs: the same limits as above apply to this key.
 4. Add a virtual agent platform as above, but select the service **Conversational Agents / CX Agent Studio**, then toggle it to **On**.
 
