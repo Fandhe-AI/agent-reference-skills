@@ -105,7 +105,7 @@ if [ -n "$INSIGHTS_HOST" ] && [ -n "$SRC_URI" ] && gcloud storage ls --recursive
    printf '%s' "$REQ" | jq -r --arg url "$URL" '"Destination: " + $url, "Source: " + .gcsSource.bucketUri, "Metadata: " + (.gcsSource.metadataBucketUri // "none"), "Redaction sent: " + (if has("redactionConfig") then (.redactionConfig | tojson) else "none in this request" end)'; then
   while read -r -t 1 stale </dev/tty; do :; done 2>/dev/null
   printf 'Ingest into this destination from the buckets above with this redaction? [y/N] '
-  if { read -r ans </dev/tty; } 2>/dev/null; then
+  if { IFS= read -r ans </dev/tty; } 2>/dev/null; then
     if [ "$ans" = y ]; then
       if ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
       printf '%s' "$REQ" | curl -q --fail-with-body -X POST \
