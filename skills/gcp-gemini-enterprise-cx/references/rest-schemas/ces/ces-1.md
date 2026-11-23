@@ -512,7 +512,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 ### `EndUserAuthConfig`
 
-- End-user authentication configuration used for Connection calls. The field values must be the names of context variables in the format `$context.variables.`.
+- End-user authentication configuration used for Connection calls. The field values must be the names of context variables in the format `$context.variables.<name_of_variable>`.
 - Version: v1
 
 ### `EndUserAuthConfigOauth2AuthCodeConfig`
@@ -690,7 +690,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `Action` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -751,7 +751,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `modelSettings` | ModelSettings | Optional. Configurations for the LLM model. |
 | `name` | string | Identifier. The unique identifier of the agent. Format: `projects/{project}/locations/{location}/apps/{app}/agents/{agent}` |
 | `remoteA2aAgent` | AgentRemoteA2aAgent | Optional. The remote A2A (https://github.com/a2aproject/A2A) agent to be used for the agent execution. |
-| `remoteDialogflowAgent` | AgentRemoteDialogflowAgent | Optional. The remote Dialogflow (https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent to be used for the agent execution. If this field is set, all other agent level properties will be ignored. Note: If the Dialogflow agent is in a different project from the app, you should grant `roles/dialogflow.client` to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. |
+| `remoteDialogflowAgent` | AgentRemoteDialogflowAgent | Optional. The remote Dialogflow (https://cloud.google.com/dialogflow/cx/docs/concept/console-conversational-agents) agent to be used for the agent execution. If this field is set, all other agent level properties will be ignored. Note: If the Dialogflow agent is in a different project from the app, you should grant `roles/dialogflow.client` to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. |
 | `tools` | `array<string>` | Optional. List of available tools for the agent. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` |
 | `toolsets` | `array<AgentAgentToolset>` | Optional. List of toolsets for the agent. |
 | `transferRules` | `array<TransferRule>` | Optional. Agent transfer rules. If multiple rules match, the first one in the list will be used. |
@@ -903,7 +903,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `gcsUri` | string | Optional. Ambient noise as a mono-channel, 16kHz WAV file stored in Cloud Storage (https://cloud.google.com/storage). Note: Please make sure the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com` has `storage.objects.get` permission to the Cloud Storage object. |
+| `gcsUri` | string | Optional. Ambient noise as a mono-channel, 16kHz WAV file stored in Cloud Storage (https://cloud.google.com/storage). Note: Please make sure the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com` has `storage.objects.get` permission to the Cloud Storage object. |
 | `prebuiltAmbientNoise` | string enum | Optional. Deprecated: `prebuilt_ambient_noise` is deprecated in favor of `prebuilt_ambient_sound`. REST JSON field name: `prebuiltAmbientNoise` (`prebuilt_ambient_noise` in the description), `prebuiltAmbientSound` (`prebuilt_ambient_sound` in the description). Values: `PREBUILT_AMBIENT_NOISE_UNSPECIFIED`, `RETAIL_STORE`, `CONVENTION_HALL`, `OUTDOOR`. |
 | `prebuiltAmbientSound` | string | Optional. Name of the prebuilt ambient sound. Valid values are: - "coffee_shop" - "keyboard" - "keypad" - "hum" - "office_1" - "office_2" - "office_3" - "room_1" - "room_2" - "room_3" - "room_4" - "room_5" - "air_conditioner" |
 | `volumeGainDb` | number (double) | Optional. Volume gain (in dB) of the normal native volume supported by ambient noise, in the range \[-96.0, 16.0\]. If unset, or set to a value of 0.0 (dB), will play at normal native signal amplitude. A value of -6.0 (dB) will play at approximately half the amplitude of the normal native signal amplitude. A value of +6.0 (dB) will play at approximately twice the amplitude of the normal native signal amplitude. We strongly recommend not to exceed +10 (dB) as there's usually no effective increase in loudness for any value greater than that. |
@@ -922,7 +922,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `apiKeySecretVersion` | string | Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. |
+| `apiKeySecretVersion` | string | Required. The name of the SecretManager secret version resource storing the API key. Format: `projects/{project}/secrets/{secret}/versions/{version}` Note: You should grant `roles/secretmanager.secretAccessor` role to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. |
 | `keyName` | string | Required. The parameter name or the header name of the API key. E.g., If the API request is "https://example.com/act?X-Api-Key=", "X-Api-Key" would be the parameter name. |
 | `requestLocation` | string enum | Required. Key location in the request. Values: `REQUEST_LOCATION_UNSPECIFIED`, `HEADER`, `QUERY_STRING`. |
 
@@ -1147,7 +1147,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `gcsBucket` | string | Optional. The Cloud Storage (https://cloud.google.com/storage) bucket to store the session audio recordings. The URI must start with "gs://". Please choose a bucket location that meets your data residency requirements. Note: If the Cloud Storage bucket is in a different project from the app, you should grant `storage.objects.create` permission to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. |
+| `gcsBucket` | string | Optional. The Cloud Storage (https://cloud.google.com/storage) bucket to store the session audio recordings. The URI must start with "gs://". Please choose a bucket location that meets your data residency requirements. Note: If the Cloud Storage bucket is in a different project from the app, you should grant `storage.objects.create` permission to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. |
 | `gcsPathPrefix` | string | Optional. The Cloud Storage path prefix for audio recordings. This prefix can include the following placeholders, which will be dynamically substituted at serving time: - $project: project ID - $location: app location - $app: app ID - $date: session date in YYYY-MM-DD format - $session: session ID If the path prefix is not specified, the default prefix `$project/$location/$app/$date/$session/` will be used. |
 
 ### `BargeInConfig` fields
@@ -1175,7 +1175,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `token` | string | Required. The bearer token. Must be in the format `$context.variables.`. |
+| `token` | string | Required. The bearer token. Must be in the format `$context.variables.<name_of_variable>`. |
 
 ### `BigQueryExportSettings` fields
 
@@ -1183,7 +1183,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `dataset` | string | Optional. The BigQuery \*\*dataset ID\*\* to export the data to. |
 | `enabled` | boolean | Optional. Indicates whether the BigQuery export is enabled. |
-| `project` | string | Optional. The \*\*project ID\*\* of the BigQuery dataset to export the data to. Note: If the BigQuery dataset is in a different project from the app, you should grant `roles/bigquery.admin` role to the CES service agent `service-@gcp-sa-ces.iam.gserviceaccount.com`. |
+| `project` | string | Optional. The \*\*project ID\*\* of the BigQuery dataset to export the data to. Note: If the BigQuery dataset is in a different project from the app, you should grant `roles/bigquery.admin` role to the CES service agent `service-<PROJECT-NUMBER>@gcp-sa-ces.iam.gserviceaccount.com`. |
 
 ### `Blob` fields
 
@@ -1531,7 +1531,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `attributeValue` | string | Optional. Can be one of: 1. The numerical field value. 2. The duration spec for freshness: The value must be formatted as an XSD `dayTimeDuration` value (a restricted subset of an ISO 8601 duration value). The pattern for this is: `nDnM]`. |
+| `attributeValue` | string | Optional. Can be one of: 1. The numerical field value. 2. The duration spec for freshness: The value must be formatted as an XSD `dayTimeDuration` value (a restricted subset of an ISO 8601 duration value). The pattern for this is: `[nD][T[nH][nM][nS]]`. |
 | `boostAmount` | number (float) | Optional. The value between -1 to 1 by which to boost the score if the attribute_value evaluates to the value specified above. |
 
 ### `DataStoreToolBoostSpecs` fields
@@ -1637,15 +1637,15 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `oauthToken` | string | Required. Oauth token parameter name to pass through. Must be in the format `$context.variables.`. |
+| `oauthToken` | string | Required. Oauth token parameter name to pass through. Must be in the format `$context.variables.<name_of_variable>`. |
 
 ### `EndUserAuthConfigOauth2JwtBearerConfig` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `clientKey` | string | Required. Client parameter name to pass through. Must be in the format `$context.variables.`. |
-| `issuer` | string | Required. Issuer parameter name to pass through. Must be in the format `$context.variables.`. |
-| `subject` | string | Required. Subject parameter name to pass through. Must be in the format `$context.variables.`. |
+| `clientKey` | string | Required. Client parameter name to pass through. Must be in the format `$context.variables.<name_of_variable>`. |
+| `issuer` | string | Required. Issuer parameter name to pass through. Must be in the format `$context.variables.<name_of_variable>`. |
+| `subject` | string | Required. Subject parameter name to pass through. Must be in the format `$context.variables.<name_of_variable>`. |
 
 ### `EndpointControlPolicy` fields
 
@@ -1928,9 +1928,12 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `Agent.remoteDialogflowAgent`, `AmbientSoundConfig.gcsUri`, `ApiKeyConfig.apiKeySecretVersion`, `AudioRecordingConfig.gcsBucket`, `BigQueryExportSettings.project`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
-- Deprecated: `AmbientSoundConfig.prebuiltAmbientNoise` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement. REST JSON field name: `prebuiltAmbientNoise` (`prebuilt_ambient_noise` in the description), `prebuiltAmbientSound` (`prebuilt_ambient_sound` in the description).
-- Deprecated: `BargeInConfig.disableBargeIn` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). The Discovery document states no replacement. REST JSON field name: `disableBargeIn` (`disable_barge_in` in the description).
+- REST JSON name of the replacement of `BargeInConfig.disableBargeIn`: `ChannelProfile.disableBargeInControl` (`disable_barge_in_control` in the description).
+- Corrected from the Discovery document: the `<name_of_variable>` placeholder of the context-variable format, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
+- Corrected from the Discovery document: the `<PROJECT-NUMBER>` placeholder of the CES service agent address, which the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
+- Corrected from the Discovery document: the `dayTimeDuration` pattern, whose bracketed parts the Discovery text drops, is restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
+- Deprecated: `AmbientSoundConfig.prebuiltAmbientNoise` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: `prebuilt_ambient_noise` is deprecated in favor of `prebuilt_ambient_sound`." REST JSON field name: `prebuiltAmbientNoise` (`prebuilt_ambient_noise` in the description), `prebuiltAmbientSound` (`prebuilt_ambient_sound` in the description).
+- Deprecated: `BargeInConfig.disableBargeIn` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: `disable_barge_in` is deprecated in favor of `disable_barge_in_control` in ChannelProfile." REST JSON field name: `disableBargeIn` (`disable_barge_in` in the description).
 - Deprecated: `Conversation.channelType` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Please use input_types instead." REST JSON field name: `inputTypes` (`input_types` in the description).
 - Deprecated: `Conversation.messages` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Use turns instead."
 - Deprecated: `EvaluationMetricsThresholds.hallucinationMetricBehavior` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `golden_hallucination_metric_behavior` instead." REST JSON field name: `goldenHallucinationMetricBehavior` (`golden_hallucination_metric_behavior` in the description).

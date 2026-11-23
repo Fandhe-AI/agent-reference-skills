@@ -712,7 +712,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 ### Shape of `EvaluationResultGoldenExpectationOutcome`
 
-Generated from the Discovery schema (not in the official docs); values show each field type:
+Generated from the Discovery schema (not in the official docs); values show each field type; it lists every field, including mutually exclusive ones (proto `oneof`; set at most one of each set, see the table):
 
 ```json
 {
@@ -730,16 +730,12 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `EvaluationResultGoldenExpectationOutcome` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`semanticSimilarityResult`; see the table and Notes).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). Deprecated fields are left out (`semanticSimilarityResult`; see the table and Notes). Of each set of mutually exclusive fields (proto `oneof`), only the first is shown (`observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are left out; see the table and Notes).
 
 ```json
 {
   "expectation": {},
-  "observedAgentResponse": {},
-  "observedAgentTransfer": {},
-  "observedPayload": {},
   "observedToolCall": {},
-  "observedToolResponse": {},
   "outcome": "PASS",
   "toolInvocationResult": {}
 }
@@ -752,11 +748,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `expectation` | EvaluationGoldenExpectation | Output only. The expectation that was evaluated. |
-| `observedAgentResponse` | Message | Output only. The result of the agent response expectation. |
-| `observedAgentTransfer` | AgentTransfer | Output only. The result of the agent transfer expectation. |
-| `observedPayload` | `map<string, any>` | Output only. An observed custom payload. There are no expectations for custom payloads. This is only used for metrics calculation. The outcome is always SKIPPED. |
-| `observedToolCall` | ToolCall | Output only. The result of the tool call expectation. |
-| `observedToolResponse` | ToolResponse | Output only. The result of the tool response expectation. |
+| `observedAgentResponse` | Message | Output only. The result of the agent response expectation. Mutually exclusive with `observedToolCall`, `observedToolResponse`, `observedAgentTransfer`, `observedPayload` (proto `oneof result`; a response contains at most one; see Notes). |
+| `observedAgentTransfer` | AgentTransfer | Output only. The result of the agent transfer expectation. Mutually exclusive with `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedPayload` (proto `oneof result`; a response contains at most one; see Notes). |
+| `observedPayload` | `map<string, any>` | Output only. An observed custom payload. There are no expectations for custom payloads. This is only used for metrics calculation. The outcome is always SKIPPED. Mutually exclusive with `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer` (proto `oneof result`; a response contains at most one; see Notes). |
+| `observedToolCall` | ToolCall | Output only. The result of the tool call expectation. Mutually exclusive with `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` (proto `oneof result`; a response contains at most one; see Notes). |
+| `observedToolResponse` | ToolResponse | Output only. The result of the tool response expectation. Mutually exclusive with `observedToolCall`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` (proto `oneof result`; a response contains at most one; see Notes). |
 | `outcome` | string enum | Output only. The outcome of the expectation. Values: `OUTCOME_UNSPECIFIED`, `PASS`, `FAIL`, `SKIPPED`. |
 | `semanticSimilarityResult` | EvaluationResultSemanticSimilarityResult | Output only. The result of the semantic similarity check. Deprecated (`deprecated: true` in the Discovery document; see Notes). |
 | `toolInvocationResult` | EvaluationResultGoldenExpectationOutcomeToolInvocationResult | Output only. The result of the tool invocation check. |
@@ -1035,7 +1031,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `args` | `map<string, any>` | Optional. The input parameters and values for the tool in JSON object format. |
-| `context` | `map<string, any>` | Optional. The \[ToolCallContext\](https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. |
+| `context` | `map<string, any>` | Optional. The ToolCallContext (see https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. |
 | `mockConfig` | MockConfig | Optional. Mock configuration for the tool execution. If this field is set, tools that call other tools will be mocked based on the provided patterns and responses. |
 | `tool` | string | Optional. The name of the tool to execute. Format: projects/{project}/locations/{location}/apps/{app}/tools/{tool} |
 | `toolsetTool` | ToolsetTool | Optional. The toolset tool to execute. Only one tool should match the predicate from the toolset. Otherwise, an error will be returned. |
@@ -1062,7 +1058,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `state` | string enum | Optional. State of the version release. Values: `STATE_UNSPECIFIED`, `PENDING`, `RUNNING`, `DONE`, `EXPIRED`. |
+| `state` | string enum | Optional. State of the version release. Values: `STATE_UNSPECIFIED`, `PENDING` (deprecated, see Notes), `RUNNING`, `DONE` (deprecated, see Notes), `EXPIRED` (deprecated, see Notes). |
 | `trafficAllocations` | `array<ExperimentConfigVersionReleaseTrafficAllocation>` | Optional. Traffic allocations for the version release. |
 
 ### `ExperimentConfigVersionReleaseTrafficAllocation` fields
@@ -1079,7 +1075,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `appVersion` | string | Optional. The resource name of the app version to export. Format: `projects/{project}/locations/{location}/apps/{app}/versions/{version}`. |
 | `exportFormat` | string enum | Required. The format to export the app in. Values: `EXPORT_FORMAT_UNSPECIFIED`, `JSON`, `YAML`. |
-| `gcsUri` | string | Optional. The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs:///`. The exported app archive will be written directly to the specified GCS object. |
+| `gcsUri` | string | Optional. The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which to export the app. The format of this URI must be `gs://<bucket-name>/<object-name>`. The exported app archive will be written directly to the specified GCS object. |
 
 ### `ExportAppResponse` fields
 
@@ -1452,7 +1448,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `appContent` | string (byte) | Raw bytes representing the compressed zip file with the app folder structure. |
 | `appId` | string | Optional. The ID to use for the imported app. \* If not specified, a unique ID will be automatically assigned for the app. \* Otherwise, the imported app will use this ID as the final component of its resource name. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. |
 | `displayName` | string | Optional. The display name of the app to import. \* If the app is created on import, and the display name is specified, the imported app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. \* If the app is a reimport, this field should not be set. Providing a display name during reimport will result in an INVALID_ARGUMENT error. |
-| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs:///`. |
+| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs://<bucket-name>/<object-name>`. |
 | `ignoreAppLock` | boolean | Optional. Flag for overriding the app lock during import. If set to true, the import process will ignore the app lock. |
 | `importOptions` | ImportAppRequestImportOptions | Optional. Options governing the import process for the app. |
 | `jsonPatchContent` | string | Optional. Patch content as a JSON string. |
@@ -1486,7 +1482,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `conversationList` | ImportEvaluationsRequestConversationList | The conversations to import the evaluations from. |
 | `csvContent` | string (byte) | Raw bytes representing the csv file with the evaluations structure. |
-| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs:///`. |
+| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs://<bucket-name>/<object-name>`. |
 | `importOptions` | ImportEvaluationsRequestImportOptions | Optional. Options governing the import process for the evaluations. |
 
 ### `ImportEvaluationsRequestConversationList` fields
@@ -1966,7 +1962,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `ExportAppRequest.gcsUri`, `ImportAppRequest.gcsUri`, `ImportEvaluationsRequest.gcsUri`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
+- Corrected from the Discovery document: the `<bucket-name>` and `<object-name>` placeholders of the Cloud Storage URI format, which the Discovery text drops, are restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
+- Corrected from the Discovery document: the `ToolCallContext` link in `ExecuteToolRequest.context` has "for details" inside its URL, so it is written here as a plain URL.
 - Deprecated: `EvaluationResultGoldenExpectationOutcome.semanticSimilarityResult` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `EvaluationResultGoldenResultTurnReplayResult.toolInvocationScore` (v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use OverallToolInvocationResult instead."
 - Deprecated: `EvaluationResultScenarioResult.taskCompletionResult` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
@@ -1976,6 +1974,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `LanguageSettings.fallbackAction` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This feature is no longer supported." "Use `enable_multilingual_support` instead to improve handling of multilingual input." REST JSON field name: `enableMultilingualSupport` (`enable_multilingual_support` in the description).
 - Deprecated: `LfA2aV1OAuthFlows.implicit` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE instead."
 - Deprecated: `LfA2aV1OAuthFlows.password` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE or Device Code."
+- Mutually exclusive fields of `EvaluationResultGoldenExpectationOutcome`: `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related
