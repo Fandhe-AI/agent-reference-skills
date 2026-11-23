@@ -226,6 +226,7 @@ def invoke_tabular_sample(
 - The raw gcloud blocks end with a whitespace-only line in the source; that line is not copied.
 - The dedicated-endpoint `endpoint.predict(...)` line is a fragment in the source (it defines neither `endpoint` nor `instances`; `Endpoint.predict` takes `use_dedicated_endpoint` in google-cloud-aiplatform 2.10.0), so it is shown as text.
 - Corrected from the official docs: the invoke sample (`def invoke_tabular_sample(` with `http_request_body: Dict[str, Any]`, `aiplatform.init(...)` and `json.dumps(...)`) had no imports; `import json`, `from typing import Any, Dict` and `from google.cloud import aiplatform` were added.
+- Source inconsistency: the guide's `predict` failure body is `{"error": string}`, but Discovery `PredictResponse` has no `error`; neither states an HTTP error format.
 - Online inference over a shared endpoint is limited to 60 seconds and 1.5 MB payloads; see `choose-endpoint-type.md`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.

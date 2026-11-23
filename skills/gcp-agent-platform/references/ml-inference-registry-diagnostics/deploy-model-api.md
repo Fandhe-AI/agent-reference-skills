@@ -169,6 +169,8 @@ The response is a long-running operation:
 }
 ```
 
+This only starts the deployment: use `name` to view its status (Notes), and send predictions only after `done` is `true` with no `error` (Discovery `GoogleLongrunningOperation`).
+
 ### Deploy the model (Python)
 
 Adapted (not in the official docs): the source sample has no import lines although it uses `Optional`, `Dict`, `Sequence`, `Tuple`, `aiplatform` and `explain`; the imports were added (`from google.cloud import aiplatform` as in the source's endpoint-list sample, `explain` from `google.cloud.aiplatform.explain` in google-cloud-aiplatform 2.10.0).
