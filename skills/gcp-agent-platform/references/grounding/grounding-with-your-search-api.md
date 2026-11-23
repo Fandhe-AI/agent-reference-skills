@@ -153,7 +153,7 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, an invalid `Content-Length` (`400`) or a body over `MAX_BODY_BYTES` (`413`, with or without `Content-Length`) is refused before parsing, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, an invalid `Content-Length` (`400`) or a body over `MAX_BODY_BYTES` (`413`, with or without `Content-Length`) is refused before parsing, the `405` and these refusals are streamed so an unread body is not buffered, its log line no longer prints the query, and the first snippet no longer repeats the query (Notes).
 
 ```python
 import functions_framework
@@ -165,8 +165,8 @@ MAX_QUERY_CHARS = 1000
 # Placeholder: the largest request body you expect.
 MAX_BODY_BYTES = 16384
 
-def body_too_large():
-    return Response(iter([b'Request body too large']), status=413)
+def early_response(message, status):
+    return Response(iter([message.encode()]), status=status)
 
 @functions_framework.http
 def custom_search_wrapper(request):
@@ -174,14 +174,14 @@ def custom_search_wrapper(request):
     HTTP Cloud Function to provide a minimal, fixed response for Gemini grounding.
     """
     if request.method != 'POST':
-        return 'Only POST requests are accepted', 405
+        return early_response('Only POST requests are accepted', 405)
 
     declared_length = request.headers.get('Content-Length')
     if declared_length is not None:
         if not (declared_length.isascii() and declared_length.isdigit()):
-            return 'Invalid Content-Length', 400
+            return early_response('Invalid Content-Length', 400)
         if len(declared_length) > 10 or int(declared_length) > MAX_BODY_BYTES:
-            return body_too_large()
+            return early_response('Request body too large', 413)
 
     body = b''
     while len(body) <= MAX_BODY_BYTES:
@@ -190,7 +190,7 @@ def custom_search_wrapper(request):
             break
         body += chunk
     if len(body) > MAX_BODY_BYTES:
-        return body_too_large()
+        return early_response('Request body too large', 413)
 
     try:
         request_json = json.loads(body) if request.is_json else None
@@ -404,7 +404,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell.
-- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` and `MAX_BODY_BYTES` (`16384`) are placeholders, not documented limits; a present `Content-Length` is checked first, then at most `MAX_BODY_BYTES + 1` bytes are read from `request.stream`, so a chunked body without `Content-Length` is limited by the bytes actually read. Werkzeug 3.1.9 returns an empty stream when there is no `Content-Length` unless the WSGI server sets `wsgi.input_terminated`; gunicorn (the Functions Framework production server) and the Werkzeug development server set it for chunked requests. The `413` is a streamed response because Functions Framework 3.10.2 reads the rest of the body with `get_data()` after any non-streamed response (`read_request`), which would buffer an oversized body before answering. The server can therefore close the connection while an oversized upload is still being sent, so a client may get a send error before it reads the `413`. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
+- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` and `MAX_BODY_BYTES` (`16384`) are placeholders, not documented limits; a present `Content-Length` is checked first, then at most `MAX_BODY_BYTES + 1` bytes are read from `request.stream`, so a chunked body without `Content-Length` is limited by the bytes actually read. Werkzeug 3.1.9 returns an empty stream when there is no `Content-Length` unless the WSGI server sets `wsgi.input_terminated`; gunicorn (the Functions Framework production server) and the Werkzeug development server set it for chunked requests. Every response returned before the body is fully read (`405`, `400` for an invalid `Content-Length`, `413`) is streamed, because Functions Framework 3.10.2 reads the rest of the body with `get_data()` after any non-streamed response (`read_request`), which would buffer it. The server can therefore close the connection while the client is still sending, so a client may get a send error before it reads the status. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`, and stops with an error if the variable is set but not exported), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md.
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. The API Gateway monitoring and API key pages and the Cloud Run logging page (https://docs.cloud.google.com/api-gateway/docs/monitoring, https://docs.cloud.google.com/run/docs/logging) give no setting that keeps the query out of request logs; Cloud Run's pointer to Cloud Logging exclusions is about log resource usage. The REST schema's `authConfig.apiKeyConfig.httpElementLocation` lists `HTTP_IN_HEADER`, but this feature's page documents only the query form, so the examples don't use it.
 - Adapted from the official docs: step 0 enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable "$MANAGED_SERVICE"` enables the managed service of this API.

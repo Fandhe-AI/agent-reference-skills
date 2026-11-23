@@ -10,7 +10,7 @@ A session is a continuous stream of audio or text exchanged with a Gemini Live m
 
 ### Start a session (Gen AI SDK)
 
-Authenticate with an API key or application default credentials (ADC) first:
+This sample authenticates with application default credentials (ADC):
 
 ```bash
 gcloud auth application-default login
@@ -251,6 +251,7 @@ config = {
 - WebSockets (from the source): the connection uses a standard WebSocket handshake; "The endpoint is regional and uses OAuth 2.0 bearer tokens for authentication", typically passed in the WebSocket headers (`Authorization: Bearer [TOKEN]`). The source's example connects to `wss://{LOCATION}-aiplatform.googleapis.com/ws/google.cloud.aiplatform.v1.LlmBidiService/BidiGenerateContent` with the model `projects/{PROJECT_ID}/locations/{LOCATION}/publishers/google/models/{MODEL_ID}` and sends `{"setup": {"model": MODEL, "generation_config": config}}` first.
 - Gemini 3.8 Live context update fields: `system_instruction` "Replaces the system instruction from the setup message for the rest of the session."; `tools` "Replaces the session's entire list of tools. Include every tool that the model should still be able to use. To remove all tools, send an empty list."
 - `genai.Client(vertexai=True, ...)` as written in the source: google-genai 3.6.1 documents `vertexai` as "Legacy flag for `enterprise`" (`google/genai/client.py`), so both `vertexai=True` and `enterprise=True` select Agent Platform.
+- Authentication: the source says "you must authenticate to Gemini Enterprise Agent Platform using an API key or application default credentials (ADC)", but shows only the ADC command and this `project` / `location` client. The Python samples here use ADC and do not configure an API key; with `project` and `location` set, google-genai 3.6.1 ignores `GOOGLE_API_KEY` from the environment (`_api_client.py`).
 - Source inconsistency (not settled): this page says "You need to add the `input_audio_transcription` and `output_audio_transcription` objects and ensure `text` is included in `response_modalities`." and sets `["audio", "text"]`, while the Gemini Developer API says "The native audio models only support `AUDIO` response modality. If you need the model response as text, use the output audio transcription feature." (https://aistudio.google.com/docs/live-api/capabilities, Limitations). The session examples use `gemini-3.8-live` ("audio-to-audio" in the Gemini API docs index), so the example sends `["audio"]` with both transcription objects.
 - Session extension is only available with the Google Gen AI SDK, not Agent Studio.
 - If you need zero data retention, do not enable session resumption (default: disabled). Enable it with the `sessionResumption` field of `BidiGenerateContentSetup`; the server then sends periodic `SessionResumptionUpdate` messages.
