@@ -35,7 +35,7 @@ gcloud artifacts repositories create DOCKER_REPOSITORY \
     --description="Agent Platform Docker repository"
 ```
 
-For gated models like Llama 3.2, request access on Hugging Face and create an access token (**Your Profile > Settings > Access Tokens**, role of at least **Read**).
+For gated models like Llama 3.2, request access on Hugging Face and create an access token (**Your Profile > Settings > Access Tokens**, role of at least **Read**). Use it only to download the weights: the examples in [deploy-custom-vllm-upload-deploy.md](./deploy-custom-vllm-upload-deploy.md) read them from Cloud Storage and do not pass the token to the model.
 
 ### Container build files
 

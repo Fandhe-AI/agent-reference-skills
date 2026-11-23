@@ -104,48 +104,12 @@ curl -q --fail-with-body -X POST \
 
 Streaming response:
 
-```text
-data: {
-  "choices": [
-    {
-      "delta": {
-        "content": "CONTENT",
-        "role": "assistant"
-      },
-      "index": 0,
-      "logprobs": null
-    }
-  ],
-  "created": 1234567890,
-  "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789",
-  "model": "MODEL",
-  "object": "chat.completion.chunk",
-  "system_fingerprint": ""
-}
+Adapted (not in the official docs): each event is on one `data:` line; the source breaks the JSON across lines (Notes).
 
-data: {
-  "choices": [
-    {
-      "delta": {
-        "content": "CONTENT",
-        "role": "assistant"
-      },
-      "finish_reason": "stop",
-      "index": 0,
-      "logprobs": null
-    }
-  ],
-  "created": 1234567890,
-  "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789",
-  "model": "MODEL",
-  "object": "chat.completion.chunk",
-  "system_fingerprint": "",
-  "usage": {
-    "completion_tokens": 131,
-    "prompt_tokens": 14,
-    "total_tokens": 145
-  }
-}
+```text
+data: {"choices": [{"delta": {"content": "CONTENT", "role": "assistant"}, "index": 0, "logprobs": null}], "created": 1234567890, "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789", "model": "MODEL", "object": "chat.completion.chunk", "system_fingerprint": ""}
+
+data: {"choices": [{"delta": {"content": "CONTENT", "role": "assistant"}, "finish_reason": "stop", "index": 0, "logprobs": null}], "created": 1234567890, "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789", "model": "MODEL", "object": "chat.completion.chunk", "system_fingerprint": "", "usage": {"completion_tokens": 131, "prompt_tokens": 14, "total_tokens": 145}}
 
 data: [DONE]
 ```
@@ -216,6 +180,7 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Adapted from the official docs: the two Python samples use the client setup from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0) instead of `client = OpenAI()`. Measured with openai 3.58.0 and an in-memory transport: with only `OPENAI_BASE_URL` set, `OpenAI()` raises `OpenAIError` (missing credentials); with `OPENAI_API_KEY` also set, it sends that value as `Authorization: Bearer` to the configured URL.
 - Corrected from the official docs: that page indents its `client = OpenAICredentialsRefresher(...)` lines into the class body, where the class name is not yet defined; they are at module level here. The refresh runs when an attribute of `client` is read, so call through `client` (for example `client.chat.completions.create`) instead of keeping `client.chat.completions` in a variable.
 - The same page says "By default, service account access tokens last for 1 hour." Its environment variable setup, which exports an access token as `OPENAI_API_KEY`, is not reproduced: child processes would inherit the token.
+- Corrected from the official docs: the source's streaming response puts `data:` only on the first line of multi-line JSON. In the SSE format every data line needs its own `data:` field: for a later line with a colon, "Collect the characters on the line before the first U+003A COLON character (:), and let field be that string", so it is a different field (https://html.spec.whatwg.org/multipage/server-sent-events.html, retrieved 2026-11-24). Each event is one line here, with the same keys and values; the live API's exact spacing is not claimed.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related

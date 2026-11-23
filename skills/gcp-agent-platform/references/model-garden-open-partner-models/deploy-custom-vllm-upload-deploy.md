@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/op
 
 # Upload and Deploy a Custom vLLM Model
 
-After building a custom vLLM container image ([deploy-custom-vllm.md](./deploy-custom-vllm.md)), upload the model to Model Registry, create an endpoint, deploy the model, and verify it with a Raw Inference Request (`raw_predict`). The example uses Llama 3.2 3B from Hugging Face; weights can also be loaded from Cloud Storage.
+After building a custom vLLM container image ([deploy-custom-vllm.md](./deploy-custom-vllm.md)), upload the model to Model Registry, create an endpoint, deploy the model, and verify it with a Raw Inference Request (`raw_predict`). The examples load Llama 3.2 3B weights from a dedicated Cloud Storage bucket, so no Hugging Face token is stored on the model (Notes).
 
 ## Signature / Usage
 
 ### Load models from Cloud Storage
 
-Prefer weights already placed in a dedicated bucket: no Hugging Face token is then stored on the model (Notes). The custom container downloads the model from a Cloud Storage location instead of downloading it from Hugging Face. When you use Cloud Storage:
+Put the weights in a dedicated bucket first: the official Cloud Storage notebook downloads them from Hugging Face with `git clone` and copies them with `gcloud storage cp --recursive` (Notes). The custom container downloads the model from a Cloud Storage location instead of downloading it from Hugging Face. When you use Cloud Storage:
 
 - Set the `model_id` parameter in the `upload_model` function to a Cloud Storage URI, for example, `gs://my-bucket/my-models/llama_3_2_3B`.
 - Omit the `HF_TOKEN` variable from `env_vars` when you call `upload_model`.
@@ -32,33 +32,33 @@ gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
 
 When you deploy, pass the service account email to the `deploy` method: `service_account=SERVICE_ACCOUNT_EMAIL`.
 
+```python
+SERVICE_ACCOUNT_NAME = "vertexai-endpoint-sa"
+SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com"
+```
+
 ### Upload to Model Registry and deploy
 
 ```python
 DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu"
 ```
 
-With weights from Hugging Face, the token is passed in `serving_container_environment_variables`, which stores its value on the model in the immutable `containerSpec.env`. Treat it as readable by any principal who can read the model (`models.get`); this field has no Secret Manager reference (Notes).
-
-Adapted (not in the official docs): the Hugging Face token is read from the `HF_TOKEN` environment variable instead of a string literal.
+Adapted (not in the official docs): `model_id` is a Cloud Storage URI and the Hugging Face token variable is removed, because the official sample's token would be stored on the model (Notes). Use the `BUCKET_NAME` of the grant above, with no trailing slash.
 
 ```python
-import os
-
-hf_token = os.environ["HF_TOKEN"]
 model_name = "gpu-llama3_2_3B-serve-vllm"
-model_id = "meta-llama/Llama-3.2-3B"
+model_id = "gs://BUCKET_NAME/my-models/llama_3_2_3B"
 machine_type = "g2-standard-8"
 accelerator_type = "NVIDIA_L4"
 accelerator_count = 1
 ```
 
-For Cloud Storage weights, remove `HF_TOKEN` from `env_vars`, and remove `hf_token` from the variables above, the functions, and the call.
+Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does (Notes).
 
 ```python
 from google.cloud import aiplatform
 
-def upload_model_gpu(model_name, model_id, hf_token, accelerator_count, docker_uri):
+def upload_model_gpu(model_name, model_id, accelerator_count, docker_uri):
     vllm_args = [
         "python3", "-m", "vllm.entrypoints.openai.api_server",
         "--host=0.0.0.0", "--port=8080", f"--model={model_id}",
@@ -66,7 +66,6 @@ def upload_model_gpu(model_name, model_id, hf_token, accelerator_count, docker_u
         "--enable-prefix-caching", f"--tensor-parallel-size={accelerator_count}",
     ]
     env_vars = {
-        "HF_TOKEN": hf_token,
         "LD_LIBRARY_PATH": "$LD_LIBRARY_PATH:/usr/local/nvidia/lib64",
     }
     model = aiplatform.Model.upload(
@@ -82,14 +81,13 @@ def upload_model_gpu(model_name, model_id, hf_token, accelerator_count, docker_u
     )
     return model
 
-def upload_model_tpu(model_name, model_id, hf_token, tpu_count, docker_uri):
+def upload_model_tpu(model_name, model_id, tpu_count, docker_uri):
     vllm_args = [
         "python3", "-m", "vllm.entrypoints.openai.api_server",
         "--host=0.0.0.0", "--port=8080", f"--model={model_id}",
         "--max-model-len=2048", "--enable-prefix-caching",
         f"--tensor-parallel-size={tpu_count}",
     ]
-    env_vars = {"HF_TOKEN": hf_token}
     model = aiplatform.Model.upload(
         display_name=model_name,
         serving_container_image_uri=docker_uri,
@@ -97,19 +95,17 @@ def upload_model_tpu(model_name, model_id, hf_token, tpu_count, docker_uri):
         serving_container_ports=[8080],
         serving_container_predict_route="/v1/completions",
         serving_container_health_route="/health",
-        serving_container_environment_variables=env_vars,
         serving_container_shared_memory_size_mb=(16 * 1024),  # 16 GB
         serving_container_deployment_timeout=1800,
     )
     return model
 
-def upload_model_cpu(model_name, model_id, hf_token, docker_uri):
+def upload_model_cpu(model_name, model_id, docker_uri):
     vllm_args = [
         "python3", "-m", "vllm.entrypoints.openai.api_server",
         "--host=0.0.0.0", "--port=8080", f"--model={model_id}",
         "--max-model-len=2048",
     ]
-    env_vars = {"HF_TOKEN": hf_token}
     model = aiplatform.Model.upload(
         display_name=model_name,
         serving_container_image_uri=docker_uri,
@@ -117,21 +113,22 @@ def upload_model_cpu(model_name, model_id, hf_token, docker_uri):
         serving_container_ports=[8080],
         serving_container_predict_route="/v1/completions",
         serving_container_health_route="/health",
-        serving_container_environment_variables=env_vars,
         serving_container_shared_memory_size_mb=(16 * 1024),  # 16 GB
         serving_container_deployment_timeout=1800,
     )
     return model
 
 # Example for GPU:
-vertexai_model = upload_model_gpu(model_name, model_id, hf_token, accelerator_count, DOCKER_URI)
+vertexai_model = upload_model_gpu(model_name, model_id, accelerator_count, DOCKER_URI)
 ```
 
 ```python
 endpoint = aiplatform.Endpoint.create(display_name=f"model_name-endpoint")
 ```
 
-Use this call only on the new, empty `endpoint` created above: `traffic_percentage=100` leaves any model already deployed there with no traffic (Notes). With Cloud Storage weights, also pass `service_account=SERVICE_ACCOUNT_EMAIL`.
+Use this call only on the new, empty `endpoint` created above: `traffic_percentage=100` leaves any model already deployed there with no traffic (Notes).
+
+Adapted (not in the official docs): added `service_account=SERVICE_ACCOUNT_EMAIL`, so the container can read the weights from the bucket (Notes).
 
 ```python
 # Example for GPU:
@@ -143,6 +140,7 @@ vertexai_model.deploy(
     accelerator_count=accelerator_count,
     traffic_percentage=100,
     deploy_request_timeout=1800,
+    service_account=SERVICE_ACCOUNT_EMAIL,
     min_replica_count=1,
     max_replica_count=4,
     autoscaling_target_accelerator_duty_cycle=60,
@@ -187,9 +185,10 @@ for choice in result["choices"]:
 
 - `upload_model_*` varies by device type because of different vLLM arguments and environment variables. Container port `8080`, predict route `/v1/completions`, health route `/health`.
 - Model deployment might take 20 to 30 minutes. For TPUs, omit the `accelerator_type` and `accelerator_count` parameters, and use `autoscaling_target_request_count_per_minute=60`. For CPUs, omit the `accelerator_type` and `accelerator_count` parameters, and use `autoscaling_target_cpu_utilization=60`.
-- Corrected from the official docs: the Hugging Face token was written as `hf_token = "your-hugging-face-auth-token"`, an inline credential literal; it is read from the environment here. The token is still passed to the container as the `HF_TOKEN` environment variable, as in the source. Gated models need prior access approval on Hugging Face.
+- Adapted from the official docs: the official sample sets `hf_token = "your-hugging-face-auth-token"` and `model_id = "meta-llama/Llama-3.2-3B"`, takes `hf_token` in each `upload_model_*` function, and passes it as `HF_TOKEN` in `env_vars`. This page does not, because `serving_container_environment_variables` stores the value on the model in the immutable `containerSpec.env`, where any principal who can read the model (`models.get`) can read it. Every runnable example here uses the source's Cloud Storage path instead: a `gs://` `model_id`, no `HF_TOKEN`, and `service_account` on `deploy`. Gated models need prior access approval on Hugging Face.
+- Adapted from the official docs: the Cloud Storage flow follows the official notebook `vertexai_serving_vllm_tpu_gcs_llama3_2_3B.ipynb` (https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/vertexai_serving_vllm_tpu_gcs_llama3_2_3B.ipynb, retrieved 2026-11-24). It downloads the weights from Hugging Face with `git clone`, copies them with `gcloud storage cp --recursive`, calls `Model.upload` without environment variables, and passes `service_account` to `deploy`; its download cells are not reproduced here. Its `cloud-build/entrypoint.sh` (same commit) copies a `--model=gs://...` URI with `gcloud storage cp -r "$gcs_uri/*"` to a local directory, so the URI is a directory with no trailing slash.
 - Not in the official docs: in the Discovery documents (`aiplatform.v1`, `v1beta1`), `ModelContainerSpec.env` is `Immutable` and holds plain `EnvVar` name / value pairs; `SecretEnvVar` is used only by `ReasoningEngineSpecDeploymentSpec.secretEnv`. `Model.containerSpec` has no input-only marker, and `models.get` returns `Model`. In google-cloud-aiplatform 2.10.0, `Model.upload` copies `serving_container_environment_variables` into `container_spec.env`, and `Model.container_spec` returns that field. The source gives no Secret Manager path for this container.
-- Suspected source quirks left verbatim (no verification source settles them): `DOCKER_URI = f"LOCATION-docker.pkg.dev/..."` and `display_name=f"model_name-endpoint"` are f-strings without interpolation, so substitute real values yourself; the source also defines `SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com"` the same way (omitted here).
+- Suspected source quirks left verbatim (no verification source settles them): `DOCKER_URI = f"LOCATION-docker.pkg.dev/..."`, `SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com"` and `display_name=f"model_name-endpoint"` are f-strings without interpolation, so substitute real values yourself.
 - Adapted from the official docs: the source grants the role on the whole project (`gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_EMAIL" --role="roles/storage.objectViewer"`), which applies to every bucket in the project. The grant here is on the model bucket; the role's lowest-level grant resource is a managed folder (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14).
 - Deploying creates billable endpoints (accelerators, min replica count 1); try it in a disposable project and delete the endpoint and unused models afterward.
 - Uses `google.cloud.aiplatform` (Model Registry and Endpoint classes); this is not the generative AI module of the Vertex AI SDK.

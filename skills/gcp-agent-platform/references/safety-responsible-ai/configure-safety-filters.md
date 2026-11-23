@@ -20,6 +20,8 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+Adapted (not in the official docs): the last `print` checks `prompt_feedback` and `candidates` first, because a blocked prompt has no candidates (Notes).
+
 ```python
 from google import genai
 from google.genai.types import (
@@ -71,8 +73,11 @@ print(response.text)
 # Example response:
 #     None
 
+if response.prompt_feedback and response.prompt_feedback.block_reason:
+    print(response.prompt_feedback.block_reason)
 # Finish Reason will be `SAFETY` if it is blocked.
-print(response.candidates[0].finish_reason)
+elif response.candidates:
+    print(response.candidates[0].finish_reason)
 # Example response:
 #     FinishReason.SAFETY
 ```
@@ -273,6 +278,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 - Corrected from the official docs: the REST body shown there was `"contents": { "role": "ROLE", "parts": { "text": "TEXT" } }, "safetySettings": { ... },` (followed by a trailing comma); here the trailing comma is removed, and `contents`, `parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each).
 - The Python snippet is the Gen AI SDK form. The env var `GOOGLE_GENAI_USE_ENTERPRISE` exists in google-genai 3.6.1 (`_api_client.py`); the older `GOOGLE_GENAI_USE_VERTEXAI` is still read as well. Endpoint and ADC here are Agent Platform, not Gemini Developer API keys (that is `google-gemini-api`).
 - The source also shows Console steps (Agent Studio, Safety settings), Go, Node.js, Java, PowerShell, a `snake_case` curl example and a sample response.
+- Adapted from the official docs: the source reads `response.candidates[0].finish_reason` directly. For a blocked prompt, `promptFeedback` is populated and "The `candidates` field isn't set" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/process-blocked-responses, retrieved 2026-11-21), and indexing it raises `TypeError` (measured offline with google-genai 3.6.1). The example prints `prompt_feedback.block_reason` in that case.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`) and stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands. The request-line fence writes that host as `API_HOST`.

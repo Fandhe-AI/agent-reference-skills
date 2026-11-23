@@ -22,10 +22,16 @@ Add the export line to `.bashrc` (for `/bin/bash`) or `.zshrc` (for `/bin/zsh`):
 export GOOGLE_API_KEY=YOUR_API_KEY
 ```
 
-Apply the change:
+Apply the change. For `/bin/bash`:
 
 ```bash
 source ~/.bashrc
+```
+
+For `/bin/zsh`:
+
+```bash
+source ~/.zshrc
 ```
 
 ## Notes
