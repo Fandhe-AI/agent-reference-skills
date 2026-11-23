@@ -57,7 +57,7 @@ By end-user:
 
 ### Escalation to the targeted queue
 
-Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**.
+Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**, and `ko` with that queue's language (the custom payload pages describe `language` only for a fallback queue: "the queue language to fall back to.").
 
 ```json
 {
