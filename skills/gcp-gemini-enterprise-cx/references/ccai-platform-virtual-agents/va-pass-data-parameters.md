@@ -50,7 +50,8 @@ Session metadata file:
 4. On the **Outbound SIP Configuration panel**, enter the **Destination SIP URI** in `+ccNumber@fqdn` format (256 character limit).
 5. In the **Pass Data Parameters** section, set the toggle to **On** (it cannot be enabled until the **Destination SIP URI** has been entered).
    Not in the official docs: before you add parameters in the next step, confirm the destination and the purpose of the transfer, and add explicitly only the non-sensitive fields that the transfer needs; do not forward fields that carry credentials or customer identifiers.
-6. Click **Add Parameter**. For a fixed parameter, select **Type** **Fixed** and enter **Destination Field** and **Destination Value**. For a dynamic parameter, select **Type** **Dynamic**, **Source** **SIP Header**, then **Incoming Field** (free text) and **Destination Field**.
+6. Click **Add Parameter**. For a fixed parameter, select **Type** **Fixed** and enter **Destination Field** and **Destination Value**. For a dynamic parameter, select **Type** **Dynamic**, **Source** **SIP Header**, then **Incoming Field** (free text) and **Destination Field**. Click **Save**.
+7. In **Data Records**, choose whether session metadata files or CRM records include the parameters. Click **Save**, then **Back to Settings**.
 
 ### Pass data parameters to virtual agents and virtual task assistants
 
@@ -61,6 +62,7 @@ Data parameters gather data from incoming calls, hold it during the call, and pa
 - SIP header: **Type** **Dynamic**, **Source** **SIP Header**, **Incoming Field** (free text), **Destination Field**.
 - Form (Virtual Task Assistant only): **Type** **Dynamic**, **Source** **Form**; enter the field name to display on the Agent Adapter; **Required** means it must be filled prior to transferring the session; enter the destination parameter (changes are accepted without being validated).
 - Enable at the queue level: **Settings > Queue > IVR**, select the queue, confirm Virtual Agents are assigned, click **Edit Virtual Agent Assignments**, and set **Pass Data Parameters** to **On**.
+- Click **Save** after a metadata or form parameter (the source shows none for the others), then complete **Data Records** as above.
 
 ### Pass data parameters from the web SDK to a virtual agent
 
