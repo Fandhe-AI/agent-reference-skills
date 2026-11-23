@@ -12,7 +12,7 @@ Gemini Live API enables low-latency, real-time voice and video interactions with
 
 Select the guide that matches your development environment.
 
-The excerpt below comes from inside an `async` method of the `GeminiLive` class in the Gen AI SDK tutorial ([get-started-sdk.md](./get-started-sdk.md)); `self`, `config`, `send_audio`, `send_video` and `receive_responses` come from the surrounding code there, and `asyncio` must be imported.
+This is the Gen AI SDK tutorial's block ([get-started-sdk.md](./get-started-sdk.md)), not `gemini_live.py`'s code (Notes). It cannot run alone: it needs an `async` function and defines none of `self`, `config`, `asyncio`, `send_audio`, `send_video`, `receive_responses`.
 
 ```python
 # Connects using the SDK
@@ -51,7 +51,7 @@ async with self.client.aio.live.connect(model=self.model, config=config) as sess
 ## Notes
 
 - Key features listed by the source: high audio quality (natural, realistic-sounding speech across multiple languages); prebuilt and custom voices (30 prebuilt HD voices or replicate a custom voice per session); multilingual support (converse in 24 supported languages); barge-in (users can interrupt the model at any time); affective dialog (adapts response style and tone to match the user's input expression); tool use (function calling and Google Search); audio transcriptions (text transcripts of both user input and model output); proactive audio (control when the model responds and in what contexts).
-- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-sdk (the `GeminiLive` wrapper of the demo app; the overview page has no code block).
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-sdk (the overview page has no code block). Source inconsistency: `gemini_live.py` at the commit in get-started-sdk.md uses `asyncio.create_task`, not `asyncio.gather`.
 - AI coding assistants: the Gemini Live API agent skill `gemini-live-api` is installed from the `google/skills` GitHub repository with `npx skills add google/skills --skill gemini-live-api`.
 - Example use cases listed in the source: branded corporate ambassadors, e-commerce and retail, gaming, next-gen interfaces (robotics, smart glasses, vehicles), healthcare navigation, financial services triage, education.
 - For transcription as the end goal rather than as a side channel of a conversation, the source points to Gemini 3.5 Transcribe.
