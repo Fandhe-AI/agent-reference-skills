@@ -54,7 +54,7 @@ ENDPOINT_ID=$(set -o pipefail; endpoint_name=$(cat endpoint-name.txt) && [ -n "$
 
 Skip this if the create command succeeded. To deploy to an endpoint you already have, run this; it replaces any earlier `ENDPOINT_ID`. Write the network's full name with the project number, the format of `Endpoint.network`.
 
-Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, the name is read from `endpoint-name.txt`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name and `describe` shows that its `network` is `FULLY_QUALIFIED_NETWORK_NAME` with no Private Service Connect setting; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
+Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, the name is read from `endpoint-name.txt`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name and `describe` shows that its `network` is `FULLY_QUALIFIED_NETWORK_NAME` with no Private Service Connect setting or deployed model; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
 ```bash
 ENDPOINT_ID=$(set -o pipefail
@@ -71,10 +71,13 @@ ENDPOINT_ID=$(set -o pipefail
     --format=json |
     jq -er --arg net 'FULLY_QUALIFIED_NETWORK_NAME' 'select(.network == $net and
       .privateServiceConnectConfig == null and (.enablePrivateServiceConnect | not)) |
-      .name | split("/")[-1]') &&
+      if (.deployedModels // [] | length) > 0 then error("endpoint already has a model")
+      else .name | split("/")[-1] end') &&
 [ -n "$ENDPOINT_ID" ] ||
-{ echo "expected one private endpoint on that network" >&2; ENDPOINT_ID=; false; }
+{ echo "expected one empty private endpoint on that network" >&2; ENDPOINT_ID=; false; }
 ```
+
+If it already has a model, use a new endpoint or send predictions to that model.
 
 ### Deploy and get the inference URI
 
@@ -169,7 +172,7 @@ Use `HOST_PROJECT_ID` only for the peering command. The endpoint is in the clien
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do. Display names are free text, so `--display-name` comes from `endpoint-name.txt` through a quoted variable, so spaces, apostrophes and `$(...)` in the name stay literal. Project, region, network and numeric IDs stay placeholders because their formats are restricted.
 - Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID:?no unique endpoint}"`. The source looks up the ID "After you deploy the endpoint"; here the ID is obtained first because the deploy command on deploy-model-api.md needs it.
 - The source's Shared VPC steps use `--project=HOST_PROJECT_ID` for peering and `--project=CLIENT_PROJECT_ID` for `create`, and show no deploy step. Deploy, `describe` and inference use `CLIENT_PROJECT_ID` because `ENDPOINT_ID` names no project and the endpoint's resource name is `projects/{project}/locations/{location}/endpoints/{endpoint}` in the project where it was created.
-- Adapted from the official docs: the source's `create` keeps no ID and its lookup compares only the display name, so after a failed `create` it could return an existing public endpoint or one on another VPC. gcloud 593.0.0 `ai endpoints create` waits for the operation and returns its `response` (`Operation.response`: "If the original method is standard `Get`/`Create`/`Update`, the response should be the resource"), and the example reads the ID from that `name`. For an existing endpoint it requires, from `describe`, the intended `network` and neither `privateServiceConnectConfig` nor `enablePrivateServiceConnect`. `Endpoint.network` (aiplatform v1 and v1beta1): "If left unspecified, the Endpoint is not peered with any network", format `projects/{project}/global/networks/{network}`, "Where `{project}` is a project number"; "network and private_service_connect_config are mutually exclusive."
+- Adapted from the official docs: the source's `create` keeps no ID and its lookup compares only the display name, so after a failed `create` it could return an existing public endpoint or one on another VPC. gcloud 593.0.0 `ai endpoints create` waits for the operation and returns its `response` (`Operation.response`: "If the original method is standard `Get`/`Create`/`Update`, the response should be the resource"), and the example reads the ID from that `name`. For an existing endpoint it requires, from `describe`, the intended `network` and neither `privateServiceConnectConfig` nor `enablePrivateServiceConnect`, and no `deployedModels` (one model only). `Endpoint.network` (aiplatform v1 and v1beta1): "If left unspecified, the Endpoint is not peered with any network", format `projects/{project}/global/networks/{network}`, "Where `{project}` is a project number"; "network and private_service_connect_config are mutually exclusive."
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example drops the filter and compares `.displayName` exactly with `jq --arg`.
 - Adapted from the official docs: the request is plaintext HTTP, so `-q --noproxy '*'` skips `.curlrc` and proxy settings such as `http_proxy` (`man curl` 8.7.1: `-q` must be "the first parameter"; `*` "matches all hosts").
