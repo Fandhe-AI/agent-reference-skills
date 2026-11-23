@@ -8,7 +8,7 @@ Deploying a model for online inference needs an endpoint. Types: dedicated publi
 
 ## Signature / Usage
 
-Creating a private endpoint (private services access) by adding `--network`:
+Tuned Gemini models can only be deployed to shared public endpoints, and private services access endpoints have no encryption in transit (see the table below). Creating a private endpoint (private services access) by adding `--network`:
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
 
@@ -49,7 +49,6 @@ gcloud beta ai endpoints create \
 - Public endpoints are reachable over the public internet and need no private network infrastructure. A dedicated public endpoint is faster than a shared one, provides production isolation, larger payloads and longer timeouts; its traffic is isolated from other users'. Dedicated public endpoints are recommended as a best practice.
 - Dedicated private endpoints using Private Service Connect provide a secure connection for private communication between on-premises and Google Cloud, and can control Google API traffic through Private Service Connect APIs; recommended as a best practice.
 - Private endpoints use private services access over a VPC Network Peering connection.
-- Tuned Gemini models can only be deployed to shared public endpoints.
 - Dedicated online inference also supports the Chat Completions API.
 - The comparison table is copied from the source, including its links; the cost row names "Vertex AI Inference" and links to the Agent Platform pricing page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (same scope; this page has no code).

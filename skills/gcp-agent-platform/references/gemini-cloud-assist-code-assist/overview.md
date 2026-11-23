@@ -10,6 +10,8 @@ Gemini Cloud Assist is a Preview, multi-agent assistant for designing, deploying
 
 ### Enable the API
 
+Caution (from https://docs.cloud.google.com/cloud-assist/set-up-gemini): Gemini Cloud Assist can store data in any Google Cloud data center globally. You shouldn't enable the Gemini Cloud Assist API for projects that have data residency or [customer-managed encryption key](https://docs.cloud.google.com/kms/docs/cmek) requirements.
+
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration.
 
 ```bash

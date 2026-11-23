@@ -8,6 +8,8 @@ An administrator must complete initial setup for a project or a folder before te
 
 ## Signature / Usage
 
+Caution (from the source): Gemini Cloud Assist can store data in any Google Cloud data center globally. You shouldn't enable the Gemini Cloud Assist API for projects that have data residency or [customer-managed encryption key](https://docs.cloud.google.com/kms/docs/cmek) requirements.
+
 ### Enable APIs and grant roles with gcloud (project)
 
 ```bash
@@ -82,7 +84,7 @@ Copy the policy returned by `getIamPolicy` to a new JSON file. For each role bel
 }
 ```
 
-Apply the updated policy with `setIamPolicy`. The request body must wrap the policy in a `policy` object (see Notes):
+Apply the updated policy with `setIamPolicy`. It replaces the project's whole allow policy, so try it in a disposable project first. The request body must wrap the policy in a `policy` object (see Notes):
 
 Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
 
@@ -96,11 +98,10 @@ curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
 
 ## Notes
 
-- Caution: Gemini Cloud Assist can store data in any Google Cloud data center globally. Do not enable the Gemini Cloud Assist API for projects that have data residency or customer-managed encryption key (CMEK) requirements.
 - Important: projects added to a configured folder later do not automatically have Gemini Cloud Assist enabled; enable it for each new project.
 - At folder level, API enablement applies to all existing projects in the folder; block exceptions with the "Restrict Resource Service Usage" organization policy constraint on those projects.
 - The REST `services:enable` call returns a long-running operation whose `name` can be used to check the status; the source does not show polling it.
-- The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `setIamPolicy` replaces the project's whole allow policy, so try it in a disposable project first. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
+- The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
 - Required APIs: `geminicloudassist.googleapis.com` (enabling it also enables the Gemini for Google Cloud API, `cloudaicompanion.googleapis.com`), plus `cloudasset.googleapis.com`, `designcenter.googleapis.com`, `appoptimize.googleapis.com` and `apphub.googleapis.com`. Roles to grant: Gemini Cloud Assist User (`roles/geminicloudassist.user`) and Cloud Asset Viewer (`roles/cloudasset.viewer`).
 - Folder setup is console only; the gcloud CLI and the API can't set up folders. In folder setup, grant the same two roles on the folder. For applications in a folder, also enable application management at the folder level (this creates a management project linked to a billing account) and grant the same roles on the management project.
 - If the organization uses custom constraints, check the "Permissions required for chat" section of the IAM requirements page so chat is not blocked.

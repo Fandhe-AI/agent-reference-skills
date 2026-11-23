@@ -31,7 +31,7 @@ gcloud services enable dns.googleapis.com --project=PROJECT_ID
 
 ### Create a private endpoint
 
-Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
+Before creating one: private endpoints don't support SSL/TLS, you can use only one network for all private endpoints in a Google Cloud project, and the Private Service Access endpoint does not support tuned foundation models (Notes). Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
 

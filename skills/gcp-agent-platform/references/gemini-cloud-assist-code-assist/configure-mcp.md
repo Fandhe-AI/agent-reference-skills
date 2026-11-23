@@ -8,6 +8,8 @@ Model Context Protocol (MCP) exposes Gemini Cloud Assist and Application Design 
 
 ## Signature / Usage
 
+Important (from the source): Integrating Gemini Cloud Assist with third-party tools using MCP is in private preview. To request access, contact your Google Cloud account team.
+
 ### Authenticate with Application Default Credentials
 
 ```bash
@@ -60,7 +62,7 @@ gcloud auth application-default login
 
 ### Gemini CLI
 
-Install as an extension:
+Install as an extension. The command installs from this GitHub repository, so review the repository first:
 
 ```bash
 gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp
@@ -141,8 +143,7 @@ Skill file layout for Gemini CLI:
 - Required permission: `mcp.tools.call` (the name in the IAM roles and permissions reference, https://docs.cloud.google.com/iam/docs/roles-permissions/mcp, and on the IAM requirements page), included in roles such as `roles/geminicloudassist.user`, `roles/geminicloudassist.editor` and `roles/geminicloudassist.admin`. This source page writes it `mcp.googleapis.com/tools.call`, which is not the IAM permission name.
 - OAuth redirect URIs for client tools: ChatGPT `https://chatgpt.com/connector_platform_oauth_redirect` (origin `https://chatgpt.com`); Claude.ai, Claude Code and Claude Desktop `https://claude.ai/api/mcp/auth_callback`; Cursor web `https://www.cursor.com/agents/mcp/oauth/callback`; Cursor desktop `http://localhost:8787/callback`; Gemini Enterprise `https://vertexaisearch.cloud.google.com/oauth-redirect`.
 - Recommended skill routing in the source's `SKILL.md`: `design_infra` commands are `manage_app_design`, `generate_terraform`, `generate_gcloud`, `generate_bigquery`, `generate_kubernetes_yaml` and `debug_deployment`; `invoke_operation` operation types are `GKE_APPLY` (raw YAML manifests) and `GKE_PATCH` (JSON patches), with `userQuery` as a stringified JSON object holding `operation_type` and `gke_apply` or `gke_patch` details; every Gemini Cloud Assist tool returns a `contextId` to pass on later turns.
-- `gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp` installs a Gemini CLI extension from that GitHub repository; review the repository before installing it.
-- Private preview: integrating Gemini Cloud Assist with third-party tools using MCP requires requesting access from your Google Cloud account team. Preview terms apply (Pre-GA Offering Terms).
+- Preview terms apply (Pre-GA Offering Terms).
 - Do not treat these MCP tools as stable APIs or configure them through procedural API clients; tool names and parameters may be renamed, redefined, removed or added. The capabilities stay stable but the invocation interface changes.
 - The source step "Enable the MCP service in your project" uses `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`; that command is not present in the gcloud 593.0.0 help (only a removed `gcloud beta api-registry mcp enable` exists), so it is not reproduced in a fence. Verify it against your installed gcloud. Also install the gcloud CLI beta components.
 - Creating an OAuth 2.0 client needs `oauthconfig.clients.create`, which `roles/geminicloudassist.user` normally lacks; for third-party clients that need OAuth credentials (Claude, ChatGPT, Cursor) the source recommends that an administrator creates one shared client ID and secret per client tool. Treat client secrets like passwords; the secret can be copied only once. Keep secrets in environment variables as the Cursor block does.

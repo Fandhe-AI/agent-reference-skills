@@ -10,6 +10,8 @@ Administrators can set persistent custom instructions that shape Gemini Cloud As
 
 ### Before you begin
 
+Caution (from https://docs.cloud.google.com/cloud-assist/set-up-gemini): Gemini Cloud Assist can store data in any Google Cloud data center globally. You shouldn't enable the Gemini Cloud Assist API for projects that have data residency or [customer-managed encryption key](https://docs.cloud.google.com/kms/docs/cmek) requirements.
+
 From the source: "Verify that Gemini Cloud Assist is set up for your Google Cloud project". Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini (enabling the Gemini Cloud Assist API):
 
 ```bash

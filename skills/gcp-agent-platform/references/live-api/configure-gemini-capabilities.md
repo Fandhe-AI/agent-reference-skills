@@ -148,7 +148,7 @@ Install ADK with the `mcp` extra:
 pip install "google-adk[mcp]"
 ```
 
-Replace `PROJECT_ID` with your Google Cloud project ID and `MCP_SERVER_URL` with your Streamable HTTP MCP server URL (for example, `http://127.0.0.1:8765/mcp`).
+Replace `PROJECT_ID` with your Google Cloud project ID and `MCP_SERVER_URL` with your Streamable HTTP MCP server URL (for example, `http://127.0.0.1:8765/mcp`). ADK runs whatever tools that server exposes when the model calls them, so expose only tools you trust the model to call and use a server you control.
 
 Adapted (not in the official docs): the loop ends on the `turn_complete` that follows any tool response, whether or not a transcription arrived; `asyncio.timeout(120)` (Python 3.11 or later) bounds it, and `live_request_queue.close()` runs in `finally`; tool calls and responses are logged by name only, not with their arguments or results (Notes).
 
@@ -248,6 +248,8 @@ if __name__ == "__main__":
 
 ### Affective dialog
 
+Affective dialog configuration is only required for `gemini-live-2.5-flash-native-audio`. This section doesn't apply to `gemini-3.8-live`.
+
 ```python
 config = LiveConnectConfig(
     response_modalities=["AUDIO"],
@@ -256,6 +258,8 @@ config = LiveConnectConfig(
 ```
 
 ### Proactive audio
+
+Proactive audio configuration is only required for `gemini-live-2.5-flash-native-audio`. Proactive audio is included in `gemini-3.8-live`.
 
 Adapted (not in the official docs): added the import; `ProactivityConfig` and `LiveConnectConfig` are in `google.genai.types` (google-genai 3.6.1).
 
@@ -288,10 +292,10 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 
 - Function calling: "To enable function calling, include `function_declarations` in the `tools` list in the setup message". The model generates a function call; your application executes the code and sends the results back to the model.
 - MCP tools: "The Google Gen AI SDK doesn't automatically execute Model Context Protocol (MCP) tool calls in Gemini Live API sessions." Either manage MCP tool calls directly (your application manages the MCP client session, executes tool calls and returns results with `send_tool_response`) or use the ADK `McpToolset` class, which discovers tools from your MCP server, converts their schemas into function declarations, runs MCP tool calls during the bidirectional stream, and sends the tool responses back to the model. The ADK sample's `live_request_queue.send_content(...)` is the ADK `LiveRequestQueue` method (google-adk 2.15.0 `google/adk/live/live_request_queue.py`), not the Gen AI SDK session method `send_client_content`.
-- Affective dialog: "Affective dialog configuration is only required for `gemini-live-2.5-flash-native-audio`. This section doesn't apply to `gemini-3.8-live`." When enabled, the model attempts to understand and respond based on the tone of voice and emotional expressions of the user.
-- Proactive audio: "Proactive audio configuration is only required for `gemini-live-2.5-flash-native-audio`. Proactive audio is included in `gemini-3.8-live`." Configure the `proactivity` field in the setup message and set `proactive_audio` to `true`.
+- Affective dialog: when enabled, the model attempts to understand and respond based on the tone of voice and emotional expressions of the user.
+- Proactive audio: configure the `proactivity` field in the setup message and set `proactive_audio` to `true`.
 - The Gemini API does not support combining search tools (such as `googleSearch`) with non-search tools (such as function calling or the Agent Platform RAG Engine `retrieval` tool) in the same setup request. Multiple tools are supported only when they are all search tools.
-- Risk: tool calls are chosen by the model. The function-calling sample runs a local lookup only; the MCP sample lets ADK run whatever tools your MCP server exposes, so expose only tools you trust the model to call and point `MCP_SERVER_URL` at a server you control (the source example uses plain `http://` on localhost).
+- Risk: tool calls are chosen by the model. The function-calling sample runs a local lookup only; the MCP sample's risk is stated above its fence (the source example uses plain `http://` on localhost).
 - Affective Dialog "can produce unexpected results".
 - Proactive audio billing: input audio tokens are charged while Gemini listens; output audio tokens are charged only when Gemini responds. Pricing: https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing
 - Proactive audio behaviors: responds with minimal latency after the user finishes, avoids interruptions from background noise or external chatter, handles back-channel interruptions, and can co-listen to an audio file and answer questions about it later.
