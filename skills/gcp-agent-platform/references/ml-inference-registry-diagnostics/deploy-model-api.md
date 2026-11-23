@@ -91,7 +91,7 @@ POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locati
 
 Before sending, read the current `trafficSplit` with `gcloud ai endpoints describe`, include every deployed model to keep, and make the values total 100: the request overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic."
 
-Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; the unquoted `*_COUNT` / traffic placeholders are replaced by numbers before sending. The model path uses `PROJECT_ID` and `LOCATION_ID`, as the request URL does (Notes).
+Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; `ACCELERATOR_COUNT` (an integer) is unquoted; the `*_COUNT` / traffic placeholders are replaced by numbers before sending. The model path uses `PROJECT_ID` and `LOCATION_ID`, as the request URL does (Notes).
 
 ```text
 {
@@ -102,7 +102,7 @@ Adapted (not in the official docs): removed the trailing commas after the `dedic
        "machineSpec": {
          "machineType": "MACHINE_TYPE",
          "acceleratorType": "ACCELERATOR_TYPE",
-         "acceleratorCount": "ACCELERATOR_COUNT"
+         "acceleratorCount": ACCELERATOR_COUNT
        },
        "minReplicaCount": MIN_REPLICA_COUNT,
        "maxReplicaCount": MAX_REPLICA_COUNT,
@@ -235,6 +235,7 @@ def deploy_model_with_dedicated_resources_sample(
 - The source also shows PowerShell, `cmd.exe`, Java and the Python endpoint-list snippet. The Python `Endpoint.list(filter='display_name=ENDPOINT_NAME', )` sample was left out because it assigns the returned list to `endpoint` and then reads `endpoint.name`.
 - The Python deploy sample is indented (not fenced) in the source; it is shown dedented.
 - Corrected from the official docs: the gcloud traffic-split sample writes `--display-name=DEPLOYED_MODEL_NAME` followed by a backslash and a space, so the backslash escapes the space instead of continuing the line and bash ends the command there; the space was removed.
+- Corrected from the official docs: the source quotes the `acceleratorCount` placeholder; Discovery types `MachineSpec.acceleratorCount` as `integer (int32)`.
 - Corrected from the official docs: the REST request body ends the `dedicatedResources` and `trafficSplit` objects with `},` (trailing commas); the commas were removed.
 - Corrected from the official docs: the Python deploy sample (`def deploy_model_with_dedicated_resources_sample(` with `Optional[aiplatform.Endpoint]` and `Optional[explain.ExplanationMetadata]`) had no imports; `from typing import Dict, Optional, Sequence, Tuple`, `from google.cloud import aiplatform` and `from google.cloud.aiplatform import explain` were added.
 - Adapted from the official docs: the source's REST body writes the model as `projects/PROJECT/locations/us-central1/models/MODEL_ID` while the request URL uses `PROJECT_ID` and `LOCATION_ID`; the example uses `PROJECT_ID` and `LOCATION_ID` in both, so the model and the endpoint are named in the same project and region.

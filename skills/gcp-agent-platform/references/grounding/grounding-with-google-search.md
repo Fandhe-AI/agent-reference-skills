@@ -62,6 +62,8 @@ Endpoint and request body template. `LATITUDE` and `LONGITUDE` are unquoted nume
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent
 ```
 
+For `LOCATION=global`: `POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent`.
+
 ```text
 {
   "contents": [{
