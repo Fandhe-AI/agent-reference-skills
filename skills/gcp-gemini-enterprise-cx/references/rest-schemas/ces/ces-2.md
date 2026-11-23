@@ -138,47 +138,47 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `Event`
 
 - Event input.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Example`
 
 - An example represents a sample conversation between the user and the agent(s).
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExecuteToolRequest`
 
 - Request message for ToolService.ExecuteTool.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExecuteToolResponse`
 
 - Response message for ToolService.ExecuteTool.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExperimentConfig`
 
 - Experiment for the deployment.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExperimentConfigVersionRelease`
 
 - Version release for the experiment.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExperimentConfigVersionReleaseTrafficAllocation`
 
 - Traffic allocation for the version release.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExportAppRequest`
 
 - Request message for AgentService.ExportApp.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExportAppResponse`
 
 - Response message for AgentService.ExportApp.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ExportEvaluationResultsRequest`
 
@@ -218,7 +218,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `ExpressionCondition`
 
 - Expression condition based on session state.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `FileContext`
 
@@ -233,7 +233,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `FileSearchTool`
 
 - The file search tool allows the agent to search across the files uploaded by the app/agent developer. It has presets to give relatively good quality search over the uploaded files and summarization of the retrieved results.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GenerateAppResourceRequest`
 
@@ -318,12 +318,12 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `GenerateChatTokenRequest`
 
 - Request message for WidgetService.GenerateChatToken.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GenerateChatTokenResponse`
 
 - Response message for WidgetService.GenerateChatToken.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GenerateEvaluationOperationMetadata`
 
@@ -338,92 +338,92 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `GenerateOnboardingSuggestionsRequest`
 
 - Request message for SessionService.GenerateOnboardingSuggestions.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GenerateOnboardingSuggestionsResponse`
 
 - Response message for SessionService.GenerateOnboardingSuggestions.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GoogleSearchSuggestions`
 
 - Search suggestions from Google Search Tool.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GoogleSearchTool`
 
 - Represents a tool to perform Google web searches for grounding. See https://cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool#google-search.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GoogleSearchToolPromptConfig`
 
 - Prompt settings used by the model when processing or summarizing the google search results.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Guardrail`
 
 - Guardrail contains a list of checks and balances to keep the agents safe and secure.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailCodeCallback`
 
 - Guardrail that blocks the conversation based on the code callbacks provided.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailContentFilter`
 
 - Guardrail that bans certain content from being used in the conversation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailLlmPolicy`
 
 - Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailLlmPromptSecurity`
 
 - Guardrail that blocks the conversation if the input is considered unsafe based on the LLM classification.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailLlmPromptSecurityDefaultSecuritySettings`
 
 - Configuration for default system security settings.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailModelSafety`
 
 - Model safety settings overrides. When this is set, it will override the default settings and trigger the guardrail if the response is considered unsafe.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailModelSafetySafetySetting`
 
 - Safety setting.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `GuardrailSupervisor`
 
 - Guardrail that runs supervisor intervention.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Image`
 
 - Represents an image input or output in the conversation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ImportAppRequest`
 
 - Request message for AgentService.ImportApp.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ImportAppRequestImportOptions`
 
 - Configuration options for the app import process. These options control how the import behaves, particularly when conflicts arise with existing app data.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ImportAppResponse`
 
 - Response message for AgentService.ImportApp.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ImportEvaluationsOperationMetadata`
 
@@ -453,17 +453,17 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `InputAudioConfig`
 
 - InputAudioConfig configures how the CES agent should interpret the incoming audio data.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `InstagramCredentials`
 
 - Ephemeral Meta credentials for Instagram native integration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LanguageSettings`
 
 - Language settings of the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LatencyReport`
 
@@ -498,187 +498,187 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `LfA2aV1APIKeySecurityScheme`
 
 - Defines a security scheme using an API key.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentCapabilities`
 
 - Defines optional capabilities supported by an agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentCard`
 
 - A self-describing manifest for an agent. It provides essential metadata including the agent's identity, capabilities, skills, supported communication methods, and security requirements. Next ID: 20
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentCardSignature`
 
 - AgentCardSignature represents a JWS signature of an AgentCard. This follows the JSON format of an RFC 7515 JSON Web Signature (JWS).
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentExtension`
 
 - A declaration of a protocol extension supported by an Agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentInterface`
 
 - Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentProvider`
 
 - Represents the service provider of an agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AgentSkill`
 
 - Represents a distinct capability or function that an agent can perform.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1Artifact`
 
 - Artifacts represent task outputs.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AuthenticationInfo`
 
 - Defines authentication details, used for push notifications.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1AuthorizationCodeOAuthFlow`
 
 - Defines configuration details for the OAuth 2.0 Authorization Code flow.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1ClientCredentialsOAuthFlow`
 
 - Defines configuration details for the OAuth 2.0 Client Credentials flow.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1DeviceCodeOAuthFlow`
 
 - Defines configuration details for the OAuth 2.0 Device Code flow (RFC 8628). This flow is designed for input-constrained devices such as IoT devices, and CLI tools where the user authenticates on a separate device.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1HTTPAuthSecurityScheme`
 
 - Defines a security scheme using HTTP authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1ImplicitOAuthFlow`
 
 - Deprecated: Use Authorization Code + PKCE instead.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1Message`
 
 - `Message` is one unit of communication between client and server. It can be associated with a context and/or a task. For server messages, `context_id` must be provided, and `task_id` only if a task was created. For client messages, both fields are optional, with the caveat that if both are provided, they have to match (the `context_id` has to be the one that is set on the task). If only `task_id` is provided, the server will infer `context_id` from it.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1MutualTlsSecurityScheme`
 
 - Defines a security scheme using mTLS authentication.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1OAuth2SecurityScheme`
 
 - Defines a security scheme using OAuth 2.0.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1OAuthFlows`
 
 - Defines the configuration for the supported OAuth 2.0 flows.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1OpenIdConnectSecurityScheme`
 
 - Defines a security scheme using OpenID Connect.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1Part`
 
 - `Part` represents a container for a section of communication content. Parts can be purely textual, some sort of file (image, video, etc) or a structured data blob (i.e. JSON).
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1PasswordOAuthFlow`
 
 - Deprecated: Use Authorization Code + PKCE or Device Code.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1SecurityRequirement`
 
 - Defines the security requirements for an agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1SecurityScheme`
 
 - Defines a security scheme that can be used to secure an agent's endpoints. This is a discriminated union type based on the OpenAPI 3.2 Security Scheme Object. See: https://spec.openapis.org/oas/v3.2.0.html#security-scheme-object
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1SendMessageConfiguration`
 
 - Configuration of a send message request.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1SendMessageRequest`
 
 - Represents a request for the `SendMessage` method.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1SendMessageResponse`
 
 - Represents the response for the `SendMessage` method.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1StreamResponse`
 
 - A wrapper object used in streaming operations to encapsulate different types of response data.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1StringList`
 
 - A list of strings.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1Task`
 
 - `Task` is the core unit of action for A2A. It has a current status and when results are created for the task they are stored in the artifact. If there are multiple turns for a task, these are stored in history.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1TaskArtifactUpdateEvent`
 
 - A task delta where an artifact has been generated.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1TaskPushNotificationConfig`
 
 - A container associating a push notification configuration with a specific task.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1TaskStatus`
 
 - A container for the status of a task
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `LfA2aV1TaskStatusUpdateEvent`
 
 - An event sent by the agent to notify the client of a change in a task's status.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListAgentsResponse`
 
 - Response message for AgentService.ListAgents.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListAppVersionsResponse`
 
 - Response message for AgentService.ListAppVersions.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListAppsResponse`
 
 - Response message for AgentService.ListApps.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListAssistantSessionsResponse`
 
@@ -688,17 +688,17 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `ListChangelogsResponse`
 
 - Response message for AgentService.ListChangelogs.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListConversationsResponse`
 
 - Response message for AgentService.ListConversations.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListDeploymentsResponse`
 
 - Response message for AgentService.ListDeployments.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ListEvaluationDatasetsResponse`
 

@@ -37,7 +37,7 @@ skills/gcp-gemini-enterprise-cx/
       contactcenterinsights/       # README.md + contactcenterinsights-1.md, -2.md
     rest-schemas/                  # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは ces）
       README.md
-      ces/                         # README.md + ces-1.md ... ces-3.md、分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
+      ces/                         # README.md + ces-1.md, ces-2.md、分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
     iam/                           # 機械生成: IAM roles-permissions reference（5 ファイル）
       README.md
       ces-1.md, ces-2.md

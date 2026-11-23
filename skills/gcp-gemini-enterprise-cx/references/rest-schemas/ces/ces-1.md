@@ -13,12 +13,12 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `Action`
 
 - Configuration of an Action for the tool to use. Note: This can be either an Action or an Operation. See https://cloud.google.com/integration-connectors/docs/entities-operation-action for details.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ActionEntityOperation`
 
 - Entity CRUD operation specification.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ActiveTurnInfo`
 
@@ -28,57 +28,57 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `Agent`
 
 - An agent acts as the fundamental building block that provides instructions to the Large Language Model (LLM) for executing specific tasks.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentAgentToolset`
 
 - A toolset with a selection of its tools.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentCard`
 
 - AgentCard conveys key information about a remote agent. It is a trimmed version of the AgentCard defined in the A2A protocol https://a2a-protocol.org/dev/specification/#441-agentcard
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentInterface`
 
 - Declares a combination of a target URL, transport and protocol version for interacting with the agent. This allows agents to expose the same functionality over multiple protocol binding mechanisms.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentLlmAgent`
 
 - Default agent type. The agent uses instructions and callbacks specified in the agent to perform the task using a large language model.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentRegistryDeployment`
 
 - Configuration and status for Agent Registry deployment.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentRemoteA2aAgent`
 
 - The agent which will transfer execution to a remote A2A (https://github.com/a2aproject/A2A) agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentRemoteDialogflowAgent`
 
 - The agent which will transfer execution to a remote Dialogflow CX (https://docs.cloud.google.com/dialogflow/cx/docs/concept/agent) agent. The Dialogflow agent will process subsequent user queries until the session ends or flow ends, and the control is transferred back to the parent CES agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentSkill`
 
 - Represents a distinct capability or function that an agent can perform.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentTool`
 
 - Represents a tool that allows the agent to call another agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AgentTransfer`
 
 - Represents an event indicating the transfer of a conversation to a different agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AggregatedMetrics`
 
@@ -123,17 +123,17 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `AmbientSoundConfig`
 
 - Configuration for the ambient sound to be played with the synthesized agent response, to enhance the naturalness of the conversation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ApiAuthentication`
 
 - Authentication information required for API calls.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ApiKeyConfig`
 
 - Configurations for authentication with API key.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `App`
 
@@ -148,22 +148,22 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `AppSnapshot`
 
 - A snapshot of the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AppVariableDeclaration`
 
 - Defines the structure and metadata for a variable.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AppVersion`
 
 - In Customer Engagement Suite (CES), an app version is a snapshot of the app at a specific point in time. It is immutable and cannot be modified once created.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ArtifactChunk`
 
 - A streamed fragment of a document artifact (e.g. a markdown TDD) that the assistant is generating. Content deltas stream while the document is being written so clients can render a live preview; the FINALIZED chunk carries the GCS URI once the file has been persisted.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AssistantChunk`
 
@@ -173,12 +173,12 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `AssistantConfirmationRequest`
 
 - A blocking question or confirmation the assistant needs answered before an agent action can proceed. The requesting agent is paused and resumes only when the answer arrives on a later StreamChatAiAssistantRequest.confirmation_response.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AssistantConfirmationResponse`
 
 - The user's answer to an AssistantConfirmationRequest, sent on the next SessionService.StreamChatAiAssistant call to resume the paused agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AssistantMessage`
 
@@ -203,32 +203,32 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `AssistantSuggestion`
 
 - A single personalized onboarding suggestion chip for Arc's zero state.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AssistantSuggestionLoadSession`
 
 - Parameters for the load_session action.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AudioProcessingConfig`
 
 - Configuration for how the input and output audio should be processed and delivered.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `AudioRecordingConfig`
 
 - Configuration for how the audio interactions should be recorded.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `BargeInConfig`
 
 - Configuration for how the user barge-in activities should be handled.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `BatchDeleteConversationsRequest`
 
 - Request message for AgentService.BatchDeleteConversations.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `BatchDeleteConversationsResponse`
 
@@ -238,72 +238,72 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `BearerTokenConfig`
 
 - Configurations for authentication with a bearer token.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `BigQueryExportSettings`
 
 - Settings to describe the BigQuery export behaviors for the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Blob`
 
 - Represents a blob input or output in the conversation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Callback`
 
 - A callback defines the custom logic to be executed at various stages of agent interaction.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CancelAssistantTurnRequest`
 
 - Request to cancel an assistant session's in-flight turn.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CancelAssistantTurnResponse`
 
 - Response for CancelAssistantTurn.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CancelOperationRequest`
 
 - The request message for Operations.CancelOperation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Changelog`
 
 - Changelogs represent a change made to the app or to an resource within the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfile`
 
 - A ChannelProfile configures the agent's behavior for a specific communication channel, such as web UI or telephony.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfileInstagramConfig`
 
 - Configuration specific to Instagram deployments.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfilePersonaProperty`
 
 - Represents the persona property of a channel.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfileWebWidgetConfig`
 
 - Message for configuration for the web widget.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfileWebWidgetConfigSecuritySettings`
 
 - Security settings for the web widget.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChannelProfileWhatsAppConfig`
 
 - Configuration specific to WhatsApp deployments.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ChatAiAssistantRequest`
 
@@ -318,67 +318,67 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `Chunk`
 
 - A chunk of content within a message.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Citations`
 
 - Citations associated with the agent response.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CitationsCitedChunk`
 
 - Piece of cited information.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CitationsInlineCitation`
 
 - An inline citation in the response text.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ClientCertificateSettings`
 
 - Settings for custom client certificates.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ClientFunction`
 
 - Represents a client-side function that the agent can invoke. When the tool is chosen by the agent, control is handed off to the client. The client is responsible for executing the function and returning the result as a ToolResponse to continue the interaction with the agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CloudLoggingSettings`
 
 - Settings to describe the Cloud Logging behaviors for the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CodeBlock`
 
 - A code block to be executed instead of a real tool call.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ConnectorTool`
 
 - A ConnectorTool allows connections to different integrations. See: https://cloud.google.com/integration-connectors/docs/overview.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ConnectorToolset`
 
 - A toolset that generates tools from an Integration Connectors Connection.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Conversation`
 
 - A conversation represents an interaction between an end user and the CES app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ConversationLoggingSettings`
 
 - Settings to describe the conversation logging behaviors for the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ConversationTurn`
 
 - All information about a single turn in the conversation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CreateAssistantSessionRequest`
 
@@ -388,102 +388,102 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `CustomVoiceSample`
 
 - Configuration for a custom voice sample used for voice cloning.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `CustomVoiceSampleWarning`
 
 - A warning message encountered during voice sample processing.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DashboardSettings`
 
 - Settings for dashboards associated with the app, that show up in the Monitoring view.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStore`
 
 - A DataStore resource in Vertex AI Search.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreConnectorConfig`
 
 - The connector config for the data store connection.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreSettings`
 
 - Data store related settings for the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreSettingsEngine`
 
 - An engine to which the data stores are connected. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreTool`
 
 - Tool to retrieve from Vertex AI Search datastore or engine for grounding. Accepts either a datastore or an engine, but not both. See Vertex AI Search: https://cloud.google.com/generative-ai-app-builder/docs/enterprise-search-introduction.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolBoostSpec`
 
 - Boost specification to boost certain documents.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolBoostSpecConditionBoostSpec`
 
 - Boost specification for a condition.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolBoostSpecConditionBoostSpecBoostControlSpec`
 
 - Specification for custom ranking based on customer specified attribute value. It provides more controls for customized ranking than the simple (condition, boost) combination above.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolBoostSpecConditionBoostSpecBoostControlSpecControlPoint`
 
 - The control points used to define the curve. The curve defined through these control points can only be monotonically increasing or decreasing(constant values are acceptable).
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolBoostSpecs`
 
 - Boost specifications to boost certain documents. For more information, please refer to https://cloud.google.com/generative-ai-app-builder/docs/boosting.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolDataStoreSource`
 
 - Configuration for searching within a specific DataStore.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolEngineSource`
 
 - Configuration for searching within an Engine, potentially targeting specific DataStores.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolGroundingConfig`
 
 - Grounding configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolModalityConfig`
 
 - If specified, will apply the given configuration for the specified modality.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolRewriterConfig`
 
 - Rewriter configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolSnippetsConfig`
 
 - Snippets configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DataStoreToolSummarizationConfig`
 
 - Summarization configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `DeleteEvaluationRunOperationMetadata`
 
@@ -493,57 +493,57 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `DeployChannelResponse`
 
 - Response message for AgentService.DeployChannel.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Deployment`
 
 - A deployment represents an immutable, queryable version of the app. It is used to deploy an app version with a specific channel profile.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Empty`
 
 - A generic empty message that you can re-use to avoid defining duplicated empty messages in your APIs. A typical example is to use it as the request or the response type of an API method. For instance: service Foo { rpc Bar(google.protobuf.Empty) returns (google.protobuf.Empty); }
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EndSession`
 
 - Indicates the session has terminated, due to either successful completion (e.g. user says "Good bye!" ) or an agent escalation. The agent will not process any further inputs after session is terminated and the client should half-close and disconnect after receiving all remaining responses from the agent.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EndUserAuthConfig`
 
 - End-user authentication configuration used for Connection calls. The field values must be the names of context variables in the format `$context.variables.<name_of_variable>`.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EndUserAuthConfigOauth2AuthCodeConfig`
 
 - Oauth 2.0 Authorization Code authentication configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EndUserAuthConfigOauth2JwtBearerConfig`
 
 - JWT Profile Oauth 2.0 Authorization Grant authentication configuration.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EndpointControlPolicy`
 
 - Defines project/location level endpoint control policy.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ErrorHandlingSettings`
 
 - Settings to describe how errors should be handled in the app.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ErrorHandlingSettingsEndSessionConfig`
 
 - Configuration for ending the session in case of system errors (e.g. LLM errors).
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `ErrorHandlingSettingsFallbackResponseConfig`
 
 - Configuration for handling fallback responses.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `Evaluation`
 
@@ -633,27 +633,27 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 ### `EvaluationMetricsThresholds`
 
 - Threshold settings for metrics in an Evaluation.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholds`
 
 - Settings for golden evaluations.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsExpectationLevelMetricsThresholds`
 
 - Expectation level metrics thresholds.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EvaluationMetricsThresholdsGoldenEvaluationMetricsThresholdsTurnLevelMetricsThresholds`
 
 - Turn level metrics thresholds.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EvaluationMetricsThresholdsToolMatchingSettings`
 
 - Settings for matching tool calls.
-- Version: v1
+- Version: v1 (same fields in v1beta)
 
 ### `EvaluationPersona`
 
