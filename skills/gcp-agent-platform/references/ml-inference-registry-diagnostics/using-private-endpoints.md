@@ -43,9 +43,9 @@ gcloud beta ai endpoints create \
   --project=PROJECT_ID
 ```
 
-### Get the inference URI after deploying
+### Get the endpoint ID
 
-Deploy the model to the private endpoint first, with the gcloud command on deploy-model-api.md but without `--traffic-split`: private endpoints do not support traffic splitting (Notes).
+Run this before deploying, in the shell you deploy from. It replaces any earlier `ENDPOINT_ID`, and clears it if the lookup fails.
 
 Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
@@ -60,10 +60,14 @@ ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
 { echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
 ```
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `"${ENDPOINT_ID}"`, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID`, or is cleared with a non-zero status (Notes).
+### Deploy and get the inference URI
+
+Deploy the model to this `ENDPOINT_ID`, with the gcloud command on deploy-model-api.md but without the `--traffic-split` line and the `\` before it: private endpoints do not support traffic splitting (Notes). Skip that page's steps that look up `ENDPOINT_ID`, and use `REGION` as its `LOCATION_ID`. Use the ID the command prints ("Id of the deployed model") as `DEPLOYED_MODEL_ID` below.
+
+Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `ENDPOINT_ID` and the command stops without it, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID`, or is cleared with a non-zero status (Notes).
 
 ```bash
-PREDICT_URI=$(set -o pipefail; gcloud beta ai endpoints describe "${ENDPOINT_ID}" \
+PREDICT_URI=$(set -o pipefail; gcloud beta ai endpoints describe "${ENDPOINT_ID:?no unique endpoint}" \
   --region=REGION \
   --project=PROJECT_ID \
   --format=json |
@@ -140,7 +144,7 @@ gcloud beta ai endpoints create \
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which the `jq` filter extracts.
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do. `--display-name` is quoted so a value with spaces stays one argument.
-- Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
+- Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID:?no unique endpoint}"`. The source looks up the ID "After you deploy the endpoint"; here the lookup comes first because the deploy command on deploy-model-api.md needs the ID.
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example drops the filter and compares `.displayName` exactly with `jq --arg`. Keep the name inside the single quotes, writing an apostrophe as `'\''`.
 - Adapted from the official docs: the request is plaintext HTTP, so `-q --noproxy '*'` skips `.curlrc` and proxy settings such as `http_proxy` (`man curl` 8.7.1: `-q` must be "the first parameter"; `*` "matches all hosts").

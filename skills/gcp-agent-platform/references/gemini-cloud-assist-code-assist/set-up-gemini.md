@@ -55,7 +55,7 @@ done
 printf '%s' "$OP" | jq -e '.error == null' >/dev/null || fail )
 ```
 
-Request body for `getIamPolicy`:
+Request body for `getIamPolicy`, saved as `GET_POLICY_JSON_FILE`:
 
 ```json
 {
@@ -65,17 +65,25 @@ Request body for `getIamPolicy`:
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The source's `JSON_FILE_NAME` is split into two names because the two requests take different bodies (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
+curl -q --fail-with-body -X POST --data-binary @GET_POLICY_JSON_FILE \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:getIamPolicy" )
 ```
 
-Copy the policy returned by `getIamPolicy` to a new JSON file. For each role below, add `PRINCIPAL` to the `members` of an existing binding for that role that has no `condition`; if there is none, add the binding as shown. Leave bindings that have a `condition` unchanged:
+Copy the policy returned by `getIamPolicy` to a new file, `CURRENT_POLICY_JSON_FILE`, then build `SET_POLICY_JSON_FILE` from it. This keeps the fetched `etag`, `version` and every other field inside `policy`: `{"policy": {"version": ..., "etag": "...", "bindings": [...]}}`.
+
+Adapted (not in the official docs): the source does not build this file or show the `policy` wrapper; the command fails if the copied policy has no `etag` (Notes).
+
+```bash
+jq -e 'if (.etag | type == "string" and length > 0) then {policy: .} else error("no etag in policy") end' CURRENT_POLICY_JSON_FILE > SET_POLICY_JSON_FILE
+```
+
+In `.policy.bindings` of `SET_POLICY_JSON_FILE`, for each role below, add `PRINCIPAL` to the `members` of an existing binding for that role that has no `condition`; if there is none, add the binding as shown. Leave bindings that have a `condition` unchanged:
 
 ```text
 {
@@ -94,10 +102,12 @@ Copy the policy returned by `getIamPolicy` to a new JSON file. For each role bel
 
 Apply the updated policy with `setIamPolicy`. It replaces the project's whole allow policy, so try it in a disposable project first. The request body must wrap the policy in a `policy` object (see Notes):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It first reads `services:batchGet` for `PROJECT_ID` and writes nothing unless all five APIs are `ENABLED` (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It first reads `services:batchGet` for `PROJECT_ID` and writes nothing unless all five APIs are `ENABLED` and the file has `policy.etag` and a `policy.bindings` array (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN N R; Q=
+jq -e '(.policy.etag | type == "string" and length > 0) and (.policy.bindings | type == "array")' SET_POLICY_JSON_FILE >/dev/null ||
+{ echo "SET_POLICY_JSON_FILE needs policy.etag and policy.bindings" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 N=$(gcloud projects describe PROJECT_ID --format='value(projectNumber)') &&
 case "$N" in ""|*[^0-9]*) false ;; esac &&
@@ -106,7 +116,7 @@ R=$(curl -q -sS --fail-with-body --max-time 30 -H @<(printf 'Authorization: Bear
   "https://serviceusage.googleapis.com/v1/projects/$N/services:batchGet?${Q#&}") &&
 printf '%s' "$R" | jq -e --arg q "$Q" '[.services[]? | select(.state == "ENABLED") | "&names=" + .name] | sort | add == $q' >/dev/null ||
 { echo "APIs not all ENABLED" >&2; exit 1; }
-curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
+curl -q --fail-with-body -X POST --data-binary @SET_POLICY_JSON_FILE \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   "https://cloudresourcemanager.googleapis.com/v1/projects/PROJECT_ID:setIamPolicy" )
@@ -118,6 +128,7 @@ curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
 - At folder level, API enablement applies to all existing projects in the folder; block exceptions with the "Restrict Resource Service Usage" organization policy constraint on those projects.
 - Adapted from the official docs: the source does not poll the long-running operation that `services:enable` returns. The example reads `GET https://serviceusage.googleapis.com/v1/{+name}` (`serviceusage.operations.get`) unless the response is already `done`. Before `setIamPolicy` it reads `serviceusage.services.batchGet` (`parent` is `projects/123`, at most 30 `names`) and requires exactly the five `name`s with `state` `ENABLED`. Needs `jq`.
 - The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
+- Adapted from the official docs: the source names both request files `JSON_FILE_NAME`, each "the path for the JSON file that you created in the previous step"; the examples use `GET_POLICY_JSON_FILE` for the `options` body and `SET_POLICY_JSON_FILE`, built from the fetched policy, for the `policy` body. `Policy.etag` (`cloudresourcemanager.v1`): "If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost." The file check is not from the docs; it does not compare the file with the current policy.
 - Required APIs: `geminicloudassist.googleapis.com` (enabling it also enables the Gemini for Google Cloud API, `cloudaicompanion.googleapis.com`), plus `cloudasset.googleapis.com`, `designcenter.googleapis.com`, `appoptimize.googleapis.com` and `apphub.googleapis.com`. Roles to grant: Gemini Cloud Assist User (`roles/geminicloudassist.user`) and Cloud Asset Viewer (`roles/cloudasset.viewer`).
 - Folder setup is console only; the gcloud CLI and the API can't set up folders. In folder setup, grant the same two roles on the folder. For applications in a folder, also enable application management at the folder level (this creates a management project linked to a billing account) and grant the same roles on the management project.
 - If the organization uses custom constraints, check the "Permissions required for chat" section of the IAM requirements page so chat is not blocked.
