@@ -98,7 +98,7 @@ case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'select(length == 1)[0] | sele
 
 ### List authorized operations
 
-Requires `contactcenterinsights.authorizedOperations.list`. Not in the official docs: page as above while a response has a non-empty `nextPageToken` (Discovery calls it only "The standard List next-page token."); any failed page leaves the list incomplete.
+Requires `contactcenterinsights.authorizedOperations.list`. Not in the official docs: apply the conversation list's edit (replace `unset NEXT_PAGE_TOKEN;` with its `THIS_PAGE_TOKEN=...` text, add `-G --data-urlencode "pageToken=${THIS_PAGE_TOKEN}"`) while a response has a non-empty `nextPageToken` (Discovery calls it only "The standard List next-page token."); any failed page leaves the list incomplete.
 
 Adapted (not in the official docs): removed the trailing `/` after `operations` to match the `authorizedViews.operations.list` path. Also, the token and tracing are handled as in the search example (see Notes). The example prints a `jq` projection and sets `NEXT_PAGE_TOKEN` only on curl exit 0, a 2xx (curl exits 0 on a 3xx) and a page of the expected shape (needs `jq`; see Notes). `fields` matches the operation get, plus `nextPageToken`. `-q` skips `.curlrc` (see Notes).
 
