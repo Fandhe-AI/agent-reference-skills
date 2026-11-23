@@ -113,7 +113,7 @@ Secured data (signed using JWT):
 }
 ```
 
-Second part of the same source block, shown directly after the request body. Not in the official docs: when signing, your server sets `iat` to the current Unix time and a short `exp` itself, never values taken from the client. For chats, the Apps API's Send custom data in chat example uses `JWT.encode(payload, 'Company secret', 'HS256')`; the docs state no key or algorithm for `calls`, so confirm them in the portal or with support first. The docs do not say how to set the time claims for custom data; only those are borrowed from the CCAI Platform SDK authentication docs, which set them on the server at signing time: the SDK end user authentication example uses `payload["iat"] = Time.now.to_i` and `payload["exp"] = Time.now.to_i + 10.minutes # Valid for 10 minutes`, and the web SDK v3 Express example uses `'iat': now` and `'exp': now + 3600`.
+Second part of the same source block, shown directly after the request body. Not in the official docs: when signing, your server sets `iat` to the current Unix time and a short `exp` itself, never values taken from the client. For chats, the Apps API's Send custom data in chat example uses `JWT.encode(payload, 'Company secret', 'HS256')`. `'Company secret'` is a placeholder, not a literal; keep the real key on the server. That page names no configured secret: confirm it is the Company Secret in **Settings > Developer Settings** (Web SDK v3 authentication signs with it), not the API token that replaced it as the API password. For `calls` the docs state no key or algorithm; confirm in the portal or with support. The docs do not say how to set custom data time claims; only those come from the SDK end user authentication and web SDK v3 Express examples, which set them on the server when signing.
 
 Adapted (not in the official docs): the source's fixed `exp` and `iat` values are replaced with the placeholders `"EXP_UNIX_SECONDS"` and `"IAT_UNIX_SECONDS"`, in quotes like the page's other placeholders so the JSON stays valid; your server replaces each quoted placeholder, quotes included, with a number when it signs (`iat` the current Unix time, `exp` a short lifetime after it).
 
@@ -183,8 +183,9 @@ Adapted (not in the official docs): removed the `reserved_verified_customer`, `r
 - Corrected from the official docs: the source's unsigned example (`"signed": false`) starts its `data` object with `"reserved_verified_customer": { "value": true },`, `"reserved_bad_actor": { "value": false },` and `"reserved_repeat_customer": { "value": true },`, the same reserved keys as the signed example. Unsigned data is sent with only the Apps API key, and the custom data is merged with the chat's existing data and passed to the virtual agent, so unsigned values for these keys would be claims from the caller under the same keys as server-signed states. The page removes the three entries and keeps `field1` and `field2`; the source does not say which keys must be signed.
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/apps-api (Basic authentication; retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/chat-platform-api-endpoints (Send custom data in chat; retrieved 2026-11-21)
-- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/sdk-end-user-auth (retrieved 2026-11-21; server-side `iat` / `exp` in the signing example)
-- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/web-sdk-v3-authenticate (retrieved 2026-11-21; server-side `iat` / `exp` in the Express example)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/sdk-end-user-auth (retrieved 2026-11-21)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/web-sdk-v3-authenticate (retrieved 2026-11-21)
+- Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/developer-settings (retrieved 2026-11-21)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-pass-data-parameters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -163,7 +163,7 @@ Adapted (not in the official docs): added the missing commas between properties 
 
 ### Capture session variables from the end-user response
 
-Captured values go to a CRM comment (see Notes). Not in the official docs: do not use this capture right after a prompt for sensitive information.
+Captured values go to a CRM comment (see Notes). Not in the official docs: the whole reply is stored, even credentials or personal data added unasked; use this only where free text in the CRM is acceptable, such as a fixed-choice question, never after asking for sensitive data.
 
 ```json
 {
