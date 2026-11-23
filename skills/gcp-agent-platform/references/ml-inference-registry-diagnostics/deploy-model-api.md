@@ -8,7 +8,7 @@ To deploy a model to a public endpoint with the gcloud CLI or the API, get the I
 
 ## Signature / Usage
 
-Display names may repeat (the `Endpoint` schema does not require them to be unique), so each listing below keeps `ENDPOINT_ID` only for exactly one exact match, and the deploy commands stop without it. If names repeat, identify the target by its full resource name (`name`), check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID`, and set `ENDPOINT_ID` yourself.
+Display names may repeat (the `Endpoint` schema does not require them to be unique), so each listing below keeps `ENDPOINT_ID` only for exactly one exact match, and the deploy commands stop without it. If names repeat, identify the target by its full resource name (`name`), check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID`, and set `ENDPOINT_ID` yourself. After a failed `create`, these listings can still return an older endpoint with the same name, and they do not check its type or network: if you just created the endpoint, use the ID from that result, and for a private endpoint use the checked steps on using-private-endpoints.md.
 
 ### Get the endpoint ID (gcloud)
 

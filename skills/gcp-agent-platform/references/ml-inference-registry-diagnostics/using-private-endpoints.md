@@ -33,31 +33,45 @@ gcloud services enable dns.googleapis.com --project=PROJECT_ID
 
 Before creating one: private endpoints don't support SSL/TLS, you can use only one network for all private endpoints in a Google Cloud project, and the Private Service Access endpoint does not support tuned foundation models (Notes). For a tuned Gemini model, check the `Source inconsistency` line in Notes first: the Private Service Connect page says those models "can only be deployed to shared public endpoints, not Private Service Connect endpoints." Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
+Run this in the shell you deploy from.
+
+Adapted (not in the official docs): added `--project=PROJECT_ID`, quoted `--display-name`, and `ENDPOINT_ID` is set only from the `name` in this command's result; if the command fails, it is cleared (Notes).
 
 ```bash
-gcloud beta ai endpoints create \
+ENDPOINT_ID=$(set -o pipefail; gcloud beta ai endpoints create \
   --display-name="ENDPOINT_DISPLAY_NAME" \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
   --region=REGION \
-  --project=PROJECT_ID
+  --project=PROJECT_ID \
+  --format=json |
+  jq -er '.name | capture("\\Aprojects/[^/]+/locations/[^/]+/endpoints/(?<id>[a-z0-9-]+)\\z").id') &&
+[ -n "$ENDPOINT_ID" ] ||
+{ echo "endpoint was not created" >&2; ENDPOINT_ID=; false; }
 ```
 
-### Get the endpoint ID
+### Use an existing endpoint instead
 
-Run this before deploying, in the shell you deploy from. It replaces any earlier `ENDPOINT_ID`, and clears it if the lookup fails.
+Skip this if the create command succeeded. To deploy to an endpoint you already have, run this; it replaces any earlier `ENDPOINT_ID`. Write the network's full name with the project number, the format of `Endpoint.network`.
 
-Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
+Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name and `describe` shows that its `network` is `FULLY_QUALIFIED_NETWORK_NAME` with no Private Service Connect setting; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
 ```bash
-ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
+ENDPOINT_ID=$(set -o pipefail
+  CANDIDATE=$(gcloud ai endpoints list \
           --region=REGION \
           --project=PROJECT_ID \
           --format=json |
-  jq -er --arg n 'ENDPOINT_DISPLAY_NAME' '[.[] | select(.displayName == $n)] |
-    if length == 1 then .[0].name | split("/")[-1] else empty end') &&
+    jq -er --arg n 'ENDPOINT_DISPLAY_NAME' '[.[] | select(.displayName == $n)] |
+      if length == 1 then .[0].name | split("/")[-1] else empty end') &&
+  gcloud beta ai endpoints describe "$CANDIDATE" \
+    --region=REGION \
+    --project=PROJECT_ID \
+    --format=json |
+    jq -er --arg net 'FULLY_QUALIFIED_NETWORK_NAME' 'select(.network == $net and
+      .privateServiceConnectConfig == null and (.enablePrivateServiceConnect | not)) |
+      .name | split("/")[-1]') &&
 [ -n "$ENDPOINT_ID" ] ||
-{ echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
+{ echo "expected one private endpoint on that network" >&2; ENDPOINT_ID=; false; }
 ```
 
 ### Deploy and get the inference URI
@@ -104,14 +118,18 @@ gcloud services vpc-peerings connect \
   --project=HOST_PROJECT_ID
 ```
 
-Adapted (not in the official docs): `--network` is the host network's full name, and `--display-name` is quoted (Notes).
+Adapted (not in the official docs): `--network` is the host network's full name, `--display-name` is quoted, and `ENDPOINT_ID` is set only from this command's result, as in the create step above (Notes).
 
 ```bash
-gcloud beta ai endpoints create \
+ENDPOINT_ID=$(set -o pipefail; gcloud beta ai endpoints create \
   --display-name="ENDPOINT_DISPLAY_NAME" \
   --network=projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME \
   --region=REGION \
-  --project=CLIENT_PROJECT_ID
+  --project=CLIENT_PROJECT_ID \
+  --format=json |
+  jq -er '.name | capture("\\Aprojects/[^/]+/locations/[^/]+/endpoints/(?<id>[a-z0-9-]+)\\z").id') &&
+[ -n "$ENDPOINT_ID" ] ||
+{ echo "endpoint was not created" >&2; ENDPOINT_ID=; false; }
 ```
 
 ## Notes
@@ -144,7 +162,8 @@ gcloud beta ai endpoints create \
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which the `jq` filter extracts.
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do. `--display-name` is quoted so a value with spaces stays one argument.
-- Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID:?no unique endpoint}"`. The source looks up the ID "After you deploy the endpoint"; here the lookup comes first because the deploy command on deploy-model-api.md needs the ID.
+- Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID:?no unique endpoint}"`. The source looks up the ID "After you deploy the endpoint"; here the ID is obtained first because the deploy command on deploy-model-api.md needs it.
+- Adapted from the official docs: the source's `create` keeps no ID and its lookup compares only the display name, so after a failed `create` it could return an existing public endpoint or one on another VPC. gcloud 593.0.0 `ai endpoints create` waits for the operation and returns its `response` (`Operation.response`: "If the original method is standard `Get`/`Create`/`Update`, the response should be the resource"), and the example reads the ID from that `name`. For an existing endpoint it requires, from `describe`, the intended `network` and neither `privateServiceConnectConfig` nor `enablePrivateServiceConnect`. `Endpoint.network` (aiplatform v1 and v1beta1): "If left unspecified, the Endpoint is not peered with any network", format `projects/{project}/global/networks/{network}`, "Where `{project}` is a project number"; "network and private_service_connect_config are mutually exclusive."
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example drops the filter and compares `.displayName` exactly with `jq --arg`. Keep the name inside the single quotes, writing an apostrophe as `'\''`.
 - Adapted from the official docs: the request is plaintext HTTP, so `-q --noproxy '*'` skips `.curlrc` and proxy settings such as `http_proxy` (`man curl` 8.7.1: `-q` must be "the first parameter"; `*` "matches all hosts").
