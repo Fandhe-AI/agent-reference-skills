@@ -601,7 +601,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/apps`
 - Lists apps in the given project and location.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListAppsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document)
+- Request: —; Response: `ListAppsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `ces.projects.locations.apps.message.send`
 
@@ -818,7 +818,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://ces.googleapis.com/v1/{+parent}/versions`
 - Creates a new app version in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `ces.projects.locations.apps.versions.delete`
 
@@ -834,7 +834,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+name}`
 - Gets details of the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document)
+- Request: —; Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `ces.projects.locations.apps.versions.getExtendedAgentCard`
 
@@ -850,7 +850,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/versions`
 - Lists all app versions in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListAppVersionsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document)
+- Request: —; Response: `ListAppVersionsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `ces.projects.locations.apps.versions.message.send`
 
@@ -874,7 +874,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `PATCH https://ces.googleapis.com/v1/{+name}`
 - Updates the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's Discovery document)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `ces.projects.locations.apps.versions.restore`
 
@@ -1787,7 +1787,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14). Resources on this page: projects.
+- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are defined in the `schemas` section of the Discovery documents in Source.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `tenant` in `ces.projects.locations.apps.deployments.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.deployments.message.send`, `tenant` in `ces.projects.locations.apps.deployments.message.stream`, `tenant` in `ces.projects.locations.apps.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.message.send`, `tenant` in `ces.projects.locations.apps.message.stream`, `tenant` in `ces.projects.locations.apps.versions.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.versions.message.send`, `tenant` in `ces.projects.locations.apps.versions.message.stream`. The description refers to the field in the request message; the Discovery document defines no URL without that segment. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
