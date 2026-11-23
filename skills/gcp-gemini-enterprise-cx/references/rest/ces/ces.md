@@ -951,7 +951,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 
 ### Example request
 
-Generated from the Discovery entry of `ces.projects.locations.apps.agents.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, reuse only the token fetch and the `Authorization` header handling from the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, and keep the method and path shown here. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `ces.projects.locations.apps.agents.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, copy the whole subshell of the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, keeping `set +x`, `set +a`, `unset TOKEN`, the token command and `curl -q --fail-with-body`, and change only the HTTP method, the URL and the request body (remove `-d` and `Content-Type` for a method without a body). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 GET /v1/projects/PROJECT/locations/LOCATION/apps/APP/agents/AGENT HTTP/1.1
