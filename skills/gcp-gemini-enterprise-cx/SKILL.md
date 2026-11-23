@@ -12,10 +12,10 @@ user-invocable: false
 
 Google Cloud (GCP) のカスタマーエクスペリエンス（コンタクトセンター）向け AI 系スキル。3 製品を扱う。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest` / `rest-schemas` / `iam` / `ccai-platform-virtual-agents`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest` / `rest-schemas` / `iam`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Gemini Enterprise for Customer Experience（CX Agent Studio、`ces` API）— agent と agent application・instruction・variable・callback・handoff・guardrail・tools（OpenAPI・MCP・Python・client function・data store・agent as a tool・A2A）・deploy・API access・version・evaluation・アクセス制御・VPC Service Controls・CMEK
-- Customer Experience Insights（旧 Contact Center AI Insights、`contactcenterinsights` API）— 会話データの ingest・analysis（analysis rule・summarization・topic modeling・queryMetrics）・Quality AI・BigQuery export・Pub/Sub 通知・CMEK・リージョン
+- Customer Experience Insights（旧 Contact Center AI Insights、`contactcenterinsights` API）— 会話データの ingest・analysis（analysis rule・summarization・topic modeling・queryMetrics）・Quality AI・BigQuery export・Pub/Sub 通知・fine-grained access control・CMEK・リージョン
 - CCAI Platform（`contactcenteraiplatform` API）— instance の作成と設定・audit logging・VPC Service Controls・カスタム組織ポリシー制約・virtual agents・Apps API / Manager API・Web SDK v3・モバイル SDK・webhooks
 
 加えて REST（Discovery）3 API と IAM のロール・権限を機械生成で収録する。
@@ -42,10 +42,13 @@ skills/gcp-gemini-enterprise-cx/
     insights-ingest-analysis/                  # 10 ページ
       README.md
       <page>.md
-    insights-quality-export-access/            # 10 ページ、分割投入中（8 / 10 ページ。収録済みは README 掲載分のみ）
+    insights-quality-export-access/            # 10 ページ
       README.md
       <page>.md
     ccai-platform-overview-setup/              # 4 ページ
+      README.md
+      <page>.md
+    ccai-platform-virtual-agents/              # 7 ページ
       README.md
       <page>.md
     ccai-platform-apis-sdks/                   # 9 ページ
@@ -60,12 +63,10 @@ skills/gcp-gemini-enterprise-cx/
 
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（references 直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）。製品の切り分けは `cx-agent-studio-*`（CX Agent Studio）・`insights-*`（Customer Experience Insights）・`ccai-platform-*`（CCAI Platform）
 2. gcloud コマンド → 製品専用のコマンドとカテゴリは無い（手順はコンソールと REST）。Bearer token を使う REST の例は（認証方式は各ページで確かめる）、token の取得から送信までを 1 つのサブシェルにまとめた完全な形（`set +x`・`set +a`・`unset TOKEN`・curl の第 1 引数 `-q` を含む）で各ページに載せているので、部分を抜き出さずにそのまま使う（例: `insights-ingest-analysis/create-analyze-conversation-api.md` の REST の例）。`-H @file` は curl 7.55.0 以降、HTTP 4xx/5xx で非ゼロ終了させる `--fail-with-body` は curl 7.76.0 以降、`<(...)` は bash / zsh が必要（POSIX `sh` は不可）。その token は `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token` で得る `gcloud auth login` の gcloud CLI ログインのもので、クライアントライブラリと `insights-ingest-analysis/before-you-begin.md` の確認コマンド（`insights-ingest-analysis/insights-overview.md` も同じ確認コマンドを再掲する）と `cx-agent-studio-tools/a2a-protocol.md` の inbound の例は `gcloud auth application-default login` の ADC を使うので、例ごとに必要なほうでログインする。認証の上書き（impersonation・access token ファイル・`CLOUDSDK_AUTH_*` 等）の一覧と token を出さない確認手順、ADC の探索順と `GOOGLE_APPLICATION_CREDENTIALS` による共有、サブシェルと curl の注意の詳細は `insights-ingest-analysis/before-you-begin.md` を参照。共通コマンドの例は次のページにある: `gcloud services enable` は `ccai-platform-overview-setup/get-started.md`、`gcloud org-policies` は `ccai-platform-overview-setup/ccaip-custom-constraints.md`、`gcloud access-context-manager perimeters create` は `ccai-platform-overview-setup/vpc-service-controls.md`、`gcloud auth login` / `gcloud auth application-default login` は `cx-agent-studio-overview-build/quick-setup.md` と `insights-ingest-analysis/before-you-begin.md`、`gcloud run deploy` は `cx-agent-studio-tools/a2a-remote-agent-deployment.md`、`gcloud model-armor floorsettings update` は `cx-agent-studio-tools/mcp-server.md`。各コマンドの全フラグは `gcp-cli` と担当スキル（`gcp-foundation` 等）
-3. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御（fine-grained access control の 2 ページ）は後続 PR で投入
+3. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御は `insights-quality-export-access/` の fine-grained access control の 2 ページ
 4. Dialogflow や Agent Assist は他スキル（下記「他スキルとの使い分け」）
 
-未投入カテゴリ（`rest` / `rest-schemas` / `iam` / `ccai-platform-virtual-agents`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 、https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 、https://ces.googleapis.com/$discovery/rest?version=v1 、https://ces.googleapis.com/$discovery/rest?version=v1beta ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
-
-分割投入中のカテゴリ（`insights-quality-export-access`: 8 / 10 ページ）は、その README に載っているページだけが収録済み。`insights-quality-export-access` の載っていない構文・関数等は、そのカテゴリの出典の公式ページ（https://docs.cloud.google.com/gemini-enterprise-cx/insights/bigquery-v19-schema 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/cmek 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/export 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/overview-of-fine-grained-access-control 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/pub-sub 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-setup-guide 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/regionalization 、https://docs.cloud.google.com/gemini-enterprise-cx/insights/use-authorized-views ）を引く。
+未投入カテゴリ（`rest` / `rest-schemas` / `iam`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 、https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 、https://ces.googleapis.com/$discovery/rest?version=v1 、https://ces.googleapis.com/$discovery/rest?version=v1beta ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -84,13 +85,15 @@ skills/gcp-gemini-enterprise-cx/
 | summarization・topic modeling・queryMetrics（Preview） | insights-ingest-analysis | [references/insights-ingest-analysis/README.md](references/insights-ingest-analysis/README.md) |
 | Quality AI（scorecard・スコア計算・モデル調整・ベストプラクティス） | insights-quality-export-access | [references/insights-quality-export-access/README.md](references/insights-quality-export-access/README.md) |
 | BigQuery への export とスキーマ（version 19）・Pub/Sub 通知 | insights-quality-export-access | [references/insights-quality-export-access/README.md](references/insights-quality-export-access/README.md) |
-| CMEK・リージョンとエンドポイント（Insights） | insights-quality-export-access | [references/insights-quality-export-access/README.md](references/insights-quality-export-access/README.md) |
+| authorized views による fine-grained access control・CMEK・リージョンとエンドポイント（Insights） | insights-quality-export-access | [references/insights-quality-export-access/README.md](references/insights-quality-export-access/README.md) |
 | CCAI Platform の概要・instance 作成・サイズとクォータ・ポータルのロール | ccai-platform-overview-setup | [references/ccai-platform-overview-setup/README.md](references/ccai-platform-overview-setup/README.md) |
 | CCAI Platform の audit logging・VPC Service Controls と Private Service Connect・カスタム組織ポリシー制約 | ccai-platform-overview-setup | [references/ccai-platform-overview-setup/README.md](references/ccai-platform-overview-setup/README.md) |
+| virtual agent（Dialogflow または CX Agent Studio）の連携・queue への割り当て・人間 agent への transfer | ccai-platform-virtual-agents | [references/ccai-platform-virtual-agents/README.md](references/ccai-platform-virtual-agents/README.md) |
+| virtual agent へのデータ渡し・custom payload・Insights への送信 | ccai-platform-virtual-agents | [references/ccai-platform-virtual-agents/README.md](references/ccai-platform-virtual-agents/README.md) |
 | Apps API / Manager API・認証情報・reporting endpoint・チャットの server 側連携・webhooks | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 | Web SDK v3・headless web SDK・Flutter / React Native のモバイル SDK・SDK の end user 認証（JWT） | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam` / `ccai-platform-virtual-agents`。一部だけ収録済み: `insights-quality-export-access`（8 / 10 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
