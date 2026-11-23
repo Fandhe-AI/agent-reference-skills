@@ -32,7 +32,7 @@ Not in the official docs: both the REST and the Python export write conversation
 
 ### Export (REST)
 
-The source warns: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`, so the examples below set `WRITE_APPEND`; the official docs do not say whether running the same export again with `WRITE_APPEND` skips rows that are already in the table.
+The source warns: "CX Insights export will truncate any data in the provided table before writing." The default write disposition is `WRITE_TRUNCATE`, so the examples below set `WRITE_APPEND`; the official docs do not say whether running the same export again with `WRITE_APPEND` skips rows that are already in the table. Not in the official docs: after a `may have been accepted` message, check the destination table or the location's operations (Discovery: `operations.list`; the source: "You can poll the operation to check its status.") before retrying.
 
 Requires the `contactcenterinsights.conversations.list` permission on the parent resource. The examples use the global instance (resource location `us-central1`); see the regionalization page for regional instances. Placeholders: `SOURCE_PROJECT_ID` (the project that owns the CX Insights data), `DESTINATION_PROJECT_ID` (the BigQuery project; the same ID as `SOURCE_PROJECT_ID` to export within one project), `DATASET`, `TABLE_V19`, `FILTER_QUERY` (the body uses the Filter example above, agent 007, 10 or more turns, between January 1 and 2, 2021 PST, escaped for JSON; adapted, see Notes). Request to `POST https://contactcenterinsights.googleapis.com/v1/projects/SOURCE_PROJECT_ID/locations/us-central1/insightsdata:export` with body:
 
@@ -55,18 +55,18 @@ Adapted (not in the official docs): `projectId` is `DESTINATION_PROJECT_ID`; the
 
 Save the body in `request.json` and run:
 
-Adapted (not in the official docs): the path uses `SOURCE_PROJECT_ID`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. Success needs curl exit 0, a 2xx status and a non-empty operation `name` in the response (needs `jq`, checked first); otherwise it prints the status and exits non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the path uses `SOURCE_PROJECT_ID`. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. Success needs curl exit 0, a 2xx status and a non-empty operation `name` in the response (needs `jq`, checked first); otherwise it prints the status and exits non-zero. Curl exit 5, 6 or 7 reports not sent; any other curl failure, possibly accepted. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; command -v jq >/dev/null || { echo "jq is required; nothing sent" >&2; exit 1; }
-unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || { echo "no access token; nothing sent" >&2; exit 1; }
 R=$(curl -q --fail-with-body -sS -w '\n%{http_code}' -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
      "https://contactcenterinsights.googleapis.com/v1/projects/SOURCE_PROJECT_ID/locations/us-central1/insightsdata:export") && rc=0 || rc=$?
 S=${R##*$'\n'}; R=${R%$'\n'*}; printf '%s\n' "$R"
-case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'length == 1 and (.[0].name | strings | length > 0)' >/dev/null 2>&1 ;; *) false ;; esac || { echo "no operation returned (HTTP $S)" >&2; case "$S" in 2??) echo "may have been accepted; check before retrying (a retry can duplicate work)" >&2 ;; esac; exit 1; } )
+case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'length == 1 and (.[0].name | strings | length > 0)' >/dev/null 2>&1 ;; *) false ;; esac || { echo "no operation returned (HTTP $S)" >&2; case "$rc:$S" in [567]:*) echo "request not sent (curl exit $rc)" >&2 ;; *:[345]??) ;; *) echo "may have been accepted; check before retrying (a retry can duplicate work)" >&2 ;; esac; exit 1; } )
 ```
 
 Adapted (not in the official docs): the response shows `SOURCE_PROJECT_ID`, the project in the request path:
@@ -167,7 +167,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 ## Notes
 
 - Adapted from the official docs: a failed `bq mk --table` prints a stop message and returns non-zero; the reader must then not run the first export.
-- Adapted from the official docs: `insightsdata.export` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`).
+- Adapted from the official docs: `insightsdata.export` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6 or 7 reports not sent, other curl failures possibly accepted.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)
