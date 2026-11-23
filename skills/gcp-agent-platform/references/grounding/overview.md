@@ -10,6 +10,8 @@ Grounding connects model output to verifiable sources of information. Giving a m
 
 Grounding is enabled by adding a tool to a `generateContent` request. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (Grounding with Google Search through the Google Gen AI SDK for Python). Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and `GOOGLE_GENAI_USE_ENTERPRISE=True` first, as that page does, so the client uses Agent Platform (not in the official docs for this page):
 
+This snippet shows the request only. An app that displays the response to users must also show the Search Suggestions from `response.candidates[0].grounding_metadata.search_entry_point.rendered_content` and the links to sources, and follow the display requirements in [grounding-with-google-search.md](./grounding-with-google-search.md). The "Inline citations" section of that source page has a rendering example.
+
 ```python
 from google import genai
 from google.genai.types import (

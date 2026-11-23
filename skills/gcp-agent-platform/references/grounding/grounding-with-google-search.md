@@ -22,6 +22,8 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
+This snippet shows the request only. An app that displays the response to users must also show the Search Suggestions from `response.candidates[0].grounding_metadata.search_entry_point.rendered_content` and the links to sources, and follow the display requirements (the Search Suggestions section below and Notes). The source's "Inline citations" section has a rendering example.
+
 ```python
 from google import genai
 from google.genai.types import (

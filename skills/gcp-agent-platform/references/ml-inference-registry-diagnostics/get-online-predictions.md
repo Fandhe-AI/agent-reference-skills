@@ -10,7 +10,7 @@ Get online (real-time) inferences from custom trained models with the Google Clo
 
 ### Format instances as JSON
 
-The `instances` field of the request body is a JSON array of instances. Top-level instance data must be a JSON object (or a plain value/list depending on the model).
+The `instances` field of the request body is a JSON array of instances. The accepted form of each instance depends on the model: the source's general rules and its TensorFlow and XGBoost formats differ (Notes).
 
 ```json
 {"instances": [
@@ -201,7 +201,8 @@ def invoke_tabular_sample(
   - Raw inference request: REST method: `rawPredict`; Description: Arbitrary HTTP payload. Use for custom containers with non-standard requests/responses, lower latency (skips serialization and forwards directly to the inference container), or NVIDIA Triton
   - Explanation request: REST method: `explain`; Description: Same request format as `predict`; responses add feature attributions. Requires the `Model` configured for Vertex Explainable AI
   - Invoke request: REST method: `invoke`; Description: Forwards an arbitrary request to the model server (`/invoke/foo/bar` is forwarded as `/foo/bar`). Public preview; HTTP calls on dedicated endpoints only
-- Input rules:
+- Source inconsistency: the "Format instances as JSON strings" section says "The top level of instance data must be a JSON object" and "You may not mix string and numerical values.", while the same page gives the TensorFlow format `<value>|<simple/nested list>|<object>` and the XGBoost example `{"instances": [[0.0, 1.1, "NaN"]]}`. The section also says instances "can be either plain lists of values or members of a JSON object", and the TensorFlow section says "The structure of each element of the instances list is determined by your model's input definition." The source does not say which text takes precedence, so it does not resolve the conflict. All are kept as written, and the general rules are not a validator for every model.
+- Input rules (the first three are the source's general rules; see the Source inconsistency line above):
   - Top level of an instance: JSON object (dictionary of key-value pairs)
   - Values: Strings, numbers or lists; JSON objects can't be embedded
   - Lists: Only items of the same type; no mixing strings and numbers

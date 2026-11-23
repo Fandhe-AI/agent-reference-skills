@@ -250,7 +250,11 @@ if __name__ == "__main__":
 
 Affective dialog configuration is only required for `gemini-live-2.5-flash-native-audio`. This section doesn't apply to `gemini-3.8-live`.
 
+Adapted (not in the official docs): added the import; `LiveConnectConfig` is in `google.genai.types` (google-genai 3.6.1).
+
 ```python
+from google.genai.types import LiveConnectConfig
+
 config = LiveConnectConfig(
     response_modalities=["AUDIO"],
     enable_affective_dialog=True,
@@ -302,6 +306,7 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 - Corrected from the official docs: removed a stray `)` line (`        )`) after `await session.send_realtime_input(text=text_input)` in the function-calling sample.
 - The source also shows several Colab notebook links.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the affective dialog and proactive audio snippets use `LiveConnectConfig` (and `ProactivityConfig`) without importing them, so each now imports them from `google.genai.types`.
 - Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), stops after 120 seconds, and closes the queue in `finally`. The source printed `call.args` and `resp.response`, which can put user input or tool data in logs; only the names are printed. The proactive audio sample used `ProactivityConfig` without importing it.
 - Adapted from the official docs: the function-calling loop handled only `message.tool_call`, so the model's spoken answer after the tool response was dropped; it now appends `message.data` (google-genai 3.6.1 `LiveServerMessage.data`: "Returns the concatenation of all inline data parts in the response.") until `receive()` ends at the turn's end.
 
