@@ -27,7 +27,7 @@ curl -q --fail-with-body -X POST \
 
 Not in the official docs: as with the REST example, `annotatorSelector` is omitted; to limit cost, specify it (see Configure an analysis below).
 
-Not in the official docs: this client uses ADC. Run it in the shell where you ran `gcloud auth application-default login` (before-you-begin.md), or with the same `CLOUDSDK_CONFIG` and no other `GOOGLE_APPLICATION_CREDENTIALS`; otherwise it can use another account.
+Not in the official docs: this client uses ADC. With `CLOUDSDK_CONFIG` set as it was for the setup login (before-you-begin.md), run it as `GOOGLE_APPLICATION_CREDENTIALS="${CLOUDSDK_CONFIG:-$HOME/.config/gcloud}/application_default_credentials.json" python3 your_script.py`, so it uses the same file as the setup check; otherwise an existing `GOOGLE_APPLICATION_CREDENTIALS` wins and it can run as another principal.
 
 Adapted (not in the official docs): the docstring of `conversation_name` also says that the example uses the client's default host (the global endpoint, location `us-central1`) and that a regional location needs the host as well, in the `ClientOptions(api_endpoint=...)` form of the regionalization page (regionalization.md in insights-quality-export-access); the code is unchanged.
 

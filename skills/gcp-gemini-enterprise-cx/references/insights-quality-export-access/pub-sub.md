@@ -58,7 +58,7 @@ Response:
 
 ### Enable notifications (Python)
 
-Not in the official docs: this client uses ADC. Run it in the shell where you ran `gcloud auth application-default login` (before-you-begin.md in insights-ingest-analysis), or with the same `CLOUDSDK_CONFIG` and no other `GOOGLE_APPLICATION_CREDENTIALS`; otherwise it can use another account.
+Not in the official docs: this client uses ADC. With `CLOUDSDK_CONFIG` set as it was for the setup login (before-you-begin.md in insights-ingest-analysis), run it as `GOOGLE_APPLICATION_CREDENTIALS="${CLOUDSDK_CONFIG:-$HOME/.config/gcloud}/application_default_credentials.json" python3 your_script.py`, so it uses the same file as the setup check; otherwise an existing `GOOGLE_APPLICATION_CREDENTIALS` wins and it can run as another principal.
 
 Adapted (not in the official docs): the function first reads the current settings with `get_settings(name=...)` (`google-cloud-contact-center-insights` 1.29.0), copies their `pubsub_notification_settings` map and sets only the two keys, because the official docs do not say whether the update merges or replaces the map. Changes made between the read and the update are overwritten, so route all writers of these settings (people or automation) through one place that applies changes one at a time, each time reading and then updating. The update mask is `field_mask_pb2.FieldMask(paths=["pubsub_notification_settings"])`, the same field as the REST request's `updateMask=pubsubNotificationSettings` (a Python `FieldMask` takes the proto field name in snake_case), instead of the source's `protobuf_helpers.field_mask(None, type(settings).pb(settings))`, which builds the mask from every field set on `settings` (including `name`).
 
