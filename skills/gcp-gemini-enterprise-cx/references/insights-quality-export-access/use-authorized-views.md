@@ -33,7 +33,7 @@ case "$rc:$S" in (0:2??) O=$(printf '%s' "$R" | jq -es 'select(length == 1 and (
 printf '%s\n' "$O" ) && printf '%s\n' "$PAGE" && NEXT_PAGE_TOKEN=$(printf '%s' "$PAGE" | jq -r '.nextPageToken // ""')
 ```
 
-Adapted (not in the official docs): the response (full form, without `fields`) shows one view, with `displayName` `My View`, so it matches the request's filter (see Notes).
+Adapted (not in the official docs): the full response (the example prints only `name` and `nextPageToken`) shows one view, with `displayName` `My View`, so it matches the request's filter (see Notes).
 
 ```json
 {
