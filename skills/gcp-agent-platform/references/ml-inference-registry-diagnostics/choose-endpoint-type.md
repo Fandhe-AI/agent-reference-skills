@@ -24,6 +24,8 @@ gcloud beta ai endpoints create \
 
 The `AutoML models and explainability` row of the table below is copied from the source and does not separate deployment from explainability. For Private endpoint, the private endpoints page says AutoML tabular models are supported, so don't rule them out on that cell alone; explainability there is unconfirmed (Notes).
 
+The `Private endpoint` Cost and AutoML cells in the comparison table below conflict with other official statements; read Notes before estimating cost or choosing an endpoint.
+
 ## Options / Props
 
 ### Endpoint type comparison
@@ -47,8 +49,6 @@ The `AutoML models and explainability` row of the table below is copied from the
 | Tuned Gemini model deployment | No | Yes | No | No |
 | AutoML models and explainability | No | Yes | No | No |
 | Client libraries supported | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Gemini Enterprise Agent Platform client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries), [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) |
-
-The `Private endpoint` Cost and AutoML cells conflict with other official statements; read Notes before estimating cost or choosing an endpoint.
 
 ## Notes
 
