@@ -163,6 +163,8 @@ Adapted (not in the official docs): added the missing commas between properties 
 
 ### Capture session variables from the end-user response
 
+Captured values go to a CRM comment (see Notes). Not in the official docs: do not use this capture right after a prompt for sensitive information.
+
 ```json
 {
   "ujet": {

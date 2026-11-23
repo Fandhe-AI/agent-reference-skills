@@ -83,32 +83,32 @@ printf '%s\n' "$O" ) && printf '%s\n' "$PAGE" && NEXT_PAGE_TOKEN=$(printf '%s' "
 
 ### Get an authorized operation
 
-Requires `contactcenterinsights.authorizedOperations.get`. Not in the official docs: exit 0 means the read succeeded, not the operation. The operation has finished only when the reply has `done: true`, and then "either `error` or `response` is available" (Discovery, `Operation.done`). While `done` is missing or `false`, read it again later, with your own limit on how long to wait. To read the result, add `%2Cresponse` to `fields` and `response` to the `jq` object.
+Requires `contactcenterinsights.authorizedOperations.get`. Not in the official docs: exit 0 means the read succeeded, not the operation. The operation has finished only when the reply has `done: true`, and then "either `error` or `response` is available" (Discovery, `Operation.done`). While `done` is missing or `false`, read it again later, with your own limit on how long to wait. To read the result, add `%2Cresponse` to `fields` and `response` to the `jq` object. To investigate, request `error.message` or `error.details` explicitly (`error%28code%2Cmessage%29`, `jq` `{code, message}`).
 
-Adapted (not in the official docs): the URL uses the authorized view's operations path (`projects.locations.authorizedViewSets.authorizedViews.operations.get` in the `contactcenterinsights.v1` Discovery document) instead of the source's project-level `.../locations/LOCATION_ID/operations/OPERATION_ID`, to match the list example below. Also, the access token is handled as in the conversation get example (see Notes). The example prints only a `jq` projection (see Notes), on curl exit 0 and a 2xx (curl exits 0 on a 3xx). On failure it prints only curl's error, the status codes or a fixed message, never the body. `fields` requests only `name`, `done` and `error`. `-q` skips `.curlrc` (see Notes).
+Adapted (not in the official docs): the URL uses the authorized view's operations path (`projects.locations.authorizedViewSets.authorizedViews.operations.get` in the `contactcenterinsights.v1` Discovery document) instead of the source's project-level `.../locations/LOCATION_ID/operations/OPERATION_ID`, to match the list example below. Also, the access token is handled as in the conversation get example (see Notes). The example prints only a `jq` projection (see Notes), on curl exit 0 and a 2xx (curl exits 0 on a 3xx). On failure it prints only curl's error, the status codes or a fixed message, never the body. `fields` requests only `name`, `done` and `error.code`. `-q` skips `.curlrc` (see Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
 R=$(curl -q --fail-with-body -sS -w '\n%{http_code}' -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations/OPERATION_ID?fields=name%2Cdone%2Cerror") && rc=0 || rc=$?
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations/OPERATION_ID?fields=name%2Cdone%2Cerror%28code%29") && rc=0 || rc=$?
 S=${R##*$'\n'}; R=${R%$'\n'*}; case "$S" in [0-9][0-9][0-9]) ;; *) S=none ;; esac
-case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'select(length == 1 and (.[0].name | type == "string"))[0] | {name, done, error} | del(.[] | nulls)' 2>/dev/null || { printf 'unexpected response (needs jq)\n' >&2; exit 1; } ;; *) printf 'request failed (HTTP %s, curl exit %s)\n' "$S" "$rc" >&2; exit 1 ;; esac )
+case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'select(length == 1 and (.[0].name | type == "string"))[0] | {name, done, error: [.error | values | {code}][0]} | del(.[] | nulls)' 2>/dev/null || { printf 'unexpected response (needs jq)\n' >&2; exit 1; } ;; *) printf 'request failed (HTTP %s, curl exit %s)\n' "$S" "$rc" >&2; exit 1 ;; esac )
 ```
 
 ### List authorized operations
 
 Requires `contactcenterinsights.authorizedOperations.list`. Not in the official docs: page as above while a response has a non-empty `nextPageToken` (Discovery calls it only "The standard List next-page token."); any failed page leaves the list incomplete.
 
-Adapted (not in the official docs): removed the trailing `/` after `operations` to match the `authorizedViews.operations.list` path. Also, the token and tracing are handled as in the search example (see Notes). The example prints a `jq` projection and sets `NEXT_PAGE_TOKEN` only on curl exit 0, a 2xx (curl exits 0 on a 3xx) and a page of the expected shape (needs `jq`; see Notes). On failure it prints only curl's error and the status codes, never the body. `fields` requests only each operation's `name`, `done` and `error`, and `nextPageToken`. `-q` skips `.curlrc` (see Notes).
+Adapted (not in the official docs): removed the trailing `/` after `operations` to match the `authorizedViews.operations.list` path. Also, the token and tracing are handled as in the search example (see Notes). The example prints a `jq` projection and sets `NEXT_PAGE_TOKEN` only on curl exit 0, a 2xx (curl exits 0 on a 3xx) and a page of the expected shape (needs `jq`; see Notes). `fields` matches the operation get, plus `nextPageToken`. `-q` skips `.curlrc` (see Notes).
 
 ```bash
 { set +x; } 2>/dev/null; unset NEXT_PAGE_TOKEN; PAGE=$( set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
 R=$(curl -q --fail-with-body -sS -w '\n%{http_code}' -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations?fields=operations%28name%2Cdone%2Cerror%29%2CnextPageToken") && rc=0 || rc=$?
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/authorizedViewSets/AUTHORIZED_VIEW_SET_ID/authorizedViews/AUTHORIZED_VIEW_ID/operations?fields=operations%28name%2Cdone%2Cerror%28code%29%29%2CnextPageToken") && rc=0 || rc=$?
 S=${R##*$'\n'}; R=${R%$'\n'*}; case "$S" in ([0-9][0-9][0-9]) ;; (*) S=none ;; esac
-case "$rc:$S" in (0:2??) O=$(printf '%s' "$R" | jq -es 'select(length == 1 and (.[0] | type == "object" and (keys - ["operations", "nextPageToken"] == []) and ((has("operations") | not) or (.operations | type == "array" and all(.[]; type == "object" and (.name | type == "string")))) and ((has("nextPageToken") | not) or (.nextPageToken | type == "string"))))[0] | .operations[]? |= ({name, done, error} | del(.[] | nulls))' 2>/dev/null) ;; (*) false ;; esac || { printf 'no valid page (HTTP %s, curl exit %s; needs jq); list incomplete\n' "$S" "$rc" >&2; exit 1; }
+case "$rc:$S" in (0:2??) O=$(printf '%s' "$R" | jq -es 'select(length == 1 and (.[0] | type == "object" and (keys - ["operations", "nextPageToken"] == []) and ((has("operations") | not) or (.operations | type == "array" and all(.[]; type == "object" and (.name | type == "string")))) and ((has("nextPageToken") | not) or (.nextPageToken | type == "string"))))[0] | .operations[]? |= ({name, done, error: [.error | values | {code}][0]} | del(.[] | nulls))' 2>/dev/null) ;; (*) false ;; esac || { printf 'no valid page (HTTP %s, curl exit %s; needs jq); list incomplete\n' "$S" "$rc" >&2; exit 1; }
 printf '%s\n' "$O" ) && printf '%s\n' "$PAGE" && NEXT_PAGE_TOKEN=$(printf '%s' "$PAGE" | jq -r '.nextPageToken // ""')
 ```
 
