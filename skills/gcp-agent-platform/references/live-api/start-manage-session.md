@@ -61,7 +61,7 @@ except errors.APIError as e:
 
 ### Resume a previous session
 
-Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for a resumable handle received after the turn completes, and otherwise skips the reconnect (Notes).
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for a handle received after the turn completes, then falls back to the latest handle it holds with a warning, and skips the reconnect if the turn did not complete or no handle is held (Notes).
 
 ```python
 import asyncio
@@ -91,20 +91,31 @@ async def resumable_session_example():
             await session.send_client_content(
                 turns=types.Content(role="user", parts=[types.Part(text="Hello!")])
             )
+            latest_handle = None
+            turn_done = False
+
             async def wait_for_handle():
-                turn_done = False
+                nonlocal latest_handle, turn_done
                 while True:
                     async for message in session.receive():
                         update = message.session_resumption_update
-                        if turn_done and update and update.resumable and update.new_handle:
-                            return update.new_handle
+                        if update and not update.resumable:
+                            latest_handle = None
+                        elif update and update.new_handle:
+                            latest_handle = update.new_handle
+                            if turn_done:
+                                return latest_handle
                     turn_done = True
 
             try:
                 session_handle = await asyncio.wait_for(wait_for_handle(), timeout=30)
                 print("Received a session handle.")
             except asyncio.TimeoutError:
-                print("No resumable handle after the turn within 30 seconds.")
+                if turn_done and latest_handle:
+                    session_handle = latest_handle
+                    print("Using a handle received before the turn completed; it may not include the whole turn.")
+                else:
+                    print("No usable session handle within 30 seconds.")
     except (websockets.exceptions.WebSocketException, errors.APIError) as e:
         print(f"Initial connection failed: {e}")
         return
@@ -267,7 +278,7 @@ config = {
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
 - Adapted from the official docs: the source's goAway snippet is a single `async for response in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn (`receive()` breaks when `_is_interaction_complete`), so a later `go_away` would not be read; the example repeats `receive()` in `while True` and ends when `_receive` raises `errors.APIError` on `ConnectionClosed`.
-- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example calls `receive()` again after the turn and uses only a later `session_resumption_update` with `resumable=True` and a `new_handle` (for `resumable=False`, the SDK type says resuming "in such state will result in some data loss"). A handle from before the turn completed is never used. If no such update arrives within 30 seconds (`asyncio.wait_for`), the example prints that and does not reconnect. It also catches `errors.APIError` with the WebSocket errors.
+- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example tracks the latest handle (`resumable=True` with a `new_handle` sets it, `resumable=False` clears it), calls `receive()` again after the turn, and returns a newer handle as soon as one arrives. If 30 seconds pass (`asyncio.wait_for`) after the turn completed with no newer update, it uses the held handle and prints that it may not include the whole turn. If the turn did not complete or no handle is held, it does not reconnect. The SDK type describes `new_handle` as "New handle that represents state that can be resumed" and `resumable` as "True if session can be resumed at this point", says resuming when it is false "will result in some data loss", and the official example uses the first resumable handle it receives. The docs do not state whether a handle sent before `turn_complete` includes that turn. The example also catches `errors.APIError` with the WebSocket errors.
 
 ## Related
 

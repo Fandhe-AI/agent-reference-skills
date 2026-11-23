@@ -21,10 +21,17 @@ Grounding connects model responses to verifiable sources; the recommended best p
 
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (a `GenerateContent` call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there first) and sent on standard input; replace `SIMILARITY_TOP_K` with a number, or drop `--argjson top_k ...` and `top_k: $top_k,` to use the default (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there first) and sent on standard input; replace `SIMILARITY_TOP_K` with a number, or drop `--argjson top_k ...` and `top_k: $top_k,` to use the default (Notes). A `case` allowlist picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`).
 
 ```bash
-( set +x; set +a; unset TOKEN BODY
+LOCATION="LOCATION"
+( set +x; set +a; unset TOKEN BODY API_HOST
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  *[!a-z0-9-]*) ;;
+  [a-z]*-[a-z]*[0-9]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 BODY=$(jq -n --rawfile prompt prompt.txt --argjson top_k SIMILARITY_TOP_K '{
   contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
   tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
@@ -36,13 +43,15 @@ printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
+"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
 ```
 
 ## Notes
 
 - Mix-and-match building: services and component APIs that implement the RAG lifecycle, such as the Agent Search on Gemini Enterprise Agent Platform Builder API, let you implement a RAG solution with the Grounding generation API (implement grounding, or link to a retrieval provider for the complete RAG lifecycle), the Document layout parser (Document AI and Gemini for document understanding, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/layout-parser-integration), Gemini Enterprise Agent Platform Vector Search (a highly performant search service with a high-quality vector database), and the Check grounding API (compares RAG output with the retrieved facts so that all statements are grounded before the response is returned).
 - REST replacements (from the retrieval and ranking page): `PROJECT_ID`; `LOCATION` (the region to process the request); `MODEL_NAME` (for example `gemini-3.8-flash`); `GENERATION_METHOD` (`generateContent` or `streamGenerateContent`); `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `SIMILARITY_TOP_K` (optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
+- `LOCATION` and `global`: the retrieval and ranking page defines `LOCATION` as a region, and the RAG Engine supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview#supported-regions) does not list `global`, so create the corpus in a listed region. The RAG quickstart's Python sample does call `generate_content` with `location="global"` on a corpus created in `us-east5`; the docs do not otherwise say whether this REST call accepts `global`.
+- Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`) and stops for values that are neither `global` nor region-shaped.
 - Adapted from the official docs: the official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays, so the example wraps each in an array. The source puts `INPUT_PROMPT` in a single-quoted `-d '{...}'` body; the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so the prompt is neither shell code nor a process argument, and quotes or newlines in it cannot break the JSON; `SIMILARITY_TOP_K` goes in with `--argjson` (a number; jq stops if it is not valid JSON), and the body is sent with `--data-binary @-`.
 - The snippet also uses snake_case field names; `SIMILARITY_TOP_K` is the `--argjson top_k` argument (a number).
 - Search tools such as `googleSearch` can't be combined with non-search tools such as the RAG Engine `retrieval` tool in one `generateContent` request (see grounding-with-google-search.md).
