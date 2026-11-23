@@ -951,7 +951,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 
 ### Example request
 
-Generated from the Discovery entry of `ces.projects.locations.apps.agents.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `ces.projects.locations.apps.agents.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only; for a runnable request with token handling, see `api-access.md` in the cx-agent-studio-deploy-evaluate-access category. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 GET /v1/projects/PROJECT/locations/LOCATION/apps/APP/agents/AGENT HTTP/1.1
@@ -1170,7 +1170,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The app to create the evaluation for. Format: `projects/{project}/locations/{location}/apps/{app}` |
-| `evaluationDatasetId` | query | string | no | Optional. The ID to use for the evaluation dataset, which will become the final component of the evaluation dataset's resource name. If not provided, a unique ID will be automatically assigned for the evaluation. |
+| `evaluationDatasetId` | query | string | no | Optional. The ID to use for the evaluation dataset, which will become the final component of the evaluation dataset's resource name. If not provided, a unique ID will be automatically assigned for the evaluation dataset (corrected; see Notes). |
 
 ### `ces.projects.locations.apps.evaluationDatasets.delete` parameters
 
@@ -1795,6 +1795,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Source inconsistency: for `ces.projects.locations.apps.conversations.list` (v1 and v1beta, revision 20261016), `source` says "If not set, Source.Live will be applied by default. Will be deprecated in favor of `sources` field." and `sources` says "If not set, all available sources will be applied by default." Neither the Discovery documents nor the source proto (`google/cloud/ces/v1/agent_service.proto` and its `v1beta` counterpart, googleapis commit `5ce0245`) says which default applies when both are omitted, or which wins when both are set, so set `sources` explicitly and leave out `source`. On this method `source` is announced as deprecated but is not marked `deprecated: true`. The `source` parameter of `conversations.get` and `conversations.delete` is `deprecated: true` in v1 and v1beta, with no replacement stated.
 - Deprecated: `filter` of `ces.projects.locations.apps.evaluations.list` (the method is in v1beta only; `deprecated: true`) says "Deprecated: Use evaluation_filter and evaluation_run_filter instead."; the REST query parameters are `evaluationFilter` and `evaluationRunFilter`.
 - `ces.projects.locations.apps.sessions.streamRunSession`: the official A2A guide (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol) calls this method with `?alt=sse` and `Accept: text/event-stream`, although the `alt` enum in the Discovery documents lists only `json`, `media` and `proto`. `enable_text_streaming` in the description is the JSON field `config.enableTextStreaming` (`SessionConfig`). The full request is on `a2a-pass-through.md` in the cx-agent-studio-tools category.
+- Corrected from the Discovery document: `evaluationDatasetId` of `ces.projects.locations.apps.evaluationDatasets.create` (v1beta) says "If not provided, a unique ID will be automatically assigned for the evaluation."; the same description says this ID becomes the final component of the evaluation dataset's resource name, so the table says "evaluation dataset".
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related
