@@ -16,18 +16,15 @@ Caution (from the source): Gemini Cloud Assist can store data in any Google Clou
 gcloud services enable geminicloudassist.googleapis.com --project PROJECT_ID
 ```
 
-```bash
-gcloud services enable cloudasset.googleapis.com designcenter.googleapis.com appoptimize.googleapis.com apphub.googleapis.com --project PROJECT_ID
-```
-
 ```text
 Waiting for async operation operations/acf.2e2fcfce-8327-4984-9040-a67777082687 to complete...
 Operation finished successfully.
 ```
 
-Adapted (not in the official docs): added `--condition=None` (Notes).
+Adapted (not in the official docs): grants only if all five APIs enable (`&&`); added `--condition=None` (Notes).
 
 ```bash
+gcloud services enable geminicloudassist.googleapis.com cloudasset.googleapis.com designcenter.googleapis.com appoptimize.googleapis.com apphub.googleapis.com --project PROJECT_ID &&
 gcloud projects add-iam-policy-binding PROJECT_ID \
   --member=PRINCIPAL --role=roles/geminicloudassist.user --condition=None
 ```
@@ -138,7 +135,7 @@ curl -q --fail-with-body -X POST --data-binary @SET_POLICY_JSON_FILE \
 - Optional: configure project settings at https://docs.cloud.google.com/gemini/docs/admin-settings
 - The source first shows `gcloud services enable geminicloudassist.googleapis.com` without `--project` (the current gcloud configuration's project), then the form with `--project PROJECT_ID` "in a different Google Cloud project"; only the `--project` form is kept.
 - Source: https://docs.cloud.google.com/cloud-assist/set-up-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: added `--condition=None`. In non-interactive mode gcloud 593.0.0 rejects a binding without `--condition` on a policy that has conditions (`iam_util.py`); its help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added."
+- Adapted from the official docs: a failed enable stops the grant (`&&`). Added `--condition=None`. In non-interactive mode gcloud 593.0.0 rejects a binding without `--condition` on a policy that has conditions (`iam_util.py`); its help says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is added."
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. The `services.enable` URL had `PROJECT_ID`; the Service Usage v1 Discovery describes `name` with "An example name would be: `projects/123/services/serviceusage.googleapis.com` where `123` is the project number.", so the example uses `PROJECT_NUMBER`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.

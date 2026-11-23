@@ -48,6 +48,8 @@ The `AutoML models and explainability` row of the table below is copied from the
 | AutoML models and explainability | No | Yes | No | No |
 | Client libraries supported | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Gemini Enterprise Agent Platform client libraries](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/client-libraries), [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) | [Agent Platform SDK for Python](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/start/install-sdk) |
 
+The `Private endpoint` Cost and AutoML cells conflict with other official statements; read Notes before estimating cost or choosing an endpoint.
+
 ## Notes
 
 - Public endpoints are reachable over the public internet and need no private network infrastructure. A dedicated public endpoint is faster than a shared one, provides production isolation, larger payloads and longer timeouts; its traffic is isolated from other users'. Dedicated public endpoints are recommended as a best practice.

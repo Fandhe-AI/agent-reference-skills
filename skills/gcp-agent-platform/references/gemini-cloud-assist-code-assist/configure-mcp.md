@@ -12,7 +12,11 @@ Important (from the source): Integrating Gemini Cloud Assist with third-party to
 
 ### Enable the MCP service
 
-Before configuring a client: "Enable the MCP service in your project". The source's command, `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`, is not in the gcloud 593.0.0 help (`gcloud beta api-registry mcp enable` is marked removed), so follow [Before you begin](https://docs.cloud.google.com/cloud-assist/configure-mcp#before_you_begin) and install the gcloud beta components.
+Adapted (not in the official docs): replaces the source's removed command (Notes).
+
+```bash
+gcloud services enable geminicloudassist.googleapis.com --project=PROJECT_ID
+```
 
 ### Authenticate with Application Default Credentials
 
@@ -148,6 +152,7 @@ Skill file layout for Gemini CLI:
 
 ## Notes
 
+- Adapted from the official docs: the source's step "Enable the MCP service in your project" uses `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID` (outdated). Release notes (https://docs.cloud.google.com/sdk/docs/release-notes): 581.0.0 removed it, "as MCP enablement is no longer required"; 579.0.0 (`api-registry mcp enable`) "enabling the underlying service is sufficient"; 563.0.0 (`services mcp enable`) "only perform service enablement". `[beta] services mcp` is invalid in 593.0.0.
 - Required permission: `mcp.tools.call` (the name in the IAM roles and permissions reference, https://docs.cloud.google.com/iam/docs/roles-permissions/mcp, and on the IAM requirements page), included in roles such as `roles/geminicloudassist.user`, `roles/geminicloudassist.editor` and `roles/geminicloudassist.admin`. This source page writes it `mcp.googleapis.com/tools.call`, which is not the IAM permission name.
 - OAuth redirect URIs for client tools: ChatGPT `https://chatgpt.com/connector_platform_oauth_redirect` (origin `https://chatgpt.com`); Claude.ai, Claude Code and Claude Desktop `https://claude.ai/api/mcp/auth_callback`; Cursor web `https://www.cursor.com/agents/mcp/oauth/callback`; Cursor desktop `http://localhost:8787/callback`; Gemini Enterprise `https://vertexaisearch.cloud.google.com/oauth-redirect`.
 - Recommended skill routing in the source's `SKILL.md`: `design_infra` commands are `manage_app_design`, `generate_terraform`, `generate_gcloud`, `generate_bigquery`, `generate_kubernetes_yaml` and `debug_deployment`; `invoke_operation` operation types are `GKE_APPLY` (raw YAML manifests) and `GKE_PATCH` (JSON patches), with `userQuery` as a stringified JSON object holding `operation_type` and `gke_apply` or `gke_patch` details; every Gemini Cloud Assist tool returns a `contextId` to pass on later turns.
