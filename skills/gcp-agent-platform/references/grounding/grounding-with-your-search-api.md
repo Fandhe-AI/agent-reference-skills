@@ -328,40 +328,38 @@ securityDefinitions:
 
 The principal that runs `api-configs create` needs `iam.serviceAccounts.actAs` on `GATEWAY_SA_EMAIL`: "the user creating or updating an API config or gateway requires the `iam.serviceAccounts.actAs` permission on the service account object", included in Service Account User; grant it on that service account only with `gcloud iam service-accounts add-iam-policy-binding "${GATEWAY_SA_EMAIL}" --member=user:USER_EMAIL --role=roles/iam.serviceAccountUser --project=YOUR_PROJECT_ID` (quote and role from https://docs.cloud.google.com/api-gateway/docs/configure-dev-env; `--project` added).
 
-Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the function as that service account, and step 0 enables the services API Gateway needs (Notes).
+Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the function as that service account, and it enables the services API Gateway needs. New resources only: a failed step, an existing API or config, or a `BACKEND_URL` that is not the spec's only `address` stops it (Notes).
 
 ```bash
-# 0. Enable the services that API Gateway needs
+unset GATEWAY_READY
+[ -n "${BACKEND_URL:-}" ] && [ -n "${GATEWAY_SA_EMAIL:-}" ] &&
+awk -v u="$BACKEND_URL" '$1=="address:"{n++;m+=$2==u} END{exit n*m==1?0:1}' openapi-spec.yaml &&
 gcloud services enable apigateway.googleapis.com servicemanagement.googleapis.com \
-  servicecontrol.googleapis.com --project=YOUR_PROJECT_ID
-
-# 1. Create an API
-gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_ID
-
-# 2. Create an API Config from your OpenAPI spec
+  servicecontrol.googleapis.com --project=YOUR_PROJECT_ID &&
+gcloud api-gateway apis create custom-search-gemini-api --project=YOUR_PROJECT_ID &&
 gcloud api-gateway api-configs create v1 \
   --api=custom-search-gemini-api \
   --openapi-spec=openapi-spec.yaml \
   --backend-auth-service-account="${GATEWAY_SA_EMAIL}" \
   --project=YOUR_PROJECT_ID \
-  --display-name="Version 1"
-
-# 3. Create a Gateway
+  --display-name="Version 1" &&
 gcloud api-gateway gateways create custom-search-gateway \
   --api=custom-search-gemini-api \
   --api-config=v1 \
   --location=YOUR_REGION \
-  --project=YOUR_PROJECT_ID
+  --project=YOUR_PROJECT_ID &&
+GATEWAY_READY=1 ||
+{ echo "Gateway not created" >&2; false; }
 ```
 
 Enable the API Keys API and the API's managed service, then create a key restricted to that service, in the project where you create the key. This issues a real key, so skip it and keep a dummy `EXTERNAL_API_KEY` unless you have done the logging check in the Caution above:
 
-Adapted (not in the official docs): this needs `BACKEND_URL` from the deploy step's shell. These commands follow the API Gateway API key steps; this page gives them only as Console steps. `apikeys.googleapis.com` is enabled first because `gcloud services api-keys` calls it. The key is created with `--key-id` and `--no-user-output-enabled`, so its `keyString` is not printed, and `get-key-string` reads it into `EXTERNAL_API_KEY` (unset first, exported only on success) used above, with gcloud file and HTTP logging off (Notes).
+Adapted (not in the official docs): this needs `GATEWAY_READY` from the gateway step's shell. These commands follow the API Gateway API key steps; this page gives them only as Console steps. `apikeys.googleapis.com` is enabled first because `gcloud services api-keys` calls it. The key is created with `--key-id` and `--no-user-output-enabled`, so its `keyString` is not printed, and `get-key-string` reads it into `EXTERNAL_API_KEY` (unset first, exported only on success) used above, with gcloud file and HTTP logging off (Notes).
 
 ```bash
 set +x
 unset EXTERNAL_API_KEY
-if [ -n "${BACKEND_URL:-}" ] && MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
+if [ -n "${GATEWAY_READY:-}" ] && MANAGED_SERVICE=$(gcloud api-gateway apis describe custom-search-gemini-api \
     --project=YOUR_PROJECT_ID --format='value(managedService)') &&
   gcloud services enable apikeys.googleapis.com "$MANAGED_SERVICE" --project=YOUR_PROJECT_ID &&
   CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud services api-keys create \
@@ -425,7 +423,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails with `500`; it also prints the query (`print(f"Received query: '{user_query}'. ...")`), which can put user prompt text in the logs. The example's input contract: a JSON object whose `query` is a string that is not empty after `.strip()` and has at most `MAX_QUERY_CHARS` characters, otherwise `400`; `1000` and `MAX_BODY_BYTES` (`16384`) are placeholders, not documented limits; a present `Content-Length` is checked first, then at most `MAX_BODY_BYTES + 1` bytes are read from `request.stream`, so a chunked body without `Content-Length` is limited by the bytes actually read. Werkzeug 3.1.9 returns an empty stream when there is no `Content-Length` unless the WSGI server sets `wsgi.input_terminated`; gunicorn (the Functions Framework production server) and the Werkzeug development server set it for chunked requests. Every response returned before the body is fully read (`405`, `400` for an invalid `Content-Length`, `413`) is streamed, because Functions Framework 3.10.2 reads the rest of the body with `get_data()` after any non-streamed response (`read_request`), which would buffer it. The server can therefore close the connection while the client is still sending, so a client may get a send error before it reads the status. Its first snippet is `"... The original query was: " + user_query`, which would return the query to Gemini as grounding text for a fixed URI; the snippet is fixed here.
 - Adapted from the official docs: the source saves the body, with the API key in it, as `request.json` and sends it with `-d @request.json` to `https://LOCATION-aiplatform.googleapis.com/...`. The example keeps the key out of files, arguments and `set -x` output: jq reads it from the environment (`env.EXTERNAL_API_KEY`, and stops with an error if the variable is set but not exported), the JSON goes to curl on standard input, and the host is `aiplatform.googleapis.com` for `global` (the path keeps `locations/global`) or `LOCATION-aiplatform.googleapis.com` for a region, as on new-job-from-bigquery.md. Any other value stops: a region must be exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter, and your request to Gemini carries it in the body as `apiKeyString`, so the check in the Caution covers both. Cloud Run "Request logs record incoming requests", and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend. The API Gateway monitoring and API key pages and the Cloud Run logging page (https://docs.cloud.google.com/api-gateway/docs/monitoring, https://docs.cloud.google.com/run/docs/logging) give no setting that keeps the query out of request logs; Cloud Run's pointer to Cloud Logging exclusions is about log resource usage. The REST schema's `authConfig.apiKeyConfig.httpElementLocation` lists `HTTP_IN_HEADER`, but this feature's page documents only the query form, so the examples don't use it.
-- Adapted from the official docs: step 0 enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable apikeys.googleapis.com "$MANAGED_SERVICE"` enables the API Keys API, a prerequisite on the API Keys setup page (https://docs.cloud.google.com/api-keys/docs/get-started-api-keys), and the managed service of this API.
+- Adapted from the official docs: after checking `BACKEND_URL` against the spec, the gateway steps are chained (no step comments: interactive zsh runs `#`), and the key step needs `GATEWAY_READY`. The chain enables `apigateway.googleapis.com`, `servicemanagement.googleapis.com` and `servicecontrol.googleapis.com`, which the API Gateway setup page enables with `gcloud services enable` before creating gateway resources (https://docs.cloud.google.com/api-gateway/docs/configure-dev-env); the later `gcloud services enable apikeys.googleapis.com "$MANAGED_SERVICE"` enables the API Keys API, a prerequisite on the API Keys setup page (https://docs.cloud.google.com/api-keys/docs/get-started-api-keys), and the managed service of this API.
 
 ## Related
 
