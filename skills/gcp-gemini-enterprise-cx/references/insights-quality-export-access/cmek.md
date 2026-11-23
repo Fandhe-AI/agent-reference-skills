@@ -54,6 +54,8 @@ curl -q --fail-with-body -X GET \
     "https://LOCATION_ID-contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/operations/OPERATION_ID" )
 ```
 
+Proceed only when `GetOperation` returns `"done": true` with no `error`, and the `GetEncryptionSpec` request below returns the intended key in `kmsKey`. The `contactcenterinsights.v1` Discovery document says of `done`: "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available." Not in the official docs: treat a response without `done`, like the one above, as still running and send the `GetOperation` request again (the official docs give no polling interval). Do not create Insights data until both checks pass; if the operation ends with `error` or `kmsKey` is not the intended key, stop and resolve that first.
+
 ### Check CMEK settings
 
 Use the GetEncryptionSpec API to check the key configured for a location:
