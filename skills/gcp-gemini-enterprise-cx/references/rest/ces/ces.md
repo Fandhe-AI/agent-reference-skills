@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
+Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the Discovery document of that version, under Source in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the Discovery document of that version under Source in Notes.
 
 ### `ces.projects.locations.apps.agents.create`
 
@@ -168,7 +168,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://ces.googleapis.com/v1/{+parent}/apps`
 - Creates a new app in the given project and location.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`App` (v1)](../../rest-schemas/ces/ces-1.md#app), [`App` (v1beta)](../../rest-schemas/ces/ces-1.md#app-v1beta); Response: `Operation`
+- Request: `App` (v1), `App` (v1beta); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `evaluationPersonas`, `evaluationSettings` (v1beta only). Send only the fields of the version you call.
 
 ### `ces.projects.locations.apps.delete`
@@ -529,7 +529,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+name}`
 - Gets details of the specified app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`App` (v1)](../../rest-schemas/ces/ces-1.md#app), [`App` (v1beta)](../../rest-schemas/ces/ces-1.md#app-v1beta)
+- Request: —; Response: `App` (v1), `App` (v1beta)
 
 ### `ces.projects.locations.apps.getExtendedAgentCard`
 
@@ -601,7 +601,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/apps`
 - Lists apps in the given project and location.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListAppsResponse`](../../rest-schemas/ces/ces-2.md#listappsresponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `ListAppsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
 
 ### `ces.projects.locations.apps.message.send`
 
@@ -625,7 +625,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `PATCH https://ces.googleapis.com/v1/{+name}`
 - Updates the specified app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`App` (v1)](../../rest-schemas/ces/ces-1.md#app), [`App` (v1beta)](../../rest-schemas/ces/ces-1.md#app-v1beta); Response: [`App` (v1)](../../rest-schemas/ces/ces-1.md#app), [`App` (v1beta)](../../rest-schemas/ces/ces-1.md#app-v1beta)
+- Request: `App` (v1), `App` (v1beta); Response: `App` (v1), `App` (v1beta)
 - Request body fields that not every version has (Discovery documents): `evaluationPersonas`, `evaluationSettings` (v1beta only). Send only the fields of the version you call.
 
 ### `ces.projects.locations.apps.retrieveToolSchema`
@@ -818,7 +818,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://ces.googleapis.com/v1/{+parent}/versions`
 - Creates a new app version in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`AppVersion`](../../rest-schemas/ces/ces-1.md#appversion) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: [`AppVersion`](../../rest-schemas/ces/ces-1.md#appversion) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
 
 ### `ces.projects.locations.apps.versions.delete`
 
@@ -834,7 +834,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+name}`
 - Gets details of the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`AppVersion`](../../rest-schemas/ces/ces-1.md#appversion) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
 
 ### `ces.projects.locations.apps.versions.getExtendedAgentCard`
 
@@ -850,7 +850,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/versions`
 - Lists all app versions in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListAppVersionsResponse`](../../rest-schemas/ces/ces-2.md#listappversionsresponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `ListAppVersionsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
 
 ### `ces.projects.locations.apps.versions.message.send`
 
@@ -874,7 +874,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `PATCH https://ces.googleapis.com/v1/{+name}`
 - Updates the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`AppVersion`](../../rest-schemas/ces/ces-1.md#appversion) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: [`AppVersion`](../../rest-schemas/ces/ces-1.md#appversion) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
 
 ### `ces.projects.locations.apps.versions.restore`
 
@@ -1789,7 +1789,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/ces/`; they are the `schemas` section of the Discovery documents in Source.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the Discovery documents in Source.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `tenant` in `ces.projects.locations.apps.deployments.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.deployments.message.send`, `tenant` in `ces.projects.locations.apps.deployments.message.stream`, `tenant` in `ces.projects.locations.apps.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.message.send`, `tenant` in `ces.projects.locations.apps.message.stream`, `tenant` in `ces.projects.locations.apps.versions.getExtendedAgentCard`, `tenant` in `ces.projects.locations.apps.versions.message.send`, `tenant` in `ces.projects.locations.apps.versions.message.stream`. The description refers to the field in the request message; the Discovery document defines no URL without that segment. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Regional endpoints: the Discovery document (`ces` v1, revision 20261016) also lists 2 endpoints of the form `https://ces.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `eu`, `us`. The method URLs above use the global host `https://ces.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://ces.us.rep.googleapis.com/`) and keep the path.
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
