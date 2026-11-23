@@ -61,7 +61,7 @@ except errors.APIError as e:
 
 ### Resume a previous session
 
-Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for the first resumable handle after `turn_complete` (Notes).
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds until `turn_complete` with a usable handle held (Notes).
 
 ```python
 import asyncio
@@ -93,13 +93,16 @@ async def resumable_session_example():
             )
             async def wait_for_handle():
                 turn_done = False
+                handle = None
                 while True:
                     async for message in session.receive():
                         if message.server_content and message.server_content.turn_complete:
                             turn_done = True
                         update = message.session_resumption_update
-                        if turn_done and update and update.resumable and update.new_handle:
-                            return update.new_handle
+                        if update:
+                            handle = update.new_handle if update.resumable else None
+                        if turn_done and handle:
+                            return handle
 
             try:
                 session_handle = await asyncio.wait_for(wait_for_handle(), timeout=30)
@@ -267,7 +270,7 @@ config = {
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
 - Adapted from the official docs: the source's goAway snippet is a single `async for response in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn (`receive()` breaks when `_is_interaction_complete`), so a later `go_away` would not be read; the example repeats `receive()` in `while True` and ends when `_receive` raises `errors.APIError` on `ConnectionClosed`.
-- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example ignores handles from before the first `turn_complete`, calls `receive()` again until the next resumable handle arrives, gives up after 30 seconds (`asyncio.wait_for`), and catches `errors.APIError` with the WebSocket errors.
+- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example keeps the latest handle, clears it on an update with `resumable=False` (the SDK type: resuming "in such state will result in some data loss"), calls `receive()` again until the turn is complete and a handle is held, gives up after 30 seconds (`asyncio.wait_for`), and catches `errors.APIError` with the WebSocket errors. A handle received before `turn_complete` represents the session at that point, so it may not include the whole turn.
 
 ## Related
 

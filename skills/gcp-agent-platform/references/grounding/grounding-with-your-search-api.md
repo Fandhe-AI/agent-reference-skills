@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gr
 
 # Grounding with your search API
 
-Ground Gemini in any search service you own. During a generation request Gemini calls an external API endpoint you provide with a search query; your API returns snippets that Gemini uses as the source of truth. A generation request supports up to 10 grounding sources and multi-tool queries, so this can be combined with other grounding sources such as Google Search.
+Ground Gemini in any search service you own. During a generation request Gemini calls an external API endpoint you provide with a search query; your API returns snippets that Gemini uses as the source of truth. The source says this can be combined with other grounding sources like Google Search, up to 10 in a request, but don't rely on that combination (Notes).
 
 ## Signature / Usage
 
@@ -367,7 +367,8 @@ echo "https://${GATEWAY_HOST}/v0/search"
 
 ## Notes
 
-- Search API requirements: `POST` with a JSON body `{"query": ...}`; the response is a JSON array of objects, each with `snippet` and `uri`, or an empty array when no results are found; authentication is an API key sent as a query parameter named `key`; a generation request supports up to 10 grounding sources.
+- Search API requirements: `POST` with a JSON body `{"query": ...}`; the response is a JSON array of objects, each with `snippet` and `uri`, or an empty array when no results are found; authentication is an API key sent as a query parameter named `key`.
+- Source conflict: this page says "You can combine grounding using your search API with other grounding sources like Google Search" and "up to 10 grounding sources", but the Google Search grounding page says "Multiple tools are supported only when they are all search tools" and names the RAG Engine `retrieval` tool as non-search. Neither says whether `retrieval.externalApi` counts as a search tool or shows the combination, so don't rely on sending it with `googleSearch`.
 - Supported models: Gemini Robotics ER 2 (preview), Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Live, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image, Gemini 3 Pro Image, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash with Gemini Live API native audio, Gemini 2.5 Flash.
 - Before you begin: enable the Agent Platform API (`aiplatform.googleapis.com`) in the project; install and initialize the Google Cloud CLI to follow the endpoint setup.
 - Adapted from the official docs: the source Python example has `EXTERNAL_API_KEY = "YOUR_EXTERNAL_API_KEY"` as a string literal; the key is read from the `EXTERNAL_API_KEY` environment variable instead. The same applies to the key in the REST body: do not commit a real key.
