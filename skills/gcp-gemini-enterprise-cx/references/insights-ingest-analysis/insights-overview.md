@@ -15,9 +15,9 @@ Customer Experience Insights (CX Insights) helps users detect and visualize patt
 - Review a conversation with audio playback, transcript synchronization, and analytics annotations.
 - Export your data to BigQuery for custom analysis or visualization in Looker.
 
-### List imported conversations
+### Check API access
 
-Imported conversations are resources of the Contact Center AI Insights API (`contactcenterinsights.googleapis.com`); listing them is the first call shown on the setup page:
+This checks that your credentials can reach the Contact Center AI Insights API (`contactcenterinsights.googleapis.com`) with the first call shown on the setup page. A `200` does not show that any conversation was imported, because `fields=nextPageToken` leaves conversations out of the response and the example prints only the status:
 
 Not in the official docs: the REST examples on this page use the `contactcenterinsights.googleapis.com` host, which serves the resource location `us-central1` (regionalization page: "For historical reasons, Customer Experience Insights uses the resource location ID `us-central1` for the global endpoint, instead of `global` which is used by newer APIs."). For another region, change both the host to `LOCATION_ID-contactcenterinsights.googleapis.com` and the `LOCATION_ID` in the path ("You need to change both the host of the URL and the resource location to use the regional instance."); see regionalization.md in insights-quality-export-access. In this page's example the placeholder is `LOCATION`: for the global endpoint, keep the host as is and use `us-central1` as `LOCATION`; for a regional instance, change both the host to `LOCATION-contactcenterinsights.googleapis.com` and the `LOCATION` in the path.
 

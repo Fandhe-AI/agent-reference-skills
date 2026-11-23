@@ -31,15 +31,17 @@ Adapted (not in the official docs): removed the trailing comma after the closing
 
 Save the body in `request.json` and run:
 
-Adapted (not in the official docs): the `updateMask` query value is written in lowerCamelCase, `pubsubNotificationSettings` (see Notes). The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
+Adapted (not in the official docs): the `updateMask` query value is written in lowerCamelCase, `pubsubNotificationSettings` (see Notes). The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. Success needs curl exit 0 and a 2xx status (a 3xx exits 0 in curl); otherwise it prints the status and exits non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X PATCH \
+R=$(curl -q --fail-with-body -sS -w '\n%{http_code}' -X PATCH \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsubNotificationSettings" )
+     "https://contactcenterinsights.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/settings?updateMask=pubsubNotificationSettings") && rc=0 || rc=$?
+S=${R##*$'\n'}; R=${R%$'\n'*}; printf '%s\n' "$R"
+case "$rc:$S" in 0:2??) ;; *) echo "request failed (HTTP $S)" >&2; exit 1 ;; esac )
 ```
 
 Response:
@@ -127,6 +129,7 @@ def enable_pubsub_notifications(
 
 ## Notes
 
+- Adapted from the official docs: `updateSettings` returns `Settings`, not a long-running operation (Discovery), so the example reports success only for curl exit 0 and a 2xx status; `--fail-with-body` does not fail on a 3xx.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub (Pub/Sub Publisher; retrieved 2026-11-22 JST)
 - Not in the official docs: the Insights Pub/Sub page names no publishing principal, so the page grants `roles/pubsub.publisher` ("Provides access to publish messages to a topic.") to no service agent; confirm the publisher before you grant publish on a topic, and grant it on that topic only.
