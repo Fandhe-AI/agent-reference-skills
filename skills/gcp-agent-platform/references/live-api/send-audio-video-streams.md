@@ -27,7 +27,7 @@ await session.send_realtime_input(
 
 The client must maintain a playback buffer. The server streams audio in chunks within `server_content` messages; the client decodes, buffers and plays the data.
 
-Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes (`errors.APIError`; Notes).
+Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes (`errors.APIError`), and `dtype='<i2'` reads the little-endian output (Notes).
 
 ```python
 import asyncio
@@ -57,7 +57,7 @@ try:
                     for part in server_content.model_turn.parts:
                         if part.inline_data:
                             # Add PCM data to playback queue
-                            await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='int16'))
+                            await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='<i2'))
 except errors.APIError as e:
     print(f"Connection closed: {e.code}")
 ```
@@ -135,6 +135,7 @@ config = {
 
 - Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
+- Adapted from the official docs: `dtype='int16'` uses the host's byte order; the source's output is "Raw 16-bit PCM audio at 24 kHz, little-endian", so the example uses `dtype='<i2'`.
 - Adapted from the official docs: the source's playback snippet is one `async for msg in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn, so later audio and interruptions would not be read; the example repeats it in `while True` as on start-manage-session.md.
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
