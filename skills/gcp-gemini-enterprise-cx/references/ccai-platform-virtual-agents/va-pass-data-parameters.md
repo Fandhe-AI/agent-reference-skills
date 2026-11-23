@@ -64,6 +64,8 @@ Data parameters gather data from incoming calls, hold it during the call, and pa
 
 ### Pass data parameters from the web SDK to a virtual agent
 
+Not in the official docs: this source names no web SDK version for this example. Web SDK v3 also calls `new UJET(...)`, but sets `customData` with `ccaas.config({...})`; for v3, follow `web-sdk-v3-getting-started.md` in the `ccai-platform-apis-sdks` category.
+
 Add unsigned custom data in the SDK:
 
 ```text
