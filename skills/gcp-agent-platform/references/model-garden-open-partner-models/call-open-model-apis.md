@@ -10,14 +10,55 @@ Many open models on Agent Platform are fully managed, serverless APIs using the 
 
 ### Before you begin
 
-Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commerce Consumer Procurement API (`cloudcommerceconsumerprocurement.googleapis.com`), then open the model's Model Garden card and click **Enable**. Required roles on the project: Agent Platform User (`roles/aiplatform.user`) and Consumer Procurement Entitlement Manager (`roles/consumerprocurement.entitlementManager`). Python uses Application Default Credentials and requires `OPENAI_BASE_URL` to be set.
+Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commerce Consumer Procurement API (`cloudcommerceconsumerprocurement.googleapis.com`), then open the model's Model Garden card and click **Enable**. Required roles on the project: Agent Platform User (`roles/aiplatform.user`) and Consumer Procurement Entitlement Manager (`roles/consumerprocurement.entitlementManager`). The Python samples also need `pip install openai google-auth requests` and Application Default Credentials (ADC).
+
+### Authenticate the OpenAI client (Python)
+
+`OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when it is no longer valid. The `base_url` is for `location = "global"`; for a regional location, the host is `LOCATION-aiplatform.googleapis.com`.
+
+Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, and the source's sample call is left out (Notes).
+
+```python
+from typing import Any
+
+import google.auth
+import google.auth.transport.requests
+import openai
+
+
+class OpenAICredentialsRefresher:
+    def __init__(self, **kwargs: Any) -> None:
+        # Set a placeholder key here
+        self.client = openai.OpenAI(**kwargs, api_key="PLACEHOLDER")
+        self.creds, self.project = google.auth.default(
+            scopes=["https://www.googleapis.com/auth/cloud-platform"]
+        )
+
+    def __getattr__(self, name: str) -> Any:
+        if not self.creds.valid:
+            self.creds.refresh(google.auth.transport.requests.Request())
+
+            if not self.creds.valid:
+                raise RuntimeError("Unable to refresh auth")
+
+            self.client.api_key = self.creds.token
+        return getattr(self.client, name)
+
+
+# TODO(developer): Update and un-comment below lines
+# project_id = "PROJECT_ID"
+# location = "global"
+
+client = OpenAICredentialsRefresher(
+    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
+)
+```
 
 ### Streaming call (Python)
 
-```python
-from openai import OpenAI
-client = OpenAI()
+Adapted (not in the official docs): uses `client` from the section above instead of `from openai import OpenAI` and `client = OpenAI()` (Notes).
 
+```python
 stream = client.chat.completions.create(
     model="MODEL",
     messages=[{"role": "ROLE", "content": "CONTENT"}],
@@ -111,10 +152,9 @@ data: [DONE]
 
 ### Non-streaming call (Python)
 
-```python
-from openai import OpenAI
-client = OpenAI()
+Adapted (not in the official docs): uses `client` from "Authenticate the OpenAI client" instead of `from openai import OpenAI` and `client = OpenAI()` (Notes).
 
+```python
 completion = client.chat.completions.create(
     model="MODEL",
     messages=[{"role": "ROLE", "content": "CONTENT"}],
@@ -173,6 +213,9 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/call-open-model-apis (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs: the two Python samples use the client setup from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0) instead of `client = OpenAI()`. Measured with openai 3.58.0 and an in-memory transport: with only `OPENAI_BASE_URL` set, `OpenAI()` raises `OpenAIError` (missing credentials); with `OPENAI_API_KEY` also set, it sends that value as `Authorization: Bearer` to the configured URL.
+- Corrected from the official docs: that page indents its `client = OpenAICredentialsRefresher(...)` lines into the class body, where the class name is not yet defined; they are at module level here. The refresh runs when an attribute of `client` is read, so call through `client` (for example `client.chat.completions.create`) instead of keeping `client.chat.completions` in a variable.
+- The same page says "By default, service account access tokens last for 1 hour." Its environment variable setup, which exports an access token as `OPENAI_API_KEY`, is not reproduced: child processes would inherit the token.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related

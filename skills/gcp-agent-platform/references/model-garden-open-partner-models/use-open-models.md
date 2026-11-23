@@ -8,11 +8,30 @@ Agent Platform supports a curated list of open models as managed, serverless API
 
 ## Signature / Usage
 
-Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example; `OPENAI_BASE_URL` must be set):
+Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example). `OpenAI()` alone does not use Application Default Credentials, so this client gets an access token from them and sets `base_url`. The token lasts 1 hour by default; for long-running use, take the refreshing client in [call-open-model-apis.md](./call-open-model-apis.md). For a regional location, the host is `LOCATION-aiplatform.googleapis.com`.
+
+Adapted (not in the official docs): combines the official client setup, with its `ENDPOINT_ID` written as `openapi`, and the sample call, in place of `client = OpenAI()` (Notes).
 
 ```python
-from openai import OpenAI
-client = OpenAI()
+import openai
+
+from google.auth import default
+import google.auth.transport.requests
+
+# TODO(developer): Update and un-comment below lines
+# project_id = "PROJECT_ID"
+# location = "global"
+
+# Programmatically get an access token
+credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+credentials.refresh(google.auth.transport.requests.Request())
+# Note: the credential lives for 1 hour by default (https://cloud.google.com/docs/authentication/token-types#at-lifetime); after expiration, it must be refreshed.
+
+# OpenAI Client
+client = openai.OpenAI(
+    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
+    api_key=credentials.token,
+)
 
 completion = client.chat.completions.create(
     model="MODEL",
@@ -52,6 +71,7 @@ print(completion.choices[0].message)
 - Compliance: Agent Platform generative AI certifications continue to apply. Data is stored at rest within the selected region or multi-region; processing regionalization may vary (see "Data residency for open models"). Prompts and responses are not shared with third parties.
 - The source's Llama 4 Scout row links to the Maverick model card (`llama-4-maverick-17b-128e-instruct-maas`); verify the Scout model ID on its own card.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/call-open-model-apis
+- Adapted from the official docs: the client setup is from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0), because `OpenAI()` alone raises `OpenAIError` without `OPENAI_API_KEY` and sends any key that is set to the configured URL (openai 3.58.0, measured with an in-memory transport).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

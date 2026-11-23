@@ -40,6 +40,8 @@ print(response.text)
 
 ### Python: quickstart in express mode
 
+The source's sample uses `gemini-3.5-flash`, which the express mode model table does not list; choose a model from the table in [express-mode-overview.md](./express-mode-overview.md) (Notes).
+
 Adapted (not in the official docs): the API key is read from the `GOOGLE_API_KEY` environment variable instead of a string literal in code; the example-response comment lines after `print(response.text)` are left out.
 
 ```python
@@ -109,6 +111,7 @@ main();
 
 ## Notes
 
+- Source inconsistency: this official sample calls `gemini-3.5-flash`, which is not in the model table of the official express mode page ("Only the models listed in the preceding table are supported in express mode."). The sample's model is kept verbatim.
 - The Gen AI SDK here targets the Agent Platform endpoint with Application Default Credentials (or an express mode API key); Gemini Developer API keys from Google AI Studio are covered by the `google-gemini-api` skill.
 - The source's Python and Go quickstarts pin `api_version="v1"` / `APIVersion: "v1"`.
 - The environment variable block sets `GOOGLE_GENAI_USE_ENTERPRISE=True`; the Node.js sample reads `GOOGLE_GENAI_USE_VERTEXAI` and the Java sample comments refer to `GOOGLE_GENAI_USE_VERTEXAI` (copied as written in the source). Both variables exist in google-genai 3.6.1 (`google/genai/_api_client.py` reads both and, if they conflict, uses `GOOGLE_GENAI_USE_ENTERPRISE`); likewise `vertexai=True` in the express mode example is documented in `client.py` as the "Legacy flag for `enterprise`".

@@ -10,6 +10,8 @@ Express mode (Preview) lets developers with a `@gmail.com` Google Account sign u
 
 ### Python with an API key
 
+The source's sample uses `gemini-3.5-flash`, which is not in the express mode model table in Options / Props; choose a model from that table (Notes).
+
 Adapted (not in the official docs): the API key is read from the `GOOGLE_API_KEY` environment variable instead of a string literal in code; the example-response comment lines after `print(response.text)` are left out.
 
 ```python
@@ -68,6 +70,7 @@ For `global`, the host has no `LOCATION-` prefix (Notes).
 
 - Preview: subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
 - Only the models in the table are supported in express mode. Dedicated Gemini Live API models, such as `gemini-3.8-live` and `gemini-live-2.5-flash-native-audio`, are not supported, and Gemini Live API isn't available in the Google Cloud console in express mode; upgrade to a standard Google Cloud account to use them.
+- Source inconsistency: the official sample calls `gemini-3.5-flash`, but the same page says "Only the models listed in the preceding table are supported in express mode." and its table does not list that model. The sample's model is kept verbatim.
 - Express mode is separate from, and not available through, the Google Cloud Free Program.
 - If you are an existing Google Cloud user or after enabling billing, the 90 day free tier is removed and you move to a paid tier.
 - Pass the API key in the `x-goog-api-key` header (for example `-H "x-goog-api-key: API_KEY"`); the `key` query parameter (`?key=API_KEY`) is only for clients that cannot set headers. In the express mode REST reference, `{model}` stands for the full publisher model path `publishers/google/models/MODEL_ID`; `v1` and `v1beta1` templates resolve to the same endpoint URL.

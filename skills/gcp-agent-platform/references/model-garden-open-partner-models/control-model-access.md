@@ -46,36 +46,28 @@ spec:
 
 ### Enable `web_search` for partner models
 
+Adapted (not in the official docs): keeps only the value for one feature on one model. Wider values, such as `publishers/anthropic` for every feature of every Anthropic model, are in the scope table in Options / Props (Notes).
+
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
 spec:
   rules:
     values:
       allowedValues:
-      # Allow all features of this publisher
-      - publishers/anthropic
-      # Allow web_search across all models of this publisher
-      - publishers/anthropic:web_search
-      # Allow all features of this model
-      - publishers/anthropic/models/MODEL_NAME
       # Allow web_search for this specific model
       - publishers/anthropic/models/MODEL_NAME:web_search
 ```
 
 ### Enable `structured_outputs` for partner models
 
+Adapted (not in the official docs): keeps only the value for one feature on one model. Wider values, such as `publishers/anthropic` for every feature of every Anthropic model, are in the scope table in Options / Props (Notes).
+
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
 spec:
   rules:
     values:
       allowedValues:
-      # Allow all features of this publisher
-      - publishers/anthropic
-      # Allow structured_outputs across all models of this publisher
-      - publishers/anthropic:structured_outputs
-      # Allow all features of this model
-      - publishers/anthropic/models/MODEL_NAME
       # Allow structured_outputs for this specific model
       - publishers/anthropic/models/MODEL_NAME:structured_outputs
 ```
@@ -103,8 +95,10 @@ spec:
 |---|---|
 | All features for all models of a publisher | `publishers/anthropic` |
 | One feature for all models of a publisher | `publishers/anthropic:web_search` |
+| One feature for all models of a publisher | `publishers/anthropic:structured_outputs` |
 | All features for a specific model | `publishers/anthropic/models/MODEL_NAME` |
 | One feature for a specific model | `publishers/anthropic/models/MODEL_NAME:web_search` |
+| One feature for a specific model | `publishers/anthropic/models/MODEL_NAME:structured_outputs` |
 
 ## Notes
 
@@ -117,6 +111,7 @@ spec:
 - Some endpoints use a dedicated publisher model ID with no visible model card. For example, counting tokens for Anthropic Claude models: if you configure an allowlist with `vertexai.allowedModels`, add `publishers/anthropic/models/count-tokens:predict` to your allowed values in addition to the target Claude model.
 - `vertexai.allowedPartnerModelFeatures` supports only `allowedValues`, `allowAll`, and `denyAll` (no `deniedValues`). Setting or updating an organization policy requires the Organization Policy Administrator role (`roles/orgpolicy.policyAdmin`). When a feature is disallowed, only requests that invoke it fail with `HTTP 400 FAILED_PRECONDITION`; standard inference requests and projects outside an organization are not affected.
 - Permissive forms: `publishers/anthropic` (or a bare model path) allows all features of that publisher / model. The source says to include only the minimum level of access that you want to grant.
+- Adapted from the official docs: the source's two YAML examples list all four supported formats together, so applying them as written would also allow every feature of every Anthropic model. The examples here keep only the one-feature, one-model value; the other formats are in the scope table.
 - Policy changes affect all principals in the scope; test in a non-production folder or project first.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

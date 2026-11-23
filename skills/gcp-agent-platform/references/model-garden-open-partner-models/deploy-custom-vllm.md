@@ -25,8 +25,11 @@ import vertexai
 vertexai.init(project=PROJECT_ID, location=LOCATION)
 ```
 
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command does not use the active gcloud project (Notes).
+
 ```bash
 gcloud artifacts repositories create DOCKER_REPOSITORY \
+    --project=PROJECT_ID \
     --repository-format=docker \
     --location=LOCATION \
     --description="Agent Platform Docker repository"
@@ -58,7 +61,7 @@ RUN chmod +x /workspace/vllm/vertexai/entrypoint.sh
 ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 ```
 
-Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent).
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), and the `docker` arguments are double-quoted so that each expansion stays one argument (Notes).
 
 ```yaml
 steps:
@@ -74,12 +77,12 @@ steps:
       if [[ $device_type == "cpu" ]]; then
         echo "Quietly building open source vLLM CPU container image"
         git clone https://github.com/vllm-project/vllm.git
-        cd vllm && DOCKER_BUILDKIT=1 docker build -t $base_image -f docker/Dockerfile.cpu . -q
+        cd vllm && DOCKER_BUILDKIT=1 docker build -t "$base_image" -f docker/Dockerfile.cpu . -q
         cd ..
       fi
       echo "Quietly building container image for: $device_type"
-      docker build -t $LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name --build-arg BASE_IMAGE=$base_image . -q
-      docker push $LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name
+      docker build -t "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name" --build-arg "BASE_IMAGE=$base_image" . -q
+      docker push "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name"
 substitutions:
     _DEVICE_TYPE: gpu
     _BASE_IMAGE: vllm/vllm-openai
@@ -92,16 +95,19 @@ git clone https://github.com/GoogleCloudPlatform/vertex-ai-samples.git
 
 ### Build and push (GPU)
 
+Adapted (not in the official docs): added `--project=PROJECT_ID`, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
+
 ```bash
 DEVICE_TYPE="gpu"
 BASE_IMAGE="vllm/vllm-openai"
 cd vertex-ai-samples/notebooks/official/prediction/vertexai_serving_vllm/cloud-build && \
 gcloud builds submit \
+    --project=PROJECT_ID \
     --config=cloudbuild.yaml \
     --region=LOCATION \
     --timeout="2h" \
     --machine-type=e2-highcpu-32 \
-    --substitutions=_REPOSITORY=DOCKER_REPOSITORY,_DEVICE_TYPE=$DEVICE_TYPE,_BASE_IMAGE=$BASE_IMAGE
+    --substitutions="_REPOSITORY=DOCKER_REPOSITORY,_DEVICE_TYPE=$DEVICE_TYPE,_BASE_IMAGE=$BASE_IMAGE"
 ```
 
 For TPU use `DEVICE_TYPE="tpu"` and `BASE_IMAGE="vllm/vllm-tpu:nightly"`; for CPU use `DEVICE_TYPE="cpu"` and `BASE_IMAGE="vllm-cpu-base"`. Then:
@@ -119,6 +125,8 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form.
 - Agent Platform was formerly Vertex AI (note the `vertex-ai-samples` repository and `vertexai` module names).
 - Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud artifacts repositories create` and `gcloud builds submit`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
+- Adapted from the official docs: the source leaves the image references, the `--build-arg` value and the `--substitutions` value unquoted. With `automapSubstitutions`, the script reads substitutions as environment variables ("Scripts don't directly support substitutions, but they support environment variables.", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24), so bash expands the double-quoted forms.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
