@@ -62,10 +62,14 @@ gcloud auth application-default login
 
 ### Gemini CLI
 
-Install as an extension. The command installs from this GitHub repository, so review the repository first:
+Install as an extension: review commit `d225f7b` (release `v0.8.0`), then install it from a local checkout. Gemini CLI asks you to confirm the install and to trust the folder:
+
+Adapted (not in the official docs): the source runs `gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp`, which installs whichever GitHub release is latest at install time; this form installs one fixed commit (Notes).
 
 ```bash
-gemini extensions install https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp
+git clone https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp &&
+git -C gemini-cloud-assist-mcp checkout --detach d225f7b9d6ecfeff8b918b610946cbb9c68aed77 &&
+gemini extensions install ./gemini-cloud-assist-mcp
 ```
 
 Or add to `~/.gemini/settings.json` (user scope) or `.gemini/settings.json` (workspace scope):
@@ -146,6 +150,7 @@ Skill file layout for Gemini CLI:
 - Preview terms apply (Pre-GA Offering Terms).
 - Do not treat these MCP tools as stable APIs or configure them through procedural API clients; tool names and parameters may be renamed, redefined, removed or added. The capabilities stay stable but the invocation interface changes.
 - The source step "Enable the MCP service in your project" uses `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`; that command is not present in the gcloud 593.0.0 help (only a removed `gcloud beta api-registry mcp enable` exists), so it is not reproduced in a fence. Verify it against your installed gcloud. Also install the gcloud CLI beta components.
+- Adapted from the official docs: Gemini CLI 0.70.0 installs a GitHub URL with no `--ref` from the latest release (`fetchReleaseFromGithub`, https://github.com/google-gemini/gemini-cli/blob/v0.70.0/packages/cli/src/config/extensions/github.ts), which was `v0.8.0` (`d225f7b`) on 2026-11-23. `main` (`07c3c8c`) has no root `gemini-extension.json`; its guide installs `plugins/cloud-operator`, a different extension with the `autocloud` server (https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp/blob/07c3c8c1a52449ed5ef428ade99269864db2e852/plugins/cloud-operator/README.md). To use another commit, replace the SHA with one that has that root file.
 - Creating an OAuth 2.0 client needs `oauthconfig.clients.create`, which `roles/geminicloudassist.user` normally lacks; for third-party clients that need OAuth credentials (Claude, ChatGPT, Cursor) the source recommends that an administrator creates one shared client ID and secret per client tool. Treat client secrets like passwords; the secret can be copied only once. Keep secrets in environment variables as the Cursor block does.
 - Gemini Enterprise is an organization-wide configuration: an administrator registers both MCP servers once as custom MCP server data stores (Gemini Enterprise > Data stores > Custom MCP Server, entering the OAuth client ID and secret). This is distinct from Integration Connectors (`gcp-integration`); the Gemini Enterprise side is covered by `gcp-agent-search`.
 - The source says Codex Enterprise uses the same `mcp_config.json` block as Antigravity (`serverUrl`, `authProviderType: "google_credentials"`). The Codex docs describe MCP servers only as `[mcp_servers.<name>]` tables in `config.toml` (`url`, `bearer_token_env_var`, `oauth`; https://learn.chatgpt.com/docs/extend/mcp, the `openai-codex` skill) and mention neither `mcp_config.json` nor `google_credentials`, so how Codex authenticates to these servers is not settled (not in the official docs). The skills described here (`SKILL.md` for Gemini Cloud Assist and App Design Center) are Google's agent skills for these MCP tools; Claude Code and Claude.ai connectors configured here only connect to Google's MCP servers (Claude Code's own MCP settings are in `anthropic-claude-code-extend`).
