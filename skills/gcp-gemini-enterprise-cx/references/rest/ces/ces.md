@@ -1135,7 +1135,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
 
 ### `ces.projects.locations.apps.deployments.list` parameters
 
@@ -1150,13 +1150,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
 
 ### `ces.projects.locations.apps.deployments.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/deployments/{deploymentsId}`. |
 
 ### `ces.projects.locations.apps.deployments.patch` parameters
 
@@ -1425,7 +1425,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
 
 ### `ces.projects.locations.apps.guardrails.create` parameters
 
@@ -1491,13 +1491,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
 
 ### `ces.projects.locations.apps.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
 
 ### `ces.projects.locations.apps.patch` parameters
 
@@ -1691,7 +1691,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
 
 ### `ces.projects.locations.apps.versions.list` parameters
 
@@ -1707,13 +1707,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
 
 ### `ces.projects.locations.apps.versions.message.stream` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `tenant` | path | string | yes | Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
+| `tenant` | path | string | yes | Resource name in the URL, required on this route (format below). When the selected `AgentInterface` in the Agent Card sets `tenant`, this value must match it (see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}/versions/{versionsId}`. |
 
 ### `ces.projects.locations.apps.versions.patch` parameters
 
@@ -1795,6 +1795,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Source inconsistency: for `ces.projects.locations.apps.conversations.list` (v1 and v1beta, revision 20261016), `source` says "If not set, Source.Live will be applied by default. Will be deprecated in favor of `sources` field." and `sources` says "If not set, all available sources will be applied by default." Neither the Discovery documents nor the source proto (`google/cloud/ces/v1/agent_service.proto` and its `v1beta` counterpart, googleapis commit `5ce0245`) says which default applies when both are omitted, or which wins when both are set, so set `sources` explicitly and leave out `source`. On this method `source` is announced as deprecated but is not marked `deprecated: true`. The `source` parameter of `conversations.get` and `conversations.delete` is `deprecated: true` in v1 and v1beta, with no replacement stated.
 - Deprecated: `filter` of `ces.projects.locations.apps.evaluations.list` (the method is in v1beta only; `deprecated: true`) says "Deprecated: Use evaluation_filter and evaluation_run_filter instead."; the REST query parameters are `evaluationFilter` and `evaluationRunFilter`.
 - `ces.projects.locations.apps.sessions.streamRunSession`: the official A2A guide (https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol) calls this method with `?alt=sse` and `Accept: text/event-stream`, although the `alt` enum in the Discovery documents lists only `json`, `media` and `proto`. `enable_text_streaming` in the description is the JSON field `config.enableTextStreaming` (`SessionConfig`). The full request is on `a2a-pass-through.md` in the cx-agent-studio-tools category.
+- `tenant` of the A2A methods: the Discovery description is "Optional. Opaque routing identifier. Must match the `tenant` value from the selected `AgentInterface` in the Agent Card when that field is set."; the table states the URL use first because these routes contain `{+tenant}`. A `message:send` request with the app resource name in the URL is on `a2a-protocol.md` in the cx-agent-studio-tools category.
 - Corrected from the Discovery document: `evaluationDatasetId` of `ces.projects.locations.apps.evaluationDatasets.create` (v1beta) says "If not provided, a unique ID will be automatically assigned for the evaluation."; the same description says this ID becomes the final component of the evaluation dataset's resource name, so the table says "evaluation dataset".
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
