@@ -808,8 +808,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `expectation` | EvaluationScenarioExpectation | Output only. The expectation that was evaluated. |
-| `observedAgentResponse` | Message | Output only. The observed agent response. |
-| `observedToolCall` | EvaluationResultScenarioExpectationOutcomeObservedToolCall | Output only. The observed tool call. |
+| `observedAgentResponse` | Message | Output only. The observed agent response. Mutually exclusive with `observedToolCall` (proto `oneof result`; a response contains at most one; see Notes). |
+| `observedToolCall` | EvaluationResultScenarioExpectationOutcomeObservedToolCall | Output only. The observed tool call. Mutually exclusive with `observedAgentResponse` (proto `oneof result`; a response contains at most one; see Notes). |
 | `outcome` | string enum | Output only. The outcome of the ScenarioExpectation. Values: `OUTCOME_UNSPECIFIED`, `PASS`, `FAIL`, `SKIPPED`. |
 
 ### `EvaluationResultScenarioExpectationOutcomeObservedToolCall` fields
@@ -858,14 +858,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `callback` | string | Output only. The name of the user callback span. |
+| `callback` | string | Output only. The name of the user callback span. Mutually exclusive with `resource`, `toolset`, `model` (proto `oneof identifier`; a response contains at most one; see Notes). |
 | `displayName` | string | Output only. The display name of the span. Applicable to tool and guardrail spans. |
 | `endTime` | string (google-datetime) | Output only. The end time of span. |
 | `executionLatency` | string (google-duration) | Output only. The latency of span. |
-| `model` | string | Output only. The name of the LLM span. |
-| `resource` | string | Output only. The resource name of the guardrail or tool spans. |
+| `model` | string | Output only. The name of the LLM span. Mutually exclusive with `resource`, `toolset`, `callback` (proto `oneof identifier`; a response contains at most one; see Notes). |
+| `resource` | string | Output only. The resource name of the guardrail or tool spans. Mutually exclusive with `toolset`, `model`, `callback` (proto `oneof identifier`; a response contains at most one; see Notes). |
 | `startTime` | string (google-datetime) | Output only. The start time of span. |
-| `toolset` | ToolsetTool | Output only. The toolset tool identifier. |
+| `toolset` | ToolsetTool | Output only. The toolset tool identifier. Mutually exclusive with `resource`, `model`, `callback` (proto `oneof identifier`; a response contains at most one; see Notes). |
 | `type` | string enum | Output only. The type of span. Values: `TYPE_UNSPECIFIED`, `TOOL`, `USER_CALLBACK`, `GUARDRAIL`, `LLM`. |
 
 ### `EvaluationResultTaskCompletionResult` fields
@@ -968,8 +968,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agentResponse` | Message | Optional. The agent response to be evaluated. |
-| `toolExpectation` | EvaluationScenarioExpectationToolExpectation | Optional. The tool call and response pair to be evaluated. |
+| `agentResponse` | Message | Optional. The agent response to be evaluated. Mutually exclusive with `toolExpectation` (proto `oneof expectation`; set at most one; see Notes). |
+| `toolExpectation` | EvaluationScenarioExpectationToolExpectation | Optional. The tool call and response pair to be evaluated. Mutually exclusive with `agentResponse` (proto `oneof expectation`; set at most one; see Notes). |
 
 ### `EvaluationScenarioExpectationToolExpectation` fields
 
@@ -1001,9 +1001,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agentTransfer` | AgentTransfer | Optional. Transfer the conversation to a different agent. |
-| `expectation` | EvaluationGoldenExpectation | Optional. Executes an expectation on the current turn. |
-| `userInput` | SessionInput | Optional. User input for the conversation. |
+| `agentTransfer` | AgentTransfer | Optional. Transfer the conversation to a different agent. Mutually exclusive with `userInput`, `expectation` (proto `oneof step`; set at most one; see Notes). |
+| `expectation` | EvaluationGoldenExpectation | Optional. Executes an expectation on the current turn. Mutually exclusive with `userInput`, `agentTransfer` (proto `oneof step`; set at most one; see Notes). |
+| `userInput` | SessionInput | Optional. User input for the conversation. Mutually exclusive with `agentTransfer`, `expectation` (proto `oneof step`; set at most one; see Notes). |
 
 ### `Event` fields
 
@@ -1031,11 +1031,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `args` | `map<string, any>` | Optional. The input parameters and values for the tool in JSON object format. |
-| `context` | `map<string, any>` | Optional. The ToolCallContext (see https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. |
+| `context` | `map<string, any>` | Optional. The ToolCallContext (see https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps/tool/python#environment for details) to be passed to the Python tool. Mutually exclusive with `variables` (proto `oneof tool_execution_context`; set at most one; see Notes). |
 | `mockConfig` | MockConfig | Optional. Mock configuration for the tool execution. If this field is set, tools that call other tools will be mocked based on the provided patterns and responses. |
-| `tool` | string | Optional. The name of the tool to execute. Format: projects/{project}/locations/{location}/apps/{app}/tools/{tool} |
-| `toolsetTool` | ToolsetTool | Optional. The toolset tool to execute. Only one tool should match the predicate from the toolset. Otherwise, an error will be returned. |
-| `variables` | `map<string, any>` | Optional. The variables that are available for the tool execution. |
+| `tool` | string | Optional. The name of the tool to execute. Format: projects/{project}/locations/{location}/apps/{app}/tools/{tool} Mutually exclusive with `toolsetTool` (proto `oneof tool_identifier`; set at most one; see Notes). |
+| `toolsetTool` | ToolsetTool | Optional. The toolset tool to execute. Only one tool should match the predicate from the toolset. Otherwise, an error will be returned. Mutually exclusive with `tool` (proto `oneof tool_identifier`; set at most one; see Notes). |
+| `variables` | `map<string, any>` | Optional. The variables that are available for the tool execution. Mutually exclusive with `context` (proto `oneof tool_execution_context`; set at most one; see Notes). |
 
 ### `ExecuteToolResponse` fields
 
@@ -1044,8 +1044,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `citations` | Citations | Citations that provide the source information for the tool's execution. |
 | `googleSearchSuggestions` | GoogleSearchSuggestions | The suggestions returned from Google Search as a result of invoking the Google Search Tool during the tool execution. |
 | `response` | `map<string, any>` | The tool execution result in JSON object format. Use "output" key to specify tool response and "error" key to specify error details (if any). If "output" and "error" keys are not specified, then whole "response" is treated as tool execution result. |
-| `tool` | string | The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` |
-| `toolsetTool` | ToolsetTool | The toolset tool that got executed. |
+| `tool` | string | The name of the tool that got executed. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}` Mutually exclusive with `toolsetTool` (proto `oneof tool_identifier`; set at most one; see Notes). |
+| `toolsetTool` | ToolsetTool | The toolset tool that got executed. Mutually exclusive with `tool` (proto `oneof tool_identifier`; set at most one; see Notes). |
 | `variables` | `map<string, any>` | The variable values at the end of the tool execution. |
 
 ### `ExperimentConfig` fields
@@ -1081,8 +1081,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `appContent` | string (byte) | App folder compressed as a zip file. |
-| `appUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which the app was exported. |
+| `appContent` | string (byte) | App folder compressed as a zip file. Mutually exclusive with `appUri` (proto `oneof app`; set at most one; see Notes). |
+| `appUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI to which the app was exported. Mutually exclusive with `appContent` (proto `oneof app`; set at most one; see Notes). |
 
 ### `ExportEvaluationResultsRequest` fields
 
@@ -1095,8 +1095,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `evaluationResultsContent` | string (byte) | The content of the exported Evaluation Results. This will be populated if gcs_uri was not specified in the request. |
-| `evaluationResultsUri` | string | The Google Cloud Storage URI folder where the exported Evaluation Results were written. This will be populated if gcs_uri was specified in the request. |
+| `evaluationResultsContent` | string (byte) | The content of the exported Evaluation Results. This will be populated if gcs_uri was not specified in the request. Mutually exclusive with `evaluationResultsUri` (proto `oneof evaluation_results`; set at most one; see Notes). |
+| `evaluationResultsUri` | string | The Google Cloud Storage URI folder where the exported Evaluation Results were written. This will be populated if gcs_uri was specified in the request. Mutually exclusive with `evaluationResultsContent` (proto `oneof evaluation_results`; set at most one; see Notes). |
 
 ### `ExportEvaluationRunsRequest` fields
 
@@ -1109,8 +1109,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `evaluationRunsContent` | string (byte) | The content of the exported Evaluation Runs. This will be populated if gcs_uri was not specified in the request. |
-| `evaluationRunsUri` | string | The Google Cloud Storage URI folder where the exported Evaluation Runs were written. This will be populated if gcs_uri was specified in the request. |
+| `evaluationRunsContent` | string (byte) | The content of the exported Evaluation Runs. This will be populated if gcs_uri was not specified in the request. Mutually exclusive with `evaluationRunsUri` (proto `oneof evaluation_runs`; set at most one; see Notes). |
+| `evaluationRunsUri` | string | The Google Cloud Storage URI folder where the exported Evaluation Runs were written. This will be populated if gcs_uri was specified in the request. Mutually exclusive with `evaluationRunsContent` (proto `oneof evaluation_runs`; set at most one; see Notes). |
 
 ### `ExportEvaluationsRequest` fields
 
@@ -1125,8 +1125,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `evaluationsContent` | string (byte) | The content of the exported Evaluations. This will be populated if gcs_uri was not specified in the request. |
-| `evaluationsUri` | string | The Google Cloud Storage URI folder where the exported evaluations were written. This will be populated if gcs_uri was specified in the request. |
+| `evaluationsContent` | string (byte) | The content of the exported Evaluations. This will be populated if gcs_uri was not specified in the request. Mutually exclusive with `evaluationsUri` (proto `oneof evaluations`; set at most one; see Notes). |
+| `evaluationsUri` | string | The Google Cloud Storage URI folder where the exported evaluations were written. This will be populated if gcs_uri was specified in the request. Mutually exclusive with `evaluationsContent` (proto `oneof evaluations`; set at most one; see Notes). |
 | `failedEvaluations` | `map<string, string>` | Output only. A map of evaluation resource names that could not be exported, to the reason why they failed. |
 
 ### `ExportOptions` fields
@@ -1169,17 +1169,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agent` | Agent | The agent resource to be used by the LLM assistant, can be empty for generating a new agent. |
+| `agent` | Agent | The agent resource to be used by the LLM assistant, can be empty for generating a new agent. Mutually exclusive with `tool`, `toolset`, `appVersionContext` (proto `oneof resource`; set at most one; see Notes). |
 | `appGenerationConfig` | GenerateAppResourceRequestAppGenerationConfig | Optional. The configuration to be used to generate the agents and tools. |
-| `appVersionContext` | GenerateAppResourceRequestAppVersionContext | The app version context specifying the base snapshot and target agent. |
+| `appVersionContext` | GenerateAppResourceRequestAppVersionContext | The app version context specifying the base snapshot and target agent. Mutually exclusive with `agent`, `tool`, `toolset` (proto `oneof resource`; set at most one; see Notes). |
 | `evaluationGenerationConfig` | GenerateAppResourceRequestEvaluationGenerationConfig | Optional. The configuration to be used to generate the evaluations. |
 | `evaluationPersonasGenerationConfig` | GenerateAppResourceRequestEvaluationPersonasGenerationConfig | Optional. The configuration to be used to generate the evaluation personas. |
 | `hillClimbingFixConfig` | GenerateAppResourceRequestHillClimbingFixConfig | Optional. The configuration to be used for hill climbing fixes. |
 | `qualityReportGenerationConfig` | GenerateAppResourceRequestQualityReportGenerationConfig | Optional. The configuration to be used for quality report generation. |
 | `refineInstructions` | `array<GenerateAppResourceRequestRefineInstructions>` | Optional. List of refine instructions to be used to refine the resource. |
-| `tool` | Tool | The tool resource to be used by the LLM assistant, can be empty for generating a new tool. |
+| `tool` | Tool | The tool resource to be used by the LLM assistant, can be empty for generating a new tool. Mutually exclusive with `agent`, `toolset`, `appVersionContext` (proto `oneof resource`; set at most one; see Notes). |
 | `toolGenerationConfig` | GenerateAppResourceRequestToolGenerationConfig | Optional. The configuration to be used to generate the tool. |
-| `toolset` | Toolset | The toolset resource to be used by the LLM assistant, can be empty for generating a new toolset. |
+| `toolset` | Toolset | The toolset resource to be used by the LLM assistant, can be empty for generating a new toolset. Mutually exclusive with `agent`, `tool`, `appVersionContext` (proto `oneof resource`; set at most one; see Notes). |
 
 ### `GenerateAppResourceRequestAppGenerationConfig` fields
 
@@ -1254,14 +1254,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `agent` | Agent | Agent generated by the LLM assistant. |
-| `appResources` | GenerateAppResourceResponseAppResources | The app resources generated by the LLM assistant. |
-| `appSnapshot` | AppSnapshot | App snapshot generated by the LLM assistant. This snapshot contains the app, agents & tools generated by the LLM assistant. |
-| `evaluations` | GenerateAppResourceResponseEvaluations | Evaluations generated by the LLM assistant. |
+| `agent` | Agent | Agent generated by the LLM assistant. Mutually exclusive with `toolset`, `appSnapshot`, `tools`, `evaluations`, `appResources`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
+| `appResources` | GenerateAppResourceResponseAppResources | The app resources generated by the LLM assistant. Mutually exclusive with `agent`, `toolset`, `appSnapshot`, `tools`, `evaluations`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
+| `appSnapshot` | AppSnapshot | App snapshot generated by the LLM assistant. This snapshot contains the app, agents & tools generated by the LLM assistant. Mutually exclusive with `agent`, `toolset`, `tools`, `evaluations`, `appResources`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
+| `evaluations` | GenerateAppResourceResponseEvaluations | Evaluations generated by the LLM assistant. Mutually exclusive with `agent`, `toolset`, `appSnapshot`, `tools`, `appResources`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
 | `generateResultInfo` | GenerateAppResourceResponseGenerateResultInfo | Additional information about the generated result. |
-| `qualityReport` | QualityReport | The quality report generated by the LLM assistant. |
-| `tools` | GenerateAppResourceResponseTools | The list of tools generated by the LLM assistant. |
-| `toolset` | Toolset | Toolset generated by the LLM assistant. Supports Open API toolset schema generation. |
+| `qualityReport` | QualityReport | The quality report generated by the LLM assistant. Mutually exclusive with `agent`, `toolset`, `appSnapshot`, `tools`, `evaluations`, `appResources` (proto `oneof generated_resource`; set at most one; see Notes). |
+| `tools` | GenerateAppResourceResponseTools | The list of tools generated by the LLM assistant. Mutually exclusive with `agent`, `toolset`, `appSnapshot`, `evaluations`, `appResources`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
+| `toolset` | Toolset | Toolset generated by the LLM assistant. Supports Open API toolset schema generation. Mutually exclusive with `agent`, `appSnapshot`, `tools`, `evaluations`, `appResources`, `qualityReport` (proto `oneof generated_resource`; set at most one; see Notes). |
 
 ### `GenerateAppResourceResponseAppResources` fields
 
@@ -1354,16 +1354,16 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `action` | TriggerAction | Optional. Action to take when the guardrail is triggered. |
-| `codeCallback` | GuardrailCodeCallback | Optional. Guardrail that potentially blocks the conversation based on the result of the callback execution. |
-| `contentFilter` | GuardrailContentFilter | Optional. Guardrail that bans certain content from being used in the conversation. |
+| `codeCallback` | GuardrailCodeCallback | Optional. Guardrail that potentially blocks the conversation based on the result of the callback execution. Mutually exclusive with `contentFilter`, `llmPromptSecurity`, `llmPolicy`, `modelSafety` (proto `oneof guardrail_type`; set at most one; see Notes). |
+| `contentFilter` | GuardrailContentFilter | Optional. Guardrail that bans certain content from being used in the conversation. Mutually exclusive with `llmPromptSecurity`, `llmPolicy`, `modelSafety`, `codeCallback` (proto `oneof guardrail_type`; set at most one; see Notes). |
 | `createTime` | string (google-datetime) | Output only. Timestamp when the guardrail was created. |
 | `description` | string | Optional. Description of the guardrail. |
 | `displayName` | string | Required. Display name of the guardrail. |
 | `enabled` | boolean | Optional. Whether the guardrail is enabled. |
 | `etag` | string | Etag used to ensure the object hasn't changed during a read-modify-write operation. If the etag is empty, the update will overwrite any concurrent changes. |
-| `llmPolicy` | GuardrailLlmPolicy | Optional. Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification. |
-| `llmPromptSecurity` | GuardrailLlmPromptSecurity | Optional. Guardrail that blocks the conversation if the prompt is considered unsafe based on the LLM classification. |
-| `modelSafety` | GuardrailModelSafety | Optional. Guardrail that blocks the conversation if the LLM response is considered unsafe based on the model safety settings. |
+| `llmPolicy` | GuardrailLlmPolicy | Optional. Guardrail that blocks the conversation if the LLM response is considered violating the policy based on the LLM classification. Mutually exclusive with `contentFilter`, `llmPromptSecurity`, `modelSafety`, `codeCallback` (proto `oneof guardrail_type`; set at most one; see Notes). |
+| `llmPromptSecurity` | GuardrailLlmPromptSecurity | Optional. Guardrail that blocks the conversation if the prompt is considered unsafe based on the LLM classification. Mutually exclusive with `contentFilter`, `llmPolicy`, `modelSafety`, `codeCallback` (proto `oneof guardrail_type`; set at most one; see Notes). |
+| `modelSafety` | GuardrailModelSafety | Optional. Guardrail that blocks the conversation if the LLM response is considered unsafe based on the model safety settings. Mutually exclusive with `contentFilter`, `llmPromptSecurity`, `llmPolicy`, `codeCallback` (proto `oneof guardrail_type`; set at most one; see Notes). |
 | `name` | string | Identifier. The unique identifier of the guardrail. Format: `projects/{project}/locations/{location}/apps/{app}/guardrails/{guardrail}` |
 | `supervisor` | GuardrailSupervisor | Optional. Guardrail that runs supervisor intervention. |
 | `updateTime` | string (google-datetime) | Output only. Timestamp when the guardrail was last updated. |
@@ -1403,8 +1403,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `customPolicy` | GuardrailLlmPolicy | Optional. Use a user-defined LlmPolicy to configure the security guardrail. |
-| `defaultSettings` | GuardrailLlmPromptSecurityDefaultSecuritySettings | Optional. Use the system's predefined default security settings. To select this mode, include an empty 'default_settings' message in the request. The 'default_prompt_template' field within will be populated by the server in the response. |
+| `customPolicy` | GuardrailLlmPolicy | Optional. Use a user-defined LlmPolicy to configure the security guardrail. Mutually exclusive with `defaultSettings` (proto `oneof security_config`; set at most one; see Notes). |
+| `defaultSettings` | GuardrailLlmPromptSecurityDefaultSecuritySettings | Optional. Use the system's predefined default security settings. To select this mode, include an empty 'default_settings' message in the request. The 'default_prompt_template' field within will be populated by the server in the response. Mutually exclusive with `customPolicy` (proto `oneof security_config`; set at most one; see Notes). |
 | `failOpen` | boolean | Optional. Determines the behavior when the guardrail encounters an LLM error. - If true: the guardrail is bypassed. - If false (default): the guardrail triggers/blocks. Note: If a custom policy is provided, this field is ignored in favor of the policy's 'fail_open' configuration. |
 
 ### `GuardrailLlmPromptSecurityDefaultSecuritySettings` fields
@@ -1445,10 +1445,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `appContent` | string (byte) | Raw bytes representing the compressed zip file with the app folder structure. |
+| `appContent` | string (byte) | Raw bytes representing the compressed zip file with the app folder structure. Mutually exclusive with `gcsUri` (proto `oneof app`; set at most one; see Notes). |
 | `appId` | string | Optional. The ID to use for the imported app. \* If not specified, a unique ID will be automatically assigned for the app. \* Otherwise, the imported app will use this ID as the final component of its resource name. If an app with the same ID already exists at the specified location in the project, the content of the existing app will be replaced. |
 | `displayName` | string | Optional. The display name of the app to import. \* If the app is created on import, and the display name is specified, the imported app will use this display name. If a conflict is detected with an existing app, a timestamp will be appended to the display name to make it unique. \* If the app is a reimport, this field should not be set. Providing a display name during reimport will result in an INVALID_ARGUMENT error. |
-| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs://<bucket-name>/<object-name>`. |
+| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import app. The format of this URI must be `gs://<bucket-name>/<object-name>`. Mutually exclusive with `appContent` (proto `oneof app`; set at most one; see Notes). |
 | `ignoreAppLock` | boolean | Optional. Flag for overriding the app lock during import. If set to true, the import process will ignore the app lock. |
 | `importOptions` | ImportAppRequestImportOptions | Optional. Options governing the import process for the app. |
 | `jsonPatchContent` | string | Optional. Patch content as a JSON string. |
@@ -1480,9 +1480,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationList` | ImportEvaluationsRequestConversationList | The conversations to import the evaluations from. |
-| `csvContent` | string (byte) | Raw bytes representing the csv file with the evaluations structure. |
-| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs://<bucket-name>/<object-name>`. |
+| `conversationList` | ImportEvaluationsRequestConversationList | The conversations to import the evaluations from. Mutually exclusive with `gcsUri`, `csvContent` (proto `oneof source`; set at most one; see Notes). |
+| `csvContent` | string (byte) | Raw bytes representing the csv file with the evaluations structure. Mutually exclusive with `conversationList`, `gcsUri` (proto `oneof source`; set at most one; see Notes). |
+| `gcsUri` | string | The Google Cloud Storage (https://cloud.google.com/storage/docs/) URI from which to import evaluations. The format of this URI must be `gs://<bucket-name>/<object-name>`. Mutually exclusive with `conversationList`, `csvContent` (proto `oneof source`; set at most one; see Notes). |
 | `importOptions` | ImportEvaluationsRequestImportOptions | Optional. Options governing the import process for the evaluations. |
 
 ### `ImportEvaluationsRequestConversationList` fields
@@ -1579,9 +1579,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `latencyMetrics` | LatencyReportLatencyMetrics | Output only. The latency metrics for the tool. |
-| `tool` | string | Output only. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`. |
+| `tool` | string | Output only. Format: `projects/{project}/locations/{location}/apps/{app}/tools/{tool}`. Mutually exclusive with `toolsetTool` (proto `oneof tool_identifier`; a response contains at most one; see Notes). |
 | `toolDisplayName` | string | Output only. The display name of the tool. |
-| `toolsetTool` | ToolsetTool | Output only. The toolset tool identifier. |
+| `toolsetTool` | ToolsetTool | Output only. The toolset tool identifier. Mutually exclusive with `tool` (proto `oneof tool_identifier`; a response contains at most one; see Notes). |
 
 ### `LfA2aV1APIKeySecurityScheme` fields
 
@@ -1961,7 +1961,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 ## Notes
 
-- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Generated from the Discovery document(s) v1, v1beta of `ces` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/ces.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1.json, v1beta (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/ces.v1beta.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
 - Corrected from the Discovery document: the `<bucket-name>` and `<object-name>` placeholders of the Cloud Storage URI format, which the Discovery text drops, are restored from the [ces protos at commit `2ebce05`](https://github.com/googleapis/googleapis/tree/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces).
 - Corrected from the Discovery document: the `ToolCallContext` link in `ExecuteToolRequest.context` has "for details" inside its URL, so it is written here as a plain URL.
@@ -1975,6 +1975,24 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `LfA2aV1OAuthFlows.implicit` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE instead."
 - Deprecated: `LfA2aV1OAuthFlows.password` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE or Device Code."
 - Mutually exclusive fields of `EvaluationResultGoldenExpectationOutcome`: `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `EvaluationResultScenarioExpectationOutcome`: `observedToolCall`, `observedAgentResponse` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `EvaluationResultSpanLatency`: `resource`, `toolset`, `model`, `callback` are the members of `oneof identifier` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `EvaluationScenarioExpectation`: `toolExpectation`, `agentResponse` are the members of `oneof expectation` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `EvaluationStep`: `userInput`, `agentTransfer`, `expectation` are the members of `oneof step` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExecuteToolRequest`: `tool`, `toolsetTool` are the members of `oneof tool_identifier` in the proto (`google/cloud/ces/v1/tool_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/tool_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExecuteToolRequest`: `variables`, `context` are the members of `oneof tool_execution_context` in the proto (`google/cloud/ces/v1/tool_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/tool_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExecuteToolResponse`: `tool`, `toolsetTool` are the members of `oneof tool_identifier` in the proto (`google/cloud/ces/v1/tool_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/tool_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExportAppResponse`: `appContent`, `appUri` are the members of `oneof app` in the proto (`google/cloud/ces/v1/agent_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/agent_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExportEvaluationResultsResponse`: `evaluationResultsContent`, `evaluationResultsUri` are the members of `oneof evaluation_results` in the proto (`google/cloud/ces/v1beta/evaluation_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExportEvaluationRunsResponse`: `evaluationRunsContent`, `evaluationRunsUri` are the members of `oneof evaluation_runs` in the proto (`google/cloud/ces/v1beta/evaluation_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ExportEvaluationsResponse`: `evaluationsContent`, `evaluationsUri` are the members of `oneof evaluations` in the proto (`google/cloud/ces/v1beta/evaluation_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GenerateAppResourceRequest`: `agent`, `tool`, `toolset`, `appVersionContext` are the members of `oneof resource` in the proto (`google/cloud/ces/v1beta/agent_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/agent_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GenerateAppResourceResponse`: `agent`, `toolset`, `appSnapshot`, `tools`, `evaluations`, `appResources`, `qualityReport` are the members of `oneof generated_resource` in the proto (`google/cloud/ces/v1beta/agent_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/agent_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `Guardrail`: `contentFilter`, `llmPromptSecurity`, `llmPolicy`, `modelSafety`, `codeCallback` are the members of `oneof guardrail_type` in the proto (`google/cloud/ces/v1/guardrail.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/guardrail.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `GuardrailLlmPromptSecurity`: `defaultSettings`, `customPolicy` are the members of `oneof security_config` in the proto (`google/cloud/ces/v1/guardrail.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/guardrail.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ImportAppRequest`: `gcsUri`, `appContent` are the members of `oneof app` in the proto (`google/cloud/ces/v1/agent_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/agent_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `ImportEvaluationsRequest`: `conversationList`, `gcsUri`, `csvContent` are the members of `oneof source` in the proto (`google/cloud/ces/v1beta/evaluation_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LatencyReportToolLatency`: `tool`, `toolsetTool` are the members of `oneof tool_identifier` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related
