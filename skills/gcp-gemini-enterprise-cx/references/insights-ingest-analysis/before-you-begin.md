@@ -40,11 +40,17 @@ Not in the official docs: this command sets up Application Default Credentials (
 
 Not in the official docs: use this only when you intend to replace the credentials in that directory. It overwrites `application_default_credentials.json` there, so every client that reads the directory then uses the new login. Run it in only one terminal at a time, because a later login replaces the file from an earlier one. With an external IdP, replace the login line as in first-time setup.
 
-Adapted (not in the official docs): the same `export`, then the source's login with no existence check, as a separate step so that first-time setup cannot run it by accident.
+Adapted (not in the official docs): set `ADC_DIR` (in the quotes, no `~`) to the directory from first-time setup. The source's login then runs with `CLOUDSDK_CONFIG` set to it, only if it holds `application_default_credentials.json`; otherwise the command stops before the login with a non-zero status (there is no default path); then do not run the check below. If there is no file (failed first login, revoke), run first-time setup with a new path. It is a separate step so that first-time setup cannot run it by accident.
 
 ```bash
-export CLOUDSDK_CONFIG="$HOME/.config/gcloud-insights"
-gcloud auth application-default login
+ADC_DIR=""
+if [ -n "$ADC_DIR" ] && [ -f "$ADC_DIR/application_default_credentials.json" ]; then
+  export CLOUDSDK_CONFIG="$ADC_DIR"
+  gcloud auth application-default login
+else
+  echo "Set ADC_DIR to the first-time setup directory (it must hold application_default_credentials.json). Login not run." >&2
+  false
+fi
 ```
 
 ### Verify the setup by listing conversations
@@ -74,10 +80,10 @@ Replace `PROJECT_ID` with your Google Cloud project ID and `LOCATION` with the r
 - Source: https://docs.cloud.google.com/sdk/docs/authorizing (`auth/access_token_file`, `CLOUDSDK_AUTH_ACCESS_TOKEN`; retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/docs/quotas/set-quota-project (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/before-you-begin (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's login block is only `gcloud auth application-default login`; the page exports `CLOUDSDK_CONFIG` first so the ADC file goes to a separate directory. The first-time command claims that directory with `mkdir -m 700` (no `-p`) and runs the login only if that succeeds, so concurrent first-time runs cannot both log in, and the sign-in-again command is separate because it replaces that file.
+- Adapted from the official docs: the source's login block is only `gcloud auth application-default login`; the page exports `CLOUDSDK_CONFIG` first so the ADC file goes to a separate directory. The first-time command claims that directory with `mkdir -m 700` (no `-p`) and runs the login only if that succeeds, so concurrent first-time runs cannot both log in, and the sign-in-again command is separate because it replaces that file; it takes the directory from `ADC_DIR`, not a fixed path that could be a different directory.
 - Added (not in the official docs): the `CLOUDSDK_CONFIG` paragraph. In gcloud 593.0.0 the bundled google-auth 2.62.0 looks for ADC at `application_default_credentials.json` in the `CLOUDSDK_CONFIG` directory (`_CREDENTIALS_FILENAME`, `get_config_path` and `get_application_default_credentials_path` in `lib/third_party/google/auth/_cloud_sdk.py`), and gcloud's `config.ADCFilePath()` returns that path. The Node.js google-auth-library 11.3.4 also reads `process.env['CLOUDSDK_CONFIG']` (`build/src/auth/googleauth.js`); the Rust google-cloud-auth 1.19.0 `adc_path` does not (it uses `GOOGLE_APPLICATION_CREDENTIALS`, else `$HOME/.config/gcloud` or `%APPDATA%\gcloud`, `src/credentials.rs`). Other libraries were not checked. Revoke: `gcloud auth application-default revoke` passes the stored credentials to `RevokeCredentials` ("Revokes the token on the server.", `lib/googlecloudsdk/core/credentials/store.py`); if the server rejects them, gcloud deletes the file and warns "The credentials stored in: [{file}] are not revocable from the server but have been deleted from the file system." (`lib/surface/auth/application_default/revoke.py`). The gcloud help does not say whether revoking a token also ends other sessions of the same account.
 - Organization security constraints might prevent you from completing these steps; see "Develop applications in a constrained Google Cloud environment" in the Resource Manager docs.
-- If an authentication error is returned and you use an external identity provider (IdP), confirm that you have signed in to the gcloud CLI with your federated identity (https://docs.cloud.google.com/iam/docs/workforce-log-in-gcloud). Not in the official docs: because the check uses ADC, if it fails with an authentication error, run `gcloud auth application-default login` again with the intended identity (for a federated identity, use the two `--login-config` commands above), and then retry the check. Before you retry, note that the check reads `${CLOUDSDK_CONFIG:-$HOME/.config/gcloud}/application_default_credentials.json` and ignores an inherited `GOOGLE_APPLICATION_CREDENTIALS`; to check another account, run `gcloud auth application-default login` again (federated: as above) with the same `CLOUDSDK_CONFIG`, which recreates that file (the ADC page: "Linux, macOS: `$HOME/.config/gcloud/application_default_credentials.json`").
+- If an authentication error is returned and you use an external identity provider (IdP), confirm that you have signed in to the gcloud CLI with your federated identity (https://docs.cloud.google.com/iam/docs/workforce-log-in-gcloud). Not in the official docs: because the check uses ADC, if it fails with an authentication error, use Sign in again above with the intended identity, and then retry the check. Before you retry, note that the check reads `${CLOUDSDK_CONFIG:-$HOME/.config/gcloud}/application_default_credentials.json` and ignores an inherited `GOOGLE_APPLICATION_CREDENTIALS`; to check another account, use Sign in again, which replaces that file (the ADC page: "Linux, macOS: `$HOME/.config/gcloud/application_default_credentials.json`").
 - To use CX Insights with VPC Service Controls, add CX Insights to your security perimeter.
 - The source also shows Cloud Shell and local shell setup of the gcloud CLI.
 

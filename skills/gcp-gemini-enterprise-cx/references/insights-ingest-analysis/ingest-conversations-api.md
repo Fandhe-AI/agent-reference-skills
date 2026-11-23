@@ -212,7 +212,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 | Request command | Number of files | Speech-to-Text | Redaction | Metadata ingestion | Automatic analysis |
 |---|---|---|---|---|---|
 | UploadConversation | 1 | ✔ | ✔ | ✔ | With analysis rules (Adapted; the source also lists the legacy upload conversation analysis percentage in project settings, which is rejected on update; see Notes) |
-| IngestConversations | All files in a bucket | ✔ | ✔ | ✔ | With analysis rules only |
+| IngestConversations | All files in a bucket | ✔ | ✔ | ✔ | With analysis rules only (sources conflict; check for an analysis after ingest, see Notes) |
 
 ## Notes
 
