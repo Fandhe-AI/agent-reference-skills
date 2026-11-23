@@ -300,7 +300,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. Methods are listed by 
 
 - Versions: v1
 - `GET https://contactcenterinsights.googleapis.com/v1/{+parent}/authorizedViews`
-- List AuthorizedViewSets
+- Lists the AuthorizedViews under the AuthorizedViewSet that `parent` names. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse`
 
@@ -356,7 +356,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. Methods are listed by 
 
 - Versions: v1
 - `GET https://contactcenterinsights.googleapis.com/v1/{+parent}/authorizedViews:search`
-- SearchAuthorizedViewSets
+- Searches the AuthorizedViews under the AuthorizedViewSet that `parent` names. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse`
 
@@ -1310,7 +1310,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name of the AuthorizedView. Format: projects/{project}/locations/{location}/authorizedViewSets/{authorized_view_set}/authorizedViews/{authorized_view} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `conversation_filter` \* `display_name` |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `conversation_filter` \* `display_name` In the REST URL, send each path in lowerCamelCase: `conversationFilter`, `displayName` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.queryMetrics` parameters
 
@@ -1381,7 +1381,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name of the AuthorizedViewSet. Format: projects/{project}/locations/{location}/authorizedViewSets/{authorized_view_set} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `display_name` |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `display_name` In the REST URL, send each path in lowerCamelCase: `displayName` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.autoLabelingRules.create` parameters
 
@@ -1646,7 +1646,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `name` | path | string | yes | Immutable. The resource name of the conversation. Format: projects/{project}/locations/{location}/conversations/{conversation} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/conversations/{conversationsId}`. |
 | `allowMissing` | query | boolean | no | Optional. Defaults to false. If set to true, and the conversation is not found, a new conversation will be created. In this situation, `update_mask` is ignored. |
 | `conversationAutoLabelingUpdateConfig.allowAutoLabelingUpdate` | query | boolean | no | Optional. If set to true, the conversation will be updated with auto labeling results. |
-| `updateMask` | query | string (google-fieldmask) | no | The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `agent_id` \* `language_code` \* `labels` \* `metadata` \* `quality_metadata` \* `call_metadata` \* `start_time` \* `expire_time` or `ttl` \* `data_source.gcs_source.audio_uri` or \* `data_source.dialogflow_source.audio_uri` \* `data_source.screen_recordings` |
+| `updateMask` | query | string (google-fieldmask) | no | The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `agent_id` \* `language_code` \* `labels` \* `metadata` \* `quality_metadata` \* `call_metadata` \* `start_time` \* `expire_time` or `ttl` \* `data_source.gcs_source.audio_uri` or \* `data_source.dialogflow_source.audio_uri` \* `data_source.screen_recordings` In the REST URL, send each path in lowerCamelCase: `agentId`, `languageCode`, `qualityMetadata`, `callMetadata`, `startTime`, `expireTime`, `dataSource.gcsSource.audioUri`, `dataSource.dialogflowSource.audioUri`, `dataSource.screenRecordings` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.conversations.sample` parameters
 
@@ -1700,7 +1700,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Dashboard resource name. Format: projects/{project}/locations/{location}/dashboards/{dashboard} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/dashboards/{dashboardsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. List of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `display_name` \* `root_container` \* `description` |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. List of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `display_name` \* `root_container` \* `description` In the REST URL, send each path in lowerCamelCase: `displayName`, `rootContainer` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.datasets.bulkDeleteFeedbackLabels` parameters
 
@@ -1904,6 +1904,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the `parent` description of the `create` methods marked "placeholders restored from the `flatPath`" reads "Format: `projects//locations/` or `projects//locations/`", with the placeholders dropped; the table shows the form of each method's `flatPath`.
 - Corrected from the Discovery document: the ID descriptions marked "digits restored" read "Valid characters are `a-z-`", which contradicts their own regular expression `^[a-z0-9-]{4,64}$`. The [v1 proto at commit `2ebce05`](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto) has `[a-z][0-9]-` for `conversation_id`, `qa_question_id`, `qa_scorecard_id` and `qa_scorecard_revision_id`; `qaQuestionTagId` and the `V1alpha1` and `V1main` copies of `UploadConversationRequest` are not in that proto, so for them the correction follows the regular expression of the same description.
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
+- Corrected from the Discovery document: the descriptions of `authorizedViews.list` and `authorizedViews.search` read "List AuthorizedViewSets" and "SearchAuthorizedViewSets", but their paths end in `/authorizedViews` and `/authorizedViews:search` and their responses are `GoogleCloudContactcenterinsightsV1ListAuthorizedViewsResponse` and `GoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse`.
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 
 ## Related
 

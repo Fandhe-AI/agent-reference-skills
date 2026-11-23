@@ -420,7 +420,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. Methods are listed by 
 
 - Versions: v1
 - `PATCH https://contactcenterinsights.googleapis.com/v1/{+name}`
-- Updates project-level settings.
+- Updates project-level settings. CX Insights denies updates to the old analysis configuration settings (`analysisConfig` in `Settings`) and disregards that configuration in favor of analysis rules; use `analysis-rule.md` in the insights-ingest-analysis category instead (see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: `GoogleCloudContactcenterinsightsV1Settings`; Response: `GoogleCloudContactcenterinsightsV1Settings`
 
@@ -670,7 +670,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name for the QaQuestionTag Format projects/{project}/locations/{location}/qaQuestionTags/{qa_question_tag} In the above format, the last segment, i.e., qa_question_tag, is a server-generated ID corresponding to the tag resource. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/qaQuestionTags/{qaQuestionTagsId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `qa_question_tag_name` - the name of the tag \* `qa_question_ids` - the list of questions the tag applies to |
+| `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `qa_question_tag_name` - the name of the tag \* `qa_question_ids` - the list of questions the tag applies to In the REST URL, send each path in lowerCamelCase: `qaQuestionTagName`, `qaQuestionIds` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.qaScorecards.create` parameters
 
@@ -706,7 +706,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The scorecard name. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/qaScorecards/{qaScorecardsId}`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `description` \* `display_name` |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `description` \* `display_name` In the REST URL, send each path in lowerCamelCase: `displayName` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.qaScorecards.revisions.create` parameters
 
@@ -776,7 +776,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. The resource name of the question. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard}/revisions/{revision}/qaQuestions/{qa_question} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/qaScorecards/{qaScorecardsId}/revisions/{revisionsId}/qaQuestions/{qaQuestionsId}`. |
-| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `abbreviation` \* `answer_choices` \* `answer_instructions` \* `order` \* `question_body` \* `tags` |
+| `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* `abbreviation` \* `answer_choices` \* `answer_instructions` \* `order` \* `question_body` \* `tags` In the REST URL, send each path in lowerCamelCase: `answerChoices`, `answerInstructions`, `questionBody` (see Notes). |
 
 ### `contactcenterinsights.projects.locations.qaScorecards.revisions.tuneQaScorecardRevision` parameters
 
@@ -865,6 +865,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the `parent` description of the `create` methods marked "placeholders restored from the `flatPath`" reads "Format: `projects//locations/` or `projects//locations/`", with the placeholders dropped; the table shows the form of each method's `flatPath`.
 - Corrected from the Discovery document: the ID descriptions marked "digits restored" read "Valid characters are `a-z-`", which contradicts their own regular expression `^[a-z0-9-]{4,64}$`. The [v1 proto at commit `2ebce05`](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto) has `[a-z][0-9]-` for `conversation_id`, `qa_question_id`, `qa_scorecard_id` and `qa_scorecard_revision_id`; `qaQuestionTagId` and the `V1alpha1` and `V1main` copies of `UploadConversationRequest` are not in that proto, so for them the correction follows the regular expression of the same description.
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
+- Added from the official docs: `updateSettings` is limited by this note on the analysis rules page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule): "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules.".
+- Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 
 ## Related
 
