@@ -63,7 +63,7 @@ except errors.APIError as e:
 
 Important (from the source): "If you need to ensure zero data retention in your application, don't enable session resumption." To encrypt resumption data with CMEK, create the serving profile first (Notes): "Data stored before you create the serving profile isn't retroactively re-encrypted with your key."
 
-Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for a handle received after the turn completes, then falls back to the latest handle it holds with a warning, and skips the reconnect if the turn did not complete or no handle is held (Notes).
+Adapted (not in the official docs): `await session.send_content(content=...)` became `await session.send_client_content(turns=...)` in both places; google-genai 3.6.1 `AsyncSession` has no `send_content` method, and `send_client_content` takes the content as `turns`. The three `print` calls no longer print the handle, and the first session waits up to 30 seconds for a handle received after the turn completes. On a timeout or a closed connection it uses the latest handle it holds, with a warning, if the turn completed; otherwise it skips the reconnect (Notes).
 
 ```python
 import asyncio
@@ -112,12 +112,12 @@ async def resumable_session_example():
             try:
                 session_handle = await asyncio.wait_for(wait_for_handle(), timeout=30)
                 print("Received a session handle.")
-            except asyncio.TimeoutError:
+            except (asyncio.TimeoutError, websockets.exceptions.ConnectionClosed, errors.APIError):
                 if turn_done and latest_handle:
                     session_handle = latest_handle
                     print("Using a handle received before the turn completed; it may not include the whole turn.")
                 else:
-                    print("No usable session handle within 30 seconds.")
+                    print("No usable session handle before the timeout or connection close.")
     except (websockets.exceptions.WebSocketException, errors.APIError) as e:
         print(f"Initial connection failed: {e}")
         return
@@ -173,7 +173,7 @@ config = {
 
 ### Update system instructions during a session
 
-Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`): send text content with the `system` role.
+Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`): send text content with the `system` role. Don't send client content with the `system` role to Gemini 3.8 Live; use the `send_context_update` example below.
 
 This and the next snippet run inside the `async with client.aio.live.connect(...) as session:` block of an `async` function, as in the session example above.
 
@@ -190,7 +190,7 @@ await session.send_client_content(
   )
 ```
 
-Gemini 3.8 Live (`gemini-3.8-live`): send a `BidiGenerateContentContextUpdate` message (Gen AI SDK `send_context_update`; WebSockets `context_update` field). Do not send client content with the `system` role to Gemini 3.8 Live.
+Gemini 3.8 Live (`gemini-3.8-live`): send a `BidiGenerateContentContextUpdate` message (Gen AI SDK `send_context_update`; WebSockets `context_update` field).
 
 ```python
 from google.genai import types
@@ -280,7 +280,7 @@ config = {
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/start-manage-session (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the resumption example printed the handle itself (`Received session handle: {session_handle}`, `reconnecting with handle {session_handle}`, `Received updated session handle: {session_handle}`); a handle reconnects to the session state, so the examples print only that one was received.
 - Adapted from the official docs: the source's goAway snippet is a single `async for response in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn (`receive()` breaks when `_is_interaction_complete`), so a later `go_away` would not be read; the example repeats `receive()` in `while True` and ends when `_receive` raises `errors.APIError` on `ConnectionClosed`.
-- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example tracks the latest handle (`resumable=True` with a `new_handle` sets it, `resumable=False` clears it), calls `receive()` again after the turn, and returns a newer handle as soon as one arrives. If 30 seconds pass (`asyncio.wait_for`) after the turn completed with no newer update, it uses the held handle and prints that it may not include the whole turn. If the turn did not complete or no handle is held, it does not reconnect. The SDK type describes `new_handle` as "New handle that represents state that can be resumed" and `resumable` as "True if session can be resumed at this point", says resuming when it is false "will result in some data loss", and the official example uses the first resumable handle it receives. The docs do not state whether a handle sent before `turn_complete` includes that turn. The example also catches `errors.APIError` with the WebSocket errors.
+- Adapted from the official docs: the first session stopped receiving at `turn_complete`, which can come before the `session_resumption_update` with a handle. In google-genai 3.6.1, `AsyncSession.receive()` ends after each complete turn and a closed connection raises `errors.APIError` (`_receive`), so the example tracks the latest handle (`resumable=True` with a `new_handle` sets it, `resumable=False` clears it), calls `receive()` again after the turn, and returns a newer handle as soon as one arrives. If 30 seconds pass (`asyncio.wait_for`) or the connection closes after the turn completed with no newer update, it uses the held handle and prints that it may not include the whole turn. If the turn did not complete or no handle is held, it does not reconnect; a close during `receive()` raises instead of ending the iteration, so it is not counted as a completed turn. The SDK type describes `new_handle` as "New handle that represents state that can be resumed" and `resumable` as "True if session can be resumed at this point", says resuming when it is false "will result in some data loss", and the official example uses the first resumable handle it receives. The docs do not state whether a handle sent before `turn_complete` includes that turn. The example also catches `errors.APIError` with the WebSocket errors.
 
 ## Related
 

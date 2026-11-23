@@ -24,6 +24,8 @@ gcloud beta ai endpoints create \
 
 ### Endpoint type comparison
 
+The `AutoML models and explainability` row is copied from the source. The private endpoints page says that endpoint type supports AutoML tabular models, so don't rule it out for AutoML tabular on that cell alone (Notes).
+
 |   | [Dedicated public endpoint (recommended)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/create-public-endpoint#create_a_dedicated_public_endpoint_recommended) | [Shared public endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/create-public-endpoint#create_a_shared_public_endpoint) | [Dedicated private endpoint using Private Service Connect (recommended)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/private-service-connect) | [Private endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints) |
 |---|---|---|---|---|
 | Purpose | Default networking experience. Enables submitting requests from public internet. | Default networking experience. Enables submitting requests from public internet. | Recommended for production enterprise applications. Improves network latency and security by making sure requests and responses are routed privately. | Recommended for production enterprise applications. Improves network latency and security by making sure requests and responses are routed privately. |
@@ -50,6 +52,7 @@ gcloud beta ai endpoints create \
 - Dedicated private endpoints using Private Service Connect provide a secure connection for private communication between on-premises and Google Cloud, and can control Google API traffic through Private Service Connect APIs; recommended as a best practice.
 - Private endpoints use private services access over a VPC Network Peering connection.
 - Dedicated online inference also supports the Chat Completions API.
+- Source inconsistency: the comparison table has `AutoML models and explainability` as `No` for Private endpoint, while the private endpoints page says "Private endpoint supports AutoML tabular and custom trained models." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints). The row does not say whether its `No` refers to deploying AutoML models, to explainability, or to both, and the private endpoints page does not mention explainability. Both are kept as written.
 - The comparison table is copied from the source, including its links; the cost row names "Vertex AI Inference" and links to the Agent Platform pricing page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

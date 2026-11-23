@@ -49,7 +49,7 @@ curl -q --fail-with-body --get \
 
 ### Deploy the model (gcloud)
 
-Deploys without GPUs and without splitting traffic between multiple `DeployedModel` resources:
+Deploys without GPUs and without splitting traffic between multiple `DeployedModel` resources. `--traffic-split=0=100` sends 100% of the traffic that the endpoint receives to the new `DeployedModel` (temporary ID `0`), so use this command only on an endpoint with no existing traffic. For an endpoint that is already serving, use the split example below instead.
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 
@@ -64,7 +64,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
   --traffic-split=0=100
 ```
 
-`--traffic-split=0=100` sends 100% of traffic to the new `DeployedModel` (temporary ID `0`). If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one:
+If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one:
 
 Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 
