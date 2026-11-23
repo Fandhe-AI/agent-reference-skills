@@ -59,7 +59,7 @@ Make sure the top-level queue ID is entered as the destination in Dialogflow CX 
 
 ### Example: escalate to a targeted queue
 
-A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the targeted queue (`menu_id`), by virtual agent. Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**, and `ko` with that queue's language (the custom payload pages describe `language` only for a fallback queue: "the queue language to fall back to.").
+A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the targeted queue (`menu_id`), by virtual agent. Not in the official docs: replace `100` with your target queue ID from **Settings > Queue**. `ko` is the example's value; the docs do not define `language` for this payload (only for a fallback queue: "the queue language to fall back to.").
 
 ```json
 {
