@@ -51,6 +51,8 @@ Response body:
 
 On failure of any instance the response contains a single error entry instead of inferences:
 
+This form is from the guide; Discovery does not define it (Notes). Check the HTTP status separately from this body.
+
 ```text
 {
   "error": string
