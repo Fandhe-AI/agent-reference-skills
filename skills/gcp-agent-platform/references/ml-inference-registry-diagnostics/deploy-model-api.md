@@ -8,6 +8,8 @@ To deploy a model to a public endpoint with the gcloud CLI or the API, get the I
 
 ## Signature / Usage
 
+Display names may repeat (the `Endpoint` schema does not require them to be unique), so if either listing below returns more than one endpoint, identify the target by its full resource name (`name`) and check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID` before deploying.
+
 ### Get the endpoint ID (gcloud)
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted the filter (Notes).
@@ -64,7 +66,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
   --traffic-split=0=100
 ```
 
-If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one:
+If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one. This example applies only to an endpoint with exactly one deployed model: the split overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic." On an endpoint with several, read the current `trafficSplit` with `gcloud ai endpoints describe` and list every deployed model to keep in `--traffic-split`.
 
 Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 

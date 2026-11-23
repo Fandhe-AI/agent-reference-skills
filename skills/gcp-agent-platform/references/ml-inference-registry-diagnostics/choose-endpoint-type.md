@@ -20,11 +20,11 @@ gcloud beta ai endpoints create \
   --project=PROJECT_ID
 ```
 
+The `AutoML models and explainability` row of the table below is copied from the source. The private endpoints page says that endpoint type supports AutoML tabular models, so don't rule it out for AutoML tabular on that cell alone (Notes).
+
 ## Options / Props
 
 ### Endpoint type comparison
-
-The `AutoML models and explainability` row is copied from the source. The private endpoints page says that endpoint type supports AutoML tabular models, so don't rule it out for AutoML tabular on that cell alone (Notes).
 
 |   | [Dedicated public endpoint (recommended)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/create-public-endpoint#create_a_dedicated_public_endpoint_recommended) | [Shared public endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/create-public-endpoint#create_a_shared_public_endpoint) | [Dedicated private endpoint using Private Service Connect (recommended)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/private-service-connect) | [Private endpoint](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints) |
 |---|---|---|---|---|
