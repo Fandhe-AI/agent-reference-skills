@@ -88,7 +88,7 @@ gcloud ai endpoints deploy-model "${ENDPOINT_ID:?no unique endpoint}" \
   --traffic-split=0=100
 ```
 
-If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one. This example applies only to an endpoint with exactly one deployed model: the split overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic." On an endpoint with several, read the current `trafficSplit` with `gcloud ai endpoints describe` and list every deployed model to keep in `--traffic-split`.
+If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one. This example applies only to an endpoint whose sole deployed model is `OLD_DEPLOYED_MODEL_ID`: the split overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic." On an endpoint with several, read the current `trafficSplit` with `gcloud ai endpoints describe` and list every deployed model to keep in `--traffic-split`.
 
 Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID`, the display name is read from `deployed-model-name.txt` (save it there first), and it stops without `ENDPOINT_ID` or a name (Notes).
 
