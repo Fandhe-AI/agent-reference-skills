@@ -663,7 +663,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the QaQuestionTags. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `filter` | query | string | no | Optional. A filter to reduce results to a specific subset. Supports conjunctions (ie. AND operators). Supported fields include the following: \* `project_id` - id of the project to list tags for \* `qa_scorecard_id` - id of the scorecard to list tags for \* `revision_id` - id of the scorecard revision to list tags for` * `qa_question_id - id of the question to list tags for\` |
+| `filter` | query | string | no | Optional. A filter to reduce results to a specific subset. Supports conjunctions (ie. AND operators). Supported fields include the following: \* `project_id` - id of the project to list tags for \* `qa_scorecard_id` - id of the scorecard to list tags for \* `revision_id` - id of the scorecard revision to list tags for \* `qa_question_id` - id of the question to list tags for (backticks corrected; see Notes) |
 
 ### `contactcenterinsights.projects.locations.qaQuestionTags.patch` parameters
 
@@ -867,6 +867,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Added from the official docs: `updateSettings` is limited by this note on the analysis rules page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule): "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules.".
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
+- Corrected from the Discovery document: the `filter` description of `qaQuestionTags.list` puts a closing backtick after the `revision_id` text and opens the last code span before `qa_question_id` without closing it after the name. The table encloses only each field name.
 
 ## Related
 
