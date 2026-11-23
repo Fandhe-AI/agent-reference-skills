@@ -234,14 +234,16 @@ Flask>=2.0.0
 
 From the directory containing `main.py` and `requirements.txt`, with the shell variable `GATEWAY_SA_EMAIL` set to a service account that you create for the gateway backend:
 
-Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, only `GATEWAY_SA_EMAIL` gets the invoker role, and the commands name `--project=YOUR_PROJECT_ID`, as the API Gateway commands do. It stops unless the Invoker IAM check is on and an unauthenticated request gets 401 or 403, and only then prints the URL and sets `BACKEND_URL` (Notes).
+Adapted (not in the official docs): the function is named `custom-search-wrapper` (the Python entry point stays `custom_search_wrapper`), it is deployed with `--no-allow-unauthenticated`, only `GATEWAY_SA_EMAIL` gets the invoker role, and the commands name `--project=YOUR_PROJECT_ID`, as the API Gateway commands do. For a new function only: it stops if the function or Cloud Run service exists or that cannot be read, or unless an unauthenticated request gets 401 or 403; only then does it print the URL and set `BACKEND_URL` (Notes).
 
 ```bash
 unset BACKEND_URL
-if SERVICES=$(gcloud run services list --region=YOUR_REGION --project=YOUR_PROJECT_ID \
+FN_CHECK=$(gcloud functions describe custom-search-wrapper --region=YOUR_REGION \
+  --project=YOUR_PROJECT_ID --format=none 2>&1) && FN_CHECK='Function already exists'
+if case "$FN_CHECK" in *'status=[404]'*) ;; *) printf '%s\n' "$FN_CHECK" >&2; false ;; esac &&
+  SERVICES=$(gcloud run services list --region=YOUR_REGION --project=YOUR_PROJECT_ID \
     --filter='metadata.name=custom-search-wrapper' --format=json) &&
-  printf '%s' "$SERVICES" | jq -e 'length == 0 or (length == 1 and (.[0].metadata.annotations |
-    type == "object" and (.["run.googleapis.com/invoker-iam-disabled"] // "false") == "false"))' >/dev/null &&
+  [ "$SERVICES" = '[]' ] &&
   gcloud functions deploy custom-search-wrapper \
     --runtime python311 \
     --trigger-http \
@@ -261,7 +263,7 @@ if SERVICES=$(gcloud run services list --region=YOUR_REGION --project=YOUR_PROJE
   case "$CODE" in 401|403) ;; *) false ;; esac; then
   BACKEND_URL=$URL; echo "$URL"
 else
-  echo "Backend not confirmed private" >&2; false
+  echo "Backend not confirmed new and private" >&2; false
 fi
 ```
 
@@ -326,7 +328,7 @@ securityDefinitions:
 
 The principal that runs `api-configs create` needs `iam.serviceAccounts.actAs` on `GATEWAY_SA_EMAIL`: "the user creating or updating an API config or gateway requires the `iam.serviceAccounts.actAs` permission on the service account object", included in Service Account User; grant it on that service account only with `gcloud iam service-accounts add-iam-policy-binding "${GATEWAY_SA_EMAIL}" --member=user:USER_EMAIL --role=roles/iam.serviceAccountUser --project=YOUR_PROJECT_ID` (quote and role from https://docs.cloud.google.com/api-gateway/docs/configure-dev-env; `--project` added).
 
-Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the private function as that service account, and step 0 enables the services API Gateway needs (Notes).
+Adapted (not in the official docs): the API config is created with `--backend-auth-service-account=GATEWAY_SA_EMAIL`, so the gateway calls the function as that service account, and step 0 enables the services API Gateway needs (Notes).
 
 ```bash
 # 0. Enable the services that API Gateway needs
@@ -411,7 +413,7 @@ echo "https://${GATEWAY_HOST}/v0/search"
 - Adapted from the official docs: the source says "After deployment, the hostname (gateway URL) has the following format: `https://custom-search-gateway-UNIQUE_ID.nw.gateway.dev`"; the API Gateway `Gateway.defaultHostname` is "The default API Gateway host name of the form `{gateway_id}-{hash}.{region_code}.gateway.dev`" (`apigateway` v1), so `nw` is one region code. The example reads it with `gcloud api-gateway gateways describe --format='value(defaultHostname)'` (gcloud 593.0.0).
 - Adapted from the official docs: the source REST body has `"text": "PROMPT"` in `request.json`; the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so the prompt is neither shell code nor a process argument, and quotes or newlines in it cannot break the JSON.
 - The source's `main.py` returns a hardcoded list; replace the logic with calls to your real search system, returning excerpts of the retrieved documents, each with that document's URI. Considerations from the source: snippet text should be concise yet informative; keep latency low because it adds to Gemini's response time; implement robust error handling because frequent errors or timeouts hurt grounded responses. Caution (not in the official docs): the gateway API key only shows that the caller holds the key, not that it is Gemini or that the end user may see the results, and the backend runs as the gateway service account; before serving private data, add caller authentication and per-user or per-document authorization.
-- Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured."). In gcloud 593.0.0 `--no-allow-unauthenticated` only changes the `allUsers` binding, so a service with the Cloud Run Invoker IAM check off (`run.googleapis.com/invoker-iam-disabled: 'true'`, https://docs.cloud.google.com/run/docs/securing/managing-access, fetched 2026-11-23) stays public; the example stops. Re-enabling is your decision (it affects anonymous callers): `gcloud run services update SERVICE_NAME --invoker-iam-check`. The read needs `run.googleapis.com` enabled. `--format=none` hides the URL until the anonymous request is refused; your handler must not return 401 or 403 to it.
+- Adapted from the official docs: the source deploys with `--allow-unauthenticated` ("If set, makes this a public function. This will allow all callers, without checking authentication.", gcloud 593.0.0 `functions deploy`), which lets callers skip the gateway's API key check through the function's trigger URL. The examples use `--no-allow-unauthenticated`, grant only `GATEWAY_SA_EMAIL` with `gcloud functions add-invoker-policy-binding` (for 2nd gen it "adds the Cloud Run Invoker binding to the IAM policy of the specified function's underlying Cloud Run service"), and pass that account as `--backend-auth-service-account` ("Service account which will be used to sign tokens for backends with authentication configured."). In gcloud 593.0.0 `--no-allow-unauthenticated` only changes the `allUsers` binding, so an existing service keeps other invokers such as `allAuthenticatedUsers` and a disabled Cloud Run Invoker IAM check (https://docs.cloud.google.com/run/docs/securing/managing-access, fetched 2026-11-23); the example is therefore for a new function. A rerun stops because the function then exists; if this run created it and a later step failed, delete it (`gcloud functions delete custom-search-wrapper --region=YOUR_REGION --project=YOUR_PROJECT_ID`) before rerunning. Both reads need their APIs enabled. A new service can still inherit `roles/run.invoker` from its project, folder or organization, so this does not show that the backend is reachable only through the gateway: review inherited Invoker grants. `--format=none` hides the URL until the anonymous request is refused; your handler must not return 401 or 403 to it.
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (the commands above do this with gcloud: the API Gateway API key page says to run `gcloud services enable MANAGED_SERVICE_NAME`, the name being "listed with the `gcloud api-gateway apis describe` command", and `--api-target=service=SERVICE` restricts the key) (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
 - The Discovery document for `aiplatform` v1 marks `apiAuth` as deprecated in favor of `authConfig` on `ExternalApi`; the source examples use `apiAuth`, copied as written. The source REST body writes `api_spec` in snake case (the Discovery field name is `apiSpec`).
 - The source REST uses API version `v1beta1`; the Python example sets `api_version="v1"`.

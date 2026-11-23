@@ -47,17 +47,17 @@ gcloud beta ai endpoints create \
 
 Deploy the model to the private endpoint first, with the gcloud command on deploy-model-api.md but without `--traffic-split`: private endpoints do not support traffic splitting (Notes).
 
-Adapted (not in the official docs): the format is `value(name.basename())`, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint has that exact display name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
+Adapted (not in the official docs): `--format=json` replaces the source's filter and format, both commands name `--project=PROJECT_ID`, and `ENDPOINT_ID` is kept only if exactly one endpoint's `displayName` equals the name; otherwise, or if `gcloud` fails (`pipefail` inside `$(...)`), it is cleared and the command returns non-zero (Notes).
 
 ```bash
 ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
           --region=REGION \
           --project=PROJECT_ID \
-          --filter='displayName="ENDPOINT_DISPLAY_NAME"' \
-          --format="value(name.basename(),displayName)" |
-  awk -F '\t' -v n="ENDPOINT_DISPLAY_NAME" '$2 == n {print $1}') &&
-[ -n "$ENDPOINT_ID" ] && [ "$(printf '%s\n' "$ENDPOINT_ID" | wc -l)" -eq 1 ] ||
-{ echo "expected exactly one endpoint named ENDPOINT_DISPLAY_NAME" >&2; ENDPOINT_ID=; false; }
+          --format=json |
+  jq -er --arg n 'ENDPOINT_DISPLAY_NAME' '[.[] | select(.displayName == $n)] |
+    if length == 1 then .[0].name | split("/")[-1] else empty end') &&
+[ -n "$ENDPOINT_ID" ] ||
+{ echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
 ```
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, the ID comes from `"${ENDPOINT_ID}"`, and `PREDICT_URI` keeps the `predictHttpUri` of the deployed model `DEPLOYED_MODEL_ID`, or is cleared with a non-zero status (Notes).
@@ -136,12 +136,12 @@ gcloud beta ai endpoints create \
 - Source inconsistency: this page says "The Private Service Access endpoint does not support tuned foundation models. For a tuned foundation model, deploy it using a Private Service Connect endpoint.", while the Private Service Connect page says "Tuned Gemini models can only be deployed to shared public endpoints, not Private Service Connect endpoints." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/private-service-connect, retrieved 2026-11-23) and the endpoint comparison on choose-endpoint-type.md has `Tuned Gemini model deployment` as `No` for Private Service Connect. The docs do not state whether "tuned foundation models" includes tuned Gemini models or how these statements relate. Both are kept as written.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
-- Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
+- Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which the `jq` filter extracts.
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
 - Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do. `--display-name` is quoted so a value with spaces stays one argument.
 - Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
-- Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example also keeps only rows whose `displayName` equals the name exactly (`awk`).
+- Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example drops the filter and compares `.displayName` exactly with `jq --arg`. Keep the name inside the single quotes, writing an apostrophe as `'\''`.
 - Adapted from the official docs: the request is plaintext HTTP, so `-q --noproxy '*'` skips `.curlrc` and proxy settings such as `http_proxy` (`man curl` 8.7.1: `-q` must be "the first parameter"; `*` "matches all hosts").
 - Adapted from the official docs: the source's inference `curl` sends the JSON file with `-d` and no `Content-Type`; `man curl` (8.7.1) says `-d` sends "application/x-www-form-urlencoded", so the example sets `Content-Type: application/json`.
 - Adapted from the official docs: the source's `curl` builds `http://ENDPOINT_ID.aiplatform.googleapis.com/...`, which does not fit the older URI format above; the example sends to the `predictHttpUri` the endpoint reports (`PrivateEndpoints.predictHttpUri`: "Http(s) path to send prediction requests.", aiplatform v1) for the deployed model whose `id` is `DEPLOYED_MODEL_ID` (`deployedModels` is a list, so the source's `value(...)` format joins every model's URI with `;`).
