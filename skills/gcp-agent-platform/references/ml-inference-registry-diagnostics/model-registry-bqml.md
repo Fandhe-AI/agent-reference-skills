@@ -27,7 +27,7 @@ gcloud ai endpoints predict ENDPOINT_ID \
 - BigQuery ML lets you create and execute ML models in BigQuery with standard SQL queries; the registration procedure is documented in "Manage BigQuery ML models in Gemini Enterprise Agent Platform" (https://docs.cloud.google.com/bigquery/docs/managing-models-vertex). BigQuery ML itself is covered by the `gcp-bigquery` skill.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/model-registry-bqml (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
+- Adapted from the official docs: the `get-online-predictions` page's `gcloud ai endpoints predict` has no `--project`, so it acts on the active gcloud configuration's project; the example names `--project=PROJECT_ID`.
 
 ## Related
 

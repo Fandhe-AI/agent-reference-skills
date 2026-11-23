@@ -107,7 +107,7 @@ gcloud services enable geminicloudassist.googleapis.com --project=PROJECT_ID
 - The source also lists the IDE interaction (code completions in the editor, the Gemini conversational assistant with prompts such as "Write unit tests for my code.") and Console-only setup links.
 - This page merges the overview and sunset pages. Neither has a code block; the enable command is borrowed because Gemini Code Assist Enterprise includes the Gemini Cloud Assist features.
 - Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini
-- Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Corrected from the official docs: `set-up-gemini` first shows `gcloud services enable` with no `--project`, using the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
 - Source: https://docs.cloud.google.com/gemini/docs/codeassist/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini/docs/codeassist/sunset (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

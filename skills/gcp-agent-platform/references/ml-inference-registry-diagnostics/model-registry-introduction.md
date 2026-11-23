@@ -43,7 +43,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 - The source also shows a Colab / Colab Enterprise / Workbench notebook link (not copied) and links to the import, versioning, alias and copy-model pages (separate pages, not in this category).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (same scope; the introduction page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. Display names are free text, so `--display-name` comes from `deployed-model-name.txt` through a quoted variable, so spaces, apostrophes and `$(...)` in the name stay literal. Project, region, network and numeric IDs stay placeholders because their formats are restricted.
+- Adapted from the official docs: the `deploy-model-api` page's `gcloud ai endpoints deploy-model` has no `--project`, so it acts on the active gcloud configuration's project; the example names `--project=PROJECT_ID`. Display names are free text, so `--display-name` comes from `deployed-model-name.txt` through a quoted variable, so spaces, apostrophes and `$(...)` in the name stay literal. Project, region, network and numeric IDs stay placeholders because their formats are restricted.
 
 ## Related
 

@@ -89,7 +89,7 @@ Setup details (project and folder, IAM roles) are on the set-up page.
 - Gemini Code Assist Standard and Enterprise can no longer be purchased by new customers from October 9, 2026 (see the sunset page).
 - Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini
 - Pricing: https://cloud.google.com/products/gemini/pricing
-- Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Corrected from the official docs: `set-up-gemini` first shows `gcloud services enable` with no `--project`, using the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
 - Source: https://docs.cloud.google.com/cloud-assist/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
