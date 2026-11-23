@@ -1,7 +1,7 @@
 ---
 name: gcp-agent-platform
 description: >
-  Google Cloud (GCP) の Gemini Enterprise Agent Platform (旧 Vertex AI)。Agent Runtime (旧 Agent Engine)・Gemini Cloud Assist・Gemini Code Assist・ADK・AdkApp・reasoningEngines・Agent Gateway/Identity/Registry・Memory Bank・推論(function calling・grounding・context caching・embeddings・Live API)・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Developer API は google-gemini-api
+  Google Cloud (GCP) の Gemini Enterprise Agent Platform(旧 Vertex AI)。Agent Runtime(旧 Agent Engine)・Gemini Cloud Assist・Gemini Code Assist・ADK・AdkApp・reasoningEngines・Agent Gateway・Agent Identity・Agent Registry・Memory Bank・推論(function calling・grounding・context caching・embeddings・Live API)・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Gemini Developer API は別
 user-invocable: false
 ---
 
@@ -19,7 +19,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 - Agent Runtime（旧 Agent Engine）の開発・デプロイ・管理、Sessions と Memory Bank
 - Agent Gateway とガバナンス、Agent Identity と Agent Registry
 - RAG Engine、Vector Search 2.0（旧称は Vertex AI Vector Search 2.0、現称 Agent Retrieval。gcloud グループは `vector-search` のまま）
-- Gemini Cloud Assist と Gemini Code Assist（概要と終了告知のみ）
+- Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）と Gemini Code Assist（概要と終了告知のみ）
 
 機械生成の層として、gcloud 8 グループ（`ai` / `ai-platform` / `gemini` / `vector-search` / `agent-identity` / `agent-registry` / `developer-knowledge` / `mldiagnostics`）、REST 5 API（`aiplatform` / `agentregistry` / `deepreview` / `ml` / `datalabeling`）、メッセージスキーマ、IAM ロール・権限を収録する。
 
@@ -75,7 +75,7 @@ skills/gcp-agent-platform/
 | Agent Runtime の概要・セットアップ・ADK / カスタムエージェントの開発 | agent-runtime-develop | [references/agent-runtime-develop/README.md](references/agent-runtime-develop/README.md) |
 | エージェントのデプロイ（コード / コンテナ）・設定・runtime contract・管理・呼び出し | agent-runtime-deploy-manage | [references/agent-runtime-deploy-manage/README.md](references/agent-runtime-deploy-manage/README.md) |
 | Agent Identity・Agent Registry・エージェントとツールの検索・identity delegation | agent-identity-registry | [references/agent-identity-registry/README.md](references/agent-identity-registry/README.md) |
-| Gemini Cloud Assist（investigations・chat・MCP）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
+| Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
 後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `overview-setup-sdk` / `text-generation-structured-output` / `function-calling-thinking` / `grounding` / `model-garden-open-partner-models` / `tuning` / `safety-responsible-ai` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`。収録済みのページは各カテゴリの README.md の索引で確認する
 
@@ -107,7 +107,7 @@ skills/gcp-agent-platform/
 
 - Model Garden の Claude ページ 12 件（`anthropic-*` の担当。GCP 側の有効化は `control-model-access.md` のみ）
 - Grounded Generation API（非推奨。公式は「Google isn't accepting new requests for the Grounded Generation API」としている）
-- Gemini Code Assist は概要と終了告知の 2 ページのみ
+- Gemini Code Assist は概要と終了告知の 1 ページのみ（`code-assist-overview.md`）
 - `vectorsearch` / `geminicloudassist` の REST（同梱の Discovery に無い）
 - custom training・pipelines・Feature Store・Workbench・Colab Enterprise・Ray・model monitoring は `gcp-agent-platform-ml`（予定）
 - Agent Assist・AI Commerce Search・Speech / Translation / Vision 等は `gcp-ai-apis`（予定）
