@@ -990,7 +990,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the agents. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListAgents call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListAgents call. In the REST JSON response the field is `nextPageToken` (`ListAgentsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.agents.patch` parameters
 
@@ -1030,7 +1030,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The app to list assistant sessions from. Format: `projects/{project}/locations/{location}/apps/{app}` |
 | `filter` | query | string | no | Optional. Filter to be applied when listing the assistant sessions. See https://google.aip.dev/160 for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AssistantService.ListAssistantSessions call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AssistantService.ListAssistantSessions call. In the REST JSON response the field is `nextPageToken` (`ListAssistantSessionsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.assistantSessions.streamChatAiAssistant` parameters
 
@@ -1052,7 +1052,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the changelogs. See https://google.aip.dev/160 for more details. The filter string can be used to filter by `action`, `resource_type`, `resource_name`, `author`, and `create_time`. The `:` comparator can be used for case-insensitive partial matching on string fields, while `=` performs an exact case-sensitive match. Examples: \* `action:update` (case-insensitive partial match) \* `action="Create"` (case-sensitive exact match) \* `resource_type:agent` \* `resource_name:my-agent` \* `author:me@example.com` \* `create_time > "2025-01-01T00:00:00Z"` \* `create_time <= "2025-01-01T00:00:00Z" AND resource_type:tool` |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListChangelogs call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListChangelogs call. In the REST JSON response the field is `nextPageToken` (`ListChangelogsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.chatAiAssistant` parameters
 
@@ -1093,7 +1093,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `parent` | path | string | yes | Required. The resource name of the app to list conversations from. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apps/{appsId}`. |
 | `filter` | query | string | no | Optional. Filter to be applied when listing the conversations. See https://google.aip.dev/160 for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListConversations call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListConversations call. In the REST JSON response the field is `nextPageToken` (`ListConversationsResponse`); pass its value as `pageToken`. |
 | `source` | query | string enum | no | Optional. Indicate the source of the conversation. If not set, Source.Live will be applied by default. Will be deprecated in favor of `sources` field. Values: `SOURCE_UNSPECIFIED`, `LIVE`, `SIMULATOR`, `EVAL`, `AGENT_TOOL`. |
 | `sources` | query | repeated string enum | no | Optional. Indicate the sources of the conversations. If not set, all available sources will be applied by default. Values: `SOURCE_UNSPECIFIED`, `LIVE`, `SIMULATOR`, `EVAL`, `AGENT_TOOL`. |
 
@@ -1193,7 +1193,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the evaluation datasets. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationDatasets call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationDatasets call. In the REST JSON response the field is `nextPageToken` (`ListEvaluationDatasetsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.evaluationDatasets.patch` parameters
 
@@ -1230,7 +1230,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the evaluation expectations. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationExpectations call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationExpectations call. In the REST JSON response the field is `nextPageToken` (`ListEvaluationExpectationsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.evaluationExpectations.patch` parameters
 
@@ -1265,7 +1265,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the evaluation runs. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationRuns call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationRuns call. In the REST JSON response the field is `nextPageToken` (`ListEvaluationRunsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.evaluations.create` parameters
 
@@ -1305,7 +1305,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `lastTenResults` | query | boolean | no | Optional. Whether to include the last 10 evaluation results for each evaluation in the response. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluations call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluations call. In the REST JSON response the field is `nextPageToken` (`ListEvaluationsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.evaluations.patch` parameters
 
@@ -1340,7 +1340,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the evaluation results. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time", and "update_time" are supported. Time fields are ordered in descending order, and the name field is ordered in ascending order. If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationResults call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListEvaluationResults call. In the REST JSON response the field is `nextPageToken` (`ListEvaluationResultsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.evaluations.results.runEvaluationResultMetrics` parameters
 
@@ -1382,7 +1382,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the examples. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListExamples call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListExamples call. In the REST JSON response the field is `nextPageToken` (`ListExamplesResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.examples.patch` parameters
 
@@ -1456,7 +1456,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the guardrails. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListGuardrails call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListGuardrails call. In the REST JSON response the field is `nextPageToken` (`ListGuardrailsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.guardrails.patch` parameters
 
@@ -1485,7 +1485,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the apps. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListApps call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListApps call. In the REST JSON response the field is `nextPageToken` (`ListAppsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.message.send` parameters
 
@@ -1552,7 +1552,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the scheduled evaluation runs. See https://google.aip.dev/160 for more details. Currently supports filtering by: \* request.evaluations:evaluation_id \* request.evaluation_dataset:evaluation_dataset_id |
 | `orderBy` | query | string | no | Optional. Field to sort by. Supported fields are: "name" (ascending), "create_time" (descending), "update_time" (descending), "next_scheduled_execution" (ascending), and "last_completed_run.create_time" (descending). If not included, "update_time" will be the default. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListScheduledEvaluationRuns call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list EvaluationService.ListScheduledEvaluationRuns call. In the REST JSON response the field is `nextPageToken` (`ListScheduledEvaluationRunsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.scheduledEvaluationRuns.patch` parameters
 
@@ -1614,7 +1614,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the tools. Use "include_system_tools=true" to include system tools in the response. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListTools call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListTools call. In the REST JSON response the field is `nextPageToken` (`ListToolsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.tools.patch` parameters
 
@@ -1652,7 +1652,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the toolsets. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListToolsets call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListToolsets call. In the REST JSON response the field is `nextPageToken` (`ListToolsetsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.toolsets.patch` parameters
 
@@ -1701,7 +1701,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. Filter to be applied when listing the app versions. See https://google.aip.dev/160 for more details. |
 | `orderBy` | query | string | no | Optional. Field to sort by. Only "name" and "create_time" is supported. See https://google.aip.dev/132#ordering for more details. |
 | `pageSize` | query | integer (int32) | no | Optional. Requested page size. Server may return fewer items than requested. If unspecified, server will pick an appropriate default. |
-| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListAppVersions call. |
+| `pageToken` | query | string | no | Optional. The next_page_token value returned from a previous list AgentService.ListAppVersions call. In the REST JSON response the field is `nextPageToken` (`ListAppVersionsResponse`); pass its value as `pageToken`. |
 
 ### `ces.projects.locations.apps.versions.message.send` parameters
 
