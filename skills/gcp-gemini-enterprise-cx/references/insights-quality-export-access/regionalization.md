@@ -83,7 +83,7 @@ for conversation in client.list_conversations(request=request):
 
 ## Notes
 
-- Adapted from the official docs: gcloud file logging is off; 593.0.0 logs printed tokens.
+- Adapted from the official docs: the gcloud logging settings are our addition, not from the official docs. Measured only on gcloud 593.0.0: with `log_http=false`, `gcloud auth print-access-token` and its `application-default` form wrote the token to the gcloud log file; with `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true`, no log file was written.
 - Adapted from the official docs: `conversations.analyses.create` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6 or 7 reports not sent, other curl failures or 5xx (not 3xx/4xx) possibly accepted.
 - Adapted from the official docs: the source sends an empty body (`-d ""`), and Discovery (revision 20261109, retrieved 2026-11-23) says of `annotatorSelector` "If not specified, all annotators will be run." The example sets only `runSentimentAnnotator` and still starts an analysis; other annotators are under Configure an analysis on create-analyze-conversation-api.md in insights-ingest-analysis.
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (Discovery document `contactcenterinsights.v1`, revision 20261104)

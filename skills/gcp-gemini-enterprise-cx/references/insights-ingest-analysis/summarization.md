@@ -132,7 +132,7 @@ EOF
 
 ## Notes
 
-- Adapted from the official docs: gcloud file logging is off; 593.0.0 logs printed tokens.
+- Adapted from the official docs: the gcloud logging settings are our addition, not from the official docs. Measured only on gcloud 593.0.0: with `log_http=false`, `gcloud auth print-access-token` and its `application-default` form wrote the token to the gcloud log file; with `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true`, no log file was written.
 - Adapted from the official docs: `conversations.analyses.create` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6 or 7 reports not sent, other curl failures or 5xx (not 3xx/4xx) possibly accepted. The read example needs exit 0 and a 2xx.
 - The source says "Each conversation's latest summary is available in the `latest_summary` field:" before its BigQuery query; the v19 export column is `latestSummary` (bigquery-v19-schema.md), and the source uses `latest_summary` in the conversation list filters below.
 - Summary content filters when listing conversations: with a summary `latest_summary:"*"`; no summary `-latest_summary:"*"`; with a summary that has a phrase `latest_summary.text:"match this text"`; with a summary with no phrase `-latest_summary.text:"must not match this text"`.
