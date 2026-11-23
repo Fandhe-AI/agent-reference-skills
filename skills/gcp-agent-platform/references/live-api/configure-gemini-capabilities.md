@@ -8,6 +8,8 @@ Configure tool use (function calling, Model Context Protocol tools, Grounding wi
 
 ## Signature / Usage
 
+The examples assume application default credentials (ADC), set up as in [start-manage-session.md](./start-manage-session.md).
+
 ### Function calling
 
 All functions must be declared at the start of the session by sending tool definitions as part of the `LiveConnectConfig` message. With Gemini 3.8 Live, function declarations can also be added later in a context update (start-manage-session.md; not in the official docs for this page). Gemini Live API supports asynchronous function calling (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/asynchronous-function-calling).
