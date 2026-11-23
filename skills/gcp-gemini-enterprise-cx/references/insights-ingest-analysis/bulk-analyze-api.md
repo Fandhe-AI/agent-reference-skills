@@ -74,6 +74,8 @@ S=${R##*$'\n'}; R=${R%$'\n'*}; printf '%s\n' "$R"
 case "$rc:$S" in 0:2??) ;; *) echo "request failed (HTTP $S)" >&2; exit 1 ;; esac )
 ```
 
+A 2xx only means the cancel request was accepted (Discovery, `operations.cancel`: "The server makes a best effort to cancel the operation, but success is not guaranteed."). Read the same operation with the [Read the result](./query-metrics-api.md#read-the-result) fence until `done` is `true`. Then `error.code` 1 (`CANCELLED`) means it was cancelled, and a `response` means it completed before the cancel took effect.
+
 ## Notes
 
 - Adapted from the official docs: `conversations.bulkAnalyze` returns `GoogleLongrunningOperation` (Discovery), so its example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6, 7 or 26 reports not sent, other curl failures or 5xx (not 3xx/4xx) possibly accepted. `operations.cancel` returns `Empty`, so its example needs curl exit 0 and a 2xx status. The body file is `bulk-analyze-request.json`, not the source's `request.json`.
@@ -89,6 +91,7 @@ case "$rc:$S" in 0:2??) ;; *) echo "request failed (HTTP $S)" >&2; exit 1 ;; esa
 - Source inconsistency: the source titles its filter section "(Optional) Analyze conversations using a filter", while the Discovery document marks `filter` as "Required"; the page includes `filter` in both bodies.
 - The examples use the `us-central1` location of the global instance; see the regionalization page for regional instances. Poll the returned operation until it completes.
 - The cancel example posts to `operations/OPERATION_ID:cancel` with the operation ID returned when the operation was created; try bulk analysis and cancel in a disposable project first.
+- `operations.cancel` (Discovery, revision 20261109): "Clients can use Operations.GetOperation or other methods to check whether the cancellation succeeded or whether the operation completed despite cancellation. On successful cancellation, the operation is not deleted; instead, it becomes an operation with an Operation.error value with a google.rpc.Status.code of `1`, corresponding to `Code.CANCELLED`." `Operation.done`: "If `true`, the operation is completed, and either `error` or `response` is available." `Operation.error`: "The error result of the operation in case of failure or cancellation."
 - The source also shows PowerShell and the JSON response of each request.
 
 ## Related
