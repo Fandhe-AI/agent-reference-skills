@@ -8,9 +8,11 @@ Gemini Cloud Assist has the same IAM permissions as the user querying it, so the
 
 ## Signature / Usage
 
+Adapted (not in the official docs): added `--condition=None` (Notes).
+
 ```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
-  --member=PRINCIPAL --role=roles/geminicloudassist.user
+  --member=PRINCIPAL --role=roles/geminicloudassist.user --condition=None
 ```
 
 ## Options / Props
@@ -60,6 +62,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
 - The Investigation Creator role (`roles/geminicloudassist.investigationCreator`) is required for investigations; see the chat panel and investigations pages.
 - The MCP configuration page writes the MCP permission as `mcp.googleapis.com/tools.call`; the IAM permission name is `mcp.tools.call`, as on this page and in the IAM roles and permissions reference (https://docs.cloud.google.com/iam/docs/roles-permissions/mcp).
 - Snippet taken from https://docs.cloud.google.com/cloud-assist/set-up-gemini
+- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 rejects the command in non-interactive mode when the policy has conditions.
 - Source: https://docs.cloud.google.com/cloud-assist/iam-requirements (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
