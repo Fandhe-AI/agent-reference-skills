@@ -12,12 +12,12 @@ Customer Experience Insights (CX Insights) exports conversation and analysis dat
 
 A target table is required. You don't need to specify a schema because the export writes one; if you do specify a schema, you must explicitly define the version. The `EXPORT_VERSION_LATEST_AVAILABLE` value doesn't reliably provide the most recent version and might remove columns from your table. Sending a query with a schema but no version provides an early version by default.
 
-Adapted (not in the official docs): the table must be new and dedicated, with nothing else writing to it from creation until the first export completes, because that export overwrites it (see Write disposition below). The table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way. `--location` is a global flag, so it comes before `mk`. `DESTINATION_PROJECT_ID` is the BigQuery project that receives the export (see the REST export below). A failed `bq mk --table` prints a stop message.
+Adapted (not in the official docs): the table must be new and dedicated, with nothing else writing to it from creation until the first export completes, because that export overwrites it (see Write disposition below). The table is `TABLE_V19`, which the REST export below uses; to try the Python example (v3 schema), create `TABLE_V3` the same way. `--location` is a global flag, so it comes before `mk`. `DESTINATION_PROJECT_ID` is the BigQuery project that receives the export (see the REST export below). `--force=false` keeps a `.bigqueryrc` `force` setting from making an existing table succeed. A failed `bq mk --table` prints a stop message.
 
 ```bash
 bq --location=LOCATION mk --dataset DESTINATION_PROJECT_ID:DATASET
 
-bq mk --table DESTINATION_PROJECT_ID:DATASET.TABLE_V19 || { echo "bq mk failed: stop and keep WRITE_APPEND" >&2; false; }
+bq mk --table --force=false DESTINATION_PROJECT_ID:DATASET.TABLE_V19 || { echo "bq mk failed: stop and keep WRITE_APPEND" >&2; false; }
 ```
 
 BigQuery has restrictions on the location of its data source, and the restrictions that apply to Cloud Storage buckets also apply to CX Insights. For example, if your BigQuery dataset is in the `EU` multi-region, you can only export CX Insights data from one of the `europe-*` locations.
@@ -166,7 +166,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 
 ## Notes
 
-- Adapted from the official docs: a failed `bq mk --table` prints a stop message and returns non-zero; the reader must then not run the first export.
+- Adapted from the official docs: `--force=false` overrides a `.bigqueryrc` `force` setting, so an existing table fails `bq mk --table` (checked offline against bq in gcloud 593.0.0). A failed `bq mk --table` prints a stop message and returns non-zero; the reader must then not run the first export.
 - Adapted from the official docs: `insightsdata.export` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6, 7 or 26 reports not sent, other curl failures or 5xx (not 3xx/4xx) possibly accepted.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/export (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

@@ -62,8 +62,30 @@ case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'length == 1 and (.[0].name | 
 }
 ```
 
+### Read the result
+
+Replace the `OPERATION_NAME` value in the command with the `name` printed by the request above, then run this again until `done` is `true`.
+
+Adapted (not in the official docs): the source does not show how to read the result. This single `operations.get` (Discovery) uses the request's host and token handling. Nothing is sent unless `OPERATION_NAME` matches a narrowed form of the Discovery path. It prints `done`, any `error`, and `response` only when done without an `error`; a failed request, invalid JSON, an `error` or a done operation without `response` exits non-zero.
+
+```bash
+( set +x; set +a; command -v jq >/dev/null || { echo "jq is required; nothing sent" >&2; exit 1; }
+HOST=contactcenterinsights.googleapis.com; OPERATION_NAME=projects/PROJECT_ID/locations/us-central1/operations/OPERATION_ID
+jq -en --arg n "$OPERATION_NAME" '$n | test("\\Aprojects/[a-z0-9][a-z0-9.:-]*/locations/[a-z0-9-]+/operations/[A-Za-z0-9][A-Za-z0-9._-]*\\z")' >/dev/null || { echo "OPERATION_NAME must be projects/PROJECT/locations/LOCATION/operations/ID; nothing sent" >&2; exit 1; }
+unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] || { echo "no access token; nothing sent" >&2; exit 1; }
+R=$(curl -q --fail-with-body -sS -w '\n%{http_code}' -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://${HOST}/v1/${OPERATION_NAME}") && rc=0 || rc=$?
+S=${R##*$'\n'}; R=${R%$'\n'*}
+case "$rc:$S" in 0:2??) ;; *) printf '%s\n' "$R"; echo "request failed (HTTP $S)" >&2; exit 1 ;; esac
+printf '%s' "$R" | jq -es 'length == 1 and (.[0] | type == "object")' >/dev/null 2>&1 || { echo "invalid JSON" >&2; exit 1; }
+printf '%s' "$R" | jq '{done: (.done == true)}, (select(.error) | {error}), (select(.done == true and .error == null) | {response})'
+printf '%s' "$R" | jq -e '.error == null and (.done == true and .response == null | not)' >/dev/null )
+```
+
 ## Notes
 
+- Adapted from the official docs: the result example reads the operation with `projects.locations.operations.get` (Discovery: `GET v1/{+name}`); a missing `done` is treated as not done.
 - Adapted from the official docs: `locations.queryMetrics` returns `GoogleLongrunningOperation` (Discovery), so the example reports success only for curl exit 0, a 2xx status and a non-empty `name` (needs `jq`); curl exit 5, 6, 7 or 26 reports not sent, other curl failures or 5xx (not 3xx/4xx) possibly accepted.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Corrected from the official docs: source `YYYY-MM-DDT00:00:00+00` (not RFC 3339).
