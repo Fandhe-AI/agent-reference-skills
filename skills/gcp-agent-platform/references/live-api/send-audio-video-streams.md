@@ -27,7 +27,7 @@ await session.send_realtime_input(
 
 The client must maintain a playback buffer. The server streams audio in chunks within `server_content` messages; the client decodes, buffers and plays the data.
 
-Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes, any other `errors.APIError` is re-raised (the check relies on google-genai 3.6.1 internals), and `dtype='<i2'` reads the little-endian output (Notes).
+Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes, any other `errors.APIError` is re-raised (the check relies on google-genai 3.6.1 internals), `enqueue_latest` keeps the loop from waiting on playback by dropping audio from a full queue, and `dtype='<i2'` reads the little-endian output (Notes).
 
 ```python
 import asyncio
@@ -36,6 +36,18 @@ import asyncio
 import numpy as np
 from google.genai import errors
 from websockets.exceptions import ConnectionClosed
+
+def enqueue_latest(queue, item):
+    if not queue.full():
+        queue.put_nowait(item)
+        return
+    items = [queue.get_nowait() for _ in range(queue.qsize())]
+    audio = [i for i, x in enumerate(items) if x is not None]
+    if audio:
+        del items[audio[0]]
+        items.append(item)
+    for x in items:
+        queue.put_nowait(x)
 
 try:
     while True:
@@ -50,7 +62,7 @@ try:
                         try: audio_queue.get_nowait()
                         except asyncio.QueueEmpty: break
                     # Send signal to worker to reset hardware buffers if needed
-                    await audio_queue.put(None)
+                    audio_queue.put_nowait(None)
                     continue
 
                 # 2. Process Audio chunks
@@ -58,7 +70,7 @@ try:
                     for part in server_content.model_turn.parts:
                         if part.inline_data:
                             # Add PCM data to playback queue
-                            await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='<i2'))
+                            enqueue_latest(audio_queue, np.frombuffer(part.inline_data.data, dtype='<i2'))
 except (ConnectionClosed, errors.APIError) as e:
     if isinstance(e, errors.APIError) and not isinstance(e.__context__, ConnectionClosed):
         raise
@@ -139,7 +151,7 @@ config = {
 - Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
 - Adapted from the official docs: `dtype='int16'` uses the host's byte order; the source's output is "Raw 16-bit PCM audio at 24 kHz, little-endian", so the example uses `dtype='<i2'`.
-- The source's `await audio_queue.put(...)` runs in the receive loop: a full bounded queue stops it, so a later `server_content.interrupted` is not read, and an unbounded queue grows while playback lags. A production client should not block its receive loop on playback.
+- Adapted from the official docs: the source's `await audio_queue.put(...)` stops the receive loop on a full bounded queue, so a later `server_content.interrupted` is not read. `enqueue_latest` never waits: when playback falls behind, a full bounded queue loses its oldest audio (the source drops nothing) but keeps a queued `None`, and the new chunk is dropped if only `None` is queued. The default unbounded queue drops nothing and grows while playback lags.
 - Adapted from the official docs: the source's playback snippet is one `async for msg in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn, so later audio and interruptions would not be read; the example repeats it in `while True` as on start-manage-session.md. A close ends the loop. `_receive` raises `errors.APIError` for a close and for a server error frame that carries a `code`, so any other `errors.APIError` is re-raised; only the close has the `ConnectionClosed` as its `__context__`. With a websocket whose `recv` has no `decode` argument, a close is raised as `ConnectionClosed` itself, so the example catches that too. This relies on the google-genai 3.6.1 implementation and is not a documented API.
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

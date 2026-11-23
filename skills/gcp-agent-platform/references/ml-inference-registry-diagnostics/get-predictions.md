@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-l
 
 # Get inferences overview
 
-An inference is the output of a trained ML model. Agent Platform offers two methods: online inferences (synchronous, against a model deployed to an `Endpoint`) and batch inferences (asynchronous, against a `Model` that isn't deployed to an endpoint).
+An inference is the output of a trained ML model. Agent Platform offers two methods: online inferences (synchronous, against a model deployed to an `Endpoint`) and batch inferences (asynchronous, sent directly to the `Model` resource, with no endpoint deployment needed).
 
 ## Signature / Usage
 
