@@ -1577,7 +1577,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `session` | path | string | yes | Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}` |
+| `session` | path | string | yes | Required. The unique identifier of the session. Format: `projects/{project}/locations/{location}/apps/{app}/sessions/{session}`. For SSE, add `?alt=sse` and the header `Accept: text/event-stream` (from the official A2A guide, not the Discovery `alt` enum; see the `streamRunSession` line in Notes). |
 
 ### `ces.projects.locations.apps.testPersonaVoice` parameters
 
