@@ -10,10 +10,10 @@ Predefined roles of `contactcenterinsights` (role ID, description, included perm
 
 ### Example: inspect a role that contains these permissions
 
-Generated example (not in the official docs) describing the first predefined role listed in the table below:
+Generated example (not in the official docs) describing `roles/contactcenterinsights.admin`, the first role of this service listed in the table below; it reads the role definition and does not change any IAM policy:
 
 ```bash
-gcloud iam roles describe roles/ces.admin
+gcloud iam roles describe roles/contactcenterinsights.admin
 ```
 
 ## Options / Props
