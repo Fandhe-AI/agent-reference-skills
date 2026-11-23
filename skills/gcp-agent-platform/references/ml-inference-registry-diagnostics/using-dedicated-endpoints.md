@@ -29,6 +29,7 @@ endpoint.predict(instances=instances, use_dedicated_endpoint=True)
   - RawPredict
   - StreamRawPredict
   - Chat Completion: Gemini Enterprise Agent Platform Model Garden only
+- Source inconsistency: this list omits `Invoke`, which [get-online-predictions.md](./get-online-predictions.md) lists for dedicated endpoints: "This feature is in public preview and only supports HTTP calls on dedicated endpoints."
 - Limitations: deployment of tuned Gemini models isn't supported; VPC Service Controls isn't supported (use a Private Service Connect endpoint instead).
 - Dedicated endpoints support both HTTP and gRPC; for gRPC the `x-vertex-ai-endpoint-id` header must be included for proper endpoint identification.
 - The dedicated endpoint URL path comes from the `dedicatedEndpointDns` field in the REST API or `Endpoint.dedicated_endpoint_dns` in the Agent Platform SDK for Python (stated on https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions).

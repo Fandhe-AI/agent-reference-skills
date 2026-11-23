@@ -213,7 +213,7 @@ def invoke_tabular_sample(
   - Custom containers: Input must be JSON; an additional `parameters` field is available
 - Dedicated endpoint APIs and gRPC:
   - Supported APIs: Predict, RawPredict, StreamRawPredict, Chat Completion (Gemini Enterprise Agent Platform Model Garden only), Invoke
-  - Protocols: HTTP and gRPC; the `x-vertex-ai-endpoint-id` header is mandatory for gRPC
+  - Protocols: HTTP and gRPC (`Invoke`: HTTP only); the `x-vertex-ai-endpoint-id` header is mandatory for gRPC
   - URL path: `dedicatedEndpointDns` (REST) or `Endpoint.dedicated_endpoint_dns` (Python SDK)
 - Raw inference response headers:
   - `X-Vertex-AI-Endpoint-Id`: ID of the `Endpoint` that served this inference

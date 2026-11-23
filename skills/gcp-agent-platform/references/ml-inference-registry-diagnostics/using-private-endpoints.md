@@ -119,7 +119,7 @@ gcloud beta ai endpoints create \
   - Retries: Client side retry on recoverable errors is highly recommended: empty response (HTTP error code `0`, possibly a transient broken connection) and HTTP `5xx`
   - HTTP 429: System overloaded; slow down traffic instead of retrying
   - Prediction service clients: Requests from `PredictionServiceClient` (Python, Java) aren't supported
-  - Tuned foundation models: Not supported on private services access endpoints; deploy via a Private Service Connect endpoint
+  - Tuned foundation models: Not supported on private services access endpoints; this page says to deploy via a Private Service Connect endpoint, but tuned Gemini models are not supported there, so check support for other tuned models individually (`Source inconsistency` in Notes)
   - Deployment: Any deployment option except traffic splitting and manually enabling access logging
 - Cloud Monitoring metrics:
   - `aiplatform.googleapis.com/prediction/online/private/response_count`: Number of inference responses; filter by `deployed_model_id` or HTTP response code
