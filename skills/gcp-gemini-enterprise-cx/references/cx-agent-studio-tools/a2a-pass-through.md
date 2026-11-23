@@ -17,7 +17,7 @@ Not in the official docs: set `protocolVersion` to match the `a2a-sdk` of the re
 Adapted (not in the official docs): `"protocolVersion": "1.0"` became `"0.3"`, to match the `a2a-sdk[all]==0.3.26` Dockerfile on the same source page. Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "X-Goog-User-Project: PROJECT_ID" \
@@ -70,7 +70,7 @@ Not in the official docs: this PATCH changes the app's `rootAgent`, which the `c
 Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X PATCH \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "X-Goog-User-Project: PROJECT_ID" \
@@ -89,7 +89,7 @@ Adapted (not in the official docs): `jq -e` makes the build step fail when the G
 
 ```bash
 ( set +x; set +a; unset TOKEN; umask 077 && tmp=$(mktemp -d) && trap 'rm -rf -- "${tmp}"' EXIT &&
-TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -sS \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "X-Goog-User-Project: PROJECT_ID" \
@@ -144,7 +144,7 @@ Call `streamRunSession` with `?alt=sse`, and set `"enableTextStreaming": true` i
 Adapted (not in the official docs): removed `config.session`, which the `ces` REST request schema does not define (the URL path carries the session). Also, the access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -N -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "X-Goog-User-Project: PROJECT_ID" \
@@ -256,6 +256,7 @@ Not in the official docs: the official docs do not say how to learn `SERVICE_HOS
 - Source: https://pypi.org/project/google-adk/2.15.0/ (METADATA `Requires-Dist`, `google/adk/a2a/utils/agent_to_a2a.py`, `google/adk/sessions/database_session_service.py`, `google/adk/sessions/vertex_ai_session_service.py`; retrieved 2026-11-22 JST)
 - Source: https://pypi.org/project/google-adk/1.32.0/ (`google/adk/a2a/utils/agent_to_a2a.py`; retrieved 2026-11-22 JST)
 - This is Google's ADK and CX Agent Studio; it is unrelated to Claude Code or the Claude Agent SDK.
+- Adapted from the official docs: gcloud file logging is off; 593.0.0 logs printed tokens.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). The subshell with `set +x` keeps the token out of `set -x` / `bash -x` traces. `set +a` turns off allexport (GNU bash 5.3 manual, `set -a`: "Each variable or function that is created or modified is given the export attribute and marked for export to the environment of subsequent commands."; zsh 5.9 `zshoptions`, `ALL_EXPORT (-a, ksh: -a)`: "All parameters subsequently defined are automatically exported."), and `unset TOKEN` (bash: "For each name, remove the corresponding variable or function.") drops a `TOKEN` inherited by the subshell together with its export attribute, so the token assigned next is not in curl's environment. `--fail-with-body` (curl 7.76.0 or later) is added so that an HTTP 4xx/5xx response exits non-zero. `-q` is placed first (`man curl` 8.7.1, `-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), because a `trace` / `trace-ascii` in `.curlrc` ("Enables a full trace dump of all incoming and outgoing data") would write the `Authorization` header to a file.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/deploy/api-access (`SESSION_ID` regular expression; retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/cx-agent-studio/tool/a2a-protocol (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
