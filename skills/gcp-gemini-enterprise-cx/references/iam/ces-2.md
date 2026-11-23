@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/ces
 
 ## Signature / Usage
 
-Predefined roles of `ces` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `ces.*` namespace). Roles can also include permissions of other services (for example `contactcenterinsights.analyses.create` in `roles/ces.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
+For each permission of `ces`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [ces-1.md](./ces-1.md). The permissions table covers only the permissions the official page lists for this service (the `ces.*` namespace). Roles can also include permissions of other services (for example `contactcenterinsights.analyses.create` in `roles/ces.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Example: inspect a role that contains these permissions
 

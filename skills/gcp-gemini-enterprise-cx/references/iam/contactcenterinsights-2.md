@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/contactcenterin
 
 ## Signature / Usage
 
-Predefined roles of `contactcenterinsights` (role ID, description, included permissions) and, for each permission of this service, the roles that contain it. The permissions table covers only the permissions the official page lists for this service (the `contactcenterinsights.*` namespace). Roles can also include permissions of other services (for example `bigquery.datasets.create` in `roles/contactcenterinsights.serviceAgent`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
+For each permission of `contactcenterinsights`, the roles that contain it (continued index). Role IDs, descriptions and included permissions are on [contactcenterinsights-1.md](./contactcenterinsights-1.md). The permissions table covers only the permissions the official page lists for this service (the `contactcenterinsights.*` namespace). Roles can also include permissions of other services (for example `bigquery.datasets.create` in `roles/contactcenterinsights.serviceAgent`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Example: inspect a role that contains these permissions
 
