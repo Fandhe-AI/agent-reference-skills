@@ -8,7 +8,7 @@ To deploy a model to a public endpoint with the gcloud CLI or the API, get the I
 
 ## Signature / Usage
 
-Display names may repeat (the `Endpoint` schema does not require them to be unique), so each listing below keeps `ENDPOINT_ID` only for one public endpoint with that exact name and no `deployedModels`, and the deploy commands stop without it. If names repeat or for a traffic split, identify the target by its full resource name (`name`), check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID`, and set `ENDPOINT_ID` yourself. After a failed `create`, these listings can still return an older public endpoint with the same name: if you just created the endpoint, use the ID from that result, and for a private endpoint use the checked steps on using-private-endpoints.md.
+Display names may repeat (the `Endpoint` schema does not require them to be unique), so each listing below keeps `ENDPOINT_ID` only for one public endpoint with that exact name and no `deployedModels`, and the deploy commands stop without it. If names repeat or for a traffic split, identify the target by its full resource name (`name`), check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID`, and set `ENDPOINT_ID` yourself. After a failed `create`, these listings can still return an older public endpoint with the same name: if you just created the endpoint, use the ID from that result, and for a private endpoint use the checked steps on using-private-endpoints.md. Not in the official docs: the check and deploy are separate calls and `DeployModelRequest` (Discovery: only `deployedModel`, `trafficSplit`) has no `etag`, so the check cannot rule out a concurrent deploy; use a new endpoint that only this flow deploys to, and coordinate shared-endpoint deployments outside these examples.
 
 ### Get the endpoint ID (gcloud)
 
@@ -113,7 +113,7 @@ Request URL (`POST`):
 POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel
 ```
 
-Before sending, read the current `trafficSplit` with `gcloud ai endpoints describe`, include every deployed model to keep, and make the values total 100: the request overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic."
+For the empty endpoint above, use `"trafficSplit": {"0": 100}` without the `DEPLOYED_MODEL_ID_*` keys. For a serving endpoint, read the current `trafficSplit` with `gcloud ai endpoints describe`, include every deployed model to keep, and make the values total 100: the request overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic."
 
 Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; `ACCELERATOR_COUNT` (an integer) is unquoted; the `*_COUNT` / traffic placeholders are replaced by numbers before sending. The model path uses `PROJECT_ID` and `LOCATION_ID`, as the request URL does (Notes).
 

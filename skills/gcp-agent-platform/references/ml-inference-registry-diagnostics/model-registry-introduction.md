@@ -17,7 +17,7 @@ Typical workflow stages in Model Registry:
 - Run batch inference, and start your model evaluation pipeline.
 - View your model details and performance metrics from the model details page.
 
-Deploying a registered model to an endpoint. This example assumes a new endpoint with no deployed model, because `--traffic-split=0=100` sends all of the endpoint's traffic to the model being deployed. For an endpoint that is already serving a model, use the traffic-split example in `deploy-model-api.md` instead:
+Deploying a registered model to an endpoint. This example assumes a new, empty endpoint that only this flow deploys to, because `--traffic-split=0=100` sends all of the endpoint's traffic to the model being deployed. For an endpoint that is already serving a model, use the traffic-split example in `deploy-model-api.md` instead:
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, and the display name is read from `deployed-model-name.txt` (save it there first) (Notes).
 
