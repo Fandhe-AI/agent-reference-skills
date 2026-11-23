@@ -1,7 +1,7 @@
 ---
 name: gcp-agent-platform
 description: >
-  Google Cloud (GCP) の Gemini Enterprise Agent Platform(旧 Vertex AI)。Agent Runtime(旧 Agent Engine、ADK・AdkApp・reasoningEngines)・Gemini Cloud Assist・Agent Gateway・Agent Identity・Agent Registry・Memory Bank・推論(function calling・grounding・context caching・embeddings・Live API)・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Gemini Developer API は google-gemini-api
+  Google Cloud (GCP) の Gemini Enterprise Agent Platform(旧 Vertex AI)。推論(function calling・grounding・context caching・embeddings・Live API)・Agent Runtime(旧 Agent Engine、ADK・AdkApp・reasoningEngines)・Gemini Cloud Assist・Agent Gateway・Agent Identity・Agent Registry・Memory Bank・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Gemini Developer API は google-gemini-api
 user-invocable: false
 ---
 
