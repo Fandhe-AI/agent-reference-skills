@@ -8,7 +8,7 @@ Preview. Use an authorized view to retrieve conversation data, perform analysis,
 
 ## Signature / Usage
 
-Placeholders: `PROJECT_ID`, `LOCATION` / `LOCATION_ID` (the location of your Customer Experience Insights data), `AUTHORIZED_VIEW_SET_ID` (a user-defined identifier, or the wildcard `-` when searching), `AUTHORIZED_VIEW_ID`, `CONVERSATION_ID`, `OPERATION_ID`.
+Placeholders: `PROJECT_ID`, `LOCATION_ID` (the location of your Customer Experience Insights data), `AUTHORIZED_VIEW_SET_ID` (a user-defined identifier, or the wildcard `-` when searching), `AUTHORIZED_VIEW_ID`, `CONVERSATION_ID`, `OPERATION_ID`.
 
 ### Search your authorized views
 
@@ -83,7 +83,7 @@ printf '%s\n' "$O" ) && printf '%s\n' "$PAGE" && NEXT_PAGE_TOKEN=$(printf '%s' "
 
 ### Get an authorized operation
 
-Requires `contactcenterinsights.authorizedOperations.get`. Not in the official docs: exit 0 means the read succeeded, not the operation. The operation has finished only when the reply has `done: true`, and then "either `error` or `response` is available" (Discovery, `Operation.done`). While `done` is missing or `false`, read it again later, with your own limit on how long to wait. To read the result, add `%2Cresponse` to `fields` and `response` to the `jq` object. To investigate, request `error.message` or `error.details` explicitly (`error%28code%2Cmessage%29`, `jq` `{code, message}`).
+Requires `contactcenterinsights.authorizedOperations.get`. Not in the official docs: exit 0 means the read succeeded, not the operation. The operation has finished only when the reply has `done: true`, and then "either `error` or `response` is available" (Discovery, `Operation.done`). While `done` is missing or `false`, read it again later, with your own limit on how long to wait. To read the result, add `%2Cresponse` to `fields` and `response` to the `jq` object. To investigate, add `message` or `details` to both `fields` (`error%28code%2Cmessage%29`) and the `jq` `{code}` (`{code, message}`).
 
 Adapted (not in the official docs): the URL uses the authorized view's operations path (`projects.locations.authorizedViewSets.authorizedViews.operations.get` in the `contactcenterinsights.v1` Discovery document) instead of the source's project-level `.../locations/LOCATION_ID/operations/OPERATION_ID`, to match the list example below. Also, the access token is handled as in the conversation get example (see Notes). The example prints only a `jq` projection (see Notes), on curl exit 0 and a 2xx (curl exits 0 on a 3xx). On failure it prints only curl's error, the status codes or a fixed message, never the body. `fields` requests only `name`, `done` and `error.code`. `-q` skips `.curlrc` (see Notes).
 

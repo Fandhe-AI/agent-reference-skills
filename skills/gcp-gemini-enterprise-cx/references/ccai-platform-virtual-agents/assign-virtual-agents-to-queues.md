@@ -17,7 +17,7 @@ How to create virtual agents for the IVR, web, mobile, and SMS channels in the C
 5. To upload a custom avatar, click **Update**, select an image, click **Open**, crop it, and click **CROP**.
 6. In the **Choose Virtual Agent platform** list, select a platform.
 7. In the **Choose workflow** list, select a workflow. A workflow represents an authenticated Dialogflow agent.
-   Not in the official docs: for a CX Agent Studio platform (step 6), select the workflow of the agent linked to that platform.
+   Not in the official docs: this step covers Dialogflow; for a CX Agent Studio platform (step 6), check the options the portal shows.
 8. For **Channel**, select **Chat** or **Voice**. The **Menu** checkboxes available for the selected channel are automatically selected.
 9. For **Menu**, change your selections if needed.
 10. For **Language**, select one or more languages.
@@ -51,7 +51,7 @@ How to create virtual agents for the IVR, web, mobile, and SMS channels in the C
 8. Mobile voice only: select **Display Skip to human agent button**.
 9. To add data parameters, turn on **Pass Data Parameters** and add parameters as for chat.
 10. Click **Save**.
-11. Click **Back to Settings**, and select the **Virtual Agent** checkbox. The source says "This lets incoming SMS sessions to be routed to the virtual agent.". Not in the official docs: in this voice-queue procedure, read it as sessions of the IVR or mobile voice queue you selected, not SMS (see Notes).
+11. Click **Back to Settings**, and select the **Virtual Agent** checkbox. The source says "This lets incoming SMS sessions to be routed to the virtual agent.". Source inconsistency: this SMS wording sits in the voice queue section (see Notes). Not in the official docs: confirm the channel and effect in the portal before applying it.
 
 ### Assign voice virtual agent transfers to top-level queues
 
@@ -78,7 +78,7 @@ A CCAI Platform custom payload (Dialogflow CX) that escalates the session to the
 - Hours of Operation setting details: https://docs.cloud.google.com/contact-center/ccai-platform/docs/hours-of-operation#hours-of-operation-settings.
 - If you have multiple virtual agents, Google recommends giving them the same virtual agent alias, so that when a session is transferred between virtual agents they appear to the end-user to have the same name.
 - Only virtual agents that you turn on appear in the queue assignment list.
-- Source inconsistency: step 11 of the voice-queue procedure says "This lets incoming SMS sessions to be routed to the virtual agent.", nearly the same sentence as the last step of the chat-queue procedure ("This lets incoming SMS sessions be routed to the virtual agent."). The voice procedure assigns a voice virtual agent to an IVR or mobile voice queue, and in the chat procedure SMS uses the **Virtual Agent Chat** row and checkbox. The page keeps the source's sentence as a quote; that the voice checkbox applies to sessions of the selected voice queue is not stated in the official docs.
+- Source inconsistency: step 11 of the voice-queue procedure says "This lets incoming SMS sessions to be routed to the virtual agent.", nearly the same sentence as the last step of the chat-queue procedure ("This lets incoming SMS sessions be routed to the virtual agent."). The voice procedure assigns a voice virtual agent to an IVR or mobile voice queue, and in the chat procedure SMS uses the **Virtual Agent Chat** row and checkbox. The page keeps the source's sentence as a quote; the official docs do not state this checkbox's effect for voice sessions.
 - Snippet taken from https://docs.cloud.google.com/contact-center/ccai-platform/docs/va-custom-payload (Escalation to the targeted queue).
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/assign-virtual-agents-to-queues (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/contact-center/ccai-platform/docs/create-virtual-agents (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
