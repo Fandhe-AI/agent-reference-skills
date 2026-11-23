@@ -14,7 +14,7 @@ Conversations carry identifiers and metrics: Agent ID, Agent total score, AHT (A
 
 ### Scorecards
 
-A scorecard consists of: a question; an optional tag; instructions for interpreting the question and each answer choice; tracing (system events and metadata); an answer type (text, numbers, or yes/no); answer choices; and a score for each answer choice. The maximum score for a single question is the highest score among its answer choices. You can create multiple scorecards in a single Google Cloud project; with different questions you see multiple quality scores for the same conversations.
+A scorecard can hold multiple questions (the example below has 10). Each question has: an optional tag; instructions for interpreting it and each answer choice; tracing (system events and metadata); an answer type (text, numbers, or yes/no); answer choices; and a score for each answer choice. The maximum score for a single question is the highest score among its answer choices. You can create multiple scorecards in a single Google Cloud project; with different questions you see multiple quality scores for the same conversations.
 
 - Predefined questions: questions and answer choices that you can't edit; CX Insights defines the instructions and choices, and each has an ID indicating its version. They identify agent quality, conversation outcome, customer satisfaction and guardrails.
 - Custom tags: each project includes default BUSINESS, COMPLIANCE, and CUSTOMER tags. Custom tags are limited to 10 per Google Cloud project; for more than 10, contact your CX Insights point of contact. Tags are independent of questions and scorecards, can be created from the tag management page or the question creation dialog, and can be added to or removed from existing questions when editing a scorecard.
@@ -38,6 +38,7 @@ convo_id,scorecard_test_id,question_id_q6,"YES",score: 1.0
 
 ## Notes
 
+- The source lists these under "Each scorecard consists of the following information:"; the page applies them per question.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-basics (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/insights/qai-best-practices (the source page has no code).
 - Customer Experience Insights was formerly named Contact Center AI Insights; the API stays `contactcenterinsights`.
