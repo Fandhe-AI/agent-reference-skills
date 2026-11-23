@@ -148,11 +148,11 @@ Adapted (not in the official docs): the table is named in full as `DESTINATION_P
 bq --format=prettyjson show DESTINATION_PROJECT_ID:DATASET.TABLE_V19
 ```
 
-Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` `` (or `TABLE_V3`, as above) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, and `--project_id=JOB_PROJECT` is added. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
+Adapted (not in the official docs): the query names the table as `` `DESTINATION_PROJECT_ID.DATASET.TABLE_V19` `` (or `TABLE_V3`, as above) in single quotes, so the shell does not treat the backticks as command substitution, instead of the source's `"SELECT conversationName FROM DATASET.TABLE"`, `--project_id=JOB_PROJECT` is added, and `DISTINCT` lists a conversation once when `WRITE_APPEND` has exported it more than once. `JOB_PROJECT` (in `--project_id=JOB_PROJECT`, the bq global flag "Default project to use for requests.") is the project that runs and is billed for the query job.
 
 ```bash
 bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
-   'SELECT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE_V19`'
+   'SELECT DISTINCT conversationName FROM `DESTINATION_PROJECT_ID.DATASET.TABLE_V19`'
 ```
 
 ## Notes
@@ -170,7 +170,7 @@ bq --project_id=JOB_PROJECT query --use_legacy_sql=false \
 - Source inconsistency: the source's prose gives the KMS key name as `projects/<project>/locations/<location>/keyRings/<key_ring>/cryptoKeys/<key_name>`, while the `contactcenterinsights.v1` Discovery document and the `google-cloud-contact-center-insights` 1.29.0 docstring give `kmsKey` as `projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version}`. The page uses the Discovery form; the official docs do not say whether the API also accepts the form without a version.
 - Snippet taken from https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (`bq show --encryption_service_account --project_id=PROJECT_ID`, "Trigger creation of your service account"; the service account ID form `bq-PROJECT_NUMBER@bigquery-encryption.iam.gserviceaccount.com`); the CX Insights export page does not mention the BigQuery service account.
 - Source: https://docs.cloud.google.com/bigquery/docs/customer-managed-encryption (retrieved 2026-11-22; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source checks the table with `gcloud config set project PROJECT` and `bq show DATASET.TABLE` and queries `"SELECT conversationName FROM DATASET.TABLE"`; the page names the table in full (`DESTINATION_PROJECT_ID:DATASET.TABLE_V19`, and in backticks inside single quotes in the query), adds `--project_id=JOB_PROJECT`, and the REST body adds `"exportSchemaVersion": "EXPORT_V19"`, which the source's body does not set.
+- Adapted from the official docs: the source checks the table with `gcloud config set project PROJECT` and `bq show DATASET.TABLE` and queries `"SELECT conversationName FROM DATASET.TABLE"`; the page names the table in full (`DESTINATION_PROJECT_ID:DATASET.TABLE_V19`, and in backticks inside single quotes in the query), adds `--project_id=JOB_PROJECT` and `DISTINCT` to the query, and the REST body adds `"exportSchemaVersion": "EXPORT_V19"`, which the source's body does not set.
 - Adapted from the official docs: the global flags `--location`, `--format` and `--project_id` go right after `bq`, before the command (bq reference, How to run commands); the source pages put them after it.
 - Source: https://docs.cloud.google.com/bigquery/docs/reference/bq-cli-reference (fetched 2026-11-19; checked against bq in gcloud 593.0.0)
 - Adapted from the official docs: the source's Python sample hard-codes `request.filter = 'agent_id="007"'`; the page takes the filter as the argument `filter_` and rejects an empty or whitespace-only value before calling `export_insights_data`. What an empty `filter` exports is not stated in the Discovery document or the export page.
