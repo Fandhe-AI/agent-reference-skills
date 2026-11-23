@@ -27,7 +27,7 @@ await session.send_realtime_input(
 
 The client must maintain a playback buffer. The server streams audio in chunks within `server_content` messages; the client decodes, buffers and plays the data.
 
-Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes (`errors.APIError`), and `dtype='<i2'` reads the little-endian output (Notes).
+Adapted (not in the official docs): `session.receive()` ends after each complete turn, so the loop calls it again until the connection closes, any other `errors.APIError` is re-raised (the check relies on google-genai 3.6.1 internals), and `dtype='<i2'` reads the little-endian output (Notes).
 
 ```python
 import asyncio
@@ -35,6 +35,7 @@ import asyncio
 # and audio_queue is an asyncio.Queue for buffering audio for playback.
 import numpy as np
 from google.genai import errors
+from websockets.exceptions import ConnectionClosed
 
 try:
     while True:
@@ -58,8 +59,10 @@ try:
                         if part.inline_data:
                             # Add PCM data to playback queue
                             await audio_queue.put(np.frombuffer(part.inline_data.data, dtype='<i2'))
-except errors.APIError as e:
-    print(f"Connection closed: {e.code}")
+except (ConnectionClosed, errors.APIError) as e:
+    if isinstance(e, errors.APIError) and not isinstance(e.__context__, ConnectionClosed):
+        raise
+    print(f"Connection closed: {e}")
 ```
 
 ### Send streaming video
@@ -136,7 +139,7 @@ config = {
 - Audio formats (from the source): "**Input audio**: Raw 16-bit PCM audio at 16 kHz, little-endian"; "**Output audio**: Raw 16-bit PCM audio at 24 kHz, little-endian".
 - Video: "Gemini Live API expects a sequence of discrete image frames and supports video frames input at 1 FPS. For best results, use 768x768 resolution at 1 FPS."
 - Adapted from the official docs: `dtype='int16'` uses the host's byte order; the source's output is "Raw 16-bit PCM audio at 24 kHz, little-endian", so the example uses `dtype='<i2'`.
-- Adapted from the official docs: the source's playback snippet is one `async for msg in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn, so later audio and interruptions would not be read; the example repeats it in `while True` as on start-manage-session.md.
+- Adapted from the official docs: the source's playback snippet is one `async for msg in session.receive():`, which in google-genai 3.6.1 stops at the first complete turn, so later audio and interruptions would not be read; the example repeats it in `while True` as on start-manage-session.md. A close ends the loop. `_receive` raises `errors.APIError` for a close and for a server error frame that carries a `code`, so any other `errors.APIError` is re-raised; only the close has the `ConnectionClosed` as its `__context__`. With a websocket whose `recv` has no `decode` argument, a close is raised as `ConnectionClosed` itself, so the example catches that too. This relies on the google-genai 3.6.1 implementation and is not a documented API.
 - The capture loop in `send_video_stream` ends only when a frame read fails (as written in the source).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/send-audio-video-streams (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source sets `"media_resolution": "low"`; google-genai 3.6.1 names the `MediaResolution` members `MEDIA_RESOLUTION_LOW` / `MEDIA_RESOLUTION_MEDIUM` / `MEDIA_RESOLUTION_HIGH`, and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid MediaResolution", so the example uses `MEDIA_RESOLUTION_LOW`; the table quotes the source's short values and adds the SDK member names.

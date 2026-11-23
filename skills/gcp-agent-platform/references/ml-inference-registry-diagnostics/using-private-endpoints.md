@@ -31,7 +31,7 @@ gcloud services enable dns.googleapis.com --project=PROJECT_ID
 
 ### Create a private endpoint
 
-Before creating one: private endpoints don't support SSL/TLS, you can use only one network for all private endpoints in a Google Cloud project, and the Private Service Access endpoint does not support tuned foundation models (Notes). Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
+Before creating one: private endpoints don't support SSL/TLS, you can use only one network for all private endpoints in a Google Cloud project, and the Private Service Access endpoint does not support tuned foundation models (Notes). For a tuned Gemini model, check the `Source inconsistency` line in Notes first: the Private Service Connect page says those models "can only be deployed to shared public endpoints, not Private Service Connect endpoints." Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
 
@@ -133,6 +133,7 @@ gcloud beta ai endpoints create \
 - Create the model first with `gcloud ai models upload` or deploy an existing model.
 - Snippets use `gcloud beta ai endpoints create` as the source writes it (the flag `--network` also exists on the GA command in gcloud 593.0.0).
 - Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Source inconsistency: this page says "The Private Service Access endpoint does not support tuned foundation models. For a tuned foundation model, deploy it using a Private Service Connect endpoint.", while the Private Service Connect page says "Tuned Gemini models can only be deployed to shared public endpoints, not Private Service Connect endpoints." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/private-service-connect, retrieved 2026-11-23) and the endpoint comparison on choose-endpoint-type.md has `Tuned Gemini model deployment` as `No` for Private Service Connect. The docs do not state whether "tuned foundation models" includes tuned Gemini models or how these statements relate. Both are kept as written.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
