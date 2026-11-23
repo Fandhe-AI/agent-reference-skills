@@ -1018,7 +1018,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. Methods are listed by 
 
 ### Example request
 
-Generated from the Discovery entry of `contactcenterinsights.projects.locations.analysisRules.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, copy the whole subshell of the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, keeping `set +x`, `set +a`, `unset TOKEN`, the token command and `curl -q --fail-with-body`, and change only the HTTP method, the URL and the request body (remove `-d` and `Content-Type` for a method without a body). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `contactcenterinsights.projects.locations.analysisRules.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, copy the whole subshell of the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, keeping `set +x`, `set +a`, `unset TOKEN`, the token command and `curl -q --fail-with-body`, and change only the HTTP method, the URL and the request body (remove `-d` and `Content-Type` for a method without a body). With the global host shown here, `LOCATION` is `us-central1`; for a regional instance, change both the host and `LOCATION` as listed on `regionalization.md` in the insights-quality-export-access category. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 GET /v1/projects/PROJECT/locations/LOCATION/analysisRules/ANALYSIS_RULE HTTP/1.1
@@ -1032,7 +1032,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the analysis rule. Required. The location to create a analysis rule for. Format: `projects//locations/` or `projects//locations/` |
+| `parent` | path | string | yes | Required. The parent resource of the analysis rule. Required. The location to create a analysis rule for. Format: `projects/{project}/locations/{location}` (placeholders restored from the `flatPath`; see Notes). |
 
 ### `contactcenterinsights.projects.locations.analysisRules.delete` parameters
 
@@ -1065,7 +1065,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the assessment rule. Required. The location to create a assessment rule for. Format: `projects//locations/` or `projects//locations/` |
+| `parent` | path | string | yes | Required. The parent resource of the assessment rule. Required. The location to create a assessment rule for. Format: `projects/{project}/locations/{location}` (placeholders restored from the `flatPath`; see Notes). |
 | `assessmentRuleId` | query | string | no | Optional. A unique ID for the new AssessmentRule. This ID will become the final component of the AssessmentRule's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. |
 
 ### `contactcenterinsights.projects.locations.assessmentRules.delete` parameters
@@ -1159,7 +1159,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Identifier. The resource name of the note. Format: projects/{project}/locations/{location}/conversations/{conversation}/assessments/{assessment}/notes/{note} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/conversations/{conversationsId}/assessments/{assessmentsId}/notes/{notesId}`. |
+| `name` | path | string | yes | Identifier. The resource name of the note. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/conversations/{conversationsId}/assessments/{assessmentsId}/notes/{notesId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. If the update_mask is empty, all updateable fields will be updated. Acceptable fields include: \* `content` |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.conversations.assessments.publish` parameters
@@ -1214,7 +1214,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/conversations/{conversationsId}/feedbackLabels/{feedbackLabelsId}`. |
+| `name` | path | string | yes | Immutable. Resource name of the FeedbackLabel. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}/conversations/{conversationsId}/feedbackLabels/{feedbackLabelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.conversations.generateSignedAudio` parameters
@@ -1258,7 +1258,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `location` | path | string | yes | Required. The location of the data. "projects/{project}/locations/{location}" Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. |
+| `location` | path | string | yes | Required. The location of the data. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.get` parameters
 
@@ -1316,13 +1316,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `location` | path | string | yes | Required. The location of the data. "projects/{project}/locations/{location}" Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. |
+| `location` | path | string | yes | Required. The location of the data. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.queryPerformanceOverview` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the conversations to derive performance stats from. "projects/{project}/locations/{location}" Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. |
+| `parent` | path | string | yes | Required. The parent resource of the conversations to derive performance stats from. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}/authorizedViews/{authorizedViewsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.search` parameters
 
@@ -1724,7 +1724,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource to delete conversations from. Format: projects/{project}/locations/{location} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
+| `parent` | path | string | yes | Required. The parent resource to delete conversations from. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.datasets.conversations.calculateStats` parameters
 
@@ -1771,7 +1771,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Resource name of the FeedbackLabel. Format: projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}/conversations/{conversationsId}/feedbackLabels/{feedbackLabelsId}`. |
+| `name` | path | string | yes | Immutable. Resource name of the FeedbackLabel. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}/conversations/{conversationsId}/feedbackLabels/{feedbackLabelsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. |
 
 ### `contactcenterinsights.projects.locations.datasets.conversations.generateSignedAudio` parameters
@@ -1864,7 +1864,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. The resource name of the encryption key specification resource. Format: projects/{project}/locations/{location}/encryptionSpec Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/encryptionSpec`. |
+| `name` | path | string | yes | Immutable. The resource name of the encryption key specification resource./encryptionSpec. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/encryptionSpec`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.generativeInsights` parameters
 
@@ -1876,7 +1876,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Required. The name of the correlation config resource to get. Format: projects/{project}/locations/{location}/correlationConfig Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/correlationConfig`. |
+| `name` | path | string | yes | Required. The name of the correlation config resource to get./correlationConfig. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/correlationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 
 ### `contactcenterinsights.projects.locations.getEncryptionSpec` parameters
 
@@ -1900,6 +1900,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `parent` in `contactcenterinsights.projects.locations.datasets.conversations.bulkDelete` gives the resource name format `projects/{project}/locations/{location}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/datasets/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `contactcenterinsights.projects.locations.datasets.conversations.feedbackLabels.patch` gives the resource name format `projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/datasets/[^/]+/conversations/[^/]+/feedbackLabels/[^/]+$`; a value must match the pattern to reach the route.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `contactcenterinsights.projects.locations.analysisRules.create.parent`, `contactcenterinsights.projects.locations.assessmentRules.create.parent`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose `Format:` names the resource of another route of the API (for example a name without the `collections/` segment, or one under `engines/` where the method takes a route under `dataStores/`); the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Corrected from the Discovery document: the `parent` description of the `create` methods marked "placeholders restored from the `flatPath`" reads "Format: `projects//locations/` or `projects//locations/`", with the placeholders dropped; the table shows the form of each method's `flatPath`.
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

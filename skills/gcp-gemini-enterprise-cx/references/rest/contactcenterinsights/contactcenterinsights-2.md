@@ -466,7 +466,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. Methods are listed by 
 
 ### Example request
 
-Generated from the Discovery entry of `contactcenterinsights.projects.locations.issueModels.calculateIssueModelStats` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, copy the whole subshell of the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, keeping `set +x`, `set +a`, `unset TOKEN`, the token command and `curl -q --fail-with-body`, and change only the HTTP method, the URL and the request body (remove `-d` and `Content-Type` for a method without a body). `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `contactcenterinsights.projects.locations.issueModels.calculateIssueModelStats` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. This block shows the HTTP form only. To run it, copy the whole subshell of the curl example on `api-access.md` in the cx-agent-studio-deploy-evaluate-access category, keeping `set +x`, `set +a`, `unset TOKEN`, the token command and `curl -q --fail-with-body`, and change only the HTTP method, the URL and the request body (remove `-d` and `Content-Type` for a method without a body). With the global host shown here, `LOCATION` is `us-central1`; for a regional instance, change both the host and `LOCATION` as listed on `regionalization.md` in the insights-quality-export-access category. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
 GET /v1/projects/PROJECT/locations/LOCATION/issueModels/ISSUE_MODEL:calculateIssueModelStats HTTP/1.1
@@ -609,7 +609,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the phrase matcher. Required. The location to create a phrase matcher for. Format: `projects//locations/` or `projects//locations/` |
+| `parent` | path | string | yes | Required. The parent resource of the phrase matcher. Required. The location to create a phrase matcher for. Format: `projects/{project}/locations/{location}` (placeholders restored from the `flatPath`; see Notes). |
 
 ### `contactcenterinsights.projects.locations.phraseMatchers.delete` parameters
 
@@ -812,21 +812,21 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. Identifier. The resource name of the correlation config. Format: projects/{project}/locations/{location}/correlationConfig Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/correlationConfig`. |
+| `name` | path | string | yes | Immutable. Identifier. The resource name of the correlation config./correlationConfig. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/correlationConfig`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | no | Optional. The list of fields to be updated. |
 
 ### `contactcenterinsights.projects.locations.updateSettings` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `name` | path | string | yes | Immutable. The resource name of the settings resource. Format: projects/{project}/locations/{location}/settings Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/settings`. |
+| `name` | path | string | yes | Immutable. The resource name of the settings resource./settings. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/settings`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
 | `updateMask` | query | string (google-fieldmask) | yes | Required. The list of fields to be updated. |
 
 ### `contactcenterinsights.projects.locations.views.create` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of the view. Required. The location to create a view for. Format: `projects//locations/` or `projects//locations/` |
+| `parent` | path | string | yes | Required. The parent resource of the view. Required. The location to create a view for. Format: `projects/{project}/locations/{location}` (placeholders restored from the `flatPath`; see Notes). |
 
 ### `contactcenterinsights.projects.locations.views.delete` parameters
 
@@ -861,6 +861,8 @@ Authorization: Bearer ACCESS_TOKEN
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
 - Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `contactcenterinsights.projects.locations.phraseMatchers.create.parent`, `contactcenterinsights.projects.locations.views.create.parent`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose `Format:` names the resource of another route of the API (for example a name without the `collections/` segment, or one under `engines/` where the method takes a route under `dataStores/`); the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Corrected from the Discovery document: the `parent` description of the `create` methods marked "placeholders restored from the `flatPath`" reads "Format: `projects//locations/` or `projects//locations/`", with the placeholders dropped; the table shows the form of each method's `flatPath`.
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
