@@ -27,16 +27,26 @@ ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
 
 ### Get the endpoint ID (REST)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The filter is quoted and URL-encoded with `--get --data-urlencode` (Notes). It keeps `ENDPOINT_ID` only for exactly one exact `displayName` on a complete result (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It sends no server-side filter: it reads every page (at most 100), and `ENDPOINT_ID` is kept only for exactly one exact `displayName`; a failed page, a repeated `nextPageToken` or the limit stops with no ID (Notes).
 
 ```bash
-ENDPOINT_ID=$( set +x; set +a; set -o pipefail; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q -sS --fail-with-body --get \
+ENDPOINT_ID=$( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
+FOUND=; PAGE_TOKEN=; SEEN=' '; PAGES=0
+while :; do
+  PAGES=$((PAGES + 1)); [ "$PAGES" -le 100 ] || exit 1
+  BODY=$(curl -q -sS --fail-with-body --get \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     --data-urlencode 'filter=display_name="ENDPOINT_NAME"' \
-     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints" |
-  jq -er --arg n 'ENDPOINT_NAME' 'select((.nextPageToken // "") == "") | [.endpoints[]? | select(.displayName == $n)] |
-    if length == 1 then .[0].name | split("/")[-1] else empty end' ) &&
+     ${PAGE_TOKEN:+--data-urlencode} ${PAGE_TOKEN:+"pageToken=$PAGE_TOKEN"} \
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints") || exit 1
+  HIT=$(printf '%s' "$BODY" | jq -er --arg n 'ENDPOINT_NAME' 'objects | [.endpoints[]? | select(.displayName == $n) | .name | split("/")[-1]] |
+    if length > 1 then error("duplicate display name") else .[0] // "" end') || exit 1
+  if [ -n "$HIT" ]; then [ -z "$FOUND" ] || exit 1; FOUND=$HIT; fi
+  PAGE_TOKEN=$(printf '%s' "$BODY" | jq -er '.nextPageToken // ""') || exit 1
+  [ -n "$PAGE_TOKEN" ] || break
+  case "$SEEN" in (*" $PAGE_TOKEN "*) exit 1 ;; esac
+  SEEN="$SEEN$PAGE_TOKEN "
+done
+printf '%s\n' "$FOUND" ) &&
 [ -n "$ENDPOINT_ID" ] ||
 { echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
 ```
@@ -239,7 +249,7 @@ def deploy_model_with_dedicated_resources_sample(
   - `OLD_DEPLOYED_MODEL_ID`: ID of the existing `DeployedModel` (gcloud traffic split example)
 - The deploy request is a long-running operation; use the operation name to view status or cancel it (see "Working with long-running operations" in the Agent Platform docs). The Python sample awaits it with `model.wait()`.
 - Deploying creates billed compute resources; try it in a disposable project first and undeploy when finished.
-- Adapted from the official docs: display names are not unique, so instead of reading an ID from the source's `--filter=display_name=ENDPOINT_NAME` list, the examples compare `displayName` with `jq --arg`; the REST form also stops if `nextPageToken` remains. Needs `jq`. Write an apostrophe in the name as `'\''`.
+- Adapted from the official docs: display names are not unique, so instead of reading an ID from the source's `--filter=display_name=ENDPOINT_NAME` list, the examples compare `displayName` with `jq --arg`; the REST form reads all pages, with a limit of 100 that is not from the docs. Needs `jq`. Write an apostrophe in the name as `'\''`.
 - The source also shows PowerShell, `cmd.exe`, Java and the Python endpoint-list snippet. The Python `Endpoint.list(filter='display_name=ENDPOINT_NAME', )` sample was left out because it assigns the returned list to `endpoint` and then reads `endpoint.name`.
 - The Python deploy sample is indented (not fenced) in the source; it is shown dedented.
 - Corrected from the official docs: the gcloud traffic-split sample writes `--display-name=DEPLOYED_MODEL_NAME` followed by a backslash and a space, so the backslash escapes the space instead of continuing the line and bash ends the command there; the space was removed.
@@ -252,7 +262,7 @@ def deploy_model_with_dedicated_resources_sample(
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`, and quote the `--display-name` value, so a name with a space stays one argument. In the Python sample, with `sync=False` the deploy call returns immediately and `model.wait()` blocks until it finishes, so call `wait()` later if you need control back first.
-- Adapted from the official docs: the source puts `?filter=display_name=ENDPOINT_NAME` in the URL, so a name with a space or `&` breaks the query; the example sends `display_name="ENDPOINT_NAME"` with `curl --get --data-urlencode`.
+- Adapted from the official docs: the source puts `?filter=display_name=ENDPOINT_NAME` in the URL, so a name with a space or `&` breaks the query, and URL encoding would not escape a `"` inside the filter expression. The example sends no `filter` and compares the name only in `jq`.
 
 ## Related
 

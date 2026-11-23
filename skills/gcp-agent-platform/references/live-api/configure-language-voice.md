@@ -42,7 +42,7 @@ Custom voices are only available to select customers. To request access, reach o
 
 Configure the custom voice in the initial `setup` payload sent over the WebSocket connection. Replace `/path/to/your/audio_sample.wav` with a 16-bit mono PCM WAV file of 10 to 20 seconds; the code rejects other sample widths, channel counts and durations, and builds `voice_sample_audio` and `mime_type` from the file.
 
-Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name, and a sample that is not mono or is outside 10 to 20 seconds is rejected before its frames are read (Notes).
+Adapted (not in the official docs): the twin shows `"VOICE_MIME_TYPEaudio/pcm;rate=24000"` as the `mime_type` value, which contradicts the "Replace VOICE_MIME_TYPE" instruction. The example reads the PCM frames of the WAV file with `wave`, sends them base64-encoded as `voice_sample_audio`, and sets `mime_type` from the file's sample rate; `model` is the full model name, and a sample that is not mono or is outside 10 to 20 seconds is rejected before its frames are read; a file shorter than its header says is rejected before encoding (Notes).
 
 ```python
 import base64
@@ -57,7 +57,10 @@ with wave.open("/path/to/your/audio_sample.wav", "rb") as w:
     sample_rate = w.getframerate()
     if not 10 <= w.getnframes() / sample_rate <= 20:
         raise ValueError("the sample must be 10 to 20 seconds long")
-    pcm_b64 = base64.b64encode(w.readframes(w.getnframes())).decode("utf-8")
+    frames = w.readframes(w.getnframes())
+    if len(frames) != w.getnframes() * w.getsampwidth() * w.getnchannels():
+        raise ValueError("the WAV file is truncated")
+    pcm_b64 = base64.b64encode(frames).decode("utf-8")
 
 # Setup generation config with custom voice
 GENERATION_CONFIG = {
@@ -145,7 +148,7 @@ config = {
 ## Notes
 
 - Voices supported (`voice_name`, 30 options): The source table has no header row; the header is added for Markdown, and the voice list stays in the three cells of the source.
-- Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds." The example checks the duration (frames / sample rate) before reading the frames (not in the official docs).
+- Voice sample requirements (from the source): "**Audio format**: PCM audio `s16le` with variable sample rate, for example `audio/pcm;rate=24000`"; "**Duration**: 10 to 20 seconds." The example checks the duration (frames / sample rate) before reading the frames (not in the official docs). That count comes from the WAV header, so it also compares the bytes read with frames x sample width x channels.
 - Custom voices (`replicated_voice_config` in `voice_config`) are configured per session, with nothing to upload or train in advance.
 - Recording tips: speak naturally (no "radio voice"), limit background noise, smile slightly. Recommended scripts: a phonetic standard script (best overall quality) and a storyteller script (emotion and dynamic range); see the source page for the texts. A custom voice can be paired with a prebuilt or custom avatar (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-live-avatars).
 - Adapted from the official docs: `audio/pcm;rate=...` carries no channel count, so a stereo WAV (interleaved left and right samples) is rejected with `getnchannels() != 1`.
