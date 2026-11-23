@@ -81,6 +81,8 @@ ws.addEventListener("message", (evt) => {
 });
 ```
 
+Measured on google-genai 3.6.1: with `interaction_status` set, receive until `IDLE`; with none, until `turn_complete` (Notes).
+
 ### Incremental content updates
 
 Use incremental updates to send text input, establish session context, or restore session context. For short contexts send turn-by-turn interactions; for longer contexts provide a single summary message to free up the context window.
@@ -351,6 +353,7 @@ From the source: "To specify a voice, set the `voiceName` within the `speechConf
 - Source inconsistency: the `turns[]` row says "For single-turn queries, this is a single instance.", but the field is repeated: the `clientContent` JSON example on this page sends an array, and google-genai 3.6.1 types it as `list[Content]` and serializes one `Content` as a one-element array. The row is kept as written.
 - Source inconsistency (not settled): the Agent Platform list puts `usageMetadata` among the "*exactly one*" fields, but the Gemini Developer API proto (`google/ai/generativelanguage/v1beta/generative_service.proto`, googleapis commit `56eddd2`) declares `usage_metadata` outside the `message_type` oneof of `BidiGenerateContentServerMessage`. The list is copied as written.
 - Source inconsistency: the official server-message block has no commas from `toolCallCancellation` onward. The lines shown are kept as written: read the block as a schema sketch of field names and types, not as parseable JSON or as one message carrying every field.
+- Source inconsistency: `turn_complete` says the model "is done generating", but `IN_PROGRESS` with it says "More model output may follow."
 
 ## Related
 

@@ -102,7 +102,7 @@ if __name__ == "__main__":
 
 Include `google_search` in the `tools` list. "Unlike function calling, the server-side integration handles the retrieval of information automatically."
 
-Adapted (not in the official docs): the receive loop body was `pass`, so a successful run showed nothing; it now counts the audio bytes and prints the total when the turn ends (Notes).
+Adapted (not in the official docs): the receive loop body was `pass`, so a successful run showed nothing; it now counts the audio bytes and prints the total when `receive()` ends (Notes).
 
 ```python
 import asyncio
@@ -324,7 +324,7 @@ Gemini Live API: "I'd be happy to help! Here's a recipe for a pizza."
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-gemini-capabilities (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the affective dialog and proactive audio snippets use `LiveConnectConfig` (and `ProactivityConfig`) without importing them, so each now imports them from `google.genai.types`.
 - Adapted from the official docs: the ADK example ended only on a `turn_complete` after a non-empty output transcription (`has_model_output`), so a final turn without one never reached `live_request_queue.close()`. The example ends on the `turn_complete` after the tool response (or the first one if no tool was called), except with `interaction_status` `IN_PROGRESS` (google-adk 2.15.0 `Event`: "more turns will follow"), stops after 120 seconds, and closes the queue in `finally`. The source printed `call.args` and `resp.response`, which can put user input or tool data in logs; only the names are printed, and the transcript as its length. The proactive audio sample used `ProactivityConfig` without importing it.
-- Adapted from the official docs: the Google Search sample's receive loop was `pass`; it now adds `len(message.data)` (google-genai 3.6.1 `LiveServerMessage.data`) and prints the total after `receive()` ends at the end of the turn.
+- Adapted from the official docs: the Google Search sample's receive loop was `pass`; it now adds `len(message.data)` (google-genai 3.6.1 `LiveServerMessage.data`) and prints the total after `receive()` ends.
 - Adapted from the official docs: the function-calling sample called `get_current_weather(**function_call.args)` for any tool name and arguments, so a bad call raised `TypeError` before a tool response was sent. It now checks the name and that `args` is exactly a non-empty string `location`, and otherwise returns an `error` in `response` with the call's `id` (the google-genai 3.6.1 `FunctionResponse.response` field describes an "error" key for error details). Only the function name is printed, because `function_call` includes the arguments.
 - Adapted from the official docs: the function-calling loop handled only `message.tool_call`, so the model's spoken answer after the tool response was dropped; it now appends `message.data` (google-genai 3.6.1 `LiveServerMessage.data`: "Returns the concatenation of all inline data parts in the response.") until `receive()` ends at the turn's end.
 
