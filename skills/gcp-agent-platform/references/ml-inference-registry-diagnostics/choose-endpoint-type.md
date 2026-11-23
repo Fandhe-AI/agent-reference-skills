@@ -10,11 +10,11 @@ Deploying a model for online inference needs an endpoint. Types: dedicated publi
 
 Tuned Gemini models can only be deployed to shared public endpoints, and private services access endpoints have no encryption in transit (see the table below). Creating a private endpoint (private services access) by adding `--network`:
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 
 ```bash
 gcloud beta ai endpoints create \
-  --display-name=ENDPOINT_DISPLAY_NAME \
+  --display-name="ENDPOINT_DISPLAY_NAME" \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
   --region=REGION \
   --project=PROJECT_ID
@@ -57,7 +57,7 @@ The `AutoML models and explainability` row of the table below is copied from the
 - The comparison table is copied from the source, including its links; the cost row names "Vertex AI Inference" and links to the Agent Platform pricing page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. `--display-name` is quoted so a value with spaces stays one argument.
 
 ## Related
 

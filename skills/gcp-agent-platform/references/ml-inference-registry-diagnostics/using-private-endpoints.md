@@ -33,11 +33,11 @@ gcloud services enable dns.googleapis.com --project=PROJECT_ID
 
 Before creating one: private endpoints don't support SSL/TLS, you can use only one network for all private endpoints in a Google Cloud project, and the Private Service Access endpoint does not support tuned foundation models (Notes). For a tuned Gemini model, check the `Source inconsistency` line in Notes first: the Private Service Connect page says those models "can only be deployed to shared public endpoints, not Private Service Connect endpoints." Add the `--network` flag; without it you create a public endpoint. The network name is fully qualified, `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`.
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 
 ```bash
 gcloud beta ai endpoints create \
-  --display-name=ENDPOINT_DISPLAY_NAME \
+  --display-name="ENDPOINT_DISPLAY_NAME" \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
   --region=REGION \
   --project=PROJECT_ID
@@ -99,11 +99,11 @@ gcloud services vpc-peerings connect \
   --project=HOST_PROJECT_ID
 ```
 
-Adapted (not in the official docs): `--network` is the host network's full name (Notes).
+Adapted (not in the official docs): `--network` is the host network's full name, and `--display-name` is quoted (Notes).
 
 ```bash
 gcloud beta ai endpoints create \
-  --display-name=ENDPOINT_DISPLAY_NAME \
+  --display-name="ENDPOINT_DISPLAY_NAME" \
   --network=projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME \
   --region=REGION \
   --project=CLIENT_PROJECT_ID
@@ -138,7 +138,7 @@ gcloud beta ai endpoints create \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`. These examples need curl 7.76.0 or later (`--fail-with-body`); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.".
 - Corrected from the official docs: the source's `--format="value(ENDPOINT_ID.scope())"` names no field of the endpoint resource and prints an empty value; the endpoint ID is the last segment of `name` (`projects/.../endpoints/ENDPOINT_ID`), which `basename()` ("Returns the last path component.", gcloud 593.0.0 `topic projections`) extracts.
 - Adapted from the official docs: the Shared VPC endpoint example passes `--network=HOST_SHARED_VPC_NAME`, while the same page says to use "the fully qualified network name: `projects/PROJECT_NUMBER/global/networks/NETWORK_NAME`" and the gcloud 593.0.0 help for `beta ai endpoints create` describes `--network` as "The full name of the Google Compute Engine network to which the endpoint should be peered."; the example uses `projects/HOST_PROJECT_NUMBER/global/networks/HOST_SHARED_VPC_NAME`. `gcloud services vpc-peerings connect` keeps the short name.
-- Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do.
+- Adapted from the official docs: the source's private endpoint `create`, `list` and `describe` commands have no `--project`, so they use the current gcloud configuration's project; the examples name `--project=PROJECT_ID`, as the `services enable` commands do. `--display-name` is quoted so a value with spaces stays one argument.
 - Adapted from the official docs: the source assigns `ENDPOINT_ID=$(...)` and then runs `describe ENDPOINT_ID` with the literal name; the example passes `"${ENDPOINT_ID}"`.
 - Adapted from the official docs: display names are not unique, so the example clears `ENDPOINT_ID` and prints an error when the list matches zero or several endpoints, instead of passing several IDs to `describe`.
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example also keeps only rows whose `displayName` equals the name exactly (`awk`).

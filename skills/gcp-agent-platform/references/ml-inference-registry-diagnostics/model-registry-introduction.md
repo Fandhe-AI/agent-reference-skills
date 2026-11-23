@@ -19,14 +19,14 @@ Typical workflow stages in Model Registry:
 
 Deploying a registered model to an endpoint. This example assumes a new endpoint with no deployed model, because `--traffic-split=0=100` sends all of the endpoint's traffic to the model being deployed. For an endpoint that is already serving a model, use the traffic-split example in `deploy-model-api.md` instead:
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
 
 ```bash
 gcloud ai endpoints deploy-model ENDPOINT_ID\
   --region=LOCATION_ID \
   --project=PROJECT_ID \
   --model=MODEL_ID \
-  --display-name=DEPLOYED_MODEL_NAME \
+  --display-name="DEPLOYED_MODEL_NAME" \
   --min-replica-count=MIN_REPLICA_COUNT \
   --max-replica-count=MAX_REPLICA_COUNT \
   --traffic-split=0=100
@@ -41,7 +41,7 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 - The source also shows a Colab / Colab Enterprise / Workbench notebook link (not copied) and links to the import, versioning, alias and copy-model pages (separate pages, not in this category).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (same scope; the introduction page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/introduction (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. `--display-name` is quoted so a value with spaces stays one argument.
 
 ## Related
 

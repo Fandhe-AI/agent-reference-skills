@@ -89,6 +89,8 @@ Request URL (`POST`):
 POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel
 ```
 
+Before sending, read the current `trafficSplit` with `gcloud ai endpoints describe`, include every deployed model to keep, and make the values total 100: the request overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic."
+
 Adapted (not in the official docs): removed the trailing commas after the `dedicatedResources` and `trafficSplit` objects, which are not valid JSON; the unquoted `*_COUNT` / traffic placeholders are replaced by numbers before sending. The model path uses `PROJECT_ID` and `LOCATION_ID`, as the request URL does (Notes).
 
 ```text
