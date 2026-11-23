@@ -79,7 +79,7 @@ skills/gcp-gemini-enterprise-cx/
 5. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御は `insights-quality-export-access/` の fine-grained access control の 2 ページ
 6. Dialogflow や Agent Assist は他スキル（下記「他スキルとの使い分け」）
 
-分割投入中: `references/rest/` は `ces` のみ収録済みで、`contactcenteraiplatform` / `contactcenterinsights` は後続 PR で投入する。メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の Source にある Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
+分割投入中: `references/rest/` は `ces` のみ収録済みで、`contactcenteraiplatform` / `contactcenterinsights` は後続 PR で投入する。メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の Source にある Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。未投入の API の Discovery document: https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 、https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 。
 
 ## タスク → カテゴリ マッピング
 

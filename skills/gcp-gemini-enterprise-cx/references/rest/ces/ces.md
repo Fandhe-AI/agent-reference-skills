@@ -601,7 +601,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/apps`
 - Lists apps in the given project and location.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListAppsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `ListAppsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document)
 
 ### `ces.projects.locations.apps.message.send`
 
@@ -818,7 +818,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `POST https://ces.googleapis.com/v1/{+parent}/versions`
 - Creates a new app version in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document)
 
 ### `ces.projects.locations.apps.versions.delete`
 
@@ -834,7 +834,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+name}`
 - Gets details of the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document)
 
 ### `ces.projects.locations.apps.versions.getExtendedAgentCard`
 
@@ -850,7 +850,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `GET https://ces.googleapis.com/v1/{+parent}/versions`
 - Lists all app versions in the given app.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListAppVersionsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: —; Response: `ListAppVersionsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document)
 
 ### `ces.projects.locations.apps.versions.message.send`
 
@@ -874,7 +874,7 @@ Base URL: `https://ces.googleapis.com`. Methods are listed by `id`; the `Version
 - `PATCH https://ces.googleapis.com/v1/{+name}`
 - Updates the specified app version.
 - Scopes: `https://www.googleapis.com/auth/ces`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table)
+- Request: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document); Response: `AppVersion` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in its field table or in the `schemas` of that version's Discovery document)
 
 ### `ces.projects.locations.apps.versions.restore`
 

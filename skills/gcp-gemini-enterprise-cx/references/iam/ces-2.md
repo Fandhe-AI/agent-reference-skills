@@ -16,6 +16,8 @@ Generated example (not in the official docs) describing the first predefined rol
 gcloud iam roles describe roles/ces.admin
 ```
 
+## Options / Props
+
 ### Permissions and the roles that contain them (continued)
 
 | Permission | Roles |
