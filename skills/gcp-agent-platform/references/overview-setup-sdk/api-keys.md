@@ -8,30 +8,16 @@ Authenticate to Gemini on Agent Platform with a Google Cloud API key or Applicat
 
 ## Signature / Usage
 
-### Store the key in an environment variable (Linux/macOS)
+### Pass the key to one command (Linux/macOS)
 
-Find your shell:
+Do not put the key in `.bashrc` or `.zshrc`: backups and sync of those files can copy it, and every process started from the shell inherits it (Notes). Keep it in your own secret store, or in a file outside your dotfiles and synced directories that only your user can read (mode `600`). Replace `PATH_TO_KEY_FILE` with the file's full path and `YOUR_COMMAND` with the command that needs the key.
 
-```bash
-echo $SHELL
-```
-
-Add the export line to `.bashrc` (for `/bin/bash`) or `.zshrc` (for `/bin/zsh`):
+Adapted (not in the official docs): instead of an `export` line in a startup file, `GOOGLE_API_KEY` is set for `YOUR_COMMAND` only, and nothing runs if the file cannot be read or is empty (Notes). With a secret store, replace `cat -- "$API_KEY_FILE"` with the store's read command.
 
 ```bash
-export GOOGLE_API_KEY=YOUR_API_KEY
-```
-
-Apply the change. For `/bin/bash`:
-
-```bash
-source ~/.bashrc
-```
-
-For `/bin/zsh`:
-
-```bash
-source ~/.zshrc
+API_KEY_FILE="PATH_TO_KEY_FILE"
+( set +x; set +a; unset KEY; KEY=$(cat -- "$API_KEY_FILE") && [ -n "$KEY" ] &&
+GOOGLE_API_KEY="$KEY" YOUR_COMMAND )
 ```
 
 ## Notes
@@ -40,8 +26,9 @@ source ~/.zshrc
 - Standard Google Cloud API keys: for existing Google Cloud users with a billing account; a Google Workspace account uses a standard key or application default credentials. Standard keys attribute all requests in `DATA_READ` audit logs to a single bound service account.
 - Hard coding an API key is acceptable only temporarily for initial testing; it is not secure.
 - Warnings from the source: others with your key can use your project's quota and access tuned models and files; add API key restrictions to limit the surface area; use Application Default Credentials when you need per-caller audit attribution; do not check API keys into source control; client-side applications (Android, Swift, web, Dart/Flutter) risk exposing API keys, and the Google AI client SDKs are not recommended in production apps that call the API directly from mobile and web apps.
-- On Windows the source says to create the `GOOGLE_API_KEY` variable in the Environment Variables settings.
-- The source also shows opening `.bashrc` / `.zshrc` with `touch` and `open`, the Console path to create a key, and the API quickstart REST example (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start).
+- On Windows the source says to create the `GOOGLE_API_KEY` variable in the Environment Variables settings; that also keeps the key for later processes, so the same caution applies.
+- Adapted from the official docs: the source's Linux/macOS steps find the shell with `echo $SHELL`, open `.bashrc` or `.zshrc` with `touch` and `open`, add `export GOOGLE_API_KEY=YOUR_API_KEY`, and reload with `source ~/.bashrc` or `source ~/.zshrc`. This page does not give them as steps, because a key in a startup file can reach dotfile backups or sync and is inherited by every child process. The source gives no per-process or secret-store procedure, so where the key is kept is left to you. In the example, `set +x` stops shell tracing from printing the key, `unset KEY` and `set +a` keep `KEY` out of the environment, and only `YOUR_COMMAND` receives `GOOGLE_API_KEY`.
+- The source also shows the Console path to create a key, and the API quickstart REST example (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

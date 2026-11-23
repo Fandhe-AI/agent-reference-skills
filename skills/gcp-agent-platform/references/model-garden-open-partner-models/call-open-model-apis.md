@@ -14,9 +14,9 @@ Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commer
 
 ### Authenticate the OpenAI client (Python)
 
-`OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when it is no longer valid. The `base_url` is for `location = "global"`; for a regional location, the host is `LOCATION-aiplatform.googleapis.com`.
+`OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when it is no longer valid. The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
 
-Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, and the source's sample call is left out (Notes).
+Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, the source's sample call is left out, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
 
 ```python
 from typing import Any
@@ -47,10 +47,9 @@ class OpenAICredentialsRefresher:
 
 # TODO(developer): Update and un-comment below lines
 # project_id = "PROJECT_ID"
-# location = "global"
 
 client = OpenAICredentialsRefresher(
-    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
+    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/endpoints/openapi",
 )
 ```
 
@@ -182,6 +181,7 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - The same page says "By default, service account access tokens last for 1 hour." Its environment variable setup, which exports an access token as `OPENAI_API_KEY`, is not reproduced: child processes would inherit the token.
 - Corrected from the official docs: the source's streaming response puts `data:` only on the first line of multi-line JSON. In the SSE format every data line needs its own `data:` field: for a later line with a colon, "Collect the characters on the line before the first U+003A COLON character (:), and let field be that string", so it is a different field (https://html.spec.whatwg.org/multipage/server-sent-events.html, retrieved 2026-11-24). Each event is one line here, with the same keys and values; the live API's exact spacing is not claimed.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Adapted from the official docs: the official client sample uses the host `aiplatform.googleapis.com` with `locations/{location}` and `location = "global"`, so changing `location` would change only the path. The official OpenAI authentication page's regional example uses `https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/openapi` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials, retrieved 2026-11-24), and the retrieved docs do not show a single-region host with `/v1/` on `endpoints/openapi`, so this sample is fixed to `global`.
 
 ## Related
 

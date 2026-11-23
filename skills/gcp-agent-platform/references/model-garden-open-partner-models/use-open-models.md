@@ -8,9 +8,9 @@ Agent Platform supports a curated list of open models as managed, serverless API
 
 ## Signature / Usage
 
-Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example). `OpenAI()` alone does not use Application Default Credentials, so this client gets an access token from them and sets `base_url`. The token lasts 1 hour by default; for long-running use, take the refreshing client in [call-open-model-apis.md](./call-open-model-apis.md). For a regional location, the host is `LOCATION-aiplatform.googleapis.com`.
+Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example). `OpenAI()` alone does not use Application Default Credentials, so this client gets an access token from them and sets `base_url`. The token lasts 1 hour by default; for long-running use, take the refreshing client in [call-open-model-apis.md](./call-open-model-apis.md). The `base_url` is fixed to the `global` location; for a region, use the regional form in [call-open-model-apis.md](./call-open-model-apis.md).
 
-Adapted (not in the official docs): combines the official client setup, with its `ENDPOINT_ID` written as `openapi`, and the sample call, in place of `client = OpenAI()` (Notes).
+Adapted (not in the official docs): combines the official client setup, with its `ENDPOINT_ID` written as `openapi`, and the sample call, in place of `client = OpenAI()`; `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
 
 ```python
 import openai
@@ -20,7 +20,6 @@ import google.auth.transport.requests
 
 # TODO(developer): Update and un-comment below lines
 # project_id = "PROJECT_ID"
-# location = "global"
 
 # Programmatically get an access token
 credentials, _ = default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
@@ -29,7 +28,7 @@ credentials.refresh(google.auth.transport.requests.Request())
 
 # OpenAI Client
 client = openai.OpenAI(
-    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/{location}/endpoints/openapi",
+    base_url=f"https://aiplatform.googleapis.com/v1/projects/{project_id}/locations/global/endpoints/openapi",
     api_key=credentials.token,
 )
 
@@ -73,6 +72,7 @@ print(completion.choices[0].message)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/call-open-model-apis
 - Adapted from the official docs: the client setup is from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0), because `OpenAI()` alone raises `OpenAIError` without `OPENAI_API_KEY` and sends any key that is set to the configured URL (openai 3.58.0, measured with an in-memory transport).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/use-open-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the official client sample uses the host `aiplatform.googleapis.com` with `locations/{location}` and `location = "global"`, so changing `location` would change only the path. The official OpenAI authentication page's regional example uses `https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/openapi` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials, retrieved 2026-11-24), and the retrieved docs do not show a single-region host with `/v1/` on `endpoints/openapi`, so this sample is fixed to `global`.
 
 ## Related
 

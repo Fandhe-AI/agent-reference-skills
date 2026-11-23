@@ -10,20 +10,30 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 ### Send a function declaration (REST, `v1`)
 
-In both REST examples, set `LOCATION` only to a supported region ID from the official locations list, for example `us-central1`, never from untrusted input: it becomes part of the host that receives the Bearer token (not in the official docs).
+In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`. Any other value stops before the access token is fetched (not in the official docs).
 
-Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
 
 ```bash
 PROJECT_ID=myproject
 LOCATION=us-central1
 MODEL_ID=gemini-3.5-flash
 
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  "https://${LOCATION}-aiplatform.googleapis.com/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
+  "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
   -d '{
     "contents": [{
       "role": "user",
@@ -54,7 +64,7 @@ curl -q --fail-with-body -X POST \
   }' )
 ```
 
-For the `global` location the source uses `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent`.
+With `LOCATION=global`, the example uses the source's `global` URL form, `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent`.
 
 ### Send a function declaration (Google Gen AI SDK for Python)
 
@@ -97,18 +107,28 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
 
 ```bash
 PROJECT_ID=myproject
 LOCATION=us-central1
 MODEL_ID=gemini-3.5-flash
 
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  "https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
+  "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
   -d '{
     "contents": [{
       "role": "user",
@@ -280,7 +300,7 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - The model only proposes a function name and arguments. Your application executes the function; treat model-chosen arguments as untrusted input and validate them before calling databases, APIs or URLs. The Python SDK example passes a plain Python function in `tools`; the source page does not say what the SDK does with it. In google-genai 3.6.1 a Python callable in `tools` enables automatic function calling, where the SDK runs the function locally and sends the result back (`google/genai/_extra_utils.py`, see `should_disable_afc`), unless it is turned off with `automatic_function_calling`.
 - Corrected from the official docs: the original `get_store_location` declaration had `"properties": {...},` followed by `}` (trailing comma, invalid JSON).
 - The first curl example uses `functionDeclarations` (camelCase); the REST request body template in the source uses `function_declarations`. The `v1` examples shown here use camelCase.
-- The source shows the `global` location in the host as `aiplatform.googleapis.com`; regional hosts use `LOCATION-aiplatform.googleapis.com`.
+- The source shows the `global` location in the host as `aiplatform.googleapis.com`; regional hosts use `LOCATION-aiplatform.googleapis.com`. The locations page lists `aiplatform.us.rep.googleapis.com` for `us` and `aiplatform.eu.rep.googleapis.com` for `eu` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24); its example uses them with `/v1/`, and the retrieved docs do not show them with `v1beta1`, the version of the second REST example.
 - `id` / `functionResponse.id` matching is documented for the `v1beta1` API with Gemini 3 and later models.
 - The Gen AI SDK examples use the Agent Platform endpoint with ADC; the Gemini Developer API with API keys is covered by the `google-gemini-api` skill.
 - The source also shows PowerShell, Node.js, Java, Go and an OpenAI-library Python example (which uses model `google/gemini-2.0-flash-001`), plus a syntax template containing `...` elisions; these were left out.
@@ -292,6 +312,7 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - Adapted from the official docs: the source's two `curl` commands pass the `https://${LOCATION}-aiplatform.googleapis.com/...` URL unquoted; the examples double-quote it, so the expanded variables are not split into several arguments or expanded as patterns.
 - Corrected from the official docs: the source's OpenAI-compatible REST body gives `parameters` as `"type": "OBJECT"`. The same source page's Python (OpenAI) sample passes `"type": "object"` in `parameters`, and the OpenAI library overview says the OpenAI `parameters` field "is described as a JSON Schema object" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview); the example uses `object`, the JSON Schema type name.
 - Corrected from the official docs: the source gives `mode` as `enum/string[]`; in the Discovery document (`aiplatform.v1`), `FunctionCallingConfig.mode` is a single `string` enum and `allowedFunctionNames` is an array of `string`.
+- Adapted from the official docs: the source expands `LOCATION` directly into the host of a request that carries a Bearer token. The examples choose the host with a `case` check inside the subshell, before the token is fetched, and stop on any other value. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
 
 ## Related
 
