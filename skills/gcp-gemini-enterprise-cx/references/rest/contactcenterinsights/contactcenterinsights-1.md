@@ -964,7 +964,7 @@ Base URL: `https://contactcenterinsights.googleapis.com`. With this global host,
 
 - Versions: v1
 - `GET https://contactcenterinsights.googleapis.com/v1/{+parent}:listAllFeedbackLabels`
-- List all feedback labels by project number.
+- List all feedback labels by project number. This route takes a dataset in its path, so do not treat it as the project-wide list (`contactcenterinsights.projects.locations.listAllFeedbackLabels`). Its text is shared with the project-level route, and how the dataset limits the results is not documented (see Notes).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
 - Request: —; Response: `GoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse`
 
@@ -1427,13 +1427,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource for new feedback labels. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `parent` | path | string | yes | Required. The parent resource of the existing feedback labels to delete (corrected; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
 
 ### `contactcenterinsights.projects.locations.bulkDownloadFeedbackLabels` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource for new feedback labels. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
+| `parent` | path | string | yes | Required. The parent resource of the existing feedback labels to download (corrected; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
 
 ### `contactcenterinsights.projects.locations.bulkUploadFeedbackLabels` parameters
 
@@ -1706,13 +1706,13 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource for new feedback labels. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
+| `parent` | path | string | yes | Required. The parent resource of the existing feedback labels to delete (corrected; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
 
 ### `contactcenterinsights.projects.locations.datasets.bulkDownloadFeedbackLabels` parameters
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource for new feedback labels. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
+| `parent` | path | string | yes | Required. The parent resource of the existing feedback labels to download (corrected; see Notes). Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
 
 ### `contactcenterinsights.projects.locations.datasets.bulkUploadFeedbackLabels` parameters
 
@@ -1848,8 +1848,8 @@ Authorization: Bearer ACCESS_TOKEN
 
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
-| `parent` | path | string | yes | Required. The parent resource of all feedback labels per project. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. |
-| `filter` | query | string | no | Optional. A filter to reduce results to a specific subset in the entire project. Supports disjunctions (OR) and conjunctions (AND). Supported fields: \* `issue_model_id` \* `qa_question_id` \* `min_create_time` \* `max_create_time` \* `min_update_time` \* `max_update_time` \* `feedback_label_type`: QUALITY_AI, TOPIC_MODELING |
+| `parent` | path | string | yes | Required. The parent resource of all feedback labels per project. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}`. This route takes a dataset: the text is shared with the project-level route (see Notes). |
+| `filter` | query | string | no | Optional. A filter to reduce results to a specific subset in the entire project. Supports disjunctions (OR) and conjunctions (AND). Supported fields: \* `issue_model_id` \* `qa_question_id` \* `min_create_time` \* `max_create_time` \* `min_update_time` \* `max_update_time` \* `feedback_label_type`: QUALITY_AI, TOPIC_MODELING This route takes a dataset: the text is shared with the project-level route (see Notes). |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of feedback labels to return in the response. A valid page size ranges from 0 to 100,000 inclusive. If the page size is zero or unspecified, a default page size of 100 will be chosen. Note that a call might return fewer results than the requested page size. |
 | `pageToken` | query | string | no | Optional. The value returned by the last `ListAllFeedbackLabelsResponse`. This value indicates that this is a continuation of a prior `ListAllFeedbackLabels` call and that the system should return the next page of data. In the REST JSON response the field is `nextPageToken` (`GoogleCloudContactcenterinsightsV1ListAllFeedbackLabelsResponse`); pass its value as `pageToken`. |
 
@@ -1899,7 +1899,6 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `name` in `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.conversations.feedbackLabels.patch` gives the resource name format `projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/authorizedViewSets/[^/]+/authorizedViews/[^/]+/conversations/[^/]+/feedbackLabels/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `contactcenterinsights.projects.locations.datasets.conversations.bulkDelete` gives the resource name format `projects/{project}/locations/{location}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/datasets/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `contactcenterinsights.projects.locations.datasets.conversations.feedbackLabels.patch` gives the resource name format `projects/{project}/locations/{location}/conversations/{conversation}/feedbackLabels/{feedback_label}`, but the path pattern of `name` is `^projects/[^/]+/locations/[^/]+/datasets/[^/]+/conversations/[^/]+/feedbackLabels/[^/]+$`; a value must match the pattern to reach the route.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `contactcenterinsights.projects.locations.analysisRules.create.parent`, `contactcenterinsights.projects.locations.assessmentRules.create.parent`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
 - Corrected from the Discovery document: the `parent` description of the `create` methods marked "placeholders restored from the `flatPath`" reads "Format: `projects//locations/` or `projects//locations/`", with the placeholders dropped; the table shows the form of each method's `flatPath`.
 - Corrected from the Discovery document: the ID descriptions marked "digits restored" read "Valid characters are `a-z-`", which contradicts their own regular expression `^[a-z0-9-]{4,64}$`. The [v1 proto at commit `2ebce05`](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto) has `[a-z][0-9]-` (lowercase letters, digits and `-`) for `conversation_id`, `qa_question_id`, `qa_scorecard_id` and `qa_scorecard_revision_id`; `qaQuestionTagId` and the `V1alpha1` and `V1main` copies of `UploadConversationRequest` are not in that proto, so for them the correction follows the regular expression of the same description.
@@ -1909,6 +1908,8 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the `pageToken` descriptions of `assessments.list` and `authorizedViews.search` name another method (`ListAssessmentRules` and `ListAuthorizedViews`); their responses are `GoogleCloudContactcenterinsightsV1ListAssessmentsResponse` and `GoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse`, so pass the `nextPageToken` of the previous response of the same method.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Source inconsistency: the descriptions of `assessmentRuleId`, `authorizedViewId`, `authorizedViewSetId` and `dashboardId` say the value "should be 4-64 characters" and give the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`, which accepts 1-63 characters. The public v1 proto at googleapis commit `2ebce05` does not contain this expression, so the limit that the server enforces is not confirmed. An ID of 4-63 characters that matches the expression satisfies both statements; check the length separately if you reuse the expression for validation.
+- Corrected from the Discovery document: the `parent` descriptions of `bulkDeleteFeedbackLabels` and `bulkDownloadFeedbackLabels` (location and dataset routes) read "The parent resource for new feedback labels", the same text as `bulkUploadFeedbackLabels`. These two methods act on existing labels, so the table says so.
+- Source inconsistency: `datasets.listAllFeedbackLabels` has the same descriptions as `projects.locations.listAllFeedbackLabels` ("List all feedback labels by project number", "per project", "in the entire project"), but its `flatPath` ends in `/datasets/{datasetsId}`. The public v1 proto at googleapis commit `2ebce05` defines only the location route, so how the dataset limits the results is not confirmed. For a project-wide list, use the location route.
 
 ## Related
 
