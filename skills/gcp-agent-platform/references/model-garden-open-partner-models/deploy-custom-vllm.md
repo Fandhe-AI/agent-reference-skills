@@ -1,0 +1,129 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm
+---
+
+# Deploy Open Models with a Custom vLLM Container
+
+Serve models on Agent Platform with your own vLLM container image on CPUs, GPUs, or TPUs. The vLLM API server implements the OpenAI API protocol but not the Agent Platform request and response requirements, so use a Raw Inference Request (`raw_predict`) against a Prediction Endpoint. Models can come from Hugging Face (with an access token) or Cloud Storage. This page covers preparing and building the container image; uploading, deploying, and calling the model are in [deploy-custom-vllm-upload-deploy.md](./deploy-custom-vllm-upload-deploy.md).
+
+## Signature / Usage
+
+### Before you begin
+
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration.
+
+```bash
+gcloud services enable aiplatform.googleapis.com \
+    artifactregistry.googleapis.com \
+    --project=PROJECT_ID
+```
+
+```python
+PROJECT_ID = "PROJECT_ID"
+LOCATION = "LOCATION"
+import vertexai
+vertexai.init(project=PROJECT_ID, location=LOCATION)
+```
+
+```bash
+gcloud artifacts repositories create DOCKER_REPOSITORY \
+    --repository-format=docker \
+    --location=LOCATION \
+    --description="Agent Platform Docker repository"
+```
+
+For gated models like Llama 3.2, request access on Hugging Face and create an access token (**Your Profile > Settings > Access Tokens**, role of at least **Read**).
+
+### Container build files
+
+```docker
+ARG BASE_IMAGE
+FROM ${BASE_IMAGE}
+
+ENV DEBIAN_FRONTEND=noninteractive
+# Install gcloud SDK
+RUN apt-get update && \
+    apt-get install -y apt-utils git apt-transport-https gnupg ca-certificates curl \
+    && echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | tee -a /etc/apt/sources.list.d/google-cloud-sdk.list \
+    && curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg \
+    && apt-get update -y && apt-get install google-cloud-cli -y \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace/vllm
+
+# Copy entrypoint.sh to the container
+COPY ./entrypoint.sh /workspace/vllm/vertexai/entrypoint.sh
+RUN chmod +x /workspace/vllm/vertexai/entrypoint.sh
+
+ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
+```
+
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent).
+
+```yaml
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  automapSubstitutions: true
+  script: |
+      #!/usr/bin/env bash
+      set -euo pipefail
+      device_type_param=${_DEVICE_TYPE}
+      device_type=${device_type_param,,}
+      base_image=${_BASE_IMAGE}
+      image_name="vllm-${_DEVICE_TYPE}"
+      if [[ $device_type == "cpu" ]]; then
+        echo "Quietly building open source vLLM CPU container image"
+        git clone https://github.com/vllm-project/vllm.git
+        cd vllm && DOCKER_BUILDKIT=1 docker build -t $base_image -f docker/Dockerfile.cpu . -q
+        cd ..
+      fi
+      echo "Quietly building container image for: $device_type"
+      docker build -t $LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name --build-arg BASE_IMAGE=$base_image . -q
+      docker push $LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name
+substitutions:
+    _DEVICE_TYPE: gpu
+    _BASE_IMAGE: vllm/vllm-openai
+    _REPOSITORY: my-docker-repo
+```
+
+```bash
+git clone https://github.com/GoogleCloudPlatform/vertex-ai-samples.git
+```
+
+### Build and push (GPU)
+
+```bash
+DEVICE_TYPE="gpu"
+BASE_IMAGE="vllm/vllm-openai"
+cd vertex-ai-samples/notebooks/official/prediction/vertexai_serving_vllm/cloud-build && \
+gcloud builds submit \
+    --config=cloudbuild.yaml \
+    --region=LOCATION \
+    --timeout="2h" \
+    --machine-type=e2-highcpu-32 \
+    --substitutions=_REPOSITORY=DOCKER_REPOSITORY,_DEVICE_TYPE=$DEVICE_TYPE,_BASE_IMAGE=$BASE_IMAGE
+```
+
+For TPU use `DEVICE_TYPE="tpu"` and `BASE_IMAGE="vllm/vllm-tpu:nightly"`; for CPU use `DEVICE_TYPE="cpu"` and `BASE_IMAGE="vllm-cpu-base"`. Then:
+
+```bash
+gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
+```
+
+## Notes
+
+- The source shows separate `gcloud builds submit` blocks for GPU, TPU, and CPU; they differ only in `DEVICE_TYPE` and `BASE_IMAGE` (GPU: `"gpu"`, `"vllm/vllm-openai"`; TPU: `"tpu"`, `"vllm/vllm-tpu:nightly"`; CPU: `"cpu"`, `"vllm-cpu-base"`), so only the GPU block is reproduced. All three use `--timeout="2h"` and `--machine-type=e2-highcpu-32`.
+- The source also links notebooks for Llama 3.2 3B on CPU, GPU, TPU, and TPU with Cloud Storage weights.
+- Corrected from the official docs: the Cloud Build YAML was shown as `-   name: 'gcr.io/cloud-builders/docker'` with `automapSubstitutions` and `script` at a shallower indent, which is not valid YAML.
+- The source also configures the CLI with `gcloud config set project {PROJECT_ID}` (braces as written in the source); that block is omitted here.
+- The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form.
+- Agent Platform was formerly Vertex AI (note the `vertex-ai-samples` repository and `vertexai` module names).
+- Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [deploy-custom-vllm-upload-deploy.md](./deploy-custom-vllm-upload-deploy.md)
+- [deploy-model-garden.md](./deploy-model-garden.md)
+- [use-hugging-face-models.md](./use-hugging-face-models.md)
+- [self-deployed-models.md](./self-deployed-models.md)

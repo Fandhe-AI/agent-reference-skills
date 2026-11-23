@@ -1,0 +1,127 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access
+---
+
+# Control Model Access with Organization Policy
+
+Model Garden's organization policy centrally controls which models users can access and which actions they can take. By default, anyone with permissions to use Gemini Enterprise Agent Platform can use Model Garden to discover, customize, and deploy Google and third-party models. A policy can be defined at the organization, folder, or project level and applies to all principals; it is not a per-user policy.
+
+## Signature / Usage
+
+### Model and action format
+
+Specify models in a custom policy with this format:
+
+```text
+publishers/PUBLISHER/models/MODEL_NAME:ACTION
+```
+
+For example, a rule on predictions against the Gemini 3.5 Flash model is `publishers/google/models/gemini-3.5-flash:predict`. The constraint for model actions is `vertexai.allowedModels`; set it in the Google Cloud console or with the gcloud CLI.
+
+### Deny a set of models and allow all other models
+
+```yaml
+name: organizations/ORGANIZATION_ID/policies/vertexai.allowedModels
+spec:
+  rules:
+    values:
+      deniedValues:
+      - publishers/meta/models/llama3:deploy
+      - publishers/google/models/gemini-3.5-flash:tune
+      - publishers/hf-google/models/gemma-2b:deploy
+```
+
+### Allow a set of models and deny all other models
+
+```yaml
+name: organizations/ORGANIZATION_ID/policies/vertexai.allowedModels
+spec:
+  rules:
+    values:
+      allowedValues:
+      - publishers/meta/models/llama3:deploy
+      - publishers/google/models/gemini-3.5-flash:tune
+      - publishers/hf-google/models/gemma-2b:deploy
+```
+
+### Enable `web_search` for partner models
+
+```yaml
+name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
+spec:
+  rules:
+    values:
+      allowedValues:
+      # Allow all features of this publisher
+      - publishers/anthropic
+      # Allow web_search across all models of this publisher
+      - publishers/anthropic:web_search
+      # Allow all features of this model
+      - publishers/anthropic/models/MODEL_NAME
+      # Allow web_search for this specific model
+      - publishers/anthropic/models/MODEL_NAME:web_search
+```
+
+### Enable `structured_outputs` for partner models
+
+```yaml
+name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
+spec:
+  rules:
+    values:
+      allowedValues:
+      # Allow all features of this publisher
+      - publishers/anthropic
+      # Allow structured_outputs across all models of this publisher
+      - publishers/anthropic:structured_outputs
+      # Allow all features of this model
+      - publishers/anthropic/models/MODEL_NAME
+      # Allow structured_outputs for this specific model
+      - publishers/anthropic/models/MODEL_NAME:structured_outputs
+```
+
+## Options / Props
+
+### Model actions (constraint `vertexai.allowedModels`)
+
+| Action | Description |
+|---|---|
+| `predict` | Whether users can make online and batch predictions against a model with a managed API (model as a service). |
+| `deploy` | For models without a managed API, whether users can deploy models on Google Cloud (for example one-click deployments in the console). |
+| `tune` | Whether users can tune models. |
+
+### Partner model features (constraint `vertexai.allowedPartnerModelFeatures`)
+
+| Feature | Description |
+|---|---|
+| `web_search` | Whether users can use web search for partner models. For projects that belong to an organization, denied by default and must be explicitly allowed. |
+| `structured_outputs` | Whether users can use structured outputs for partner models. For projects that belong to an organization, denied by default and must be explicitly allowed. |
+
+### Allowed value scopes for partner model features
+
+| Scope | Example |
+|---|---|
+| All features for all models of a publisher | `publishers/anthropic` |
+| One feature for all models of a publisher | `publishers/anthropic:web_search` |
+| All features for a specific model | `publishers/anthropic/models/MODEL_NAME` |
+| One feature for a specific model | `publishers/anthropic/models/MODEL_NAME:web_search` |
+
+## Notes
+
+- Policy details: when you set a policy, you define one of the following actions: allow all models; deny all models; or set a custom policy rule to allow or deny a specific list of models. By default, if no policy is set or inherited, all models and actions are allowed. A custom deny policy explicitly denies a list of models and implicitly allows all other models; a custom allow policy explicitly allows a list of models and implicitly denies all other models.
+- Evaluation: all policies that contribute to a resource are reviewed, applicable ones merged, and any explicit deny takes precedence over any explicit allow. A folder policy that denies a model beats a project policy that allows it, unless the project policy is set to override all parent policies.
+- The policy applies only to models in Model Garden; it does not apply to models registered in Model Registry.
+- An organization policy can't exceed 500 allowed and denied values.
+- For a custom policy, each model must be specified individually; groups such as "all third-party models" or "predict for only Google models" cannot be expressed.
+- The fully qualified ID `publishers/PUBLISHER/models/MODEL_NAME` is the model ID; find it on the model card.
+- Some endpoints use a dedicated publisher model ID with no visible model card. For example, counting tokens for Anthropic Claude models: if you configure an allowlist with `vertexai.allowedModels`, add `publishers/anthropic/models/count-tokens:predict` to your allowed values in addition to the target Claude model.
+- `vertexai.allowedPartnerModelFeatures` supports only `allowedValues`, `allowAll`, and `denyAll` (no `deniedValues`). Setting or updating an organization policy requires the Organization Policy Administrator role (`roles/orgpolicy.policyAdmin`). When a feature is disallowed, only requests that invoke it fail with `HTTP 400 FAILED_PRECONDITION`; standard inference requests and projects outside an organization are not affected.
+- Permissive forms: `publishers/anthropic` (or a bare model path) allows all features of that publisher / model. The source says to include only the minimum level of access that you want to grant.
+- Policy changes affect all principals in the scope; test in a non-production folder or project first.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [explore-models.md](./explore-models.md)
+- [use-partner-models.md](./use-partner-models.md)
+- [grant-access-open-models.md](./grant-access-open-models.md)
