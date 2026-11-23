@@ -1,7 +1,7 @@
 ---
 name: gcp-agent-platform
 description: >
-  Google Cloud (GCP) の Gemini Enterprise Agent Platform(旧 Vertex AI)。Agent Runtime(旧 Agent Engine)・Gemini Cloud Assist・Gemini Code Assist・ADK・AdkApp・reasoningEngines・Agent Gateway・Agent Identity・Agent Registry・Memory Bank・推論(function calling・grounding・context caching・embeddings・Live API)・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Gemini Developer API は別
+  Google Cloud (GCP) の Gemini Enterprise Agent Platform(旧 Vertex AI)。Agent Runtime(旧 Agent Engine)・Gemini Cloud Assist・Gemini Code Assist・ADK・AdkApp・Agent Gateway・Agent Identity・Agent Registry・Memory Bank・推論(function calling・grounding・context caching・embeddings・Live API)・Model Garden・tuning・evaluation・Provisioned Throughput・RAG Engine・Vector Search・gcloud ai。Gemini Developer API は google-gemini-api
 user-invocable: false
 ---
 
@@ -16,7 +16,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 - Model Garden とオープン / パートナーモデル、tuning、Gen AI evaluation service
 - Provisioned Throughput・消費モデル・クォータ（429）、safety と responsible AI
 - IAM・VPC Service Controls・CMEK・data residency、online inference・Model Registry・ML Diagnostics の基本
-- Agent Runtime（旧 Agent Engine）の開発・デプロイ・管理、Sessions と Memory Bank
+- Agent Runtime（旧 Agent Engine、REST リソース `reasoningEngines`）の開発・デプロイ・管理、Sessions と Memory Bank
 - Agent Gateway とガバナンス、Agent Identity と Agent Registry
 - RAG Engine、Vector Search 2.0（旧称は Vertex AI Vector Search 2.0、現称 Agent Retrieval。gcloud グループは `vector-search` のまま）
 - Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）と Gemini Code Assist（概要と終了告知のみ）

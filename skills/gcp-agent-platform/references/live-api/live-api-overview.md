@@ -51,6 +51,7 @@ receive_task = asyncio.create_task(receive_loop())
 - AI coding assistants: the Gemini Live API agent skill `gemini-live-api` is installed from the `google/skills` GitHub repository with `npx skills add google/skills --skill gemini-live-api`.
 - Example use cases listed in the source: branded corporate ambassadors, e-commerce and retail, gaming, next-gen interfaces (robotics, smart glasses, vehicles), healthcare navigation, financial services triage, education.
 - For transcription as the end goal rather than as a side channel of a conversation, the source points to Gemini 3.5 Transcribe.
+- The table's `text` output is not per model: the audio model rows list "Audio transcriptions", and `gemini-3.5-transcribe-live-preview` "Returns text, not audio". The `start-manage-session.md` Notes cover `response_modalities`.
 - Partner integrations over WebRTC: Daily, LiveKit, Twilio, Voximplant. A LiveKit and ADK reference architecture (Orchestrator agent routing to sub-agents with `transferAgent`) is on GitHub: `GoogleCloudPlatform/generative-ai`, `gemini/multimodal-live-api/livekit-adk`.
 - This is Google's Gemini Live API on Agent Platform (formerly Vertex AI); the Gemini Developer API Live API is covered by the `google-gemini-api` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
