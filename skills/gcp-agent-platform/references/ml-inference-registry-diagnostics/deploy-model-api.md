@@ -8,32 +8,40 @@ To deploy a model to a public endpoint with the gcloud CLI or the API, get the I
 
 ## Signature / Usage
 
-Display names may repeat (the `Endpoint` schema does not require them to be unique), so if either listing below returns more than one endpoint, identify the target by its full resource name (`name`) and check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID` before deploying.
+Display names may repeat (the `Endpoint` schema does not require them to be unique), so each listing below keeps `ENDPOINT_ID` only for exactly one exact match, and the deploy commands stop without it. If names repeat, identify the target by its full resource name (`name`), check its `deployedModels` with `gcloud ai endpoints describe ENDPOINT_ID --region=LOCATION_ID --project=PROJECT_ID`, and set `ENDPOINT_ID` yourself.
 
 ### Get the endpoint ID (gcloud)
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted the filter (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`; `--format=json` and `jq --arg` replace the filter, so `ENDPOINT_ID` is set only for exactly one exact `displayName` (Notes).
 
 ```bash
-  gcloud ai endpoints list \
+ENDPOINT_ID=$(set -o pipefail; gcloud ai endpoints list \
       --region=LOCATION_ID \
       --project=PROJECT_ID \
-      --filter='display_name="ENDPOINT_NAME"'
+      --format=json |
+  jq -er --arg n 'ENDPOINT_NAME' '[.[] | select(.displayName == $n)] |
+    if length == 1 then .[0].name | split("/")[-1] else empty end') &&
+[ -n "$ENDPOINT_ID" ] ||
+{ echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
 ```
-
-Note the number in the `ENDPOINT_ID` column.
 
 ### Get the endpoint ID (REST)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The filter is quoted and URL-encoded with `--get --data-urlencode` (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The filter is quoted and URL-encoded with `--get --data-urlencode` (Notes). It keeps `ENDPOINT_ID` only for exactly one exact `displayName` on a complete result (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body --get \
+ENDPOINT_ID=$( set +x; set +a; set -o pipefail; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q -sS --fail-with-body --get \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      --data-urlencode 'filter=display_name="ENDPOINT_NAME"' \
-     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints" )
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints" |
+  jq -er --arg n 'ENDPOINT_NAME' 'select((.nextPageToken // "") == "") | [.endpoints[]? | select(.displayName == $n)] |
+    if length == 1 then .[0].name | split("/")[-1] else empty end' ) &&
+[ -n "$ENDPOINT_ID" ] ||
+{ echo "expected exactly one endpoint with that display name" >&2; ENDPOINT_ID=; false; }
 ```
+
+The list response:
 
 ```json
 {
@@ -53,10 +61,10 @@ curl -q --fail-with-body --get \
 
 Deploys without GPUs and without splitting traffic between multiple `DeployedModel` resources. `--traffic-split=0=100` sends 100% of the traffic that the endpoint receives to the new `DeployedModel` (temporary ID `0`), so use this command only on an endpoint with no existing traffic. For an endpoint that is already serving, use the split example below instead.
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, quoted `--display-name`, and it stops without `ENDPOINT_ID` (Notes).
 
 ```bash
-gcloud ai endpoints deploy-model ENDPOINT_ID\
+gcloud ai endpoints deploy-model "${ENDPOINT_ID:?no unique endpoint}" \
   --region=LOCATION_ID \
   --project=PROJECT_ID \
   --model=MODEL_ID \
@@ -68,10 +76,10 @@ gcloud ai endpoints deploy-model ENDPOINT_ID\
 
 If the endpoint already has `DeployedModel` resources, split traffic, for example 20% to the new model and 80% to an older one. This example applies only to an endpoint with exactly one deployed model: the split overwrites the endpoint's `trafficSplit`, and "If a DeployedModel's ID is not listed in this map, then it receives no traffic." On an endpoint with several, read the current `trafficSplit` with `gcloud ai endpoints describe` and list every deployed model to keep in `--traffic-split`.
 
-Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
+Adapted (not in the official docs): removed a stray space after the line-continuation backslash on the `--display-name` line (it breaks the continuation in bash). Also added `--project=PROJECT_ID`, quoted `--display-name`, and it stops without `ENDPOINT_ID` (Notes).
 
 ```bash
-gcloud ai endpoints deploy-model ENDPOINT_ID\
+gcloud ai endpoints deploy-model "${ENDPOINT_ID:?no unique endpoint}" \
   --region=LOCATION_ID \
   --project=PROJECT_ID \
   --model=MODEL_ID \
@@ -119,7 +127,7 @@ Adapted (not in the official docs): removed the trailing commas after the `dedic
 
 Save the body as `request.json` and run:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It stops without `ENDPOINT_ID`.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -127,7 +135,7 @@ curl -q --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel" )
+     "https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/${ENDPOINT_ID:?no unique endpoint}:deployModel" )
 ```
 
 The response is a long-running operation:
@@ -231,7 +239,7 @@ def deploy_model_with_dedicated_resources_sample(
   - `OLD_DEPLOYED_MODEL_ID`: ID of the existing `DeployedModel` (gcloud traffic split example)
 - The deploy request is a long-running operation; use the operation name to view status or cancel it (see "Working with long-running operations" in the Agent Platform docs). The Python sample awaits it with `model.wait()`.
 - Deploying creates billed compute resources; try it in a disposable project first and undeploy when finished.
-- `gcloud ai endpoints list` uses `display_name` in `--filter` here and `displayName` in the private-endpoint page; both are written as the source has them.
+- Adapted from the official docs: display names are not unique, so instead of reading an ID from the source's `--filter=display_name=ENDPOINT_NAME` list, the examples compare `displayName` with `jq --arg`; the REST form also stops if `nextPageToken` remains. Needs `jq`. Write an apostrophe in the name as `'\''`.
 - The source also shows PowerShell, `cmd.exe`, Java and the Python endpoint-list snippet. The Python `Endpoint.list(filter='display_name=ENDPOINT_NAME', )` sample was left out because it assigns the returned list to `endpoint` and then reads `endpoint.name`.
 - The Python deploy sample is indented (not fenced) in the source; it is shown dedented.
 - Corrected from the official docs: the gcloud traffic-split sample writes `--display-name=DEPLOYED_MODEL_NAME` followed by a backslash and a space, so the backslash escapes the space instead of continuing the line and bash ends the command there; the space was removed.
@@ -243,7 +251,7 @@ def deploy_model_with_dedicated_resources_sample(
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging is off because gcloud 593.0.0 copies printed tokens to its log file.
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`, and quote the `--filter` expression and the `--display-name` value, so a name with a space stays one argument. In the Python sample, with `sync=False` the deploy call returns immediately and `model.wait()` blocks until it finishes, so call `wait()` later if you need control back first.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`, and quote the `--display-name` value, so a name with a space stays one argument. In the Python sample, with `sync=False` the deploy call returns immediately and `model.wait()` blocks until it finishes, so call `wait()` later if you need control back first.
 - Adapted from the official docs: the source puts `?filter=display_name=ENDPOINT_NAME` in the URL, so a name with a space or `&` breaks the query; the example sends `display_name="ENDPOINT_NAME"` with `curl --get --data-urlencode`.
 
 ## Related

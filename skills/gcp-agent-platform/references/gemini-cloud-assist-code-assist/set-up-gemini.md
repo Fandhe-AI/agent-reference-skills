@@ -38,13 +38,22 @@ Repeat the grant for `roles/cloudasset.viewer`.
 
 This enables only `geminicloudassist.googleapis.com`; also enable `cloudasset`, `designcenter`, `appoptimize` and `apphub` (`.googleapis.com`), as the gcloud step above does (not in the official docs for the REST steps).
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The URL uses `PROJECT_NUMBER`, which `gcloud projects describe PROJECT_ID --format='value(projectNumber)'` prints (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. The URL uses `PROJECT_NUMBER`, which `gcloud projects describe PROJECT_ID --format='value(projectNumber)'` prints (Notes). It then reads the returned operation until `done` (up to 60 reads, 5 s apart) and sets `API_ENABLED` only if there is no `error` (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
-  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-  "https://serviceusage.googleapis.com/v1/projects/PROJECT_NUMBER/services/geminicloudassist.googleapis.com:enable" )
+unset API_ENABLED
+( set +x; set +a; unset TOKEN OP NAME
+api() { curl -q -sS --fail-with-body --max-time 30 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") "$@"; }
+fail() { printf '%s\n' "${OP:-enable failed}" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || fail
+OP=$(api -X POST "https://serviceusage.googleapis.com/v1/projects/PROJECT_NUMBER/services/geminicloudassist.googleapis.com:enable") || fail
+NAME=$(printf '%s' "$OP" | jq -er '.name | select(test("^operations/[^/?#\\s]+\\z"))') || fail
+i=0
+until printf '%s' "$OP" | jq -e '.done == true' >/dev/null 2>&1; do
+  i=$((i + 1)); [ "$i" -le 60 ] || { OP="enable timed out"; fail; }
+  sleep 5; OP=$(api "https://serviceusage.googleapis.com/v1/$NAME") || fail
+done
+printf '%s' "$OP" | jq -e '.error == null' >/dev/null || fail ) && API_ENABLED=1
 ```
 
 Request body for `getIamPolicy`:
@@ -86,10 +95,10 @@ Copy the policy returned by `getIamPolicy` to a new JSON file. For each role bel
 
 Apply the updated policy with `setIamPolicy`. It replaces the project's whole allow policy, so try it in a disposable project first. The request body must wrap the policy in a `policy` object (see Notes):
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell.
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. It requires `API_ENABLED` from the enable step (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; [ "${API_ENABLED:?run the enable step first}" = 1 ] && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
@@ -100,7 +109,7 @@ curl -q --fail-with-body -X POST --data-binary @JSON_FILE_NAME \
 
 - Important: projects added to a configured folder later do not automatically have Gemini Cloud Assist enabled; enable it for each new project.
 - At folder level, API enablement applies to all existing projects in the folder; block exceptions with the "Restrict Resource Service Usage" organization policy constraint on those projects.
-- The REST `services:enable` call returns a long-running operation whose `name` can be used to check the status; the source does not show polling it.
+- Adapted from the official docs: the source does not poll the long-running operation that `services:enable` returns. The example reads `GET https://serviceusage.googleapis.com/v1/{+name}` (`serviceusage.operations.get`) unless the response is already `done`, and `setIamPolicy` stops without `API_ENABLED`. Needs `jq`. `API_ENABLED` reflects only the latest run: when repeating for other services, stop at the first failure.
 - The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
 - Required APIs: `geminicloudassist.googleapis.com` (enabling it also enables the Gemini for Google Cloud API, `cloudaicompanion.googleapis.com`), plus `cloudasset.googleapis.com`, `designcenter.googleapis.com`, `appoptimize.googleapis.com` and `apphub.googleapis.com`. Roles to grant: Gemini Cloud Assist User (`roles/geminicloudassist.user`) and Cloud Asset Viewer (`roles/cloudasset.viewer`).
 - Folder setup is console only; the gcloud CLI and the API can't set up folders. In folder setup, grant the same two roles on the folder. For applications in a folder, also enable application management at the folder level (this creates a management project linked to a billing account) and grant the same roles on the management project.

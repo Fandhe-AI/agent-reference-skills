@@ -77,11 +77,12 @@ PREDICT_URI=$(set -o pipefail; gcloud beta ai endpoints describe "${ENDPOINT_ID}
 
 Create a Compute Engine instance in the same VPC network peered with Agent Platform, connect by SSH, then send to the `predictHttpUri` that the command above prints ("use the inference URL obtained from model deployment"):
 
-Adapted (not in the official docs): added `-q --noproxy '*'` (no `.curlrc` or proxy), `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json`; the URI is the whole `PREDICT_URI` (on the VM, set it to the value printed above; if it is empty the command prints a message and returns non-zero; Notes).
+Adapted (not in the official docs): added `-q --noproxy '*'` (no `.curlrc` or proxy), `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success, and `Content-Type: application/json`; the URI is `PREDICT_URI` (on the VM, set it to the value printed above), passed with `--url` only if it has a documented shape; otherwise nothing is sent and the command returns non-zero (Notes).
 
 ```bash
-if [ -n "$PREDICT_URI" ]; then
-  curl -q --noproxy '*' --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE "$PREDICT_URI"
+if case "${PREDICT_URI:-}" in *[[:space:]]*) false ;; esac &&
+  printf '%s\n' "${PREDICT_URI:-}" | LC_ALL=C grep -Eqx 'http://([a-z0-9-]+\.aiplatform\.googleapis\.com/v1/models/[0-9]+|aiplatform[[:alnum:]]{6}\.googleapis\.com/v1/models/[[:alnum:]]{10}-[[:alnum:]]{10}):predict'; then
+  curl -q --noproxy '*' --fail-with-body -X POST -H "Content-Type: application/json" -d@PATH_TO_JSON_FILE --url "$PREDICT_URI"
 else
   echo "Set PREDICT_URI to the URI printed by the describe step" >&2; false
 fi
@@ -144,7 +145,7 @@ gcloud beta ai endpoints create \
 - Adapted from the official docs: the source filters with `displayName:ENDPOINT_DISPLAY_NAME`; in gcloud filters `:` matches words ("True if simple-pattern matches any word in key") and `=` "behaves differently for different Google APIs" (gcloud 593.0.0 `topic filters`), so the example drops the filter and compares `.displayName` exactly with `jq --arg`. Keep the name inside the single quotes, writing an apostrophe as `'\''`.
 - Adapted from the official docs: the request is plaintext HTTP, so `-q --noproxy '*'` skips `.curlrc` and proxy settings such as `http_proxy` (`man curl` 8.7.1: `-q` must be "the first parameter"; `*` "matches all hosts").
 - Adapted from the official docs: the source's inference `curl` sends the JSON file with `-d` and no `Content-Type`; `man curl` (8.7.1) says `-d` sends "application/x-www-form-urlencoded", so the example sets `Content-Type: application/json`.
-- Adapted from the official docs: the source's `curl` builds `http://ENDPOINT_ID.aiplatform.googleapis.com/...`, which does not fit the older URI format above; the example sends to the `predictHttpUri` the endpoint reports (`PrivateEndpoints.predictHttpUri`: "Http(s) path to send prediction requests.", aiplatform v1) for the deployed model whose `id` is `DEPLOYED_MODEL_ID` (`deployedModels` is a list, so the source's `value(...)` format joins every model's URI with `;`).
+- Adapted from the official docs: the source's `curl` builds `http://ENDPOINT_ID.aiplatform.googleapis.com/...`, which does not fit the older URI format above; the example sends to the `predictHttpUri` the endpoint reports (`PrivateEndpoints.predictHttpUri`: "Http(s) path to send prediction requests.", aiplatform v1) for the deployed model whose `id` is `DEPLOYED_MODEL_ID` (`deployedModels` is a list, so the source's `value(...)` format joins every model's URI with `;`). The check accepts the two URI formats above (`endpointId`: `[a-z0-9-]`; `DeployedModel.id`: digits, aiplatform v1); another endpoint's URI also fits, so compare it with the printed value.
 
 ## Related
 

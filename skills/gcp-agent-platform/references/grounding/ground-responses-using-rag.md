@@ -32,7 +32,7 @@ case "${LOCATION}" in
   *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
-[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 BODY=$(jq -n --rawfile prompt prompt.txt --argjson top_k SIMILARITY_TOP_K '{
   contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
   tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {

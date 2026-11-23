@@ -139,7 +139,7 @@ case "${LOCATION}" in
   *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
-[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 [ -n "${EXTERNAL_API_KEY:-}" ] || { echo "EXTERNAL_API_KEY is not set" >&2; exit 1; }
 BODY=$(jq -n --rawfile prompt prompt.txt --arg endpoint "EXTERNAL_API_ENDPOINT" '{
   contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],

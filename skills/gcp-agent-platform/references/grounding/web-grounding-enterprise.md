@@ -62,7 +62,7 @@ case "${LOCATION}" in
   *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
-[ -n "$API_HOST" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 BODY=$(jq -n --rawfile prompt prompt.txt '{contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
   tools: [{enterpriseWebSearch: {}}]}') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
