@@ -905,7 +905,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `config` | EvaluationConfig | Output only. The configuration used in the run. |
 | `createTime` | string (google-datetime) | Output only. Timestamp when the evaluation run was created. |
 | `displayName` | string | Optional. User-defined display name of the evaluation run. default: " run - ". |
-| `error` | Status | Output only. Deprecated: Use error_info instead. Errors encountered during execution. REST JSON field name: `errorInfo` (`error_info` in the description). |
+| `error` | Status | Output only. Deprecated: Use error_info instead. Errors encountered during execution. REST JSON field name of the replacement (a separate field with its own type; see its row): `errorInfo` (`error_info` in the description). |
 | `errorInfo` | EvaluationErrorInfo | Output only. Error information for the evaluation run. |
 | `evaluationDataset` | string | Output only. The evaluation dataset that this run is associated with. This field is mutually exclusive with `evaluations`. Format: `projects/{project}/locations/{location}/apps/{app}/evaluationDatasets/{evaluationDataset}` |
 | `evaluationResults` | `array<string>` | Output only. The evaluation results that are part of this run. Format: `projects/{project}/locations/{location}/apps/{app}/evaluations/{evaluation}/results/{result}` |
@@ -959,7 +959,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `scenarioExecutionMode` | string enum | Optional. The execution mode for scenario evaluations. Values: `SCENARIO_EXECUTION_MODE_UNSPECIFIED`, `QUALITY_OPTIMIZED`, `SPEED_OPTIMIZED`. |
 | `scenarioExpectations` | `array<EvaluationScenarioExpectation>` | Required. The ScenarioExpectations to evaluate the conversation produced by the user simulation. |
 | `task` | string | Required. The task to be targeted by the scenario. |
-| `taskCompletionBehavior` | string enum | Optional. Deprecated. Use user_goal_behavior instead. REST JSON field name: `userGoalBehavior` (`user_goal_behavior` in the description). Values: `TASK_COMPLETION_BEHAVIOR_UNSPECIFIED`, `TASK_SATISFIED`, `TASK_REJECTED`. |
+| `taskCompletionBehavior` | string enum | Optional. Deprecated. Use user_goal_behavior instead. REST JSON field name of the replacement (a separate field with its own type; see its row): `userGoalBehavior` (`user_goal_behavior` in the description). Values: `TASK_COMPLETION_BEHAVIOR_UNSPECIFIED`, `TASK_SATISFIED`, `TASK_REJECTED`. |
 | `userFacts` | `array<EvaluationScenarioUserFact>` | Optional. The user facts to be used by the scenario. |
 | `userGoalBehavior` | string enum | Optional. The expected behavior of the user goal. Values: `USER_GOAL_BEHAVIOR_UNSPECIFIED`, `USER_GOAL_SATISFIED`, `USER_GOAL_REJECTED`, `USER_GOAL_IGNORED`. |
 | `variableOverrides` | `map<string, any>` | Optional. Variables / Session Parameters as context for the session, keyed by variable names. Members of this struct will override any default values set by the system. Note, these are different from user facts, which are facts known to the user. Variables are parameters known to the agent: i.e. MDN (phone number) passed by the telephony system. |
@@ -1530,7 +1530,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `defaultLanguageCode` | string | Optional. The default language code of the app. |
 | `enableMultilingualSupport` | boolean | Optional. Enables multilingual support. If `true`, agents in the app will use pre-built instructions to improve handling of multilingual input. |
-| `fallbackAction` | string | Optional. Deprecated: This feature is no longer supported. Use `enable_multilingual_support` instead to improve handling of multilingual input. The action to perform when an agent receives input in an unsupported language. This can be a predefined action or a custom tool call. Valid values are: - A tool's full resource name, which triggers a specific tool execution. - A predefined system action, such as "escalate" or "exit", which triggers an EndSession signal with corresponding metadata to terminate the conversation. REST JSON field name: `enableMultilingualSupport` (`enable_multilingual_support` in the description). |
+| `fallbackAction` | string | Optional. Deprecated: This feature is no longer supported. Use `enable_multilingual_support` instead to improve handling of multilingual input. The action to perform when an agent receives input in an unsupported language. This can be a predefined action or a custom tool call. Valid values are: - A tool's full resource name, which triggers a specific tool execution. - A predefined system action, such as "escalate" or "exit", which triggers an EndSession signal with corresponding metadata to terminate the conversation. REST JSON field name of the replacement (a separate field with its own type; see its row): `enableMultilingualSupport` (`enable_multilingual_support` in the description). |
 | `supportedLanguageCodes` | `array<string>` | Optional. List of languages codes supported by the app, in addition to the `default_language_code`. |
 
 ### `LatencyReport` fields
@@ -1757,11 +1757,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `authorizationCode` | LfA2aV1AuthorizationCodeOAuthFlow | Configuration for the OAuth Authorization Code flow. |
-| `clientCredentials` | LfA2aV1ClientCredentialsOAuthFlow | Configuration for the OAuth Client Credentials flow. |
-| `deviceCode` | LfA2aV1DeviceCodeOAuthFlow | Configuration for the OAuth Device Code flow. |
-| `implicit` | LfA2aV1ImplicitOAuthFlow | Deprecated: Use Authorization Code + PKCE instead. |
-| `password` | LfA2aV1PasswordOAuthFlow | Deprecated: Use Authorization Code + PKCE or Device Code. |
+| `authorizationCode` | LfA2aV1AuthorizationCodeOAuthFlow | Configuration for the OAuth Authorization Code flow. Mutually exclusive with `clientCredentials`, `implicit`, `password`, `deviceCode` (proto `oneof flow`; set at most one; see Notes). |
+| `clientCredentials` | LfA2aV1ClientCredentialsOAuthFlow | Configuration for the OAuth Client Credentials flow. Mutually exclusive with `authorizationCode`, `implicit`, `password`, `deviceCode` (proto `oneof flow`; set at most one; see Notes). |
+| `deviceCode` | LfA2aV1DeviceCodeOAuthFlow | Configuration for the OAuth Device Code flow. Mutually exclusive with `authorizationCode`, `clientCredentials`, `implicit`, `password` (proto `oneof flow`; set at most one; see Notes). |
+| `implicit` | LfA2aV1ImplicitOAuthFlow | Deprecated: Use Authorization Code + PKCE instead. Mutually exclusive with `authorizationCode`, `clientCredentials`, `password`, `deviceCode` (proto `oneof flow`; set at most one; see Notes). |
+| `password` | LfA2aV1PasswordOAuthFlow | Deprecated: Use Authorization Code + PKCE or Device Code. Mutually exclusive with `authorizationCode`, `clientCredentials`, `implicit`, `deviceCode` (proto `oneof flow`; set at most one; see Notes). |
 
 ### `LfA2aV1OpenIdConnectSecurityScheme` fields
 
@@ -1774,13 +1774,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `data` | any | Arbitrary structured `data` as a JSON value (object, array, string, number, boolean, or null). |
+| `data` | any | Arbitrary structured `data` as a JSON value (object, array, string, number, boolean, or null). Mutually exclusive with `text`, `raw`, `url` (proto `oneof content`; set at most one; see Notes). |
 | `filename` | string | An optional `filename` for the file (e.g., "document.pdf"). |
 | `mediaType` | string | The `media_type` (MIME type) of the part content (e.g., "text/plain", "application/json", "image/png"). This field is available for all part types. |
 | `metadata` | `map<string, any>` | Optional. metadata associated with this part. |
-| `raw` | string (byte) | The `raw` byte content of a file. In JSON serialization, this is encoded as a base64 string. |
-| `text` | string | The string content of the `text` part. |
-| `url` | string | A `url` pointing to the file's content. |
+| `raw` | string (byte) | The `raw` byte content of a file. In JSON serialization, this is encoded as a base64 string. Mutually exclusive with `text`, `url`, `data` (proto `oneof content`; set at most one; see Notes). |
+| `text` | string | The string content of the `text` part. Mutually exclusive with `raw`, `url`, `data` (proto `oneof content`; set at most one; see Notes). |
+| `url` | string | A `url` pointing to the file's content. Mutually exclusive with `text`, `raw`, `data` (proto `oneof content`; set at most one; see Notes). |
 
 ### `LfA2aV1PasswordOAuthFlow` fields
 
@@ -1800,11 +1800,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `apiKeySecurityScheme` | LfA2aV1APIKeySecurityScheme | API key-based authentication. |
-| `httpAuthSecurityScheme` | LfA2aV1HTTPAuthSecurityScheme | HTTP authentication (Basic, Bearer, etc.). |
-| `mtlsSecurityScheme` | LfA2aV1MutualTlsSecurityScheme | Mutual TLS authentication. |
-| `oauth2SecurityScheme` | LfA2aV1OAuth2SecurityScheme | OAuth 2.0 authentication. |
-| `openIdConnectSecurityScheme` | LfA2aV1OpenIdConnectSecurityScheme | OpenID Connect authentication. |
+| `apiKeySecurityScheme` | LfA2aV1APIKeySecurityScheme | API key-based authentication. Mutually exclusive with `httpAuthSecurityScheme`, `oauth2SecurityScheme`, `openIdConnectSecurityScheme`, `mtlsSecurityScheme` (proto `oneof scheme`; set at most one; see Notes). |
+| `httpAuthSecurityScheme` | LfA2aV1HTTPAuthSecurityScheme | HTTP authentication (Basic, Bearer, etc.). Mutually exclusive with `apiKeySecurityScheme`, `oauth2SecurityScheme`, `openIdConnectSecurityScheme`, `mtlsSecurityScheme` (proto `oneof scheme`; set at most one; see Notes). |
+| `mtlsSecurityScheme` | LfA2aV1MutualTlsSecurityScheme | Mutual TLS authentication. Mutually exclusive with `apiKeySecurityScheme`, `httpAuthSecurityScheme`, `oauth2SecurityScheme`, `openIdConnectSecurityScheme` (proto `oneof scheme`; set at most one; see Notes). |
+| `oauth2SecurityScheme` | LfA2aV1OAuth2SecurityScheme | OAuth 2.0 authentication. Mutually exclusive with `apiKeySecurityScheme`, `httpAuthSecurityScheme`, `openIdConnectSecurityScheme`, `mtlsSecurityScheme` (proto `oneof scheme`; set at most one; see Notes). |
+| `openIdConnectSecurityScheme` | LfA2aV1OpenIdConnectSecurityScheme | OpenID Connect authentication. Mutually exclusive with `apiKeySecurityScheme`, `httpAuthSecurityScheme`, `oauth2SecurityScheme`, `mtlsSecurityScheme` (proto `oneof scheme`; set at most one; see Notes). |
 
 ### `LfA2aV1SendMessageConfiguration` fields
 
@@ -1827,17 +1827,17 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `message` | LfA2aV1Message | A message from the agent. |
-| `task` | LfA2aV1Task | The task created or updated by the message. |
+| `message` | LfA2aV1Message | A message from the agent. Mutually exclusive with `task` (proto `oneof payload`; set at most one; see Notes). |
+| `task` | LfA2aV1Task | The task created or updated by the message. Mutually exclusive with `message` (proto `oneof payload`; set at most one; see Notes). |
 
 ### `LfA2aV1StreamResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
-| `artifactUpdate` | LfA2aV1TaskArtifactUpdateEvent | An event indicating a task artifact update. |
-| `message` | LfA2aV1Message | A Message object containing a message from the agent. |
-| `statusUpdate` | LfA2aV1TaskStatusUpdateEvent | An event indicating a task status update. |
-| `task` | LfA2aV1Task | A Task object containing the current state of the task. |
+| `artifactUpdate` | LfA2aV1TaskArtifactUpdateEvent | An event indicating a task artifact update. Mutually exclusive with `task`, `message`, `statusUpdate` (proto `oneof payload`; set at most one; see Notes). |
+| `message` | LfA2aV1Message | A Message object containing a message from the agent. Mutually exclusive with `task`, `statusUpdate`, `artifactUpdate` (proto `oneof payload`; set at most one; see Notes). |
+| `statusUpdate` | LfA2aV1TaskStatusUpdateEvent | An event indicating a task status update. Mutually exclusive with `task`, `message`, `artifactUpdate` (proto `oneof payload`; set at most one; see Notes). |
+| `task` | LfA2aV1Task | A Task object containing the current state of the task. Mutually exclusive with `message`, `statusUpdate`, `artifactUpdate` (proto `oneof payload`; set at most one; see Notes). |
 
 ### `LfA2aV1StringList` fields
 
@@ -1968,10 +1968,10 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `EvaluationResultGoldenExpectationOutcome.semanticSimilarityResult` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `EvaluationResultGoldenResultTurnReplayResult.toolInvocationScore` (v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use OverallToolInvocationResult instead."
 - Deprecated: `EvaluationResultScenarioResult.taskCompletionResult` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `EvaluationRun.error` (v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use error_info instead." REST JSON field name: `errorInfo` (`error_info` in the description).
-- Deprecated: `EvaluationScenario.taskCompletionBehavior` (v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use user_goal_behavior instead." REST JSON field name: `userGoalBehavior` (`user_goal_behavior` in the description).
+- Deprecated: `EvaluationRun.error` (v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use error_info instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `errorInfo` (`error_info` in the description).
+- Deprecated: `EvaluationScenario.taskCompletionBehavior` (v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use user_goal_behavior instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `userGoalBehavior` (`user_goal_behavior` in the description).
 - Deprecated: `GenerateEvaluationRequest.source` (v1beta) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `LanguageSettings.fallbackAction` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This feature is no longer supported." "Use `enable_multilingual_support` instead to improve handling of multilingual input." REST JSON field name: `enableMultilingualSupport` (`enable_multilingual_support` in the description).
+- Deprecated: `LanguageSettings.fallbackAction` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: This feature is no longer supported." "Use `enable_multilingual_support` instead to improve handling of multilingual input." REST JSON field name of the replacement (a separate field with its own type; see its row): `enableMultilingualSupport` (`enable_multilingual_support` in the description).
 - Deprecated: `LfA2aV1OAuthFlows.implicit` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE instead."
 - Deprecated: `LfA2aV1OAuthFlows.password` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use Authorization Code + PKCE or Device Code."
 - Mutually exclusive fields of `EvaluationResultGoldenExpectationOutcome`: `observedToolCall`, `observedToolResponse`, `observedAgentResponse`, `observedAgentTransfer`, `observedPayload` are the members of `oneof result` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
@@ -1993,6 +1993,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Mutually exclusive fields of `ImportAppRequest`: `gcsUri`, `appContent` are the members of `oneof app` in the proto (`google/cloud/ces/v1/agent_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1/agent_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `ImportEvaluationsRequest`: `conversationList`, `gcsUri`, `csvContent` are the members of `oneof source` in the proto (`google/cloud/ces/v1beta/evaluation_service.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation_service.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Mutually exclusive fields of `LatencyReportToolLatency`: `tool`, `toolsetTool` are the members of `oneof tool_identifier` in the proto (`google/cloud/ces/v1beta/evaluation.proto`, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/ces/v1beta/evaluation.proto, commit `2ebce05`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LfA2aV1OAuthFlows`: `authorizationCode`, `clientCredentials`, `implicit`, `password`, `deviceCode` are the members of `oneof flow` in the proto (`specification/a2a.proto`, https://github.com/a2aproject/A2A/blob/3303592588e388e62e0f69f701af531d2f4e3991/specification/a2a.proto, commit `3303592`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LfA2aV1Part`: `text`, `raw`, `url`, `data` are the members of `oneof content` in the proto (`specification/a2a.proto`, https://github.com/a2aproject/A2A/blob/3303592588e388e62e0f69f701af531d2f4e3991/specification/a2a.proto, commit `3303592`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LfA2aV1SecurityScheme`: `apiKeySecurityScheme`, `httpAuthSecurityScheme`, `oauth2SecurityScheme`, `openIdConnectSecurityScheme`, `mtlsSecurityScheme` are the members of `oneof scheme` in the proto (`specification/a2a.proto`, https://github.com/a2aproject/A2A/blob/3303592588e388e62e0f69f701af531d2f4e3991/specification/a2a.proto, commit `3303592`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LfA2aV1SendMessageResponse`: `task`, `message` are the members of `oneof payload` in the proto (`specification/a2a.proto`, https://github.com/a2aproject/A2A/blob/3303592588e388e62e0f69f701af531d2f4e3991/specification/a2a.proto, commit `3303592`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
+- Mutually exclusive fields of `LfA2aV1StreamResponse`: `task`, `message`, `statusUpdate`, `artifactUpdate` are the members of `oneof payload` in the proto (`specification/a2a.proto`, https://github.com/a2aproject/A2A/blob/3303592588e388e62e0f69f701af531d2f4e3991/specification/a2a.proto, commit `3303592`), so a message contains at most one of them (for output-only fields, the response contains at most one). The Discovery document does not name the A2A release; these members are the same in the A2A tags `v1.0.0` and `v1.0.1`. The Discovery document has no notation for `oneof` and lists them as independent fields.
 - Source: https://ces.googleapis.com/$discovery/rest?version=v1, https://ces.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related
