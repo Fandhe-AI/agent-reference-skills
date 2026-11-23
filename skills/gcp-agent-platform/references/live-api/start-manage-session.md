@@ -200,7 +200,7 @@ await session.send_client_content(
   )
 ```
 
-Gemini 3.8 Live (`gemini-3.8-live`): send a `BidiGenerateContentContextUpdate` message (Gen AI SDK `send_context_update`; WebSockets `context_update` field).
+Gemini 3.8 Live (`gemini-3.8-live`): send a `BidiGenerateContentContextUpdate` message (Gen AI SDK `send_context_update`; WebSockets `context_update` field; see Notes).
 
 ```python
 from google.genai import types
@@ -280,6 +280,7 @@ config = {
 - Session resumption is disabled by default. Enable it with the `sessionResumption` field of `BidiGenerateContentSetup`; the server then sends periodic `SessionResumptionUpdate` messages.
 - The model and most parameters are immutable once the setup message is processed; system instructions can be adjusted mid-session.
 - Updating system instruction or tools invalidates the prompt cache and can increase latency of the next response. Fields not set keep their values; updates are processed in order.
+- Source inconsistency: the source says "set the `context_update` field of the client message"; the API reference lists `"contextUpdate"`. `send_context_update` is the Python SDK method.
 - A tools update that includes server-side tools: declare `google_search` in the setup message to use Grounding with Google Search after a tools update. Web Grounding for Enterprise, Agent Search and RAG Engine tools can only be declared in the setup message; a `context_update` including them returns `INVALID_ARGUMENT`. Function declarations can be added in any tools update.
 - Concurrent session quotas are checked at session start and apply to both Standard pay-as-you-go and Provisioned Throughput.
 - CMEK: session resumption data can be encrypted with a serving profile (supported in the `us` and `eu` multi-regions; `global` is not supported). Steps: enable the Cloud KMS API and Agent Platform API; create a Cloud KMS key in `us` or `eu`; grant the Gemini Enterprise Agent Platform service agent `roles/cloudkms.cryptoKeyEncrypterDecrypter` on the key; create a serving profile with `scope` set to `GEMINI_LIVE` and `cmekConfig.encryptionSpec.kmsKeyName` set to your key. Details: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
