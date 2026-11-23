@@ -27,7 +27,7 @@ In the Agent Assist console (https://agentassist.cloud.google.com/):
 4. Click **Create new**. The **New Conversation Profile** page is displayed.
 5. Enter a name for the conversation profile. This is the name shown in the CCAI Platform Portal list of available virtual agents.
 6. In the **Choose to use Dialogflow CX** section, turn **ON** the **Enable virtual agent** toggle and enter the `Dialogflow CX Agent ID` in the **Agents** field.
-7. In the **Agents** field, select the virtual agent you created in Dialogflow CX.
+7. In the **Agents** field, select the virtual agent you created in Dialogflow CX. Not in the official docs (the source has no save step): finish creating the profile, then confirm it appears in the **Conversation Profiles** list for this project and location before continuing.
 
 Conversation profiles can use Dialogflow CX versions and environments (isolated spaces where you deploy different versions of the agent).
 
@@ -82,7 +82,6 @@ Virtual agents onboarded using CX Agent Studio use the `BidiStreamingAnalyzeCont
 - Dialogflow CX: when a conversation uses the `StreamingAnalyzeContent` method (the default), CCAI Platform sets the language in the `StreamingAnalyzeContentRequest` message based on the queue language.
 - CX Agent Studio: when a conversation uses the `BidiStreamingAnalyzeContent` method, CCAI Platform doesn't pass the queue language in the request; the conversation language is determined by the agent's language settings (make sure the conversation profile language matches).
 - Key entry: the source only says "you must enter a service key into the CCAI Platform Portal to link a Dialogflow CX virtual agent." Not in the official docs: the source's steps do not show where in the portal the key is entered, and it gives credential steps only for Dialogflow CX, none for ES.
-- Not in the official docs: the source's conversation-profile steps end at selecting the agent, with no save step.
 - You can reuse the earlier service account key file, but the source recommends generating new keys to avoid expired or deactivated keys. The Google Cloud service accounts page might display multiple service accounts; verify the service account `Name` before selecting it.
 - The `Dialogflow API Admin` role grants administrative access to Dialogflow resources in the project, and a service account key is a long-lived credential. Follow https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys and https://docs.cloud.google.com/iam/docs/keys-create-delete.
 - `useBidiStreaming` is a boolean field of `ConversationProfile` in the `dialogflow.v2beta1` Discovery document (`GoogleCloudDialogflowV2beta1ConversationProfile`); it is not in the `dialogflow.v2`, `v3` or `v3beta1` documents. `StreamingAnalyzeContent` and `BidiStreamingAnalyzeContent` are streaming methods that do not appear in any of these Discovery documents.
