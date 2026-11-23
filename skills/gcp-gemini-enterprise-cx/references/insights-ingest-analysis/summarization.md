@@ -30,6 +30,8 @@ case "$rc:$S" in 0:2??) printf '%s' "$R" | jq -es 'length == 1 and (.[0].name | 
 
 ### View summarization results
 
+Not in the official docs: read the operation returned by the create call until `done` is `true` with no `error`, using the [Read the result](./query-metrics-api.md#read-the-result) command with that operation's `name` and the host of the create call, and query the conversation only after that. The source says a later analysis overwrites the latest summary but not what a failed analysis does to `latestSummary`, so an older summary may remain.
+
 Poll the operation returned by the analysis, then query the conversation:
 
 Adapted (not in the official docs): The access token is read into `TOKEN` first (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; the command runs in a subshell that starts with `set +x`, so a shell trace (`set -x`) does not print the token and `TOKEN` does not stay in your shell. `set +a; unset TOKEN;` comes next, so the new token is not exported to curl's environment even if the calling shell has `allexport` (`set -a`) on or has already exported `TOKEN`. `--fail-with-body` makes an HTTP 4xx/5xx response exit non-zero. `-q` (the first argument) makes curl skip `.curlrc`, so a `trace` or `trace-ascii` set there cannot record the credential headers.
