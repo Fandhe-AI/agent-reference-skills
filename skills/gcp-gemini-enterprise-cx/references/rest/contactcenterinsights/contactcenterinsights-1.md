@@ -1066,7 +1066,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the assessment rule. Required. The location to create a assessment rule for. Format: `projects/{project}/locations/{location}` (placeholders restored from the `flatPath`; see Notes). |
-| `assessmentRuleId` | query | string | no | Optional. A unique ID for the new AssessmentRule. This ID will become the final component of the AssessmentRule's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. |
+| `assessmentRuleId` | query | string | no | Optional. A unique ID for the new AssessmentRule. This ID will become the final component of the AssessmentRule's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. Send an ID of 4-63 characters that matches the pattern: the pattern accepts 1-63 characters, while the text says 4-64 (source inconsistency; see Notes). |
 
 ### `contactcenterinsights.projects.locations.assessmentRules.delete` parameters
 
@@ -1246,7 +1246,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the AuthorizedView. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/authorizedViewSets/{authorizedViewSetsId}`. |
-| `authorizedViewId` | query | string | no | Optional. A unique ID for the new AuthorizedView. This ID will become the final component of the AuthorizedView's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments |
+| `authorizedViewId` | query | string | no | Optional. A unique ID for the new AuthorizedView. This ID will become the final component of the AuthorizedView's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments Send an ID of 4-63 characters that matches the pattern: the pattern accepts 1-63 characters, while the text says 4-64 (source inconsistency; see Notes). |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.authorizedViews.delete` parameters
 
@@ -1351,7 +1351,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the AuthorizedViewSet. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `authorizedViewSetId` | query | string | no | Optional. A unique ID for the new AuthorizedViewSet. This ID will become the final component of the AuthorizedViewSet's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments |
+| `authorizedViewSetId` | query | string | no | Optional. A unique ID for the new AuthorizedViewSet. This ID will become the final component of the AuthorizedViewSet's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. See https://google.aip.dev/122#resource-id-segments Send an ID of 4-63 characters that matches the pattern: the pattern accepts 1-63 characters, while the text says 4-64 (source inconsistency; see Notes). |
 
 ### `contactcenterinsights.projects.locations.authorizedViewSets.delete` parameters
 
@@ -1671,7 +1671,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent resource of the dashboard. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `dashboardId` | query | string | no | Optional. A unique ID for the new Dashboard. This ID will become the final component of the Dashboard's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. |
+| `dashboardId` | query | string | no | Optional. A unique ID for the new Dashboard. This ID will become the final component of the Dashboard's resource name. If no ID is specified, a server-generated ID will be used. This value should be 4-64 characters and must match the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`. Send an ID of 4-63 characters that matches the pattern: the pattern accepts 1-63 characters, while the text says 4-64 (source inconsistency; see Notes). |
 
 ### `contactcenterinsights.projects.locations.dashboards.delete` parameters
 
@@ -1908,6 +1908,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Field masks in a REST URL: the descriptions list proto field names in snake_case. In a REST URL the field mask is the JSON form, and the protobuf `field_mask.proto` (tag v33.1, https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto) says under "JSON Encoding of Field Masks": "In JSON, a field mask is encoded as a single string where paths are separated by a comma. Fields name in each path are converted to/from lower-camel naming conventions.".
 - Corrected from the Discovery document: the `pageToken` descriptions of `assessments.list` and `authorizedViews.search` name another method (`ListAssessmentRules` and `ListAuthorizedViews`); their responses are `GoogleCloudContactcenterinsightsV1ListAssessmentsResponse` and `GoogleCloudContactcenterinsightsV1SearchAuthorizedViewsResponse`, so pass the `nextPageToken` of the previous response of the same method.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
+- Source inconsistency: the descriptions of `assessmentRuleId`, `authorizedViewId`, `authorizedViewSetId` and `dashboardId` say the value "should be 4-64 characters" and give the regular expression `^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`, which accepts 1-63 characters. The public v1 proto at googleapis commit `2ebce05` does not contain this expression, so the limit that the server enforces is not confirmed. An ID of 4-63 characters that matches the expression satisfies both statements; check the length separately if you reuse the expression for validation.
 
 ## Related
 
