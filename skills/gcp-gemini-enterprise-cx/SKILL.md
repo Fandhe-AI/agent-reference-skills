@@ -66,7 +66,7 @@ skills/gcp-gemini-enterprise-cx/
 
 完成形では手書きのガイドは 8 カテゴリ・計 69 ページ。`references/rest/` `references/rest-schemas/`（後続 PR で投入） の API（3）: `ces`（Gemini Enterprise for Customer Experience API）/ `contactcenteraiplatform`（Contact Center AI Platform API）/ `contactcenterinsights`（Contact Center AI Insights API）。
 
-`references/iam/` のファイル（5）: `ces-1`（11 ロール・13 権限）/ `ces-2`（続きの 72 権限）/ `contactcenteraiplatform`（3 ロール・14 権限）/ `contactcenterinsights-1`（6 ロール・87 権限）/ `contactcenterinsights-2`（続きの 104 権限）。
+`references/iam/` のファイル（5、行数は権限の逆引き表の掲載行数で、ロールが含む権限の総数ではない）: `ces-1`（11 ロール・逆引き表 13 行）/ `ces-2`（逆引き表の続き 72 行）/ `contactcenteraiplatform`（3 ロール・逆引き表 14 行）/ `contactcenterinsights-1`（6 ロール・逆引き表 87 行）/ `contactcenterinsights-2`（逆引き表の続き 104 行）。
 
 ## 探索手順
 
