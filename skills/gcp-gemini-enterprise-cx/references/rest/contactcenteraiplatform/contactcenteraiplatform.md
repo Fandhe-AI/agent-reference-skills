@@ -130,7 +130,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Value for parent. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}`. |
-| `contactCenterId` | query | string | yes | Required. Id of the requesting object If auto-generating Id server-side, remove this field and contact_center_id from the method_signature of Create RPC |
+| `contactCenterId` | query | string | yes | Required. Id of the requesting object; send it in the request (an API implementer note on the Create RPC is omitted; see Notes). |
 | `requestId` | query | string | no | Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000). |
 
 ### `contactcenteraiplatform.projects.locations.contactCenters.delete` parameters
@@ -228,6 +228,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Source: https://contactcenteraiplatform.googleapis.com/$discovery/rest?version=v1alpha1 (https://developers.google.com/discovery)
 - Source inconsistency: the Discovery description of `updateMask` on `contactCenters.patch` starts with "Required." and also says "If the user does not provide a mask then all fields will be overwritten." The Discovery document does not say which applies, and `googleapis/googleapis` has no proto for this API, so this page keeps the text and tells you to send a mask.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
+- Shortened from the Discovery document: the `contactCenterId` description of `contactCenters.create` reads "Required. Id of the requesting object If auto-generating Id server-side, remove this field and contact_center_id from the method_signature of Create RPC". The second sentence is a note for whoever implements the API, so the table keeps only "Required." The Discovery `required` flag is not set on this parameter and `googleapis/googleapis` has no proto for this API, so whether the server accepts a request without it is not confirmed.
 
 ## Related
 
