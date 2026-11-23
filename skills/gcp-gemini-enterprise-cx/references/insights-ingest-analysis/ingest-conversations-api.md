@@ -143,9 +143,9 @@ curl -q --fail-with-body -X PATCH \
     "https://${INSIGHTS_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/settings?updateMask=redactionConfig" )
 ```
 
-To change the speech default as a separate step, save the body below as `speech-settings-request.json` and run the command above with `-d @speech-settings-request.json` and `?updateMask=speechConfig`.
+To change the speech default as a separate step, save the body below as `speech-settings-request.json` and run the command above with `-d @speech-settings-request.json` and `?updateMask=speechConfig.speechRecognizer`.
 
-Adapted (not in the official docs): a `Settings` body with only `speechConfig` (`SpeechConfig.speechRecognizer`), so this step does not change the redaction default.
+Adapted (not in the official docs): a `Settings` body with only `speechConfig` (`SpeechConfig.speechRecognizer`), and a mask that names only that subfield, so this step does not change the redaction default or `SpeechConfig.disableWordTimeOffsets`.
 
 ```json
 {
@@ -193,6 +193,7 @@ Adapted (not in the official docs): added the two missing commas after `"custom_
 - Adapted from the official docs: the bulk-ingest and settings commands choose the host with a `case` allowlist of the resource locations on the regionalization page (the global `contactcenterinsights.googleapis.com` for `us-central1`, `LOCATION-contactcenterinsights.googleapis.com` for the 16 regional locations), so the token is sent only to a listed Google API host; the source uses the fixed global host. The command also reads `bulk-request.json` instead of the source's `request.json`.
 - Adapted from the official docs: the bulk-import flow first runs `gcloud storage ls --recursive` (gcloud 593.0.0) on the bucket taken from `bulk-request.json` and sends the import only if the listing succeeds and you confirm, because the table says "All files in a bucket" and the official docs do not say that a prefix limits the import.
 - Adapted from the official docs: the bulk-import flow stops if `bulk-request.json` has a `redactionConfig`, because a request value overrides the default in Settings (Discovery, `IngestConversationsRequest.redactionConfig`: "Optional, will default to the config specified in Settings.") and the steps confirm only that default. To use another config for one import, remove that check and review the value you send.
+- Adapted from the official docs: the speech step's mask is `speechConfig.speechRecognizer` instead of the source's `speech_config`, because the body does not set `disableWordTimeOffsets` and the official docs do not say whether a message named in the mask is merged or replaced. The source's own settings mask also uses a nested path (`analysis_config.upload_conversation_analysis_percentage`). This mask was not sent to the live API.
 - Adapted from the official docs: the source metadata example lacks the commas after `"custom_key": "custom value"` and `"conversation_id": "custom-conversation-id"`; they were added so the block is valid JSON, and the `start_time` format string `"%Y-%m-%d%ET%H:%M:%E*S%Ez"` is replaced with the example timestamp `"2026-01-15T09:30:00.000Z"`.
 - Adapted from the official docs: the source's single-file upload body leaves `AUDIO_URI`, `DEIDENTIFY_TEMPLATE`, `INSPECT_TEMPLATE` and `RECOGNIZER_NAME` unquoted; the page quotes them so the body is valid JSON.
 - Prerequisites: enable the Cloud Storage, Speech-to-Text, Sensitive Data Protection and CX Insights APIs; save dual-channel audio and transcript files in a Cloud Storage bucket with the standard storage class, in a location nearest to you; give the Speech-to-Text and CX Insights service agents access to the bucket objects. Metadata files must be in their own bucket with names matching the conversation file (`gs://transcript-bucket-name/conversation.mp3` and `gs://metadata-bucket-name/conversation.json`).

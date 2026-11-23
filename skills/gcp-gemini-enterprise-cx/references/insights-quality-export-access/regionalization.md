@@ -35,6 +35,8 @@ Response:
 
 With the Python client, both the host and the resource location must be updated to point to the regional instance.
 
+Not in the official docs: this client uses ADC. Run it in the shell where you ran `gcloud auth application-default login` (before-you-begin.md in insights-ingest-analysis), or with the same `CLOUDSDK_CONFIG` and no other `GOOGLE_APPLICATION_CREDENTIALS`; otherwise it can use another account.
+
 Adapted (not in the official docs): the source's fragment gets its imports, a `project_id` placeholder and the `client.list_conversations(request=request)` call that sends the request, and is tagged `python`.
 
 ```python
