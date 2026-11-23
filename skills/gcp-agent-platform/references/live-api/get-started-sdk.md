@@ -25,8 +25,12 @@ cd gemini/multimodal-live-api/native-audio-websocket-demo-apps/plain-js-python-s
 
 The only variable needed is the project ID. Replace `PROJECT_ID` with your Google Cloud project ID.
 
+Adapted (not in the official docs): keeps the other lines of an existing `.env` and writes `PROJECT_ID` as the last line. Replace only the value after `=` in the `echo` (Notes).
+
 ```bash
-echo "PROJECT_ID=PROJECT_ID" > .env
+touch .env &&
+new_env=$(grep -Eav '^[[:space:]]*(export[[:space:]]+)?PROJECT_ID[[:space:]]*=' .env || [ $? -eq 1 ] && echo "PROJECT_ID=PROJECT_ID") &&
+printf '%s\n' "$new_env" > .env
 ```
 
 ### Backend connection
@@ -66,6 +70,7 @@ Then open http://localhost:8000 and click **Connect**.
 - The demo app is on GitHub, not part of the docs; review it before running.
 - This uses the Agent Platform endpoint with ADC; Gemini Developer API keys belong to the `google-gemini-api` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/get-started-sdk (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `echo "PROJECT_ID=PROJECT_ID" > .env` erases an existing `.env` on rerun. The example reads the file first and rewrites it with its other lines. `main.py` at the pinned commit calls `load_dotenv()` and reads `os.getenv("PROJECT_ID", "your-gcp-project-id")`.
 - Adapted from the official docs: the source clones the default branch; the example checks out `dd197f1e2f2df59514a76854d19e832541533c19` (https://github.com/GoogleCloudPlatform/generative-ai/commit/dd197f1e2f2df59514a76854d19e832541533c19, the commit checked). At that commit the directory has `main.py`, `gemini_live.py`, `requirements.txt` and `frontend/` as listed above, `main.py` reads `PROJECT_ID` from `.env` and serves on port 8000, and `gemini_live.py` (lines 143-146) starts `send_audio`, `send_video`, `send_text` and `receive_loop` with `asyncio.create_task`. Source inconsistency: the guide's block runs `asyncio.gather(send_audio(), send_video(), receive_responses())`, but the file has no `receive_responses` and no `gather`, so the example shows the file's four `create_task` lines instead.
 
 ## Related

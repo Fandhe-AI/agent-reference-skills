@@ -108,13 +108,14 @@ endpoint.predict(instances=instances, use_dedicated_endpoint=True)
 
 ### Raw inference (gcloud)
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and single-quoted `--request` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, and the request body is read from `raw-request.json` (save it there first) (Notes).
 
 ```bash
+[ -s raw-request.json ] || { echo "raw-request.json is missing or empty" >&2; false; } &&
  gcloud ai endpoints raw-predict ENDPOINT_ID \
      --region=LOCATION_ID \
      --project=PROJECT_ID \
-     --request='REQUEST'
+     --request=@raw-request.json
 ```
 
 With an image file and the matching `Content-Type` header:
@@ -228,7 +229,7 @@ def invoke_tabular_sample(
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/get-online-predictions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. `--request` is single-quoted so an inline request with spaces stays one argument.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. `--request=@raw-request.json` replaces the inline `REQUEST`, so quotes and `$(...)` in the body never reach the shell (gcloud 593.0.0: "the rest should be a file name to read the request from").
 
 ## Related
 

@@ -123,7 +123,7 @@ config = {
 | Arabic (Egyptian) | ar-EG |
 | Bengali (Bangladesh) | bn-BD |
 | Dutch (Netherlands) | nl-NL |
-| English (India) | en-IN \& hi-IN bundle |
+| English (India) | en-IN |
 | English (US) | en-US |
 | French (France) | fr-FR |
 | German (Germany) | de-DE |
@@ -153,6 +153,7 @@ config = {
 - Recording tips: speak naturally (no "radio voice"), limit background noise, smile slightly. Recommended scripts: a phonetic standard script (best overall quality) and a storyteller script (emotion and dynamic range); see the source page for the texts. A custom voice can be paired with a prebuilt or custom avatar (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-live-avatars).
 - Adapted from the official docs: `audio/pcm;rate=...` carries no channel count, so a stereo WAV (interleaved left and right samples) is rejected with `getnchannels() != 1`.
 - Corrected from the official docs: `"mime_type": "VOICE_MIME_TYPEaudio/pcm;rate=24000"` mixes the placeholder with an example value. Adapted from the official docs: the source reads the whole WAV file into `wav_b64` but sends the `VOICE_SAMPLE` placeholder; the example sends the base64 of the PCM frames only (without the WAV header, which `wave` separates), with `mime_type` `audio/pcm;rate=` and the file's sample rate. The source's `VOICE_SAMPLE` / `VOICE_MIME_TYPE` steps do not apply here.
+- Corrected from the official docs: the BCP-47 cell for English (India) reads "en-IN \& hi-IN bundle", which is not one language tag, and `SpeechConfig.language_code` is a single string (google-genai 3.6.1), so the table gives `en-IN`. The source does not explain the bundle; Hindi has its own row (`hi-IN`). Source inconsistency: this table is headed "BCP-47 Code", while the SDK and REST `languageCode` field says "The language code (ISO 639-1) for the speech synthesis."; the page's `en-US` example and the table's tags are kept.
 - When VAD detects an interruption, the ongoing generation is canceled and discarded; only information already sent to the client stays in the session history. The source says the server reports the interruption in a `BidiGenerateContentServerContent` message and then "sends a `BidiGenerateContentServerContent` message with the IDs of the canceled calls"; the Live API reference defines the canceled call IDs in `BidiGenerateContentToolCallCancellation` (the `toolCallCancellation` server message) and the interruption as `serverContent.interrupted`, so stop playback on `interrupted` and cancel tool calls on `toolCallCancellation` (not in the official docs for this page).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/live-api/configure-language-voice (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the VAD example sets both sensitivities to `"low"`. In google-genai 3.6.1, `StartSensitivity` and `EndSensitivity` have only `*_UNSPECIFIED`, `*_HIGH` and `*_LOW` values (`START_SENSITIVITY_LOW`, `END_SENSITIVITY_LOW`), and `LiveConnectConfig` turns `"low"` into an unknown member with the warning "low is not a valid StartSensitivity".

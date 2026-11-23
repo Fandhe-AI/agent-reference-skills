@@ -77,10 +77,11 @@ curl -q --fail-with-body -X POST --data-binary @GET_POLICY_JSON_FILE \
 
 Copy the policy returned by `getIamPolicy` to a new file, `CURRENT_POLICY_JSON_FILE`, then build `SET_POLICY_JSON_FILE` from it. This keeps the fetched `etag`, `version` and every other field inside `policy`: `{"policy": {"version": ..., "etag": "...", "bindings": [...]}}`.
 
-Adapted (not in the official docs): the source does not build this file or show the `policy` wrapper; the command fails if the copied policy has no `etag` (Notes).
+Adapted (not in the official docs): the source does not build this file or show the `policy` wrapper; the command fails if the copied policy has no `etag`, and does not overwrite an existing `SET_POLICY_JSON_FILE`, which holds your edits; use a new name to rebuild (Notes).
 
 ```bash
-jq -e 'if (.etag | type == "string" and length > 0) then {policy: .} else error("no etag in policy") end' CURRENT_POLICY_JSON_FILE > SET_POLICY_JSON_FILE
+set_policy=$(jq -e 'if (.etag | type == "string" and length > 0) then {policy: .} else error("no etag in policy") end' CURRENT_POLICY_JSON_FILE) &&
+(set -C; printf '%s\n' "$set_policy" > SET_POLICY_JSON_FILE)
 ```
 
 In `.policy.bindings` of `SET_POLICY_JSON_FILE`, for each role below, add `PRINCIPAL` to the `members` of an existing binding for that role that has no `condition`; if there is none, add the binding as shown. Leave bindings that have a `condition` unchanged:
@@ -127,6 +128,7 @@ curl -q --fail-with-body -X POST --data-binary @SET_POLICY_JSON_FILE \
 - Important: projects added to a configured folder later do not automatically have Gemini Cloud Assist enabled; enable it for each new project.
 - At folder level, API enablement applies to all existing projects in the folder; block exceptions with the "Restrict Resource Service Usage" organization policy constraint on those projects.
 - Adapted from the official docs: the source does not poll the long-running operation that `services:enable` returns. The example reads `GET https://serviceusage.googleapis.com/v1/{+name}` (`serviceusage.operations.get`) unless the response is already `done`. Before `setIamPolicy` it reads `serviceusage.services.batchGet` (`parent` is `projects/123`, at most 30 `names`) and requires exactly the five `name`s with `state` `ENABLED`. Needs `jq`.
+- Adapted from the official docs: the build step uses `set -C` so that a rerun cannot erase edits already made in `SET_POLICY_JSON_FILE`.
 - The source says to copy the project's IAM policy to a JSON file, add the two role bindings and POST that file to `setIamPolicy`. The Resource Manager v1 Discovery document (`cloudresourcemanager.v1`) defines the `projects.setIamPolicy` request body as `SetIamPolicyRequest` with the fields `policy` and `updateMask`, so the file must contain `{"policy": {...}}` with the edited policy (including its `etag`) inside `policy`; the source does not show this wrapper. `getIamPolicy` takes `GetIamPolicyRequest` with `options` (the `requestedPolicyVersion` body above).
 - Adapted from the official docs: the source names both request files `JSON_FILE_NAME`, each "the path for the JSON file that you created in the previous step"; the examples use `GET_POLICY_JSON_FILE` for the `options` body and `SET_POLICY_JSON_FILE`, built from the fetched policy, for the `policy` body. `Policy.etag` (`cloudresourcemanager.v1`): "If you use IAM Conditions, you must include the `etag` field whenever you call `setIamPolicy`. If you omit this field, then IAM allows you to overwrite a version `3` policy with a version `1` policy, and all of the conditions in the version `3` policy are lost." The file check is not from the docs; it does not compare the file with the current policy.
 - Required APIs: `geminicloudassist.googleapis.com` (enabling it also enables the Gemini for Google Cloud API, `cloudaicompanion.googleapis.com`), plus `cloudasset.googleapis.com`, `designcenter.googleapis.com`, `appoptimize.googleapis.com` and `apphub.googleapis.com`. Roles to grant: Gemini Cloud Assist User (`roles/geminicloudassist.user`) and Cloud Asset Viewer (`roles/cloudasset.viewer`).

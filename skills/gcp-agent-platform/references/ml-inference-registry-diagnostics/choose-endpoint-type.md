@@ -10,11 +10,13 @@ Deploying a model for online inference needs an endpoint. Types: dedicated publi
 
 Tuned Gemini models can only be deployed to shared public endpoints, and private services access endpoints have no encryption in transit (see the table below). Creating a private endpoint (private services access) by adding `--network`:
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and quoted `--display-name` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, and the display name is read from `endpoint-name.txt` (save it there first) (Notes).
 
 ```bash
+endpoint_name=$(cat endpoint-name.txt) && [ -n "$endpoint_name" ] ||
+{ echo "endpoint-name.txt is missing or empty" >&2; false; } &&
 gcloud beta ai endpoints create \
-  --display-name="ENDPOINT_DISPLAY_NAME" \
+  --display-name="$endpoint_name" \
   --network=FULLY_QUALIFIED_NETWORK_NAME \
   --region=REGION \
   --project=PROJECT_ID
@@ -57,7 +59,7 @@ The `AutoML models and explainability` row of the table below is copied from the
 - The comparison table is copied from the source, including its links; the cost row names "Vertex AI Inference" and links to the Agent Platform pricing page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/using-private-endpoints (same scope; this page has no code).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/choose-endpoint-type (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. `--display-name` is quoted so a value with spaces stays one argument.
+- Adapted from the official docs: the source's gcloud commands on this page have no `--project`, so they act on the active gcloud configuration's project; the examples name `--project=PROJECT_ID`. Display names are free text, so `--display-name` comes from `endpoint-name.txt` through a quoted variable, so spaces, apostrophes and `$(...)` in the name stay literal. Project, region, network and numeric IDs stay placeholders because their formats are restricted.
 
 ## Related
 
