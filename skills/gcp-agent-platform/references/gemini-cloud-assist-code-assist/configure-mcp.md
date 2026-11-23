@@ -10,6 +10,10 @@ Model Context Protocol (MCP) exposes Gemini Cloud Assist and Application Design 
 
 Important (from the source): Integrating Gemini Cloud Assist with third-party tools using MCP is in private preview. To request access, contact your Google Cloud account team.
 
+### Enable the MCP service
+
+Before configuring a client: "Enable the MCP service in your project". The source's command, `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`, is not in the gcloud 593.0.0 help (`gcloud beta api-registry mcp enable` is marked removed), so follow [Before you begin](https://docs.cloud.google.com/cloud-assist/configure-mcp#before_you_begin) and install the gcloud beta components.
+
 ### Authenticate with Application Default Credentials
 
 ```bash
@@ -149,7 +153,6 @@ Skill file layout for Gemini CLI:
 - Recommended skill routing in the source's `SKILL.md`: `design_infra` commands are `manage_app_design`, `generate_terraform`, `generate_gcloud`, `generate_bigquery`, `generate_kubernetes_yaml` and `debug_deployment`; `invoke_operation` operation types are `GKE_APPLY` (raw YAML manifests) and `GKE_PATCH` (JSON patches), with `userQuery` as a stringified JSON object holding `operation_type` and `gke_apply` or `gke_patch` details; every Gemini Cloud Assist tool returns a `contextId` to pass on later turns.
 - Preview terms apply (Pre-GA Offering Terms).
 - Do not treat these MCP tools as stable APIs or configure them through procedural API clients; tool names and parameters may be renamed, redefined, removed or added. The capabilities stay stable but the invocation interface changes.
-- The source step "Enable the MCP service in your project" uses `gcloud beta services mcp enable geminicloudassist.googleapis.com --project=PROJECT_ID`; that command is not present in the gcloud 593.0.0 help (only a removed `gcloud beta api-registry mcp enable` exists), so it is not reproduced in a fence. Verify it against your installed gcloud. Also install the gcloud CLI beta components.
 - Adapted from the official docs: Gemini CLI 0.70.0 installs a GitHub URL with no `--ref` from the latest release (`fetchReleaseFromGithub`, https://github.com/google-gemini/gemini-cli/blob/v0.70.0/packages/cli/src/config/extensions/github.ts), which was `v0.8.0` (`d225f7b`) on 2026-11-23. `main` (`07c3c8c`) has no root `gemini-extension.json`; its guide installs `plugins/cloud-operator`, a different extension with the `autocloud` server (https://github.com/GoogleCloudPlatform/gemini-cloud-assist-mcp/blob/07c3c8c1a52449ed5ef428ade99269864db2e852/plugins/cloud-operator/README.md). To use another commit, replace the SHA with one that has that root file.
 - Creating an OAuth 2.0 client needs `oauthconfig.clients.create`, which `roles/geminicloudassist.user` normally lacks; for third-party clients that need OAuth credentials (Claude, ChatGPT, Cursor) the source recommends that an administrator creates one shared client ID and secret per client tool. Treat client secrets like passwords; the secret can be copied only once. Keep secrets in environment variables as the Cursor block does.
 - Gemini Enterprise is an organization-wide configuration: an administrator registers both MCP servers once as custom MCP server data stores (Gemini Enterprise > Data stores > Custom MCP Server, entering the OAuth client ID and secret). This is distinct from Integration Connectors (`gcp-integration`); the Gemini Enterprise side is covered by `gcp-agent-search`.
