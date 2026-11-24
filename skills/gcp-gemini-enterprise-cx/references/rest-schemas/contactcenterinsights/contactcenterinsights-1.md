@@ -6,7 +6,7 @@ source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Message types referenced by the methods listed under `references/rest/contactcenterinsights/`.
+Message types in the `schemas` of the v1 Discovery document. Not all of them are referenced by the methods listed under `references/rest/contactcenterinsights/`: the `V1alpha1` and `V1main` copies are not, so to look up a request or response, use the full type name in the method entry.
 
 ### `GoogleCloudCesV1mainAgentTransfer`
 
@@ -729,7 +729,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudCesV1mainAgentTransfer` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `TARGET_AGENT`; replace it with your value.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `TARGET_AGENT`; replace it with your value.
 
 ```json
 {
@@ -873,7 +873,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `active` | boolean | If true, apply this rule to conversations. Otherwise, this rule is inactive and saved as a draft. |
 | `analysisPercentage` | number (double) | Percentage of conversations that we should apply this analysis setting automatically, between \[0, 1\]. For example, 0.1 means 10%. Conversations are sampled in a determenestic way. The original runtime_percentage & upload percentage will be replaced by defining filters on the conversation. |
-| `annotatorSelector` | GoogleCloudContactcenterinsightsV1AnnotatorSelector | Selector of annotators to run and the phrase matchers to use for conversations that matches the conversation_filter. If not specified, NO annotators will be run. |
+| `annotatorSelector` | GoogleCloudContactcenterinsightsV1AnnotatorSelector | Selector of annotators to run and the phrase matchers to use for conversations that matches the `conversationFilter` (`conversation_filter` in the description). If not specified, NO annotators will be run. |
 | `conversationFilter` | string | Filter for the conversations that should apply this analysis rule. An empty filter means this analysis rule applies to all conversations. Refer to https://cloud.google.com/contact-center/insights/docs/filtering for details. |
 | `createTime` | string (google-datetime) | Output only. The time at which this analysis rule was created. |
 | `displayName` | string | Display Name of the analysis rule. |
@@ -893,8 +893,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if run_issue_model_annotator is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
-| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if run_phrase_matcher_annotator is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
+| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if `runIssueModelAnnotator` (`run_issue_model_annotator` in the description) is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
+| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if `runPhraseMatcherAnnotator` (`run_phrase_matcher_annotator` in the description) is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
 | `qaConfig` | GoogleCloudContactcenterinsightsV1AnnotatorSelectorQaConfig | Configuration for the QA annotator. |
 | `runAutoLabelingAnnotator` | boolean | Optional. Whether to run the auto-labeling annotator. If true, the auto-labeling annotator will be run. This is a non-billable operation designed for fixing or backfilling custom labels. |
 | `runEntityAnnotator` | boolean | Whether to run the entity annotator. |
@@ -925,7 +925,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `conversationProfile` | string | Resource name of the Dialogflow conversation profile. Format: projects/{project}/locations/{location}/conversationProfiles/{conversation_profile} |
-| `generator` | string | The resource name of the existing created generator. Format: `projects/<Project ID>/locations/<Location ID>/generators/<Generator ID>` (placeholders inferred; the official example uses `global`; see Notes). |
+| `generator` | string | The resource name of the existing created generator. Official example: `projects/PROJECT_ID/locations/global/generators/generator_id` (other locations are not confirmed; see Notes). |
 | `summarizationModel` | string enum | Default summarization model to be used. Values: `SUMMARIZATION_MODEL_UNSPECIFIED`, `BASELINE_MODEL` (deprecated; use `generator`, see Notes), `BASELINE_MODEL_V2_0` (deprecated; use `generator`, see Notes). |
 
 ### `GoogleCloudContactcenterinsightsV1AnswerFeedback` fields
@@ -975,7 +975,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationFilter` | string | A filter to reduce conversation results to a specific subset. The AuthorizedView's assigned permission (read/write) could be applied to the subset of conversations. If conversation_filter is empty, there is no restriction on the conversations that the AuthorizedView can access. Having \*authorizedViews.get\* access to the AuthorizedView means having the same read/write access to the Conversations (as well as metadata/annotations linked to the conversation) that this AuthorizedView has. |
+| `conversationFilter` | string | A filter to reduce conversation results to a specific subset. The AuthorizedView's assigned permission (read/write) could be applied to the subset of conversations. If `conversationFilter` (`conversation_filter` in the description) is empty, there is no restriction on the conversations that the AuthorizedView can access. Having \*authorizedViews.get\* access to the AuthorizedView means having the same read/write access to the Conversations (as well as metadata/annotations linked to the conversation) that this AuthorizedView has. |
 | `createTime` | string (google-datetime) | Output only. The time at which the authorized view was created. |
 | `displayName` | string | Display Name. Limit 64 characters. |
 | `name` | string | Identifier. The resource name of the AuthorizedView. Format: projects/{project}/locations/{location}/authorizedViewSets/{authorized_view_set}/authorizedViews/{authorized_view} |
@@ -999,11 +999,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `active` | boolean | Whether the rule is active. |
-| `conditions` | `array<GoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition>` | Conditions to apply for auto-labeling the label_key. Representing sequential block of if .. else if .. else statements. The value of the first matching condition will be used. |
+| `conditions` | `array<GoogleCloudContactcenterinsightsV1AutoLabelingRuleLabelingCondition>` | Conditions to apply for auto-labeling the `labelKey` (`label_key` in the description). Representing sequential block of if .. else if .. else statements. The value of the first matching condition will be used. |
 | `createTime` | string (google-datetime) | Output only. The time at which this rule was created. |
 | `description` | string | The description of the rule. |
 | `displayName` | string | The user-provided display name of the rule. |
-| `labelKey` | string | The label key. This is also the {auto_labeling_rule} in the resource name. Only settable if label_key_type is LABEL_KEY_TYPE_CUSTOM. |
+| `labelKey` | string | The label key. This is also the {auto_labeling_rule} in the resource name. Only settable if `labelKeyType` (`label_key_type` in the description) is LABEL_KEY_TYPE_CUSTOM. |
 | `labelKeyType` | string enum | The type of the label key. Values: `LABEL_KEY_TYPE_UNSPECIFIED`, `LABEL_KEY_TYPE_CUSTOM`. |
 | `name` | string | Identifier. The resource name of the auto-labeling rule. Format: projects/{project}/locations/{location}/autoLabelingRules/{auto_labeling_rule} |
 | `updateTime` | string (google-datetime) | Output only. The most recent time at which the rule was updated. |
@@ -1026,7 +1026,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `partialErrors` | `array<GoogleRpcStatus>` | Output only. Partial errors during bulk analyze operation that might cause the operation output to be incomplete. |
 | `relabel` | boolean | Output only. Deprecated: Use `request.annotator_selector.run_auto_labeling_annotator` instead. If true, the labeling rules will be re-evaluated for the conversations. REST JSON path of the replacement: `request.annotatorSelector.runAutoLabelingAnnotator` (`request.annotator_selector.run_auto_labeling_annotator` in the description). |
 | `request` | GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsRequest | The original request for bulk analyze. |
-| `totalRequestedAnalysesCount` | integer (int32) | Total number of analyses requested. Computed by the number of conversations returned by `filter` multiplied by `analysis_percentage` in the request. |
+| `totalRequestedAnalysesCount` | integer (int32) | Total number of analyses requested. Computed by the number of conversations returned by `filter` multiplied by `analysisPercentage` (`analysis_percentage` in the description) in the request. |
 
 ### `GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsRequest` fields
 
@@ -1061,7 +1061,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `filter` | string | Filter used to select the subset of conversations to delete. |
 | `force` | boolean | If set to true, all of this conversation's analyses will also be deleted. Otherwise, the request will only succeed if the conversation has no analyses. |
 | `maxDeleteCount` | integer (int32) | Maximum number of conversations to delete. |
-| `parent` | string | Required. The parent resource to delete conversations from. Format: projects/{project}/locations/{location} |
+| `parent` | string | Required. The parent resource to delete conversations from. Format follows the method route: `projects/{project}/locations/{location}` for `locations.conversations.bulkDelete`, `projects/{project}/locations/{location}/datasets/{dataset}` for `locations.datasets.conversations.bulkDelete` (corrected; see Notes and the method tables in references/rest/contactcenterinsights). |
 
 ### `GoogleCloudContactcenterinsightsV1BulkDeleteFeedbackLabelsMetadata` fields
 
@@ -1075,7 +1075,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `filter` | string | Optional. A filter to reduce results to a specific subset. Supports disjunctions (OR) and conjunctions (AND). Supported fields: \* `issue_model_id` \* `qa_question_id` \* `qa_scorecard_id` \* `min_create_time` \* `max_create_time` \* `min_update_time` \* `max_update_time` \* `feedback_label_type`: QUALITY_AI, TOPIC_MODELING |
-| `parent` | string | Required. The parent resource for new feedback labels. |
+| `parent` | string | Required. The parent resource of the existing feedback labels to delete (corrected; see Notes). Its format follows the method route (location or dataset). |
 
 ### `GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsMetadata` fields
 
@@ -1100,14 +1100,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationFilter` | string | Optional. Filter parent conversations to download feedback labels for. When specified, the feedback labels will be downloaded for the conversations that match the filter. If `template_qa_scorecard_id` is set, all the conversations that match the filter will be paired with the questions under the scorecard for labeling. |
+| `conversationFilter` | string | Optional. Filter parent conversations to download feedback labels for. When specified, the feedback labels will be downloaded for the conversations that match the filter. If `templateQaScorecardId` (`template_qa_scorecard_id` in the description) is set, all the conversations that match the filter will be paired with the questions under the scorecard for labeling. |
 | `feedbackLabelType` | string enum | Optional. The type of feedback labels that will be downloaded. Values: `FEEDBACK_LABEL_TYPE_UNSPECIFIED`, `QUALITY_AI`, `TOPIC_MODELING`, `AGENT_ASSIST_SUMMARY`. |
 | `filter` | string | Optional. A filter to reduce results to a specific subset. Supports disjunctions (OR) and conjunctions (AND). Supported fields: \* `issue_model_id` \* `qa_question_id` \* `qa_scorecard_id` \* `min_create_time` \* `max_create_time` \* `min_update_time` \* `max_update_time` \* `feedback_label_type`: QUALITY_AI, TOPIC_MODELING |
 | `gcsDestination` | GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestGcsDestination | A cloud storage bucket destination. |
 | `maxDownloadCount` | integer (int32) | Optional. Limits the maximum number of feedback labels that will be downloaded. The first `N` feedback labels will be downloaded. |
-| `parent` | string | Required. The parent resource for new feedback labels. |
+| `parent` | string | Required. The parent resource of the existing feedback labels to download (corrected; see Notes). Its format follows the method route (location or dataset). |
 | `sheetsDestination` | GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestSheetsDestination | A sheets document destination. |
-| `templateQaScorecardId` | `array<string>` | Optional. If set, a template for labeling conversations and scorecard questions will be created from the conversation_filter and the questions under the scorecard(s). The feedback label `filter` will be ignored. |
+| `templateQaScorecardId` | `array<string>` | Optional. If set, a template for labeling conversations and scorecard questions will be created from the `conversationFilter` (`conversation_filter` in the description) and the questions under the scorecard(s). The feedback label `filter` will be ignored. |
 
 ### `GoogleCloudContactcenterinsightsV1BulkDownloadFeedbackLabelsRequestGcsDestination` fields
 
@@ -1124,7 +1124,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `sheetTitle` | string | Optional. The title of the new sheet to write the feedback labels to. |
-| `spreadsheetUri` | string | Required. The Google Sheets document to write the feedback labels to. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. The spreadsheet ID written to will be returned as `file_names` in the BulkDownloadFeedbackLabelsMetadata. |
+| `spreadsheetUri` | string | Required. The Google Sheets document to write the feedback labels to. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. The spreadsheet ID written to will be returned as `downloadStats.fileNames` (`file_names` in the description) in the BulkDownloadFeedbackLabelsMetadata. |
 
 ### `GoogleCloudContactcenterinsightsV1BulkUploadFeedbackLabelsRequest` fields
 
@@ -1317,7 +1317,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `correlationTypes` | `array<string enum>` | Output only. The correlation types of this conversation. A single conversation can have multiple correlation types. For example a conversation that only has a single segment is both a SEGMENT and a FULL_CONVERSATION. Values: `CORRELATION_TYPE_UNSPECIFIED`, `SEGMENT`, `PARTIAL`, `FULL`, `SYNTHETIC`. |
+| `correlationTypes` | `array<string enum>` | Output only. The correlation types of this conversation. A single conversation can have multiple correlation types. For example a conversation that only has a single segment has both `SEGMENT` and `FULL` (corrected; see Notes). Values: `CORRELATION_TYPE_UNSPECIFIED`, `SEGMENT`, `PARTIAL`, `FULL`, `SYNTHETIC`. |
 | `fullConversationCorrelationId` | string | Output only. The full conversation correlation id this conversation is a segment of. |
 | `mergedFullConversationCorrelationId` | string | Output only. The full conversation correlation id this conversation is a merged conversation of. |
 
@@ -1590,7 +1590,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `active` | boolean | Optional. Whether the config is active to be evaluated. |
-| `constraintExpression` | string | Optional. A cel expression ((internal link)) to be evaluated as a boolean value. Two variables conversation_a and conversation_b will be available for evaluation. This expression should evaluate to true if conversation_a and conversation_b should be joined. This is used as an extra constraint on top of the join_key_expression to further refine the group of conversations that are joined together and will be evaluated in both directions. for two conversations c1 and c2 and the result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1) |
+| `constraintExpression` | string | Optional. A cel expression ((internal link)) to be evaluated as a boolean value. Two variables conversation_a and conversation_b will be available for evaluation. This expression should evaluate to true if conversation_a and conversation_b should be joined. This is used as an extra constraint on top of the `joinKeyExpression` (`join_key_expression` in the description) to further refine the group of conversations that are joined together and will be evaluated in both directions. for two conversations c1 and c2 and the result will be OR'd. We will evaluate: f(c1, c2) OR f(c2, c1) |
 | `joinKeyExpression` | string | Optional. A cel expression ((internal link)) to be evaluated as a string value. This string value will be used as the join key for the correlation. |
 | `ruleId` | string | Required. The unique identifier of the rule. |
 
@@ -1856,7 +1856,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `displayName` | string | The representative name for the entity. |
-| `metadata` | `map<string, string>` | Metadata associated with the entity. For most entity types, the metadata is a Wikipedia URL (`wikipedia_url`) and Knowledge Graph MID (`mid`), if they are available. For the metadata associated with other entity types, see the Type table below. |
+| `metadata` | `map<string, string>` | Metadata associated with the entity. For most entity types, the metadata is a Wikipedia URL (`wikipedia_url`) and Knowledge Graph MID (`mid`), if they are available. For the metadata associated with other entity types, see the per-type keys in Notes (this Discovery document does not include the table). |
 | `salience` | number (float) | The salience score associated with the entity in the \[0, 1.0\] range. The salience score for an entity provides information about the importance or centrality of that entity to the entire document text. Scores closer to 0 are less salient, while scores closer to 1.0 are highly salient. |
 | `sentiment` | GoogleCloudContactcenterinsightsV1SentimentData | The aggregate sentiment expressed for this entity in the conversation. |
 | `type` | string enum | The entity type. Values: `TYPE_UNSPECIFIED`, `PERSON`, `LOCATION`, `ORGANIZATION`, `EVENT`, `WORK_OF_ART`, `CONSUMER_GOOD`, `OTHER`, `PHONE_NUMBER`, `ADDRESS`, `DATE`, `NUMBER`, `PRICE`. |
@@ -1933,11 +1933,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Source inconsistency: `QaQuestionAnswerDimensionMetadata.answerValue` has the same description as `questionBody`, "The full body of the question." (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto). The message is described as "useful for showing the answer distribution", and what `answerValue` holds is not confirmed.
 - Deprecated `summarizationModel` values: the Discovery `enumDescriptions` of `BASELINE_MODEL` and `BASELINE_MODEL_V2_0` say "This model is deprecated and will be removed in the future. We recommend using `generator` instead." `generator` is the field beside `summarizationModel` in this message; the official summarization guide (https://docs.cloud.google.com/gemini-enterprise-cx/insights/summarization) shows a request that sets it.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
+- Corrected from the Discovery document: the `parent` descriptions of `bulkDeleteFeedbackLabels` and `bulkDownloadFeedbackLabels` (location and dataset routes) read "The parent resource for new feedback labels", the same text as `bulkUploadFeedbackLabels`. These two methods act on existing labels, so the table says so.
+- Corrected from the Discovery document: `BulkDeleteConversationsRequest.parent` says "Format: projects/{project}/locations/{location}", but the method also has a dataset route, whose `flatPath` is `v1/projects/{projectsId}/locations/{locationsId}/datasets/{datasetsId}/conversations:bulkDelete`.
 - Corrected from the source proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto): the map key format of `CalculateStatsResponse.issueMatches` and `issueMatchesStats` lost its angle-bracket placeholders in the Discovery document (`projects//locations//issueModels//issues/`).
 - Corrected from the source proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto): the `objectUri` format of `ExportIssueModelRequest.GcsDestination` and `ImportIssueModelRequest.GcsSource` lost its angle-bracket placeholders in the Discovery document (`gs:///`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
-- Corrected from the source proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto): the format of `RuntimeAnnotationUserInput.generatorName` lost its angle-bracket placeholders in the Discovery document (`projects//locations//generators/`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
-- Inferred, not from a source for this field: `AnnotatorSelector.SummarizationConfig.generator` is not in the public proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto). Its Discovery format `projects//locations//generators/` is shown with the placeholders of `RuntimeAnnotationUserInput.generatorName`. The official summarization guide (https://docs.cloud.google.com/gemini-enterprise-cx/insights/summarization) sets this field to `projects/PROJECT_ID/locations/global/generators/generator_id`; whether a generator in another location is accepted is not confirmed.
+- Format not confirmed: `AnnotatorSelector.SummarizationConfig.generator` is not in the public proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto). Its Discovery format `projects//locations//generators/` lost its placeholders, so the table shows the official example. The official summarization guide (https://docs.cloud.google.com/gemini-enterprise-cx/insights/summarization) sets this field to `projects/PROJECT_ID/locations/global/generators/generator_id`; whether a generator in another location is accepted is not confirmed.
 - Source inconsistency: `Conversation.dialogflowIntents` and `DialogflowInteractionData.dialogflowIntentId` give the format `projects/{project}/agent/{agent}/intents/{intent}` (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto), while the Dialogflow v2 Discovery document (revision 20261106, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json) has the method path `v2/projects/{projectsId}/agent/intents/{intentsId}`. The form this API actually returns is not confirmed.
+- `Entity.metadata` keys by `type`, from the `Entity.Type` comments of the [public v1 proto](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto) (the Discovery document leaves them out; `V1alpha1` and `V1main` have the same enum values but no public proto): `PHONE_NUMBER`: `number`, `national_prefix`, `area_code`, `extension`; `ADDRESS`: `street_number`, `locality`, `street_name`, `postal_code`, `country`, `broad_region`, `narrow_region`, `sublocality`; `DATE`: `year`, `month`, `day`; `NUMBER`: the metadata is the number itself; `PRICE`: `value`, `currency`. The proto marks several of these as present only if detected. They are map keys, so they keep their snake_case form.
+- Corrected from the Discovery document: the `correlationTypes` description reads "is both a SEGMENT and a FULL_CONVERSATION", but the enum of this field has `FULL` and no `FULL_CONVERSATION`. The type is not in the public v1 proto, so the example is matched to the enum.
 - Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `GoogleCloudContactcenterinsightsV1BulkAnalyzeConversationsMetadata.relabel` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `request.annotator_selector.run_auto_labeling_annotator` instead." REST JSON path of the replacement: `request.annotatorSelector.runAutoLabelingAnnotator` (`request.annotator_selector.run_auto_labeling_annotator` in the description).

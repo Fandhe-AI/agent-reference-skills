@@ -6,7 +6,7 @@ source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Message types referenced by the methods listed under `references/rest/contactcenterinsights/`.
+Message types in the `schemas` of the v1 Discovery document. Not all of them are referenced by the methods listed under `references/rest/contactcenterinsights/`: the `V1alpha1` and `V1main` copies are not, so to look up a request or response, use the full type name in the method entry.
 
 ### `GoogleCloudContactcenterinsightsV1FaqAnswerData`
 
@@ -761,7 +761,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudContactcenterinsightsV1FaqAnswerData` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests).
 
 ```json
 {
@@ -931,7 +931,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `chart` | string | The full name of the chart resource this request corresponds to. Format: projects/{project}/locations/{location}/dashboards/{dashboard}/charts/{chart} |
 | `comparisonFilter` | string | Optional. Filter for the data that can be specified in addition to the natural language query. This `filter` is specifically used for charts where comparisons are possible. For example, "compare to last month" or "compare to previous quarter". |
 | `filter` | string | Filter for the data that can be specified in addition to the natural language query. Users are encouraged to use this field to populate time-windows. |
-| `naturalLanguageQuery` | string | The natural language query specified by the user. If this field is specified, `sql_query` will be ignored. |
+| `naturalLanguageQuery` | string | The natural language query specified by the user. If this field is specified, `sqlQuery` (`sql_query` in the description) will be ignored. |
 | `revisionId` | string | Optional. The revision id that maps to the state of the chart state revision. When specified, the backend will reload the chart with the sql and visual spec from that revision. |
 | `sessionId` | string | Optional. The session id of the conversation. If the session id is not specified, backend will generate a random session id. If the session id is specified, will associate user-provided user_query with the provided session id. |
 | `sqlComparisonKey` | string | Optional. For charts with comparison, this key will determine the metric that will be compared between the current and another dataset. |
@@ -944,7 +944,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `generativeResponses` | `array<GoogleCloudContactcenterinsightsV1GenerativeInsightsResponseGenerativeResponse>` | The full list of generative responses. Each response is ordered by time. |
-| `timeZone` | string | The time zone name from the IANA Time Zone Database (https://www.iana.org/time-zones) that the query actually used to group results. Equals the requested `time_zone` when the chart SQL supports time zones, otherwise `"UTC"`. |
+| `timeZone` | string | The time zone name from the IANA Time Zone Database (https://www.iana.org/time-zones) that the query actually used to group results. Equals the requested `timeZone` (`time_zone` in the description) when the chart SQL supports time zones, otherwise `"UTC"`. |
 | `transcript` | GoogleCloudContactcenterinsightsV1GenerativeInsightConversationTranscript | The transcript of the generative insights conversation. |
 
 ### `GoogleCloudContactcenterinsightsV1GenerativeInsightsResponseGenerativeResponse` fields
@@ -1007,7 +1007,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `duplicatesSkippedCount` | integer (int32) | Output only. The number of objects skipped because another conversation with the same transcript uri had already been ingested. |
-| `failedIngestCount` | integer (int32) | Output only. The number of objects which were unable to be ingested due to errors. The errors are populated in the partial_errors field. |
+| `failedIngestCount` | integer (int32) | Output only. The number of objects which were unable to be ingested due to errors. The errors are populated in the `partialErrors` of `IngestConversationsMetadata` (`partial_errors` in the description) field. |
 | `processedObjectCount` | integer (int32) | Output only. The number of objects processed during the ingest operation. |
 | `successfulIngestCount` | integer (int32) | Output only. The number of new conversations added during this ingest operation. |
 
@@ -1028,7 +1028,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agentChannel` | integer (int32) | Optional. Indicates which of the channels, 1 or 2, contains the agent. Note that this must be set for conversations to be properly displayed and analyzed. |
-| `agentId` | string | Optional. An opaque, user-specified string representing a human agent who handled all conversations in the import. Note that this will be overridden if per-conversation metadata is provided through the `metadata_bucket_uri`. |
+| `agentId` | string | Optional. An opaque, user-specified string representing a human agent who handled all conversations in the import. Note that this will be overridden if per-conversation metadata is provided through the `gcsSource.metadataBucketUri` (`metadata_bucket_uri` in the description). |
 | `customerChannel` | integer (int32) | Optional. Indicates which of the channels, 1 or 2, contains the customer (corrected; the Discovery text says "the agent"; see Notes). Note that this must be set for conversations to be properly displayed and analyzed. |
 
 ### `GoogleCloudContactcenterinsightsV1IngestConversationsRequestGcsSource` fields
@@ -1036,9 +1036,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `audioBucketUri` | string | Optional. The Cloud Storage path to the conversation audio file. Note that: \[1\] Audio files will be transcribed if not already. \[2\] Audio files and transcript files must be in separate buckets / folders. \[3\] A source file and its corresponding audio file must share the same name to be properly ingested, E.g. `gs://bucket/transcript/conversation1.json` and `gs://bucket/audio/conversation1.mp3`. |
-| `bucketObjectType` | string enum | Optional. Specifies the type of the objects in `bucket_uri`. Avoid passing this. This is inferred from the `transcript_bucket_uri`, `audio_bucket_uri`. Values: `BUCKET_OBJECT_TYPE_UNSPECIFIED`, `TRANSCRIPT`, `AUDIO`. `BUCKET_OBJECT_TYPE_UNSPECIFIED` defaults to `TRANSCRIPT`. |
-| `bucketUri` | string | Optional. The Cloud Storage bucket containing source objects. Avoid passing this. Pass this through one of `transcript_bucket_uri` or `audio_bucket_uri`. |
-| `customMetadataKeys` | `array<string>` | Optional. Custom keys to extract as conversation labels from metadata files in `metadata_bucket_uri`. Keys not included in this field will be ignored. Note that there is a limit of 100 labels per conversation. |
+| `bucketObjectType` | string enum | Optional. Specifies the type of the objects in `bucketUri` (`bucket_uri` in the description). Avoid passing this. This is inferred from the `transcriptBucketUri` (`transcript_bucket_uri` in the description), `audioBucketUri` (`audio_bucket_uri` in the description). Values: `BUCKET_OBJECT_TYPE_UNSPECIFIED`, `TRANSCRIPT`, `AUDIO`. `BUCKET_OBJECT_TYPE_UNSPECIFIED` defaults to `TRANSCRIPT`. |
+| `bucketUri` | string | Optional. The Cloud Storage bucket containing source objects. Avoid passing this. Pass this through one of `transcriptBucketUri` (`transcript_bucket_uri` in the description) or `audioBucketUri` (`audio_bucket_uri` in the description). |
+| `customMetadataKeys` | `array<string>` | Optional. Custom keys to extract as conversation labels from metadata files in `metadataBucketUri` (`metadata_bucket_uri` in the description). Keys not included in this field will be ignored. Note that there is a limit of 100 labels per conversation. |
 | `metadataBucketUri` | string | Optional. The Cloud Storage path to the conversation metadata. Note that: \[1\] Metadata files are expected to be in JSON format. \[2\] Metadata and source files (transcripts or audio) must be in separate buckets / folders. \[3\] A source file and its corresponding metadata file must share the same name to be properly ingested, E.g. `gs://bucket/audio/conversation1.mp3` and `gs://bucket/metadata/conversation1.json`. |
 | `transcriptBucketUri` | string | Optional. The Cloud Storage path to the conversation transcripts. Note that: \[1\] Transcript files are expected to be in JSON format. \[2\] Transcript, audio, metadata files must be in separate buckets / folders. \[3\] A source file and its corresponding metadata file must share the same name to be properly ingested, E.g. `gs://bucket/audio/conversation1.mp3` and `gs://bucket/metadata/conversation1.json`. |
 
@@ -1121,7 +1121,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `filter` | string | A filter to reduce the conversations used for training the model to a specific subset. Refer to https://cloud.google.com/contact-center/insights/docs/filtering for details. |
-| `medium` | string enum | Medium of conversations used in training data. This field is being deprecated. To specify the medium to be used in training a new issue model, set the `medium` field on `filter`. Values: `MEDIUM_UNSPECIFIED`, `PHONE_CALL`, `CHAT`. |
+| `medium` | string enum | Medium of conversations used in training data. This field is being deprecated. To specify the medium to be used in training a new issue model, set the `medium` field on `filter`. `filter` is a string expression, for example `medium="CHAT"`; see Notes. Values: `MEDIUM_UNSPECIFIED`, `PHONE_CALL`, `CHAT`. |
 | `trainingConversationsCount` | string (int64) | Output only. Number of conversations used in training. Output only. |
 
 ### `GoogleCloudContactcenterinsightsV1IssueModelLabelStats` fields
@@ -1367,14 +1367,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `roleMatch` | string enum | The role whose utterances the phrase matcher should be matched against. If the role is ROLE_UNSPECIFIED it will be matched against any utterances in the transcript. Values: `ROLE_UNSPECIFIED`, `HUMAN_AGENT`, `AUTOMATED_AGENT`, `END_USER`, `ANY_AGENT`. |
 | `type` | string enum | Required. The type of this phrase matcher. Values: `PHRASE_MATCHER_TYPE_UNSPECIFIED`, `ALL_OF`, `ANY_OF`. |
 | `updateTime` | string (google-datetime) | Output only. The most recent time at which the phrase matcher was updated. |
-| `versionTag` | string | The customized version tag to use for the phrase matcher. If not specified, it will default to `revision_id`. |
+| `versionTag` | string | The customized version tag to use for the phrase matcher. If not specified, it will default to `revisionId` (`revision_id` in the description). |
 
 ### `GoogleCloudContactcenterinsightsV1QaAnswer` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `answerSources` | `array<GoogleCloudContactcenterinsightsV1QaAnswerAnswerSource>` | Lists all answer sources containing one or more answer values of a specific source type, e.g., all system-generated answer sources, or all manual edit answer sources. |
-| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The answer value from this source. How multiple answer values are returned is not confirmed; see Notes. |
+| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The main answer value, incorporating any manual edits if they exist (corrected from the public proto; see Notes). How multiple answer values are returned is not confirmed; see Notes. |
 | `conversation` | string | The conversation the answer applies to. |
 | `qaQuestion` | string | The QaQuestion answered by this answer. |
 | `questionBody` | string | Question text. E.g., "Did the agent greet the customer?" |
@@ -1394,7 +1394,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `boolValue` | boolean | Boolean value. |
 | `key` | string | A short string used as an identifier. Matches the value used in QaQuestion.AnswerChoice.key. |
 | `naValue` | boolean | A value of "Not Applicable (N/A)". Should only ever be `true`. |
-| `normalizedScore` | number (double) | Output only. Normalized score of the questions. Calculated as score / potential_score. |
+| `normalizedScore` | number (double) | Output only. Normalized score of the questions. Calculated as score / `potentialScore` (`potential_score` in the description). |
 | `numValue` | number (double) | Numerical value. |
 | `potentialScore` | number (double) | Output only. The maximum potential score of the question. |
 | `score` | number (double) | Output only. Numerical score of the answer. |
@@ -1430,7 +1430,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `key` | string | A short string used as an identifier. |
 | `naValue` | boolean | A value of "Not Applicable (N/A)". If provided, this field may only be set to `true`. If a question receives this answer, it will be excluded from any score calculations. |
 | `numValue` | number (double) | Numerical value. |
-| `score` | number (double) | Numerical score of the answer, used for generating the overall score of a QaScorecardResult. If the answer uses na_value, this field is unused. |
+| `score` | number (double) | Numerical score of the answer, used for generating the overall score of a QaScorecardResult. If the answer uses `naValue` (`na_value` in the description), this field is unused. |
 | `strValue` | string | String value. |
 
 ### `GoogleCloudContactcenterinsightsV1QaQuestionMetrics` fields
@@ -1494,7 +1494,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. The timestamp that the revision was created. |
 | `name` | string | Identifier. The name of the scorecard result. Format: projects/{project}/locations/{location}/qaScorecardResults/{qa_scorecard_result} |
 | `normalizedScore` | number (double) | The normalized score, which is the score divided by the potential score. Any manual edits are included if they exist. |
-| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `na_value` are excluded from this calculation. |
+| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `naValue` (`na_value` in the description) are excluded from this calculation. |
 | `qaAnswers` | `array<GoogleCloudContactcenterinsightsV1QaAnswer>` | Set of QaAnswers represented in the result. |
 | `qaScorecardRevision` | string | The QaScorecardRevision scored by this result. |
 | `qaTagResults` | `array<GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>` | Collection of tags and their scores. |
@@ -1515,7 +1515,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `normalizedScore` | number (double) | The normalized score, which is the score divided by the potential score. |
-| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `na_value` are excluded from this calculation. |
+| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `naValue` (`na_value` in the description) are excluded from this calculation. |
 | `qaTagResults` | `array<GoogleCloudContactcenterinsightsV1QaScorecardResultQaTagResult>` | Collection of tags and their scores. |
 | `score` | number (double) | The overall numerical score of the result. |
 | `sourceType` | string enum | What created the score. Values: `SOURCE_TYPE_UNSPECIFIED`, `SYSTEM_GENERATED_ONLY`, `INCLUDES_MANUAL_EDITS`. |
@@ -1557,7 +1557,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `dimensions` | `array<GoogleCloudContactcenterinsightsV1Dimension>` | The dimensions that determine the grouping key for the query. Defaults to no dimension if this field is unspecified. If a dimension is specified, its key must also be specified. Each dimension's key must be unique. If a time granularity is also specified, metric values in the dimension will be bucketed by this granularity. Up to one dimension is supported for now. |
 | `filter` | string | Required. Filter to select a subset of conversations to compute the metrics. Must specify a window of the conversation create time to compute the metrics. The returned metrics will be from the range \[DATE(starting create time), DATE(ending create time)). |
-| `measureMask` | string (google-fieldmask) | Measures to return. Defaults to all measures if this field is unspecified. A valid mask should traverse from the `measure` field from the response. For example, a path from a measure mask to get the conversation count is "conversation_measure.count". |
+| `measureMask` | string (google-fieldmask) | Measures to return. Defaults to all measures if this field is unspecified. A valid mask should traverse from the `measure` field from the response. The response field for the conversation count is `conversationMeasure.conversationCount`; whether the server accepts it as the mask path is not confirmed; see Notes. |
 | `timeGranularity` | string enum | The time granularity of each data point in the time series. Defaults to NONE if this field is unspecified. Values: `TIME_GRANULARITY_UNSPECIFIED`, `NONE`, `DAILY`, `HOURLY`, `PER_MINUTE`, `PER_5_MINUTES`, `MONTHLY`. `TIME_GRANULARITY_UNSPECIFIED` defaults to `NONE`. |
 
 ### `GoogleCloudContactcenterinsightsV1QueryMetricsResponse` fields
@@ -1752,7 +1752,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `failedSampleCount` | integer (int32) | Output only. The number of objects which were unable to be sampled due to errors. The errors are populated in the partial_errors field. |
+| `failedSampleCount` | integer (int32) | Output only. The number of objects which were unable to be sampled due to errors. The errors are populated in the `partialErrors` of `SampleConversationsMetadata` (`partial_errors` in the description) field. |
 | `successfulSampleCount` | integer (int32) | Output only. The number of new conversations added during this sample operation. |
 
 ### `GoogleCloudContactcenterinsightsV1SampleConversationsRequest` fields
@@ -1906,7 +1906,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `conversations` | GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations | Optional. A list of conversations to test against. |
 | `correlationConfig` | GoogleCloudContactcenterinsightsV1CorrelationConfig | Required. The correlation config to test. |
-| `filter` | string | Optional. Filter to select conversations to test correlation against. Conversations matching this filter will be sampled based on start time. The most recent `max_sample_count` conversations will be selected. If no conversations match the filter, the request will fail with an `INVALID_ARGUMENT` error. |
+| `filter` | string | Optional. Filter to select conversations to test correlation against. Conversations matching this filter will be sampled based on start time. The most recent `maxSampleCount` (`max_sample_count` in the description) conversations will be selected. If no conversations match the filter, the request will fail with an `INVALID_ARGUMENT` error. |
 | `maxSampleCount` | integer (int32) | Optional. The maximum number of conversations to sample when using the `filter`. If not set, defaults to 1000. Values greater than 1000 are coerced to 1000. This field is ignored if `conversations` is provided. |
 
 ### `GoogleCloudContactcenterinsightsV1TestCorrelationConfigRequestConversations` fields
@@ -1955,6 +1955,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Generated from the Discovery document(s) v1 of `contactcenterinsights` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/contactcenterinsights.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/contactcenterinsights.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Corrected from the Discovery document: `IngestConversationsRequest.ConversationConfig.customerChannel` repeats the `agentChannel` text "contains the agent" (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto). `Conversation.CallMetadata.customerChannel` is "The audio channel that contains the customer." (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto).
 - Added from the official analysis rules page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule), not in the Discovery document: "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules." That page links to the `v1` `Settings` resource, so this page does not state it for the `V1alpha1` or `V1main` copies.
+- `IssueModelInputDataConfig.filter` is a string, so the medium is part of the filter expression: the [official topic modeling request](https://docs.cloud.google.com/gemini-enterprise-cx/insights/topic-modeling) sends `"filter": "medium=\"CHAT\""`.
+- Source inconsistency: the Discovery description of `QueryMetricsRequest.measureMask` says "For example, a path from a measure mask to get the conversation count is "conversation_measure.count"." `ConversationMeasure` has no `count` field; its field is `conversationCount`, and JSON field masks use lowerCamelCase ([field_mask.proto](https://github.com/protocolbuffers/protobuf/blob/v33.1/src/google/protobuf/field_mask.proto)).
+- Corrected from the Discovery document: `QaAnswer.answerValue` reads "The answer value from this source.", the text of `QaAnswerAnswerSource.answerValue`. The [public v1 proto](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto) says "The main answer value, incorporating any manual edits if they exist." `V1alpha1` and `V1main` have the same fields but no public proto.
 - Corrected from the source proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto): the `objectUri` format of `ExportIssueModelRequest.GcsDestination` and `ImportIssueModelRequest.GcsSource` lost its angle-bracket placeholders in the Discovery document (`gs:///`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
 - Corrected from the source proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto): the format of `RuntimeAnnotationUserInput.generatorName` lost its angle-bracket placeholders in the Discovery document (`projects//locations//generators/`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
 - Source inconsistency: the `answerValue` descriptions of `QaAnswer` and `QaAnswerAnswerSource` say "This field is populated by default, unless the question has a selection strategy configured to return multiple answer values, in which case `answer_values` will be populated instead.", but no type in the Discovery document defines `answerValues` and the public protos (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto) have no `answer_values`. The REST JSON key, type and parent object for multiple values are not confirmed.
