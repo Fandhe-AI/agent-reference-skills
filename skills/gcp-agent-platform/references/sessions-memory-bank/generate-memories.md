@@ -91,9 +91,11 @@ client.memory_banks.memories.generate(
 )
 ```
 
+Adapted (not in the official docs): added the comma after `...` (Notes).
+
 ```text
 client.memory_banks.memories.generate(
-    ...
+    ...,
     config={
         "disable_consolidation": True
     }
@@ -252,6 +254,7 @@ events =  [
   - `DELETED`: An existing memory was deleted because it contradicted newly extracted information.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the payload example passed `"events": EVENTS` after defining `events =  [`.
+- Corrected from the official docs: the source's disable-consolidation fragment has no comma between `...` and `config=` (its `wait_for_completion` fragment has one); the comma is added here.
 - `SCOPE` and `file_name` are written as variable names, as in the source; assign your own values first (the Sessions examples set `SCOPE` themselves).
 - Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID.
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.

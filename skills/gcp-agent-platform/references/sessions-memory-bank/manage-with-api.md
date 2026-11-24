@@ -211,9 +211,7 @@ curl -q --globoff --fail-with-body -X DELETE \
      "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
 ```
 
-A successful call returns a 2xx status code and an empty response.
-
-Not in the official docs: in Discovery `aiplatform.v1beta1`, `sessions.delete` returns a long-running `Operation` (Notes). Poll its `name` (`.../operations/OPERATION_ID`) with `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`.
+Not in the official docs: the response is a long-running `Operation` (Discovery `aiplatform.v1beta1`, Notes). Take its `name` (`.../operations/OPERATION_ID`) and poll `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`. A 2xx status alone does not mean the session is deleted. The source states: "You should receive a successful status code (2xx) and an empty response." (Source inconsistency, Notes)
 
 ### Clean up
 

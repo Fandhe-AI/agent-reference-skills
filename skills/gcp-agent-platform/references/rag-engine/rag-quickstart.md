@@ -22,7 +22,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md).
 
-Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
+Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. The `import_files` result is kept: the example prints the imported, failed and skipped file counts and stops unless at least one file was imported and none failed. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
 
 ```python
 import agentplatform
@@ -61,7 +61,7 @@ rag_corpus = client.rag.create_corpus(
 )
 
 # Import Files to the RagCorpus
-client.rag.import_files(
+import_response = client.rag.import_files(
     name=rag_corpus.name,
     import_config=types.ImportRagFilesConfig(
         gcs_source=genai_types.GcsSource(uris=[gcs_path]),
@@ -74,6 +74,12 @@ client.rag.import_files(
         max_embedding_requests_per_min=1000,  # optional
     ),
 )
+imported = (import_response.imported_rag_files_count or 0) if import_response else 0
+failed = (import_response.failed_rag_files_count or 0) if import_response else 0
+skipped = (import_response.skipped_rag_files_count or 0) if import_response else 0
+print(f"imported={imported} failed={failed} skipped={skipped}")
+if imported == 0 or failed > 0:
+    raise SystemExit(f"{rag_corpus.name}: import incomplete")
 
 # Direct context retrieval
 rag_retrieval_config = genai_types.RagRetrievalConfig(
@@ -140,6 +146,7 @@ print(response.text)
 
 ## Notes
 
+- Adapted from the official docs: the source discards the return value of `client.rag.import_files`. In google-cloud-agentplatform 2.10.0 it waits for the operation (`await_operation`, default `timeout_seconds` 300, raising `TimeoutError`), raises `RuntimeError` on an operation `error`, and returns `ImportRagFilesResponse` (`imported_rag_files_count`, `failed_rag_files_count`, `skipped_rag_files_count`, `partial_failures_gcs_path`, `partial_failures_bigquery_table`, all `Optional`), so per-file failures do not raise.
 - Adapted from the official docs: the source prints `response.text` unchecked; the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum).
 - Placeholders in the gcloud command:
   - `PROJECT_ID`: Your project ID.
