@@ -49,7 +49,7 @@ curl -q --globoff --fail-with-body -X POST \
 }' )
 ```
 
-Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; only then is the import complete.
+Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and stop if `importedRagFilesCount` is missing or `"0"` or `failedRagFilesCount` is present, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set; only then is the import complete.
 
 ### Import from Jira (curl)
 

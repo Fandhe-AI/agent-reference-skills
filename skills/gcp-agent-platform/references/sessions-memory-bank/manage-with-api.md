@@ -32,15 +32,22 @@ print(remote_agent.api_resource.name)
 
 ### List sessions
 
-Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes).
+Not in the official docs: without a filter, the list returns and prints every session in the runtime, so that form is for an administrator only. A shared backend lists only the caller's sessions with the filtered form below.
 
 ```python
 for session in client.sessions.list(
     name=remote_agent.api_resource.name,  # Required
 ):
     print(session)
+```
 
+Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes). `USER_ID` is set from `AUTHENTICATED_USER_ID` (from the caller's authentication, never request input), and an empty ID stops the example before the list call.
+
+```python
 # To list sessions for a specific user:
+USER_ID = AUTHENTICATED_USER_ID
+if not USER_ID:
+    raise PermissionError("no authenticated user")
 if '"' in USER_ID or "\\" in USER_ID:
     raise ValueError("USER_ID must not contain a double quote or backslash")
 for session in client.sessions.list(
@@ -57,6 +64,8 @@ REST request (API version `v1beta1`):
 ```text
 GET https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions
 ```
+
+Not in the official docs: this REST list has no filter and returns every session, so it is for an administrator only; a shared backend adds `?filter=user_id%3D%22USER_ID%22` (Options) with `USER_ID` from `AUTHENTICATED_USER_ID`.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
