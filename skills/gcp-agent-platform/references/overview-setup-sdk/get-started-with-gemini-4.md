@@ -91,7 +91,6 @@ print(response.text)
 
 ## Notes
 
-- The official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays. The example is kept as written.
 - Gemini 4 models: `gemini-4-hydrogen` (built for speed and efficiency across everyday coding and agentic workflows, multimodal analysis, and tool use); `gemini-4-carbon` and `gemini-4-argon` (Google's frontier models for deep work in complex, real-world tasks across coding, finance, legal, cybersecurity, and science). Gemini 4 Carbon for cyber and Gemini 4 Argon Cyber Permissive are versions of Gemini 4 Carbon and Gemini 4 Argon for defensive cybersecurity use cases, available behind an allowlist.
 - Locations: Gemini 4 Hydrogen and Gemini 4 Carbon are available on the `global` endpoint and in the `us` and `eu` multi-regions; Gemini 4 Argon is also available in `europe-west2` and `asia-southeast1`.
 - Thinking levels: Gemini 4 models support `LOW`, `MEDIUM` (default on `gemini-4-carbon` and `gemini-4-argon`), and `HIGH` (default on `gemini-4-hydrogen`, `gemini-4-carbon-cyber-permissive`, and `gemini-4-argon-cyber-permissive`); `gemini-4-hydrogen` also supports `XHIGH` for extended reasoning depth.

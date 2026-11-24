@@ -109,7 +109,7 @@ Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySe
 
 Save the body in `request.json` and send it:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. Added `--no-buffer`, so `curl` writes stream events as they arrive. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
 
 ```bash
 LOCATION="LOCATION"
@@ -125,6 +125,7 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --fail-with-body -X POST \
+     --no-buffer \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
@@ -281,6 +282,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 - The Python snippet is the Gen AI SDK form. The env var `GOOGLE_GENAI_USE_ENTERPRISE` exists in google-genai 3.6.1 (`_api_client.py`); the older `GOOGLE_GENAI_USE_VERTEXAI` is still read as well. Endpoint and ADC here are Agent Platform, not Gemini Developer API keys (that is `google-gemini-api`).
 - The source also shows Console steps (Agent Studio, Safety settings), Go, Node.js, Java, PowerShell, a `snake_case` curl example and a sample response.
 - Adapted from the official docs: the source reads `response.candidates[0].finish_reason` directly. For a blocked prompt, `promptFeedback` is populated and "The `candidates` field isn't set" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/process-blocked-responses, retrieved 2026-11-21), and indexing it raises `TypeError` (measured offline with google-genai 3.6.1). The example prints `prompt_feedback.block_reason` in that case.
+- Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`), uses the hosts that the locations page lists for exactly `us` and `eu` (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands. The request-line fence writes that host as `API_HOST`.

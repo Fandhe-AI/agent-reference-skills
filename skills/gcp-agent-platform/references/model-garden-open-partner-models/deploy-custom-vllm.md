@@ -61,6 +61,8 @@ RUN chmod +x /workspace/vllm/vertexai/entrypoint.sh
 ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 ```
 
+The vLLM clone below follows the default branch and the `BASE_IMAGE` values are tags, so these refs are mutable: before building, replace them with a commit and image digests you have reviewed.
+
 Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), and the `docker` arguments are double-quoted so that each expansion stays one argument (Notes).
 
 ```yaml
