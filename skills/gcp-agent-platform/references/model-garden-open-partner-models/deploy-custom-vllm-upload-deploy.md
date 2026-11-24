@@ -57,7 +57,7 @@ accelerator_type = "NVIDIA_L4"
 accelerator_count = 1
 ```
 
-Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does; `aiplatform.init` names the project and region on this page (Notes). Replace `IMAGE_LD_LIBRARY_PATH` with the image's own `LD_LIBRARY_PATH`, or use just `/usr/local/nvidia/lib64` if the image sets none; the value is set as-is, not expanded (Notes).
+Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does; `aiplatform.init` names the project and region on this page (Notes). Replace `IMAGE_LD_LIBRARY_PATH` with the image's own `LD_LIBRARY_PATH` (its `Env` in `docker image inspect`), or use just `/usr/local/nvidia/lib64` if the image sets none; the value is set as-is, not expanded (Notes).
 
 ```python
 from google.cloud import aiplatform
