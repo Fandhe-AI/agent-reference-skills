@@ -16,7 +16,7 @@ POST https://vectorsearch.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
 
 Send the request with the body on standard input:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The body goes to `curl` on stdin (`-d @-`) in a here-document instead of through `request.json`, so a leftover file cannot be sent (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The body goes to `curl` on stdin (`-d @-`) in a here-document instead of through `request.json`, so a leftover file cannot be sent, and the `output_fields` values are arrays (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -52,9 +52,9 @@ curl -q --globoff --fail-with-body -X POST \
     ]
   },
   "output_fields": {
-    "data_fields": "*",
-    "vector_fields": "*",
-    "metadata_fields": "*"
+    "data_fields": ["*"],
+    "vector_fields": ["*"],
+    "metadata_fields": ["*"]
   }
 }
 EOF
@@ -184,7 +184,8 @@ aggregateResults:
 - The source also shows PowerShell and cmd.exe forms and the sample responses of the query and aggregate calls.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
-- Adapted from the official docs: the source shows the body on its own and sends it with `-d @request.json`; here the unchanged body goes to `curl` in a quoted here-document (`-d @-`), so an existing `request.json` is neither sent nor changed.
+- Adapted from the official docs: the source shows the body on its own and sends it with `-d @request.json`; here the body goes to `curl` in a quoted here-document (`-d @-`), so an existing `request.json` is neither sent nor changed.
+- Corrected from the official docs: the REST body sent `data_fields`, `vector_fields` and `metadata_fields` as the string `"*"`. Discovery `vectorsearch` v1 and v1beta (revision 20261112) define `OutputFields.dataFields`, `vectorFields` and `metadataFields` as `"type": "array"` of `string` ("Use `"*"` in a list to return all fields of that kind."), so the body sends `["*"]`.
 
 ## Related
 
