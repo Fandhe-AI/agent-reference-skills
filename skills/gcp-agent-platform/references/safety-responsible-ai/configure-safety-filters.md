@@ -89,7 +89,7 @@ elif response.candidates:
 
 ### REST
 
-Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; see Notes), `TEXT`, `SAFETY_CATEGORY`, `METHOD` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: build the body with a JSON encoder (`jq -n --arg`).
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; see Notes), `TEXT`, `SAFETY_CATEGORY`, `METHOD` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: JSON-escape the text (`printf %s "$TEXT" | jq -Rs .`, drop the outer quotes).
 
 Adapted (not in the official docs): the host is written `API_HOST` (the `global`, `us`, `eu` or regional host) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 

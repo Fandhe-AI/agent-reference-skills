@@ -140,7 +140,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 ## Notes
 
 - The source shows separate `gcloud builds submit` blocks for GPU, TPU, and CPU; they differ only in `DEVICE_TYPE` and `BASE_IMAGE` (GPU: `"gpu"`, `"vllm/vllm-openai"`; TPU: `"tpu"`, `"vllm/vllm-tpu:nightly"`; CPU: `"cpu"`, `"vllm-cpu-base"`), so only the GPU block is reproduced. All three use `--timeout="2h"` and `--machine-type=e2-highcpu-32`.
-- The source also links notebooks for Llama 3.2 3B on CPU, GPU, TPU, and TPU with Cloud Storage weights.
+- The source also links notebooks for Llama 3.2 3B.
 - Corrected from the official docs: the Cloud Build YAML was shown as `-   name: 'gcr.io/cloud-builders/docker'` with `automapSubstitutions` and `script` at a shallower indent, which is not valid YAML.
 - Adapted from the official docs: the source's builder `gcr.io/cloud-builders/docker` has no tag or digest; the YAML here pins it to a reviewed digest.
 - The source also configures the CLI with `gcloud config set project {PROJECT_ID}`; that block is omitted here.
