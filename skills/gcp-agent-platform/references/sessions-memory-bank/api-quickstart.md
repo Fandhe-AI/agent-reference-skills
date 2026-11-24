@@ -28,9 +28,11 @@ sessions = client.runtimes.create()
 
 Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller, not from client input (not in the official docs).
 
+Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes).
+
 ```python
 session = client.sessions.create(
-  # The name can be fetched using `sessions.name`.
+  # The name can be fetched using `sessions.api_resource.name`.
   name="SESSIONS_NAME",
   user_id="USER_ID"
 )
@@ -152,7 +154,7 @@ client.runtimes.delete(name=sessions.api_resource.name, force=True)
 
 - `PROJECT_ID`: Your project ID.
 - `LOCATION`: Your region; see the supported regions for Memory Bank at https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations.
-- `SESSIONS_NAME`: Name of the Sessions instance (Agent Runtime instance) you created or an existing one.
+- `SESSIONS_NAME`: Name of the Sessions instance (Agent Runtime instance) you created (`sessions.api_resource.name`) or an existing one, `projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID` (the source writes `reasoningEngine/`; the Discovery `sessions` path uses `reasoningEngines`).
 - `USER_ID`: An identifier for your user.
 - `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`.
 - `FACT`: Pre-extracted fact to consolidate; up to 5 pre-extracted facts per request, as `{"direct_memories": [{"fact": "fact 1"}, {"fact": "fact 2"}]}`.
@@ -162,7 +164,7 @@ client.runtimes.delete(name=sessions.api_resource.name, force=True)
 - The purge operation returns a purge count (`operation.response.purge_count`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`.
-- The setup block's comment "The name can be fetched using `sessions.name`." is kept as in the source; in google-cloud-agentplatform 2.10.0 the resource name is `sessions.api_resource.name`.
+- Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - `SCOPE`, `MEMORY_NAME` and `FILTER_GROUPS` are written as variable names, as in the source; assign your own values first.
 - Memories uploaded with `CreateMemory` are not consolidated with existing memories, so you can end up with duplicated memories for the same scope. They are available for similarity search and can be consolidated in later generation requests.
 - Write pre-extracted facts in the same perspective configured for the scope; by default memories are first person (for example `I am a software engineer`).

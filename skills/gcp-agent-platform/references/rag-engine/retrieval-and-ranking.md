@@ -12,16 +12,18 @@ How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API 
 
 Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there first) and sent on standard input; replace `SIMILARITY_TOP_K` with a number, or drop `--argjson top_k ...` and `top_k: $top_k,` to use the default (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there first) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
-BODY=$(jq -n --rawfile prompt prompt.txt --argjson top_k SIMILARITY_TOP_K '{
+TOP_K="SIMILARITY_TOP_K" DIGIT=0123456789
+case "$TOP_K" in *[^$DIGIT]*) echo "TOP_K must be digits or empty" >&2; exit 1 ;; esac
+BODY=$(jq -n --rawfile prompt prompt.txt --arg top_k "$TOP_K" '{
   contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
   tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
     rag_resources: [{rag_corpus: "RAG_CORPUS_RESOURCE"}],
-    rag_retrieval_config: {top_k: $top_k,
-      ranking: {rank_service: {model_name: "RANKER_MODEL_NAME"}}}}}}]}') || exit 1
+    rag_retrieval_config: ((if $top_k == "" then {} else {top_k: ($top_k | tonumber)} end) +
+      {ranking: {rank_service: {model_name: "RANKER_MODEL_NAME"}}})}}}]}') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
@@ -91,7 +93,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
-- Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays; `INPUT_PROMPT` is read from `prompt.txt` with `jq -n --rawfile` and `SIMILARITY_TOP_K` goes in with `--argjson` (jq stops if it is not a number). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`); `TEXT` is read from `query.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
+- Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays; `INPUT_PROMPT` is read from `prompt.txt` with `jq -n --rawfile` and `SIMILARITY_TOP_K` goes in as `TOP_K` with `--arg` and `tonumber`: a `case` check accepts only digits, and an empty `TOP_K` leaves `top_k` out (Discovery `RagRetrievalConfig.topK`: "Optional. The number of contexts to retrieve."). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`); `TEXT` is read from `query.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
 
 ## Related
 

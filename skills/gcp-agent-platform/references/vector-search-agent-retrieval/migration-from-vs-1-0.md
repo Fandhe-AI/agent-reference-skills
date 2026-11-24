@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vec
 
 # Migrate from Vector Search 1.0 to Agent Retrieval
 
-The `ImportDataObjects` API has a feature to move Vector Search 1.0 data into Agent Retrieval (formerly Vector Search 2.0). Migration has three steps: create a Collection with a matching schema, import the Vector Search 1.0 data from Cloud Storage with the conversion flag `detect_and_convert_vs1_json`, and understand how fields are transformed into the Data Object structure.
+The `ImportDataObjects` API has a feature to move Vector Search 1.0 data into Agent Retrieval (formerly Vector Search 2.0). Migration has three steps: create a Collection with a matching schema, import the Vector Search 1.0 data from Cloud Storage (the source says to enable the conversion flag `detect_and_convert_vs1_json`), and understand how fields are transformed into the Data Object structure.
 
 ## Signature / Usage
 
@@ -95,7 +95,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Import the data (REST)
 
-Point `ImportDataObjects` at the Cloud Storage bucket containing your Vector Search 1.0 data.
+Point `ImportDataObjects` at the Cloud Storage bucket containing your Vector Search 1.0 data. Neither import example sets `detect_and_convert_vs1_json`, and no request field of that name could be found (Notes).
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
@@ -199,7 +199,7 @@ DataObject(
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/migration-from-vs-1_0 (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the first curl example had `},` after the `properties` object of `embedding_metadata` (a trailing comma, invalid JSON); the comma was removed.
 - The migration examples use the `v1beta` API (`vectorsearch.googleapis.com/v1beta/...`, `vectorsearch_v1beta`), unlike the Collections page, which uses `v1`.
-- The text of step 2 says to enable the conversion flag `detect_and_convert_vs1_json`, but neither import example sets it, and the source does not show where in the request it goes. The examples are kept verbatim; check the REST reference before relying on the conversion.
+- The text of step 2 says to enable the conversion flag `detect_and_convert_vs1_json`, but neither import example sets it, and the source does not show where in the request it goes. The Discovery documents (`vectorsearch` v1, v1beta and v1alpha, revision 20261112) define `ImportDataObjectsRequest` with only `gcsImport` (`contentsUri`, `errorUri`, `outputUri`), and gcloud 593.0.0's generated `vectorsearch` messages have no such field either. The examples are kept verbatim; do not rely on the conversion until the API documents the flag.
 - The source explains the transformation only through the two examples above (no field-by-field mapping). The `...` in the transformation blocks is the source's own elision, so those blocks are tagged `text`.
 - The import is a long-running operation and "may take up to several minutes"; the Python example waits with `operation.result()`. The REST example has no polling step in the source; check the returned operation with `gcloud vector-search operations describe OPERATION_NAME` (not in the official docs; `OPERATION_NAME` is the response's `name`).
 - The bucket paths `gs://your-bucket/path/to/...` are placeholders; `error_uri` is a Cloud Storage location for import errors.

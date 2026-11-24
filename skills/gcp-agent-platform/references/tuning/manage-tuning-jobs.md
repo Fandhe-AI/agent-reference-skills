@@ -86,6 +86,8 @@ print(response.text)
 
 ### Copy a tuned model and serve it on a global endpoint
 
+The source writes `SRC_PROJECT_ID` in `sourceModel`, but Discovery `CopyModelRequest.sourceModel` says "That Model must be in the same Project."; use the project in the URL (`PROJECT_ID`).
+
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
 ```bash
@@ -111,6 +113,8 @@ curl -q --globoff --fail-with-body -X POST \
        "displayName": "tuned_global_endpoint"
      }' )
 ```
+
+Not in the official docs: copy and endpoint creation return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set. Then use `response.model` of the copy (`CopyModelResponse.model`, "The name of the copied Model resource.") as `deployedModel.model`, and the last segment of the created endpoint's `response.name` as `ENDPOINT_ID` (for a standard Create, "the response should be the resource").
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 

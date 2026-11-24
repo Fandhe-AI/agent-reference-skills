@@ -210,7 +210,7 @@ remote_agent.delete(force=True)
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `filter` | — | — | List sessions: Python `config={"filter": "user_id=USER_ID"}`; REST query parameter `?filter=user_id=\"USER_ID\"`. |
+| `filter` | — | — | List sessions: Python `config={"filter": "user_id=USER_ID"}` (`USER_ID` is text in the string; see the notes); REST query parameter `?filter=user_id=\"USER_ID\"`. |
 | `orderBy` | — | `create_time desc` | List sessions (REST): `create_time`, `update_time` or `display_name`; append `%20desc` for descending, for example `?orderBy=create_time%20desc`. |
 | `ttl` / `expire_time` | — | TTL of 365 days | Session expiration. All sessions must have one; the session and its child events are deleted automatically after it elapses. If neither is specified, the system applies the default TTL. |
 | `author`, `invocation_id`, `timestamp` | — | — | Required when appending an event. |
@@ -226,7 +226,7 @@ remote_agent.delete(force=True)
 - Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
 - `client.sessions.create` returns an operation; the Memory Bank quickstart reads the created session's name as `session.response.name`. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.
-- In the Python samples, `USER_ID` and `SESSION_ID` are written as variable names, as in the source; assign your own values to them first (for example `USER_ID = "user-123"`), or write the values as strings.
+- In the Python samples, `USER_ID` and `SESSION_ID` are written as variable names, as in the source; assign your own values to them first (for example `USER_ID = "user-123"`), or write the values as strings. In the list filter `"user_id=USER_ID"`, `USER_ID` is part of the string and is sent as written; write the ID in double quotes, as in the Discovery example `user_id="123"` (`sessions.list` `filter`), inside a single-quoted Python string (`config={"filter": 'user_id="user-123"'}`), using an ID without `"` or `\`.
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - `remote_agent.delete(force=True)` deletes the Agent Runtime instance together with its child resources; try the delete calls in a disposable project first.
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
