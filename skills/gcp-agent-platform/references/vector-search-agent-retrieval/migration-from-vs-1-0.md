@@ -196,7 +196,7 @@ DataObject(
 )
 ```
 
-For data written fresh, the default Data Object format has one Data Object per JSONL line, with the top-level `id`, `data` and `vectors` properties; Vector Search 1.0 records can stay in their own format. That page's JSONL example is pretty-printed and keeps its `...` placeholders, so it shows the layout, not a ready-to-upload line. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/data-objects/data-objects.
+For data written fresh, the default Data Object format has one Data Object per JSONL line, with the top-level `id`, `data` and `vectors` properties; Vector Search 1.0 records can stay in their own format. That page's JSONL example is pretty-printed and keeps its `...` placeholders, so it shows the layout, not a ready-to-upload line. It follows that page's example schema, not the Collection created on this page, whose records need `data` and `vectors` that match its `data_schema` and `vector_schema` (the Collections page: `additionalProperties` "is always treated as `false`"; undeclared vector names are rejected). Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/data-objects/data-objects.
 
 ```text
 {

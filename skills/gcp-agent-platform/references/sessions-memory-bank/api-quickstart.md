@@ -10,7 +10,9 @@ Use the Agent Platform SDK (`agentplatform`) to call Memory Bank directly: gener
 
 ### Create a Memory Bank instance and a Sessions instance
 
-Requires ADC (gcp-auth.md in overview-setup-sdk).
+Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `sessions = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
+
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks.
 
 ```python
 import agentplatform
@@ -22,13 +24,14 @@ client = agentplatform.Client(
 
 memory_bank = client.memory_banks.create()
 sessions = client.runtimes.create()
+created_runtime_name = sessions.api_resource.name
 ```
 
 ### Create a session and append events
 
 Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller, not from client input (not in the official docs).
 
-Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes). `name` is `sessions.api_resource.name`, the instance created above; for an existing instance, pass its resource name (Notes).
+Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes). `name` is `sessions.api_resource.name`, the instance created (or got) above (Notes).
 
 ```python
 USER_ID = "USER_ID"
@@ -134,7 +137,7 @@ Not in the official docs: the call returns the operation without waiting; check 
 
 By criteria:
 
-Adapted (not in the official docs): this is a dry run (`force=False`) that does not wait and prints how many memories would be purged, or the operation name if it is not done yet. The filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to the value of `FILTER_STRING`, a non-empty condition your server sets (never request input); for a scope-only purge drop the `AND ({FILTER_STRING})` part. `filter_groups` is not passed, because how it combines with `filter` is not documented, so the scope could not be guaranteed. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example (Notes).
+Adapted (not in the official docs): this is a dry run (`force=False`) that does not wait and prints how many memories would be purged, or the operation name if it is not done yet. The filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to the value of `FILTER_STRING`, a non-empty condition your server sets (never request input); for a scope-only purge drop the `AND ({FILTER_STRING})` part. `filter_groups` is not passed, because how it combines with `filter` is not documented, so the scope could not be guaranteed. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example, and the `wait_for_completion` comment is corrected (Notes).
 
 ```python
 if set(SCOPE) != {"user_id"} or '"' in SCOPE["user_id"] or "\\" in SCOPE["user_id"]:
@@ -145,7 +148,7 @@ operation = client.memory_banks.memories.purge(
     # Set to false (default) if you want to stage but not execute the purge operation.
     force=False,
     config={
-        # Set to false (default) if you want to purge memories asynchronously.
+        # False: purge asynchronously (google-cloud-agentplatform 2.10.0 defaults to True).
         "wait_for_completion": False
     }
 )
@@ -161,14 +164,17 @@ Not in the official docs: if a name is printed, poll it with `operations.get` (`
 
 ### Clean up
 
-This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone.
+This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone. If you used an existing instance, it stops without deleting anything: delete the Memory Bank with `client.memory_banks.delete(name=memory_bank.name, force=True)` and only the session created here with `client.sessions.delete(name=session.response.name)` (Delete a session in manage-with-api.md), and keep the instance.
 
-Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0. Each delete operation is saved and its `name` printed (Notes).
+Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0. Each delete operation is saved and its `name` printed. Unless `sessions` is `created_runtime_name`, the instance created above, the example stops before deleting anything (Notes).
 
 ```python
+name = globals().get("created_runtime_name")
+if not name or name != sessions.api_resource.name:
+    raise RuntimeError("sessions was not created on this page; nothing deleted")
 operation = client.memory_banks.delete(name=memory_bank.name, force=True)
 print(operation.name)
-operation = client.runtimes.delete(name=sessions.api_resource.name, force=True)
+operation = client.runtimes.delete(name=name, force=True)
 print(operation.name)
 ```
 
@@ -197,10 +203,10 @@ Not in the official docs: both calls return the delete operation without waiting
 - `FILTER_GROUPS`: List of dictionaries or objects filtering against memory metadata.
 - The purge operation returns a purge count (`operation.response.purge_count`).
 - Adapted from the official docs: on a shared Memory Bank, `filter="FILTER_STRING"` with `force=True` purges matching memories of every scope. The example puts `scope.user_id="..."` (from `SCOPE`, the caller's) first and joins `FILTER_STRING`, a condition your server sets (never request input), with `AND` (AIP-160, https://google.aip.dev/160). It drops the source's `filter_groups=FILTER_GROUPS`, because Discovery `aiplatform.v1beta1` (`PurgeMemoriesRequest`) and the source do not say how `filter` and `filter_groups` combine. It passes `force=False` ("the purge request will be validated but not executed") instead of the source's `force=True`, and `wait_for_completion: False` instead of `True`.
-- Source inconsistency: the source's purge comment `# Set to false (default) if you want to purge memories asynchronously.` is kept as written, but in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
+- Corrected from the official docs: the purge comment was `# Set to false (default) if you want to purge memories asynchronously.`; in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`.
+- Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here it deletes only `created_runtime_name`, as in manage-with-api.md.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, `memories.delete`, `memory_banks.delete` and `runtimes.delete` return `DeleteMemoryOperation` / `DeleteMemoryBankOperation` / `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`memories.py`, `memory_banks.py`, `runtimes.py`).
