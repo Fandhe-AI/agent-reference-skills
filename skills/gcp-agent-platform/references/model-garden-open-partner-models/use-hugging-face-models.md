@@ -17,11 +17,11 @@ Model Garden can serve Hugging Face text embeddings, text-to-image, text generat
 
 For GKE, select **GKE** as the **Deployment environment** and follow the deployment instructions.
 
-### Tune a deployment (borrowed snippet)
+### General SDK deployment (borrowed snippet)
+
+To tune a deployment beyond the one-click defaults, use the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference).
 
 The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a Hugging Face model: to deploy the model you chose, use the console steps above or the Colab notebooks. To run it, install the `google-cloud-agentplatform` package first; it provides `agentplatform`.
-
-The one-click defaults are a baseline; fine-tune with the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference) or the Python SDK:
 
 ```python
 import agentplatform
