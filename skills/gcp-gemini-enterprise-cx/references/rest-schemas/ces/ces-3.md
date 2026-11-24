@@ -219,6 +219,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Request message for AgentService.RestoreAppVersion
 - Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `RetrieveToolSchemaRequest`
 
@@ -259,6 +260,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Request message for EvaluationService.RunEvaluationResultMetrics.
 - Version: v1beta
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `RunEvaluationResultMetricsResponse`
 
@@ -304,6 +306,7 @@ Message types referenced by the methods listed under `references/rest/ces/`.
 
 - Configurations for authentication with ID token (https://cloud.google.com/docs/authentication/token-types#id) generated from service agent.
 - Version: v1 (same fields in v1beta)
+- Fields: none in the Discovery document (REST JSON form: `{}`)
 
 ### `ServiceDirectoryConfig`
 
@@ -666,7 +669,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `evaluationAudioRecordingConfig` | AudioRecordingConfig | Optional. Configuration for how audio interactions should be recorded for the evaluation. By default, audio recording is not enabled for evaluation sessions. |
 | `metricAnalysisSettings` | MetricAnalysisSettings | Optional. Settings to describe the conversation data collection behaviors for the LLM analysis pipeline for the app. |
 | `redactionConfig` | RedactionConfig | Optional. Configuration for how sensitive data should be redacted. |
-| `requiredRecordingConsent` | boolean | Optional. Whether the app has to say what may be recorded before anything is kept. When true, a session starts with recording off and stays off until the client sends SessionInput.recording_control, which then decides every turn from that point on. This covers audio recording as well as conversation history, BigQuery export and Cloud Logging. When `false`, the default, the settings above decide on their own and the client does not have to send anything. (For turns before the first value, see `SessionInput.recordingControl` and Notes.) |
+| `requiredRecordingConsent` | boolean | Optional. Whether the app has to say what may be recorded before anything is kept. When true, a session starts with recording off and stays off until the client sends SessionInput.recording_control, which then decides every turn from that point on. This covers audio recording as well as conversation history, BigQuery export and Cloud Logging. When `false`, the default, the settings above decide on their own and the client does not have to send anything. (Source inconsistency: `SessionInput.recordingControl` says turns before its first value follow the app's logging settings. Which applies is not confirmed, so do not rely on this field alone to prevent storage before consent; see Notes.) |
 | `unredactedAudioRecordingConfig` | AudioRecordingConfig | Optional. Configures an additional recording of unredacted audio. This can be used to maintain a raw audio copy when audio redaction is enabled, typically for auditing or monitoring purposes. |
 | `unredactedBigqueryExportSettings` | BigQueryExportSettings | Optional. Configures the BigQuery export behaviors for the app. The unredacted conversation data will be exported to BigQuery tables if it is enabled. |
 
@@ -1516,7 +1519,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `parameters` | Schema | Optional. The input parameters of the widget tool. |
 | `textResponseConfig` | WidgetToolTextResponseConfig | Optional. Configuration for always-included text responses. |
 | `uiConfig` | `map<string, any>` | Optional. Configuration for rendering the widget. |
-| `widgetType` | string enum | Optional. The type of the widget tool. If not specified, the default type will be CUSTOMIZED. Values: `WIDGET_TYPE_UNSPECIFIED`, `CUSTOM`, `PRODUCT_CAROUSEL`, `PRODUCT_DETAILS`, `QUICK_ACTIONS`, `PRODUCT_COMPARISON`, `ADVANCED_PRODUCT_DETAILS`, `SHORT_FORM`, `OVERALL_SATISFACTION`, `ORDER_SUMMARY`, `APPOINTMENT_DETAILS`, `APPOINTMENT_SCHEDULER`, `CONTACT_FORM`. |
+| `widgetType` | string enum | Optional. The type of the widget tool. If not specified, the default type will be CUSTOMIZED. (Source inconsistency: `CUSTOMIZED` is not an enum value; see Notes.) Values: `WIDGET_TYPE_UNSPECIFIED`, `CUSTOM`, `PRODUCT_CAROUSEL`, `PRODUCT_DETAILS`, `QUICK_ACTIONS`, `PRODUCT_COMPARISON`, `ADVANCED_PRODUCT_DETAILS`, `SHORT_FORM`, `OVERALL_SATISFACTION`, `ORDER_SUMMARY`, `APPOINTMENT_DETAILS`, `APPOINTMENT_SCHEDULER`, `CONTACT_FORM`. |
 
 ### `WidgetToolDataMapping` fields
 
@@ -1552,6 +1555,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Added to the Discovery description of `ListOperationsResponse.unreachable`: the REST name and conditions of `returnPartialSuccess`, from the `operations.list` parameter description.
 - Added to the Discovery description of `MockedToolCall.tool`: `tool_identifier` is a proto `oneof` group (`mocks.proto` at commit `2ebce05`), so it has no REST JSON field of that name: use `toolId` or `toolset`.
 - Source inconsistency: `RunEvaluationRequest.appVersion` says "At most one of `app_version` or `deployment` can be set", but neither the v1beta Discovery document nor `RunEvaluationRequest` in `evaluation.proto` at commit `2ebce05` has a `deployment` field, and `apps.runEvaluation` has no such parameter. Whether a deployment can be specified is not confirmed.
+- Source inconsistency: `WidgetTool.widgetType` names `CUSTOMIZED` as the default, but the enum in the Discovery documents (v1, v1beta) and the proto (`widget_tool.proto` at commit `2ebce05`) has `CUSTOM` and no `CUSTOMIZED`. To get the default, omit the field and do not send `CUSTOMIZED`. Whether the default is `CUSTOM` is not confirmed.
 - A field typed `string (byte)` holds binary data as a base64-encoded string in REST JSON: encode the bytes before sending them, and decode a returned value. Source inconsistency on the alphabet: the Discovery format reference (https://developers.google.com/discovery/v1/type-format, retrieved 2026-11-24) says "A padded, base64-encoded string of bytes, encoded with a URL and filename safe alphabet", while the ProtoJSON format (https://protobuf.dev/programming-guides/json/, retrieved 2026-11-24) says "standard base64 encoding with paddings" and "Either standard or URL-safe base64 encoding with/without paddings are accepted". Neither page is specific to this API, so which alphabet it returns is not confirmed; a decoder should accept both.
 - Deprecated: `MockedToolCall.tool` (v1, v1beta) (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "Use tool_identifier instead."
 - Deprecated: `WidgetToolDataMapping.pythonScript` (v1, v1beta) (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `python_function` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `pythonFunction` (`python_function` in the description).
