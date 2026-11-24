@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ca
 
 # Structured output (control generated output)
 
-Define a response schema for a Gemini model's output (valid JSON, or an enum value); the source says the output "always adheres to a specific schema" and that you can extract data "without any post-processing". The schema is passed through the API; there is no console support. For `generateContent`, before parsing, check that the response has a candidate with `content` and that its `finishReason` is `STOP` (Notes).
+Define a response schema for a Gemini model's output (valid JSON, or an enum value); the source says the output "always adheres to a specific schema" and that you can extract data "without any post-processing". The schema is passed through the API; there is no console support. Before parsing, check that the response has a candidate with `content` and that its `finishReason` is `STOP` (Notes).
 
 ## Signature / Usage
 
@@ -198,7 +198,7 @@ Adapted (not in the official docs): `contents` and `parts` are arrays, and `type
 
 Save the body as `generate-content-request.json`, then:
 
-Caution (not in the official docs): for testing; chunks print before the final `finishReason` (for users, see process-blocked-responses.md in safety-responsible-ai).
+Caution (not in the official docs): for testing; chunks print before the final `finishReason` (for users, see process-blocked-responses.md in safety-responsible-ai); to parse, join each candidate's text parts in order, once its final `finishReason` is `STOP`.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` and `--globoff` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
 
