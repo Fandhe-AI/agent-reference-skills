@@ -87,7 +87,7 @@ Output should be in JSON format: violation (yes or no), harm type.
 |---|---|
 | Model temperature | 0 |
 | Output format | JSON |
-| Gemini's own safety filters | Turn off, so as not to interfere with content moderation. |
+| Gemini's configurable safety filters | Turn off on the moderation request, so as not to interfere with content moderation. Non-configurable filters stay on: hold or reject a blocked input (Content moderation classifier). |
 
 ## Notes
 
@@ -96,8 +96,8 @@ Output should be in JSON format: violation (yes or no), harm type.
 - Policies to translate into instructions: categories such as spam, hate speech, illegal goods; policy carve-outs and exceptions (for example humor); output components and format.
 - The `<add list of brands>` / `<optional: ...>` placeholders are prompt-template placeholders, not shell input. The source code blocks are prompts, not code.
 - Adapted from the official docs: the source's moderation template ends with `Input Prompt: {input_prompt}` under "Suggested system instructions and prompts" and doesn't say which request field holds each part. Here the rules are the fixed `systemInstruction` and the content goes in `contents` (Discovery `aiplatform.v1`). The effect wasn't measured, and separation doesn't stop crafted input from steering the verdict: system instructions "don't fully prevent jailbreaks or leaks" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction, retrieved 2026-11-21).
-- Adapted from the official docs: the source's filter prompt says "If you are unsure, say safe.", so uncertain inputs would be classified as safe and the application couldn't tell them from a confident `safe`. The prompt above says `unsafe` instead; its effect on false positives wasn't measured. The pass / hold rules before each prompt aren't in the official docs, which say only to stop processing on unsafe. Combine the filter with the other safety layers described in the safety overview.
-- The source gives the "Turn off" safety filter setting only under its content moderation best practices; it doesn't extend it to other Gemini calls.
+- Adapted from the official docs: the source's filter prompt says "If you are unsure, say safe.", so the application couldn't tell an uncertain input from a confident `safe`. The prompt above says `unsafe` instead; its effect on false positives wasn't measured. The pass / hold rules before each prompt aren't in the official docs, which say only to stop processing on unsafe. Combine the filter with the other safety layers described in the safety overview.
+- Source wording: "Turn off Gemini's safety filters", only under its content moderation best practices; it doesn't extend it to other Gemini calls.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-for-filtering-and-moderation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
