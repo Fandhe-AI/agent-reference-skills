@@ -130,16 +130,18 @@ client.sessions.create(
 
 `client.sessions.get` takes only the session `name`, not a `user_id` (not in the official docs; see the Adapted note), so the example checks the returned session's `user_id` itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check.
 
-Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. The session's `user_id` is then compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input); an empty ID or a mismatch stops the example, and the list, append and delete examples below use that `session` (Notes).
+Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. The session's `user_id` is then compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input); an empty ID or a mismatch stops the example and leaves `session` as `None`; `session` and `checked_session` are set only after the check, and the list, append and delete examples below use it (Notes).
 
 ```python
-session = client.sessions.get(
+session = checked_session = None
+fetched = client.sessions.get(
     name='projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID',  # Required
 )
 # session.name will correspond to
 #   'projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID'
-if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
+if not AUTHENTICATED_USER_ID or fetched.user_id != AUTHENTICATED_USER_ID:
     raise PermissionError("the session does not belong to the caller")
+session = checked_session = fetched
 ```
 
 Not in the official docs: the REST examples for getting a session, listing its events and deleting it do not check ownership; they are for an administrator running them directly. A shared backend must first get the session and compare its `userId` with the authenticated caller, as the Python example does, before listing events or deleting.
@@ -157,7 +159,11 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### List events in a session
 
+Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked (Notes).
+
 ```python
+if globals().get("checked_session") is None or session is not checked_session:
+    raise RuntimeError("no checked session; run Get a session first")
 for session_event in client.sessions.events.list(
     name=session.name,
 ):
@@ -175,9 +181,13 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### Append an event to a session
 
+Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked (Notes).
+
 ```python
 import datetime
 
+if globals().get("checked_session") is None or session is not checked_session:
+    raise RuntimeError("no checked session; run Get a session first")
 client.sessions.events.append(
     name=session.name,
     author="user",                                              # Required.
@@ -196,9 +206,11 @@ The `config` field `raw_event` can carry arbitrary data in session events, for i
 
 ### Delete a session
 
-Adapted (not in the official docs): the returned operation is saved and its `name` printed (Notes).
+Adapted (not in the official docs): the returned operation is saved and its `name` printed, and the example stops unless `session` is the one Get a session checked (Notes).
 
 ```python
+if globals().get("checked_session") is None or session is not checked_session:
+    raise RuntimeError("no checked session; run Get a session first")
 operation = client.sessions.delete(name=session.name)
 print(operation.name)
 ```
@@ -249,7 +261,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
-- Adapted from the official docs: the get-session example raises `PermissionError` unless `session.user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, as in [generate-memories.md](./generate-memories.md). The REST examples do not check it.
+- Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, as in [generate-memories.md](./generate-memories.md). The result goes to `fetched` and is assigned to `session` and `checked_session` (both set to `None` first) only after the check; the list, append and delete examples raise `RuntimeError` unless `session` is `checked_session`, so a failed check or a `session` from Create a session (an operation) does not reach them. The REST examples do not check it.
 - Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
 - `client.sessions.create` returns an operation; the Memory Bank quickstart reads the created session's name as `session.response.name`. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.

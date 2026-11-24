@@ -223,6 +223,8 @@ curl -q --globoff --fail-with-body -X DELETE \
      "https://vectorsearch.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/collections/COLLECTION_ID" )
 ```
 
+Not in the official docs: `collections.delete` returns a long-running operation (Discovery `vectorsearch.v1`); poll its `name` with `GET https://vectorsearch.googleapis.com/v1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; only then is the Collection deleted.
+
 ```bash
 gcloud vector-search collections delete COLLECTION_ID \
 --location=LOCATION \
@@ -250,7 +252,7 @@ gcloud vector-search collections delete COLLECTION_ID \
 - Schemas must follow the JSON Schema draft-07 specification. The system enforces strict schema validation: the `additionalProperties` keyword is always treated as `false` regardless of how it is defined, so all fields within the schemas must be explicitly defined and `additionalProperties` isn't supported.
 - During Preview, when you use auto-embeddings, you are charged for calls to the Gemini Enterprise Agent Platform embedding service.
 - The REST request body in the source uses snake_case keys (`data_schema`, `dense_vector`), while the gcloud schema files and the returned resource use camelCase (`denseVector`, `dataSchema`). The source spells the update mask as `update__mask` in one place; the field is the `update_mask` of `UpdateCollection`.
-- Creating and deleting a Collection return a long-running operation; the Python examples call `operation.result()` to wait for it.
+- Creating and deleting a Collection return a long-running operation (Discovery `vectorsearch.v1`). The Python create example calls `operation.result()` to wait for it; for the REST delete, poll the operation as described after it.
 - Deleting a Collection is destructive: try it in a disposable project first.
 - The source also shows PowerShell and cmd.exe forms, the REST forms of get and list, the sample responses, and the Python forms of list and delete.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
