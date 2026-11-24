@@ -1860,7 +1860,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `disableWordTimeOffsets` | boolean | Whether to disable word time offsets. If true, the `enable_word_time_offsets` field in the recognition config will be set to false. |
-| `speechRecognizer` | string | The fully-qualified Speech Recognizer resource name. Format: `projects/{project_id}/locations/{location}/recognizer/{recognizer}` |
+| `speechRecognizer` | string | The fully-qualified Speech Recognizer resource name. Format: `projects/{project}/locations/{location}/recognizers/{recognizer}` (corrected; see Notes) |
 
 ### `GoogleCloudContactcenterinsightsV1TestAutoLabelingRuleRequest` fields
 
@@ -1958,6 +1958,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the source proto (googleapis commit `2ebce05`): the format of `RuntimeAnnotationUserInput.generatorName` lost its angle-bracket placeholders in the Discovery document (`projects//locations//generators/`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
 - Source inconsistency: the `answerValue` descriptions of `QaAnswer` and `QaAnswerAnswerSource` say `answer_values` is populated for a question that returns multiple answer values, but no type in the Discovery document defines `answerValues` and the public proto (googleapis commit `2ebce05`) has no `answer_values`. The REST JSON key, type and parent object for multiple values are not confirmed.
 - Source inconsistency: `InitializeEncryptionSpecRequest.encryptionSpec` names a `kms_key_name` field, but `EncryptionSpec` defines `kmsKey` (`kms_key` in the source proto), which is marked Required.
+- Corrected from the Discovery document: `SpeechConfig.speechRecognizer` gives the format `projects/{project_id}/locations/{location}/recognizer/{recognizer}` (singular `recognizer`). The Speech-to-Text v2 Discovery document (revision 20261112) gives `Recognizer.name` as `projects/{project}/locations/{location}/recognizers/{recognizer}`, and the resource pattern in the source proto (googleapis commit `2ebce05`) is the same.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `GoogleCloudContactcenterinsightsV1GcsSource.audioUri` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `audio_uris` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `audioUris` (`audio_uris` in the description).
 - Deprecated: `GoogleCloudContactcenterinsightsV1GenerativeInsights.chartConversations` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
