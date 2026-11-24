@@ -1,0 +1,161 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use
+---
+
+# Manage supervised tuning jobs and tuned models
+
+List, get and cancel a supervised fine-tuning job, evaluate the tuned model, copy it to the `global` region and serve it there, delete it, and read the tuning and validation metrics. This is the second half of the source page; creating a job is in [use.md](./use.md).
+
+## Signature / Usage
+
+### List, get and cancel a tuning job
+
+Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk).
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+responses = client.tunings.list()
+for response in responses:
+    print(response.name)
+    # Example response:
+    # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs/TUNING_JOB_ID" )
+```
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+
+
+def cancel_tuning_job(tuning_job_name: str) -> None:
+    client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+    # Cancel the tuning job.
+    # Eg. tuning_job_name = "projects/123456789012/locations/us-central1/tuningJobs/123456789012345"
+    client.tunings.cancel(name=tuning_job_name)
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d "" \
+     "https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs/TUNING_JOB_ID:cancel" )
+```
+
+### Evaluate the tuned model
+
+`tuning_job_name` is the resource name of an existing tuning job; the official sample does not assign it and only shows its format in a comment (`projects/.../locations/.../tuningJobs/...`), so set it before running. Caution (not in the official docs): `print(response.text)` is unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`.
+
+```python
+from google import genai
+from google.genai.types import HttpOptions
+
+client = genai.Client(http_options=HttpOptions(api_version="v1"))
+
+# Get the tuning job and the tuned model.
+# Eg. tuning_job_name = "projects/123456789012/locations/us-central1/tuningJobs/123456789012345"
+tuning_job = client.tunings.get(name=tuning_job_name)
+
+contents = "Why is the sky blue?"
+
+# Predicts with the tuned endpoint.
+response = client.models.generate_content(
+    model=tuning_job.tuned_model.endpoint,
+    contents=contents,
+)
+print(response.text)
+# Example response:
+# The sky is blue because ...
+```
+
+### Copy a tuned model and serve it on a global endpoint
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d '{
+        "sourceModel": "projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID"
+      }' \
+     "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models:copy" )
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json" \
+     "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints" \
+     -d '{
+       "displayName": "tuned_global_endpoint"
+     }' )
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json" \
+     "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:deployModel" \
+     -d '{
+       "deployedModel": {
+         "model": "projects/PROJECT_ID/locations/global/models/MODEL_ID",
+         "displayName": "tuned_deploy_model",
+         "automaticResources": {"minReplicaCount": 1, "maxReplicaCount": 1}
+       }
+     }' )
+```
+
+### Delete a tuned model
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X DELETE \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID" )
+```
+
+## Notes
+
+- Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
+- Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
+- Global endpoint serving: use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:generateContent` instead of the `.rep.googleapis.com` multi-region host. The global region does not support CMEK or Data Residency Zones; adapters for global models are stored in the US region.
+- Clean up (Discovery `aiplatform.v1`): `endpoints.undeployModel` "Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.", then `endpoints.delete` deletes the endpoint; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." Destructive: `models.delete` removes the tuned model; try it in a disposable project first. For `models.copy` the same document says "The source Model must exist in the same Project."
+- Model tuning metrics (collected automatically): `/train_total_loss` (loss for the tuning dataset at a training step), `/train_fraction_of_correct_next_step_preds` (the token accuracy at a training step), `/train_num_predictions` (number of predicted tokens at a training step).
+- Model validation metrics (when a validation dataset is configured): `/eval_total_loss` (loss for the validation dataset at a validation step), `/eval_fraction_of_correct_next_step_preds` (the token accuracy at a validation step), `/eval_num_predictions` (number of predicted tokens at a validation step). "If you don't specify a validation dataset when you create the tuning job, only the visualizations for the tuning metrics are available." Viewing tuning metrics in the console is only available for Gemini 2.5 and earlier models.
+- The source also shows Console steps, PowerShell, and the Gemini 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`); they are omitted here.
+- Agent Platform was formerly Vertex AI.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+
+## Related
+
+- [use.md](./use.md)
+- [supervised-tuning.md](./supervised-tuning.md)
+- [tuning.md](./tuning.md)

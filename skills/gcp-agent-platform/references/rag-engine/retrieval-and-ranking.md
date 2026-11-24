@@ -1,0 +1,100 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking
+---
+
+# Retrieval and ranking (reranking)
+
+How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API or an LLM reranker, in a `GenerateContent` tool configuration or in a direct `retrieveContexts` call. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+
+## Signature / Usage
+
+### Rerank with the Agent Platform ranking API (REST)
+
+Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there first) and sent on standard input; replace `SIMILARITY_TOP_K` with a number, or drop `--argjson top_k ...` and `top_k: $top_k,` to use the default (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN BODY
+BODY=$(jq -n --rawfile prompt prompt.txt --argjson top_k SIMILARITY_TOP_K '{
+  contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
+  tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
+    rag_resources: [{rag_corpus: "RAG_CORPUS_RESOURCE"}],
+    rag_retrieval_config: {top_k: $top_k,
+      ranking: {rank_service: {model_name: "RANKER_MODEL_NAME"}}}}}}]}') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
+```
+
+### Rerank with the LLM reranker (REST)
+
+`MODEL_NAME` is the Gemini model used for reranking; `TEXT` is the query text.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there first) and sent on standard input (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN BODY
+BODY=$(jq -n --rawfile query query.txt '{
+    "vertex_rag_store": {
+      "rag_resources": [{
+          "rag_corpus": "RAG_CORPUS_RESOURCE"
+        }]
+    },
+    "query": {
+      "text": ($query | rtrimstr("\n")),
+      "rag_retrieval_config": {
+        "top_k": 10,
+        "ranking": {
+          "llm_ranker": {
+            "model_name": "MODEL_NAME"
+          }
+        }
+      }
+    }
+  }') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+  -H "Content-Type: application/json" \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  --data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" )
+```
+
+## Options / Props
+
+### Available rerankers
+
+| **Ranker options** | **Description** | **Latency** | **Accuracy** | **Pricing** |
+|---|---|---|---|---|
+| Agent Platform ranking API | The Agent Platform ranking API is a standalone semantic reranker designed for highly-precise relevance scoring and low latency. For more information about Agent Platform ranking API, see [Improve search and RAG quality with ranking API](https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking). | Very low (less than 100 milliseconds) | State-of-the-art performance | Per RAG Engine request |
+| LLM reranker | LLM reranker uses a separate call to Gemini to assess relevance of chunks to a query. | High (1 to 2 seconds) | Model dependent | LLM token pricing |
+
+## Notes
+
+- Placeholders:
+  - `PROJECT_ID`: The ID of your Google Cloud project.
+  - `LOCATION`: The region to process the request.
+  - `RAG_CORPUS_RESOURCE`: The corpus resource name, format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`.
+  - `RANKER_MODEL_NAME`: The model used for reranking, for example `semantic-ranker-default@latest`.
+  - `MODEL_NAME`: In the ranking API sample, the LLM for content generation (for example `gemini-3.8-flash`); in the LLM reranker sample, the model used for reranking.
+  - `INPUT_PROMPT`: The text sent to the LLM for content generation.
+- The Agent Platform ranking API needs the Discovery Engine API enabled; its supported models are listed on https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking#models (guide: https://docs.cloud.google.com/generative-ai-app-builder/docs/ranking).
+- The LLM reranker supports only Gemini models, accessible when the RAG Engine API is enabled; supported list: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-rag-models#supported-gemini-models.
+- Omitted: the source's two Python samples. The first imports `vertexai.generative_models` (`GenerativeModel`, `Tool`). The second builds `CORPUS_NAME` as `projects/[PROJECT_ID]/locations/LOCATION/ragCorpora/RAG_CORPUS_RESOURCE`, which contradicts its own definition of `RAG_CORPUS_RESOURCE` as the full corpus name.
+- Deprecated: the Agent Platform deprecations page lists "Generative AI module in the Vertex AI SDK" with deprecation date June 24, 2025 and removal date June 24, 2026; use the Google Gen AI SDK instead (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations, retrieved 2026-11-21).
+- The official `GenerateContent` example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`, and the official `retrieveContexts` example passes a single object for `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools`, `VertexRagStore.ragResources` and `RetrieveContextsRequestVertexRagStore.ragResources` as arrays. The examples are kept as written.
+- The `retrieveContexts` sample on the metadata search page writes `rag_resources` as an array.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays; `INPUT_PROMPT` is read from `prompt.txt` with `jq -n --rawfile` and `SIMILARITY_TOP_K` goes in with `--argjson` (jq stops if it is not a number). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`); `TEXT` is read from `query.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
+
+## Related
+
+- [rag-quickstart.md](./rag-quickstart.md)
+- [use-metadata-search.md](./use-metadata-search.md)
+- [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)

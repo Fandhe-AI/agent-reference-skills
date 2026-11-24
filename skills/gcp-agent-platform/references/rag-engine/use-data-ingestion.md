@@ -1,0 +1,191 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion
+---
+
+# Data ingestion
+
+How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint into a RAG corpus with the `ragFiles.import` method (v1beta1), which provides data connectors for these sources. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+
+## Signature / Usage
+
+### Import from Slack (curl)
+
+Create a corpus first. To get messages from a specific channel, change `CHANNEL_ID`.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
+-d '{
+  "import_rag_files_config": {
+    "slack_source": {
+      "channels": [
+        {
+          "apiKeyConfig": {
+            "apiKeySecretVersion": "API_KEY_SECRET_VERSION"
+          },
+          "channels": [
+            {
+              "channel_id": "CHANNEL_ID"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}' )
+```
+
+### Import from Jira (curl)
+
+Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query is read from `custom-query.txt` (save it there first), and the body is built with `jq --arg` and sent on standard input (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN BODY
+CUSTOM_QUERY=$(cat custom-query.txt) && [ -n "$CUSTOM_QUERY" ] || exit 1
+BODY=$(jq -n --arg query "$CUSTOM_QUERY" '{
+  "import_rag_files_config": {
+    "jiraSource": {
+      "jiraQueries": [{
+        "projects": ["JIRA_PROJECT"],
+        "customQueries": [$query],
+        "email": "EMAIL",
+        "serverUri": "SERVER_URI",
+        "apiKeyConfig": {
+          "apiKeySecretVersion": "API_KEY_SECRET_VERSION"
+        }
+      }]
+    }
+  }
+}') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
+```
+
+### Import from Jira (Python)
+
+Requires ADC (gcp-auth.md in overview-setup-sdk).
+
+Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`).
+
+```python
+from vertexai.preview import rag
+import vertexai
+
+vertexai.init(
+    project="PROJECT_ID",
+    location="REGION",
+)
+
+# Jira Example
+jira_query = rag.JiraQuery(
+    email="EMAIL",
+    jira_projects=["JIRA_PROJECT"],
+    custom_queries=["CUSTOM_QUERY"],
+    api_key="API_KEY_SECRET_VERSION",
+    server_uri="SERVER_URI"
+)
+source = rag.JiraSource(
+    queries=[jira_query],
+)
+
+response = rag.import_files(
+    corpus_name=(
+        "projects/PROJECT_ID/locations/"
+        "REGION/ragCorpora/RAG_CORPUS_ID"
+    ),
+    source=source,
+    chunk_size=512,
+    chunk_overlap=100,
+)
+```
+
+### Locate the SharePoint Drive ID and folder ID
+
+Append `/_api/site/id/` to the SharePoint site URL to get the Site ID (the string after `Edm.Guid`), then make an authenticated request with Microsoft Graph Explorer or your API client.
+
+```text
+GET https://graph.microsoft.com/v1.0/sites/SITE_ID/drive
+```
+
+The `id` field of the JSON response is `SHAREPOINT_DRIVE_ID`. To find a folder ID, list the root children and copy the `id` of the matching folder:
+
+```text
+GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root/children
+```
+
+### Import from SharePoint (curl)
+
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
+-d '{
+  "import_rag_files_config": {
+    "sharePointSources": {
+      "sharePointSources": [{
+        "clientId": "CLIENT_ID",
+        "clientSecret": {
+          "apiKeySecretVersion": "API_KEY_SECRET_VERSION"
+        },
+        "tenantId": "SHAREPOINT_TENANT_ID",
+        "sharepointSiteName": "SHAREPOINT_SITE_NAME",
+        "sharepointFolderId": "SHAREPOINT_FOLDER_ID",
+        "driveId": "SHAREPOINT_DRIVE_ID"
+      }]
+    }
+  }
+}' )
+```
+
+## Options / Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `import_result_sink` | — | — | Optional SDK parameter (a Cloud Storage path or a BigQuery table); with it, successful and failed file results are written to the sink. |
+
+## Notes
+
+- Data sources:
+  - Local file: Single-file upload with `upload_file`, up to 25 MB; a synchronous call.
+  - Cloud Storage: Import file(s) from Cloud Storage.
+  - Google Drive: Import a directory from Google Drive. Grant the **Agent Platform RAG Data Service Agent** service account (IAM page, **Include Google-provided role grant**) `Viewer` on the Drive folder or file; otherwise no files are imported and no error message displays. The Drive resource ID is in the web URL.
+  - Slack: Data connector. App permissions: `channels:history`, `groups:history`, `im:history`, `mpim:history`; install to the workspace; store the API token in Secret Manager.
+  - Jira: Data connector. API token from the Atlassian site; stored in Secret Manager. `projects` expand to queries (`MyProject` becomes `project = MyProject`); `customQueries` use JQL.
+  - SharePoint: Azure app registration (**Accounts in this organizational directory only**, empty redirect URIs). Permissions: SharePoint `Sites.Read.All`; Microsoft Graph `Files.Read.All` and `Browser SiteLists.Read.All`; grant admin consent. A drive name or drive ID is required; a folder path or folder ID is optional (otherwise all folders and files on the drive are imported).
+- Import result sink:
+  - Cloud Storage: Format: `gs://my-bucket/my/object.ndjson`; Behavior: The object must not exist. Each line is a JSON object with an operation ID, a create timestamp, a filename, a status and a file ID.
+  - BigQuery: Format: `bq://my-project.my-dataset.my-table`; Behavior: The table need not exist (it is created); if it exists, the schema is verified.
+- Data deduplication: a file is skipped when it has been imported, hasn't changed, and its chunking configuration hasn't changed; `response.skipped_rag_files_count` is the number of skipped files. The system checks path, filename and `version_id` (a file hash of the content); a content update to the same filename and path reindexes the file.
+- `response.metadata` shows import results, request time and response time.
+- The source does not define `ENDPOINT` in the `curl` samples; the request carries your token, so set it only to `REGION-aiplatform.googleapis.com`, the host that other pages of this category use (`LOCATION-aiplatform.googleapis.com`).
+- `API_KEY_SECRET_VERSION` (and `client_secret` in the SharePoint SDK form) is a Secret Manager secret version resource name, not the token itself. Grant **Secret Manager Secret Accessor** to your project's RAG Engine service account so it can read the stored secret.
+- The introduction names SharePoint as a data source, but the source's "Data sources supported for RAG" list omits it.
+- Corrected from the official docs: the Jira Python sample (`jira_query = rag.JiraQuery(` and the following lines) is indented by four spaces and does not import `rag`; it was dedented and `from vertexai.preview import rag` was added. `rag.JiraQuery` (`email`, `jira_projects`, `custom_queries`, `api_key`, `server_uri`) and `rag.JiraSource(queries=...)` match google-cloud-aiplatform 2.10.0. The source's Jira sample does not call `vertexai.init(...)`; the example adds `import vertexai` and the `vertexai.init(project="PROJECT_ID", location="REGION")` call from the SharePoint sample.
+- Corrected from the official docs: the SharePoint curl body wrote `"sharePointSource": [{` and `"apiKeyConfig": {` inside `sharePointSources`; the v1beta1 Discovery document names the repeated field `sharePointSources` and the secret field `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed.
+- Omitted: the Slack Python sample (it uses `protobuf.timestamp_pb2` and `SlackChannel` without importing them) and the SharePoint Python sample (`from vertexai.preview import rag`, `resources.SharePointSources`, `vertexai.init`). The source also shows Console steps.
+- Supported document types and file size limits: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-documents
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the Slack and SharePoint URLs unquoted; the examples double-quote them.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs: `CUSTOM_QUERY` (JQL, free text) is read from `custom-query.txt` into a quoted variable and put in the body with `jq -n --arg` (needs `jq`) instead of the single-quoted `-d '...'` body, so quotes stay literal.
+
+## Related
+
+- [vector-db-choices.md](./vector-db-choices.md)
+- [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)
+- [use-embedding-models.md](./use-embedding-models.md)

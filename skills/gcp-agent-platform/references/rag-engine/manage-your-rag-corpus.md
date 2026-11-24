@@ -1,0 +1,76 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/manage-your-rag-corpus
+---
+
+# Manage your RAG corpus
+
+Corpus management and file management operations for RAG tasks. A corpus, also called an index, is a collection of documents or a source of information that can be queried to retrieve relevant contexts for response generation. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+
+## Signature / Usage
+
+### Create a corpus (REST)
+
+The source page has no code block. This is a whole block from the `RagManagedDb` page in this category; it calls the `ragCorpora.create` method that this page lists.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
+BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" '{
+      "display_name" : $name,
+      "vector_db_config": {
+        "ragManagedDb": {
+          "knn": {}
+        }
+      }
+    }') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+```
+
+## Notes
+
+- Corpus operations: REST reference base: `https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/<v1|v1beta1>/projects.locations.ragCorpora/<method>`.
+  - Create a RAG corpus: Description: Create a corpus to import or upload documents.; REST method: `create`
+  - Update a RAG corpus: Description: Update a previously-created corpus to import or upload documents.; REST method: `patch`
+  - List a RAG corpus: Description: List all of the RAG corpora.; REST method: `list`
+  - Get a RAG corpus: Description: Get the metadata describing the corpus.; REST method: `get`
+  - Delete a RAG corpus: Description: Delete the corpus.; REST method: `delete`
+- File operations: REST reference base: `https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/<v1|v1beta1>/projects.locations.ragCorpora.ragFiles/<method>`.
+  - Upload a RAG file: Description: Upload a file from local storage with additional information that gives the LLM context.; REST method: `media.upload` (`https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/<v1|v1beta1>/media/upload`)
+  - Import RAG files: Description: Import a set of files from other storage into a storage location.; REST method: `import`
+  - List RAG files: Description: List all of the files in the corpus.; REST method: `list`
+  - Get a RAG file: Description: Get details about a RAG file for use by the LLM.; REST method: `get`
+  - Delete a RAG file: Description: Delete a file from the corpus.; REST method: `delete`
+- When creating a corpus for the first time, the process might take an additional minute. If you use VPC-SC and the first call to `createRagCorpus` returns an error, wait a few minutes and retry.
+- Concurrent operations on corpora aren't supported.
+- Deleting a corpus or file is irreversible; try it in a disposable project first.
+- Quotas: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas#rag-engine-quotas. Corpus API references: v1beta1 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations.ragCorpora, v1 https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations.ragCorpora.
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-ragmanageddb-with-rag
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/manage-your-rag-corpus (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs, as on [use-ragmanageddb-with-rag.md](./use-ragmanageddb-with-rag.md) (Notes there): the `case` check sends the token only to the host for `global`, exactly `us` / `eu`, or a region-shaped value, and stops otherwise (the RAG Engine regions table lists no `global`, `us` or `eu`); the free-text display name is read from `corpus-display-name.txt`, and the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
+
+## Related
+
+- [use-data-ingestion.md](./use-data-ingestion.md)
+- [use-ragmanageddb-with-rag.md](./use-ragmanageddb-with-rag.md)
+- [use-metadata-search.md](./use-metadata-search.md)

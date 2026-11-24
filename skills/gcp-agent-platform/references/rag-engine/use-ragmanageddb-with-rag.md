@@ -1,0 +1,289 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-ragmanageddb-with-rag
+---
+
+# Use RagManagedDb with RAG Engine
+
+`RagManagedDb` is the enterprise-ready vector database RAG Engine uses by default (backed by Spanner) to store and retrieve vector representations of documents. This page covers the KNN and ANN retrieval strategies, importing data into an ANN corpus, and CMEK. The RAG Engine-managed Spanner instance is used as a vector database and is GA with billing enabled.
+
+## Signature / Usage
+
+### Create a corpus with KNN (Python)
+
+Requires ADC (gcp-auth.md in overview-setup-sdk).
+
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals.
+
+```python
+from vertexai.preview import rag
+import vertexai
+
+PROJECT_ID = "YOUR_PROJECT_ID"
+LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
+
+# Initialize Agent Platform API once per session
+vertexai.init(project=PROJECT_ID, location=LOCATION)
+
+vector_db = rag.RagManagedDb(retrieval_strategy=rag.KNN())
+rag_corpus = rag.create_corpus(
+    display_name=DISPLAY_NAME, backend_config=rag.RagVectorDbConfig(vector_db=vector_db))
+```
+
+### Create a corpus with KNN (REST)
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
+BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" '{
+      "display_name" : $name,
+      "vector_db_config": {
+        "ragManagedDb": {
+          "knn": {}
+        }
+      }
+    }') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+```
+
+### Create a corpus with ANN (Python, Preview)
+
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `TREE_DEPTH` / `LEAF_COUNT` are set to the defaults that the source's comments give (2 and 500).
+
+```python
+from vertexai.preview import rag
+import vertexai
+
+PROJECT_ID = "YOUR_PROJECT_ID"
+LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
+TREE_DEPTH = 2 # Optional: Acceptable values are 2 or 3. Default is 2.
+LEAF_COUNT = 500 # Optional: Default is 500.
+
+# Initialize Agent Platform API once per session
+vertexai.init(project=PROJECT_ID, location=LOCATION)
+
+ann_config = rag.ANN(tree_depth=TREE_DEPTH, leaf_count=LEAF_COUNT)
+vector_db = rag.RagManagedDb(retrieval_strategy=ann_config)
+rag_corpus = rag.create_corpus(
+    display_name=DISPLAY_NAME, backend_config=rag.RagVectorDbConfig(vector_db=vector_db))
+```
+
+### Create a corpus with ANN (REST, Preview)
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+TREE_DEPTH=TREE_DEPTH
+LEAF_COUNT=LEAF_COUNT
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
+BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --argjson depth "$TREE_DEPTH" --argjson leaves "$LEAF_COUNT" '{
+      "display_name" : $name,
+      "vector_db_config": {
+        "ragManagedDb": {
+          "ann": {
+            "tree_depth": $depth,
+            "leaf_count": $leaves
+          }
+        }
+      }
+    }') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+```
+
+### Import data and rebuild the ANN index (REST, Preview)
+
+Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top, and the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+CORPUS_ID=CORPUS_ID
+GCS_URI=GCS_URI
+REBUILD_ANN_INDEX=true
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+BODY=$(jq -n --arg uri "$GCS_URI" --argjson rebuild "$REBUILD_ANN_INDEX" '{
+  "import_rag_files_config": {
+    "gcs_source": {
+      "uris": [$uri]
+      },
+    "rebuild_ann_index": $rebuild
+  }
+}') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${CORPUS_ID}/ragFiles:import" )
+```
+
+### Create the RAG Engine service agent
+
+Adapted (not in the official docs): `--projects=PROJECT_ID` became `--project=PROJECT_ID`; the gcloud 593.0.0 help for `gcloud beta services identity create` has `--project` and no `--projects`.
+
+```bash
+gcloud beta services identity create --service=aiplatform.googleapis.com \
+    --project=PROJECT_ID
+```
+
+Alternatively, send the REST API call:
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") -H "Content-Type: application/json; charset=utf-8" -d "" "https://serviceusage.googleapis.com/v1beta1/projects/PROJECT_ID/services/aiplatform.googleapis.com:generateServiceIdentity" )
+```
+
+### Create a corpus with CMEK (Python)
+
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals.
+
+```python
+import vertexai
+from google.cloud import aiplatform
+from vertexai import rag
+from google.cloud.aiplatform_v1.types.encryption_spec import EncryptionSpec
+
+PROJECT_ID = "YOUR_PROJECT_ID"
+LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
+KMS_KEY_NAME = "YOUR_KMS_KEY_NAME"
+
+vertexai.init(project=PROJECT_ID)
+
+rag_corpus = rag.create_corpus(display_name=DISPLAY_NAME, encryption_spec=EncryptionSpec(kms_key_name=KMS_KEY_NAME))
+```
+
+### Create a corpus with CMEK (REST)
+
+Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments were rewritten as shell assignments and the variable was renamed to `CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=YOUR_PROJECT_ID
+LOCATION=YOUR_RAG_ENGINE_LOCATION
+KMS_KEY_NAME=YOUR_KMS_KEY_NAME
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
+BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --arg kms "$KMS_KEY_NAME" '{
+      "display_name" : $name,
+      "encryption_spec" : {
+        "kms_key_name" : $kms
+      }
+    }') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+```
+
+## Options / Props
+
+### Retrieval strategies
+
+| **Retrieval strategy** | **Description** |   |
+|---|---|---|
+| k-Nearest Neighbors (KNN) (Default) | Finds the exact nearest neighbors by comparing all data points in your RAG corpus. If you don't specify a strategy during the creation of your RAG corpus, KNN is the default retrieval strategy used. | - Verifies the perfect recall (1.0) during retrieval. - Great for recall-sensitive applications. - Great for small to medium-sized RAG corpora, which stores less than 10,000 RAG files. - Requires searching across every single data point, therefore, the latency increases with the number of RAG files in the corpus. |
+| Approximate Nearest Neighbors (ANN) | Uses approximation techniques to find similar neighbors faster than the KNN technique. | - Reduces query latencies significantly on large RAG corpora. - Recall slightly lowered due to approximation techniques used. - Becomes very effective when you have large RAG corpora, which is approximately more than 10,000 RAG files. - The amount of recall loss that's acceptable to you depends on the use case, but in most large-scale cases, losing a bit of recall in return for improved query performance is an acceptable tradeoff. |
+
+### ANN tree parameters
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `tree_depth` | — | `2` | Number of layers in the tree. Acceptable values are 2 or 3. About 10,000 RAG files: 2; more files than that: 3. |
+| `leaf_count` | — | `500` | Number of leaf nodes; each holds groups of related vectors and their centroid. Recommended `10 * sqrt(num of RAG files in your RAG corpus)`. |
+| `rebuild_ann_index` | — | — | `ImportRagFiles` request field that rebuilds the ANN index. Rebuild at least once before querying the corpus; optionally again after importing significant data. |
+
+## Notes
+
+- CMEK key setup:
+  - Key ring location: A region; must be in the same region as the RAG Engine endpoint used to encrypt the corpus.
+  - Key purpose: Symmetric encrypt/decrypt; key material source: generated key; protection level Software or HSM; rotation optional (for example every 90 days).
+  - Key name in `EncryptionSpec`: `projects/YOUR_PROJECT_ID/locations/YOUR_REGION/keyRings/YOUR_KEY_RING_NAME/cryptoKeys/YOUR_KEY_NAME`, without `/cryptoKeyVersions/VERSION_NUMBER`.
+  - Service agent: `service-YOUR_PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com`.
+  - Role on the key: `roles/cloudkms.cryptoKeyEncrypterDecrypter` (Cloud KMS CryptoKey Encrypter/Decrypter).
+  - Admin role for setup: Typically `roles/cloudkms.admin`.
+  - Quota metric: `aiplatform.googleapis.com/in_use_customer_managed_encryption_keys` (unique keys in use per project per region).
+- `RagManagedDb` is used by default and uses Spanner: you are charged for a Google-managed Spanner instance provisioned in a Google-tenant project using standard Spanner SKUs (billing page: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing).
+- ANN (and the ANN import / rebuild) is a Preview feature (subject to Pre-GA Offerings Terms). Only one concurrent index rebuild is supported per project in each location. The ANN approach needs the index rebuilt at least once, and optionally after significant imports, for optimal recall; you can use `ImportRagFiles` or `UploadRagFile`.
+- The REST samples use the `v1beta1` API (KNN, ANN, import) except CMEK creation, which uses `v1`. The source's import sample reads `LOCATION`, `PROJECT_ID` and `CORPUS_ID` from the shell without setting them; the example sets them as placeholders.
+- CMEK quota: each new unique Cloud KMS key used to create a resource such as a RAG corpus in a project and region consumes one unit, and the unit isn't released even if the resources using the key are deleted. Request a quota increase if you need more unique keys.
+- If the RAG Engine service agent isn't present yet, enable the Resource Manager API and create it with the commands above; to find the agent, open IAM and enable **Include Google-provided role grants**.
+- The deployment-modes page states CMEK is not supported in Serverless mode and available in Spanner mode: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/deployment-modes. CMEK limitations: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-supports-cmek.
+- Omitted: the Python import sample (top-level `await rag.import_files_async(...)` and `REBUILD_ANN_INDEX = REBUILD_ANN_INDEX`, which only run inside an async context with the name defined). The source also shows Console steps for creating the key ring and key.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-ragmanageddb-with-rag (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the Python samples assign `PROJECT_ID = YOUR_PROJECT_ID`, `LOCATION = YOUR_RAG_ENGINE_LOCATION`, `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME`, `KMS_KEY_NAME = YOUR_KMS_KEY_NAME`, `TREE_DEPTH = YOUR_TREE_DEPTH` and `LEAF_COUNT = YOUR_LEAF_COUNT`; the placeholders were quoted, and the tree depth and leaf count set to their documented defaults.
+- Corrected from the official docs: the import REST sample sets `REBUILD_ANN_INDEX=<true/false>` (a shell redirection, not an assignment) and writes `"uris": '\""${GCS_URI}"\"',` (followed by a trailing comma); here `REBUILD_ANN_INDEX=true`, the trailing comma is removed, and `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string).
+- Corrected from the official docs: `gcloud beta services identity create --service=aiplatform.googleapis.com --projects=PROJECT_ID` was replaced by `--project=PROJECT_ID`.
+- Corrected from the official docs: the CMEK REST sample assigns `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`) and sets `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME` while the body reads `${CORPUS_DISPLAY_NAME}`; the assignments were written as `PROJECT_ID=YOUR_PROJECT_ID` and the variable named `CORPUS_DISPLAY_NAME` (read from `corpus-display-name.txt`).
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the `aiplatform` URLs unquoted; the examples double-quote them.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Adapted from the official docs: the `case` check sends the token only to `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24) or `LOCATION-aiplatform.googleapis.com` for a value shaped like a region (letters, `-`, letters, digits; not checked against that list), and stops otherwise. The RAG Engine regions table lists no `global`, `us` or `eu`.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (`--argjson` for numbers and booleans; needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
+
+## Related
+
+- [deployment-modes.md](./deployment-modes.md)
+- [vector-db-choices.md](./vector-db-choices.md)
+- [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)

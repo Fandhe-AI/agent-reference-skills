@@ -1,0 +1,109 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
+---
+
+# About supervised fine-tuning for Gemini models
+
+Supervised fine-tuning (SFT) adapts model behavior with a labeled dataset by adjusting the model's weights to minimize the difference between its predictions and the actual labels. It suits well-defined tasks with labeled data (classification, summarization, extractive question answering, chat) and can tune text, image, audio, video and document data. This page lists supported models, dataset limits per model, regions, quota and known issues.
+
+## Signature / Usage
+
+### Configure the tuning job region (Google Gen AI SDK)
+
+```bash
+export GOOGLE_CLOUD_PROJECT=PROJECT_ID
+export GOOGLE_CLOUD_LOCATION=us # Use us-central1 for Gemini 2.5 and earlier models
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+### Configure the tuning job region (REST `tuningJobs.create`)
+
+Replace both instances of `TUNING_JOB_REGION` with the region where the job runs.
+
+Gemini 3 and later:
+
+```text
+https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs
+```
+
+Gemini 2.5 and earlier:
+
+```text
+https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs
+```
+
+## Options / Props
+
+### Dataset limits: Gemini 3.5 Flash, Gemini 3.5 Flash-Lite
+
+| Specification | Value |
+|---|---|
+| Maximum input and output tokens per training example | 131,072 |
+| Maximum input and output serving tokens | Same as base Gemini model |
+| Maximum number of examples in a validation dataset | 5000 examples or 30% of the number of training examples if there are more than 1000 validation examples |
+| Maximum training dataset file size | 1GB for JSONL |
+| Maximum training dataset size | 10M text-only examples or 300K multimodal examples |
+| Adapter size | Supported values are 1, 2, 4, 8, and 16 |
+| Supported endpoint for model tuning | `us` and `eu` multi-region endpoints only |
+| Supported endpoint for tuned model serving | `us` and `eu` multi-region endpoints, and `global` |
+| UI support | No |
+
+### Dataset limits: Gemini 3.1 Flash-Lite
+
+| Specification | Value |
+|---|---|
+| Maximum input and output tokens per training example | 131,072 |
+| Maximum input and output serving tokens | Same as base Gemini model |
+| Maximum number of examples in a validation dataset | 5000 examples or 30% of the number of training examples if there are more than 1000 validation examples |
+| Maximum training dataset file size | 1GB for JSONL |
+| Maximum training dataset size | 10M text-only examples or 300K multimodal examples |
+| Adapter size | Supported values are 1, 2, 4, 8, and 16 |
+| Supported endpoint for model tuning | `us` and `eu` multi-region endpoints only |
+| Supported endpoint for tuned model serving | `us` and `eu` multi-region endpoints, and `global` |
+| UI support | No |
+
+### Dataset limits: Gemini 2.5 Flash, Gemini 2.5 Flash-Lite
+
+| Specification | Value |
+|---|---|
+| Maximum input and output tokens per training example | 131,072 |
+| Maximum input and output serving tokens | Same as base Gemini model |
+| Maximum number of examples in a validation dataset | 5000 examples or 30% of the number of training examples if there are more than 1000 validation examples |
+| Maximum training dataset file size | 1GB for JSONL |
+| Maximum training dataset size | 10M text-only examples or 300K multimodal examples |
+| Adapter size | Supported values are 1, 2, 4, 8, and 16 |
+
+### Dataset limits: Gemini 2.5 Pro
+
+| Specification | Value |
+|---|---|
+| Maximum input and output tokens per training example | 131,072 |
+| Maximum input and output serving tokens | Same as base Gemini model |
+| Maximum number of examples in a validation dataset | 5000 examples or 30% of the number of training examples if there are more than 1000 validation examples |
+| Maximum training dataset file size | 1GB for JSONL |
+| Maximum training dataset size | 10M text-only examples or 300K multimodal examples |
+| Adapter size | Supported values are 1, 2, 4, and 8 |
+
+## Notes
+
+- Supported models (list from the source): Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
+- Limitations: supervised fine-tuning is not a Covered Service and is excluded from the SLO of any Service Level Agreement.
+- The global region does not support Customer-Managed Encryption Keys (CMEK) and does not support Data Residency Zones (DRZ). Tuned model artifacts (adapters) for global models are stored in the US region because Cloud Storage does not offer a global bucket location.
+- For models that support thinking, set the thinking budget to `0` (Gemini 2.5 and earlier) or the thinking level to `MINIMAL` (Gemini 3 and later) to improve performance and reduce costs for tuned tasks; SFT omits the thinking process. To tune multi-step reasoning with `HIGH` thinking level, use reinforcement learning fine-tuning. Source inconsistency: the thinking page says thinking can't be turned off for Gemini 2.5 Pro (tunable here; budget minimum 128).
+- Known issue: applying controlled generation at inference on tuned models can decrease quality because it isn't applied during tuning. SFT already teaches structured output, so controlled generation is not needed on tuned models.
+- User data (the transformed dataset and the tuned model) is stored in the tuning job region. During tuning, computation can be offloaded transparently to other `US` or `EU` regions for available accelerators.
+- Console tuning is available for Gemini 2.5 and earlier models only, with the region chosen in the **Region** drop-down on the **Model details** page.
+- Quota: enforced on the number of concurrent tuning jobs. Every project has a default quota to run at least one tuning job. This is a global quota shared across all regions and supported models; request additional quota for `Global concurrent tuning jobs`. For automatic evaluation during tuning see the Gen AI evaluation service quotas.
+- Pricing: training tokens = tokens in the training dataset multiplied by the number of epochs. Inference costs for the tuned model still apply, at the same price for each stable Gemini version. Evaluations run during tuning are charged as batch prediction jobs. Prices are not copied; see https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#model-tuning.
+- Use cases named by the source: classification (specific word or phrase output), summarization in a specific format (for example removing PII), extractive question answering, chat persona; also when prompts are not consistent enough, the task is too complicated to define in a prompt, or to shorten context by removing few-shot examples.
+- Evaluating tuned models: tuning and validation metrics after the job, or the integrated Gen AI evaluation service (Preview), which supports these interfaces, models and regions: "**Supported interfaces**: Google Gen AI SDK and REST API."; "**Supported models**: `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`."; supported regions are listed at https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#supported-regions.
+- Agent Platform was formerly Vertex AI.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The source labels the two `tuningJobs` URLs `bash`; they are URLs, not commands, so they are shown as `text`.
+
+## Related
+
+- [tuning.md](./tuning.md)
+- [prepare-data.md](./prepare-data.md)
+- [use.md](./use.md)
+- [manage-tuning-jobs.md](./manage-tuning-jobs.md)

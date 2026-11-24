@@ -1,0 +1,231 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use
+---
+
+# Tune Gemini models by using supervised fine-tuning
+
+How to create a supervised fine-tuning job for a Gemini model. Jobs can be created with the Google Cloud console, the Google Gen AI SDK, the REST API, or Colab Enterprise. Prepare a dataset first (see [prepare-data.md](./prepare-data.md)). Listing, getting, cancelling, evaluating, copying and deleting tuning jobs and tuned models are in [manage-tuning-jobs.md](./manage-tuning-jobs.md).
+
+## Signature / Usage
+
+### Create a tuning job: environment (Google Gen AI SDK)
+
+```bash
+# Replace PROJECT_ID with your project ID, and set GOOGLE_CLOUD_LOCATION to
+# the region where the tuning job runs.
+export GOOGLE_CLOUD_PROJECT=PROJECT_ID
+export GOOGLE_CLOUD_LOCATION=us # Use us-central1 for Gemini 2.5 and earlier models
+export GOOGLE_GENAI_USE_ENTERPRISE=True
+```
+
+### Create a tuning job: Python
+
+Requires ADC (gcp-auth.md in overview-setup-sdk).
+
+Adapted (not in the official docs): the version is pinned (Notes).
+
+```bash
+pip install google-genai==3.6.1
+```
+
+Adapted (not in the official docs): the line `# output_gcs_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_gcs_uri` is undefined when `output_uri_prefix=output_gcs_uri` is evaluated. The wait stops after `MAX_WAIT_SECONDS`, and the sample exits unless the job succeeded (Notes).
+
+```python
+import time
+
+from google import genai
+from google.genai.types import (
+    CreateTuningJobConfig,
+    EvaluationConfig,
+    GcsDestination,
+    HttpOptions,
+    Metric,
+    OutputConfig,
+    TuningDataset,
+    TuningValidationDataset,
+)
+
+# TODO(developer): Update and un-comment below line
+output_gcs_uri = "gs://your-bucket/your-prefix"
+
+client = genai.Client(http_options=HttpOptions(api_version="v1beta1"))
+
+training_dataset = TuningDataset(
+    gcs_uri="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",
+)
+validation_dataset = TuningValidationDataset(
+    gcs_uri="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_validation_data.jsonl",
+)
+
+evaluation_config = EvaluationConfig(
+    metrics=[
+        Metric(name="FLUENCY", prompt_template="""Evaluate this {prediction}""")
+    ],
+    output_config=OutputConfig(
+        gcs_destination=GcsDestination(
+            output_uri_prefix=output_gcs_uri,
+        )
+    ),
+)
+
+tuning_job = client.tunings.tune(
+    base_model="gemini-3.5-flash",
+    training_dataset=training_dataset,
+    config=CreateTuningJobConfig(
+        tuned_model_display_name="Example tuning job",
+        validation_dataset=validation_dataset,
+        evaluation_config=evaluation_config,
+    ),
+)
+
+running_states = set(
+    [
+        "JOB_STATE_PENDING",
+        "JOB_STATE_RUNNING",
+    ]
+)
+
+MAX_WAIT_SECONDS = 24 * 60 * 60
+deadline = time.monotonic() + MAX_WAIT_SECONDS
+while tuning_job.state in running_states and time.monotonic() < deadline:
+    print(tuning_job.state)
+    tuning_job = client.tunings.get(name=tuning_job.name)
+    time.sleep(60)
+
+if tuning_job.state != "JOB_STATE_SUCCEEDED":
+    raise SystemExit(f"{tuning_job.name}: {tuning_job.state}")
+
+print(tuning_job.tuned_model.model)
+print(tuning_job.tuned_model.endpoint)
+print(tuning_job.experiment)
+# Example response:
+# projects/123456789012/locations/us-central1/models/1234567890@1
+# projects/123456789012/locations/us-central1/endpoints/123456789012345
+# projects/123456789012/locations/us-central1/metadataStores/default/contexts/tuning-experiment-2025010112345678
+
+if tuning_job.tuned_model.checkpoints:
+    for i, checkpoint in enumerate(tuning_job.tuned_model.checkpoints):
+        print(f"Checkpoint {i + 1}: ", checkpoint)
+    # Example response:
+    # Checkpoint 1:  checkpoint_id='1' epoch=1 step=10 endpoint='projects/123456789012/locations/us-central1/endpoints/123456789000000'
+    # Checkpoint 2:  checkpoint_id='2' epoch=2 step=20 endpoint='projects/123456789012/locations/us-central1/endpoints/123456789012345'
+```
+
+### Create a tuning job: REST (Gemini 3 and later, `us` / `eu` multi-region endpoint)
+
+`POST https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs` with this request body:
+
+```text
+{
+  "baseModel": "BASE_MODEL",
+  "supervisedTuningSpec" : {
+      "trainingDatasetUri": "TRAINING_DATASET_URI",
+      "validationDatasetUri": "VALIDATION_DATASET_URI",
+      "hyperParameters": {
+          "epochCount": EPOCH_COUNT,
+          "adapterSize": "ADAPTER_SIZE",
+          "learningRateMultiplier": LEARNING_RATE_MULTIPLIER
+      },
+      "exportLastCheckpointOnly": EXPORT_LAST_CHECKPOINT_ONLY
+  },
+  "tunedModelDisplayName": "TUNED_MODEL_DISPLAYNAME",
+  "encryptionSpec": {
+    "kmsKeyName": "KMS_KEY_NAME"
+  },
+  "serviceAccount": "SERVICE_ACCOUNT"
+}
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=us
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body \
+-X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json; charset=utf-8" \
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs" \
+-d \
+$'{
+   "baseModel": "gemini-3.5-flash",
+   "supervisedTuningSpec" : {
+      "trainingDatasetUri": "TRAINING_DATASET_URI",
+      "validationDatasetUri": "VALIDATION_DATASET_URI"
+   },
+   "tunedModelDisplayName": "tuned_gemini"
+}' )
+```
+
+### Create a tuning job: REST (Gemini 2.5 and earlier, regional endpoint)
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=us-central1
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body \
+-X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json; charset=utf-8" \
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs" \
+-d \
+$'{
+   "baseModel": "gemini-2.5-flash",
+   "supervisedTuningSpec" : {
+      "trainingDatasetUri": "TRAINING_DATASET_URI",
+      "validationDatasetUri": "VALIDATION_DATASET_URI"
+   },
+   "tunedModelDisplayName": "tuned_gemini"
+}' )
+```
+
+## Notes
+
+- REST placeholders (from the source): `TUNING_JOB_REGION` is "The region where the tuning job runs. This is also the default region for where the tuned model is uploaded." For Gemini 3 and later models, use the `us` or `eu` multi-region endpoint; "Multi-region endpoints aren't supported for Gemini 2.5 and earlier models. Use a regional endpoint, such as `us-central1`." `BASE_MODEL` is the name of the foundation model to tune. `TRAINING_DATASET_URI` is the Cloud Storage URI of the JSONL training dataset ("For best results, provide at least 100 to 500 examples."). Optional: `VALIDATION_DATASET_URI`; `EPOCH_COUNT` (leave unset for the pre-populated recommended value); `ADAPTER_SIZE` ("A larger adapter size implies that the model can learn more complex tasks, but it requires a larger training dataset and longer training times."); `LEARNING_RATE_MULTIPLIER` (leave unset for the recommended value); `EXPORT_LAST_CHECKPOINT_ONLY` ("Set to `true` to use only the latest checkpoint."); `TUNED_MODEL_DISPLAYNAME` ("If not set, a random name is generated."); `KMS_KEY_NAME` (format `projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key`; "The key needs to be in the same region as where the compute resource is created."); `SERVICE_ACCOUNT` ("If not specified, the Agent Platform Secure Fine-Tuning Service Agent in the project is used.").
+- The REST request body above uses unquoted placeholders (`EPOCH_COUNT`, `LEARNING_RATE_MULTIPLIER`, `EXPORT_LAST_CHECKPOINT_ONLY`), so it is shown as `text`; it is not valid JSON until they are replaced.
+- Integrated evaluation (REST, Gemini 2.5 and earlier): `METRIC_SPEC` is one or more of `pointwiseMetricSpec`, `pairwiseMetricSpec`, `exactMatchSpec`, `bleuSpec`, and `rougeSpec`; `CLOUD_STORAGE_BUCKET` stores the evaluation results. The request with `evaluationConfig` is omitted here.
+- Console: the tuned model name can be up to 128 characters.
+- Hyperparameters: submit the first job without changing them; defaults are the recommended values from benchmarking. Epochs are adjusted automatically to the dataset size. Raise the learning rate multiplier to converge faster, lower it to avoid overfitting.
+- If you use a customer-managed service account, grant it `roles/aiplatform.tuningServiceAgent` and grant the Tuning Service Agent `roles/iam.serviceAccountTokenCreator` on that service account. For `serviceAccount`, the Discovery document (`aiplatform.v1`, `TuningJob`) says "Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account."
+- Integrated Gen AI evaluation: `evaluationConfig` is described for Gemini 2.5 and earlier (Preview, `us-central1`), while the Python sample above uses `base_model="gemini-3.5-flash"` with `evaluation_config`, and `output_gcs_uri` must be set (un-commented) before running; kept verbatim from the source.
+- As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` (`tuned_model` is `Optional` in google-genai 3.6.1).
+- For thinking models set the thinking budget to `0` (Gemini 2.5 and earlier) or the thinking level to `MINIMAL` (Gemini 3 and later) on tuned tasks. Source inconsistency: the thinking page says thinking can't be turned off for Gemini 2.5 Pro (tunable here; budget minimum 128).
+- Console create / list / details / cancel / test / metrics are available for Gemini 2.5 and earlier only. The source also shows Console, PowerShell, Colab Enterprise side-panel steps, the 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`), and the REST request with `evaluationConfig`; they are omitted here.
+- Agent Platform was formerly Vertex AI; the SDK shown is the Google Gen AI SDK (`google-genai`) with the Agent Platform endpoint and ADC. API keys of Google AI Studio belong to the `google-gemini-api` skill.
+- Corrected from the official docs: the Python sample has `# output_gcs_uri = "gs://your-bucket/your-prefix"` commented out under "TODO(developer): Update and un-comment below line"; the line is un-commented here so `output_gcs_uri` is defined. Replace the value with your own Cloud Storage prefix.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Adapted from the official docs: the `case` check sends the token only to `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24) or `LOCATION-aiplatform.googleapis.com` for a value shaped like a region (letters, `-`, letters, digits; not checked against that list), and stops otherwise. The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
+- Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
+
+## Related
+
+- [manage-tuning-jobs.md](./manage-tuning-jobs.md)
+- [supervised-tuning.md](./supervised-tuning.md)
+- [prepare-data.md](./prepare-data.md)
+- [tuning.md](./tuning.md)

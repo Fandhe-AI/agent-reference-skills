@@ -1,0 +1,91 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-embedding-models
+---
+
+# Embedding models for RAG Engine
+
+The embedding model choices for a RAG corpus (publisher Agent Platform text embedding models, fine-tuned models, and OSS E5 models) and how to create a corpus with a publisher model (curl). The association between the embedding model and the corpus remains fixed for the lifetime of the corpus. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+
+## Signature / Usage
+
+### Create a corpus with a publisher model (curl)
+
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `ENDPOINT` must be `us-central1-aiplatform.googleapis.com`, the host for the `us-central1` path, or the command stops. The display name is read from `corpus-display-name.txt` (save it there first, for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes).
+
+```bash
+  ENDPOINT=us-central1-aiplatform.googleapis.com
+  PROJECT_ID=YOUR_PROJECT_ID
+
+  # Set this to your choice of publisher Gecko model. Note that the full resource name of the publisher model is required.
+  # Example: projects/${PROJECT_ID}/locations/us-central1/publishers/google/models/text-embedding-004
+  ENDPOINT_NAME=YOUR_ENDPOINT_NAME
+
+  # CreateRagCorpus
+  # Input: ENDPOINT, PROJECT_ID, ENDPOINT_NAME, CORPUS_DISPLAY_NAME
+  ( set +x; set +a; unset TOKEN BODY
+  [ "${ENDPOINT}" = "us-central1-aiplatform.googleapis.com" ] || { echo "unsupported ENDPOINT" >&2; exit 1; }
+  CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
+  BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --arg endpoint "$ENDPOINT_NAME" '{
+        "display_name" : $name,
+        "rag_embedding_model_config" : {
+              "vertex_prediction_endpoint": {
+                    "endpoint": $endpoint
+              }
+        }
+  }') || exit 1
+  TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+  printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json" \
+  --data-binary @- \
+  "https://${ENDPOINT}/v1beta1/projects/${PROJECT_ID}/locations/us-central1/ragCorpora" )
+```
+
+## Options / Props
+
+### Embedding model types
+
+| Embedding model type | Description |
+|---|---|
+| Gemini Enterprise Agent Platform text embedding models | Models trained by the publisher, such as Google. The models are trained on a large dataset of text, and provide a strong baseline for many tasks. |
+| Fine-tuned Agent Platform text embedding models | Agent Platform text embedding models are fine tuned to have specialized knowledge or highly-tailored performance. |
+| OSS embedding models | Third-party open-source embedding models in English-only and multilingual variants. |
+
+### Supported publisher models
+
+| Model version | Description |
+|---|---|
+| `text-embedding-005` | Default embedding model. Recommended for use with a RAG corpus. |
+| `text-embedding-004` | `text-embedding-004` is accessed directly through the embedding API and isn't available in Model Garden. |
+| `text-multilingual-embedding-002` | Recommended for use with a RAG corpus. |
+
+### OSS E5 models (deploy from Model Garden first)
+
+| Model version | Base model | Parameters | embedding dimension | English only |
+|---|---|---|---|---|
+| `e5-base-v2` | `MiniLM` | 109M | 768 | ✔ |
+| `e5-large-v2` | `MiniLM` | 335M | 1,024 | ✔ |
+| `e5-small-v2` | `MiniLM` | 33M | 384 | ✔ |
+| `multilingual-e5-large` | `xlm-roberta-large` | 560M | 1,024 | ✗ |
+| `multilingual-e5-small` | `microsoft/Multilingual-MiniLM-L12-H384` | 118M | 384 | ✗ |
+
+## Notes
+
+- Agent Platform text embedding models produce a dense embedding vector with 768 dimensions; all fine-tuned Gecko embedding models produce 768-dimensional vectors.
+- Publisher Gecko models aren't required to be deployed (unlike fine-tuned Gecko models), which makes them the preferred models for RAG Engine. If a publisher Gecko model is discontinued, it can't be used with RAG Engine even for a corpus created earlier; you must migrate by creating a new corpus and re-importing the data, or use a fine-tuned Gecko model or a self-deployed OSS embedding model, which remain supported after discontinuation. A fine-tuned model is owned by you and unaffected by the Gecko deprecation.
+- To use E5 models, deploy them from Model Garden (https://console.cloud.google.com/agent-platform/publishers/intfloat/model-garden/e5).
+- Corrected from the official docs: the source's curl samples write comment lines as `// Set a display name for your corpus.` (not valid in shell); they were rewritten as `#` comments.
+- Omitted: the source's Python samples (publisher, fine-tuned and E5). The documented `RagEmbeddingModelConfig(publisher_model=)` / `create_corpus(rag_embedding_model_config=)` are not accepted by google-cloud-aiplatform 2.10.0: in `vertexai/rag/utils/resources.py` `RagEmbeddingModelConfig` has only `vertex_prediction_endpoint` (a `VertexPredictionEndpoint` with `publisher_model` / `endpoint`), and `vertexai.rag.create_corpus` in `vertexai/rag/rag_data.py` takes no `rag_embedding_model_config` parameter (the embedding model goes through `backend_config`, a `RagVectorDbConfig` with `rag_embedding_model_config`). The fine-tuned and E5 forms pass `endpoint=` to `RagEmbeddingModelConfig` in the same way; the publisher and fine-tuned ones also write `vertexai.init(project=${PROJECT_ID}, ...)`, and the E5 one builds `MODEL_ENDPOINT` from a plain string with `{PROJECT_ID}` braces, not an f-string.
+- Omitted: the fine-tuned and OSS (E5) curl samples (the same request as the publisher curl with the deployed endpoint resource `projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/${ENDPOINT_ID}` as `ENDPOINT_NAME`; the OSS one also has a stray `</var>` inside `${CORPUS_DISPLAY_NAME</var>}`).
+- Embedding model list and versions: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions#embeddings-models; tuning: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/embeddings; document types: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-documents.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-embedding-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs: the request path fixes `locations/us-central1`, so the example stops unless `ENDPOINT` is `us-central1-aiplatform.googleapis.com`, and the token goes only to that host.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (`--argjson` for numbers and booleans; needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
+
+## Related
+
+- [rag-overview.md](./rag-overview.md)
+- [use-data-ingestion.md](./use-data-ingestion.md)
+- [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)

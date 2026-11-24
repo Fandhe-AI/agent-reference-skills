@@ -1,0 +1,242 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api
+---
+
+# Manage sessions with API calls
+
+How to list, create, get and delete sessions, and list and append session events, with the Agent Platform SDK (module `agentplatform` from the `google-cloud-agentplatform` package) or direct REST calls, when you do not want an ADK agent to manage sessions. Sessions need a parent Agent Runtime instance; no code deployment is required.
+
+## Signature / Usage
+
+### Create an Agent Runtime instance
+
+Requires ADC (gcp-auth.md in overview-setup-sdk).
+
+```python
+import agentplatform
+
+client = agentplatform.Client(
+  project="PROJECT_ID",
+  location="LOCATION"
+)
+# If you don't have an Agent Runtime instance already, create an instance.
+remote_agent = client.runtimes.create()
+
+# Optionally, print out the Agent Runtime resource name. You will need the
+# resource name to interact with Sessions later on.
+print(remote_agent.api_resource.name)
+```
+
+### List sessions
+
+```python
+for session in client.sessions.list(
+    name=remote_agent.api_resource.name,  # Required
+):
+    print(session)
+
+# To list sessions for a specific user:
+for session in client.sessions.list(
+    name=remote_agent.api_resource.name,  # Required
+    config={"filter": "user_id=USER_ID"},
+):
+    print(session)
+```
+
+REST request (API version `v1beta1`):
+
+```text
+GET https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions" )
+```
+
+### Create a session
+
+Adapted (not in the official docs): `session_id=SESSION_ID` is passed inside `config`, because `client.sessions.create` in google-cloud-agentplatform 2.10.0 takes only `name`, `user_id` and `config`, and `session_id` is a field of its config (`CreateRuntimeSessionConfig`).
+
+```python
+session = client.sessions.create(
+    name=remote_agent.api_resource.name,  # Required
+    user_id=USER_ID, # Required
+    config={"session_id": SESSION_ID},
+)
+```
+
+REST request. The request body contains an unquoted placeholder, so it is shown as text:
+
+```text
+POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions
+```
+
+```text
+{
+  "userId": USER_ID
+}
+```
+
+Run the following command; it sends the body on standard input:
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent, and `USER_ID` is quoted (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @- \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions" << 'EOF'
+{
+  "userId": "USER_ID"
+}
+EOF
+)
+```
+
+The response is a long-running operation that you can query to check the creation status of the session.
+
+### Configure session time to live (TTL)
+
+Set a time to live; the server calculates the expiration as `create_time + ttl` for new sessions or `update_time + ttl` for updated sessions.
+
+```python
+client.sessions.create(
+    name=remote_agent.api_resource.name,  # Required
+    user_id=USER_ID, # Required
+    config={
+        # Session will be deleted 10 days after creation time.
+        "ttl": f"{24 * 60 * 60 * 10}s"
+    }
+)
+```
+
+### Get a session
+
+`client.sessions.get` takes only the session `name`, not a `user_id` (not in the official docs; see the Adapted note). In a shared service, check on the server side that the returned session's `user_id` is the authenticated caller's before you use it, and grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check.
+
+Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`.
+
+```python
+session = client.sessions.get(
+    name='projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID',  # Required
+)
+# session.name will correspond to
+#   'projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID'
+```
+
+REST:
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
+```
+
+### Delete a session
+
+```python
+client.sessions.delete(name=session.name)
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X DELETE \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
+```
+
+A successful call returns a 2xx status code and an empty response.
+
+### List events in a session
+
+```python
+for session_event in client.sessions.events.list(
+    name=session.name,
+):
+    print(session_event)
+```
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID/events" )
+```
+
+### Append an event to a session
+
+```python
+import datetime
+
+client.sessions.events.append(
+    name=session.name,
+    author="user",                                              # Required.
+    invocation_id="1",                                          # Required.
+    timestamp=datetime.datetime.now(tz=datetime.timezone.utc),  # Required.
+    config={
+        "content": {
+            "role": "user",
+            "parts": [{"text": "hello"}]
+        },
+    },
+)
+```
+
+The `config` field `raw_event` can carry arbitrary data in session events, for interoperability with other agent frameworks or for custom event data (the source shows `{"content": "hello", "custom_field": "custom_value"}`).
+
+### Clean up
+
+This deletes the Agent Runtime instance created above. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone.
+
+```python
+remote_agent.delete(force=True)
+```
+
+## Options / Props
+
+| Name | Type | Default | Description |
+|---|---|---|---|
+| `filter` | — | — | List sessions: Python `config={"filter": "user_id=USER_ID"}`; REST query parameter `?filter=user_id=\"USER_ID\"`. |
+| `orderBy` | — | `create_time desc` | List sessions (REST): `create_time`, `update_time` or `display_name`; append `%20desc` for descending, for example `?orderBy=create_time%20desc`. |
+| `ttl` / `expire_time` | — | TTL of 365 days | Session expiration. All sessions must have one; the session and its child events are deleted automatically after it elapses. If neither is specified, the system applies the default TTL. |
+| `author`, `invocation_id`, `timestamp` | — | — | Required when appending an event. |
+
+## Notes
+
+- `LOCATION`: Your region; see the supported regions for Sessions at https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations. Sessions supports regional, multi-regional (`us` and `eu`) and global (`global`) endpoints.
+- `USER_ID`: Your own user ID, with a character limit of 128 (for example `user-123`).
+- `SESSION_ID`: Optional custom session ID. If the first character is a letter, up to 63 characters of `[a-z0-9-]`, and the last character must be a letter or number. If the first character is a number, up to 9 characters of `[0-9]` with no leading zeros. These rules prevent collisions with system-generated IDs.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
+- Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
+- Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
+- `client.sessions.create` returns an operation; the Memory Bank quickstart reads the created session's name as `session.response.name`. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
+- The REST samples use API version `v1beta1`.
+- In the Python samples, `USER_ID` and `SESSION_ID` are written as variable names, as in the source; assign your own values to them first (for example `USER_ID = "user-123"`), or write the values as strings.
+- CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
+- `remote_agent.delete(force=True)` deletes the Agent Runtime instance together with its child resources; try the delete calls in a disposable project first.
+- The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; here the body goes to `curl` in a quoted here-document (`-d @-`), so an existing `request.json` is neither sent nor changed. `USER_ID` is quoted because `Session.userId` is a string (Discovery `aiplatform.v1beta1`); escape `"` and `\` in it.
+- The REST examples keep the source's region host `LOCATION-aiplatform.googleapis.com`; `global` uses `aiplatform.googleapis.com` and `us` / `eu` use `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
+
+## Related
+
+- [sessions.md](./sessions.md)
+- [memory-bank.md](./memory-bank.md)
+- [api-quickstart.md](./api-quickstart.md)
