@@ -109,7 +109,7 @@ A response might return a thought signature without thought summary text for low
 
 ### Thought signatures
 
-Thought signatures are encrypted representations of the model's internal reasoning state that maintain context across multi-turn conversations, especially with function calling. Pass the signatures returned in earlier responses back in subsequent requests, regardless of the thinking level. The official Google Gen AI SDK (Python, Node.js, Go, Java) manages them automatically in standard chat sessions or when you append complete response objects to your message history.
+Thought signatures are encrypted representations of the model's internal reasoning state that maintain context across multi-turn conversations, especially with function calling. Pass the signatures returned in earlier responses back in subsequent requests, regardless of the thinking level. The official Google Gen AI SDK (Python, Node.js, Go, Java) manages them automatically in standard chat sessions or when you append complete response objects to your message history. `MINIMAL` requires thought signatures in multi-turn conversations; if omitted, the model returns a `400: INVALID_ARGUMENT` error. For Gemini 4 function-calling rules, see get-started-with-gemini-4.md in overview-setup-sdk.
 
 ## Options / Props
 
@@ -149,7 +149,7 @@ Thought signatures are encrypted representations of the model's internal reasoni
 
 | Value | Description |
 |---|---|
-| `MINIMAL` | Uses the fewest possible thinking tokens, for straightforward tasks; it requires thought signatures in multi-turn conversations (otherwise the model returns a `400: INVALID_ARGUMENT` error) and is not supported on Gemini 4 models. |
+| `MINIMAL` | Uses the fewest possible thinking tokens, for straightforward tasks; not supported on Gemini 4 models. |
 | `LOW` | Uses fewer thinking tokens for faster responses (high-throughput, low task complexity). |
 | `MEDIUM` | Balances reasoning quality and latency (moderate complexity). |
 | `HIGH` | Uses a high thinking budget for deep reasoning, multi-step problem solving, formal code verification, or multi-turn tool execution. |

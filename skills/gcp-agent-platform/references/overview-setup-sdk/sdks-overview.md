@@ -26,6 +26,8 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Python: quickstart with all Google Cloud capabilities
 
+Set up ADC first (`gcloud auth application-default login`, [gcp-auth.md](./gcp-auth.md)) (not in the official docs).
+
 ```python
 from google import genai
 from google.genai.types import HttpOptions
