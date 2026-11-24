@@ -20,6 +20,8 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Python: JSON response schema
 
+Caution (not in the official docs): the three Python examples print `response.text` unchecked; run the checks above and handle JSON parse errors.
+
 Adapted (not in the official docs): the example output has no trailing commas, so it is valid JSON (Notes).
 
 ```python
@@ -296,7 +298,7 @@ curl -q --fail-with-body -X POST \
 - Supported schema fields (an unsupported field is ignored and the request is still handled): `anyOf`, `enum`, `format`, `items`, `maximum`, `maxItems`, `minimum`, `minItems`, `nullable`, `properties`, `description`, `propertyOrdering`, `required`; the constraints are in Options / Props. The source list does not name `type`, but the page's own schemas set `type` (`ARRAY`, `OBJECT`, `STRING`) and the Discovery `Schema` has `type` ("Optional. Data type of the schema field.", aiplatform v1).
 - Supported Gemini models: Gemini Robotics ER 2 (preview), Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
 - Supported open models: DeepSeek-V4.1-Flash, Gemma 4 26B A4B IT, GLM 5.2, Llama 4 Maverick, Llama 4 Scout, OpenAI gpt-oss 120B; for open models follow the separate guide (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/capabilities/structured-output).
-- Caution (source): `response_mime_type` set to `application/json` without a `response_schema` acts only as a strong hint and does not ensure 100% valid JSON. To ensure valid JSON, include both `response_schema` and `response_mime_type: "application/json"`; if a schema cannot be predefined, use a client-side JSON validator with a retry mechanism. Not in the source: with a schema too, run the introduction's checks and handle parse errors.
+- Caution (source): `response_mime_type` set to `application/json` without a `response_schema` acts only as a strong hint and does not ensure 100% valid JSON. To ensure valid JSON, include both `response_schema` and `response_mime_type: "application/json"`; if a schema cannot be predefined, use a client-side JSON validator with a retry mechanism.
 - Using structured output on tuned Gemini models can decrease model quality.
 - The response schema size counts toward the input token limit. Only certain output formats are supported, such as `application/json` or `text/x.enum`.
 - A complex schema can produce `InvalidArgument: 400`. Complexity comes from long property names, long array length limits, enums with many values, objects with many optional properties, or a combination. Fixes: shorten property or enum names, flatten nested arrays, reduce properties with constraints (min/max), reduce properties with complex formats such as `date-time`, reduce optional properties, reduce enum values.
@@ -306,7 +308,7 @@ curl -q --fail-with-body -X POST \
 - The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API, as written in the source.
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The example sends `user`.
-- `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence." Because it covers stop sequences, still handle a JSON parse error.
+- `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence."
 - Source inconsistency: the footnote says `propertyOrdering` is "specifically for structured output and not part of the Agent Platform schema"; `Schema.propertyOrdering` in the Discovery document (`aiplatform.v1`, revision 20261114) says "This is not a standard field in OpenAPI specification".
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).

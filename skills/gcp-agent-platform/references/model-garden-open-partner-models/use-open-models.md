@@ -8,7 +8,7 @@ Agent Platform supports a curated list of open models as managed, serverless API
 
 ## Signature / Usage
 
-Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example). `OpenAI()` alone does not use Application Default Credentials, so this client gets an access token from them and sets `base_url`. The token lasts 1 hour by default; for long-running use, take the refreshing client in [call-open-model-apis.md](./call-open-model-apis.md). The `base_url` is fixed to the `global` location; for a region, use the regional form in [call-open-model-apis.md](./call-open-model-apis.md).
+Call a managed open model through the OpenAI-compatible Chat Completions API (borrowed example). `OpenAI()` alone does not use Application Default Credentials, so this client gets an access token from them and sets `base_url`. The token lasts 1 hour by default and `base_url` is fixed to `global`; for a refreshing client or a region, see [call-open-model-apis.md](./call-open-model-apis.md). Replace `MAX_OUTPUT_TOKENS` with an integer, the maximum tokens in the response.
 
 Adapted (not in the official docs): combines the official client setup, with its `ENDPOINT_ID` written as `openapi`, and the sample call, in place of `client = OpenAI()`; `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
 

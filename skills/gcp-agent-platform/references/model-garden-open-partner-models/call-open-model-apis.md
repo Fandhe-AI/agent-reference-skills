@@ -55,6 +55,8 @@ client = OpenAICredentialsRefresher(
 
 ### Streaming call (Python)
 
+Replace `MAX_OUTPUT_TOKENS` with an integer in the calls below (Options).
+
 Adapted (not in the official docs): uses `client` from the section above instead of `from openai import OpenAI` and `client = OpenAI()`, and skips chunks with empty `choices` (Notes).
 
 ```python
@@ -76,7 +78,7 @@ for chunk in stream:
 POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/openapi/chat/completions
 ```
 
-Request JSON body, saved as `open-model-chat-request.json` (replace `MAX_OUTPUT_TOKENS` with an integer; `CONTENT` is JSON string content, so escape `"`, `\` and line breaks as `\"`, `\\`, `\n`):
+Request JSON body, saved as `open-model-chat-request.json` (`CONTENT` is JSON string content, so escape `"`, `\` and line breaks as `\"`, `\\`, `\n`):
 
 ```text
 {
