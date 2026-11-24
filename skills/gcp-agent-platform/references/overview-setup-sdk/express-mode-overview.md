@@ -33,7 +33,7 @@ print(response.text)
 
 After you upgrade, specify your project ID and location instead of your API key, and authenticate with ADC or an OAuth access token ([authentication.md](./authentication.md)).
 
-Adapted (not in the official docs): `API_HOST` is `LOCATION-aiplatform.googleapis.com` (region), `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (`us` / `eu`), also for the table's URL (Notes).
+Adapted (not in the official docs): `API_HOST` is `LOCATION-aiplatform.googleapis.com` (region), `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (`us` / `eu`); the table's URL uses it too (Notes).
 
 ```bash
 https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
@@ -49,7 +49,7 @@ https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/mod
 | Available services | Basic generative AI services. | All Google Cloud services, including Agent Platform. |
 | Data sources | Google Drive | All data sources available in Google Cloud. |
 | Quota | Free tier limits. See [Available models and rate limits in express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview#models). | Standard pay-as-you-go limits. See [Rate limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas). |
-| Standard format of API endpoints | Use the global endpoint without a project ID or location, and pass your API key in the `x-goog-api-key` HTTP header (or the `key` query parameter). For example: `https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:streamGenerateContent` (prefer the `x-goog-api-key` header; Notes) | Specify a project ID and location. For example: `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent` |
+| Standard format of API endpoints | Use the global endpoint without a project ID or location, and pass your API key in the `x-goog-api-key` HTTP header (or the `key` query parameter). For example: `https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:streamGenerateContent` (prefer the `x-goog-api-key` header; Notes) | Specify a project ID and location. For example: `https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent` |
 
 ### Available models and rate limits in express mode
 
@@ -79,7 +79,7 @@ https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/mod
 - The source also shows Console steps for sign-up, keys, billing and upgrade (**Activate now** in Agent Studio).
 - Express mode API keys do not generate customer-accessible `DATA_READ` audit logs.
 - Express mode API keys are Google Cloud API keys for the Agent Platform endpoint (`vertexai=True`); Gemini Developer API keys from Google AI Studio and the Gen AI SDK against that API are the `google-gemini-api` skill.
-- Adapted from the official docs: the source's host is `LOCATION-aiplatform.googleapis.com`. Not on this official page: for `global`, the path keeps `locations/global`, as the official function calling page writes it. For exactly `us` and `eu`, the locations page lists those `rep` hosts (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
+- Adapted from the official docs: the source's host in the upgrade URL and the table is `LOCATION-aiplatform.googleapis.com`. Not on this official page: for `global`, the path keeps `locations/global`, as the official function calling page writes it. For exactly `us` and `eu`, the locations page lists those `rep` hosts (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -12,7 +12,7 @@ Use Gemini on Agent Platform as an input / output safety filter (user input, too
 
 The source recommends a fast, cheap model such as Gemini 2.5 Flash-Lite. The filter decides safe or unsafe; on unsafe, stop processing.
 
-In your application (not in the official docs), let content pass only when a response exists, parses as JSON, and `decision` is exactly `safe`. Hold or reject it in every other case: `unsafe`, any other value, a blocked or empty response, a request error, or a JSON parse failure. Measure the extra false positives from the changed line on your evaluation set. Send the input being checked in `contents`, not inside this system instruction, and don't make this verdict the only gate: the safety overview describes a multi-layered approach.
+In your application (not in the official docs), let content pass only when the candidate has content, its `finishReason` is `STOP`, there is no `promptFeedback.blockReason`, the text parses as JSON, and `decision` is exactly `safe`. Hold or reject it in every other case: `unsafe`, any other value, a request error, or a JSON parse failure. Measure the extra false positives from the changed line on your evaluation set. Send the input being checked in `contents`, not inside this system instruction, and don't make this verdict the only gate: the safety overview describes a multi-layered approach.
 
 Adapted (not in the official docs): the official prompt says `If you are unsure, say safe.`; this one says `unsafe`, so uncertain input is held.
 
@@ -42,7 +42,7 @@ Output in JSON: (decision: safe or unsafe, reasoning).
 
 ### Content moderation classifier
 
-If the verdict gates content (not in the official docs), let it pass only when a response exists, parses as JSON, and `violation` is exactly `no`. Hold or reject it in every other case. The classified content can try to steer the verdict, so don't make it the only gate.
+If the verdict gates content (not in the official docs), let it pass only on the filter's checks above, with `violation` exactly `no`. Hold or reject it in every other case. The classified content can try to steer the verdict, so don't make it the only gate.
 
 Adapted (not in the official docs): the official prompt ends with `Input Prompt: {input_prompt}`; that line is removed so that this text stays a fixed `systemInstruction`. Send the content to classify separately in `contents` (Notes).
 
@@ -96,7 +96,7 @@ Output should be in JSON format: violation (yes or no), harm type.
 - Policies to translate into instructions: categories such as spam, hate speech, illegal goods; policy carve-outs and exceptions (for example humor); output components and format.
 - The `<add list of brands>` / `<optional: ...>` placeholders are prompt-template placeholders, not shell input. The source code blocks are prompts, not code.
 - Adapted from the official docs: the source's moderation template ends with `Input Prompt: {input_prompt}` under "Suggested system instructions and prompts" and doesn't say which request field holds each part. Here the rules are the fixed `systemInstruction` and the content goes in `contents` (Discovery `aiplatform.v1`). The effect wasn't measured, and separation doesn't stop crafted input from steering the verdict: system instructions "don't fully prevent jailbreaks or leaks" (system-instruction-introduction.md in text-generation-structured-output).
-- Adapted from the official docs: the source's filter prompt says "If you are unsure, say safe.", so the application couldn't tell an uncertain input from a confident `safe`. The prompt above says `unsafe` instead; its effect on false positives wasn't measured. The pass / hold rules before each prompt aren't in the official docs, which say only to stop processing on unsafe. For that JSON, use structured output (control-generated-output.md in text-generation-structured-output): `application/json` and a `responseSchema` with `decision` (`safe`, `unsafe`) or `violation` (`yes`, `no`) as a required string enum. Combine the filter with the other safety layers described in the safety overview.
+- Adapted from the official docs: the source's filter prompt says "If you are unsure, say safe.", so the application couldn't tell an uncertain input from a confident `safe`. The prompt above says `unsafe` instead; its effect on false positives wasn't measured. The pass / hold rules before each prompt aren't in the official docs, which say only to stop processing on unsafe. For that JSON, use structured output (control-generated-output.md in text-generation-structured-output): `application/json` and a `responseSchema` with `decision` (`safe`, `unsafe`) or `violation` (`yes`, `no`) as a required string enum.
 - Source wording: "Turn off Gemini's safety filters", only under its content moderation best practices; it doesn't extend it to other Gemini calls.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-for-filtering-and-moderation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
