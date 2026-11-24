@@ -115,6 +115,8 @@ curl -q --globoff --fail-with-body -X POST \
   }' )
 ```
 
+Not in the official docs: when the operation is done, read what was written under `error_uri` ("errors encountered during the import", Discovery `vectorsearch.v1beta`) for records that failed, and compare the number of datapoints you exported from Vector Search 1.0 with the number of Data Objects in the Collection (Count all Data Objects in [query.md](./query.md); this holds only if the Collection was empty before the import). Switch traffic to the Collection only when no record failed and the counts match. The optional `output_uri` receives the IDs and etags of the imported Data Objects.
+
 ### Import the data (Python)
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
@@ -140,6 +142,8 @@ operation = vector_search_service_client.import_data_objects(request=request)
 # Wait for the result (note this may take up to several minutes)
 operation.result()
 ```
+
+Not in the official docs: after `operation.result()` returns, check `error_uri` and compare the counts as described after the REST example before switching traffic.
 
 ### Data transformation
 

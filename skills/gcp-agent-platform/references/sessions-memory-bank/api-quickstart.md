@@ -161,7 +161,7 @@ else:
     print(operation.name)
 ```
 
-Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount`. After checking the count, run the same call with `force=True` and the same filter to purge those memories; this cannot be undone.
+Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount`. After checking the count, run the same call with `force=True` and the same filter; this cannot be undone. The dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`): the `force=True` call applies the filter again, so memories that match it by then, such as ones generated after the dry run, are purged too. To delete only memories you have checked, get the caller's memories (Retrieve memories, each item's `memory.name`, or `client.memory_banks.memories.list`, whose `filter` supports only `scope` and `topics`), keep the names you select and delete each with the By resource name example above.
 
 ### Clean up
 

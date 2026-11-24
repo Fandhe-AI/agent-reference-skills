@@ -49,7 +49,7 @@ curl -q --globoff --fail-with-body -X POST \
 }' )
 ```
 
-Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and stop if `importedRagFilesCount` is missing or `"0"` or `failedRagFilesCount` is present, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set; only then is the import complete.
+Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and stop if `importedRagFilesCount` is missing or `"0"`, or if `failedRagFilesCount` (missing means 0), read as a number, is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set; only then is the import complete.
 
 ### Import from Jira (curl)
 
@@ -95,7 +95,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`.
+Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`. The result is then checked as in rag-quickstart.md: the example stops if no file was imported or any failed (Notes).
 
 ```python
 from vertexai.preview import rag
@@ -127,6 +127,12 @@ response = rag.import_files(
     chunk_size=512,
     chunk_overlap=100,
 )
+imported = (response.imported_rag_files_count or 0) if response else 0
+failed = (response.failed_rag_files_count or 0) if response else 0
+skipped = (response.skipped_rag_files_count or 0) if response else 0
+print(f"imported={imported} failed={failed} skipped={skipped}")
+if imported == 0 or failed > 0:
+    raise SystemExit("Jira import incomplete")
 ```
 
 ### Locate the SharePoint Drive ID and folder ID
@@ -190,6 +196,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ## Notes
 
+- Adapted from the official docs: the Jira Python example keeps the returned `ImportRagFilesResponse` (google-cloud-aiplatform 2.10.0, `aiplatform_v1beta1`) and stops unless `imported_rag_files_count` is above 0 and `failed_rag_files_count` is 0, as in rag-quickstart.md.
 - Adapted from the official docs: the Jira REST and Python examples send both `projects` and `customQueries`. Discovery `aiplatform.v1` describes `projects` as "A list of Jira projects to import in their entirety.", so the examples here send only the JQL query; Python passes `jira_projects=[]` because `rag.JiraQuery` in google-cloud-aiplatform 2.10.0 is a dataclass with no field defaults.
 - Data sources:
   - Local file: Single-file upload with `upload_file`, up to 25 MB; a synchronous call.
