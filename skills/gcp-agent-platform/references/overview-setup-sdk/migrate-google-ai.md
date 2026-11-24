@@ -55,6 +55,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 - The source has no code block; the snippet is borrowed from the SDK overview page and shows the Gen AI SDK switch from the Gemini Developer API to the Agent Platform endpoint. `GOOGLE_GENAI_USE_ENTERPRISE` is read by google-genai 3.6.1 (`google/genai/_api_client.py`), which also still accepts the older `GOOGLE_GENAI_USE_VERTEXAI` used on some other pages.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The Authentication cell is the source's; Agent Platform also takes user ADC ([authentication.md](./authentication.md)) and API keys ([api-keys.md](./api-keys.md)).
 
 ## Related
 
