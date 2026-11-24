@@ -134,24 +134,30 @@ Not in the official docs: the call returns the operation without waiting; check 
 
 By criteria:
 
-Adapted (not in the official docs): the filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to `FILTER_STRING`; drop `AND (FILTER_STRING)` to filter only by `filter_groups`. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example. Run it first with `force=False`: `operation.response.purge_count` is then how many memories would be purged (Notes).
+Adapted (not in the official docs): this is a dry run (`force=False`) that does not wait and prints how many memories would be purged, or the operation name if it is not done yet. The filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to the value of `FILTER_STRING`, a non-empty condition your server sets (never request input); for a scope-only purge drop the `AND ({FILTER_STRING})` part. `filter_groups` is not passed, because how it combines with `filter` is not documented, so the scope could not be guaranteed. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example (Notes).
 
 ```python
 if set(SCOPE) != {"user_id"} or '"' in SCOPE["user_id"] or "\\" in SCOPE["user_id"]:
     raise ValueError("SCOPE must be {'user_id': ...} without a double quote or backslash")
 operation = client.memory_banks.memories.purge(
     name=memory_bank.name,
-    # Specify at least one of `filter` or `filter_groups`.
-    filter=f'scope.user_id="{SCOPE["user_id"]}" AND (FILTER_STRING)',
-    filter_groups=FILTER_GROUPS,
+    filter=f'scope.user_id="{SCOPE["user_id"]}" AND ({FILTER_STRING})',
     # Set to false (default) if you want to stage but not execute the purge operation.
-    force=True,
+    force=False,
     config={
         # Set to false (default) if you want to purge memories asynchronously.
-        "wait_for_completion": True
+        "wait_for_completion": False
     }
 )
+if operation.error:
+    raise RuntimeError(f"purge failed: {operation.error}")
+if operation.done:
+    print(operation.response.purge_count)
+else:
+    print(operation.name)
 ```
+
+Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount`. After checking the count, run the same call with `force=True` and the same filter to purge those memories; this cannot be undone.
 
 ### Clean up
 
@@ -174,7 +180,7 @@ Not in the official docs: both calls return the delete operation without waiting
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `wait_for_completion` | — | `False` | `False` runs the purge asynchronously; `True` waits. |
+| `wait_for_completion` | — | `True` | `False` runs the purge asynchronously; `True` waits (google-cloud-agentplatform 2.10.0 `PurgeMemoriesConfig`, `types/common.py:13711`). |
 | `force` | — | `False` | `False` stages the purge without executing; `True` executes. |
 
 ## Notes
@@ -190,13 +196,15 @@ Not in the official docs: both calls return the delete operation without waiting
 - `FILTER_STRING`: EBNF-syntax filter (https://google.aip.dev/assets/misc/ebnf-filtering.txt) against system fields: `create_time`, `update_time`, `fact` and `topics`.
 - `FILTER_GROUPS`: List of dictionaries or objects filtering against memory metadata.
 - The purge operation returns a purge count (`operation.response.purge_count`).
-- Adapted from the official docs: on a shared Memory Bank, `filter="FILTER_STRING"` with `force=True` purges matching memories of every scope. The example puts `scope.user_id="..."` (from `SCOPE`, the caller's) first and joins `FILTER_STRING` with `AND` (AIP-160, https://google.aip.dev/160). Discovery `aiplatform.v1beta1` (`PurgeMemoriesRequest`) and the source do not say how `filter` and `filter_groups` combine, so check the count with `force=False` ("the purge request will be validated but not executed") before `force=True`.
+- Adapted from the official docs: on a shared Memory Bank, `filter="FILTER_STRING"` with `force=True` purges matching memories of every scope. The example puts `scope.user_id="..."` (from `SCOPE`, the caller's) first and joins `FILTER_STRING`, a condition your server sets (never request input), with `AND` (AIP-160, https://google.aip.dev/160). It drops the source's `filter_groups=FILTER_GROUPS`, because Discovery `aiplatform.v1beta1` (`PurgeMemoriesRequest`) and the source do not say how `filter` and `filter_groups` combine. It passes `force=False` ("the purge request will be validated but not executed") instead of the source's `force=True`, and `wait_for_completion: False` instead of `True`.
+- Source inconsistency: the source's purge comment `# Set to false (default) if you want to purge memories asynchronously.` is kept as written, but in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
+- Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, `memories.delete`, `memory_banks.delete` and `runtimes.delete` return `DeleteMemoryOperation` / `DeleteMemoryBankOperation` / `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`memories.py`, `memory_banks.py`, `runtimes.py`).
-- `MEMORY_NAME` and `FILTER_GROUPS` are written as variable names, as in the source; assign your own values first. Adapted from the official docs: the source never assigns `SCOPE`; the create-session example sets `USER_ID` and `SCOPE = {"user_id": USER_ID}` (the default scope for memories generated from that session).
+- `MEMORY_NAME` is written as a variable name, as in the source, and the purge example uses `FILTER_STRING` as one too; assign your own values first. Adapted from the official docs: the source never assigns `SCOPE`; the create-session example sets `USER_ID` and `SCOPE = {"user_id": USER_ID}` (the default scope for memories generated from that session).
 - Memories uploaded with `CreateMemory` are not consolidated with existing memories, so you can end up with duplicated memories for the same scope. They are available for similarity search and can be consolidated in later generation requests.
 - Write pre-extracted facts in the same perspective configured for the scope; by default memories are first person (for example `I am a software engineer`).
 - Criteria-based deletion requires at least one of `filter` or `filter_groups`. The source's example scope filter is `filter="scope.user_id=\"123\""` with `force=True`.

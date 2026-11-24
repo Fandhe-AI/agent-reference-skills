@@ -142,6 +142,8 @@ if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
     raise PermissionError("the session does not belong to the caller")
 ```
 
+Not in the official docs: the REST examples for getting a session, listing its events and deleting it do not check ownership; they are for an administrator running them directly. A shared backend must first get the session and compare its `userId` with the authenticated caller, as the Python example does, before listing events or deleting.
+
 REST:
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
