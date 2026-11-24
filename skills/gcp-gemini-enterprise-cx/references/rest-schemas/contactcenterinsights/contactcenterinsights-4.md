@@ -758,7 +758,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `boolValue` | boolean | Boolean value. |
 | `key` | string | A short string used as an identifier. Matches the value used in QaQuestion.AnswerChoice.key. |
 | `naValue` | boolean | A value of "Not Applicable (N/A)". Should only ever be `true`. |
-| `normalizedScore` | number (double) | Output only. Normalized score of the questions. Calculated as score / potential_score. |
+| `normalizedScore` | number (double) | Output only. Normalized score of the questions. Calculated as score / `potentialScore` (`potential_score` in the description). |
 | `numValue` | number (double) | Numerical value. |
 | `potentialScore` | number (double) | Output only. The maximum potential score of the question. |
 | `score` | number (double) | Output only. Numerical score of the answer. |
@@ -988,7 +988,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `failedSampleCount` | integer (int32) | Output only. The number of objects which were unable to be sampled due to errors. The errors are populated in the partial_errors field. |
+| `failedSampleCount` | integer (int32) | Output only. The number of objects which were unable to be sampled due to errors. The errors are populated in the `partialErrors` of `SampleConversationsMetadata` (`partial_errors` in the description) field. |
 | `successfulSampleCount` | integer (int32) | Output only. The number of new conversations added during this sample operation. |
 
 ### `GoogleCloudContactcenterinsightsV1alpha1SampleConversationsRequest` fields
@@ -1171,8 +1171,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if run_issue_model_annotator is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
-| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if run_phrase_matcher_annotator is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
+| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if `runIssueModelAnnotator` (`run_issue_model_annotator` in the description) is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
+| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if `runPhraseMatcherAnnotator` (`run_phrase_matcher_annotator` in the description) is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
 | `qaConfig` | GoogleCloudContactcenterinsightsV1mainAnnotatorSelectorQaConfig | Configuration for the QA annotator. |
 | `runAutoLabelingAnnotator` | boolean | Optional. Whether to run the auto-labeling annotator. If true, the auto-labeling annotator will be run. This is a non-billable operation designed for fixing or backfilling custom labels. |
 | `runEntityAnnotator` | boolean | Whether to run the entity annotator. |
@@ -1317,7 +1317,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `maxDownloadCount` | integer (int32) | Optional. Limits the maximum number of feedback labels that will be downloaded. The first `N` feedback labels will be downloaded. |
 | `parent` | string | Required. The parent resource of the existing feedback labels to download (corrected; see Notes). Its format follows the method route (location or dataset). |
 | `sheetsDestination` | GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequestSheetsDestination | A sheets document destination. |
-| `templateQaScorecardId` | `array<string>` | Optional. If set, a template for labeling conversations and scorecard questions will be created from the conversation_filter and the questions under the scorecard(s). The feedback label `filter` will be ignored. |
+| `templateQaScorecardId` | `array<string>` | Optional. If set, a template for labeling conversations and scorecard questions will be created from the `conversationFilter` (`conversation_filter` in the description) and the questions under the scorecard(s). The feedback label `filter` will be ignored. |
 
 ### `GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequestGcsDestination` fields
 

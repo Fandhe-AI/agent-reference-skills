@@ -878,8 +878,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if run_issue_model_annotator is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
-| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if run_phrase_matcher_annotator is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
+| `issueModels` | `array<string>` | The issue model to run. If not provided, the most recently deployed topic model will be used. The provided issue model will only be used for inference if the issue model is deployed and if `runIssueModelAnnotator` (`run_issue_model_annotator` in the description) is set to true. If more than one issue model is provided, only the first provided issue model will be used for inference. |
+| `phraseMatchers` | `array<string>` | The list of phrase matchers to run. If not provided, all active phrase matchers will be used. If inactive phrase matchers are provided, they will not be used. Phrase matchers will be run only if `runPhraseMatcherAnnotator` (`run_phrase_matcher_annotator` in the description) is set to true. Format: projects/{project}/locations/{location}/phraseMatchers/{phrase_matcher} |
 | `qaConfig` | GoogleCloudContactcenterinsightsV1alpha1AnnotatorSelectorQaConfig | Configuration for the QA annotator. |
 | `runAutoLabelingAnnotator` | boolean | Optional. Whether to run the auto-labeling annotator. If true, the auto-labeling annotator will be run. This is a non-billable operation designed for fixing or backfilling custom labels. |
 | `runEntityAnnotator` | boolean | Whether to run the entity annotator. |
@@ -1778,7 +1778,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `duplicatesSkippedCount` | integer (int32) | Output only. The number of objects skipped because another conversation with the same transcript uri had already been ingested. |
-| `failedIngestCount` | integer (int32) | Output only. The number of objects which were unable to be ingested due to errors. The errors are populated in the partial_errors field. |
+| `failedIngestCount` | integer (int32) | Output only. The number of objects which were unable to be ingested due to errors. The errors are populated in the `partialErrors` of `IngestConversationsMetadata` (`partial_errors` in the description) field. |
 | `processedObjectCount` | integer (int32) | Output only. The number of objects processed during the ingest operation. |
 | `successfulIngestCount` | integer (int32) | Output only. The number of new conversations added during this ingest operation. |
 
