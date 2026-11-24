@@ -316,7 +316,7 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - Corrected from the official docs: the source gives `mode` as `enum/string[]`; in the Discovery document (`aiplatform.v1`), `FunctionCallingConfig.mode` is a single `string` enum and `allowedFunctionNames` is an array of `string`.
 - Adapted from the official docs: the source expands `LOCATION` directly into the host of a request that carries a Bearer token. The examples choose the host with a `case` check inside the subshell, before the token is fetched, and stop on any other value. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
 - Adapted from the official docs: the source's native REST examples write `parameters` types in lowercase (`object`, `string`); its `Schema.type` table and the Discovery enum (`aiplatform.v1`) are uppercase (`OBJECT`, `STRING`), as sent here.
-- Not in the official docs: with `stream_function_call_arguments`, Discovery's `FunctionCall.partialArgs` "represents the arguments/fields that are streamed incrementally" and, if `willContinue` is true, "another partial message for the current FunctionCall is expected to follow"; assemble them until it is not, then validate and run the call once.
+- Not in the official docs: with `stream_function_call_arguments`, Discovery's `FunctionCall.partialArgs` "represents the arguments/fields that are streamed incrementally" and, if `willContinue` is true, "another partial message for the current FunctionCall is expected to follow"; assemble them until it is not, then run each call once, only after `finishReason` is `STOP` and args and permissions are validated.
 
 ## Related
 
