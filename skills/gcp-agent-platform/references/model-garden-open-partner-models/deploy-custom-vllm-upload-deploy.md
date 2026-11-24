@@ -193,6 +193,8 @@ for choice in result["choices"]:
 }
 ```
 
+When done, delete the endpoint and model (Notes).
+
 ## Notes
 
 - `upload_model_*` varies by device type because of different vLLM arguments and environment variables. Container port `8080`, predict route `/v1/completions`, health route `/health`.

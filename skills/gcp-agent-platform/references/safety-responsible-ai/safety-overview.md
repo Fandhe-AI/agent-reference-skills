@@ -52,6 +52,7 @@ Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platfor
 
 - Continuous safety evaluation: regular evaluations (development evaluations, assurance evaluations, red teaming, external evaluations, benchmark testing) should cover content safety, brand safety, relevance, bias and fairness, truthfulness, and robustness to adversarial attacks. The Gen AI evaluation service can assist; iterate on the findings.
 - Model Armor is covered by `gcp-security-compliance`; the Agent Platform model evaluation service is described in `gcp-agent-platform` evaluation pages.
+- Not in the official docs: DLP masks only what its detectors find; undetected data is still sent.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

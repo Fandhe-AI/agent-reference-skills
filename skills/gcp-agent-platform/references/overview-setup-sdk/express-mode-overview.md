@@ -33,9 +33,9 @@ print(response.text)
 
 After you upgrade, specify your project ID and location instead of your API key, and authenticate with ADC or an OAuth access token ([authentication.md](./authentication.md)).
 
-Adapted (not in the official docs): `API_HOST` is `LOCATION-aiplatform.googleapis.com` (region), `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (`us` / `eu`); the table's URL uses it too (Notes).
+Adapted (not in the official docs): `API_HOST` is `LOCATION-aiplatform.googleapis.com` (region), `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (`us` / `eu`); the table's URL uses it too; `text` fence (Notes).
 
-```bash
+```text
 https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
