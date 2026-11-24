@@ -37,7 +37,7 @@ skills/gcp-gemini-enterprise-cx/
       contactcenterinsights/       # README.md + contactcenterinsights-1.md, -2.md
     rest-schemas/                  # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは ces）
       README.md
-      ces/                         # README.md + ces-1.md, ces-2.md、分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
+      ces/                         # README.md + ces-1.md ... ces-3.md
     iam/                           # 機械生成: IAM roles-permissions reference（5 ファイル）
       README.md
       ces-1.md, ces-2.md
@@ -84,8 +84,6 @@ skills/gcp-gemini-enterprise-cx/
 5. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御は `insights-quality-export-access/` の fine-grained access control の 2 ページ
 6. Dialogflow や Agent Assist は他スキル（下記「他スキルとの使い分け」）
 
-分割投入中のカテゴリ（`rest-schemas/ces`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。
-
 分割投入中: `references/rest-schemas/` は `ces` のみ収録済みで、`contactcenteraiplatform` / `contactcenterinsights` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
@@ -120,7 +118,7 @@ skills/gcp-gemini-enterprise-cx/
 | Apps API / Manager API・認証情報・reporting endpoint・チャットの server 側連携・webhooks | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 | Web SDK v3・headless web SDK・Flutter / React Native のモバイル SDK・SDK の end user 認証（JWT） | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/contactcenteraiplatform` / `rest-schemas/contactcenterinsights`。一部だけ収録済み: `rest-schemas/ces`（2 / 3 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/contactcenteraiplatform` / `rest-schemas/contactcenterinsights`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
