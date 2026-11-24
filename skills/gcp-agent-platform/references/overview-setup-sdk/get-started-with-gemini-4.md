@@ -40,7 +40,7 @@ print(response.text)
 
 ### First request (REST)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). `contents` and `parts` are arrays (Notes). `role` is lowercase `user`, the value `Content.role` defines (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `contents` and `parts` are arrays (Notes). `role` is lowercase `user` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&

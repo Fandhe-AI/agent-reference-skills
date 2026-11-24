@@ -12,7 +12,7 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`; the sample checks only its shape, not the list (not in the official docs).
 
-Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`). `type` values are uppercase (Notes).
+Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes). `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject

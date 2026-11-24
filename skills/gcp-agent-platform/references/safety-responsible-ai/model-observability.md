@@ -12,7 +12,7 @@ The page has no code; it is a Console / Metrics Explorer procedure. In Metrics E
 
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring (an API call to a model endpoint, the traffic this dashboard measures):
 
-Adapted (not in the official docs): the fixed request body from the abuse-monitoring page, without its `labels`, goes to `curl` on stdin (`-d @-`), so no request file is written or read (Notes). Added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes).
+Adapted (not in the official docs): the fixed request body from the abuse-monitoring page, without its `labels`, goes to `curl` on stdin (`-d @-`), so no request file is written or read (Notes). Added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&

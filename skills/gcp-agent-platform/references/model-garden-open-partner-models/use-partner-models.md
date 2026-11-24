@@ -20,7 +20,7 @@ The source shows no method here; its Claude example below sends `POST` to `.../m
 
 US: endpoint `aiplatform.us.rep.googleapis.com`, location `us`. EU: endpoint `aiplatform.eu.rep.googleapis.com`, location `eu`.
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check allows only the two documented `LOCATION` and `ENDPOINT` pairs.
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check allows only the two documented `LOCATION` and `ENDPOINT` pairs.
 
 ```bash
 export PROJECT_ID="YOUR_PROJECT_ID"

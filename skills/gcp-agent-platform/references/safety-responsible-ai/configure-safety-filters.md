@@ -97,7 +97,7 @@ Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.
 POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
-Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each); the trailing comma after `safetySettings`, which made the JSON invalid, was removed. `ROLE` values are lowercase, as `Content.role` defines them (Notes). Added `method`, because the sources disagree on its default (Notes).
+Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are arrays, and the trailing comma after `safetySettings` is removed. `ROLE` values are lowercase, as `Content.role` defines them (Notes). Added `method`, because the sources disagree on its default (Notes).
 
 ```json
 {
@@ -115,7 +115,7 @@ Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySe
 
 Save the body in `safety-filters-request.json` and send it:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. Added `--no-buffer`, so `curl` writes stream events as they arrive. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`). The body file has a page-specific name (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes). The body file has a page-specific name (Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -254,7 +254,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 
 | Method | Description |
 |---|---|
-| `SEVERITY` | Uses both probability and severity scores (default). See Notes. |
+| `SEVERITY` | Uses both probability and severity scores (source default; Discovery differs, so set `method`; Notes). |
 | `PROBABILITY` | Uses the probability score only. |
 
 ### Gemini API harm block thresholds

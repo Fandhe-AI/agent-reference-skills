@@ -192,7 +192,7 @@ Adapted (not in the official docs): `contents` and `parts` are arrays, and `type
 
 Save the body as `generate-content-request.json`, then:
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. Added `--no-buffer`, so with `streamGenerateContent` `curl` writes events as they arrive. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -296,7 +296,7 @@ curl -q --fail-with-body -X POST \
 - Ordering: the model produces output in the same order as the keys in the schema, but does not strictly follow the `properties` order unless `propertyOrdering` is used; listed properties are generated first, then the rest. With the Python SDK the default ordering follows the schema definition; otherwise properties are generated alphabetically with required ones first. Descriptions, schemas or examples in the prompt must use the same property ordering as the `responseSchema`.
 - Put the schema in the `responseSchema` field only; do not duplicate it in the prompt (this can lower quality). Fields are optional by default; set them required to force a value. Iterate on schema `description` values first.
 - The source also shows Go, Node.js, Java, PowerShell and sample responses. Note the source's Node.js nullable example uses `WindSpeed` while its sample output shows `"Wind Speed"`; the Python example is kept here.
-- The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API, as written in the source. Use the `global` host `aiplatform.googleapis.com` when the location is `global`.
+- The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API, as written in the source.
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The example sends `user`.
 - `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence." Because it covers stop sequences, still handle a JSON parse error.

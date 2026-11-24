@@ -65,7 +65,7 @@ print(response.text)
 npm install @google/genai
 ```
 
-Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here instead of imported from `./constants.js`, which the page does not provide. The SDK reads the API key from the environment (Notes). The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE` or, if that is unset, `GOOGLE_GENAI_USE_VERTEXAI`, each parsed as `true` or `false`; if neither is set or a value is invalid, the script stops before it creates a client (Notes).
+Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here, not imported from `./constants.js` (Notes). The SDK reads the API key from the environment (Notes). The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE` or, if that is unset, `GOOGLE_GENAI_USE_VERTEXAI`, each parsed as `true` or `false`; if neither is set or a value is invalid, the script stops before it creates a client (Notes).
 
 ```javascript
 import {GoogleGenAI} from '@google/genai';

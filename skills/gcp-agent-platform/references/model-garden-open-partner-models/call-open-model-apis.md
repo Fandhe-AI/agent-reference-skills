@@ -92,7 +92,7 @@ Request JSON body, saved as `open-model-chat-request.json` (replace `MAX_OUTPUT_
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. Added `--no-buffer`, so `curl` writes stream events as they arrive. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). The body file has a page-specific name (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The body file has a page-specific name (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
