@@ -154,7 +154,7 @@ print(response.text)
 
 ### REST: GenerateContent API
 
-Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` for `us` or `eu`, `LOCATION-aiplatform.googleapis.com` for a region) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
+Adapted (not in the official docs): the host is written `API_HOST` (the `global`, `us`, `eu` or regional host) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
 ```text
 POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD
