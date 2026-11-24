@@ -983,7 +983,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `objectUri` | string | Required. Format: `gs:///` |
+| `objectUri` | string | Required. Format: `gs://<bucket-name>/<object-name>` |
 
 ### `GoogleCloudContactcenterinsightsV1ImportIssueModelResponse` fields
 
@@ -1734,7 +1734,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `generatorName` | string | The resource name of associated generator. Format: `projects//locations//generators/` |
+| `generatorName` | string | The resource name of associated generator. Format: `projects/<Project ID>/locations/<Location ID>/generators/<Generator ID>` |
 | `query` | string | Query text. Article Search uses this to store the input query used to generate the search results. |
 | `querySource` | string enum | Query source for the answer. Values: `QUERY_SOURCE_UNSPECIFIED`, `AGENT_QUERY`, `SUGGESTED_QUERY`. |
 
@@ -1954,12 +1954,13 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 - Generated from the Discovery document(s) v1 of `contactcenterinsights` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/contactcenterinsights.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/contactcenterinsights.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Added from the official analysis rules page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule), not in the Discovery document: "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules." That page links to the `v1` `Settings` resource, so this page does not state it for the `V1alpha1` or `V1main` copies..
+- Corrected from the source proto (googleapis commit `2ebce05`): the `objectUri` format of `ExportIssueModelRequest.GcsDestination` and `ImportIssueModelRequest.GcsSource` lost its angle-bracket placeholders in the Discovery document (`gs:///`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
+- Corrected from the source proto (googleapis commit `2ebce05`): the format of `RuntimeAnnotationUserInput.generatorName` lost its angle-bracket placeholders in the Discovery document (`projects//locations//generators/`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
-- Descriptions not marked as corrected are verbatim from Discovery, which drops angle-bracket placeholders of the source comments (on this page: `GoogleCloudContactcenterinsightsV1ImportIssueModelRequestGcsSource.objectUri`, `GoogleCloudContactcenterinsightsV1RuntimeAnnotationUserInput.generatorName`): a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Deprecated: `GoogleCloudContactcenterinsightsV1GcsSource.audioUri` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `audio_uris` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `audioUris` (`audio_uris` in the description).
 - Deprecated: `GoogleCloudContactcenterinsightsV1GenerativeInsights.chartConversations` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudContactcenterinsightsV1GenerativeInsightsResponseGenerativeResponse.textOutput` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Deprecated: `GoogleCloudContactcenterinsightsV1IssueModelInputDataConfig.medium` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
+- Deprecated: `GoogleCloudContactcenterinsightsV1IssueModelInputDataConfig.medium` (`deprecated: true` in the Discovery document). Replacement or status stated in the description: "To specify the medium to be used in training a new issue model, set the `medium` field on `filter`."
 - Source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
