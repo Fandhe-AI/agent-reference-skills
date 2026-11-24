@@ -62,13 +62,13 @@ RUN chmod +x /workspace/vllm/vertexai/entrypoint.sh
 ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 ```
 
-`REVIEWED_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU) and a full vLLM commit (CPU) that you have reviewed, or the build stops.
+`REVIEWED_DIGEST`, `REVIEWED_BUILDER_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU), a `gcr.io/cloud-builders/docker` digest and a full vLLM commit (CPU) that you have reviewed, or the build stops.
 
-Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid, the `docker` arguments are double-quoted, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes); for CPU, first check that each `FROM` in that commit's `docker/Dockerfile.cpu` uses a reviewed digest. Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid, the builder is pinned by digest, the `docker` arguments are double-quoted, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes); for CPU, first check that each `FROM` in that commit's `docker/Dockerfile.cpu` uses a reviewed digest. Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
 
 ```yaml
 steps:
-- name: 'gcr.io/cloud-builders/docker'
+- name: 'gcr.io/cloud-builders/docker@sha256:REVIEWED_BUILDER_DIGEST'
   automapSubstitutions: true
   script: |
       #!/usr/bin/env bash
@@ -142,6 +142,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - The source shows separate `gcloud builds submit` blocks for GPU, TPU, and CPU; they differ only in `DEVICE_TYPE` and `BASE_IMAGE` (GPU: `"gpu"`, `"vllm/vllm-openai"`; TPU: `"tpu"`, `"vllm/vllm-tpu:nightly"`; CPU: `"cpu"`, `"vllm-cpu-base"`), so only the GPU block is reproduced. All three use `--timeout="2h"` and `--machine-type=e2-highcpu-32`.
 - The source also links notebooks for Llama 3.2 3B on CPU, GPU, TPU, and TPU with Cloud Storage weights.
 - Corrected from the official docs: the Cloud Build YAML was shown as `-   name: 'gcr.io/cloud-builders/docker'` with `automapSubstitutions` and `script` at a shallower indent, which is not valid YAML.
+- Adapted from the official docs: the source's builder `gcr.io/cloud-builders/docker` has no tag or digest; the YAML here pins it to a reviewed digest.
 - The source also configures the CLI with `gcloud config set project {PROJECT_ID}` (braces as written in the source); that block is omitted here.
 - The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form. The official install page (https://docs.cloud.google.com/sdk/docs/install-sdk, retrieved 2026-11-24) publishes no fingerprint for this key, so the example doesn't verify one; the key is trusted as fetched over HTTPS, as in that guide. `curl` has no `--fail`, but an error page or empty body makes `gpg --dearmor` exit 2 (measured locally with gpg 2.5.19), which stops the build; a truncated key is not caught by `gpg` and is left to apt's signature check (not measured).
 - Agent Platform was formerly Vertex AI (note the `vertex-ai-samples` repository and `vertexai` module names).
