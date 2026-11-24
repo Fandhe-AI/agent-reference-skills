@@ -84,7 +84,7 @@ elif response.candidates:
 
 ### REST
 
-Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`USER` or `MODEL`; required even for single-turn use), `TEXT`, `SAFETY_CATEGORY` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; required even for single-turn use), `TEXT`, `SAFETY_CATEGORY` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
 
 Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` for `us` or `eu`, `LOCATION-aiplatform.googleapis.com` for a region) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
@@ -92,7 +92,7 @@ Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.
 POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
-Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each); the trailing comma after `safetySettings`, which made the JSON invalid, was removed.
+Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each); the trailing comma after `safetySettings`, which made the JSON invalid, was removed. `ROLE` values are lowercase, as `Content.role` defines them (Notes).
 
 ```json
 {
@@ -208,6 +208,10 @@ Output when a prompt is blocked by the jailbreak classifier:
 }
 ```
 
+### Harm block method and thresholds
+
+`PROBABILITY` uses only the probability score and `SEVERITY` uses both scores; the source does not state how `SEVERITY` combines them beyond the "or" wording in the thresholds table under Options / Props.
+
 ## Options / Props
 
 ### Unsafe prompt reasons (`promptFeedback.blockReason`)
@@ -283,6 +287,8 @@ Output when a prompt is blocked by the jailbreak classifier:
 - The source also shows Console steps (Agent Studio, Safety settings), Go, Node.js, Java, PowerShell, a `snake_case` curl example and a sample response.
 - Adapted from the official docs: the source reads `response.candidates[0].finish_reason` directly. For a blocked prompt, `promptFeedback` is populated and "The `candidates` field isn't set" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/process-blocked-responses, retrieved 2026-11-21), and indexing it raises `TypeError` (measured offline with google-genai 3.6.1). The example prints `prompt_feedback.block_reason` in that case.
 - Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
+- Corrected from the official docs: the source lists `ROLE` as `USER` or `MODEL`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The source's "required" is kept as written.
+- Source inconsistency: the source says "The default method is `SEVERITY`", while `SafetySetting.method` in the Discovery document (`aiplatform.v1`, revision 20261114) says "If not specified, the default behavior is to use the probability score" and `threshold` mentions only "harm probability". Both are kept as written; which default applies is unconfirmed.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`), uses the hosts that the locations page lists for exactly `us` and `eu` (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands. The request-line fence writes that host as `API_HOST`.

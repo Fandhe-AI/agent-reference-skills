@@ -18,7 +18,7 @@ publishers/PUBLISHER/models/MODEL_NAME:ACTION
 
 For example, a rule on predictions against the Gemini 3.5 Flash model is `publishers/google/models/gemini-3.5-flash:predict`. The constraint for model actions is `vertexai.allowedModels`; set it in the Google Cloud console or with the gcloud CLI.
 
-The YAML examples below are alternatives: examples with the same `name` set the same policy, so applying one replaces the other; to allow both `web_search` and `structured_outputs`, list both values, plus any value the policy already allows, in one `allowedValues`.
+The YAML examples below are alternatives: examples with the same `name` set the same policy, so applying one replaces the other; to allow both `web_search` and `structured_outputs`, list both values, plus any value the policy already allows, in one `allowedValues`. Because the whole policy is replaced, first read it with `gcloud org-policies describe CONSTRAINT --organization=ORGANIZATION_ID` and keep its existing rules, any `condition` on them, and `inheritFromParent` in the file you apply.
 
 ### Deny a set of models and allow all other models
 

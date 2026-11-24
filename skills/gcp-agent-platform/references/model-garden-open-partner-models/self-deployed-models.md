@@ -14,6 +14,8 @@ Model Garden lets you self-deploy open, partner, and custom models on Agent Plat
 2. Find the partner model.
 3. Click **Enable** and complete the form to get the necessary commercial use licenses.
 
+The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a partner model: for the partner model you enabled, follow [deploy-partner-models.md](./deploy-partner-models.md).
+
 Deploy example (borrowed snippet):
 
 ```python

@@ -19,6 +19,8 @@ For GKE, select **GKE** as the **Deployment environment** and follow the deploym
 
 ### Tune a deployment (borrowed snippet)
 
+The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a Hugging Face model: to deploy the model you chose, use the console steps above or the Colab notebooks.
+
 The one-click defaults are a baseline; fine-tune with the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference) or the Python SDK:
 
 ```python

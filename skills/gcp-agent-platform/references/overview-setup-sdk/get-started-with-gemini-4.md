@@ -40,7 +40,7 @@ print(response.text)
 
 ### First request (REST)
 
-Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents` and `parts` are arrays (Notes).
+Adapted (not in the official docs): added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. `contents` and `parts` are arrays (Notes). `role` is lowercase `user`, the value `Content.role` defines (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -50,7 +50,7 @@ curl -q --fail-with-body -X POST \
 https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-4-carbon:generateContent \
 -d '{
   "contents": [{
-    "role": "USER",
+    "role": "user",
     "parts": [{ "text": "How does AI work?" }]
   }]
 }' )
@@ -102,6 +102,7 @@ print(response.text)
 - Gemini 4 models ignore custom `temperature`, `top_p`, and `top_k` (as Gemini 3 models do); use `thinking_level` and structured output (`response_schema`).
 - Migration: `gemini-3.8-flash` to `gemini-4-hydrogen`; `gemini-3.1-pro-preview` to `gemini-4-carbon` or `gemini-4-argon`.
 - Authentication: API key or application default credentials (ADC).
+- Corrected from the official docs: the source sends `"role": "USER"`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'."
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4 (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays, so the example wraps both in arrays.
