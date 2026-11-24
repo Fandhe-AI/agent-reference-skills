@@ -28,13 +28,16 @@ sessions = client.runtimes.create()
 
 Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller, not from client input (not in the official docs).
 
-Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes).
+Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes).
 
 ```python
+USER_ID = "USER_ID"
+SCOPE = {"user_id": USER_ID}
+
 session = client.sessions.create(
   # The name can be fetched using `sessions.api_resource.name`.
   name="SESSIONS_NAME",
-  user_id="USER_ID"
+  user_id=USER_ID
 )
 ```
 
@@ -57,7 +60,7 @@ client.sessions.events.append(
 
 ### Generate memories from the session
 
-Caution (not in the official docs): the session was created above for `USER_ID`. In a shared service, build `SCOPE` on the server from the authenticated caller (for example `{"user_id": "USER_ID"}`), and if the session name comes from a request, first check that the session's `user_id` is that caller, as in [generate-memories.md](./generate-memories.md).
+Caution (not in the official docs): the session was created above for `USER_ID`. In a shared service, build `SCOPE` on the server from the authenticated caller (here `{"user_id": USER_ID}`), and if the session name comes from a request, first check that the session's `user_id` is that caller, as in [generate-memories.md](./generate-memories.md).
 
 ```python
 client.memory_banks.memories.generate(
@@ -180,7 +183,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, `memories.delete`, `memory_banks.delete` and `runtimes.delete` return `DeleteMemoryOperation` / `DeleteMemoryBankOperation` / `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`memories.py`, `memory_banks.py`, `runtimes.py`).
-- `SCOPE`, `MEMORY_NAME` and `FILTER_GROUPS` are written as variable names, as in the source; assign your own values first.
+- `MEMORY_NAME` and `FILTER_GROUPS` are written as variable names, as in the source; assign your own values first. Adapted from the official docs: the source never assigns `SCOPE`; the create-session example sets `USER_ID` and `SCOPE = {"user_id": USER_ID}` (the default scope for memories generated from that session).
 - Memories uploaded with `CreateMemory` are not consolidated with existing memories, so you can end up with duplicated memories for the same scope. They are available for similarity search and can be consolidated in later generation requests.
 - Write pre-extracted facts in the same perspective configured for the scope; by default memories are first person (for example `I am a software engineer`).
 - Criteria-based deletion requires at least one of `filter` or `filter_groups`. The source's example scope filter is `filter="scope.user_id=\"123\""` with `force=True`.

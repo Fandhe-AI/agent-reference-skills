@@ -20,9 +20,9 @@ gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER
 
 ### Create a corpus, import files, retrieve and generate
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). Caution (not in the official docs): the last `print(response.text)` is unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`. The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md).
+Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md).
 
-Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values.
+Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
 
 ```python
 import agentplatform
@@ -126,6 +126,11 @@ response = genai_client.models.generate_content(
         tools=[rag_retrieval_tool]
     )
 )
+if response.prompt_feedback and response.prompt_feedback.block_reason:
+    raise SystemExit(f"prompt blocked: {response.prompt_feedback.block_reason}")
+candidate = response.candidates[0] if response.candidates else None
+if not candidate or not candidate.content or candidate.finish_reason != "STOP":
+    raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 print(response.text)
 # Example response:
 #   RAG stands for Retrieval-Augmented Generation.
@@ -135,6 +140,7 @@ print(response.text)
 
 ## Notes
 
+- Adapted from the official docs: the source prints `response.text` unchecked; the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum).
 - Placeholders in the gcloud command:
   - `PROJECT_ID`: Your project ID.
   - `USER_IDENTIFIER`: The identifier for your user account, for example `myemail@example.com`.

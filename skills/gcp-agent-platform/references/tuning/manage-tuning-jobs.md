@@ -62,9 +62,9 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Evaluate the tuned model
 
-`tuning_job_name` is the resource name of an existing tuning job; the official sample does not assign it and only shows its format in a comment (`projects/.../locations/.../tuningJobs/...`), so set it before running. Caution (not in the official docs): `print(response.text)` is unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`.
+`tuning_job_name` is the resource name of an existing tuning job; the official sample does not assign it and only shows its format in a comment (`projects/.../locations/.../tuningJobs/...`), so set it before running.
 
-Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set (Notes).
+Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set, and before `print(response.text)` it stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
 
 ```python
 from google import genai
@@ -89,6 +89,11 @@ response = client.models.generate_content(
     model=tuning_job.tuned_model.endpoint,
     contents=contents,
 )
+if response.prompt_feedback and response.prompt_feedback.block_reason:
+    raise SystemExit(f"prompt blocked: {response.prompt_feedback.block_reason}")
+candidate = response.candidates[0] if response.candidates else None
+if not candidate or not candidate.content or candidate.finish_reason != "STOP":
+    raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 print(response.text)
 # Example response:
 # The sky is blue because ...
@@ -154,7 +159,7 @@ curl -q --globoff --fail-with-body -X DELETE \
 
 ## Notes
 
-- Adapted from the official docs: the evaluation sample reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)).
+- Adapted from the official docs: the evaluation sample reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)). Not in the official docs: the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum).
 - Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
 - Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
 - Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. `SRC_LOCATION` is the region of the tuned model (for example `us` or `eu`).

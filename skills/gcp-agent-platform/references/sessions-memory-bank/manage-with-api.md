@@ -50,6 +50,8 @@ for session in client.sessions.list(
     print(session)
 ```
 
+The REST examples on this page are for a single region (`LOCATION-aiplatform.googleapis.com`). For `global`, `us` or `eu`, use `aiplatform.googleapis.com`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` as the host, with the same path (Notes).
+
 REST request (API version `v1beta1`):
 
 ```text
@@ -211,6 +213,8 @@ curl -q --globoff --fail-with-body -X DELETE \
 
 A successful call returns a 2xx status code and an empty response.
 
+Not in the official docs: in Discovery `aiplatform.v1beta1`, `sessions.delete` returns a long-running `Operation` (Notes). Poll its `name` (`.../operations/OPERATION_ID`) with `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`.
+
 ### Clean up
 
 This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it stops without deleting anything: delete only the sessions you created (Delete a session; the TTL example creates one too, which List sessions shows) and keep the instance.
@@ -251,7 +255,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Adapted from the official docs: the source's list filter `"user_id=USER_ID"` sends `USER_ID` as text; the example builds `user_id="..."` from the variable, as in the Discovery example `user_id="123"` (`sessions.list` `filter`), and rejects an ID containing `"` or `\`, because the docs do not say how to escape them.
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, and only while it equals `remote_agent.api_resource.name`, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
-- Adapted from the official docs: the source discards the result of `client.sessions.delete`, which returns `DeleteRuntimeSessionOperation` (`name`, `metadata`, `done`, `error`) without waiting (google-cloud-agentplatform 2.10.0, `sessions.py`). The source says the REST delete returns an empty response; in Discovery `aiplatform.v1`, `sessions.delete` returns a long-running `Operation`.
+- Adapted from the official docs: the source discards the result of `client.sessions.delete`, which returns `DeleteRuntimeSessionOperation` (`name`, `metadata`, `done`, `error`) without waiting (google-cloud-agentplatform 2.10.0, `sessions.py`). Source inconsistency: the source says the REST delete returns an empty response, but in Discovery `aiplatform.v1beta1` (revision 20261124, the version the example calls) `sessions.delete` (`DELETE v1beta1/{+name}`) returns `GoogleLongrunningOperation`, as it does in `aiplatform.v1`; `operations.get` is `GET v1beta1/{+name}` for the `reasoningEngines/.../sessions/.../operations` and `reasoningEngines/.../operations` names.
 - The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists.
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
