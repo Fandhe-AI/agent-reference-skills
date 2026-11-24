@@ -84,9 +84,9 @@ skills/gcp-gemini-enterprise-cx/
 5. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御は `insights-quality-export-access/` の fine-grained access control の 2 ページ
 6. Dialogflow や Agent Assist は他スキル（下記「他スキルとの使い分け」）
 
-分割投入中のカテゴリ（`rest-schemas/ces`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
+分割投入中のカテゴリ（`rest-schemas/ces`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。
 
-分割投入中: `references/rest-schemas/` は `ces` のみ収録済みで、`contactcenteraiplatform` / `contactcenterinsights` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
+分割投入中: `references/rest-schemas/` は `ces` のみ収録済みで、`contactcenteraiplatform` / `contactcenterinsights` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
 
