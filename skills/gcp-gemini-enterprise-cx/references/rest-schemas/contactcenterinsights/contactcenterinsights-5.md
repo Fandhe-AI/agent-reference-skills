@@ -658,7 +658,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudContactcenterinsightsV1mainExportInsightsDataRequest` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `EXPORT_V1`; replace it with your value.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects (a nested object is left empty, so its required fields are not shown), and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `PARENT`; replace it with your value. `writeDisposition` takes `WRITE_APPEND` rather than `WRITE_TRUNCATE`, which overwrites an existing table; check the default in the table before you omit the field.
 
 ```json
 {
@@ -667,7 +667,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "filter": "",
   "kmsKey": "",
   "parent": "PARENT",
-  "writeDisposition": "WRITE_TRUNCATE"
+  "writeDisposition": "WRITE_APPEND"
 }
 ```
 
