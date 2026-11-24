@@ -65,7 +65,7 @@ REST request (API version `v1beta1`):
 GET https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions
 ```
 
-Not in the official docs: this REST list has no filter and returns every session, so it is for an administrator only; a shared backend adds `?filter=user_id%3D%22USER_ID%22` (Options) with `USER_ID` from `AUTHENTICATED_USER_ID`.
+Not in the official docs: this REST list has no filter and returns every session, so it is for an administrator only; a shared backend takes `USER_ID` from `AUTHENTICATED_USER_ID`, stops on an empty ID or one containing `"` or `\`, as the Python example does, then URL-encodes the whole expression `user_id="USER_ID"` as `filter` (Options).
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
@@ -168,11 +168,12 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### List events in a session
 
-Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked (Notes).
+Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked and its `user_id` is the current `AUTHENTICATED_USER_ID` (Notes).
 
 ```python
-if globals().get("checked_session") is None or session is not checked_session:
-    raise RuntimeError("no checked session; run Get a session first")
+if (globals().get("checked_session") is None or session is not checked_session
+        or not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID):
+    raise PermissionError("no session checked for this caller; run Get a session first")
 for session_event in client.sessions.events.list(
     name=session.name,
 ):
@@ -190,13 +191,14 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### Append an event to a session
 
-Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked (Notes).
+Adapted (not in the official docs): the example stops unless `session` is the one Get a session checked and its `user_id` is the current `AUTHENTICATED_USER_ID` (Notes).
 
 ```python
 import datetime
 
-if globals().get("checked_session") is None or session is not checked_session:
-    raise RuntimeError("no checked session; run Get a session first")
+if (globals().get("checked_session") is None or session is not checked_session
+        or not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID):
+    raise PermissionError("no session checked for this caller; run Get a session first")
 client.sessions.events.append(
     name=session.name,
     author="user",                                              # Required.
@@ -215,11 +217,12 @@ The `config` field `raw_event` can carry arbitrary data in session events, for i
 
 ### Delete a session
 
-Adapted (not in the official docs): the returned operation is saved and its `name` printed, and the example stops unless `session` is the one Get a session checked (Notes).
+Adapted (not in the official docs): the returned operation is saved and its `name` printed, and the example stops unless `session` is the one Get a session checked and its `user_id` is the current `AUTHENTICATED_USER_ID` (Notes).
 
 ```python
-if globals().get("checked_session") is None or session is not checked_session:
-    raise RuntimeError("no checked session; run Get a session first")
+if (globals().get("checked_session") is None or session is not checked_session
+        or not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID):
+    raise PermissionError("no session checked for this caller; run Get a session first")
 operation = client.sessions.delete(name=session.name)
 print(operation.name)
 ```
@@ -257,7 +260,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `filter` | — | — | List sessions: Python `config={"filter": f'user_id="{USER_ID}"'}` (from the `USER_ID` variable; see the notes); REST query parameter `filter` with the value `user_id="USER_ID"`, URL-encoded as `?filter=user_id%3D%22USER_ID%22` (percent-encode `USER_ID` too; the source writes `user_id=\"USER_ID\"`, with JSON escaping). |
+| `filter` | — | — | List sessions: Python `config={"filter": f'user_id="{USER_ID}"'}` (from the `USER_ID` variable; see the notes); REST query parameter `filter` with the value `user_id="USER_ID"`, URL-encoded as `?filter=user_id%3D%22USER_ID%22`: validate `USER_ID` as in the Python example, then URL-encode the whole expression, for example `jq -rn --arg f "user_id=\"$USER_ID\"" '$f\|@uri'` (the source writes `user_id=\"USER_ID\"`, with JSON escaping). |
 | `orderBy` | — | `create_time desc` | List sessions (REST): `create_time`, `update_time` or `display_name`; append `%20desc` for descending, for example `?orderBy=create_time%20desc`. |
 | `ttl` / `expire_time` | — | TTL of 365 days | Session expiration. All sessions must have one; the session and its child events are deleted automatically after it elapses. If neither is specified, the system applies the default TTL. |
 | `author`, `invocation_id`, `timestamp` | — | — | Required when appending an event. |
@@ -270,7 +273,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
-- Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, as in [generate-memories.md](./generate-memories.md). The result goes to `fetched` and is assigned to `session` and `checked_session` (both set to `None` first) only after the check; the list, append and delete examples raise `RuntimeError` unless `session` is `checked_session`, so a failed check or a `session` from Create a session (an operation) does not reach them. The REST examples do not check it.
+- Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, as in [generate-memories.md](./generate-memories.md). The result goes to `fetched` and is assigned to `session` and `checked_session` (both set to `None` first) only after the check; the list, append and delete examples raise `PermissionError` unless `session` is `checked_session` and its `user_id` equals the current `AUTHENTICATED_USER_ID`, so a failed check or a `session` from Create a session (an operation) does not reach them. In a server, keep the checked session in a request-local variable, never in module or global state, and match `user_id` to the current request's authenticated ID before every operation. The REST examples do not check it.
 - Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
 - `client.sessions.create` returns an operation; the Memory Bank quickstart reads the created session's name as `session.response.name`. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.
