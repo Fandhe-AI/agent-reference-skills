@@ -49,7 +49,7 @@ For `global`, the host has no `LOCATION-` prefix; `us` and `eu` use `aiplatform.
 | Available services | Basic generative AI services. | All Google Cloud services, including Agent Platform. |
 | Data sources | Google Drive | All data sources available in Google Cloud. |
 | Quota | Free tier limits. See [Available models and rate limits in express mode](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview#models). | Standard pay-as-you-go limits. See [Rate limits](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/quotas). |
-| Standard format of API endpoints | Use the global endpoint without a project ID or location, and pass your API key in the `x-goog-api-key` HTTP header (or the `key` query parameter). For example: `https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:streamGenerateContent` | Specify a project ID and location. For example: `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent` |
+| Standard format of API endpoints | Use the global endpoint without a project ID or location, and pass your API key in the `x-goog-api-key` HTTP header (or the `key` query parameter). For example: `https://aiplatform.googleapis.com/v1/publishers/google/models/MODEL_ID:streamGenerateContent` (prefer the `x-goog-api-key` header; Notes) | Specify a project ID and location. For example: `https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent` |
 
 ### Available models and rate limits in express mode
 

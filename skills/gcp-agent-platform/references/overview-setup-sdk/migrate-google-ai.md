@@ -26,7 +26,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 |---|---|---|
 | Endpoint names | `generativelanguage.googleapis.com` | `aiplatform.googleapis.com` |
 | Sign up | Google Account | Google Cloud account (with terms agreement and billing) |
-| Authentication | API Key or [OAuth](https://ai.google.dev/gemini-api/docs/oauth) (if connected to Google Cloud project) | Google Cloud service account |
+| Authentication | API Key or [OAuth](https://ai.google.dev/gemini-api/docs/oauth) (if connected to Google Cloud project) | Google Cloud service account (also user ADC, and API keys on methods that support them; Notes) |
 | User interface playground | Google AI Studio | Agent Studio on Gemini Enterprise Agent Platform |
 | API \& SDK | Server and mobile/web client SDKs - Server: Python, JavaScript/TypeScript, Go, Java, C#, ABAP - Mobile/Web client (via [Firebase AI Logic](https://firebase.google.com/docs/ai-logic)): Android (Kotlin/Java), Swift, Web, Flutter, and Unity | Server and mobile/web client SDKs - Server: Python, JavaScript/TypeScript, Go, Java, C#, ABAP - Mobile/Web client (via [Firebase AI Logic](https://firebase.google.com/docs/ai-logic)): Android (Kotlin/Java), Swift, Web, Flutter, and Unity |
 | No-cost usage of API \& SDK | Yes, [where applicable](https://ai.google.dev/gemini-api/docs/billing#is-Gemini-free-in-EEA-UK-CH) | $300 Google Cloud credit for new users |
