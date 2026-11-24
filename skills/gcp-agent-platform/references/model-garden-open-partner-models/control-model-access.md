@@ -52,7 +52,9 @@ spec:
 
 ### Enable `web_search` for partner models
 
-Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model. Wider values, such as `publishers/anthropic` for every feature of every Anthropic model, are in the scope table in Options / Props (Notes).
+These examples create a new policy; to change an existing one, merge the value into its current `spec` and keep `spec.etag`, as described above.
+
+Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model; wider values are in the scope table (Notes).
 
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
@@ -66,7 +68,7 @@ spec:
 
 ### Enable `structured_outputs` for partner models
 
-Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model. Wider values, such as `publishers/anthropic` for every feature of every Anthropic model, are in the scope table in Options / Props (Notes).
+Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model; wider values are in the scope table (Notes).
 
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
@@ -120,7 +122,7 @@ spec:
 - Adapted from the official docs: the source's two YAML examples list all four supported formats together, so applying them as written would also allow every feature of every Anthropic model. The examples here keep only the one-feature, one-model value; the other formats are in the scope table.
 - Corrected from the official docs: the source's four YAML examples write `values:` directly under `rules:`. The Organization Policy v2 Discovery document (revision 20261119, https://orgpolicy.googleapis.com/$discovery/rest?version=v2) types `spec.rules` as an array, and the official constraints guide writes `rules:` followed by `- values:` (https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints, retrieved 2026-11-24).
 - Policy changes affect all principals in the scope; test in a non-production folder or project first.
-- The YAML examples are alternatives: for `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields". The source's own examples list several values in one `allowedValues`. `PolicySpec.etag` "indicates the version of the current policySpec to use when executing a read-modify-write loop"; `policies.patch` returns `google.rpc.Code.ABORTED` "if the ETag supplied in the request doesn't match the persisted ETag of the policy".
+- For `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields". The source's own examples list several values in one `allowedValues`. `PolicySpec.etag` "indicates the version of the current policySpec to use when executing a read-modify-write loop"; `policies.patch` returns `google.rpc.Code.ABORTED` "if the ETag supplied in the request doesn't match the persisted ETag of the policy".
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
