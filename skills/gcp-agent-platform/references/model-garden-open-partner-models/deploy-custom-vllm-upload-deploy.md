@@ -57,7 +57,7 @@ accelerator_type = "NVIDIA_L4"
 accelerator_count = 1
 ```
 
-Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does; `aiplatform.init` names the project and region on this page (Notes).
+Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does; `aiplatform.init` names the project and region on this page (Notes). Replace `IMAGE_LD_LIBRARY_PATH` with the image's own `LD_LIBRARY_PATH`, or use just `/usr/local/nvidia/lib64` if the image sets none; the value is set as-is, not expanded (Notes).
 
 ```python
 from google.cloud import aiplatform
@@ -72,7 +72,7 @@ def upload_model_gpu(model_name, model_id, accelerator_count, docker_uri):
         "--enable-prefix-caching", f"--tensor-parallel-size={accelerator_count}",
     ]
     env_vars = {
-        "LD_LIBRARY_PATH": "$LD_LIBRARY_PATH:/usr/local/nvidia/lib64",
+        "LD_LIBRARY_PATH": "IMAGE_LD_LIBRARY_PATH:/usr/local/nvidia/lib64",
     }
     model = aiplatform.Model.upload(
         display_name=model_name,
@@ -210,7 +210,7 @@ for choice in result["choices"]:
 - Adapted from the official docs: the source's `DOCKER_URI` has no tag or digest, which "defaults to `:latest`"; `@sha256:DIGEST` is the "By digest" `imageUri` format in https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements (retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: added `--project=PROJECT_ID`, so `service-accounts create` does not use the active gcloud project, and `--condition=None` (gcloud 593.0.0 help: "a binding without a condition is added"). The grant runs only if `service-accounts create` succeeds; to grant an account that already exists, run only the second command. The source's comment line between the commands is removed: in interactive zsh it ended the `&&` chain, and the grant ran after a failed create (measured on stubs).
-- `LD_LIBRARY_PATH` is the source's. Discovery `EnvVar.value` expands only `$(VAR_NAME)` references, so `$LD_LIBRARY_PATH` is set as literal text, not appended to the image's existing path, so it replaces any `LD_LIBRARY_PATH` the image sets; before deploying, check the image's value and, if it has entries, include them in this value (not in the official docs).
+- Adapted from the official docs: the source sets `$LD_LIBRARY_PATH:/usr/local/nvidia/lib64`, but Discovery `EnvVar.value` expands only `$(VAR_NAME)` references, so that text would replace the image's path with a literal. The image is the base you pick as `REVIEWED_DIGEST`, so no single value can be confirmed from this page (not in the official docs).
 - Adapted from the official docs: `python -O` skips `assert`, so the HTTP check is `raise_for_status()` on the `requests.models.Response` that `raw_predict` returns (google-cloud-aiplatform 2.10.0).
 
 ## Related

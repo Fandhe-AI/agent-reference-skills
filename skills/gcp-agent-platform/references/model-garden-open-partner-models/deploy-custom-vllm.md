@@ -143,7 +143,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - The source also links notebooks for Llama 3.2 3B on CPU, GPU, TPU, and TPU with Cloud Storage weights.
 - Corrected from the official docs: the Cloud Build YAML was shown as `-   name: 'gcr.io/cloud-builders/docker'` with `automapSubstitutions` and `script` at a shallower indent, which is not valid YAML.
 - The source also configures the CLI with `gcloud config set project {PROJECT_ID}` (braces as written in the source); that block is omitted here.
-- The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form. The official install page (https://docs.cloud.google.com/sdk/docs/install-sdk, retrieved 2026-11-24) publishes no fingerprint for this key, so the example doesn't verify one.
+- The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form. The official install page (https://docs.cloud.google.com/sdk/docs/install-sdk, retrieved 2026-11-24) publishes no fingerprint for this key, so the example doesn't verify one; the key is trusted as fetched over HTTPS, as in that guide.
 - Agent Platform was formerly Vertex AI (note the `vertex-ai-samples` repository and `vertexai` module names).
 - Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
 - Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud artifacts repositories create` and `gcloud builds submit`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
