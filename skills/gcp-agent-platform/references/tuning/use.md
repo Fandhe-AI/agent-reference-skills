@@ -137,19 +137,15 @@ if tuning_job.tuned_model.checkpoints:
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=us
 ( set +x; set +a; unset TOKEN API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
-  global) API_HOST="aiplatform.googleapis.com" ;;
   us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
   eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -171,7 +167,7 @@ $'{
 
 ### Create a tuning job: REST (Gemini 2.5 and earlier, regional endpoint)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the host and stops unless `LOCATION` is shaped like a single region; `global`, `us` and `eu` are rejected (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -179,9 +175,6 @@ LOCATION=us-central1
 ( set +x; set +a; unset TOKEN API_HOST
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
-  global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
   *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
@@ -220,7 +213,7 @@ $'{
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Adapted from the official docs: the `case` check sends the token only to `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24) or `LOCATION-aiplatform.googleapis.com` for a value shaped like a region (letters, `-`, letters, digits; not checked against that list), and stops otherwise. The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
+- Adapted from the official docs: the Gemini 3 and later example sends the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and the Gemini 2.5 and earlier example only to `LOCATION-aiplatform.googleapis.com` for a value shaped like a single region (letters, `-`, letters, digits; not checked against that list). Any other value, `global` included, stops the example. The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 
 ## Related

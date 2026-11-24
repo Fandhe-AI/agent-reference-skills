@@ -10,7 +10,7 @@ Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly
 
 ### Grant the required role
 
-Run the command once for the role `roles/aiplatform.user`.
+Run the command once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition and applies to the whole project, so run it as written only in a test project of your own. In a shared project, list the role's current bindings and their conditions first (`gcloud projects get-iam-policy PROJECT_ID --flatten=bindings --filter=bindings.role:roles/aiplatform.user --format=yaml`), and replace `--condition=None` with the condition the grant needs, such as an expiry (`--condition=expression=EXPRESSION,title=TITLE`) (Notes).
 
 Adapted (not in the official docs): added `--condition=None` (Notes).
 
@@ -168,7 +168,7 @@ print(response.text)
 - This page uses the `agentplatform` package and `from google import genai`; other pages of this category use the `vertexai` rag module (`from vertexai import rag`, `from vertexai.preview import rag`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
+- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings. With `--condition=None`, "a binding without a condition is added", which grants the role whatever conditions the user's existing bindings carry (for example an expiry). The check uses `--filter` (a gcloud 593.0.0 `projects get-iam-policy` list flag) with the global flags `--flatten` and `--format`, and the `--condition` keys `expression` and `title` (gcloud 593.0.0 `projects add-iam-policy-binding` help).
 
 ## Related
 

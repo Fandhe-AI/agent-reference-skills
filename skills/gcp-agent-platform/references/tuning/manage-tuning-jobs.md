@@ -157,6 +157,8 @@ curl -q --globoff --fail-with-body -X DELETE \
      "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID" )
 ```
 
+Not in the official docs: to delete the copy in `global`, send the same request to `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models/MODEL_ID`, the host this page uses for every `global` call; `MODEL_ID` is the last segment of the copy's `response.model`. Undeploy it from the global endpoint first (Notes).
+
 ## Notes
 
 - Adapted from the official docs: the evaluation sample reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)). Not in the official docs: the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum).
