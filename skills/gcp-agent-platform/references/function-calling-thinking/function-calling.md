@@ -109,7 +109,7 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid. URL quoting, `--fail-with-body`, `--globoff`, the token handling and the `case` check are as in the first REST example. `type` values are uppercase (Notes).
+Adapted (not in the official docs): removed a trailing comma (invalid JSON); declares `required` parameters. URL quoting, `--fail-with-body`, `--globoff`, the token handling and the `case` check are as in the first REST example. `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject
@@ -147,7 +147,8 @@ curl -q --globoff --fail-with-body -X POST \
             "type": "OBJECT",
             "properties": {
               "product_name": {"type": "STRING", "description": "Product name"}
-            }
+            },
+            "required": ["product_name"]
           }
         },
         {
@@ -157,7 +158,8 @@ curl -q --globoff --fail-with-body -X POST \
             "type": "OBJECT",
             "properties": {
               "location": {"type": "STRING", "description": "Location"}
-            }
+            },
+            "required": ["location"]
           }
         }
       ]
@@ -300,12 +302,12 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - Supported models: Gemini Robotics ER 2 (preview), Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Live, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.6 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3 Flash (preview), Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash with Gemini Live API native audio, Gemini 2.5 Flash.
 - Limitation: the maximum number of function declarations in a request is 128.
 - The model only proposes a function name and arguments. Your application executes the function; treat model-chosen arguments as untrusted input and validate them before calling databases, APIs or URLs. In google-genai 3.6.1 the plain Python function in `tools` enables automatic function calling, where the SDK runs the function locally and sends the result back (`google/genai/_extra_utils.py`, see `should_disable_afc`), unless `automatic_function_calling=AutomaticFunctionCallingConfig(disable=True)` in `GenerateContentConfig` turns it off. Validate inside the function, or disable it and call the function yourself after validation. Adapted from the official docs: the source asks about `Boston`, but `weather_map.get` matches `Boston, MA` exactly.
-- Corrected from the official docs: the original `get_store_location` declaration had `"properties": {...},` followed by `}` (trailing comma, invalid JSON).
+- Corrected from the official docs: the original `get_store_location` declaration had `"properties": {...},` followed by `}` (trailing comma, invalid JSON). The source's forced-call schemas lack `required`, so empty `args` satisfy them.
 - The first curl example uses `functionDeclarations` (camelCase), as do the `v1` examples here; the source's REST request body template uses `function_declarations`. Gemini 3 models ignore the second example's `temperature` and `topP` (get-started-with-gemini-4.md in overview-setup-sdk).
-- The source shows the `global` location in the host as `aiplatform.googleapis.com`; regional hosts use `LOCATION-aiplatform.googleapis.com`. The locations page lists `aiplatform.us.rep.googleapis.com` for `us` and `aiplatform.eu.rep.googleapis.com` for `eu` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24); its example uses `/v1/`; the retrieved docs don't show them with `v1beta1` (the second REST example).
+- The source shows the `global` location in the host as `aiplatform.googleapis.com`; regional hosts use `LOCATION-aiplatform.googleapis.com`. The locations page lists the `us` / `eu` `rep` hosts (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24); its example uses `/v1/`; the retrieved docs don't show them with `v1beta1` (the second REST example).
 - `id` / `functionResponse.id` matching is documented for the `v1beta1` API with Gemini 3 and later models.
 - The Gen AI SDK examples use the Agent Platform endpoint with ADC; the Gemini Developer API with API keys is covered by the `google-gemini-api` skill.
-- The source also shows PowerShell, Node.js, Java, Go and an OpenAI-library Python example (which uses model `google/gemini-2.0-flash-001`), plus a syntax template containing `...` elisions; these were left out.
+- The source also shows PowerShell, Node.js, Java, Go and an OpenAI-library Python example, plus a syntax template containing `...` elisions; these were left out.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first (`-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`). On gcloud 593.0.0, `log_http=false` still logged the token.
