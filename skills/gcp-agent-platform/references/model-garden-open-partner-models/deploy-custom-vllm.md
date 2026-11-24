@@ -62,7 +62,7 @@ RUN chmod +x /workspace/vllm/vertexai/entrypoint.sh
 ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 ```
 
-`REVIEWED_DIGEST`, `REVIEWED_BUILDER_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU), a `gcr.io/cloud-builders/docker` digest and a full vLLM commit (CPU) that you have reviewed, or the build stops.
+`REVIEWED_DIGEST`, `REVIEWED_BUILDER_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU), a builder digest and a full vLLM commit (CPU) that you have reviewed, or the build stops.
 
 Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid, the builder is pinned by digest, the `docker` arguments are double-quoted, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes); for CPU, first check that each `FROM` in that commit's `docker/Dockerfile.cpu` uses a reviewed digest. Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
 

@@ -12,7 +12,7 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`; the sample checks only its shape, not the list (not in the official docs).
 
-Adapted (not in the official docs): the request URL is double-quoted (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes). `type` values are uppercase (Notes).
+Adapted (not in the official docs): the request URL is double-quoted (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero). Added `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes). `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject
@@ -30,7 +30,7 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+curl -q --globoff --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
@@ -68,7 +68,7 @@ With `LOCATION=global`, the example uses the source's `global` URL form, `https:
 
 ### Send a function declaration (Google Gen AI SDK for Python)
 
-Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
+Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials (locally `gcloud auth application-default login`; gcp-auth.md in overview-setup-sdk). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
 ```python
 from google import genai
@@ -107,7 +107,7 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid. URL quoting, `--fail-with-body`, the token handling and the `case` check are as in the first REST example. `type` values are uppercase (Notes).
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid. URL quoting, `--fail-with-body`, `--globoff`, the token handling and the `case` check are as in the first REST example. `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject
@@ -125,7 +125,7 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+curl -q --globoff --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/${MODEL_ID}:generateContent" \
@@ -305,7 +305,7 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - The Gen AI SDK examples use the Agent Platform endpoint with ADC; the Gemini Developer API with API keys is covered by the `google-gemini-api` skill.
 - The source also shows PowerShell, Node.js, Java, Go and an OpenAI-library Python example (which uses model `google/gemini-2.0-flash-001`), plus a syntax template containing `...` elisions; these were left out.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`); `TOKEN` does not stay in the calling shell. Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token.
 - Corrected from the official docs: the source's `Schema` table gives `items` as "Optional: `Schema[]`" and `properties` as "Optional: `Schema`". In the Discovery document (`aiplatform.v1`), `Schema.items` is a single `Schema` ("If type is `ARRAY`, `items` specifies the schema of elements in the array.") and `Schema.properties` is an object whose values are `Schema` ("a map of property names to schema definitions for each property of the object"); the table uses `Schema` and `map<string, Schema>`.
 - Corrected from the official docs: the source lists `thought_signature` in the `functionCall` table ("An opaque token that encapsulates the model's internal reasoning state. If present, it must be included in the next turn of the conversation to maintain context for multi-step tool use."). In the Discovery document (`aiplatform.v1`), `FunctionCall` has `args`, `id`, `name`, `partialArgs` and `willContinue` only, and `thoughtSignature` is a field of `Part`; the thought signatures page shows `"thoughtSignature": "<SIGNATURE_A>"` next to `"functionCall"` in the same element of `parts` and says "If a required thought signature is not returned when using Gemini 3 models, the model will return a `400` error." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking/thought-signatures)

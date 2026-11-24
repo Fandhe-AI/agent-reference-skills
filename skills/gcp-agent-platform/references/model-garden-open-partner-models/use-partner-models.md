@@ -20,7 +20,7 @@ The source shows no method here; its Claude example below sends `POST` to `.../m
 
 US: endpoint `aiplatform.us.rep.googleapis.com`, location `us`. EU: endpoint `aiplatform.eu.rep.googleapis.com`, location `eu`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check allows only the two documented `LOCATION` and `ENDPOINT` pairs.
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero). Added `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check allows only the two documented `LOCATION` and `ENDPOINT` pairs.
 
 ```bash
 export PROJECT_ID="YOUR_PROJECT_ID"
@@ -42,7 +42,7 @@ case "${LOCATION}:${ENDPOINT}" in
   *) echo "unsupported LOCATION or ENDPOINT" >&2; exit 1 ;;
 esac
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth application-default print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+curl -q --globoff --fail-with-body -X POST \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
   "https://${ENDPOINT}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/anthropic/models/${MODEL_ID}:rawPredict" \
@@ -140,7 +140,7 @@ gcloud projects add-iam-policy-binding  PROJECT_ID \
 - Compliance: Agent Platform generative AI certifications continue to apply. Data is stored at rest within the selected region or multi-region, but the regionalization of processing may vary (see "Data residency for partner models"). Prompts and responses are not shared with third parties (except that Claude Fable 5 and Mythos 5 require sharing with Anthropic for abuse monitoring; abuse-monitoring.md in safety-responsible-ai).
 - Claude on Model Garden: this page covers the Google Cloud side (enablement, IAM, authentication, and the `rawPredict` endpoint example); Claude-specific API behavior is in the `anthropic-*` skills (Claude Code via `anthropic-claude-code-deploy`). The Description and Quickstart columns of the source table are not reproduced.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`); `TOKEN` does not stay in the calling shell. Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token. That measurement used `print-access-token`, not this `application-default` form.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise; a project grant covers all its resources.
 - Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts (or fails non-interactively) when the policy has conditional bindings.

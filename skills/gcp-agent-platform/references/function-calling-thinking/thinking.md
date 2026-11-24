@@ -14,7 +14,7 @@ Thinking is enabled by default in supported Gemini models. Because model behavio
 
 The source uses the placeholder `THINKING_LEVEL_VALUE`; replace it with one of the values in the comment (see the `thinking_level` values in Notes and the per-model table below).
 
-Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview), and set up Application Default Credentials, for example with `gcloud auth application-default login` in a local shell (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
+Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials (locally `gcloud auth application-default login`; gcp-auth.md in overview-setup-sdk). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 
 Adapted (not in the official docs): the comment lists only the levels that the per-model table gives for Gemini 3.5 Flash (`MINIMAL`, `LOW`, `MEDIUM`, `HIGH`); the source also lists `XHIGH`, which the table gives only for Gemini 4 Hydrogen (Notes).
 

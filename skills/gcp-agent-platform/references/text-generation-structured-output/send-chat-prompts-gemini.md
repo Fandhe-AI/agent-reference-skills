@@ -64,7 +64,7 @@ for chunk in chat_session.send_message_stream("Why is the sky blue?"):
 
 Replace the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders in the body before sending.
 
-Adapted (not in the official docs): the body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent; each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`). Added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
+Adapted (not in the official docs): the body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent; each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`). Added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` and `--globoff` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
 
 ```bash
 LOCATION="LOCATION"
@@ -79,7 +79,7 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --fail-with-body -X POST \
+curl -q --globoff --fail-with-body -X POST \
      --no-buffer \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
@@ -126,7 +126,7 @@ EOF
 - Adapted from the official docs: the source prints `chunk.text` directly. In google-genai 3.6.1 it is `None` for a chunk with no text parts (for example one with only a finish reason), so the loop skips those chunks. It still prints text before the final `finishReason`; if blocked content must not reach users, buffer and show it only on an allowed final reason (process-blocked-responses.md in safety-responsible-ai).
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream."); it changes only curl's output.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`); `TOKEN` does not stay in the calling shell. Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there, uses the locations page's hosts for exactly `us` and `eu` (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
 - Adapted from the official docs: the source writes the body with `cat > request.json` and sends it with `-d @request.json`. The here-document goes to `curl` directly here (`man curl` 8.7.1, `-d`: "the rest should be a file name to read the data from, or - if you want curl to read the data from stdin"), so no file is created and an existing `request.json` is neither sent nor changed.
