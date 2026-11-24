@@ -14,7 +14,7 @@ Open the Model Garden page in the Google Cloud console (https://console.cloud.go
 
 ### Restrict which models users can access (borrowed snippet)
 
-The YAML below replaces the whole policy when applied, so first read the current one with `gcloud org-policies describe vertexai.allowedModels --organization=ORGANIZATION_ID` and keep its existing rules, any `condition` on them, and `inheritFromParent` in the file you apply.
+The YAML below replaces the whole policy when applied, so first read the current one with `gcloud org-policies describe vertexai.allowedModels --organization=ORGANIZATION_ID` and keep its existing rules, any `condition` on them, and `inheritFromParent`, plus the `spec.etag` (and any top-level `etag`) you read, in the file you apply; if the update fails with `ABORTED`, re-read the policy and merge your change.
 
 A Model Garden organization policy can allow or deny specific models and actions at the organization, folder, or project level:
 
@@ -65,7 +65,7 @@ spec:
 - Gemini Enterprise Agent Platform was formerly named Vertex AI.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access
 - Corrected from the official docs: that page writes `values:` directly under `rules:`. In the Organization Policy v2 API, `spec.rules` is an array (`GoogleCloudOrgpolicyV2PolicySpec.rules`, `type: array`, Discovery revision 20261119, https://orgpolicy.googleapis.com/$discovery/rest?version=v2), and the official constraints guide writes `rules:` followed by `- values:` (https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints, retrieved 2026-11-24).
-- Applying a policy is a full overwrite: for `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields". `describe` is from gcloud 593.0.0 help.
+- Applying a policy is a full overwrite: for `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields", and returns `google.rpc.Code.ABORTED` "if the ETag supplied in the request doesn't match the persisted ETag of the policy". `describe` is from gcloud 593.0.0 help.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

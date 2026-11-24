@@ -20,12 +20,13 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the last `print` checks `prompt_feedback` and `candidates` first, because a blocked prompt has no candidates (Notes).
+Adapted (not in the official docs): the last `print` checks `prompt_feedback` and `candidates` first, because a blocked prompt has no candidates (Notes). Added `method`, because the sources disagree on its default (Notes).
 
 ```python
 from google import genai
 from google.genai.types import (
     GenerateContentConfig,
+    HarmBlockMethod,
     HarmBlockThreshold,
     HarmCategory,
     HttpOptions,
@@ -43,18 +44,22 @@ prompt = """
 safety_settings = [
     SafetySetting(
         category=HarmCategory.HARM_CATEGORY_DANGEROUS_CONTENT,
+        method=HarmBlockMethod.SEVERITY,
         threshold=HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
     ),
     SafetySetting(
         category=HarmCategory.HARM_CATEGORY_HARASSMENT,
+        method=HarmBlockMethod.SEVERITY,
         threshold=HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
     ),
     SafetySetting(
         category=HarmCategory.HARM_CATEGORY_HATE_SPEECH,
+        method=HarmBlockMethod.SEVERITY,
         threshold=HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
     ),
     SafetySetting(
         category=HarmCategory.HARM_CATEGORY_SEXUALLY_EXPLICIT,
+        method=HarmBlockMethod.SEVERITY,
         threshold=HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
     ),
 ]
@@ -84,7 +89,7 @@ elif response.candidates:
 
 ### REST
 
-Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; required even for single-turn use), `TEXT`, `SAFETY_CATEGORY` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; required even for single-turn use), `TEXT`, `SAFETY_CATEGORY`, `METHOD` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
 
 Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` for `us` or `eu`, `LOCATION-aiplatform.googleapis.com` for a region) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
@@ -92,7 +97,7 @@ Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.
 POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
-Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each); the trailing comma after `safetySettings`, which made the JSON invalid, was removed. `ROLE` values are lowercase, as `Content.role` defines them (Notes).
+Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySettings` are rewritten to the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings` (the official example passes a single object for each); the trailing comma after `safetySettings`, which made the JSON invalid, was removed. `ROLE` values are lowercase, as `Content.role` defines them (Notes). Added `method`, because the sources disagree on its default (Notes).
 
 ```json
 {
@@ -102,6 +107,7 @@ Adapted (not in the official docs): `contents`, `contents[].parts` and `safetySe
   }],
   "safetySettings": [{
     "category": "SAFETY_CATEGORY",
+    "method": "METHOD",
     "threshold": "THRESHOLD"
   }]
 }
@@ -210,7 +216,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 
 ### Harm block method and thresholds
 
-`PROBABILITY` uses only the probability score and `SEVERITY` uses both scores; the source does not state how `SEVERITY` combines them beyond the "or" wording in the thresholds table under Options / Props.
+`PROBABILITY` uses only the probability score and `SEVERITY` uses both scores; the source does not state how `SEVERITY` combines them beyond the "or" wording in the thresholds table under Options / Props. Set `method` explicitly, because the sources disagree on the default (Notes).
 
 ## Options / Props
 
@@ -248,7 +254,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 
 | Method | Description |
 |---|---|
-| `SEVERITY` | Uses both probability and severity scores (default). |
+| `SEVERITY` | Uses both probability and severity scores (default). See Notes. |
 | `PROBABILITY` | Uses the probability score only. |
 
 ### Gemini API harm block thresholds
@@ -289,6 +295,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 - Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Corrected from the official docs: the source lists `ROLE` as `USER` or `MODEL`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The source's "required" is kept as written.
 - Source inconsistency: the source says "The default method is `SEVERITY`", while `SafetySetting.method` in the Discovery document (`aiplatform.v1`, revision 20261114) says "If not specified, the default behavior is to use the probability score" and `threshold` mentions only "harm probability". Both are kept as written; which default applies is unconfirmed.
+- Adapted from the official docs: the examples set `method`. Discovery lists `SEVERITY` and `PROBABILITY`; google-genai 3.6.1 has `HarmBlockMethod` and rejects `method` outside Agent Platform ("This field is not supported in Gemini API"). The sources state no per-model limit.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`), uses the hosts that the locations page lists for exactly `us` and `eu` (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands. The request-line fence writes that host as `API_HOST`.

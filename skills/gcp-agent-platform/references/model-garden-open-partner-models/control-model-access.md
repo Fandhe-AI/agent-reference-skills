@@ -18,7 +18,7 @@ publishers/PUBLISHER/models/MODEL_NAME:ACTION
 
 For example, a rule on predictions against the Gemini 3.5 Flash model is `publishers/google/models/gemini-3.5-flash:predict`. The constraint for model actions is `vertexai.allowedModels`; set it in the Google Cloud console or with the gcloud CLI.
 
-The YAML examples below are alternatives: examples with the same `name` set the same policy, so applying one replaces the other; to allow both `web_search` and `structured_outputs`, list both values, plus any value the policy already allows, in one `allowedValues`. Because the whole policy is replaced, first read it with `gcloud org-policies describe CONSTRAINT --organization=ORGANIZATION_ID` and keep its existing rules, any `condition` on them, and `inheritFromParent` in the file you apply.
+The YAML examples below are alternatives: examples with the same `name` set the same policy, so applying one replaces the other; to allow both `web_search` and `structured_outputs`, list both values, plus any value the policy already allows, in one `allowedValues`. Because the whole policy is replaced, first read it with `gcloud org-policies describe CONSTRAINT --organization=ORGANIZATION_ID` and keep its existing rules, any `condition` on them, and `inheritFromParent`, plus the `spec.etag` (and any top-level `etag`) you read, in the file you apply; if the update fails with `ABORTED`, re-read the policy and merge your change.
 
 ### Deny a set of models and allow all other models
 
@@ -120,7 +120,7 @@ spec:
 - Adapted from the official docs: the source's two YAML examples list all four supported formats together, so applying them as written would also allow every feature of every Anthropic model. The examples here keep only the one-feature, one-model value; the other formats are in the scope table.
 - Corrected from the official docs: the source's four YAML examples write `values:` directly under `rules:`. In the Organization Policy v2 API, `spec.rules` is an array (`GoogleCloudOrgpolicyV2PolicySpec.rules`, `type: array`, Discovery revision 20261119, https://orgpolicy.googleapis.com/$discovery/rest?version=v2), and the official constraints guide writes `rules:` followed by `- values:` (https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints, retrieved 2026-11-24).
 - Policy changes affect all principals in the scope; test in a non-production folder or project first.
-- The YAML examples are alternatives: for `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields". The source's own examples list several values in one `allowedValues`.
+- The YAML examples are alternatives: for `policies.patch`, the Organization Policy v2 Discovery document (revision 20261119) says "the supplied policy will perform a full overwrite of all fields". The source's own examples list several values in one `allowedValues`. `PolicySpec.etag` "indicates the version of the current policySpec to use when executing a read-modify-write loop"; `policies.patch` returns `google.rpc.Code.ABORTED` "if the ETag supplied in the request doesn't match the persisted ETag of the policy".
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

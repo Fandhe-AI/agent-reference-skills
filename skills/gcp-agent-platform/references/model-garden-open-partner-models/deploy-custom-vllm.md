@@ -10,11 +10,12 @@ Serve models on Agent Platform with your own vLLM container image on CPUs, GPUs,
 
 ### Before you begin
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration.
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration, and `cloudbuild.googleapis.com`, which `gcloud builds submit` below calls (Notes).
 
 ```bash
 gcloud services enable aiplatform.googleapis.com \
     artifactregistry.googleapis.com \
+    cloudbuild.googleapis.com \
     --project=PROJECT_ID
 ```
 
@@ -144,6 +145,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - Adapted from the official docs: the source leaves the image references, the `--build-arg` value and the `--substitutions` value unquoted. With `automapSubstitutions`, the script reads substitutions as environment variables ("Scripts don't directly support substitutions, but they support environment variables.", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24), so bash expands the double-quoted forms.
 - Adapted from the official docs: the source submits the checkout's `cloudbuild.yaml`, whose image references are unquoted. The command here passes the page's YAML with `--config=cloudbuild-adapted.yaml`, so a missing file stops the command instead of falling back to the upstream config, and names the directory as `[SOURCE]` with `.` (gcloud 593.0.0 help). The directory's files were compared at commit `fb92aa6`: https://github.com/GoogleCloudPlatform/vertex-ai-samples/tree/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/cloud-build (retrieved 2026-11-24).
 - Adapted from the official docs: the source clones the default branch. The steps pin the sample checkout to the compared commit and stop otherwise. The source's `BASE_IMAGE` values are tags and its CPU build uses vLLM's default branch; here they are placeholders that stop the script until replaced. No commit or digest is named because none was reviewed, and a commit does not pin base images that `docker/Dockerfile.cpu` pulls.
+- Adapted from the official docs: the source enables only the Agent Platform and Artifact Registry APIs, but builds with `gcloud builds submit`, whose client uses `https://cloudbuild.googleapis.com/` (`BASE_URL`, gcloud 593.0.0).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
