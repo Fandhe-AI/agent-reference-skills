@@ -259,7 +259,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 
 ### Gemini API harm block thresholds
 
-| Threshold | Description |
+| Threshold | Description ("or the severity score" applies to `SEVERITY`; `PROBABILITY` uses the probability score only) |
 |---|---|
 | `BLOCK_LOW_AND_ABOVE` | Block when the probability score or the severity score is `LOW`, `MEDIUM` or `HIGH`. |
 | `BLOCK_MEDIUM_AND_ABOVE` | Block when the probability score or the severity score is `MEDIUM` or `HIGH`. |

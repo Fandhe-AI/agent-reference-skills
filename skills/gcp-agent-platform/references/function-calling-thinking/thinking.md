@@ -170,6 +170,7 @@ Thought signatures are encrypted representations of the model's internal reasoni
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/thinking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `thinking_level` example comment reads `# Options: MINIMAL, LOW, MEDIUM, HIGH, XHIGH` for `model="gemini-3.5-flash"`; the per-model table lists `MINIMAL`, `LOW`, `MEDIUM`, `HIGH` for Gemini 3.5 Flash and `XHIGH` only for Gemini 4 Hydrogen, so the comment drops `XHIGH`.
 - Adapted from the official docs: the source's thought summary loop reads `response.candidates[0].content.parts` directly; in google-genai 3.6.1 `GenerateContentResponse.candidates`, `Candidate.content` and `Content.parts` are all `Optional`, so the example checks them before the loop.
+- Source inconsistency: the code prints the answer first, and `response.text` excludes thought parts (google-genai 3.6.1 `types.py` skips parts whose `thought` is true), yet the sample after `print(response.text)` opens like a thought summary; the summaries come from the loop after it.
 
 ## Related
 
