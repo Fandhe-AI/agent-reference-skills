@@ -109,7 +109,7 @@ A response might return a thought signature without thought summary text for low
 
 ### Thought signatures
 
-Thought signatures are encrypted representations of the model's internal reasoning state that maintain context across multi-turn conversations, especially with function calling. Pass the signatures returned in earlier responses back in subsequent requests, regardless of the thinking level. The official Google Gen AI SDK (Python, Node.js, Go, Java) manages them automatically in standard chat sessions or when you append complete response objects to your message history. `MINIMAL` requires thought signatures in multi-turn conversations; if omitted, the model returns a `400: INVALID_ARGUMENT` error. For Gemini 4 function-calling rules, see get-started-with-gemini-4.md in overview-setup-sdk.
+Thought signatures are encrypted representations of the model's internal reasoning state that maintain context across multi-turn conversations, especially with function calling. Pass the signatures returned in earlier responses back in subsequent requests, regardless of the thinking level. The official Google Gen AI SDK (Python, Node.js, Go, Java) manages them automatically in standard chat sessions or when you append complete response objects to your message history. `MINIMAL` requires thought signatures in multi-turn conversations; if omitted, the model returns a `400: INVALID_ARGUMENT` error. The thought signatures page gives the `400` for any missing required signature on Gemini 3 models (function-calling.md Notes); send each returned signature back in its original `Part`. For Gemini 4 function-calling rules, see get-started-with-gemini-4.md in overview-setup-sdk.
 
 ## Options / Props
 
