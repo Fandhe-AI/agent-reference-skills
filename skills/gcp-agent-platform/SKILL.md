@@ -92,7 +92,7 @@ skills/gcp-agent-platform/
 
 ## 他スキルとの使い分け
 
-- `google-gemini-api` — Gemini Developer API（aistudio.google.com、Google AI Studio の API キー）と、それに対する Gen AI SDK。本スキルは Agent Platform のエンドポイントと ADC を使う側
+- `google-gemini-api` — Gemini Developer API（aistudio.google.com、Google AI Studio の API キー）と、それに対する Gen AI SDK。本スキルは Agent Platform のエンドポイント側（ADC と、Express mode を含む Agent Platform の API キー）
 - `anthropic-*` — Claude 固有の API 挙動。Model Garden の Claude 個別ページは本スキルに収録しない。GCP 側の有効化は `model-garden-open-partner-models/control-model-access.md`、認証とエンドポイント例は `model-garden-open-partner-models/use-partner-models.md`。Claude Code を Vertex 経由で使う設定は `anthropic-claude-code-deploy`。本スキルの ADK / Agent Runtime は Google のもので、Claude Code / Agent SDK / OpenAI Agents とは別物
 - `gcp-agent-search` — Agent Search（旧 Vertex AI Search）と Gemini Enterprise（旧 Agentspace）。Discovery Engine API
 - `gcp-gemini-enterprise-cx` — Gemini Enterprise for Customer Experience（CX Agent Studio）・Customer Experience Insights・CCAI Platform
