@@ -1145,7 +1145,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `spreadsheetUri` | string | Required. The Google Sheets document to write the feedback labels to. In this upload source the labels are read from this document, as the type description says ("to get the feedback label file from"); see Notes. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. |
+| `spreadsheetUri` | string | Required. The Google Sheets document to read the feedback labels from, as the type description says ("to get the feedback label file from"); corrected, see Notes. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. |
 
 ### `GoogleCloudContactcenterinsightsV1CalculateIssueModelStatsResponse` fields
 
@@ -1285,7 +1285,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `correlationInfo` | GoogleCloudContactcenterinsightsV1ConversationCorrelationInfo | Output only. Info for correlating across conversations. |
 | `createTime` | string (google-datetime) | Output only. The time at which the conversation was created. |
 | `dataSource` | GoogleCloudContactcenterinsightsV1ConversationDataSource | The source of the audio and transcription for the conversation. |
-| `dialogflowIntents` | `map<string, GoogleCloudContactcenterinsightsV1DialogflowIntent>` | Output only. All the matched Dialogflow intents in the call. The key corresponds to a Dialogflow intent, format: projects/{project}/agent/{agent}/intents/{intent} (the Dialogflow v2 path has no `{agent}` segment; see Notes) |
+| `dialogflowIntents` | `map<string, GoogleCloudContactcenterinsightsV1DialogflowIntent>` | Output only. All the matched Dialogflow intents in the call. The key corresponds to a Dialogflow intent; its format differs between sources and the returned form is not confirmed, see Notes. |
 | `duration` | string (google-duration) | Output only. The duration of the conversation. |
 | `expireTime` | string (google-datetime) | The time at which this conversation should expire. After this time, the conversation data and any associated analyses will be deleted. |
 | `labels` | `map<string, string>` | A map for the user to specify any custom fields. A maximum of 100 labels per conversation is allowed, with a maximum of 256 characters per entry. |
@@ -1734,7 +1734,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `confidence` | number (float) | The confidence of the match ranging from 0.0 (completely uncertain) to 1.0 (completely certain). |
-| `dialogflowIntentId` | string | The Dialogflow intent resource path. Format: projects/{project}/agent/{agent}/intents/{intent} (the Dialogflow v2 path has no `{agent}` segment; see Notes) |
+| `dialogflowIntentId` | string | The Dialogflow intent resource path. Its format differs between sources and the returned form is not confirmed; see Notes. |
 
 ### `GoogleCloudContactcenterinsightsV1DialogflowSource` fields
 
@@ -1823,7 +1823,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerValue` | string | Optional. The full body of the question. This text repeats `questionBody` in the Discovery document and the source proto; what this field holds is not confirmed; see Notes. |
+| `answerValue` | string | Optional. What this field holds is not confirmed: its Discovery description repeats `questionBody`; see Notes. |
 | `qaQuestionId` | string | Optional. The QA question ID. |
 | `qaScorecardId` | string | Optional. The QA scorecard ID. |
 | `questionBody` | string | Optional. The full body of the question. |
@@ -1929,7 +1929,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1 of `contactcenterinsights` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/contactcenterinsights.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261104) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/contactcenterinsights.v1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (the preferred version's heading has no suffix, the other versions' headings have the suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Source inconsistency: `BulkUploadFeedbackLabelsRequest.SheetsSource.spreadsheetUri` says "to write the feedback labels to", the wording of the download destination, while its type says "Google Sheets document details to get the feedback label file from". The type is not in the public protos.
+- Source inconsistency: `BulkUploadFeedbackLabelsRequest.SheetsSource.spreadsheetUri` says "The Google Sheets document to write the feedback labels to.", the wording of the download destination, while its type says "Google Sheets document details to get the feedback label file from". The type is not in the public protos.
 - Source inconsistency: `QaQuestionAnswerDimensionMetadata.answerValue` has the same description as `questionBody`, "The full body of the question." (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto). The message is described as "useful for showing the answer distribution", and what `answerValue` holds is not confirmed.
 - Deprecated `summarizationModel` values: the Discovery `enumDescriptions` of `BASELINE_MODEL` and `BASELINE_MODEL_V2_0` say "This model is deprecated and will be removed in the future. We recommend using `generator` instead." `generator` is the field beside `summarizationModel` in this message; the official summarization guide (https://docs.cloud.google.com/gemini-enterprise-cx/insights/summarization) shows a request that sets it.
 - Deprecated enum values: a value marked "(deprecated)" in a Values list is marked deprecated in the Discovery document (its `enumDeprecated` entry, or an `enumDescriptions` entry that begins with "Deprecated"); where that entry reads "Deprecated: Use `X` instead.", the mark names `X`. Use the named replacement, or a value that is not deprecated, in new requests.
