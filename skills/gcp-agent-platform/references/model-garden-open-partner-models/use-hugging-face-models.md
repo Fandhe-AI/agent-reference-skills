@@ -21,7 +21,7 @@ For GKE, select **GKE** as the **Deployment environment** and follow the deploym
 
 To tune a deployment beyond the one-click defaults, use the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference).
 
-Set `LOCATION` to a region, replace `PROJECT_ID` and `MODEL_ID` (`PUBLISHER_NAME/MODEL_NAME`), run it, then at the silent prompt type the Hugging Face token (gated models) or press Enter:
+Set `LOCATION` to a region, replace `PROJECT_ID` and `MODEL_ID` (`PUBLISHER_NAME/MODEL_NAME`), read the license or terms on its Hugging Face model card, run it only if you accept them (it sends `accept_eula: true`), then at the silent prompt type the Hugging Face token (gated models) or press Enter:
 
 Adapted (not in the official docs): `jq` builds the body (token in `model_config`, boolean `accept_eula`), sent on stdin only if `read` and `jq` succeed; `LOCATION` is checked first (Notes).
 

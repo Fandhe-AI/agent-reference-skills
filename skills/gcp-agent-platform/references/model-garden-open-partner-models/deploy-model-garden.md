@@ -58,7 +58,6 @@ The model is served from a dedicated endpoint by default. To serve it from the s
 - When both a managed API (MaaS) and a self-deployable offering exist for a model, the managed API's model card has **API Service** in its name; the self-deployable one doesn't.
 - Deploy models with custom weights (Preview): subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Supported models can be deployed with custom weights from a Cloud Storage bucket using the console, the Google Cloud CLI, the Agent Platform API, or the Agent Platform SDK for Python.
 - Deploying provisions billable GPU resources; try it in a disposable project; when done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
-- Partner models are deployed separately; see deploy-partner-models.md.
 - Install clause: `google-cloud-agentplatform` 2.10.0 ships `agentplatform` with this Model Garden client.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

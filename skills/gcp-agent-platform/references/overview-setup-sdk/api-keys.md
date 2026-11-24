@@ -28,7 +28,6 @@ GOOGLE_API_KEY="$KEY" YOUR_COMMAND )
 - Warnings from the source: others with your key can use your project's quota and access tuned models and files; add API key restrictions to limit the surface area; use Application Default Credentials when you need per-caller audit attribution; do not check API keys into source control; client-side applications (Android, Swift, web, Dart/Flutter) risk exposing API keys, and the Google AI client SDKs are not recommended in production apps that call the API directly from mobile and web apps.
 - On Windows the source says to create the `GOOGLE_API_KEY` variable in the Environment Variables settings; that also keeps the key for later processes, so the same caution applies.
 - Adapted from the official docs: the source's Linux/macOS steps add `export GOOGLE_API_KEY=YOUR_API_KEY` to `.bashrc` or `.zshrc` and reload it with `source`. This page does not give them as steps, because a key in a startup file can reach dotfile backups or sync and is inherited by every child process. Where to keep the key is left to you; the source gives no other procedure. In the example, `set +x` keeps the key out of traces, `unset KEY` and `set +a` keep it out of the environment, and only `YOUR_COMMAND` receives `GOOGLE_API_KEY`.
-- The source also shows the Console path to create a key.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/api-keys (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
