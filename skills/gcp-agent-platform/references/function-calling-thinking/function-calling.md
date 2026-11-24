@@ -107,7 +107,7 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. `--fail-with-body`, the token handling and the `case` check are as in the first REST example.
 
 ```bash
 PROJECT_ID=myproject

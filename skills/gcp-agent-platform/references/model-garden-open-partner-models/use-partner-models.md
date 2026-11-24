@@ -14,6 +14,8 @@ Set the region to `global`. The curl request URL format is:
 
 `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/PUBLISHER_NAME/models/MODEL_NAME`
 
+The source shows no method here; its Claude example below sends `POST` to `.../models/MODEL_ID:rawPredict`.
+
 ### Multi-region endpoint request
 
 US: endpoint `aiplatform.us.rep.googleapis.com`, location `us`. EU: endpoint `aiplatform.eu.rep.googleapis.com`, location `eu`.

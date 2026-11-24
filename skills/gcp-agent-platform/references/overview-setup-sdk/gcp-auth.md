@@ -18,27 +18,29 @@ gcloud auth application-default login
 
 ### Set up ADC with the helper script
 
-Adapted (not in the official docs): the source runs the downloaded script directly with `bash <(curl -sSL ...)`; the script is downloaded into a new temporary directory (with `-f` so an HTTP error fails instead of saving an error page) and shown.
+Adapted (not in the official docs): the source runs `bash <(curl -sSL ...)`; here the script is downloaded with `-f` into a new temporary directory and shown, and `ADC_SCRIPT` is set only if both succeed (Notes).
 
 ```bash
+unset ADC_SCRIPT
 ADC_DIR="$(mktemp -d)" &&
 curl -fsSL -o "$ADC_DIR/setup_adc.sh" https://storage.googleapis.com/cloud-samples-data/adc/setup_adc.sh &&
-cat "$ADC_DIR/setup_adc.sh"
+cat "$ADC_DIR/setup_adc.sh" &&
+ADC_SCRIPT="$ADC_DIR/setup_adc.sh"
 ```
 
 Review the script, and continue only if it is what you expect (not in the official docs).
 
-Adapted (not in the official docs): the reviewed file is run as a separate step; `:?` stops if `ADC_DIR` is unset.
+Adapted (not in the official docs): the reviewed file is run as a separate step; `:?` stops if `ADC_SCRIPT` is unset.
 
 ```bash
-bash "${ADC_DIR:?}/setup_adc.sh"
+bash "${ADC_SCRIPT:?}"
 ```
 
 ## Notes
 
 - If an authentication error is returned and you use an external identity provider (IdP), confirm that you have signed in to the gcloud CLI with your federated identity (https://docs.cloud.google.com/iam/docs/workforce-log-in-gcloud).
 - ADC can also be set up for a resource with an attached service account, containerized environments, on-premises or other clouds, and Google Cloud-based development environments: https://docs.cloud.google.com/docs/authentication/provide-credentials-adc.
-- Adapted from the official docs: the source command is `bash <(curl -sSL https://storage.googleapis.com/cloud-samples-data/adc/setup_adc.sh)`, which runs a downloaded script without inspection; the same URL is kept, and `-sSL` becomes `-fsSL -o` with a file in a new `mktemp -d` directory, so an existing `setup_adc.sh` is not overwritten. Running it is a separate step, so the script can be read first.
+- Adapted from the official docs: the source command is `bash <(curl -sSL https://storage.googleapis.com/cloud-samples-data/adc/setup_adc.sh)`, which runs a downloaded script without inspection. Here the same URL is saved with `-fsSL -o` in a new `mktemp -d` directory and shown, and `ADC_SCRIPT` is set only after both succeed, so a partial file from a failed transfer is never run; running is a separate step.
 - Next step in the source: make your first request in the API quickstart (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/express-mode-api-quickstart).
 - The general ADC and service account topics belong to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gcp-auth (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
