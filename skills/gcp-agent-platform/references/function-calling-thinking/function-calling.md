@@ -10,7 +10,7 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 ### Send a function declaration (REST, `v1`)
 
-In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`. Any other value stops before the access token is fetched (not in the official docs).
+In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`; the sample checks only its shape, not the list (not in the official docs).
 
 Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The access token is read into `TOKEN` first with gcloud logging off (nothing is sent if `gcloud` fails or prints nothing) and passed with `-H @<(printf ...)`, so it is not in curl's arguments; `-q` comes first so that curl does not read `.curlrc`, and the command runs in a subshell that starts with `set +x` and `set +a`, so shell tracing does not print the token, it is not exported to `curl`, and `TOKEN` does not stay in your shell. A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
 
