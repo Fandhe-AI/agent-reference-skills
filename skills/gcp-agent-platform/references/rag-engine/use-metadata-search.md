@@ -12,122 +12,7 @@ You need an existing corpus and files; the API returns numeric `RAG_CORPUS_ID` a
 
 ### Define metadata schemas (batch create)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes).
-
-```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-RAG_CORPUS_ID=RAG_CORPUS_ID
-( set +x; set +a; unset TOKEN API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${LOCATION}" in
-  global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragDataSchemas:batchCreate" \
--d '{
-  "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'",
-  "requests": [
-    {
-      "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'",
-      "rag_data_schema": {
-        "key": "year",
-        "schema_details": {"type": "INTEGER"}
-      }
-    },
-    {
-      "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'",
-      "rag_data_schema": {
-        "key": "month",
-        "schema_details": {"type": "STRING"}
-      }
-    }
-  ]
-}' )
-```
-
-### List metadata schemas
-
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes).
-
-```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-RAG_CORPUS_ID=RAG_CORPUS_ID
-( set +x; set +a; unset TOKEN API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${LOCATION}" in
-  global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X GET \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragDataSchemas" )
-```
-
-### Attach metadata to a file
-
-The attached metadata must conform to the corpus schema.
-
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes).
-
-```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-RAG_CORPUS_ID=RAG_CORPUS_ID
-RAG_FILE_ID=RAG_FILE_ID
-( set +x; set +a; unset TOKEN API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${LOCATION}" in
-  global) API_HOST="aiplatform.googleapis.com" ;;
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragFiles/${RAG_FILE_ID}/ragMetadata:batchCreate" \
--d '{
-  "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'/ragFiles/'"${RAG_FILE_ID}"'",
-  "requests": [
-    {
-      "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'/ragFiles/'"${RAG_FILE_ID}"'",
-      "rag_metadata": {
-        "user_specified_metadata": { "key": "year", "value": { "int_value": 2024 } }
-      }
-    },
-    {
-      "parent": "projects/'"${PROJECT_ID}"'/locations/'"${LOCATION}"'/ragCorpora/'"${RAG_CORPUS_ID}"'/ragFiles/'"${RAG_FILE_ID}"'",
-      "rag_metadata": {
-        "user_specified_metadata": { "key": "month", "value": { "str_value": "May" } }
-      }
-    }
-  ]
-}' )
-```
-
-### Filter contexts with metadata
-
-Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
-
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The query text is read from `query.txt` (save it there first; the source uses `except share amounts`), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes). The IDs are checked and the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -143,6 +28,132 @@ case "${LOCATION}" in
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
+case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
+BODY=$(jq -n --arg parent "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}" '{
+  "parent": $parent,
+  "requests": [
+    {
+      "parent": $parent,
+      "rag_data_schema": {
+        "key": "year",
+        "schema_details": {"type": "INTEGER"}
+      }
+    },
+    {
+      "parent": $parent,
+      "rag_data_schema": {
+        "key": "month",
+        "schema_details": {"type": "STRING"}
+      }
+    }
+  ]
+}') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragDataSchemas:batchCreate" )
+```
+
+### List metadata schemas
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+RAG_CORPUS_ID=RAG_CORPUS_ID
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
+case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X GET \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragDataSchemas" )
+```
+
+### Attach metadata to a file
+
+The attached metadata must conform to the corpus schema.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host; the IDs are checked and the body is built with `jq` (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+RAG_CORPUS_ID=RAG_CORPUS_ID
+RAG_FILE_ID=RAG_FILE_ID
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
+case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
+case "${RAG_FILE_ID}" in ""|*[^$DIGIT]*) echo "RAG_FILE_ID must be digits" >&2; exit 1 ;; esac
+BODY=$(jq -n --arg parent "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragFiles/${RAG_FILE_ID}" '{
+  "parent": $parent,
+  "requests": [
+    {
+      "parent": $parent,
+      "rag_metadata": {
+        "user_specified_metadata": { "key": "year", "value": { "int_value": 2024 } }
+      }
+    },
+    {
+      "parent": $parent,
+      "rag_metadata": {
+        "user_specified_metadata": { "key": "month", "value": { "str_value": "May" } }
+      }
+    }
+  ]
+}') || exit 1
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragFiles/${RAG_FILE_ID}/ragMetadata:batchCreate" )
+```
+
+### Filter contexts with metadata
+
+Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read from `query.txt` (save it there first; the source uses `except share amounts`), and the body is built with `jq --arg` and sent on standard input (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+LOCATION=LOCATION
+RAG_CORPUS_ID=RAG_CORPUS_ID
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  global) API_HOST="aiplatform.googleapis.com" ;;
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
+case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
 QUERY=$(cat query.txt) && [ -n "$QUERY" ] || exit 1
 BODY=$(jq -n --arg corpus "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}" --arg query "$QUERY" '{
     "vertex_rag_store": {
@@ -187,7 +198,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   - `LIST`: `list_value`
 - VPC Service Controls: metadata search is unavailable for projects that had VPC Service Controls enabled before metadata search was released to Preview; if you enable VPC Service Controls after the Preview release, it is available.
 - Omitted: the source's samples for batch-deleting schemas (`ragDataSchemas:batchDelete`), listing a file's metadata (`GET .../ragMetadata`), updating a metadata value (`PATCH .../ragMetadata/KEY`) and batch-deleting file metadata (`ragMetadata:batchDelete`). Delete operations are irreversible; try them in a disposable project first.
-- The `-d` bodies splice `PROJECT_ID`, `LOCATION`, `RAG_CORPUS_ID` and `RAG_FILE_ID` into JSON strings, as in the source; use plain IDs (no `"` or `\`).
+- Adapted from the official docs: the source splices `PROJECT_ID`, `LOCATION`, `RAG_CORPUS_ID` and `RAG_FILE_ID` into JSON strings in single-quoted `-d` bodies. The examples stop unless `PROJECT_ID` is lowercase letters, digits and `-` and the corpus and file IDs are digits (the source: "the API returns a numeric `RAG_CORPUS_ID` and `RAG_FILE_ID`"), build the bodies with `jq -n --arg` and send them on standard input.
 - In the retrieval sample, `top_k` is 10 and `vector_distance_threshold` is 0.5 under `rag_retrieval_config.filter`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-metadata-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.

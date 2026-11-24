@@ -10,7 +10,7 @@ How to list, create, get and delete sessions, and list and append session events
 
 ### Create an Agent Runtime instance
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` in place of the `client.runtimes.create()` and `created_runtime_name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
+Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
 Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks.
 
@@ -149,28 +149,6 @@ curl -q --globoff --fail-with-body -X GET \
      "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
 ```
 
-### Delete a session
-
-Adapted (not in the official docs): the returned operation is saved and its `name` printed (Notes).
-
-```python
-operation = client.sessions.delete(name=session.name)
-print(operation.name)
-```
-
-Not in the official docs: treat the session as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage).
-
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
-
-```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X DELETE \
-     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
-```
-
-A successful call returns a 2xx status code and an empty response.
-
 ### List events in a session
 
 ```python
@@ -210,16 +188,39 @@ client.sessions.events.append(
 
 The `config` field `raw_event` can carry arbitrary data in session events, for interoperability with other agent frameworks or for custom event data (the source shows `{"content": "hello", "custom_field": "custom_value"}`).
 
+### Delete a session
+
+Adapted (not in the official docs): the returned operation is saved and its `name` printed (Notes).
+
+```python
+operation = client.sessions.delete(name=session.name)
+print(operation.name)
+```
+
+Not in the official docs: treat the session as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage).
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X DELETE \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
+```
+
+A successful call returns a 2xx status code and an empty response.
+
 ### Clean up
 
 This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it stops without deleting anything: delete only the sessions you created (Delete a session; the TTL example creates one too, which List sessions shows) and keep the instance.
 
-Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name` and prints the delete operation's `name` (Notes).
+Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, and only while `remote_agent` is still that instance, and prints the delete operation's `name` (Notes).
 
 ```python
-if not globals().get("created_runtime_name"):
-    raise RuntimeError("No Agent Runtime instance was created on this page; nothing deleted")
-operation = client.runtimes.delete(name=created_runtime_name, force=True)
+name = globals().get("created_runtime_name")
+if not name or name != remote_agent.api_resource.name:
+    raise RuntimeError("remote_agent was not created on this page; nothing deleted")
+operation = client.runtimes.delete(name=name, force=True)
 print(operation.name)
 ```
 
@@ -248,8 +249,9 @@ Not in the official docs: treat the instance as deleted only when that operation
 - In the Python samples, `USER_ID` and `SESSION_ID` are written as variable names, as in the source; assign your own values to them first (for example `USER_ID = "user-123"`), or write the values as strings.
 - Adapted from the official docs: the source's list filter `"user_id=USER_ID"` sends `USER_ID` as text; the example builds `user_id="..."` from the variable, as in the Discovery example `user_id="123"` (`sessions.list` `filter`), and rejects an ID containing `"` or `\`, because the docs do not say how to escape them.
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
-- Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name` with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
+- Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, and only while it equals `remote_agent.api_resource.name`, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
 - Adapted from the official docs: the source discards the result of `client.sessions.delete`, which returns `DeleteRuntimeSessionOperation` (`name`, `metadata`, `done`, `error`) without waiting (google-cloud-agentplatform 2.10.0, `sessions.py`). The source says the REST delete returns an empty response; in Discovery `aiplatform.v1`, `sessions.delete` returns a long-running `Operation`.
+- The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists.
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.

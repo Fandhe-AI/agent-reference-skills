@@ -187,7 +187,7 @@ curl -q --globoff --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %
 
 ### Create a corpus with CMEK (Python)
 
-Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals.
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `vertexai.init` gets `location=LOCATION` (Notes).
 
 ```python
 import vertexai
@@ -200,7 +200,7 @@ LOCATION = "YOUR_RAG_ENGINE_LOCATION"
 DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
 KMS_KEY_NAME = "YOUR_KMS_KEY_NAME"
 
-vertexai.init(project=PROJECT_ID)
+vertexai.init(project=PROJECT_ID, location=LOCATION)
 
 rag_corpus = rag.create_corpus(display_name=DISPLAY_NAME, encryption_spec=EncryptionSpec(kms_key_name=KMS_KEY_NAME))
 ```
@@ -280,7 +280,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Corrected from the official docs: the CMEK REST sample assigns `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`) and sets `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME` while the body reads `${CORPUS_DISPLAY_NAME}`; the assignments were written as `PROJECT_ID=YOUR_PROJECT_ID` and the variable named `CORPUS_DISPLAY_NAME` (read from `corpus-display-name.txt`).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the `aiplatform` URLs unquoted; the examples double-quote them.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
-- The CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`, as in the source. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`); pass `location=LOCATION` so the corpus is created in the key's region.
+- Corrected from the official docs: the CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`), not the key's region; the example passes `location=LOCATION`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: the `case` check sends the token only to `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24) or `LOCATION-aiplatform.googleapis.com` for a value shaped like a region (letters, `-`, letters, digits; not checked against that list), and stops otherwise. The RAG Engine regions table lists no `global`, `us` or `eu`.
 - Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal. `TREE_DEPTH` / `LEAF_COUNT` pass a digits-only `case` check and go in with `tonumber`, and `REBUILD_ANN_INDEX` must be `true` or `false` (Discovery `aiplatform.v1`: `treeDepth` and `leafCount` are integers, `rebuildAnnIndex` a boolean).
