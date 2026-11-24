@@ -20,7 +20,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Python: JSON response schema
 
-Caution (not in the official docs): the three Python examples print `response.text` unchecked; first require `candidates[0].content` and `finish_reason` `STOP`, then parse JSON and match `text/x.enum` output to allowed values.
+Caution (not in the official docs): the Python examples print `response.text` unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`; parse JSON, but match `text/x.enum` text to allowed values.
 
 Adapted (not in the official docs): the example output has no trailing commas, so it is valid JSON (Notes).
 
@@ -305,7 +305,7 @@ curl -q --fail-with-body -X POST \
 - Ordering: the model produces output in the same order as the keys in the schema, but does not strictly follow the `properties` order unless `propertyOrdering` is used; listed properties are generated first, then the rest. With the Python SDK the default ordering follows the schema definition; otherwise properties are generated alphabetically with required ones first. Descriptions, schemas or examples in the prompt must use the same property ordering as the `responseSchema`.
 - Put the schema in the `responseSchema` field only; do not duplicate it in the prompt (this can lower quality). Fields are optional by default; set them required to force a value. Iterate on schema `description` values first.
 - The source's Node.js nullable example uses `WindSpeed` while its sample output shows `"Wind Speed"`.
-- The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API, as written in the source.
+- The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API (source).
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The example sends `user`.
 - `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence."
