@@ -126,7 +126,6 @@ EOF
 - The source states the Google Gen AI SDK can be used if you are using Gemini 2.5 Flash. The source examples use differing model IDs (`gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-2.5-flash`, `gemini-3-flash-preview`); they are copied as written.
 - The source shows the REST request with `generation_config` (snake_case) in the body.
 - The Python example uses Application Default Credentials and the Google Gen AI SDK (`google-genai`) against Agent Platform (`GOOGLE_GENAI_USE_ENTERPRISE=True`); Gemini Developer API keys of Google AI Studio belong to the `google-gemini-api` skill.
-- The source also shows Console steps, Go, Node.js, Java, C# and PowerShell.
 - Adapted from the official docs: the source prints `chunk.text` directly. In google-genai 3.6.1 it is `None` for a chunk with no text parts (for example one with only a finish reason), so the loop skips those chunks.
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream."); it changes only curl's output.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/send-chat-prompts-gemini (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

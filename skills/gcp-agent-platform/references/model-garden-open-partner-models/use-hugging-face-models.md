@@ -21,18 +21,27 @@ For GKE, select **GKE** as the **Deployment environment** and follow the deploym
 
 To tune a deployment beyond the one-click defaults, use the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference).
 
-Replace `LOCATION`, `PROJECT_ID` and `MODEL_ID` (`PUBLISHER_NAME/MODEL_NAME`), run it, then at the silent prompt type the Hugging Face token (gated models) or press Enter:
+Set `LOCATION` to a region, replace `PROJECT_ID` and `MODEL_ID` (`PUBLISHER_NAME/MODEL_NAME`), run it, then at the silent prompt type the Hugging Face token (gated models) or press Enter:
 
-Adapted (not in the official docs): `jq` builds the body (token in `model_config`, boolean `accept_eula`), sent on stdin only if `read` and `jq` succeed (Notes).
+Adapted (not in the official docs): `jq` builds the body (token in `model_config`, boolean `accept_eula`), sent on stdin only if `read` and `jq` succeed; `LOCATION` is checked first (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN HF_TOKEN BODY; read -rs HF_TOKEN && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+LOCATION=us-central1
+
+( set +x; set +a; unset TOKEN HF_TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${LOCATION}" in
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+read -rs HF_TOKEN && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 BODY=$(HF_TOKEN=$HF_TOKEN jq -n --arg m 'MODEL_ID' '{hugging_face_model_id: $m, model_config: ({accept_eula: true} + if env.HF_TOKEN != "" then {hugging_face_access_token: env.HF_TOKEN} else {} end)}') && [ -n "$BODY" ] &&
-printf '%s' "$BODY" | curl -q --fail-with-body -X POST \
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @- \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:deploy" )
+     "https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}:deploy" )
 ```
 
 When done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
@@ -64,7 +73,7 @@ When done, undeploy the model, then delete the endpoint (https://docs.cloud.goog
 - Supported by Agent Platform means the model is tested and deployable, not that it is free of vulnerabilities or malicious code. Google runs the Hugging Face Malware Scanner daily on each repository and removes flagged models from the gallery. "We recommend that you conduct your own security verifications before deploying any model in your production environment."
 - A model may be missing because it isn't a top trending model, isn't compatible with a supported serving container (for example the vLLM container for `text-generation` and `image-text-to-text`), or has an unsupported pipeline task. Options: deploy it yourself with the Colab notebooks, submit a feature request through your support engineer, or check back later.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/use-models
-- Corrected from the official docs: body sent on stdin by builtin `printf` only if `read` and `jq` succeed; HF token read hidden, given to `jq` via its environment (not history, file or argv); `--fail-with-body`; access token as a header file (call-open-model-apis.md Notes).
+- Corrected from the official docs: body sent on stdin by builtin `printf` only if `read` and `jq` succeed; HF token read hidden, given to `jq` via its environment (not history, file or argv); `--fail-with-body`; access token as a header file (call-open-model-apis.md Notes); `LOCATION` check and `--globoff` as in function-calling.md in function-calling-thinking (Notes).
 - Corrected from the official docs: the source body has `hugging_face_access_token` at the top level and `"accept_eula": "true"`; in Discovery (`aiplatform.v1`) the token is `DeployRequestModelConfig.huggingFaceAccessToken` and `acceptEula` a boolean, as google-cloud-aiplatform 2.10.0 sets them (`_model_garden.py` 632-636).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-hugging-face-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
