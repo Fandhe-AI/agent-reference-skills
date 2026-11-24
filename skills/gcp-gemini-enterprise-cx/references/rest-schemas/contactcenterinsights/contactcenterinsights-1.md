@@ -1891,11 +1891,11 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `bigQueryDestination` | GoogleCloudContactcenterinsightsV1ExportInsightsDataRequestBigQueryDestination | Specified if sink is a BigQuery table. |
-| `exportSchemaVersion` | string enum | Optional. Version of the export schema. Values: `EXPORT_SCHEMA_VERSION_UNSPECIFIED`, `EXPORT_V1`, `EXPORT_V2`, `EXPORT_V3`, `EXPORT_V4`, `EXPORT_V5`, `EXPORT_V6`, `EXPORT_V7`, `EXPORT_V8`, `EXPORT_V9`, `EXPORT_V10`, `EXPORT_V11`, `EXPORT_V12`, `EXPORT_V13`, `EXPORT_V14`, `EXPORT_V15`, `EXPORT_V16`, `EXPORT_V17`, `EXPORT_V18`, `EXPORT_V19`, `EXPORT_VERSION_LATEST_AVAILABLE`. |
+| `exportSchemaVersion` | string enum | Optional. Version of the export schema. To export the v19 schema, set `EXPORT_V19`. Values: `EXPORT_SCHEMA_VERSION_UNSPECIFIED`, `EXPORT_V1`, `EXPORT_V2`, `EXPORT_V3`, `EXPORT_V4`, `EXPORT_V5`, `EXPORT_V6`, `EXPORT_V7`, `EXPORT_V8`, `EXPORT_V9`, `EXPORT_V10`, `EXPORT_V11`, `EXPORT_V12`, `EXPORT_V13`, `EXPORT_V14`, `EXPORT_V15`, `EXPORT_V16`, `EXPORT_V17`, `EXPORT_V18`, `EXPORT_V19`, `EXPORT_VERSION_LATEST_AVAILABLE`. `EXPORT_SCHEMA_VERSION_UNSPECIFIED` defaults to `EXPORT_V3`. |
 | `filter` | string | A filter to reduce results to a specific subset. Useful for exporting conversations with specific properties. |
 | `kmsKey` | string | A fully qualified KMS key name for BigQuery tables protected by CMEK. Format: projects/{project}/locations/{location}/keyRings/{keyring}/cryptoKeys/{key}/cryptoKeyVersions/{version} |
 | `parent` | string | Required. The parent resource to export data from. |
-| `writeDisposition` | string enum | Options for what to do if the destination table already exists. Values: `WRITE_DISPOSITION_UNSPECIFIED`, `WRITE_TRUNCATE`, `WRITE_APPEND`. |
+| `writeDisposition` | string enum | Options for what to do if the destination table already exists. `WRITE_TRUNCATE`: "If the table already exists, BigQuery will overwrite the table data and use the schema from the load." `WRITE_APPEND`: "If the table already exists, BigQuery will append data to the table." Set `WRITE_APPEND` to keep existing rows. Values: `WRITE_DISPOSITION_UNSPECIFIED`, `WRITE_TRUNCATE`, `WRITE_APPEND`. `WRITE_DISPOSITION_UNSPECIFIED` defaults to `WRITE_TRUNCATE`. |
 
 ### `GoogleCloudContactcenterinsightsV1ExportInsightsDataRequestBigQueryDestination` fields
 

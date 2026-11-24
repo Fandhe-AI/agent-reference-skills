@@ -1036,7 +1036,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `audioBucketUri` | string | Optional. The Cloud Storage path to the conversation audio file. Note that: \[1\] Audio files will be transcribed if not already. \[2\] Audio files and transcript files must be in separate buckets / folders. \[3\] A source file and its corresponding audio file must share the same name to be properly ingested, E.g. `gs://bucket/transcript/conversation1.json` and `gs://bucket/audio/conversation1.mp3`. |
-| `bucketObjectType` | string enum | Optional. Specifies the type of the objects in `bucket_uri`. Avoid passing this. This is inferred from the `transcript_bucket_uri`, `audio_bucket_uri`. Values: `BUCKET_OBJECT_TYPE_UNSPECIFIED`, `TRANSCRIPT`, `AUDIO`. |
+| `bucketObjectType` | string enum | Optional. Specifies the type of the objects in `bucket_uri`. Avoid passing this. This is inferred from the `transcript_bucket_uri`, `audio_bucket_uri`. Values: `BUCKET_OBJECT_TYPE_UNSPECIFIED`, `TRANSCRIPT`, `AUDIO`. `BUCKET_OBJECT_TYPE_UNSPECIFIED` defaults to `TRANSCRIPT`. |
 | `bucketUri` | string | Optional. The Cloud Storage bucket containing source objects. Avoid passing this. Pass this through one of `transcript_bucket_uri` or `audio_bucket_uri`. |
 | `customMetadataKeys` | `array<string>` | Optional. Custom keys to extract as conversation labels from metadata files in `metadata_bucket_uri`. Keys not included in this field will be ignored. Note that there is a limit of 100 labels per conversation. |
 | `metadataBucketUri` | string | Optional. The Cloud Storage path to the conversation metadata. Note that: \[1\] Metadata files are expected to be in JSON format. \[2\] Metadata and source files (transcripts or audio) must be in separate buckets / folders. \[3\] A source file and its corresponding metadata file must share the same name to be properly ingested, E.g. `gs://bucket/audio/conversation1.mp3` and `gs://bucket/metadata/conversation1.json`. |
@@ -1482,7 +1482,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `name` | string | Identifier. The scorecard name. Format: projects/{project}/locations/{location}/qaScorecards/{qa_scorecard} |
 | `satisfiesPzi` | boolean | Output only. Whether this resource is zone isolated. |
 | `satisfiesPzs` | boolean | Output only. Whether this resource is zone separated. |
-| `source` | string enum | Output only. The source of the scorecard. Values: `QA_SCORECARD_SOURCE_UNSPECIFIED`, `QA_SCORECARD_SOURCE_CUSTOMER_DEFINED`, `QA_SCORECARD_SOURCE_DISCOVERY_ENGINE`, `QA_SCORECARD_SOURCE_INTENT_TAXONOMY`. |
+| `source` | string enum | Output only. The source of the scorecard. Values: `QA_SCORECARD_SOURCE_UNSPECIFIED`, `QA_SCORECARD_SOURCE_CUSTOMER_DEFINED`, `QA_SCORECARD_SOURCE_DISCOVERY_ENGINE`, `QA_SCORECARD_SOURCE_INTENT_TAXONOMY`. `QA_SCORECARD_SOURCE_UNSPECIFIED` defaults to `QA_SCORECARD_SOURCE_CUSTOMER_DEFINED`. |
 | `updateTime` | string (google-datetime) | Output only. The most recent time at which the scorecard was updated. |
 
 ### `GoogleCloudContactcenterinsightsV1QaScorecardResult` fields
@@ -1558,7 +1558,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `dimensions` | `array<GoogleCloudContactcenterinsightsV1Dimension>` | The dimensions that determine the grouping key for the query. Defaults to no dimension if this field is unspecified. If a dimension is specified, its key must also be specified. Each dimension's key must be unique. If a time granularity is also specified, metric values in the dimension will be bucketed by this granularity. Up to one dimension is supported for now. |
 | `filter` | string | Required. Filter to select a subset of conversations to compute the metrics. Must specify a window of the conversation create time to compute the metrics. The returned metrics will be from the range \[DATE(starting create time), DATE(ending create time)). |
 | `measureMask` | string (google-fieldmask) | Measures to return. Defaults to all measures if this field is unspecified. A valid mask should traverse from the `measure` field from the response. For example, a path from a measure mask to get the conversation count is "conversation_measure.count". |
-| `timeGranularity` | string enum | The time granularity of each data point in the time series. Defaults to NONE if this field is unspecified. Values: `TIME_GRANULARITY_UNSPECIFIED`, `NONE`, `DAILY`, `HOURLY`, `PER_MINUTE`, `PER_5_MINUTES`, `MONTHLY`. |
+| `timeGranularity` | string enum | The time granularity of each data point in the time series. Defaults to NONE if this field is unspecified. Values: `TIME_GRANULARITY_UNSPECIFIED`, `NONE`, `DAILY`, `HOURLY`, `PER_MINUTE`, `PER_5_MINUTES`, `MONTHLY`. `TIME_GRANULARITY_UNSPECIFIED` defaults to `NONE`. |
 
 ### `GoogleCloudContactcenterinsightsV1QueryMetricsResponse` fields
 
