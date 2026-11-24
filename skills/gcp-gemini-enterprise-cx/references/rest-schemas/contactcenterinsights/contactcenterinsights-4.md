@@ -786,7 +786,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `createTime` | string (google-datetime) | Output only. The timestamp that the revision was created. |
 | `name` | string | Identifier. The name of the scorecard result. Format: projects/{project}/locations/{location}/qaScorecardResults/{qa_scorecard_result} |
 | `normalizedScore` | number (double) | The normalized score, which is the score divided by the potential score. Any manual edits are included if they exist. |
-| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `na_value` are excluded from this calculation. |
+| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `naValue` (`na_value` in the description) are excluded from this calculation. |
 | `qaAnswers` | `array<GoogleCloudContactcenterinsightsV1alpha1QaAnswer>` | Set of QaAnswers represented in the result. |
 | `qaScorecardRevision` | string | The QaScorecardRevision scored by this result. |
 | `qaTagResults` | `array<GoogleCloudContactcenterinsightsV1alpha1QaScorecardResultQaTagResult>` | Collection of tags and their scores. |
@@ -807,7 +807,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `normalizedScore` | number (double) | The normalized score, which is the score divided by the potential score. |
-| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `na_value` are excluded from this calculation. |
+| `potentialScore` | number (double) | The maximum potential overall score of the scorecard. Any questions answered using `naValue` (`na_value` in the description) are excluded from this calculation. |
 | `qaTagResults` | `array<GoogleCloudContactcenterinsightsV1alpha1QaScorecardResultQaTagResult>` | Collection of tags and their scores. |
 | `score` | number (double) | The overall numerical score of the result. |
 | `sourceType` | string enum | What created the score. Values: `SOURCE_TYPE_UNSPECIFIED`, `SYSTEM_GENERATED_ONLY`, `INCLUDES_MANUAL_EDITS`. |
@@ -1236,7 +1236,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `partialErrors` | `array<GoogleRpcStatus>` | Output only. Partial errors during bulk analyze operation that might cause the operation output to be incomplete. |
 | `relabel` | boolean | Output only. Deprecated: Use `request.annotator_selector.run_auto_labeling_annotator` instead. If true, the labeling rules will be re-evaluated for the conversations. REST JSON path of the replacement: `request.annotatorSelector.runAutoLabelingAnnotator` (`request.annotator_selector.run_auto_labeling_annotator` in the description). |
 | `request` | GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsRequest | The original request for bulk analyze. |
-| `totalRequestedAnalysesCount` | integer (int32) | Total number of analyses requested. Computed by the number of conversations returned by `filter` multiplied by `analysis_percentage` in the request. |
+| `totalRequestedAnalysesCount` | integer (int32) | Total number of analyses requested. Computed by the number of conversations returned by `filter` multiplied by `analysisPercentage` (`analysis_percentage` in the description) in the request. |
 
 ### `GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsRequest` fields
 
@@ -1310,7 +1310,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `conversationFilter` | string | Optional. Filter parent conversations to download feedback labels for. When specified, the feedback labels will be downloaded for the conversations that match the filter. If `template_qa_scorecard_id` is set, all the conversations that match the filter will be paired with the questions under the scorecard for labeling. |
+| `conversationFilter` | string | Optional. Filter parent conversations to download feedback labels for. When specified, the feedback labels will be downloaded for the conversations that match the filter. If `templateQaScorecardId` (`template_qa_scorecard_id` in the description) is set, all the conversations that match the filter will be paired with the questions under the scorecard for labeling. |
 | `feedbackLabelType` | string enum | Optional. The type of feedback labels that will be downloaded. Values: `FEEDBACK_LABEL_TYPE_UNSPECIFIED`, `QUALITY_AI`, `TOPIC_MODELING`, `AGENT_ASSIST_SUMMARY`. |
 | `filter` | string | Optional. A filter to reduce results to a specific subset. Supports disjunctions (OR) and conjunctions (AND). Supported fields: \* `issue_model_id` \* `qa_question_id` \* `qa_scorecard_id` \* `min_create_time` \* `max_create_time` \* `min_update_time` \* `max_update_time` \* `feedback_label_type`: QUALITY_AI, TOPIC_MODELING |
 | `gcsDestination` | GoogleCloudContactcenterinsightsV1mainBulkDownloadFeedbackLabelsRequestGcsDestination | A cloud storage bucket destination. |
@@ -1334,7 +1334,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `sheetTitle` | string | Optional. The title of the new sheet to write the feedback labels to. |
-| `spreadsheetUri` | string | Required. The Google Sheets document to write the feedback labels to. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. The spreadsheet ID written to will be returned as `file_names` in the BulkDownloadFeedbackLabelsMetadata. |
+| `spreadsheetUri` | string | Required. The Google Sheets document to write the feedback labels to. Retrieved from Google Sheets URI. E.g. `https://docs.google.com/spreadsheets/d/1234567890` The spreadsheet must be shared with the Insights P4SA. The spreadsheet ID written to will be returned as `downloadStats.fileNames` (`file_names` in the description) in the BulkDownloadFeedbackLabelsMetadata. |
 
 ### `GoogleCloudContactcenterinsightsV1mainCallAnnotation` fields
 
@@ -1903,7 +1903,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `displayName` | string | The representative name for the entity. |
-| `metadata` | `map<string, string>` | Metadata associated with the entity. For most entity types, the metadata is a Wikipedia URL (`wikipedia_url`) and Knowledge Graph MID (`mid`), if they are available. For the metadata associated with other entity types, see the Type table below. |
+| `metadata` | `map<string, string>` | Metadata associated with the entity. For most entity types, the metadata is a Wikipedia URL (`wikipedia_url`) and Knowledge Graph MID (`mid`), if they are available. For the metadata associated with other entity types, see the per-type keys in Notes (this Discovery document does not include the table). |
 | `salience` | number (float) | The salience score associated with the entity in the \[0, 1.0\] range. The salience score for an entity provides information about the importance or centrality of that entity to the entire document text. Scores closer to 0 are less salient, while scores closer to 1.0 are highly salient. |
 | `sentiment` | GoogleCloudContactcenterinsightsV1mainSentimentData | The aggregate sentiment expressed for this entity in the conversation. |
 | `type` | string enum | The entity type. Values: `TYPE_UNSPECIFIED`, `PERSON`, `LOCATION`, `ORGANIZATION`, `EVENT`, `WORK_OF_ART`, `CONSUMER_GOOD`, `OTHER`, `PHONE_NUMBER`, `ADDRESS`, `DATE`, `NUMBER`, `PRICE`. |
@@ -1940,6 +1940,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Source inconsistency: the `updateMask` description of `UpdateQaQuestionTagRequest` lists `qa_question_tag_name`, but `QaQuestionTag` has `name` and `displayName` and no such field. The type is not in the public protos (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto, https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto), so which field it stands for is not confirmed.
 - Corrected from the Discovery document: `SpeechConfig.speechRecognizer` gives the format `projects/{project_id}/locations/{location}/recognizer/{recognizer}` (singular `recognizer`). The Speech-to-Text v2 proto (https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/speech/v2/cloud_speech.proto) gives `Recognizer.name` as `projects/{project}/locations/{location}/recognizers/{recognizer}`, and the resource pattern in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto is the same.
 - Source inconsistency: `Conversation.dialogflowIntents` and `DialogflowInteractionData.dialogflowIntentId` give the format `projects/{project}/agent/{agent}/intents/{intent}` (also in https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto), while the Dialogflow v2 Discovery document (revision 20261106, https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json) has the method path `v2/projects/{projectsId}/agent/intents/{intentsId}`. The form this API actually returns is not confirmed.
+- `Entity.metadata` keys by `type`, from the `Entity.Type` comments of the [public v1 proto](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/resources.proto) (the Discovery document leaves them out; `V1alpha1` and `V1main` have the same enum values but no public proto): `PHONE_NUMBER`: `number`, `national_prefix`, `area_code`, `extension`; `ADDRESS`: `street_number`, `locality`, `street_name`, `postal_code`, `country`, `broad_region`, `narrow_region`, `sublocality`; `DATE`: `year`, `month`, `day`; `NUMBER`: the metadata is the number itself; `PRICE`: `value`, `currency`. The proto marks several of these as present only if detected. They are map keys, so they keep their snake_case form.
 - Corrected from the Discovery document: the ID descriptions marked "digits restored" read "Valid characters are `a-z-`", which contradicts their own regular expression `^[a-z0-9-]{4,64}$`. The [v1 proto at commit `2ebce05`](https://github.com/googleapis/googleapis/blob/2ebce051518da5fb33003def9d21c3986b989fb4/google/cloud/contactcenterinsights/v1/contact_center_insights.proto) has `[a-z][0-9]-` (lowercase letters, digits and `-`) for `conversation_id`, `qa_question_id`, `qa_scorecard_id` and `qa_scorecard_revision_id`; `qaQuestionTagId` and the `V1alpha1` and `V1main` copies of `UploadConversationRequest` are not in that proto, so for them the correction follows the regular expression of the same description.
 - Deprecated: `GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsMetadata.relabel` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `request.annotator_selector.run_auto_labeling_annotator` instead." REST JSON path of the replacement: `request.annotatorSelector.runAutoLabelingAnnotator` (`request.annotator_selector.run_auto_labeling_annotator` in the description).
 - Deprecated: `GoogleCloudContactcenterinsightsV1mainBulkAnalyzeConversationsRequest.relabel` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `annotator_selector.run_auto_labeling_annotator` instead." REST JSON path of the replacement: `annotatorSelector.runAutoLabelingAnnotator` (`annotator_selector.run_auto_labeling_annotator` in the description).
