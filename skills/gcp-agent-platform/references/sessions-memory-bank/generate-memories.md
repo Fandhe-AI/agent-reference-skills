@@ -138,10 +138,13 @@ client.memory_banks.memories.generate(
 
 ### Data source: Agent Platform Sessions
 
-Adapted (not in the official docs): the session is first fetched with `client.sessions.get` and its `user_id` compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal key unique across all callers of the shared Runtime or Memory Bank, derived from the verified token's issuer, tenant and subject (e.g. `iss`+tenant+`sub`), never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example, and `SCOPE` is built from that ID (Notes).
+Adapted (not in the official docs): the example stops unless `SESSION_NAME` (the requested session) is directly under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose (ID without `/`, `?` or `#`); that name is then fetched with `client.sessions.get` and its `user_id` compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal key unique across all callers of the shared Runtime or Memory Bank, derived from the verified token's issuer, tenant and subject (e.g. `iss`+tenant+`sub`), never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example, and `SCOPE` is built from that ID (Notes).
 
 ```python
-session = client.sessions.get(name="SESSION_NAME")
+parent, sep, sid = SESSION_NAME.rpartition("/sessions/")
+if not sep or not parent or parent != ALLOWED_RUNTIME_NAME or not sid or any(c in sid for c in "/?#"):
+    raise PermissionError("session not in the allowed Runtime")
+session = client.sessions.get(name=SESSION_NAME)
 if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
     raise PermissionError("the session does not belong to the caller")
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
@@ -150,7 +153,7 @@ client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
       # For example, projects/.../locations/.../reasoningEngines/.../sessions/...
-      "session": session.name
+      "session": SESSION_NAME
   },
   # Optional when using Sessions. Defaults to {"user_id": session.user_id}.
   scope=SCOPE,
@@ -162,12 +165,15 @@ client.memory_banks.memories.generate(
 
 Optionally restrict to a time range of session events; if omitted, all events in the session are included.
 
-Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. The same session ownership check as above runs first.
+Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. The same session checks as above run first.
 
 ```python
 import datetime
 
-session = client.sessions.get(name="SESSION_NAME")
+parent, sep, sid = SESSION_NAME.rpartition("/sessions/")
+if not sep or not parent or parent != ALLOWED_RUNTIME_NAME or not sid or any(c in sid for c in "/?#"):
+    raise PermissionError("session not in the allowed Runtime")
+session = client.sessions.get(name=SESSION_NAME)
 if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
     raise PermissionError("the session does not belong to the caller")
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
@@ -175,7 +181,7 @@ SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
-      "session": session.name,
+      "session": SESSION_NAME,
       # Extract memories from the last hour of events.
       "start_time": datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(seconds=60 * 60),
       "end_time": datetime.datetime.now(tz=datetime.timezone.utc)
@@ -265,7 +271,7 @@ events =  [
 - Corrected from the official docs: the source's disable-consolidation fragment has no comma between `...` and `config=` (its `wait_for_completion` fragment has one); the comma is added here.
 - `file_name` is written as a variable name, as in the source; assign your own value first.
 - Adapted from the official docs: the source leaves `SCOPE` undefined; the events, Sessions and pre-extracted facts examples set `SCOPE = {"user_id": AUTHENTICATED_USER_ID}` per request and stop on an empty ID.
-- Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID.
+- Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID. Before `get` they check that the name's parent is `ALLOWED_RUNTIME_NAME`, and pass that name to `generate`.
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.
 - Not every interaction creates or updates memories: Memory Bank only persists information judged valuable for future interactions and matching at least one of the instance's memory topics. Sensitive or personal data is instructed to be excluded but the system is not infallible, so assume some may be stored.
 - By default consolidation considers all existing memories for the same scope; only the most recent revision of a memory is used for comparison. Increase `revisions_per_candidate_count` when you create the instance to include more history. Each memory revision records `extracted_memories` (extraction output) and `fact` (consolidation output).
