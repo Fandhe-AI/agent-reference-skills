@@ -344,7 +344,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `employeeInfo` | `array<EmployeeInfo>` | Optional. Employee information that should be considered when generating shifts. |
-| `planningHorizon` | PlanningHorizon | Required. The solver will generate the maximum number of shifts per shift template. |
+| `planningHorizon` | PlanningHorizon | Required. The time interval (`startTime`, `endTime`) in which the solver should generate shifts, from the `PlanningHorizon` definition. The solver will generate the maximum number of shifts per shift template. See Notes for how this relates to `workforceDemands`. |
 | `shiftTemplates` | `array<ShiftTemplate>` | Required. Set of shift templates specifying rules for generating shifts. A shift template can be used for generating multiple shifts. |
 | `solverConfig` | SolverConfig | Required. Parameters for the solver. |
 | `workforceDemands` | WorkforceDemandList | Required. All the workforce demands that the generated shifts need to cover. The planning horizon is defined between the earliest start time and the latest end time across all the entries. This field cannot be empty. |
@@ -388,7 +388,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `nextPageToken` | string | The standard List next-page token. |
 | `operations` | `array<Operation>` | A list of operations that matches the specified filter in the request. |
-| `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. The REST query parameter is `returnPartialSuccess` on `operations.list`; per its description, it is not supported by default and returns `UNIMPLEMENTED` unless the service documents support for it. For example, when attempting to list all resources across all supported locations. |
+| `unreachable` | `array<string>` | Unordered list. Unreachable resources. Populated when the request sets `ListOperationsRequest.return_partial_success` and reads across collections. The REST query parameter is `returnPartialSuccess` on `operations.list`; per its description, it is not supported by default and returns `UNIMPLEMENTED` unless the service documents support for it. For example, when attempting to list all resources across all supported locations. This example is common `google.longrunning` text; whether this API accepts `-` in place of a location is not confirmed. |
 
 ### `Location` fields
 
@@ -397,7 +397,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | The friendly name for this location, typically a nearby city name. For example, "Tokyo". |
 | `labels` | `map<string, string>` | Cross-service attributes for the location. For example {"cloud.googleapis.com/region": "us-east1"} |
 | `locationId` | string | The canonical id for this location. For example: `"us-east1"`. |
-| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. |
+| `metadata` | `map<string, any>` | Service-specific metadata. For example the available capacity at the given location. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | Resource name for the location, which may vary between implementations. For example: `"projects/example-project/locations/us-east1"` |
 
 ### `Operation` fields
@@ -406,9 +406,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `done` | boolean | If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available. |
 | `error` | Status | The error result of the operation in case of failure or cancellation. |
-| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. |
+| `metadata` | `map<string, any>` | Service-specific metadata associated with the operation. It typically contains progress information and common metadata such as create time. Some services might not provide such metadata. Any method that returns a long-running operation should document the metadata type, if any. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `name` | string | The server-assigned name, which is only unique within the same service that originally returns it. If you use the default HTTP mapping, the `name` should be a resource name ending with `operations/{unique_id}`. |
-| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. |
+| `response` | `map<string, any>` | The normal, successful response of the operation. If the original method returns no data on success, such as `Delete`, the response is `google.protobuf.Empty`. If the original method is standard `Get`/`Create`/`Update`, the response should be the resource. For other methods, the response should have the type `XxxResponse`, where `Xxx` is the original method name. For example, if the original method name is `TakeSnapshot()`, the inferred response type is `TakeSnapshotResponse`. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 
 ### `OperationMetadata` fields
 
@@ -493,7 +493,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `code` | integer (int32) | The status code, which should be an enum value of google.rpc.Code. |
-| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. |
+| `details` | `array<map<string, any>>` | A list of messages that carry the error details. There is a common set of message types for APIs to use. `google.protobuf.Any` in REST JSON: an object with `@type` (the type URL) and the fields of that message; see Notes. |
 | `message` | string | A developer-facing error message, which should be in English. Any user-facing error message should be localized and sent in the google.rpc.Status.details field, or localized by the client. |
 
 ### `TimeOfDay` fields
@@ -557,7 +557,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Corrected from the Discovery document: the upstream tooling marker `LINT.IfChange` is removed from the start of the `Early` description; it is not part of the API contract.
 - Corrected from the Discovery document: the `ContactCenter.privateComponents` description reads "Output only. TODO(b/283407860) Deprecate this field.", an internal tracking note. The field has no `deprecated` flag in the Discovery document, so a published deprecation is not confirmed.
 - Added to the Discovery description of `ListOperationsResponse.unreachable`: the REST name and conditions of `returnPartialSuccess`, from the `operations.list` parameter description.
+- Source inconsistency: `GenerateShiftsRequest.planningHorizon` is a required interval, while `workforceDemands` says "The planning horizon is defined between the earliest start time and the latest end time across all the entries". The Discovery document does not say which applies when the two differ.
 - Adapted from the Discovery document: `utcOffset` of `DateTime` is a `google.protobuf.Duration` (`format: google-duration`); the example `{ seconds: -14400 }` is the proto message form, and in REST JSON a Duration is a string of seconds ending in `s` (the protobuf JSON mapping, https://protobuf.dev/programming-guides/json/), so this page adds `"-14400s"`.
+- A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
 - Deprecated: `ContactCenterQuota.contactCenterCountLimit` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use the Quota fields instead."
 - Deprecated: `ContactCenterQuota.contactCenterCountSum` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use the Quota fields instead."
