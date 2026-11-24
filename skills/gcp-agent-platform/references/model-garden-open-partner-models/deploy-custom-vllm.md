@@ -142,7 +142,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - The source shows separate `gcloud builds submit` blocks for GPU, TPU, and CPU; they differ only in `DEVICE_TYPE` and `BASE_IMAGE` (GPU: `"gpu"`, `"vllm/vllm-openai"`; TPU: `"tpu"`, `"vllm/vllm-tpu:nightly"`; CPU: `"cpu"`, `"vllm-cpu-base"`), so only the GPU block is reproduced. All three use `--timeout="2h"` and `--machine-type=e2-highcpu-32`.
 - Corrected from the official docs: the Cloud Build YAML was shown as `-   name: 'gcr.io/cloud-builders/docker'` with `automapSubstitutions` and `script` at a shallower indent, which is not valid YAML.
 - Adapted from the official docs: the source's builder `gcr.io/cloud-builders/docker` has no tag or digest; the YAML here pins it to a reviewed digest.
-- The source also configures the CLI with `gcloud config set project {PROJECT_ID}`; that block is omitted here.
+- The source also configures the CLI with `gcloud config set project {PROJECT_ID}`.
 - The Dockerfile pipes `curl` output into `gpg --dearmor` to install the Google Cloud CLI signing key; this is the source's form. The official install page (https://docs.cloud.google.com/sdk/docs/install-sdk, retrieved 2026-11-24) publishes no fingerprint for this key, so the example doesn't verify one; the key is trusted as fetched over HTTPS, as in that guide. `curl` has no `--fail`, but an error page or empty body makes `gpg --dearmor` exit 2 (measured locally with gpg 2.5.19), which stops the build; a truncated key is not caught by `gpg` and is left to apt's signature check (not measured).
 - Agent Platform was formerly Vertex AI (hence `vertex-ai-samples` and `vertexai`).
 - Corrected from the official docs: `gcloud services enable` had no `--project`; the next Note applies.

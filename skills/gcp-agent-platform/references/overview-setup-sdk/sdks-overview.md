@@ -136,7 +136,7 @@ main();
 - SDK packages listed by the source: Python `google-genai` on PyPI (GitHub `python-genai`); Go `google.golang.org/genai` on go.dev (GitHub `go-genai`); Node.js (TypeScript / JavaScript) `@google/genai` on npm (GitHub `js-genai`); Java `com.google.genai:google-genai` on Maven Central (GitHub `java-genai`; the source's Maven snippet pins version `1.4.1`); C# (.NET) `Google.GenAI` on NuGet (GitHub `dotnet-genai`).
 - Adapted from the official docs: the source writes `API_KEY = "YOUR_API_KEY"` with `# TODO(developer): Update below line`; the literal key is replaced by an environment variable.
 - Java: some services exist only in one API backend; the SDK throws `UnsupportedOperationException` if you use a service that is not available in the selected backend (from the source's Java sample comments).
-- The source also shows Go, Java, and C# quickstarts; they are omitted here.
+- The source also shows Go, Java, and C# quickstarts.
 - The "Intro to the Google Gen AI SDK" notebook is linked from the source (Colab, Colab Enterprise, Workbench, GitHub).
 - Adapted from the official docs: the source passes `process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY`, the reverse of `@google/genai` 3.6.1, whose `getApiKeyFromEnv` (`dist/node/index.mjs`) uses `GOOGLE_API_KEY` when both are set. The example omits `apiKey`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
