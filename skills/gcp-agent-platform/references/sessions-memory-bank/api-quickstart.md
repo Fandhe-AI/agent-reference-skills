@@ -114,11 +114,14 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 
 By resource name:
 
-Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The returned operation is saved and its `name` printed (Notes).
+Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The memory is first fetched with `memories.get`; unless its name is under `memory_bank.name` and its `scope` equals `SCOPE`, the example stops with `PermissionError`. The returned operation is saved and its `name` printed (Notes).
 
 ```python
+memory = client.memory_banks.memories.get(name=MEMORY_NAME)
+if not (memory.name or "").startswith(memory_bank.name + "/memories/") or memory.scope != SCOPE:
+    raise PermissionError("the memory is not in this memory bank and scope")
 operation = client.memory_banks.memories.delete(
-    name=MEMORY_NAME,
+    name=memory.name,
 )
 print(operation.name)
 ```
@@ -175,6 +178,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`. Retrieval returns only "memories that have the exact same scope (independent of order) as the retrieval request" (fetch memories page), so the examples use the same `SCOPE` to generate, create and retrieve.
 - `FACT`: Pre-extracted fact to consolidate; up to 5 pre-extracted facts per request, as `{"direct_memories": [{"fact": "fact 1"}, {"fact": "fact 2"}]}`.
 - `MEMORY_NAME`: Memory to delete.
+- Adapted from the official docs: the source deletes `MEMORY_NAME` as given. On a shared backend a name taken from a request could point at another memory bank or another user's memory, so the example fetches it first (`memories.get(name=...)` in google-cloud-agentplatform 2.10.0 returns a `Memory`, whose `name` is "`projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}`" and whose `scope` holds it: "Memories are isolated within their scope."), checks that it is under `memory_bank.name` (Discovery `aiplatform.v1beta1`: `memoryBanks.memories.delete` is `.../memoryBanks/{memoryBanksId}/memories/{memoriesId}`) and that its scope is `SCOPE`, and deletes the returned `memory.name`. Build `SCOPE` from the authenticated caller.
 - `FILTER_STRING`: EBNF-syntax filter (https://google.aip.dev/assets/misc/ebnf-filtering.txt) against system fields: `create_time`, `update_time`, `fact` and `topics`.
 - `FILTER_GROUPS`: List of dictionaries or objects filtering against memory metadata.
 - The purge operation returns a purge count (`operation.response.purge_count`).

@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `ENDPOINT` must be `us-central1-aiplatform.googleapis.com`, the host for the `us-central1` path, or the command stops. The display name is read from `corpus-display-name.txt` (save it there first, for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes).
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `ENDPOINT` must be `us-central1-aiplatform.googleapis.com`, the host for the `us-central1` path, or the command stops. The display name is read from `corpus-display-name.txt` (save it there first, for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes).
 
 ```bash
   ENDPOINT=us-central1-aiplatform.googleapis.com
@@ -27,9 +27,11 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
   CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
   BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --arg endpoint "$ENDPOINT_NAME" '{
         "display_name" : $name,
-        "rag_embedding_model_config" : {
-              "vertex_prediction_endpoint": {
-                    "endpoint": $endpoint
+        "vector_db_config" : {
+              "rag_embedding_model_config" : {
+                    "vertex_prediction_endpoint": {
+                          "endpoint": $endpoint
+                    }
               }
         }
   }') || exit 1
@@ -74,6 +76,7 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
 - Agent Platform text embedding models produce a dense embedding vector with 768 dimensions; all fine-tuned Gecko embedding models produce 768-dimensional vectors.
 - Publisher Gecko models aren't required to be deployed (unlike fine-tuned Gecko models), which makes them the preferred models for RAG Engine. If a publisher Gecko model is discontinued, it can't be used with RAG Engine even for a corpus created earlier; you must migrate by creating a new corpus and re-importing the data, or use a fine-tuned Gecko model or a self-deployed OSS embedding model, which remain supported after discontinuation. A fine-tuned model is owned by you and unaffected by the Gecko deprecation.
 - To use E5 models, deploy them from Model Garden (https://console.cloud.google.com/agent-platform/publishers/intfloat/model-garden/e5).
+- Corrected from the official docs: the curl samples put `rag_embedding_model_config` directly in the `RagCorpus` body. In Discovery `aiplatform.v1beta1` (the API version of the request) `RagCorpus.ragEmbeddingModelConfig` is marked deprecated ("Optional. Immutable. The embedding model config of the RagCorpus."), and `aiplatform.v1` has `ragEmbeddingModelConfig` only in `RagVectorDbConfig` ("The embedding model config of the Vector DB."), which `RagCorpus.vectorDbConfig` ("The config for the Vector DBs.") holds; the example sends it as `vector_db_config.rag_embedding_model_config`, as the other corpus examples on these pages do.
 - Corrected from the official docs: the source's curl samples write comment lines as `// Set a display name for your corpus.` (not valid in shell); they were rewritten as `#` comments.
 - Omitted: the source's Python samples (publisher, fine-tuned and E5). The documented `RagEmbeddingModelConfig(publisher_model=)` / `create_corpus(rag_embedding_model_config=)` are not accepted by google-cloud-aiplatform 2.10.0: in `vertexai/rag/utils/resources.py` `RagEmbeddingModelConfig` has only `vertex_prediction_endpoint` (a `VertexPredictionEndpoint` with `publisher_model` / `endpoint`), and `vertexai.rag.create_corpus` in `vertexai/rag/rag_data.py` takes no `rag_embedding_model_config` parameter (the embedding model goes through `backend_config`, a `RagVectorDbConfig` with `rag_embedding_model_config`). The fine-tuned and E5 forms pass `endpoint=` to `RagEmbeddingModelConfig` in the same way; the publisher and fine-tuned ones also write `vertexai.init(project=${PROJECT_ID}, ...)`, and the E5 one builds `MODEL_ENDPOINT` from a plain string with `{PROJECT_ID}` braces, not an f-string.
 - Omitted: the fine-tuned and OSS (E5) curl samples (the same request as the publisher curl with the deployed endpoint resource `projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/${ENDPOINT_ID}` as `ENDPOINT_NAME`; the OSS one also has a stray `</var>` inside `${CORPUS_DISPLAY_NAME</var>}`).

@@ -127,9 +127,9 @@ curl -q --globoff --fail-with-body -X POST \
      }' )
 ```
 
-Not in the official docs: copy and endpoint creation return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set. Then use `response.model` of the copy (`CopyModelResponse.model`, "The name of the copied Model resource.") as `deployedModel.model`, and the last segment of the created endpoint's `response.name` as `ENDPOINT_ID` (for a standard Create, "the response should be the resource").
+Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Then use `response.model` of the copy (`CopyModelResponse.model`, "The name of the copied Model resource.") as `deployedModel.model`, and the last segment of the created endpoint's `response.name` as `ENDPOINT_ID` (for a standard Create, "the response should be the resource").
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Added `"trafficSplit": {"0": 100}`, so the new endpoint sends its traffic to this model (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -142,7 +142,8 @@ curl -q --globoff --fail-with-body -X POST \
          "model": "projects/PROJECT_ID/locations/global/models/MODEL_ID",
          "displayName": "tuned_deploy_model",
          "automaticResources": {"minReplicaCount": 1, "maxReplicaCount": 1}
-       }
+       },
+       "trafficSplit": {"0": 100}
      }' )
 ```
 
@@ -165,6 +166,7 @@ Not in the official docs: to delete the copy in `global`, send the same request 
 - Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
 - Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
 - Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. `SRC_LOCATION` is the region of the tuned model (for example `us` or `eu`).
+- Adapted from the official docs: the source's `deployModel` request has no `trafficSplit`. Discovery `aiplatform.v1` `DeployModelRequest.trafficSplit`: "To refer to the ID of the just being deployed Model, a "0" should be used" ... "The traffic percentage values must add up to 100. If this field is empty, then the Endpoint's traffic_split is not updated."; `Endpoint.trafficSplit`: "If a DeployedModel's ID is not listed in this map, then it receives no traffic." The endpoint is created just before, with no other deployed model, so `{"0": 100}` sends all of its traffic to this model.
 - Global endpoint serving: use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:generateContent` instead of the `.rep.googleapis.com` multi-region host. The global region does not support CMEK or Data Residency Zones; adapters for global models are stored in the US region.
 - Clean up (Discovery `aiplatform.v1`): `endpoints.undeployModel` "Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.", then `endpoints.delete` deletes the endpoint; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." Destructive: `models.delete` removes the tuned model; try it in a disposable project first. For `models.copy` the same document says "The source Model must exist in the same Project."
 - Model tuning metrics (collected automatically): `/train_total_loss` (loss for the tuning dataset at a training step), `/train_fraction_of_correct_next_step_preds` (the token accuracy at a training step), `/train_num_predictions` (number of predicted tokens at a training step).
