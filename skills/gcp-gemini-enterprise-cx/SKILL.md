@@ -37,7 +37,7 @@ skills/gcp-gemini-enterprise-cx/
       README.md
       ces/                         # README.md + ces-1.md ... ces-3.md
       contactcenteraiplatform/     # README.md + contactcenteraiplatform.md
-      contactcenterinsights/       # README.md + contactcenterinsights-1.md ... -5.md、分割投入中（4 / 5 ページ。収録済みは README 掲載分のみ）
+      contactcenterinsights/       # README.md + contactcenterinsights-1.md ... -5.md
     iam/                           # 機械生成: IAM roles-permissions reference（5 ファイル）
       README.md
       ces-1.md, ces-2.md
@@ -86,8 +86,6 @@ skills/gcp-gemini-enterprise-cx/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
-分割投入中のカテゴリ（`rest-schemas/contactcenterinsights`: 4 / 5 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
-
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
@@ -121,8 +119,6 @@ skills/gcp-gemini-enterprise-cx/
 | virtual agent へのデータ渡し・custom payload・Insights への送信 | ccai-platform-virtual-agents | [references/ccai-platform-virtual-agents/README.md](references/ccai-platform-virtual-agents/README.md) |
 | Apps API / Manager API・認証情報・reporting endpoint・チャットの server 側連携・webhooks | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 | Web SDK v3・headless web SDK・Flutter / React Native のモバイル SDK・SDK の end user 認証（JWT） | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
-
-分割投入中。一部だけ収録済み: `rest-schemas/contactcenterinsights`（4 / 5 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
