@@ -78,7 +78,7 @@ for chunk in stream:
 POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/openapi/chat/completions
 ```
 
-Request JSON body, saved as `open-model-chat-request.json` (`CONTENT` is JSON string content, so escape `"`, `\` and line breaks as `\"`, `\\`, `\n`):
+Request JSON body, saved as `open-model-chat-request.json` (`CONTENT` is JSON string content: build the body with a JSON encoder (`jq -n --arg`)):
 
 ```text
 {

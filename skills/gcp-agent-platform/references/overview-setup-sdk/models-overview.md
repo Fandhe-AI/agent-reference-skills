@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models
 
 # Models on Agent Platform: documentation index
 
-Agent Platform provides Google first-party models, partner models, and open-weights models. This page is an index of documentation organized by getting started, Model Garden, model types, access options, capabilities, customization, evaluation, safety, and consumption options.
+Agent Platform provides Google first-party models, partner models, and open-weights models. An index of documentation organized by getting started, Model Garden, model types, access options, capabilities, customization, evaluation, safety, and consumption options.
 
 ## Signature / Usage
 

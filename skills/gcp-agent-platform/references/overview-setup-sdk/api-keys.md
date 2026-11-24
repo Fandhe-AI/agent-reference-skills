@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/st
 
 # Get a Google Cloud API key for Gemini
 
-Authenticate to Gemini on Agent Platform with a Google Cloud API key or Application Default Credentials. Use an API key for testing and ADC for production. The page covers express mode keys (the fastest route) and standard Google Cloud API keys for existing users with a billing account.
+Authenticate to Gemini on Agent Platform with a Google Cloud API key or Application Default Credentials. Use an API key for testing and ADC for production. Covers express mode keys (the fastest route) and standard Google Cloud API keys for existing users with a billing account.
 
 ## Signature / Usage
 

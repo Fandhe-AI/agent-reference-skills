@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/th
 
 # Gemini Thinking
 
-Thinking models generate an internal "thinking" process before returning a response, which helps with multi-step planning, mathematical problems and code generation. This page covers configuring thinking levels (Gemini 3 and later) and token budgets (Gemini 2.5 and earlier), viewing thought summaries, and preserving reasoning state with thought signatures.
+Thinking models generate an internal "thinking" process before returning a response, which helps with multi-step planning, mathematical problems and code generation. Covers configuring thinking levels (Gemini 3 and later) and token budgets (Gemini 2.5 and earlier), viewing thought summaries, and preserving reasoning state with thought signatures.
 
 ## Signature / Usage
 

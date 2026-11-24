@@ -93,7 +93,7 @@ skills/gcp-agent-platform/
 ## 他スキルとの使い分け
 
 - `google-gemini-api` — Gemini Developer API（aistudio.google.com、Google AI Studio の API キー）と、それに対する Gen AI SDK。本スキルは Agent Platform のエンドポイント側（ADC と、Express mode を含む Agent Platform の API キー）
-- `anthropic-*` — Claude 固有の API 挙動。Model Garden の Claude 個別ページは本スキルに収録しない。GCP 側の有効化は `model-garden-open-partner-models/control-model-access.md`、認証とエンドポイント例は `model-garden-open-partner-models/use-partner-models.md`。Claude Code を Vertex 経由で使う設定は `anthropic-claude-code-deploy`。本スキルの ADK / Agent Runtime は Google のもので、Claude Code / Agent SDK / OpenAI Agents とは別物
+- `anthropic-*` — Claude 固有の API 挙動。Model Garden の Claude 個別ページは本スキルに収録しない。GCP 側の有効化・認証・エンドポイント例は `model-garden-open-partner-models/use-partner-models.md`、組織ポリシーは `model-garden-open-partner-models/control-model-access.md`。Claude Code を Vertex 経由で使う設定は `anthropic-claude-code-deploy`。本スキルの ADK / Agent Runtime は Google のもので、Claude Code / Agent SDK / OpenAI Agents とは別物
 - `gcp-agent-search` — Agent Search（旧 Vertex AI Search）と Gemini Enterprise（旧 Agentspace）。Discovery Engine API
 - `gcp-gemini-enterprise-cx` — Gemini Enterprise for Customer Experience（CX Agent Studio）・Customer Experience Insights・CCAI Platform
 - `gcp-foundation` — IAM 全般・サービスアカウント・Workload Identity Federation・ADC・Organization Policy・クォータ全般。Agent Identity API（`agentidentity`）と Developer Knowledge API の REST ページも同スキル
@@ -116,7 +116,7 @@ skills/gcp-agent-platform/
 
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
-- Model Garden の Claude ページ 12 件（Claude 固有の API 挙動は `anthropic-*` の担当。GCP 側の有効化は `control-model-access.md`、認証とエンドポイント例は `use-partner-models.md`）
+- Model Garden の Claude ページ 12 件（Claude 固有の API 挙動は `anthropic-*` の担当。GCP 側の有効化・認証・エンドポイント例は `use-partner-models.md`、組織ポリシーは `control-model-access.md`）
 - Grounded Generation API（非推奨。公式は「Google isn't accepting new requests for the Grounded Generation API」としている）
 - Gemini Code Assist は概要と終了告知の 1 ページのみ（`code-assist-overview.md`）
 - `vectorsearch` / `geminicloudassist` の REST（同梱の Discovery に無い）

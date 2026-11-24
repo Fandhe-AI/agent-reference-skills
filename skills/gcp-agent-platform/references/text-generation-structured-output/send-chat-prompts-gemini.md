@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ca
 
 # Send chat prompts to Gemini
 
-How to send text and multi-turn chat prompts to a Gemini model on Gemini Enterprise Agent Platform (formerly Vertex AI) with the Google Gen AI SDK or the REST API. The page also covers streaming versus non-streaming responses and how multi-turn chat is billed.
+How to send text and multi-turn chat prompts to a Gemini model on Gemini Enterprise Agent Platform (formerly Vertex AI) with the Google Gen AI SDK or the REST API. Also covers streaming versus non-streaming responses and how multi-turn chat is billed.
 
 ## Signature / Usage
 
@@ -68,7 +68,7 @@ Replace `GENERATE_RESPONSE_METHOD` (`streamGenerateContent` or `generateContent`
 
 Caution (not in the official docs): for testing; chunks print before the final `finishReason` (for users, see process-blocked-responses.md in safety-responsible-ai).
 
-Adapted (not in the official docs): the body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent; each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`). Added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` and `--globoff` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
+Adapted (not in the official docs): the body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent; each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: build the body with a JSON encoder (`jq -n --arg`). Added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` and `--globoff` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
 
 ```bash
 LOCATION="LOCATION"

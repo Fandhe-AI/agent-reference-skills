@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/pr
 
 # System instructions: introduction and best practices
 
-System instructions are a set of instructions that the model processes before it processes prompts. Use them to tell the model how to behave and respond, for example a persona to adopt, contextual information and formatting instructions. This page describes what they are and how to write effective ones; the separate "Use system instructions" page shows how to add them to a request.
+System instructions are a set of instructions that the model processes before it processes prompts. Use them to tell the model how to behave and respond, for example a persona to adopt, contextual information and formatting instructions. Describes what they are and how to write effective ones; the separate "Use system instructions" page shows how to add them to a request.
 
 ## Signature / Usage
 
