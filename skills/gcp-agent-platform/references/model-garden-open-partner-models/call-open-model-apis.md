@@ -14,9 +14,9 @@ Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commer
 
 ### Authenticate the OpenAI client (Python)
 
-`OpenAI()` alone does not use ADC (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when an attribute of `client` is read. Call `client.chat.completions.create(...)` each time: a kept `client.chat.completions` skips the refresh and sends the old token (Notes). The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
+`OpenAI()` alone does not use ADC (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when an attribute of `client` is read. The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
 
-Adapted (not in the official docs): the `client = ...` lines are at module level, the source's sample call is left out, `self.client.api_key` is assigned on every read, and `locations/global` is written directly instead of `{location}` (Notes).
+Adapted (not in the official docs): the `client = ...` lines are at module level, the source's sample call is left out, `self.client.api_key` is assigned on every read, and `locations/global` is written directly instead of `{location}` (Notes). Call `client.chat.completions.create(...)` each time: a kept `client.chat.completions` skips the refresh and sends the old token.
 
 ```python
 from typing import Any
