@@ -12,14 +12,23 @@ How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint i
 
 Create a corpus first. To get messages from a specific channel, change `CHANNEL_ID`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+REGION=REGION
+
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${REGION}" in
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
-"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
+"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
 -d '{
   "import_rag_files_config": {
     "slack_source": {
@@ -44,10 +53,18 @@ curl -q --globoff --fail-with-body -X POST \
 
 Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query is read from `custom-query.txt` (save it there first), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query is read from `custom-query.txt` (save it there first), and the body is built with `jq --arg` and sent on standard input (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN BODY
+REGION=REGION
+
+( set +x; set +a; unset TOKEN BODY API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${REGION}" in
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 CUSTOM_QUERY=$(cat custom-query.txt) && [ -n "$CUSTOM_QUERY" ] || exit 1
 BODY=$(jq -n --arg query "$CUSTOM_QUERY" '{
   "import_rag_files_config": {
@@ -69,7 +86,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
+"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
 ```
 
 ### Import from Jira (Python)
@@ -126,14 +143,23 @@ GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root/children
 
 ### Import from SharePoint (curl)
 
-Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+REGION=REGION
+
+( set +x; set +a; unset TOKEN API_HOST
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${REGION}" in
+  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
+  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
-"https://ENDPOINT/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
+"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
 -d '{
   "import_rag_files_config": {
     "sharePointSources": {
@@ -172,7 +198,7 @@ curl -q --globoff --fail-with-body -X POST \
   - BigQuery: Format: `bq://my-project.my-dataset.my-table`; Behavior: The table need not exist (it is created); if it exists, the schema is verified.
 - Data deduplication: a file is skipped when it has been imported, hasn't changed, and its chunking configuration hasn't changed; `response.skipped_rag_files_count` is the number of skipped files. The system checks path, filename and `version_id` (a file hash of the content); a content update to the same filename and path reindexes the file.
 - `response.metadata` shows import results, request time and response time.
-- The source does not define `ENDPOINT` in the `curl` samples; the request carries your token, so set it only to `REGION-aiplatform.googleapis.com`, the host that other pages of this category use (`LOCATION-aiplatform.googleapis.com`).
+- Adapted from the official docs: the source's `curl` samples send the token to `https://ENDPOINT/...` without defining `ENDPOINT`. The examples set `REGION` at the top and send the token only to `REGION-aiplatform.googleapis.com` (the `LOCATION-aiplatform.googleapis.com` host of the other pages of this category) for a value shaped like a region (letters, `-`, letters, digits, such as `us-central1`); anything else stops with "unsupported REGION" before the token is read.
 - `API_KEY_SECRET_VERSION` (and `client_secret` in the SharePoint SDK form) is a Secret Manager secret version resource name, not the token itself. Grant **Secret Manager Secret Accessor** to your project's RAG Engine service account so it can read the stored secret.
 - The introduction names SharePoint as a data source, but the source's "Data sources supported for RAG" list omits it.
 - Corrected from the official docs: the Jira Python sample (`jira_query = rag.JiraQuery(` and the following lines) is indented by four spaces and does not import `rag`; it was dedented and `from vertexai.preview import rag` was added. `rag.JiraQuery` (`email`, `jira_projects`, `custom_queries`, `api_key`, `server_uri`) and `rag.JiraSource(queries=...)` match google-cloud-aiplatform 2.10.0. The source's Jira sample does not call `vertexai.init(...)`; the example adds `import vertexai` and the `vertexai.init(project="PROJECT_ID", location="REGION")` call from the SharePoint sample.

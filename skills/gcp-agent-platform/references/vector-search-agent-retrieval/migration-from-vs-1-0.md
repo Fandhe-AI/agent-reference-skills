@@ -95,7 +95,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Import the data (REST)
 
-Point `ImportDataObjects` at the Cloud Storage bucket containing your Vector Search 1.0 data. Neither import example sets `detect_and_convert_vs1_json`, and no request field of that name could be found (Notes).
+Point `ImportDataObjects` at the Cloud Storage bucket containing your Vector Search 1.0 data. Neither import example sets `detect_and_convert_vs1_json`, and no request field of that name could be found (Notes). As written they import Data Objects (Discovery `GcsImportConfig.contentsUri`: "URI prefix of the Cloud Storage DataObjects to import."), and the source shows no client-side converter, so use them only for data already in the Data Object format, not for Vector Search 1.0 files.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 

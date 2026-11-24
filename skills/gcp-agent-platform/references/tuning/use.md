@@ -28,7 +28,7 @@ Adapted (not in the official docs): the version is pinned (Notes).
 pip install google-genai==3.6.1
 ```
 
-Adapted (not in the official docs): the line `# output_gcs_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_gcs_uri` is undefined when `output_uri_prefix=output_gcs_uri` is evaluated. The wait stops after `MAX_WAIT_SECONDS`, and the sample exits unless the job succeeded (Notes).
+Adapted (not in the official docs): the line `# output_gcs_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_gcs_uri` is undefined when `output_uri_prefix=output_gcs_uri` is evaluated. The wait covers every non-terminal job state and stops after `MAX_WAIT_SECONDS`; a timeout and a final state other than success exit with different messages (Notes).
 
 ```python
 import time
@@ -80,8 +80,12 @@ tuning_job = client.tunings.tune(
 
 running_states = set(
     [
+        "JOB_STATE_QUEUED",
         "JOB_STATE_PENDING",
         "JOB_STATE_RUNNING",
+        "JOB_STATE_CANCELLING",
+        "JOB_STATE_PAUSED",
+        "JOB_STATE_UPDATING",
     ]
 )
 
@@ -92,6 +96,8 @@ while tuning_job.state in running_states and time.monotonic() < deadline:
     tuning_job = client.tunings.get(name=tuning_job.name)
     time.sleep(60)
 
+if tuning_job.state in running_states:
+    raise SystemExit(f"{tuning_job.name}: still {tuning_job.state} after {MAX_WAIT_SECONDS} s")
 if tuning_job.state != "JOB_STATE_SUCCEEDED":
     raise SystemExit(f"{tuning_job.name}: {tuning_job.state}")
 
@@ -211,7 +217,7 @@ $'{
 - Hyperparameters: submit the first job without changing them; defaults are the recommended values from benchmarking. Epochs are adjusted automatically to the dataset size. Raise the learning rate multiplier to converge faster, lower it to avoid overfitting.
 - If you use a customer-managed service account, grant it `roles/aiplatform.tuningServiceAgent` and grant the Tuning Service Agent `roles/iam.serviceAccountTokenCreator` on that service account. For `serviceAccount`, the Discovery document (`aiplatform.v1`, `TuningJob`) says "Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account."
 - Integrated Gen AI evaluation: `evaluationConfig` is described for Gemini 2.5 and earlier (Preview, `us-central1`), while the Python sample above uses `base_model="gemini-3.5-flash"` with `evaluation_config`, and `output_gcs_uri` must be set (un-commented) before running; kept verbatim from the source.
-- As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` (`tuned_model` is `Optional` in google-genai 3.6.1).
+- As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` (`tuned_model` is `Optional` in google-genai 3.6.1). The loop also waits on `JOB_STATE_QUEUED` ("The job has been just created or resumed and processing has not yet begun."), `JOB_STATE_CANCELLING`, `JOB_STATE_PAUSED` and `JOB_STATE_UPDATING`, the non-terminal values of `TuningJob.state` in Discovery `aiplatform.v1`; a timeout exits with "still ...".
 - For thinking models set the thinking budget to `0` (Gemini 2.5 and earlier) or the thinking level to `MINIMAL` (Gemini 3 and later) on tuned tasks. Source inconsistency: the thinking page says thinking can't be turned off for Gemini 2.5 Pro (tunable here; budget minimum 128).
 - Console create / list / details / cancel / test / metrics are available for Gemini 2.5 and earlier only. The source also shows Console, PowerShell, Colab Enterprise side-panel steps, the 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`), and the REST request with `evaluationConfig`; they are omitted here.
 - Agent Platform was formerly Vertex AI; the SDK shown is the Google Gen AI SDK (`google-genai`) with the Agent Platform endpoint and ADC. API keys of Google AI Studio belong to the `google-gemini-api` skill.

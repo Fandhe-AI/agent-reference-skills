@@ -90,7 +90,7 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with ANN (REST, Preview)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); `TREE_DEPTH` and `LEAF_COUNT` must be digits, and the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -109,13 +109,14 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
-BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --argjson depth "$TREE_DEPTH" --argjson leaves "$LEAF_COUNT" '{
+for N in "$TREE_DEPTH" "$LEAF_COUNT"; do case "$N" in ""|*[^$DIGIT]*) echo "TREE_DEPTH and LEAF_COUNT must be digits" >&2; exit 1 ;; esac; done
+BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --arg depth "$TREE_DEPTH" --arg leaves "$LEAF_COUNT" '{
       "display_name" : $name,
       "vector_db_config": {
         "ragManagedDb": {
           "ann": {
-            "tree_depth": $depth,
-            "leaf_count": $leaves
+            "tree_depth": ($depth | tonumber),
+            "leaf_count": ($leaves | tonumber)
           }
         }
       }
@@ -130,7 +131,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ### Import data and rebuild the ANN index (REST, Preview)
 
-Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top, and the body is built with `jq` (Notes).
+Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top; `REBUILD_ANN_INDEX` must be `true` or `false`, and the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -149,12 +150,13 @@ case "${LOCATION}" in
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --arg uri "$GCS_URI" --argjson rebuild "$REBUILD_ANN_INDEX" '{
+case "$REBUILD_ANN_INDEX" in true|false) ;; *) echo "REBUILD_ANN_INDEX must be true or false" >&2; exit 1 ;; esac
+BODY=$(jq -n --arg uri "$GCS_URI" --arg rebuild "$REBUILD_ANN_INDEX" '{
   "import_rag_files_config": {
     "gcs_source": {
       "uris": [$uri]
       },
-    "rebuild_ann_index": $rebuild
+    "rebuild_ann_index": ($rebuild == "true")
   }
 }') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -281,7 +283,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - The CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`, as in the source. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`); pass `location=LOCATION` so the corpus is created in the key's region.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: the `case` check sends the token only to `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24) or `LOCATION-aiplatform.googleapis.com` for a value shaped like a region (letters, `-`, letters, digits; not checked against that list), and stops otherwise. The RAG Engine regions table lists no `global`, `us` or `eu`.
-- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (`--argjson` for numbers and booleans; needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal. `TREE_DEPTH` / `LEAF_COUNT` pass a digits-only `case` check and go in with `tonumber`, and `REBUILD_ANN_INDEX` must be `true` or `false` (Discovery `aiplatform.v1`: `treeDepth` and `leafCount` are integers, `rebuildAnnIndex` a boolean).
 
 ## Related
 
