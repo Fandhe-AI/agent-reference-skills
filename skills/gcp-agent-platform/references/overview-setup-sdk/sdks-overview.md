@@ -127,7 +127,7 @@ main();
 ## Notes
 
 - Source inconsistency: this official sample calls `gemini-3.5-flash`, which is not in the model table of the official express mode page ("Only the models listed in the preceding table are supported in express mode."). Adapted from the official docs: the example here uses `gemini-2.5-flash`, which that table lists.
-- The Gen AI SDK here targets the Agent Platform endpoint with Application Default Credentials (or an express mode API key); Gemini Developer API keys from Google AI Studio are covered by the `google-gemini-api` skill.
+- The Gen AI SDK here targets the Agent Platform endpoint with ADC (or an express mode API key); Gemini Developer API keys from Google AI Studio are covered by the `google-gemini-api` skill.
 - The source's Python and Go quickstarts pin `api_version="v1"` / `APIVersion: "v1"`.
 - The environment variable block sets `GOOGLE_GENAI_USE_ENTERPRISE=True`; the source's Node.js sample reads only `GOOGLE_GENAI_USE_VERTEXAI`, and its Java sample comments refer to `GOOGLE_GENAI_USE_VERTEXAI`. Both variables exist in google-genai 3.6.1 (`google/genai/_api_client.py` reads both and, if they conflict, uses `GOOGLE_GENAI_USE_ENTERPRISE`); likewise `vertexai=True` in the express mode example is documented in `client.py` as the "Legacy flag for `enterprise`".
 - Adapted from the official docs: the source imports `MODEL_FLASH_LITE` from `./constants.js`, which the page does not provide; `gemini-2.5-flash-lite` is that constant's value in `sdk-samples/constants.ts` at tag `v3.6.1` (https://github.com/googleapis/js-genai/blob/v3.6.1/sdk-samples/constants.ts).

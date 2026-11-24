@@ -10,7 +10,7 @@ Safety filters for the Gemini text generation models on Agent Platform (formerly
 
 ### Python (Google Gen AI SDK)
 
-Set the environment variables, then pass `safety_settings` in `GenerateContentConfig`.
+Set up ADC (gcp-auth.md in overview-setup-sdk) and the environment variables, then pass `safety_settings` in `GenerateContentConfig`.
 
 ```bash
 # Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
@@ -291,7 +291,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 - Best practice: filters might block benign content or miss harmful content; advanced models like Gemini 3.5 Flash are designed to generate safe responses even without filters. Test different settings.
 - Deprecated: the source also shows `generative_models.SafetySetting(...)` snippets (Vertex AI SDK generative AI module), omitted here. The Agent Platform deprecations page lists "Generative AI module in the Vertex AI SDK" with deprecation date June 24, 2025 and removal date June 24, 2026; use the Google Gen AI SDK instead (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations, retrieved 2026-11-21).
 - Corrected from the official docs: the REST body shown there was `"contents": { "role": "ROLE", "parts": { "text": "TEXT" } }, "safetySettings": { ... },` (followed by a trailing comma); the example uses the array form that the Discovery document (`aiplatform.v1`) defines for `GenerateContentRequest.contents`, `Content.parts` and `GenerateContentRequest.safetySettings`.
-- The Python snippet is the Gen AI SDK form. The env var `GOOGLE_GENAI_USE_ENTERPRISE` exists in google-genai 3.6.1 (`_api_client.py`); the older `GOOGLE_GENAI_USE_VERTEXAI` is still read as well. Endpoint and ADC here are Agent Platform, not Gemini Developer API keys (that is `google-gemini-api`).
+- The env var `GOOGLE_GENAI_USE_ENTERPRISE` exists in google-genai 3.6.1 (`_api_client.py`); the older `GOOGLE_GENAI_USE_VERTEXAI` is still read as well. Endpoint and ADC here are Agent Platform, not Gemini Developer API keys (that is `google-gemini-api`).
 - Adapted from the official docs: the source reads `response.candidates[0].finish_reason` directly. For a blocked prompt, `promptFeedback` is populated and "The `candidates` field isn't set" (process-blocked-responses.md), and indexing it raises `TypeError` (measured offline with google-genai 3.6.1). The example prints `prompt_feedback.block_reason` in that case; the `None` comment means `response.text`. The comment's `SAFETY` is this example's reason; candidates can also stop with the values in [process-blocked-responses.md](./process-blocked-responses.md).
 - Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER` or `MODEL`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." This page uses the Discovery values; replace `ROLE` in the fence.

@@ -8,7 +8,7 @@ Define a response schema for a Gemini model's output (valid JSON, or an enum val
 
 ## Signature / Usage
 
-The Python examples select Agent Platform through these environment variables:
+The Python examples need ADC (gcp-auth.md in overview-setup-sdk) and these environment variables:
 
 ```bash
 # Replace the `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` values
