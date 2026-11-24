@@ -67,7 +67,7 @@ print(f"Model deployed to endpoint: {response.endpoint}")
 
 ## Notes
 
-- Choose Agent Platform for end-to-end MLOps, value-added ML features, and a serverless experience; choose GKE if you have Kubernetes investments, in-house MLOps expertise, or need granular control over complex workloads.
+- Choose Agent Platform for end-to-end MLOps, value-added ML features, and a serverless experience (source wording; these steps still deploy the model to an endpoint, and "Self-deployed models aren't serverless" per deploy-model-garden.md); choose GKE if you have Kubernetes investments, in-house MLOps expertise, or need granular control over complex workloads.
 - Supported by Agent Platform means the model is tested and deployable, not that it is free of vulnerabilities or malicious code. Google runs the Hugging Face Malware Scanner daily on each repository and removes flagged models from the gallery. "We recommend that you conduct your own security verifications before deploying any model in your production environment."
 - A model may be missing because it isn't a top trending model, isn't compatible with a supported serving container (for example the vLLM container for `text-generation` and `image-text-to-text`), or has an unsupported pipeline task. Options: deploy it yourself with the Colab notebooks, submit a feature request through your support engineer, or check back later.
 - The source has no code of its own; the Python snippet above is borrowed from the Model Garden deployment page and is not Hugging Face-specific.
