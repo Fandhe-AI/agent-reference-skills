@@ -20,7 +20,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Python: JSON response schema
 
-Caution (not in the official docs): the Python examples print `response.text` unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`; parse JSON, but match `text/x.enum` text to allowed values.
+Caution (not in the official docs): the Python examples print `response.text` unchecked (with or without a schema); first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`; parse JSON, but match `text/x.enum` text to allowed values.
 
 Adapted (not in the official docs): the example output has no trailing commas, so it is valid JSON (Notes).
 
@@ -308,7 +308,7 @@ curl -q --fail-with-body -X POST \
 - The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API (source).
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The example sends `user`.
-- `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence."
+- `Candidate.finishReason` (same Discovery document): `STOP` is "The model reached a natural stopping point or a configured stop sequence."
 - Source inconsistency: the footnote says `propertyOrdering` is "specifically for structured output and not part of the Agent Platform schema"; `Schema.propertyOrdering` in the Discovery document (`aiplatform.v1`, revision 20261114) says "This is not a standard field in OpenAPI specification".
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff`.
