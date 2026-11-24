@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ca
 
 # Structured output (control generated output)
 
-Define a response schema so a Gemini model's output always adheres to a specific schema (valid JSON, or an enum value) and can be consumed without post-processing. The schema is passed through the API; there is no console support.
+Define a response schema so a Gemini model's output always adheres to a specific schema (valid JSON, or an enum value) and can be consumed without post-processing. The schema is passed through the API; there is no console support. For `generateContent`, before parsing, check that the response has a candidate with `content` and that its `finishReason` is `STOP` (Notes).
 
 ## Signature / Usage
 
@@ -299,6 +299,7 @@ curl -q --fail-with-body -X POST \
 - The REST bodies use `generation_config` (snake_case) with camelCase inside for GenerateContent, and snake_case fields for the Interactions API, as written in the source. Use the `global` host `aiplatform.googleapis.com` when the location is `global`.
 - Adapted from the official docs: added `--no-buffer` for `streamGenerateContent` (`man curl` 8.7.1: "Disables the buffering of the output stream."); it changes only curl's output.
 - Corrected from the official docs: the source lists `ROLE` as `USER`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The source's "required" is kept as written.
+- `Candidate.finishReason` (Discovery document `aiplatform.v1`, revision 20261114): `STOP` is "The model reached a natural stopping point or a configured stop sequence." Because it covers stop sequences, still handle a JSON parse error.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/control-generated-output (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.

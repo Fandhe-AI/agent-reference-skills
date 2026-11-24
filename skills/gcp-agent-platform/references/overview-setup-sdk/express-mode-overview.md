@@ -31,7 +31,7 @@ print(response.text)
 
 ### Endpoint after upgrading from express mode
 
-After you upgrade, specify your project ID and location instead of your API key:
+After you upgrade, specify your project ID and location instead of your API key, and authenticate with ADC or an OAuth access token ([authentication.md](./authentication.md)):
 
 ```bash
 https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent

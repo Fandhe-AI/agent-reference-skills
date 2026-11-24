@@ -8,6 +8,8 @@ Introduces the core generative AI technologies and how they fit together on Agen
 
 ## Signature / Usage
 
+For Agent Platform, set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION` and configure ADC ([sdks-overview.md](./sdks-overview.md), [gcp-auth.md](./gcp-auth.md)); without the first, google-genai 3.6.1 raises an error, or calls the Gemini Developer API if a Gemini API key is set.
+
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview (quickstart with the Google Gen AI SDK for Python):
 
 ```python
