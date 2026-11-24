@@ -49,7 +49,7 @@ curl -q --globoff --fail-with-body -X POST \
 }' )
 ```
 
-Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and stop if `importedRagFilesCount` is missing or `"0"`, or if `failedRagFilesCount` (missing means 0), read as a number, is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set; only then is the import complete.
+Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and, reading a missing count as 0, stop if `failedRagFilesCount` is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set, or if `importedRagFilesCount` and `skippedRagFilesCount` are both 0 (no file found); only then is the import complete. 0 imported with skipped files is an unchanged re-import (Data deduplication in Notes).
 
 ### Import from Jira (curl)
 
@@ -95,7 +95,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`. The result is then checked as in rag-quickstart.md: the example stops if no file was imported or any failed (Notes).
+Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`. The result is then checked: the example stops if any file failed or none was imported or skipped (Notes).
 
 ```python
 from vertexai.preview import rag
@@ -131,8 +131,8 @@ imported = (response.imported_rag_files_count or 0) if response else 0
 failed = (response.failed_rag_files_count or 0) if response else 0
 skipped = (response.skipped_rag_files_count or 0) if response else 0
 print(f"imported={imported} failed={failed} skipped={skipped}")
-if imported == 0 or failed > 0:
-    raise SystemExit("Jira import incomplete")
+if failed > 0 or imported + skipped == 0:
+    raise SystemExit("Jira import failed or found no files")
 ```
 
 ### Locate the SharePoint Drive ID and folder ID
@@ -148,6 +148,8 @@ The `id` field of the JSON response is `SHAREPOINT_DRIVE_ID`. Not in the officia
 ```text
 GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root/children
 ```
+
+Not in the official docs: this lists only the top level. For a nested folder, list each parent's children with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/items/ITEM_ID/children` until you reach it, or get it by path with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root:/FOLDER/PATH`, and use its `id` (Notes). If you cannot identify the folder, do not import: without a folder ID the whole drive is imported.
 
 ### Import from SharePoint (curl)
 
@@ -196,7 +198,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ## Notes
 
-- Adapted from the official docs: the Jira Python example keeps the returned `ImportRagFilesResponse` (google-cloud-aiplatform 2.10.0, `aiplatform_v1beta1`) and stops unless `imported_rag_files_count` is above 0 and `failed_rag_files_count` is 0, as in rag-quickstart.md.
+- Adapted from the official docs: the Jira Python example keeps the returned `ImportRagFilesResponse` (google-cloud-aiplatform 2.10.0, `aiplatform_v1beta1`) and stops if `failed_rag_files_count` is above 0 or no file was imported or skipped. Unlike rag-quickstart.md, which imports into a new corpus, 0 imported is not a failure here: re-importing unchanged files only skips them (Data deduplication).
 - Adapted from the official docs: the Jira REST and Python examples send both `projects` and `customQueries`. Discovery `aiplatform.v1` describes `projects` as "A list of Jira projects to import in their entirety.", so the examples here send only the JQL query; Python passes `jira_projects=[]` because `rag.JiraQuery` in google-cloud-aiplatform 2.10.0 is a dataclass with no field defaults.
 - Data sources:
   - Local file: Single-file upload with `upload_file`, up to 25 MB; a synchronous call.
@@ -219,7 +221,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Omitted: the Slack Python sample (it uses `protobuf.timestamp_pb2` and `SlackChannel` without importing them) and the SharePoint Python sample (`from vertexai.preview import rag`, `resources.SharePointSources`, `vertexai.init`). The source also shows Console steps.
 - Supported document types and file size limits: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-documents
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Not in the official docs: Microsoft Graph documents that "A **site** is identified by a unique ID that is a composite of the following values": "Site collection hostname (contoso.sharepoint.com)", "Site collection unique ID (GUID)" and "Site unique ID (GUID)" (https://learn.microsoft.com/en-us/graph/api/resources/site?view=graph-rest-1.0), and gives `GET /sites/{hostname}:/{server-relative-path}` to "Access a site by server-relative URL"; its example response `id` is `contoso.sharepoint.com,2C712604-1370-44E7-A1F5-426573FDA80A,2D2244C3-251A-49EA-93A8-39E1C3A060FE` (https://learn.microsoft.com/en-us/graph/api/site-get?view=graph-rest-1.0). Checked against `microsoftgraph/microsoft-graph-docs-contrib` commit `b3f17d6c390add0437ac482cf8f9f849f8a5eb60` (`api-reference/v1.0/`). The source's `/_api/site/id/` step is kept as written above. Graph gives `GET /sites/{siteId}/drive` "To access a Site's default document library" (https://learn.microsoft.com/en-us/graph/api/drive-get?view=graph-rest-1.0) and `GET /sites/{siteId}/drives` "To list the document libraries for a site" (https://learn.microsoft.com/en-us/graph/api/drive-list?view=graph-rest-1.0).
+- Not in the official docs: Microsoft Graph documents that "A **site** is identified by a unique ID that is a composite of the following values": "Site collection hostname (contoso.sharepoint.com)", "Site collection unique ID (GUID)" and "Site unique ID (GUID)" (https://learn.microsoft.com/en-us/graph/api/resources/site?view=graph-rest-1.0), and gives `GET /sites/{hostname}:/{server-relative-path}` to "Access a site by server-relative URL"; its example response `id` is `contoso.sharepoint.com,2C712604-1370-44E7-A1F5-426573FDA80A,2D2244C3-251A-49EA-93A8-39E1C3A060FE` (https://learn.microsoft.com/en-us/graph/api/site-get?view=graph-rest-1.0). Checked against `microsoftgraph/microsoft-graph-docs-contrib` commit `b3f17d6c390add0437ac482cf8f9f849f8a5eb60` (`api-reference/v1.0/`). The source's `/_api/site/id/` step is kept as written above. Graph gives `GET /sites/{siteId}/drive` "To access a Site's default document library" (https://learn.microsoft.com/en-us/graph/api/drive-get?view=graph-rest-1.0) and `GET /sites/{siteId}/drives` "To list the document libraries for a site" (https://learn.microsoft.com/en-us/graph/api/drive-list?view=graph-rest-1.0). It gives `GET /drives/{drive-id}/items/{item-id}/children` (https://learn.microsoft.com/en-us/graph/api/driveitem-list-children?view=graph-rest-1.0) and `GET /drives/{drive-id}/root:/{item-path}` (https://learn.microsoft.com/en-us/graph/api/driveitem-get?view=graph-rest-1.0).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the Slack and SharePoint URLs unquoted; the examples double-quote them.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Adapted from the official docs: `CUSTOM_QUERY` (JQL, free text) is read from `custom-query.txt` into a quoted variable and put in the body with `jq -n --arg` (needs `jq`) instead of the single-quoted `-d '...'` body, so quotes stay literal; the Jira `EMAIL` (`jira-email.txt`) and the SharePoint `SHAREPOINT_SITE_NAME` (`sharepoint-site-name.txt`) are read and inserted the same way, and an empty or missing file stops the command.

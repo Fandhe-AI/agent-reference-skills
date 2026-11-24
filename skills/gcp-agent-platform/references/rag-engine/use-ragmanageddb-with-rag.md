@@ -62,7 +62,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
 ```
 
-Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests on this page return a long-running operation (Discovery `aiplatform.v1beta1` and `aiplatform.v1`); poll its `name` on the same host and API version with `GET /VERSION/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before the next step; for `ragFiles.import`, also stop if `response.importedRagFilesCount` is missing or `"0"`, or if `response.failedRagFilesCount` (missing means 0), read as a number, is above 0 (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; its int64 counts are JSON strings and may be absent when 0).
+Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests on this page return a long-running operation (Discovery `aiplatform.v1beta1` and `aiplatform.v1`); poll its `name` on the same host and API version with `GET /VERSION/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before the next step; for `ragFiles.import`, also, reading a missing count as 0, stop if `response.failedRagFilesCount` is above 0 or if `response.importedRagFilesCount` and `response.skippedRagFilesCount` are both 0 (0 imported with skipped files is an unchanged re-import) (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; its int64 counts are JSON strings and may be absent when 0).
 
 ### Create a corpus with ANN (Python, Preview)
 

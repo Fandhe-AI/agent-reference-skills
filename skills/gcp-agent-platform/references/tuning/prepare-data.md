@@ -46,7 +46,7 @@ Each line of the JSONL file holds one example shaped like this schema (type name
 
 | Parameter | Description |
 |---|---|
-| `contents` | Required: `Content` The content of the current conversation with the model. For single-turn queries, this is a single instance. For multi-turn queries, this is a repeated field that contains conversation history and the latest request. |
+| `contents` | Required: `Content[]` The content of the current conversation with the model. It is an array even for single-turn queries (one element). For multi-turn queries, this is a repeated field that contains conversation history and the latest request. |
 | `systemInstruction` | Optional: `Content` See [Supported models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use#supported_models). Instructions for the model to steer it toward better performance. For example, "Answer as concisely as possible" or "Don't use technical terms in your response". The `text` strings count toward the token limit. The `role` field of `systemInstruction` is ignored and doesn't affect the performance of the model. > [!NOTE] > **Note:** Only `text` should be used in `parts` and content in each `part` should be in a separate paragraph. |
 | `tools` | Optional. A piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model. See [Function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling). |
 
@@ -77,7 +77,7 @@ Each line of the JSONL file holds one example shaped like this schema (type name
 - The source page has no sample JSONL line with real values; the schema above is the only code it shows.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Source inconsistency: the `contents` row says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so a single turn is a one-element array.
+- Corrected from the official docs: the source's table types `contents` as `Content` and says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so a single turn is a one-element array.
 
 ## Related
 

@@ -106,9 +106,12 @@ client.memory_banks.memories.generate(
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). In this and the following examples, `client` and `memory_bank` are the `agentplatform.Client` and the Memory Bank instance (`memory_bank = client.memory_banks.create()`) created in [api-quickstart.md](./api-quickstart.md); the official page does not define them.
 
-Adapted (not in the official docs): `"events": EVENTS` is written as `"events": events`, because the block defines the list as `events` and `EVENTS` is undefined.
+Adapted (not in the official docs): `"events": EVENTS` is written as `"events": events`, because the block defines the list as `events` and `EVENTS` is undefined. `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes).
 
 ```python
+if not AUTHENTICATED_USER_ID:
+    raise PermissionError("no authenticated user")
+SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 events =  [
   {
     "content": {
@@ -183,7 +186,12 @@ client.memory_banks.memories.generate(
 
 ### Data source: pre-extracted facts
 
+Adapted (not in the official docs): `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes).
+
 ```python
+if not AUTHENTICATED_USER_ID:
+    raise PermissionError("no authenticated user")
+SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 client.memory_banks.memories.generate(
     name=memory_bank.name,
     direct_memories_source={"direct_memories": [{"fact": "FACT"}]},
@@ -255,7 +263,8 @@ events =  [
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the payload example passed `"events": EVENTS` after defining `events =  [`.
 - Corrected from the official docs: the source's disable-consolidation fragment has no comma between `...` and `config=` (its `wait_for_completion` fragment has one); the comma is added here.
-- `SCOPE` and `file_name` are written as variable names, as in the source; assign your own values first (the Sessions examples set `SCOPE` themselves).
+- `file_name` is written as a variable name, as in the source; assign your own value first.
+- Adapted from the official docs: the source leaves `SCOPE` undefined; the events, Sessions and pre-extracted facts examples set `SCOPE = {"user_id": AUTHENTICATED_USER_ID}` per request and stop on an empty ID.
 - Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID.
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.
 - Not every interaction creates or updates memories: Memory Bank only persists information judged valuable for future interactions and matching at least one of the instance's memory topics. Sensitive or personal data is instructed to be excluded but the system is not infallible, so assume some may be stored.
