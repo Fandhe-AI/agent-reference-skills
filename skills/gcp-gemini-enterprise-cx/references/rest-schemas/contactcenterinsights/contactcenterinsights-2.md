@@ -1061,7 +1061,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `encryptionSpec` | GoogleCloudContactcenterinsightsV1EncryptionSpec | Required. The encryption spec used for CMEK encryption. It is required that the kms key is in the same region as the endpoint. The same key will be used for all provisioned resources, if encryption is available. If the `kms_key_name` field is left empty, no encryption will be enforced. |
+| `encryptionSpec` | GoogleCloudContactcenterinsightsV1EncryptionSpec | Required. The encryption spec used for CMEK encryption. It is required that the kms key is in the same region as the endpoint. The same key will be used for all provisioned resources, if encryption is available. If the `kms_key_name` field is left empty, no encryption will be enforced. `EncryptionSpec` has no `kmsKeyName` field; its key field is `kmsKey`, see Notes. |
 
 ### `GoogleCloudContactcenterinsightsV1Intent` fields
 
@@ -1374,7 +1374,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `answerSources` | `array<GoogleCloudContactcenterinsightsV1QaAnswerAnswerSource>` | Lists all answer sources containing one or more answer values of a specific source type, e.g., all system-generated answer sources, or all manual edit answer sources. |
-| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The answer value from this source. This field is populated by default, unless the question has a selection strategy configured to return multiple answer values, in which case `answer_values` will be populated instead. |
+| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The answer value from this source. This field is populated by default, unless the question has a selection strategy configured to return multiple answer values, in which case `answer_values` will be populated instead. No type in this Discovery document defines `answerValues`; see Notes. |
 | `conversation` | string | The conversation the answer applies to. |
 | `qaQuestion` | string | The QaQuestion answered by this answer. |
 | `questionBody` | string | Question text. E.g., "Did the agent greet the customer?" |
@@ -1384,7 +1384,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The answer value from this source. This field is populated by default, unless the question has a selection strategy configured to return multiple answer values, in which case `answer_values` will be populated instead. |
+| `answerValue` | GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue | The answer value from this source. This field is populated by default, unless the question has a selection strategy configured to return multiple answer values, in which case `answer_values` will be populated instead. No type in this Discovery document defines `answerValues`; see Notes. |
 | `sourceType` | string enum | What created the answer. Values: `SOURCE_TYPE_UNSPECIFIED`, `SYSTEM_GENERATED`, `MANUAL_EDIT`. |
 
 ### `GoogleCloudContactcenterinsightsV1QaAnswerAnswerValue` fields
@@ -1956,6 +1956,8 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Added from the official analysis rules page (https://docs.cloud.google.com/gemini-enterprise-cx/insights/analysis-rule), not in the Discovery document: "CX Insights denies any updates to the old analysis configuration settings, and that configuration is disregarded in favor of the analysis rules." That page links to the `v1` `Settings` resource, so this page does not state it for the `V1alpha1` or `V1main` copies..
 - Corrected from the source proto (googleapis commit `2ebce05`): the `objectUri` format of `ExportIssueModelRequest.GcsDestination` and `ImportIssueModelRequest.GcsSource` lost its angle-bracket placeholders in the Discovery document (`gs:///`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
 - Corrected from the source proto (googleapis commit `2ebce05`): the format of `RuntimeAnnotationUserInput.generatorName` lost its angle-bracket placeholders in the Discovery document (`projects//locations//generators/`). The `V1alpha1` and `V1main` copies are not in the public proto and have the same Discovery text.
+- Source inconsistency: the `answerValue` descriptions of `QaAnswer` and `QaAnswerAnswerSource` say `answer_values` is populated for a question that returns multiple answer values, but no type in the Discovery document defines `answerValues` and the public proto (googleapis commit `2ebce05`) has no `answer_values`. The REST JSON key, type and parent object for multiple values are not confirmed.
+- Source inconsistency: `InitializeEncryptionSpecRequest.encryptionSpec` names a `kms_key_name` field, but `EncryptionSpec` defines `kmsKey` (`kms_key` in the source proto), which is marked Required.
 - A field marked `google.protobuf.Any` is `map<string, any>` in the Discovery document, whose definition says "Contains field @type with type URL". The protobuf JSON mapping (https://protobuf.dev/programming-guides/json/) writes it as an object with `@type` and the fields of the embedded message; a message with a special JSON form (such as `Duration`) goes in a `value` field next to `@type`.
 - Deprecated: `GoogleCloudContactcenterinsightsV1GcsSource.audioUri` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `audio_uris` instead." REST JSON field name of the replacement (a separate field with its own type; see its row): `audioUris` (`audio_uris` in the description).
 - Deprecated: `GoogleCloudContactcenterinsightsV1GenerativeInsights.chartConversations` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
