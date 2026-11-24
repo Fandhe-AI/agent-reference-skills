@@ -14,7 +14,7 @@ Open the Model Garden page in the Google Cloud console (https://console.cloud.go
 
 ### Restrict which models users can access (borrowed snippet)
 
-The YAML below replaces the whole policy when applied, so first read the current one with `gcloud org-policies describe vertexai.allowedModels --organization=ORGANIZATION_ID` and keep its existing rules (add to an existing unconditional `values` rule, not a second one; review the access change before replacing `allowAll` / `denyAll`), any `condition` on them, and `inheritFromParent`, plus any `dryRunSpec` and the `spec.etag` (and any top-level `etag`) you read, in the file you apply (start from the fetched policy); if the update fails with `ABORTED`, re-read the policy and merge your change.
+The YAML below replaces the whole policy when applied; first read the current one at the target's level and merge your change into it, as in [control-model-access.md](./control-model-access.md).
 
 A Model Garden organization policy can allow or deny specific models and actions at the organization, folder, or project level:
 
