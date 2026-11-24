@@ -77,6 +77,7 @@ Each line of the JSONL file holds one example shaped like this schema (type name
 - The source page has no sample JSONL line with real values; the schema above is the only code it shows.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the `contents` row says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so a single turn is a one-element array.
 
 ## Related
 

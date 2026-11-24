@@ -42,6 +42,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
 ```
 
+Not in the official docs: `ragCorpora.create` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before using the corpus.
+
 ## Options / Props
 
 ### Spanner mode versus Serverless mode

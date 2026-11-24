@@ -62,6 +62,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
 ```
 
+Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests on this page return a long-running operation (Discovery `aiplatform.v1beta1` and `aiplatform.v1`); poll its `name` on the same host and API version with `GET /VERSION/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before the next step.
+
 ### Create a corpus with ANN (Python, Preview)
 
 Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `TREE_DEPTH` / `LEAF_COUNT` are set to the defaults that the source's comments give (2 and 500).

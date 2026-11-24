@@ -43,6 +43,8 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
   "https://${ENDPOINT}/v1beta1/projects/${PROJECT_ID}/locations/us-central1/ragCorpora" )
 ```
 
+Not in the official docs: `ragCorpora.create` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before using the corpus.
+
 ## Options / Props
 
 ### Embedding model types
