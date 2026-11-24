@@ -25,7 +25,7 @@ for response in responses:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
 
-The REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). For a Gemini 2.5 and earlier job in a single region such as `us-central1` (as created in [use.md](./use.md)), the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` (`https://REGION-aiplatform.googleapis.com` for the model) with the same path.
+The REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `TUNING_JOB_REGION` to `us` (`aiplatform.us.rep.googleapis.com`). For a Gemini 2.5 and earlier job in a single region such as `us-central1` (as created by the Gemini 2.5 and earlier REST example in use.md), the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` (`https://REGION-aiplatform.googleapis.com` for the model) with the same path. Not in the official docs: get, list and cancel a job in the location it was created in.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 

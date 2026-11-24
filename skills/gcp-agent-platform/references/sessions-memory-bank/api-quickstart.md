@@ -118,18 +118,17 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 
 By resource name:
 
-Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The memory ID (the last segment of `MEMORY_NAME`) is fetched and deleted under `memory_bank.name`, and unless its `scope` equals `SCOPE` the example stops with `PermissionError`. The returned operation is saved and its `name` printed (Notes).
+Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The example stops with `PermissionError` unless `MEMORY_NAME` is a memory directly under `memory_bank.name` (non-empty ID without `/`, `?` or `#`) and that memory's `scope` equals `SCOPE`; the same `MEMORY_NAME` is fetched and deleted. The returned operation is saved and its `name` printed (Notes).
 
 ```python
-memory_id = MEMORY_NAME.rsplit("/", 1)[-1]
-if not memory_id or "?" in memory_id or "#" in memory_id:
-    raise ValueError("unsupported MEMORY_NAME")
-memory_name = f"{memory_bank.name}/memories/{memory_id}"
-memory = client.memory_banks.memories.get(name=memory_name)
+parent, sep, memory_id = MEMORY_NAME.rpartition("/memories/")
+if not sep or not parent or parent != memory_bank.name or not memory_id or any(c in memory_id for c in "/?#"):
+    raise PermissionError("MEMORY_NAME is not a memory of this Memory Bank")
+memory = client.memory_banks.memories.get(name=MEMORY_NAME)
 if memory.scope != SCOPE:
     raise PermissionError("the memory is not in this scope")
 operation = client.memory_banks.memories.delete(
-    name=memory_name,
+    name=MEMORY_NAME,
 )
 print(operation.name)
 ```
@@ -202,7 +201,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`. Retrieval returns only "memories that have the exact same scope (independent of order) as the retrieval request" (fetch memories page), so the examples use the same `SCOPE` to generate, create and retrieve.
 - `FACT`: Pre-extracted fact to consolidate; up to 5 pre-extracted facts per request, as `{"direct_memories": [{"fact": "fact 1"}, {"fact": "fact 2"}]}`.
 - `MEMORY_NAME`: Memory to delete.
-- Adapted from the official docs: the source deletes `MEMORY_NAME` as given. On a shared backend a name taken from a request could point at another memory bank or another user's memory, so the example takes only the memory ID and addresses it under `memory_bank.name` (Discovery `aiplatform.v1beta1`: `memoryBanks.memories.get` and `.delete` take `projects/{projectsId}/locations/{locationsId}/memoryBanks/{memoryBanksId}/memories/{memoriesId}`; `memory_banks.create()` returns `MemoryBank(name=operation.response.name)`, "`projects/{project}/locations/{location}/memoryBanks/{memory_bank}`"), fetches it with `memories.get` (google-cloud-agentplatform 2.10.0) and deletes it only if its `scope` is `SCOPE` ("Memories are isolated within their scope."). `Memory.name` is not compared: the source and the `Memory.name` description give `.../reasoningEngines/{reasoning_engine}/memories/{memory}`, while the Discovery `memoryBanks` paths use `.../memoryBanks/...`. `?` and `#` are rejected because the SDK puts the name into the request path as is. Build `SCOPE` from the authenticated caller.
+- Adapted from the official docs: the source deletes `MEMORY_NAME` as given. On a shared backend a name taken from a request could point at another memory bank or another user's memory, so the example requires the part before the last `/memories/` to equal `memory_bank.name` and the ID after it to be non-empty without `/`, and passes that same name to get and delete (Discovery `aiplatform.v1beta1`: `memoryBanks.memories.get` and `.delete` take `projects/{projectsId}/locations/{locationsId}/memoryBanks/{memoryBanksId}/memories/{memoriesId}`; `memory_banks.create()` returns `MemoryBank(name=operation.response.name)`, "`projects/{project}/locations/{location}/memoryBanks/{memory_bank}`"), fetches it with `memories.get` (google-cloud-agentplatform 2.10.0) and deletes it only if its `scope` is `SCOPE` ("Memories are isolated within their scope."). A name in the source's and the `Memory.name` description's form, `.../reasoningEngines/{reasoning_engine}/memories/{memory}`, is rejected, since these paths use `.../memoryBanks/...`; whether the `memory_banks` calls return names in that form is not documented. `?` and `#` are rejected because the SDK puts the name into the request path as is. Build `SCOPE` from the authenticated caller.
 - `FILTER_STRING`: EBNF-syntax filter (https://google.aip.dev/assets/misc/ebnf-filtering.txt) against system fields: `create_time`, `update_time`, `fact` and `topics`.
 - `FILTER_GROUPS`: List of dictionaries or objects filtering against memory metadata.
 - The purge operation returns a purge count (`operation.response.purge_count`).
