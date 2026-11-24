@@ -50,7 +50,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): `model="gemini-3.5-flash"` is written `model="gemini-2.5-flash"`, a Gemini 2.5 model from the `thinking_budget` table and the model of the source's Node.js `thinkingBudget` sample (Notes).
+Adapted (not in the official docs): `model="gemini-3.5-flash"` is written `model="gemini-2.5-flash"`, the model of the source's Node.js `thinkingBudget` sample (Notes).
 
 ```python
 from google import genai

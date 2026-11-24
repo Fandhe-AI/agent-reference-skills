@@ -18,7 +18,7 @@ Put the weights in a dedicated bucket first: the official Cloud Storage notebook
 
 Create the service account and grant it read access on that bucket only (`BUCKET_NAME` is the bucket in `model_id`).
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, grants `roles/storage.objectViewer` on the bucket instead of the whole project, added `--condition=None`, and chained the grant with `&&`, without the source's comment line between the commands (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, grants `roles/storage.objectViewer` on the bucket instead of the whole project, added `--condition=None`, and chained the grant with `&&` (Notes).
 
 ```bash
 gcloud iam service-accounts create SERVICE_ACCOUNT_NAME \

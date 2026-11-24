@@ -154,6 +154,8 @@ print(response.text)
 
 ### REST: GenerateContent API
 
+Replace `GENERATE_RESPONSE_METHOD` with `streamGenerateContent` or `generateContent` (Notes).
+
 Adapted (not in the official docs): the host is written `API_HOST` (the `global`, `us`, `eu` or regional host) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
 ```text

@@ -10,7 +10,7 @@ Express mode (Preview) lets developers with a `@gmail.com` Google Account sign u
 
 ### Python with an API key
 
-Adapted (not in the official docs): the API key comes from the `GOOGLE_API_KEY` environment variable, not a string literal; the model is `gemini-2.5-flash`, listed in the express mode table in Options / Props, instead of the source's `gemini-3.5-flash` (Notes); the example-response comment lines after `print(response.text)` are left out.
+Adapted (not in the official docs): the API key comes from the `GOOGLE_API_KEY` environment variable, not a string literal; the model is `gemini-2.5-flash` instead of the source's `gemini-3.5-flash` (Notes); the example-response comment lines after `print(response.text)` are left out.
 
 ```python
 import os

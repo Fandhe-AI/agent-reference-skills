@@ -64,7 +64,7 @@ for chunk in chat_session.send_message_stream("Why is the sky blue?"):
 
 ### REST: multi-turn request
 
-Replace the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders in the body before sending.
+Replace `GENERATE_RESPONSE_METHOD` (`streamGenerateContent` or `generateContent`) and the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders before sending.
 
 Adapted (not in the official docs): the body goes to `curl` on stdin (`-d @-`) instead of through `request.json`, so a leftover file cannot be sent; each `parts` is an array (Notes). `TEXT1` and `TEXT2` are JSON string contents: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`). Added `--fail-with-body` (HTTP errors exit non-zero). Added `--no-buffer` and `--globoff` (Notes). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the host from `LOCATION` (`global`, `us`, `eu` or a region such as `us-central1`) and stops on other values (Notes).
 
