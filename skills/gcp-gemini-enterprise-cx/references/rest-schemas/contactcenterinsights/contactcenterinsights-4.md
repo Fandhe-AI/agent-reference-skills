@@ -1106,7 +1106,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `qaQuestionTag` | GoogleCloudContactcenterinsightsV1alpha1QaQuestionTag | Required. The QaQuestionTag to update. |
-| `updateMask` | string (google-fieldmask) | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* the name of the tag (the Discovery document calls it `qa_question_tag_name`, which `QaQuestionTag` does not define; see Notes) \* `qa_question_ids` - the list of questions the tag applies to |
+| `updateMask` | string (google-fieldmask) | Optional. The list of fields to be updated. All possible fields can be updated by passing `*`, or a subset of the following updateable fields can be provided: \* the name of the tag (the Discovery document calls it `qa_question_tag_name`, which `QaQuestionTag` does not define; see Notes) \* `qaQuestionIds` (`qa_question_ids` in the description; REST JSON field masks use lowerCamelCase) - the list of questions the tag applies to |
 
 ### `GoogleCloudContactcenterinsightsV1alpha1UploadConversationMetadata` fields
 
