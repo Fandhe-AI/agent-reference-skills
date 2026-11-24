@@ -1,0 +1,74 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-observability
+---
+
+# Model Observability Dashboard
+
+Prebuilt Agent Platform dashboard (Google Cloud Observability) for the behavior, health and performance of fully-managed models (Model as a Service, MaaS: Gemini models and partner models with managed endpoints), plus how to monitor endpoint traffic in Metrics Explorer.
+
+## Signature / Usage
+
+The page has no code; it is a Console / Metrics Explorer procedure. In Metrics Explorer, search `Gemini Enterprise Agent Platform Endpoint`, pick the **Agent Platform Endpoint \> Prediction** category and select a metric. To filter for a model such as `gemini-2.0-flash-001`, use `endpoint_id = gemini-2p0-flash-001` (the `.` in the model version is replaced with a `p`).
+
+Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring (an API call to a model endpoint, the traffic this dashboard measures):
+
+Adapted (not in the official docs): the fixed request body from the abuse-monitoring page, without its `labels`, goes to `curl` on stdin (`-d @-`), so no request file is written or read (Notes). Added `--fail-with-body` (HTTP errors exit non-zero). The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+
+```bash
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --fail-with-body -X POST \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d @- \
+     "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/publishers/google/models/gemini-3.5-flash:generateContent" << 'EOF'
+{
+  "contents": [
+    {
+      "role": "user",
+      "parts": [
+        {
+          "text": "Summarize the key responsibilities of an API gateway."
+        }
+      ]
+    }
+  ]
+}
+EOF
+)
+```
+
+## Options / Props
+
+### Endpoint metrics selectable in Metrics Explorer
+
+| Metric | Category |
+|---|---|
+| `prediction/online/error_count` | Agent Platform Endpoint > Prediction |
+| `prediction/online/prediction_count` | Agent Platform Endpoint > Prediction |
+| `prediction/online/prediction_latencies` | Agent Platform Endpoint > Prediction |
+| `prediction/online/response_count` | Agent Platform Endpoint > Prediction |
+
+### Charts with a 1-second resolution option
+
+| Chart |
+|---|
+| Model requests per second (QPS) |
+| Token count by model |
+| Model invocations by response code |
+| Model invocations error rate (%) |
+| The charts in the Tokens section |
+
+## Notes
+
+- Metrics from self-hosted models aren't included. The dashboard shows a subset of Cloud Monitoring metrics (for example requests per second (QPS), token throughput, first token latencies, API error rates); metric descriptions are in the "`aiplatform`" section of the Google Cloud metrics page.
+- Limitation: metrics are captured only for API calls to a model's endpoint; Google Cloud console usage such as Agent Studio is not added. The observability section appears only if you or another user has made API calls to a MaaS model in the project.
+- 1-second resolution requires inference request metadata logging on the project and a `_Default` log bucket upgraded to Observability Analytics. Logging covers Gemini and Claude models, on Provisioned Throughput and every pay-as-you-go option that the logs support; Cloud Logging charges apply. Each chart drop-down defaults to "1-minute resolution from metrics" and adds "1-second resolution from logs"; set the time range to 200 seconds or less to see one point per second (longer ranges show the per-second average of each bucket). Until logging is on, the legend shows "No inference request logs in this window. Turn on logging to see 1-second data."
+- Aggregation example: **Sum** of `response_code`. Optional alerts: see Manage alerting policies in Cloud Monitoring. Logs and metrics are the domain of `gcp-observability`.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-observability (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: this page has no request body. The body is the abuse-monitoring page's example without `labels`, so the traffic is not tagged with that page's sample `safety_identifier`. The here-document goes to `curl` directly (`man curl` 8.7.1, `-d`: "the rest should be a file name to read the data from, or - if you want curl to read the data from stdin"), so no file is created and an existing file is neither sent nor changed.
+- Adapted from the official docs: this page has no command; the `curl` command on the abuse-monitoring page, where the snippet comes from, has no `--fail-with-body`.
+- Corrected from the official docs: the abuse-monitoring page's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first (`-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`). On gcloud 593.0.0, `log_http=false` still logged the token.
+
+## Related
+
+- [abuse-monitoring.md](./abuse-monitoring.md)
