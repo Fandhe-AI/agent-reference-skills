@@ -34,13 +34,18 @@ Memory Bank keeps an isolated collection of memories for each scope. Each memory
 
 ### Retrieve memories by scope
 
-`client` and `memory_bank` are created in api-quickstart.md, which builds the scope from the authenticated user (`SCOPE`); never take it from request input. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart.
+`client` and `memory_bank` are created in api-quickstart.md. Build `SCOPE` per request from `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication, never from request input (as in generate-memories.md). Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart.
+
+Adapted (not in the official docs): the scope is the authenticated caller's `SCOPE` instead of the literal user ID; an empty ID stops the example (Notes).
 
 ```python
-# Retrieve memories for User ID 123.
+if not AUTHENTICATED_USER_ID:
+    raise PermissionError("no authenticated user")
+SCOPE = {"user_id": AUTHENTICATED_USER_ID}
+# Retrieve memories for the caller's scope.
 retrieved_memories = client.memory_banks.memories.retrieve(
     name=memory_bank.name,
-    scope={"user_id": "123"}
+    scope=SCOPE
 ).page
 ```
 
@@ -72,6 +77,7 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 - Prompt injection and memory poisoning: see the governance bullets in these Notes; this is the agent builder's responsibility in addition to Agent Platform shared responsibility.
 - The block above is the only code on the source page; its `...` elisions are the source's.
 - The source links quickstarts (REST API and ADK), setup, event ingestion, fetch memories, revisions, IAM conditions and Memory Bank ADK usage; those pages are not in this category.
+- Adapted from the official docs: the retrieve example used `scope={"user_id": "123"}` and the comment `# Retrieve memories for User ID 123.`; it builds `SCOPE` from `AUTHENTICATED_USER_ID` instead.
 - Distinct from Claude Code memory (CLAUDE.md, auto-memory) and from Anthropic or OpenAI agent memory features: this is the Google Agent Platform managed memory service for agents built with ADK or Agent Runtime.
 
 ## Related
