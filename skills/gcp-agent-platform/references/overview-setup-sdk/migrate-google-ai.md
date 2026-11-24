@@ -18,7 +18,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Not in the official docs: `genai.Client()` arguments override these variables; drop `vertexai=False` / `api_key=`, check that requests reach `aiplatform.googleapis.com`, then do Step 3 (Notes).
+Not in the official docs: `genai.Client()` arguments override these variables; drop `vertexai=False` / `api_key=`, check that an ADC call to your `projects/PROJECT_ID/locations/LOCATION` succeeds, then do Step 3 (Notes).
 
 ## Options / Props
 
