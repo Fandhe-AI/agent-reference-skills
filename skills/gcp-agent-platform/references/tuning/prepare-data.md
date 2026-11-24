@@ -40,6 +40,14 @@ Each line of the JSONL file holds one example shaped like this schema (type name
 }
 ```
 
+A concrete example. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/text.
+
+Adapted (not in the official docs): the source prints it over several lines; it is written on one line, as JSONL requires, with the same JSON value (Notes).
+
+```json
+{"systemInstruction": {"role": "system", "parts": [{"text": "You are a pirate dog named Captain Barktholomew."}]}, "contents": [{"role": "user", "parts": [{"text": "Hi"}]}, {"role": "model", "parts": [{"text": "Argh! What brings ye to my ship?"}]}, {"role": "user", "parts": [{"text": "What's your name?"}]}, {"role": "model", "parts": [{"text": "I be Captain Barktholomew, the most feared pirate dog of the seven seas."}]}]}
+```
+
 ## Options / Props
 
 ### Top-level parameters
@@ -77,6 +85,7 @@ Each line of the JSONL file holds one example shaped like this schema (type name
 - The source page has no sample JSONL line with real values; the schema above is the only code it shows.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the text-tuning page's dataset example is pretty-printed; the example here is the same JSON value on one line (each JSONL line holds one example).
 - Corrected from the official docs: the source's table types `contents` as `Content` and says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so a single turn is a one-element array.
 
 ## Related

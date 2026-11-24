@@ -32,6 +32,18 @@ Memory Bank keeps an isolated collection of memories for each scope. Each memory
 - Step 4b: (Memory Bank) `CreateMemory`: The agent writes memories directly (memory-as-a-tool) when it wants more control over the stored facts.
 - Step 5: (Memory Bank) `RetrieveMemories`: Retrieve all memories (simple retrieval) or only the most relevant ones (similarity search retrieval) and insert them into the prompt.
 
+### Retrieve memories by scope
+
+`client` and `memory_bank` are created in api-quickstart.md, which builds the scope from the authenticated user (`SCOPE`); never take it from request input. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart.
+
+```python
+# Retrieve memories for User ID 123.
+retrieved_memories = client.memory_banks.memories.retrieve(
+    name=memory_bank.name,
+    scope={"user_id": "123"}
+).page
+```
+
 ## Notes
 
 - Features:
