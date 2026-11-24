@@ -12,7 +12,7 @@ Thinking is enabled by default in supported Gemini models. Because model behavio
 
 ### Gemini 3 and later: `thinking_level`
 
-The source uses the placeholder `THINKING_LEVEL_VALUE`; replace it with one of the values in the comment (see the `thinking_level` values in Notes and the per-model table below).
+The source uses the placeholder `THINKING_LEVEL_VALUE`; replace it with a value from the comment (see the tables below).
 
 Before you run this example (not in the official docs for this page): `genai.Client()` connects to Agent Platform only when the environment selects it. Set `GOOGLE_GENAI_USE_ENTERPRISE=True`, `GOOGLE_CLOUD_PROJECT` and `GOOGLE_CLOUD_LOCATION`, as the official SDK setup does (sdks-overview.md in overview-setup-sdk), and set up Application Default Credentials (locally `gcloud auth application-default login`; gcp-auth.md in overview-setup-sdk). google-genai 3.6.1 also reads the older `GOOGLE_GENAI_USE_VERTEXAI`.
 

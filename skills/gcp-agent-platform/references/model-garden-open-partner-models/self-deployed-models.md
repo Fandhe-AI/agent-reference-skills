@@ -16,7 +16,7 @@ Model Garden lets you self-deploy open, partner, and custom models on Agent Plat
 
 The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a partner model: for the partner model you enabled, follow [deploy-partner-models.md](./deploy-partner-models.md).
 
-Deploy example (borrowed snippet; install the `google-cloud-agentplatform` package first, it provides `agentplatform`):
+Deploy example (borrowed snippet; install `google-cloud-agentplatform` for `agentplatform`; it sends `accept_eula=True`: run only if you accept the Llama 3.3 model card license):
 
 ```python
 import agentplatform

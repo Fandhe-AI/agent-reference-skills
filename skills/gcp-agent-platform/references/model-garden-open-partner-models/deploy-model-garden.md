@@ -14,7 +14,7 @@ In Model Garden, in the **Features** filter, select **Open models** and **One-cl
 
 ### Deploy with the Agent Platform SDK for Python
 
-To run this example, install the `google-cloud-agentplatform` package first; it provides `agentplatform`.
+Install `google-cloud-agentplatform` (for `agentplatform`) first; it sends `accept_eula=True`: run only if you accept the model card license.
 
 ```python
 import agentplatform
