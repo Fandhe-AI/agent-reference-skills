@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/mi
 
 # Migrate from the Gemini Developer API to Agent Platform
 
-Guidance for moving Gemini API applications (Google AI Studio) to the Gemini API on Agent Platform: feature differences, APIs to enable, and three migration steps (prompts, training data, deleting unused API keys).
+Moving Gemini API (Google AI Studio) apps to Agent Platform: feature differences, APIs to enable, and three migration steps (prompts, training data, deleting unused API keys).
 
 ## Signature / Usage
 
@@ -17,6 +17,8 @@ export GOOGLE_CLOUD_PROJECT=GOOGLE_CLOUD_PROJECT
 export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
+
+Not in the official docs: `genai.Client()` arguments override these variables; drop `vertexai=False` / `api_key=`, check that requests reach `aiplatform.googleapis.com`, then do Step 3 (Notes).
 
 ## Options / Props
 
@@ -52,7 +54,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 - Step 3, delete unused API keys: deleting takes a few minutes to propagate, after which traffic using the key is rejected. If you delete a key still used in production, recover it with `gcloud beta services api-keys undelete`. The gcloud 593.0.0 help for `gcloud services api-keys undelete KEY` says "API Keys that are deleted will be retained in the system for 30 days." and gives `KEY` as "ID of the key or fully qualified identifier for the key" (for example `projects/myproject/locations/global/keys/1234`); `--key-string` would put the key in the command's arguments (not in the official docs). Confirm the key is unused before deleting.
 - Agent Gateway and Google Workspace integrations might require enabling additional APIs.
 - This page is about the Agent Platform endpoint and IAM; the Gemini Developer API and its API keys are the `google-gemini-api` skill.
-- The source has no code block; the snippet is borrowed from the SDK overview page and shows the Gen AI SDK switch from the Gemini Developer API to the Agent Platform endpoint. `GOOGLE_GENAI_USE_ENTERPRISE` is read by google-genai 3.6.1 (`google/genai/_api_client.py`), which also still accepts the older `GOOGLE_GENAI_USE_VERTEXAI` used on some other pages.
+- The source has no code block; the snippet is borrowed from the SDK overview page. `GOOGLE_GENAI_USE_ENTERPRISE` is read by google-genai 3.6.1 (`google/genai/_api_client.py`), which also still accepts the older `GOOGLE_GENAI_USE_VERTEXAI` used on some other pages.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The Authentication cell is the source's; Agent Platform also takes user ADC ([authentication.md](./authentication.md)) and API keys ([api-keys.md](./api-keys.md)).

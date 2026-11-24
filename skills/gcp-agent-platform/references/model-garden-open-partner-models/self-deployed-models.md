@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/mo
 
 # Self-Deployed Models
 
-Model Garden lets you self-deploy open, partner, and custom models on Agent Platform. Unlike serverless MaaS offerings, self-deployed models run within your Google Cloud project and VPC network, giving you full control over the deployment environment.
+Model Garden lets you self-deploy open, partner, and custom models on Agent Platform. Unlike serverless MaaS offerings, self-deployed models run within your Google Cloud project and VPC network, giving you full control over the deployment environment. Partner-model inference: shared public endpoint only (Notes).
 
 ## Signature / Usage
 

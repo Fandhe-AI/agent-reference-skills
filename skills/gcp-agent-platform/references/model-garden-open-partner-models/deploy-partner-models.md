@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/pa
 
 # Deploy Self-Deployable Partner Models
 
-Model Garden lets you self-deploy select partner models (Preview). Self-deployed models aren't serverless; you must deploy them on Gemini Enterprise Agent Platform before use. They deploy within your Google Cloud project and VPC network. Purchase goes through Google Cloud Marketplace, then one-click deployment to an Agent Platform endpoint from the console or the Agent Platform SDK for Python.
+Model Garden lets you self-deploy select partner models (Preview). Self-deployed models aren't serverless; you must deploy them before use. They deploy within your Google Cloud project and VPC network; inference: shared public endpoint only (Notes). Purchase goes through Google Cloud Marketplace, then one-click deployment to an Agent Platform endpoint from the console or the Agent Platform SDK for Python.
 
 ## Signature / Usage
 
