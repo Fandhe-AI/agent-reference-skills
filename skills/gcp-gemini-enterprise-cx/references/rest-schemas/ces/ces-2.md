@@ -1900,21 +1900,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `agents` | `array<Agent>` | The list of agents. |
-| `nextPageToken` | string | A token that can be sent as ListAgentsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListAgentsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListAppVersionsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `appVersions` | `array<AppVersion>` | The list of app versions. |
-| `nextPageToken` | string | A token that can be sent as ListAppVersionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListAppVersionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListAppsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `apps` | `array<App>` (definitions by version: [`App` (v1)](./ces-1.md#app), [`App` (v1beta)](./ces-1.md#app-v1beta)) | The list of apps. |
-| `nextPageToken` | string | A token that can be sent as ListAppsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListAppsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 | `unreachable` | `array<string>` | Unordered list. Locations that could not be reached. |
 
 ### `ListAssistantSessionsResponse` fields
@@ -1922,21 +1922,21 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `assistantSessions` | `array<AssistantSession>` | The list of assistant sessions. |
-| `nextPageToken` | string | Optional. A token that can be sent as ListAssistantSessionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | Optional. A token that can be sent as ListAssistantSessionsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListChangelogsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `changelogs` | `array<Changelog>` | The list of changelogs. |
-| `nextPageToken` | string | A token that can be sent as ListChangelogsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListChangelogsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListConversationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `conversations` | `array<Conversation>` | The list of conversations. |
-| `nextPageToken` | string | A token that can be sent as ListConversationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListConversationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListDeploymentsResponse` fields
 
@@ -1950,14 +1950,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `evaluationDatasets` | `array<EvaluationDataset>` | The list of evaluation datasets. |
-| `nextPageToken` | string | A token that can be sent as ListEvaluationDatasetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListEvaluationDatasetsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ### `ListEvaluationExpectationsResponse` fields
 
 | Field | Type | Description |
 |---|---|---|
 | `evaluationExpectations` | `array<EvaluationExpectation>` | The list of evaluation expectations. |
-| `nextPageToken` | string | A token that can be sent as ListEvaluationExpectationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. |
+| `nextPageToken` | string | A token that can be sent as ListEvaluationExpectationsRequest.page_token to retrieve the next page. Absence of this field indicates there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`page_token` is the proto field name). |
 
 ## Notes
 
