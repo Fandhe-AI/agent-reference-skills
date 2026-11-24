@@ -37,7 +37,7 @@ After you upgrade, specify your project ID and location instead of your API key,
 https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
-For `global`, the host has no `LOCATION-` prefix (Notes).
+For `global`, the host has no `LOCATION-` prefix; `us` and `eu` use `aiplatform.us.rep.googleapis.com` and `aiplatform.eu.rep.googleapis.com` (Notes).
 
 ## Options / Props
 
@@ -79,7 +79,7 @@ For `global`, the host has no `LOCATION-` prefix (Notes).
 - The source also shows the Console steps for sign-up, key management, billing, and upgrade (**Activate now** in Agent Studio).
 - Express mode API keys do not generate customer-accessible `DATA_READ` audit logs.
 - Express mode API keys are Google Cloud API keys for the Agent Platform endpoint (`vertexai=True`); Gemini Developer API keys from Google AI Studio and the Gen AI SDK against that API are the `google-gemini-api` skill.
-- Not on this official page: for `global`, the host is `aiplatform.googleapis.com` and the path keeps `locations/global`, as the official function calling page writes it.
+- Not on this official page: for `global`, the host is `aiplatform.googleapis.com` and the path keeps `locations/global`, as the official function calling page writes it. For exactly `us` and `eu`, the locations page lists `aiplatform.us.rep.googleapis.com` and `aiplatform.eu.rep.googleapis.com` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

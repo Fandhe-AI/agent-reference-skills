@@ -40,7 +40,7 @@ gcloud projects add-iam-policy-binding  PROJECT_ID \
 - `PRINCIPAL` takes the form `user|group|serviceAccount:email` or `domain:domain`, for example `user:cloudysanfrancisco@gmail.com`, `group:admins@example.com`, `serviceAccount:test123@example.domain.com`, or `domain:example.domain.com`.
 - The source's sample output shows `roles/roles/consumerprocurement.entitlementManager`; the correct role is the one in the command, `roles/consumerprocurement.entitlementManager`.
 - The source also shows the console flow (IAM page > **Edit principal** > add the two roles > **Save**).
-- Both bindings are granted at project level; grant them only to the principals that need open models.
+- Both bindings are project-level. Per the table, the entitlement role enables models and `aiplatform.endpoints.predict` sends prompts, so a principal that only calls an enabled model needs only the latter (not in the official docs).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/grant-access-open-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.

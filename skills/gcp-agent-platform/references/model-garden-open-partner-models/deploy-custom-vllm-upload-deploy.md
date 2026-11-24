@@ -41,10 +41,10 @@ SERVICE_ACCOUNT_EMAIL = f"{SERVICE_ACCOUNT_NAME}@PROJECT_ID.iam.gserviceaccount.
 
 ### Upload to Model Registry and deploy
 
-Adapted (not in the official docs): registers the image by digest, read from your build's own tag so a concurrent build cannot change it (Notes). Replace `sha256:PUSHED_IMAGE_DIGEST` with the output of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu:BUILD_ID --format='value(image_summary.digest)'`, where `BUILD_ID` is the `ID` that `gcloud builds submit` prints.
+Adapted (not in the official docs): registers the image by digest, read from your build's own tag so a concurrent build cannot change it (Notes). Replace `PUSHED_IMAGE_DIGEST` with the whole output (`sha256:...`) of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu:BUILD_ID --format='value(image_summary.digest)'`, where `BUILD_ID` is the `ID` that `gcloud builds submit` prints.
 
 ```python
-DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu@sha256:PUSHED_IMAGE_DIGEST"
+DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu@PUSHED_IMAGE_DIGEST"
 ```
 
 Adapted (not in the official docs): `model_id` is a Cloud Storage URI and the Hugging Face token variable is removed, because the official sample's token would be stored on the model (Notes). Use the `BUCKET_NAME` of the grant above, with no trailing slash.

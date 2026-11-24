@@ -10,7 +10,7 @@ Many open models on Agent Platform are fully managed, serverless APIs using the 
 
 ### Before you begin
 
-Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commerce Consumer Procurement API (`cloudcommerceconsumerprocurement.googleapis.com`), then open the model's Model Garden card and click **Enable**. Required roles on the project: Agent Platform User (`roles/aiplatform.user`) and Consumer Procurement Entitlement Manager (`roles/consumerprocurement.entitlementManager`). The Python samples also need `pip install openai google-auth requests` and Application Default Credentials (ADC).
+Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commerce Consumer Procurement API (`cloudcommerceconsumerprocurement.googleapis.com`), then open the model's Model Garden card and click **Enable**. Required roles on the project: Agent Platform User (`roles/aiplatform.user`) and Consumer Procurement Entitlement Manager (`roles/consumerprocurement.entitlementManager`); callers of an enabled model need only the first (grant-access-open-models.md). The Python samples also need `pip install openai google-auth requests` and Application Default Credentials (ADC).
 
 ### Authenticate the OpenAI client (Python)
 
