@@ -100,7 +100,6 @@ help with this request. Is there anything else I can help you with?"
 
 - In the source's testing, well-crafted system instructions are often more effective than safety filters at generating safe outputs in many situations.
 - Test different instruction versions, iterate on observed behavior, and monitor outputs; Prompt Optimizer can improve prompts and system instructions.
-- The source code blocks are prompts, not code.
 - The "one layer" sentence in the introduction comes from two other official pages: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction and https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview (retrieved 2026-11-21). This page gives no procedure for changing filter settings; see configure-safety-filters.md.
 - Source wording: "System instructions can be used to augment or replace safety filters." The introduction omits "replace" because the same passage gives blocking to filters; keeping filters is editor guidance.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
