@@ -64,7 +64,7 @@ for chunk in chat_session.send_message_stream("Why is the sky blue?"):
 
 ### REST: multi-turn request
 
-Replace `GENERATE_RESPONSE_METHOD` (`streamGenerateContent` or `generateContent`) and the `TEXT1`, `TEXT2` and `TEMPERATURE` placeholders before sending.
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID`, `GENERATE_RESPONSE_METHOD` (`streamGenerateContent` or `generateContent`), `TEXT1`, `TEXT2` and `TEMPERATURE` before sending.
 
 Caution (not in the official docs): for testing; chunks print before the final `finishReason` (for users, see process-blocked-responses.md in safety-responsible-ai).
 

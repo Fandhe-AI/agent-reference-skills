@@ -61,7 +61,7 @@ spec:
 ## Notes
 
 - Model security scanning: Google tests and benchmarks the serving and tuning containers it provides, and applies active vulnerability scanning to container artifacts. Third-party models from featured partners undergo model checkpoint scans to ensure authenticity. Third-party models from HuggingFace Hub are scanned by HuggingFace and its third-party scanner for malware, pickle files, Keras Lambda layers, and secrets; models deemed unsafe are flagged and blocked from deployment in Model Garden. Models deemed suspicious or able to potentially execute remote code are indicated in Model Garden but can still be deployed; "We recommend you perform a thorough review of any suspicious model before deploying it within Model Garden."
-- The source also lists deployment and serving options (Hex-LLM on Cloud TPUs, vLLM, xDiT, HuggingFace serving, Spot VMs / reservations), tuning notebooks, and evaluation videos as links only.
+- The source also lists deployment and serving options, tuning notebooks, and evaluation videos as links only.
 - Gemini Enterprise Agent Platform was formerly named Vertex AI.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access
 - Corrected from the official docs: that page writes `values:` directly under `rules:`. The Organization Policy v2 Discovery document (revision 20261119, https://orgpolicy.googleapis.com/$discovery/rest?version=v2) types `spec.rules` as an array, and the official constraints guide writes `rules:` followed by `- values:` (https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints, retrieved 2026-11-24).

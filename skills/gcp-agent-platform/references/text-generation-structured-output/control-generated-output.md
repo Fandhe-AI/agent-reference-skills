@@ -158,7 +158,7 @@ print(response.text)
 
 ### REST: GenerateContent API
 
-Replace `GENERATE_RESPONSE_METHOD` with `streamGenerateContent` or `generateContent` (Notes).
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` and `GENERATE_RESPONSE_METHOD` (`streamGenerateContent` or `generateContent`; Notes).
 
 Adapted (not in the official docs): the host is written `API_HOST` (the `global`, `us`, `eu` or regional host) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
@@ -266,7 +266,7 @@ POST https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/i
 }
 ```
 
-Save the body as `interactions-request.json`, then:
+Replace `PROJECT_ID` and `MODEL_ID`, save the body as `interactions-request.json`, then:
 
 Adapted (not in the official docs): `--fail-with-body` and the token handling are as in the GenerateContent example above.
 
