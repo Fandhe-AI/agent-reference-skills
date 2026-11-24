@@ -61,7 +61,6 @@ To list the verified machine type and accelerator options, call `client.model_ga
 
 - Preview: subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms; Pre-GA features are available "as is" and might have limited support.
 - Use a machine type and accelerator from the model's verified deployment options. Partner models use their publisher's serving container, so you can't override the container image.
-- Console steps are omitted.
 - Deploying provisions billable accelerator resources and the model must be purchased first; try it in a disposable project; when done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
 - Adapted from the official docs: the source omits the endpoint type, but partner models support only the shared public endpoint (self-deployed-models.md). In `google-cloud-agentplatform` 2.10.0, `dedicated_endpoint_disabled` picks it over the dedicated default.
 - Install clause: `google-cloud-agentplatform` 2.10.0 ships `agentplatform` with this Model Garden client.
