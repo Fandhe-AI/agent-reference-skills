@@ -32,9 +32,11 @@ gcloud storage buckets add-iam-policy-binding gs://BUCKET_NAME \
 
 When you deploy, pass the service account email to the `deploy` method: `service_account=SERVICE_ACCOUNT_EMAIL`.
 
+Adapted (not in the official docs): interpolates `SERVICE_ACCOUNT_NAME`, as the official notebook does (Notes). `SERVICE_ACCOUNT_EMAIL` in the commands above is this same value.
+
 ```python
 SERVICE_ACCOUNT_NAME = "vertexai-endpoint-sa"
-SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com"
+SERVICE_ACCOUNT_EMAIL = f"{SERVICE_ACCOUNT_NAME}@PROJECT_ID.iam.gserviceaccount.com"
 ```
 
 ### Upload to Model Registry and deploy
@@ -126,8 +128,10 @@ def upload_model_cpu(model_name, model_id, docker_uri):
 vertexai_model = upload_model_gpu(model_name, model_id, accelerator_count, DOCKER_URI)
 ```
 
+Adapted (not in the official docs): interpolates `model_name`, as the official notebook does (Notes).
+
 ```python
-endpoint = aiplatform.Endpoint.create(display_name=f"model_name-endpoint")
+endpoint = aiplatform.Endpoint.create(display_name=f"{model_name}-endpoint")
 ```
 
 Use this call only on the new, empty `endpoint` created above: `traffic_percentage=100` leaves any model already deployed there with no traffic (Notes).
@@ -194,7 +198,7 @@ for choice in result["choices"]:
 - Adapted from the official docs: the official sample sets `hf_token = "your-hugging-face-auth-token"` and `model_id = "meta-llama/Llama-3.2-3B"`, takes `hf_token` in each `upload_model_*` function, and passes it as `HF_TOKEN` in `env_vars`. This page does not, because `serving_container_environment_variables` stores the value on the model in the immutable `containerSpec.env`, where any principal who can read the model (`models.get`) can read it. Every runnable example here uses the source's Cloud Storage path instead: a `gs://` `model_id`, no `HF_TOKEN`, and `service_account` on `deploy`. Gated models need prior access approval on Hugging Face.
 - Adapted from the official docs: the Cloud Storage flow follows the official notebook `vertexai_serving_vllm_tpu_gcs_llama3_2_3B.ipynb` (https://github.com/GoogleCloudPlatform/vertex-ai-samples/blob/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/vertexai_serving_vllm_tpu_gcs_llama3_2_3B.ipynb, retrieved 2026-11-24). It downloads the weights from Hugging Face with `git clone`, copies them with `gcloud storage cp --recursive`, calls `Model.upload` without environment variables, and passes `service_account` to `deploy`; its download cells are not reproduced here. Its `cloud-build/entrypoint.sh` (same commit) copies a `--model=gs://...` URI with `gcloud storage cp -r "$gcs_uri/*"` to a local directory, so the URI is a directory with no trailing slash.
 - Not in the official docs: in the Discovery documents (`aiplatform.v1`, `v1beta1`), `ModelContainerSpec.env` is `Immutable` and holds plain `EnvVar` name / value pairs; `SecretEnvVar` is used only by `ReasoningEngineSpecDeploymentSpec.secretEnv`. `Model.containerSpec` has no input-only marker, and `models.get` returns `Model`. In google-cloud-aiplatform 2.10.0, `Model.upload` copies `serving_container_environment_variables` into `container_spec.env`, and `Model.container_spec` returns that field. The source gives no Secret Manager path for this container.
-- Suspected source quirks left verbatim (no verification source settles them): `DOCKER_URI = f"LOCATION-docker.pkg.dev/..."` (digest aside), `SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com"` and `display_name=f"model_name-endpoint"` are f-strings without interpolation, so substitute real values yourself.
+- Corrected from the official docs: the source's `SERVICE_ACCOUNT_EMAIL` and `display_name` f-strings have no interpolation; the Cloud Storage notebook has `f"{SERVICE_ACCOUNT_NAME}@{PROJECT_ID}.iam.gserviceaccount.com"` and `f"{model_name}-endpoint"`. Replace `PROJECT_ID` and the `DOCKER_URI` placeholders yourself.
 - Adapted from the official docs: the source grants the role on the whole project (`gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_EMAIL" --role="roles/storage.objectViewer"`), which applies to every bucket in the project. The grant here is on the model bucket; the role's lowest-level grant resource is a managed folder (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14).
 - Deploying creates billable endpoints (accelerators, min replica count 1); try it in a disposable project and delete the endpoint and unused models afterward.
 - Uses `google.cloud.aiplatform` (Model Registry and Endpoint classes); this is not the generative AI module of the Vertex AI SDK.
