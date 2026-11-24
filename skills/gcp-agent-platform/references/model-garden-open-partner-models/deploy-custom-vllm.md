@@ -10,7 +10,7 @@ Serve models on Agent Platform with your own vLLM container image on CPUs, GPUs,
 
 ### Before you begin
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the API is enabled in the intended project, not the one of the current gcloud configuration, and `cloudbuild.googleapis.com`, which `gcloud builds submit` below calls (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and `cloudbuild.googleapis.com`, which `gcloud builds submit` below calls (Notes).
 
 ```bash
 gcloud services enable aiplatform.googleapis.com \
