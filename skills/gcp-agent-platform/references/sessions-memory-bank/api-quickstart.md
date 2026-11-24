@@ -28,7 +28,7 @@ sessions = client.runtimes.create()
 
 Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller, not from client input (not in the official docs).
 
-Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes).
+Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes). `name` is `sessions.api_resource.name`, the instance created above; for an existing instance, pass its resource name (Notes).
 
 ```python
 USER_ID = "USER_ID"
@@ -36,7 +36,7 @@ SCOPE = {"user_id": USER_ID}
 
 session = client.sessions.create(
   # The name can be fetched using `sessions.api_resource.name`.
-  name="SESSIONS_NAME",
+  name=sessions.api_resource.name,
   user_id=USER_ID
 )
 ```
@@ -114,14 +114,18 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 
 By resource name:
 
-Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The memory is first fetched with `memories.get`; unless its name is under `memory_bank.name` and its `scope` equals `SCOPE`, the example stops with `PermissionError`. The returned operation is saved and its `name` printed (Notes).
+Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The memory ID (the last segment of `MEMORY_NAME`) is fetched and deleted under `memory_bank.name`, and unless its `scope` equals `SCOPE` the example stops with `PermissionError`. The returned operation is saved and its `name` printed (Notes).
 
 ```python
-memory = client.memory_banks.memories.get(name=MEMORY_NAME)
-if not (memory.name or "").startswith(memory_bank.name + "/memories/") or memory.scope != SCOPE:
-    raise PermissionError("the memory is not in this memory bank and scope")
+memory_id = MEMORY_NAME.rsplit("/", 1)[-1]
+if not memory_id or "?" in memory_id or "#" in memory_id:
+    raise ValueError("unsupported MEMORY_NAME")
+memory_name = f"{memory_bank.name}/memories/{memory_id}"
+memory = client.memory_banks.memories.get(name=memory_name)
+if memory.scope != SCOPE:
+    raise PermissionError("the memory is not in this scope")
 operation = client.memory_banks.memories.delete(
-    name=memory.name,
+    name=memory_name,
 )
 print(operation.name)
 ```
@@ -130,11 +134,15 @@ Not in the official docs: the call returns the operation without waiting; check 
 
 By criteria:
 
+Adapted (not in the official docs): the filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to `FILTER_STRING`; drop `AND (FILTER_STRING)` to filter only by `filter_groups`. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example. Run it first with `force=False`: `operation.response.purge_count` is then how many memories would be purged (Notes).
+
 ```python
+if set(SCOPE) != {"user_id"} or '"' in SCOPE["user_id"] or "\\" in SCOPE["user_id"]:
+    raise ValueError("SCOPE must be {'user_id': ...} without a double quote or backslash")
 operation = client.memory_banks.memories.purge(
     name=memory_bank.name,
     # Specify at least one of `filter` or `filter_groups`.
-    filter="FILTER_STRING",
+    filter=f'scope.user_id="{SCOPE["user_id"]}" AND (FILTER_STRING)',
     filter_groups=FILTER_GROUPS,
     # Set to false (default) if you want to stage but not execute the purge operation.
     force=True,
@@ -173,15 +181,16 @@ Not in the official docs: both calls return the delete operation without waiting
 
 - `PROJECT_ID`: Your project ID.
 - `LOCATION`: Your region; see the supported regions for Memory Bank at https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations.
-- `SESSIONS_NAME`: Name of the Sessions instance (Agent Runtime instance) you created (`sessions.api_resource.name`) or an existing one, `projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID` (the source writes `reasoningEngine/`; the Discovery `sessions` path uses `reasoningEngines`).
+- `SESSIONS_NAME` (the source's placeholder): Name of the Sessions instance (Agent Runtime instance). Adapted from the official docs: the example passes the instance created above, `sessions.api_resource.name`; for an existing one pass its name, `projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID` (the source writes `reasoningEngine/`; the Discovery `sessions` path uses `reasoningEngines`).
 - `USER_ID`: An identifier for your user.
 - `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`. Retrieval returns only "memories that have the exact same scope (independent of order) as the retrieval request" (fetch memories page), so the examples use the same `SCOPE` to generate, create and retrieve.
 - `FACT`: Pre-extracted fact to consolidate; up to 5 pre-extracted facts per request, as `{"direct_memories": [{"fact": "fact 1"}, {"fact": "fact 2"}]}`.
 - `MEMORY_NAME`: Memory to delete.
-- Adapted from the official docs: the source deletes `MEMORY_NAME` as given. On a shared backend a name taken from a request could point at another memory bank or another user's memory, so the example fetches it first (`memories.get(name=...)` in google-cloud-agentplatform 2.10.0 returns a `Memory`, whose `name` is "`projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}`" and whose `scope` holds it: "Memories are isolated within their scope."), checks that it is under `memory_bank.name` (Discovery `aiplatform.v1beta1`: `memoryBanks.memories.delete` is `.../memoryBanks/{memoryBanksId}/memories/{memoriesId}`) and that its scope is `SCOPE`, and deletes the returned `memory.name`. Build `SCOPE` from the authenticated caller.
+- Adapted from the official docs: the source deletes `MEMORY_NAME` as given. On a shared backend a name taken from a request could point at another memory bank or another user's memory, so the example takes only the memory ID and addresses it under `memory_bank.name` (Discovery `aiplatform.v1beta1`: `memoryBanks.memories.get` and `.delete` take `projects/{projectsId}/locations/{locationsId}/memoryBanks/{memoryBanksId}/memories/{memoriesId}`; `memory_banks.create()` returns `MemoryBank(name=operation.response.name)`, "`projects/{project}/locations/{location}/memoryBanks/{memory_bank}`"), fetches it with `memories.get` (google-cloud-agentplatform 2.10.0) and deletes it only if its `scope` is `SCOPE` ("Memories are isolated within their scope."). `Memory.name` is not compared: the source and the `Memory.name` description give `.../reasoningEngines/{reasoning_engine}/memories/{memory}`, while the Discovery `memoryBanks` paths use `.../memoryBanks/...`. `?` and `#` are rejected because the SDK puts the name into the request path as is. Build `SCOPE` from the authenticated caller.
 - `FILTER_STRING`: EBNF-syntax filter (https://google.aip.dev/assets/misc/ebnf-filtering.txt) against system fields: `create_time`, `update_time`, `fact` and `topics`.
 - `FILTER_GROUPS`: List of dictionaries or objects filtering against memory metadata.
 - The purge operation returns a purge count (`operation.response.purge_count`).
+- Adapted from the official docs: on a shared Memory Bank, `filter="FILTER_STRING"` with `force=True` purges matching memories of every scope. The example puts `scope.user_id="..."` (from `SCOPE`, the caller's) first and joins `FILTER_STRING` with `AND` (AIP-160, https://google.aip.dev/160). Discovery `aiplatform.v1beta1` (`PurgeMemoriesRequest`) and the source do not say how `filter` and `filter_groups` combine, so check the count with `force=False` ("the purge request will be validated but not executed") before `force=True`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.

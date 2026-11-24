@@ -93,6 +93,8 @@ curl -q --globoff --fail-with-body -X POST \
   }' )
 ```
 
+Not in the official docs: `collections.create` returns a long-running operation (Discovery `vectorsearch.v1beta`). Poll its `name` with `operations.get` until `done` is true, and stop if `error` is set, before importing.
+
 ### Import the data (REST)
 
 `contents_uri` in both examples below is the Cloud Storage location of the Vector Search 1.0 files, or of data already in the Data Object format. The data-objects page says: "Parsing handles both supported JSON shapes: the **default** format (with a top-level `vectors`/`data` object) and the **v1** format (with `embedding`, `sparse_embedding`, `restricts`, or `numeric_restricts`). The format is auto-detected per record." Its import formats include "Vector Search JSON" and "Vector Search AVRO", for "migrating an existing Vector Search (Vector Search 1.0) JSON dataset" (or AVRO) to "reuse it as-is". Neither example sets `detect_and_convert_vs1_json`, the flag the source names; the request has no such field (Notes). Data transformation shows a 1.0 record and the Data Object it becomes.
