@@ -10,7 +10,7 @@ Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly
 
 ### Grant the required role
 
-Run the command once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition, applies to the whole project and is not limited by conditions on existing bindings, so run it as written only in a test project of your own. In a shared project, list the role's current bindings and their conditions first (`gcloud projects get-iam-policy PROJECT_ID --flatten=bindings --filter=bindings.role:roles/aiplatform.user --format=yaml`), and replace `--condition=None` with the condition the grant needs, such as an expiry (`--condition=expression=EXPRESSION,title=TITLE`) (Notes).
+Run the command once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition, applies to the whole project and is not limited by conditions on existing bindings, so run it as written only in a test project of your own. In any project, first list the role's current bindings and their conditions (`gcloud projects get-iam-policy PROJECT_ID --flatten=bindings --filter=bindings.role:roles/aiplatform.user --format=yaml`) and note whether your member already has an unconditional one; the cleanup below depends on it. In a shared project, replace `--condition=None` with the condition the grant needs, such as an expiry (`--condition=expression=EXPRESSION,title=TITLE`) (Notes).
 
 Adapted (not in the official docs): added `--condition=None` (Notes).
 
@@ -20,9 +20,9 @@ gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER
 
 ### Create a corpus, import files, retrieve and generate
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). Not in the official docs: deleting the corpus leaves the role binding. If the `get-iam-policy` command above, run before the grant, showed no unconditional `roles/aiplatform.user` binding for your member, remove the one this page added when done with `gcloud projects remove-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None` (Notes); if the member already had it, keep it.
+Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). Not in the official docs: deleting the corpus leaves the role binding. If the pre-grant check above showed no unconditional `roles/aiplatform.user` binding for your member, remove the one this page added when done with `gcloud projects remove-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None` (Notes); if the member already had it, keep it. If you granted with a condition instead, pass that same `--condition=expression=EXPRESSION,title=TITLE`. The example prints the corpus name after creating it; if a later step fails, delete that corpus.
 
-Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. The `import_files` result is kept: the example prints the imported, failed and skipped file counts and stops unless at least one file was imported and none failed. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
+Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The `import_files` result is kept: the example prints the imported, failed and skipped file counts and stops unless at least one file was imported and none failed. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
 
 ```python
 import agentplatform
@@ -59,6 +59,7 @@ rag_corpus = client.rag.create_corpus(
         )
     )
 )
+print(rag_corpus.name)
 
 # Import Files to the RagCorpus
 import_response = client.rag.import_files(
@@ -147,6 +148,7 @@ print(response.text)
 ## Notes
 
 - Adapted from the official docs: the source discards the return value of `client.rag.import_files`. In google-cloud-agentplatform 2.10.0 it waits for the operation (`await_operation`, default `timeout_seconds` 300, raising `TimeoutError`), raises `RuntimeError` on an operation `error`, and returns `ImportRagFilesResponse` (`imported_rag_files_count`, `failed_rag_files_count`, `skipped_rag_files_count`, `partial_failures_gcs_path`, `partial_failures_bigquery_table`, all `Optional`), so per-file failures do not raise.
+- Adapted from the official docs: added `print(rag_corpus.name)` after `create_corpus`, so the corpus to delete is known if a later step raises.
 - Adapted from the official docs: the source prints `response.text` unchecked; the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum).
 - Placeholders in the gcloud command:
   - `PROJECT_ID`: Your project ID.
@@ -168,7 +170,7 @@ print(response.text)
 - This page uses the `agentplatform` package and `from google import genai`; other pages of this category use the `vertexai` rag module (`from vertexai import rag`, `from vertexai.preview import rag`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Not in the official docs: for `projects remove-iam-policy-binding`, gcloud 593.0.0 says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is removed."
+- Not in the official docs: for `projects remove-iam-policy-binding`, gcloud 593.0.0 says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is removed. Otherwise, only a binding with a condition that exactly matches the specified condition (including the optional description) is removed."
 - Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings. With `--condition=None`, "a binding without a condition is added": a separate, unconditional project-level binding. Conditions on the user's existing bindings (for example an expiry) do not apply to it, so the access lasts as long as that binding exists. The check uses `--filter` (a gcloud 593.0.0 `projects get-iam-policy` list flag) with the global flags `--flatten` and `--format`, and the `--condition` keys `expression` and `title` (gcloud 593.0.0 `projects add-iam-policy-binding` help).
 
 ## Related

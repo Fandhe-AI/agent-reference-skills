@@ -201,7 +201,7 @@ client.memory_banks.memories.generate(
 
 ### Multimodal input
 
-`file_name` is the path of a local image file (the example sends it as `image/jpeg`); the official example does not assign it.
+`file_name` is the path of a local image file (the example sends it as `image/jpeg`); the official example does not assign it. Not in the official docs: this block only builds `events`; to send them, use it in place of the `events = [...]` assignment in the events example above, which passes them as `direct_contents_source={"events": events}` with `scope=SCOPE`.
 
 ```python
 with open(file_name, "rb") as f:
