@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/op
 
 # Deploy Open Models with a Custom vLLM Container
 
-Serve models on Agent Platform with your own vLLM container image on CPUs, GPUs, or TPUs. The vLLM API server implements the OpenAI API protocol but not the Agent Platform request and response requirements, so use a Raw Inference Request (`raw_predict`) against a Prediction Endpoint. Models can come from Hugging Face (with an access token) or Cloud Storage. This page covers preparing and building the container image; uploading, deploying, and calling the model are in [deploy-custom-vllm-upload-deploy.md](./deploy-custom-vllm-upload-deploy.md).
+Serve models on Agent Platform with your own vLLM container image on CPUs, GPUs, or TPUs. The vLLM API server implements the OpenAI API protocol but not the Agent Platform request and response requirements, so use a Raw Inference Request (`raw_predict`) against a Prediction Endpoint. Models can come from Hugging Face (with an access token) or Cloud Storage. Covers preparing and building the container image; uploading, deploying, and calling the model are in [deploy-custom-vllm-upload-deploy.md](./deploy-custom-vllm-upload-deploy.md).
 
 ## Signature / Usage
 
