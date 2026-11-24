@@ -41,10 +41,10 @@ SERVICE_ACCOUNT_EMAIL = f"{SERVICE_ACCOUNT_NAME}@PROJECT_ID.iam.gserviceaccount.
 
 ### Upload to Model Registry and deploy
 
-Adapted (not in the official docs): registers the image by digest, read from your build's own tag so a concurrent build cannot change it (Notes). Replace `PUSHED_IMAGE_DIGEST` with the whole output (`sha256:...`) of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu:BUILD_ID --format='value(image_summary.digest)'`, where `BUILD_ID` is the `ID` that `gcloud builds submit` prints.
+Adapted (not in the official docs): registers the image by digest, read from your build's own tag so a concurrent build cannot change it (Notes). Replace `PUSHED_IMAGE_DIGEST` with the whole output (`sha256:...`) of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-DEVICE_TYPE:BUILD_ID --format='value(image_summary.digest)'`, where `DEVICE_TYPE` is the build's `gpu`, `tpu` or `cpu` and `BUILD_ID` is the `ID` that `gcloud builds submit` prints.
 
 ```python
-DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu@PUSHED_IMAGE_DIGEST"
+DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-DEVICE_TYPE@PUSHED_IMAGE_DIGEST"
 ```
 
 Adapted (not in the official docs): `model_id` is a Cloud Storage URI and the Hugging Face token variable is removed, because the official sample's token would be stored on the model (Notes). Use the `BUCKET_NAME` of the grant above, with no trailing slash.
@@ -207,7 +207,7 @@ for choice in result["choices"]:
 - Not in the official docs: in google-cloud-aiplatform 2.10.0, `_allocate_traffic` gives the new model the whole split when `traffic_percentage=100` and leaves the other deployed models out of it. For an endpoint that already serves a model, pass a lower `traffic_percentage` or a `traffic_split`.
 - Adapted from the official docs: added `aiplatform.init(project="PROJECT_ID", location="LOCATION")` (keyword arguments of `init` in google-cloud-aiplatform 2.10.0). The `vertexai.init` call in deploy-custom-vllm.md doesn't carry over to a new Python process, and `Model.upload` / `Endpoint.create` would otherwise use the SDK's default project and location.
 - `DeployedModel.serviceAccount` in the Discovery document (`aiplatform.v1`, revision 20261114): "Users deploying the Model must have the `iam.serviceAccounts.actAs` permission on this service account." Role: https://docs.cloud.google.com/iam/docs/roles-permissions/iam.
-- Adapted from the official docs: the source's `DOCKER_URI` has no tag or digest, which "defaults to `:latest`"; `@sha256:DIGEST` is the "By digest" `imageUri` format in https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements (retrieved 2026-11-24).
+- Adapted from the official docs: the source's `DOCKER_URI` has no tag or digest, which "defaults to `:latest`"; `@sha256:DIGEST` is the "By digest" `imageUri` format in https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/custom-container-requirements (retrieved 2026-11-24). The source's `DOCKER_URI` names `vllm-gpu`; the build page pushes `vllm-${_DEVICE_TYPE}`, so the path here uses `DEVICE_TYPE`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: added `--project=PROJECT_ID`, so `service-accounts create` does not use the active gcloud project, and `--condition=None` (gcloud 593.0.0 help: "a binding without a condition is added"). The grant runs only if `service-accounts create` succeeds; to grant an account that already exists, run only the second command. The source's comment line between the commands is removed: in interactive zsh it ended the `&&` chain, and the grant ran after a failed create (measured on stubs).
 - Adapted from the official docs: the source sets `$LD_LIBRARY_PATH:/usr/local/nvidia/lib64`, but Discovery `EnvVar.value` expands only `$(VAR_NAME)` references, so that text would replace the image's path with a literal. The image is the base you pick as `REVIEWED_DIGEST`, so no single value can be confirmed from this page (not in the official docs).
