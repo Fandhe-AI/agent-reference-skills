@@ -159,6 +159,8 @@ vertexai_model.deploy(
 
 ### Get predictions with `raw_predict`
 
+Adapted (not in the official docs): `assert raw_response.status_code == 200` is `raw_response.raise_for_status()` (Notes).
+
 ```python
 import json
 
@@ -173,7 +175,7 @@ request_body = json.dumps(
 raw_response = endpoint.raw_predict(
     body=request_body, headers={"Content-Type": "application/json"}
 )
-assert raw_response.status_code == 200
+raw_response.raise_for_status()
 result = json.loads(raw_response.text)
 
 for choice in result["choices"]:
@@ -209,6 +211,7 @@ for choice in result["choices"]:
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: added `--project=PROJECT_ID`, so `service-accounts create` does not use the active gcloud project, and `--condition=None` (gcloud 593.0.0 help: "a binding without a condition is added"). The grant runs only if `service-accounts create` succeeds; to grant an account that already exists, run only the second command. The source's comment line between the commands is removed: in interactive zsh it ended the `&&` chain, and the grant ran after a failed create (measured on stubs).
 - `LD_LIBRARY_PATH` is the source's. Discovery `EnvVar.value` expands only `$(VAR_NAME)` references, so `$LD_LIBRARY_PATH` is set as literal text, not appended to the image's existing path.
+- Adapted from the official docs: `python -O` skips `assert`, so the HTTP check is `raise_for_status()` on the `requests.models.Response` that `raw_predict` returns (google-cloud-aiplatform 2.10.0).
 
 ## Related
 

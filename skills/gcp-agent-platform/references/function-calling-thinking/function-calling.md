@@ -12,7 +12,7 @@ With the Function Calling API you provide custom functions to a Gemini model. Th
 
 In both REST examples, set `LOCATION` to `global`, `us`, `eu` or a region ID from the official locations list, for example `us-central1`; the sample checks only its shape, not the list (not in the official docs).
 
-Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`).
+Adapted (not in the official docs): the request URL is double-quoted, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. Also added `--fail-with-body`, so an HTTP error makes `curl` exit non-zero instead of looking like success. The token is read into `TOKEN` with gcloud logging off (nothing is sent if that fails or is empty) and passed as a header file in a subshell, so it is not in curl's arguments, trace or environment (Notes). A `case` check picks the host from `LOCATION` (`global`: `aiplatform.googleapis.com` with `locations/global`; exactly `us` or `eu`: `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other value must be exactly letters, `-`, letters, digits, such as `us-central1`). `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject
@@ -47,10 +47,10 @@ curl -q --fail-with-body -X POST \
           "name": "get_current_weather",
           "description": "Get the current weather in a given location",
           "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
               "location": {
-                "type": "string",
+                "type": "STRING",
                 "description": "The city and state, for example San Francisco, CA or a zip code such as 95616"
               }
             },
@@ -107,7 +107,7 @@ print(response.text)
 
 Set the function calling `mode` to `ANY` and list the names in `allowed_function_names` (`allowedFunctionNames` in REST). If `allowed_function_names` is empty, any of the provided functions can be returned.
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. `--fail-with-body`, the token handling and the `case` check are as in the first REST example.
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `get_store_location`, which made the JSON body invalid, and double-quoted the request URL, so the expanded `LOCATION`, `PROJECT_ID` and `MODEL_ID` stay one argument. `--fail-with-body`, the token handling and the `case` check are as in the first REST example. `type` values are uppercase (Notes).
 
 ```bash
 PROJECT_ID=myproject
@@ -142,9 +142,9 @@ curl -q --fail-with-body -X POST \
           "name": "get_product_sku",
           "description": "Get the available inventory for a Google products, for example: Pixel phones, Pixel Watches, Google Home etc",
           "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
-              "product_name": {"type": "string", "description": "Product name"}
+              "product_name": {"type": "STRING", "description": "Product name"}
             }
           }
         },
@@ -152,9 +152,9 @@ curl -q --fail-with-body -X POST \
           "name": "get_store_location",
           "description": "Get the location of the closest store",
           "parameters": {
-            "type": "object",
+            "type": "OBJECT",
             "properties": {
-              "location": {"type": "string", "description": "Location"}
+              "location": {"type": "STRING", "description": "Location"}
             }
           }
         }
@@ -313,7 +313,7 @@ Adapted (not in the official docs): `"type": "OBJECT"` in `parameters` is writte
 - Corrected from the official docs: the source's OpenAI-compatible REST body gives `parameters` as `"type": "OBJECT"`. The same source page's Python (OpenAI) sample passes `"type": "object"` in `parameters`, and the OpenAI library overview says the OpenAI `parameters` field "is described as a JSON Schema object" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/overview); the example uses `object`, the JSON Schema type name.
 - Corrected from the official docs: the source gives `mode` as `enum/string[]`; in the Discovery document (`aiplatform.v1`), `FunctionCallingConfig.mode` is a single `string` enum and `allowedFunctionNames` is an array of `string`.
 - Adapted from the official docs: the source expands `LOCATION` directly into the host of a request that carries a Bearer token. The examples choose the host with a `case` check inside the subshell, before the token is fetched, and stop on any other value. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands.
-- Source inconsistency: the source's native REST examples write `parameters` types in lowercase (`object`, `string`); its `Schema.type` table and the Discovery enum (`aiplatform.v1`) are uppercase (`OBJECT`, `STRING`).
+- Adapted from the official docs: the source's native REST examples write `parameters` types in lowercase (`object`, `string`); its `Schema.type` table and the Discovery enum (`aiplatform.v1`) are uppercase (`OBJECT`, `STRING`), which the REST examples here send.
 
 ## Related
 

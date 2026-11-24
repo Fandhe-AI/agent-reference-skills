@@ -160,7 +160,7 @@ Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.
 POST https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:GENERATE_RESPONSE_METHOD
 ```
 
-Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
+Adapted (not in the official docs): `contents` and `parts` are arrays, and `type` values are uppercase (Notes).
 
 ```json
 {
@@ -174,12 +174,12 @@ Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
     "maxOutputTokens": 2048,
     "responseMimeType": "application/json",
     "responseSchema": {
-      "type": "array",
+      "type": "ARRAY",
       "items": {
-        "type": "object",
+        "type": "OBJECT",
         "properties": {
           "recipe_name": {
-            "type": "string",
+            "type": "STRING",
             "description": "The name of the cookie recipe."
           }
         },
@@ -306,7 +306,7 @@ curl -q --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later: `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Adapted from the official docs: the source's curl host `LOCATION-aiplatform.googleapis.com` would be `global-aiplatform.googleapis.com` for `global`; the example uses `aiplatform.googleapis.com` there (the path keeps `locations/global`), uses the locations page's hosts for exactly `us` and `eu` (`aiplatform.us.rep.googleapis.com`, `aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and otherwise stops unless the value is exactly lowercase letters, `-`, lowercase letters, digits. The character sets are spelled out (no locale ranges); `[^...]` replaces `[!...]`, which interactive zsh history-expands. The request-line fence writes that host as `API_HOST`.
 - Adapted from the official docs: both source commands read `-d @request.json`; the examples use `generate-content-request.json` and `interactions-request.json`, so one API's body is not sent to the other.
-- Source inconsistency: the source's REST `responseSchema` uses lowercase types (`array`, `object`, `string`); its Python samples and the Discovery `Schema.type` enum (`aiplatform.v1`) are uppercase.
+- Adapted from the official docs: the source's REST `responseSchema` uses lowercase types (`array`, `object`, `string`); its Python samples and the Discovery `Schema.type` enum (`aiplatform.v1`) are uppercase, which the REST example here sends.
 
 ## Related
 
