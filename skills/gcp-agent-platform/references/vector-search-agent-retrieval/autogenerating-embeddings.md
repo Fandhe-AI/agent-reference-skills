@@ -10,6 +10,8 @@ Agent Retrieval (formerly Vector Search 2.0) can autogenerate embeddings for you
 
 ### Create a Collection with an embedding model
 
+Adapted (not in the official docs): `genre_embedding` has `"dimensions": 768` instead of `4`, the max output dimensions of `text-embedding-004` in the table below (Notes).
+
 ```text
 request = vectorsearch.CreateCollectionRequest(
    parent=f"projects/{PROJECT_ID}/locations/{LOCATION}",
@@ -29,7 +31,7 @@ request = vectorsearch.CreateCollectionRequest(
            "soundtrack_embedding": {"dense_vector": {"dimensions": 5} },
            "genre_embedding": {
                "dense_vector": {
-                   "dimensions": 4,
+                   "dimensions": 768,
                    "vertex_embedding_config": {
                        # If a data object is created without a supplied value for genre_embedding, it will be
                        # auto-generated based on this config.
@@ -76,7 +78,7 @@ operation.result()
 - During Preview, when you use auto-embeddings, you are charged for calls to the Gemini Enterprise Agent Platform embedding service (stated on the Collections page).
 - The Python snippet is a fragment, tagged `text` because it does not run on its own: `vector_search_service_client`, `vectorsearch`, `PROJECT_ID`, `LOCATION` and `collection_id` are not defined in it (the Collections page creates the client with `from google.cloud import vectorsearch_v1` and `vectorsearch_v1.VectorSearchServiceClient()`; the source does not say which module `vectorsearch` refers to). In the example, `model_id` is `text-embedding-004`, `text_template` is `"Movie: {title} Genre: {genre} Year: {year}"` and `task_type` is `RETRIEVAL_DOCUMENT`; the model is used whenever a Data Object is created without `genre_embedding` data. The `vertex_embedding_config` field can later be removed from `vector_schema` elements with an update.
 - Vertex AI Embeddings are now called Gemini Enterprise Agent Platform embeddings; model IDs are copied as written by the source.
-- Source inconsistency: the example declares `genre_embedding` with `"dimensions": 4` but generates it with `text-embedding-004`, whose max output dimensions are 768 in the table above; `VertexEmbeddingConfig` (Discovery `vectorsearch` v1 / v1beta) has no output-dimension field, and the source does not say how a mismatch is handled. The example is kept as written; size `dimensions` to the model's output before using it.
+- Corrected from the official docs: the example declared `genre_embedding` with `"dimensions": 4` but generates it with `text-embedding-004`, whose max output dimensions are 768 in the table above, and `VertexEmbeddingConfig` (Discovery `vectorsearch` v1 / v1beta) has no output-dimension field; the example uses `768`. With another model, check its output dimensions and set `dimensions` to match.
 
 ## Related
 

@@ -28,7 +28,7 @@ Adapted (not in the official docs): the version is pinned (Notes).
 pip install google-genai==3.6.1
 ```
 
-Adapted (not in the official docs): the line `# output_gcs_uri = "gs://your-bucket/your-prefix"` is un-commented, as the sample's own `TODO(developer): Update and un-comment below line` says; commented out, `output_gcs_uri` is undefined when `output_uri_prefix=output_gcs_uri` is evaluated. The wait covers every non-terminal job state and stops after `MAX_WAIT_SECONDS`; a timeout and a final state other than success exit with different messages (Notes).
+Adapted (not in the official docs): removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and stops after `MAX_WAIT_SECONDS`; a timeout and a final state other than success exit with different messages (Notes).
 
 ```python
 import time
@@ -36,17 +36,10 @@ import time
 from google import genai
 from google.genai.types import (
     CreateTuningJobConfig,
-    EvaluationConfig,
-    GcsDestination,
     HttpOptions,
-    Metric,
-    OutputConfig,
     TuningDataset,
     TuningValidationDataset,
 )
-
-# TODO(developer): Update and un-comment below line
-output_gcs_uri = "gs://your-bucket/your-prefix"
 
 client = genai.Client(http_options=HttpOptions(api_version="v1beta1"))
 
@@ -57,24 +50,12 @@ validation_dataset = TuningValidationDataset(
     gcs_uri="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_validation_data.jsonl",
 )
 
-evaluation_config = EvaluationConfig(
-    metrics=[
-        Metric(name="FLUENCY", prompt_template="""Evaluate this {prediction}""")
-    ],
-    output_config=OutputConfig(
-        gcs_destination=GcsDestination(
-            output_uri_prefix=output_gcs_uri,
-        )
-    ),
-)
-
 tuning_job = client.tunings.tune(
     base_model="gemini-3.5-flash",
     training_dataset=training_dataset,
     config=CreateTuningJobConfig(
         tuned_model_display_name="Example tuning job",
         validation_dataset=validation_dataset,
-        evaluation_config=evaluation_config,
     ),
 )
 
@@ -216,12 +197,11 @@ $'{
 - Console: the tuned model name can be up to 128 characters.
 - Hyperparameters: submit the first job without changing them; defaults are the recommended values from benchmarking. Epochs are adjusted automatically to the dataset size. Raise the learning rate multiplier to converge faster, lower it to avoid overfitting.
 - If you use a customer-managed service account, grant it `roles/aiplatform.tuningServiceAgent` and grant the Tuning Service Agent `roles/iam.serviceAccountTokenCreator` on that service account. For `serviceAccount`, the Discovery document (`aiplatform.v1`, `TuningJob`) says "Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account."
-- Integrated Gen AI evaluation: `evaluationConfig` is described for Gemini 2.5 and earlier (Preview, `us-central1`), while the Python sample above uses `base_model="gemini-3.5-flash"` with `evaluation_config`, and `output_gcs_uri` must be set (un-commented) before running; kept verbatim from the source.
+- Corrected from the official docs: the Python sample tunes `gemini-3.5-flash` with `evaluation_config` (a `FLUENCY` `Metric`, results under `output_gcs_uri`, a line the source leaves commented out), but the source offers `evaluationConfig` "For Gemini 2.5 and earlier models" in `us-central1`, and the supervised tuning page lists its supported models as `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`; the example omits it. To evaluate during tuning, tune one of those models with `GOOGLE_CLOUD_LOCATION=us-central1` and pass `evaluation_config` in `CreateTuningJobConfig`.
 - As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` (`tuned_model` is `Optional` in google-genai 3.6.1). The loop also waits on `JOB_STATE_QUEUED` ("The job has been just created or resumed and processing has not yet begun."), `JOB_STATE_CANCELLING`, `JOB_STATE_PAUSED` and `JOB_STATE_UPDATING`, the non-terminal values of `TuningJob.state` in Discovery `aiplatform.v1`; a timeout exits with "still ...".
-- For thinking models set the thinking budget to `0` (Gemini 2.5 and earlier) or the thinking level to `MINIMAL` (Gemini 3 and later) on tuned tasks. Source inconsistency: the thinking page says thinking can't be turned off for Gemini 2.5 Pro (tunable here; budget minimum 128).
+- For thinking models the source recommends the thinking level `MINIMAL` (Gemini 3 and later) or a thinking budget of `0` ("for Gemini 2.5 and earlier models") on tuned tasks. Set `0` only for Gemini 2.5 Flash and Flash-Lite: the thinking page says "You can't turn off thinking for Gemini 2.5 Pro." and lists 128 as its minimum budget.
 - Console create / list / details / cancel / test / metrics are available for Gemini 2.5 and earlier only. The source also shows Console, PowerShell, Colab Enterprise side-panel steps, the 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`), and the REST request with `evaluationConfig`; they are omitted here.
 - Agent Platform was formerly Vertex AI; the SDK shown is the Google Gen AI SDK (`google-genai`) with the Agent Platform endpoint and ADC. API keys of Google AI Studio belong to the `google-gemini-api` skill.
-- Corrected from the official docs: the Python sample has `# output_gcs_uri = "gs://your-bucket/your-prefix"` commented out under "TODO(developer): Update and un-comment below line"; the line is un-commented here so `output_gcs_uri` is defined. Replace the value with your own Cloud Storage prefix.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.

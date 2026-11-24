@@ -86,9 +86,7 @@ print(response.text)
 
 ### Copy a tuned model and serve it on a global endpoint
 
-The source writes `SRC_PROJECT_ID` in `sourceModel`, but Discovery `CopyModelRequest.sourceModel` says "That Model must be in the same Project."; use the project in the URL (`PROJECT_ID`).
-
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): `sourceModel` uses `PROJECT_ID`, the project in the URL, instead of `SRC_PROJECT_ID` (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -96,7 +94,7 @@ curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d '{
-        "sourceModel": "projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID"
+        "sourceModel": "projects/PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID"
       }' \
      "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models:copy" )
 ```
@@ -148,6 +146,7 @@ curl -q --globoff --fail-with-body -X DELETE \
 
 - Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
 - Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
+- Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. `SRC_LOCATION` is the region of the tuned model (for example `us` or `eu`).
 - Global endpoint serving: use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:generateContent` instead of the `.rep.googleapis.com` multi-region host. The global region does not support CMEK or Data Residency Zones; adapters for global models are stored in the US region.
 - Clean up (Discovery `aiplatform.v1`): `endpoints.undeployModel` "Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.", then `endpoints.delete` deletes the endpoint; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." Destructive: `models.delete` removes the tuned model; try it in a disposable project first. For `models.copy` the same document says "The source Model must exist in the same Project."
 - Model tuning metrics (collected automatically): `/train_total_loss` (loss for the tuning dataset at a training step), `/train_fraction_of_correct_next_step_preds` (the token accuracy at a training step), `/train_num_predictions` (number of predicted tokens at a training step).

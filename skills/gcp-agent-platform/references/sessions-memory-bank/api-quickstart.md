@@ -83,21 +83,25 @@ client.memory_banks.memories.generate(
 
 Or write a memory directly with `CreateMemory` (no extraction or consolidation):
 
+Adapted (not in the official docs): `scope={"user_id": "123"}` is replaced with `SCOPE`, the scope of the other examples (Notes).
+
 ```python
 memory = client.memory_banks.memories.create(
     name=memory_bank.name,
     fact="This is a fact.",
-    scope={"user_id": "123"}
+    scope=SCOPE
 )
 ```
 
 ### Retrieve memories
 
+Adapted (not in the official docs): `scope={"user_id": "123"}` and its comment are replaced with `SCOPE`, so retrieval uses the scope the memories were generated with (Notes).
+
 ```python
-# Retrieve memories for User ID 123.
+# Retrieve memories for SCOPE.
 retrieved_memories = client.memory_banks.memories.retrieve(
     name=memory_bank.name,
-    scope={"user_id": "123"}
+    scope=SCOPE
 ).page
 ```
 
@@ -105,13 +109,16 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 
 By resource name:
 
-Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields.
+Adapted (not in the official docs): removed `config={"wait_for_completion": True}` (and its comment), because in google-cloud-agentplatform 2.10.0 the config of `memories.delete` (`DeleteMemoryConfig`) has only `http_options` and the SDK models reject unknown fields. The returned operation is saved and its `name` printed (Notes).
 
 ```python
-client.memory_banks.memories.delete(
+operation = client.memory_banks.memories.delete(
     name=MEMORY_NAME,
 )
+print(operation.name)
 ```
+
+Not in the official docs: the call returns the operation without waiting; check it as in Clean up below.
 
 By criteria:
 
@@ -134,12 +141,16 @@ operation = client.memory_banks.memories.purge(
 
 This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone.
 
-Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0.
+Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0. Each delete operation is saved and its `name` printed (Notes).
 
 ```python
-client.memory_banks.delete(name=memory_bank.name, force=True)
-client.runtimes.delete(name=sessions.api_resource.name, force=True)
+operation = client.memory_banks.delete(name=memory_bank.name, force=True)
+print(operation.name)
+operation = client.runtimes.delete(name=sessions.api_resource.name, force=True)
+print(operation.name)
 ```
+
+Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1/{+name}` in Discovery `aiplatform.v1`).
 
 ## Options / Props
 
@@ -156,7 +167,7 @@ client.runtimes.delete(name=sessions.api_resource.name, force=True)
 - `LOCATION`: Your region; see the supported regions for Memory Bank at https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/agent-locations.
 - `SESSIONS_NAME`: Name of the Sessions instance (Agent Runtime instance) you created (`sessions.api_resource.name`) or an existing one, `projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID` (the source writes `reasoningEngine/`; the Discovery `sessions` path uses `reasoningEngines`).
 - `USER_ID`: An identifier for your user.
-- `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`.
+- `SCOPE`: (Optional with Sessions) Dictionary of at most 5 key value pairs and no `*` characters, for example `{"session_id": "MY_SESSION"}`. Only memories with the same scope are considered for consolidation. Defaults to `{"user_id": session.user_id}`. Retrieval returns only "memories that have the exact same scope (independent of order) as the retrieval request" (fetch memories page), so the examples use the same `SCOPE` to generate, create and retrieve.
 - `FACT`: Pre-extracted fact to consolidate; up to 5 pre-extracted facts per request, as `{"direct_memories": [{"fact": "fact 1"}, {"fact": "fact 2"}]}`.
 - `MEMORY_NAME`: Memory to delete.
 - `FILTER_STRING`: EBNF-syntax filter (https://google.aip.dev/assets/misc/ebnf-filtering.txt) against system fields: `create_time`, `update_time`, `fact` and `topics`.
@@ -165,6 +176,8 @@ client.runtimes.delete(name=sessions.api_resource.name, force=True)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
+- Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.
+- Not in the official docs: in google-cloud-agentplatform 2.10.0, `memories.delete`, `memory_banks.delete` and `runtimes.delete` return `DeleteMemoryOperation` / `DeleteMemoryBankOperation` / `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`memories.py`, `memory_banks.py`, `runtimes.py`).
 - `SCOPE`, `MEMORY_NAME` and `FILTER_GROUPS` are written as variable names, as in the source; assign your own values first.
 - Memories uploaded with `CreateMemory` are not consolidated with existing memories, so you can end up with duplicated memories for the same scope. They are available for similarity search and can be consolidated in later generation requests.
 - Write pre-extracted facts in the same perspective configured for the scope; by default memories are first person (for example `I am a software engineer`).
