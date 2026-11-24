@@ -39,6 +39,8 @@ response = client.model_garden.deploy_publisher_model(
 print(f"Model deployed to endpoint: {response.endpoint}")
 ```
 
+When done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
+
 ## Notes
 
 - Self-deployed partner model considerations: you cannot export the weights of self-deployed partner models (unlike with some open models); only the shared public endpoint type is supported for these deployments. You are billed for both the model usage and the underlying Agent Platform infrastructure consumed. Support for model-specific issues is provided directly by the partner (see the "Support" section of the model card).

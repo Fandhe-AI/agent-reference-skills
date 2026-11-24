@@ -44,6 +44,8 @@ response = client.model_garden.deploy_publisher_model(
 print(f"Model deployed to endpoint: {response.endpoint}")
 ```
 
+When done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
+
 ## Options / Props
 
 ### Supported Hugging Face tasks
