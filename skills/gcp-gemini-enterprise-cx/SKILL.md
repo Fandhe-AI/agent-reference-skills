@@ -12,8 +12,6 @@ user-invocable: false
 
 Google Cloud (GCP) のカスタマーエクスペリエンス（コンタクトセンター）向け AI 系スキル。3 製品を扱う。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`rest-schemas/contactcenterinsights`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
-
 - Gemini Enterprise for Customer Experience（CX Agent Studio、`ces` API）— agent と agent application・instruction・variable・callback・handoff・guardrail・tools（OpenAPI・MCP・Python・client function・data store・agent as a tool・A2A）・deploy・API access・version・evaluation・アクセス制御・VPC Service Controls・CMEK
 - Customer Experience Insights（旧 Contact Center AI Insights、`contactcenterinsights` API）— 会話データの ingest・analysis（analysis rule・summarization・topic modeling・queryMetrics）・Quality AI・BigQuery export・Pub/Sub 通知・fine-grained access control・CMEK・リージョン
 - CCAI Platform（`contactcenteraiplatform` API）— instance の作成と設定・audit logging・VPC Service Controls・カスタム組織ポリシー制約・virtual agents・Apps API / Manager API・Web SDK v3・モバイル SDK・webhooks
@@ -35,10 +33,11 @@ skills/gcp-gemini-enterprise-cx/
       ces/                         # README.md + ces.md
       contactcenteraiplatform/     # README.md + contactcenteraiplatform.md
       contactcenterinsights/       # README.md + contactcenterinsights-1.md, -2.md
-    rest-schemas/                  # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは ces / contactcenteraiplatform）
+    rest-schemas/                  # 機械生成: Discovery 由来のメッセージスキーマ
       README.md
       ces/                         # README.md + ces-1.md ... ces-3.md
       contactcenteraiplatform/     # README.md + contactcenteraiplatform.md
+      contactcenterinsights/       # README.md + contactcenterinsights-1.md ... -5.md、分割投入中（2 / 5 ページ。収録済みは README 掲載分のみ）
     iam/                           # 機械生成: IAM roles-permissions reference（5 ファイル）
       README.md
       ces-1.md, ces-2.md
@@ -80,12 +79,14 @@ skills/gcp-gemini-enterprise-cx/
 
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（references 直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）。製品の切り分けは `cx-agent-studio-*`（CX Agent Studio）・`insights-*`（Customer Experience Insights）・`ccai-platform-*`（CCAI Platform）
 2. gcloud コマンド → 製品専用のコマンドとカテゴリは無い（手順はコンソールと REST）。Bearer token を使う REST の例は（認証方式は各ページで確かめる）、token の取得から送信までを 1 つのサブシェルにまとめた完全な形（`set +x`・`set +a`・`unset TOKEN`・curl の第 1 引数 `-q` を含む）でガイドの各ページに載せているので、部分を抜き出さずにそのまま使う（例: `insights-ingest-analysis/create-analyze-conversation-api.md` の REST の例）。`references/rest/` の `Example request` は HTTP 形式のリファレンスで実行例ではない。シェルから実行するときは、token 保護を含むガイドの例を土台にする（`ces` は `cx-agent-studio-deploy-evaluate-access/api-access.md`、`contactcenterinsights` は上記の REST の例。`contactcenteraiplatform` はガイドに curl 例が無いので `api-access.md` の token の扱いに揃える）。`-H @file` は curl 7.55.0 以降、HTTP 4xx/5xx で非ゼロ終了させる `--fail-with-body` は curl 7.76.0 以降、`<(...)` は bash / zsh が必要（POSIX `sh` は不可）。その token は `CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token` で得る `gcloud auth login` の gcloud CLI ログインのもので、クライアントライブラリと `insights-ingest-analysis/before-you-begin.md` の確認コマンド（`insights-ingest-analysis/insights-overview.md` も同じ確認コマンドを再掲する）と `cx-agent-studio-tools/a2a-protocol.md` の inbound の例は `gcloud auth application-default login` の ADC を使うので、例ごとに必要なほうでログインする。認証の上書き（impersonation・access token ファイル・`CLOUDSDK_AUTH_*` 等）の一覧と token を出さない確認手順、ADC の探索順と `GOOGLE_APPLICATION_CREDENTIALS` による共有、サブシェルと curl の注意の詳細は `insights-ingest-analysis/before-you-begin.md` を参照。共通コマンドの例は次のページにある: `gcloud services enable` は `ccai-platform-overview-setup/get-started.md`、`gcloud org-policies` は `ccai-platform-overview-setup/ccaip-custom-constraints.md`、`gcloud access-context-manager perimeters create` は `ccai-platform-overview-setup/vpc-service-controls.md`、`gcloud auth login` / `gcloud auth application-default login` は `cx-agent-studio-overview-build/quick-setup.md` と `insights-ingest-analysis/before-you-begin.md`、`gcloud run deploy` は `cx-agent-studio-tools/a2a-remote-agent-deployment.md`、`gcloud model-armor floorsettings update` は `cx-agent-studio-tools/mcp-server.md`。各コマンドの全フラグは `gcp-cli` と担当スキル（`gcp-foundation` 等）
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は `ces` / `contactcenteraiplatform` / `contactcenterinsights` の 3 つ（分割投入中: メッセージ型は `references/rest-schemas/README.md` に載っている API（`ces` / `contactcenteraiplatform`）だけが収録済み。未収録の API と、収録済みの API でもページに無い型は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く）。
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `ces` / `contactcenteraiplatform` / `contactcenterinsights` の 3 つ
 4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/ces.*`・`roles/contactcenterinsights.*`・`roles/contactcenteraiplatform.*`）で `references/iam/` 配下を grep して該当ファイルを特定する。`ces` と `contactcenterinsights` は 2 ファイルに分かれるため、両方を grep する。権限表の `(+N service agent role)` は件数のみなので、載っていないロールは公式の IAM リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）で確認する
 5. CX Agent Studio のロール・条件付きバインディングは `cx-agent-studio-deploy-evaluate-access/access-control.md`、Insights の閲覧範囲の制御は `insights-quality-export-access/` の fine-grained access control の 2 ページ
 6. Dialogflow や Agent Assist は他スキル（下記「他スキルとの使い分け」）
 
-分割投入中: `references/rest-schemas/` は `ces` / `contactcenteraiplatform` のみ収録済みで、`contactcenterinsights` は後続 PR で投入する。
+`samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
+
+分割投入中のカテゴリ（`rest-schemas/contactcenterinsights`: 2 / 5 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -99,6 +100,7 @@ skills/gcp-gemini-enterprise-cx/
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | ces のメッセージ型 | rest-schemas/ces | [references/rest-schemas/ces/README.md](references/rest-schemas/ces/README.md) |
 | contactcenteraiplatform のメッセージ型 | rest-schemas/contactcenteraiplatform | [references/rest-schemas/contactcenteraiplatform/README.md](references/rest-schemas/contactcenteraiplatform/README.md) |
+| contactcenterinsights のメッセージ型 | rest-schemas/contactcenterinsights | [references/rest-schemas/contactcenterinsights/README.md](references/rest-schemas/contactcenterinsights/README.md) |
 | CX Agent Studio の概要・セットアップ・クイックスタート（weather agent） | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
 | agent と agent application（root / sub-agent）・instruction・テンプレート構文・variable・callback・handoff rule | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
 | guardrail・supervisor agent・Dialogflow CX の flow を再利用する flow-based agent | cx-agent-studio-overview-build | [references/cx-agent-studio-overview-build/README.md](references/cx-agent-studio-overview-build/README.md) |
@@ -120,7 +122,7 @@ skills/gcp-gemini-enterprise-cx/
 | Apps API / Manager API・認証情報・reporting endpoint・チャットの server 側連携・webhooks | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 | Web SDK v3・headless web SDK・Flutter / React Native のモバイル SDK・SDK の end user 認証（JWT） | ccai-platform-apis-sdks | [references/ccai-platform-apis-sdks/README.md](references/ccai-platform-apis-sdks/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/contactcenterinsights`。収録済みのページは各カテゴリの README.md の索引で確認する
+分割投入中。一部だけ収録済み: `rest-schemas/contactcenterinsights`（2 / 5 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
