@@ -65,14 +65,13 @@ print(response.text)
 npm install @google/genai
 ```
 
-Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here instead of imported from `./constants.js`, which the page does not provide. The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE` or, if that is unset, `GOOGLE_GENAI_USE_VERTEXAI`, each parsed as `true` or `false`; if neither is set or a value is invalid, the script stops before it creates a client (Notes).
+Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here instead of imported from `./constants.js`, which the page does not provide. The SDK reads the API key from the environment (Notes). The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE` or, if that is unset, `GOOGLE_GENAI_USE_VERTEXAI`, each parsed as `true` or `false`; if neither is set or a value is invalid, the script stops before it creates a client (Notes).
 
 ```javascript
 import {GoogleGenAI} from '@google/genai';
 
 const MODEL_FLASH_LITE = 'gemini-2.5-flash-lite';
 
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
 const GOOGLE_CLOUD_PROJECT = process.env.GOOGLE_CLOUD_PROJECT;
 const GOOGLE_CLOUD_LOCATION = process.env.GOOGLE_CLOUD_LOCATION;
 
@@ -85,7 +84,7 @@ function parseBooleanEnv(name) {
 }
 
 async function generateContentFromMLDev() {
-  const ai = new GoogleGenAI({vertexai: false, apiKey: GEMINI_API_KEY});
+  const ai = new GoogleGenAI({vertexai: false});
   const response = await ai.models.generateContent({
     model: MODEL_FLASH_LITE,
     contents: 'why is the sky blue?',
@@ -137,6 +136,7 @@ main();
 - Java: some services exist only in one API backend; the SDK throws `UnsupportedOperationException` if you use a service that is not available in the selected backend (from the source's Java sample comments).
 - The source also shows Go, Java, and C# quickstarts and Maven / `go get` / `dotnet add package` installs (see the libraries page for install commands); they are omitted here.
 - The "Intro to the Google Gen AI SDK" notebook is linked from the source (Colab, Colab Enterprise, Workbench, GitHub).
+- Adapted from the official docs: the source passes `process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY`, the reverse of `@google/genai` 3.6.1, whose `getApiKeyFromEnv` (`dist/node/index.mjs`) uses `GOOGLE_API_KEY` when both are set. The example omits `apiKey`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/sdks/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

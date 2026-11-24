@@ -64,7 +64,7 @@ ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 
 `REVIEWED_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU) and a full vLLM commit (CPU) that you have reviewed, or the build stops.
 
-Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), the `docker` arguments are double-quoted so that each expansion stays one argument, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes). Each image is tagged with its build's `$BUILD_ID` (Notes).
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), the `docker` arguments are double-quoted so that each expansion stays one argument, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes). Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
 
 ```yaml
 steps:
@@ -90,7 +90,7 @@ steps:
         exit 1
       fi
       echo "Quietly building container image for: $device_type"
-      docker build -t "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name:$BUILD_ID" --build-arg "BASE_IMAGE=$base_image" . -q
+      docker build -t "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name:$BUILD_ID" -f dockerfile --build-arg "BASE_IMAGE=$base_image" . -q
       docker push "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name:$BUILD_ID"
 substitutions:
     _DEVICE_TYPE: gpu
@@ -110,13 +110,16 @@ Save the corrected YAML above as `cloudbuild-adapted.yaml` in the checkout's `no
 
 ### Build and push (GPU)
 
-Adapted (not in the official docs): added `--project=PROJECT_ID` and `.` as the build context, a `git rev-parse` check stops the build unless the checkout is at the pinned commit, `--config` uses the saved `cloudbuild-adapted.yaml`, `BASE_IMAGE` is a digest placeholder instead of the source's tag, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
+Before submitting, check which account runs the build with `gcloud builds get-default-service-account --project=PROJECT_ID --region=LOCATION`. If it cannot push to `DOCKER_REPOSITORY`, grant it `roles/artifactregistry.writer` on that repository; `gcloud auth configure-docker` below does not give the build this access (Notes).
+
+Adapted (not in the official docs): added `--project=PROJECT_ID` and `.` as the build context, `git rev-parse` and `git diff` checks stop the build unless the checkout is at the pinned commit and this directory's tracked files match it (untracked files, such as the saved YAML, are not checked), `--config` uses the saved `cloudbuild-adapted.yaml`, `BASE_IMAGE` is a digest placeholder instead of the source's tag, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
 
 ```bash
 DEVICE_TYPE="gpu"
 BASE_IMAGE="vllm/vllm-openai@sha256:REVIEWED_DIGEST"
 cd vertex-ai-samples/notebooks/official/prediction/vertexai_serving_vllm/cloud-build && \
 test "$(git rev-parse HEAD)" = "fb92aa65d6d9563f8243232788a45fdfa663ea20" && \
+git diff --quiet HEAD -- . && \
 gcloud builds submit . \
     --project=PROJECT_ID \
     --config=cloudbuild-adapted.yaml \
@@ -144,9 +147,10 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud artifacts repositories create` and `gcloud builds submit`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
 - Adapted from the official docs: the source leaves the image references, the `--build-arg` value and the `--substitutions` value unquoted. With `automapSubstitutions`, the script reads substitutions as environment variables ("Scripts don't directly support substitutions, but they support environment variables.", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24), so bash expands the double-quoted forms.
 - Adapted from the official docs: the source submits the checkout's `cloudbuild.yaml`, whose image references are unquoted. The command here passes the page's YAML with `--config=cloudbuild-adapted.yaml`, so a missing file stops the command instead of falling back to the upstream config, and names the directory as `[SOURCE]` with `.` (gcloud 593.0.0 help). The directory's files were compared at commit `fb92aa6`: https://github.com/GoogleCloudPlatform/vertex-ai-samples/tree/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/cloud-build (retrieved 2026-11-24).
-- Adapted from the official docs: the source clones the default branch. The steps pin the sample checkout to the compared commit and stop otherwise. The source's `BASE_IMAGE` values are tags and its CPU build uses vLLM's default branch; here they are placeholders that stop the script until replaced. No commit or digest is named because none was reviewed, and a commit does not pin base images that `docker/Dockerfile.cpu` pulls.
+- Adapted from the official docs: the source clones the default branch. The steps pin the sample checkout to the compared commit and stop otherwise; `git diff --quiet HEAD -- .` exits non-zero if a tracked file in the directory differs from it (git-diff manual). The source's `BASE_IMAGE` values are tags and its CPU build uses vLLM's default branch; here they are placeholders that stop the script until replaced. No commit or digest is named because none was reviewed, and a commit does not pin base images that `docker/Dockerfile.cpu` pulls.
 - Adapted from the official docs: the source enables only the Agent Platform and Artifact Registry APIs, but builds with `gcloud builds submit`, whose client uses `https://cloudbuild.googleapis.com/` (`BASE_URL`, gcloud 593.0.0).
 - Adapted from the official docs: the source pushes `$image_name` with no tag, so every build moves `latest`. The example tags it with the default substitution `$BUILD_ID` ("ID of your build", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24).
+- Not in the source: Cloud Build may use "the Compute Engine default service account or the legacy Cloud Build service account", depending on organization settings (https://docs.cloud.google.com/build/docs/cloud-build-service-account), and pushing needs "at least Artifact Registry Writer" access (https://docs.cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling), both retrieved 2026-11-24. `gcloud builds get-default-service-account` gets the project's default (this config names no other account); `gcloud auth configure-docker` registers a local Docker credential helper (gcloud 593.0.0).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
