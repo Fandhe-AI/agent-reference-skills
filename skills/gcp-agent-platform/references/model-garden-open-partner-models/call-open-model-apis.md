@@ -14,9 +14,9 @@ Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commer
 
 ### Authenticate the OpenAI client (Python)
 
-`OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when an attribute of `client` is read. Make each call through `client`: a kept `client.chat.completions` skips the refresh and sends the old token (Notes). The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
+`OpenAI()` alone does not use ADC (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when an attribute of `client` is read. Make each call through `client`: a kept `client.chat.completions` skips the refresh and sends the old token (Notes). The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
 
-Adapted (not in the official docs): the `client = ...` lines are at module level, the source's sample call is left out, `self.client.api_key` is assigned on every read, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
+Adapted (not in the official docs): the `client = ...` lines are at module level, the source's sample call is left out, `self.client.api_key` is assigned on every read, and `locations/global` is written directly instead of `{location}` (Notes).
 
 ```python
 from typing import Any
@@ -178,7 +178,6 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Global endpoint URL format: `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/openapi`. The Agent Platform SDK defaults to a regional endpoint; set the region to `GLOBAL` to use the global endpoint.
 - Block global endpoint usage with the `constraints/gcp.restrictEndpointUsage` organization policy constraint.
 - The Chat Completions REST reference is the `v1beta1` `projects.locations.endpoints.chat/completions` method; the sample URL uses `v1`, as the source writes it.
-- The source also shows PowerShell variants of the REST call.
 - Adapted from the official docs: the source reads `chunk.choices[0]` on every chunk. In openai 3.58.0, `ChatCompletionChunk.choices` "Can also be empty for the last chunk if you set `stream_options: {"include_usage": true}`", and the official loop then raises `IndexError` (reproduced with an in-memory transport). Whether this endpoint sends such a chunk wasn't confirmed.
 - Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
 - Adapted from the official docs: the source uses `request.json`; `open-model-chat-request.json` keeps a body saved for another page from being sent.

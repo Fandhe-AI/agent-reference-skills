@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ca
 
 # System Instructions for Safety
 
-Best practices for writing Gemini system instructions that steer the model toward safe, brand-aligned outputs. System instructions steer the model, whereas safety filters "act as a barrier against motivated attack, blocking any harmful outputs the model might produce". System instructions aren't an independent block, so keep filters where blocking is required and treat instructions as one layer: the system instructions page says they "don't fully prevent jailbreaks or leaks", and the safety overview lists a multi-layered approach (configurable filters + system instructions + DLP + Gemini as a filter).
+Best practices for writing Gemini system instructions that steer the model toward safe, brand-aligned outputs. System instructions steer the model, whereas safety filters "act as a barrier against motivated attack, blocking any harmful outputs the model might produce". System instructions aren't an independent block, so keep filters, with explicit thresholds (default `OFF` from `gemini-3.5-flash`; configure-safety-filters.md), where blocking is required and treat instructions as one layer: the system instructions page says they "don't fully prevent jailbreaks or leaks", and the safety overview lists a multi-layered approach (configurable filters + system instructions + DLP + Gemini as a filter).
 
 ## Signature / Usage
 
