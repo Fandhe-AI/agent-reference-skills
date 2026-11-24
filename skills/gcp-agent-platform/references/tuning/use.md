@@ -137,7 +137,7 @@ if tuning_job.tuned_model.checkpoints:
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). The dataset URIs are read from `training-dataset-uri.txt` and `validation-dataset-uri.txt` (save them there first), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). The training dataset URI is read from `training-dataset-uri.txt` (required; save it there first), `validationDatasetUri` is sent only when `validation-dataset-uri.txt` exists and is not empty, and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -149,15 +149,14 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TRAINING_DATASET_URI=$(cat training-dataset-uri.txt) && [ -n "$TRAINING_DATASET_URI" ] || exit 1
-VALIDATION_DATASET_URI=$(cat validation-dataset-uri.txt) && [ -n "$VALIDATION_DATASET_URI" ] || exit 1
+VALIDATION_DATASET_URI=; [ ! -s validation-dataset-uri.txt ] || VALIDATION_DATASET_URI=$(cat validation-dataset-uri.txt) || exit 1
 BODY=$(jq -n --arg train "$TRAINING_DATASET_URI" --arg val "$VALIDATION_DATASET_URI" '{
    "baseModel": "gemini-3.5-flash",
    "supervisedTuningSpec" : {
-      "trainingDatasetUri": $train,
-      "validationDatasetUri": $val
+      "trainingDatasetUri": $train
    },
    "tunedModelDisplayName": "tuned_gemini"
-}') || exit 1
+} | if $val == "" then . else .supervisedTuningSpec.validationDatasetUri = $val end') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 -X POST \
@@ -169,7 +168,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 
 ### Create a tuning job: REST (Gemini 2.5 and earlier, regional endpoint)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the host and stops unless `LOCATION` is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The dataset URIs are read from `training-dataset-uri.txt` and `validation-dataset-uri.txt` (save them there first), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the host and stops unless `LOCATION` is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The training dataset URI is read from `training-dataset-uri.txt` (required; save it there first), `validationDatasetUri` is sent only when `validation-dataset-uri.txt` exists and is not empty, and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -182,15 +181,14 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TRAINING_DATASET_URI=$(cat training-dataset-uri.txt) && [ -n "$TRAINING_DATASET_URI" ] || exit 1
-VALIDATION_DATASET_URI=$(cat validation-dataset-uri.txt) && [ -n "$VALIDATION_DATASET_URI" ] || exit 1
+VALIDATION_DATASET_URI=; [ ! -s validation-dataset-uri.txt ] || VALIDATION_DATASET_URI=$(cat validation-dataset-uri.txt) || exit 1
 BODY=$(jq -n --arg train "$TRAINING_DATASET_URI" --arg val "$VALIDATION_DATASET_URI" '{
    "baseModel": "gemini-2.5-flash",
    "supervisedTuningSpec" : {
-      "trainingDatasetUri": $train,
-      "validationDatasetUri": $val
+      "trainingDatasetUri": $train
    },
    "tunedModelDisplayName": "tuned_gemini"
-}') || exit 1
+} | if $val == "" then . else .supervisedTuningSpec.validationDatasetUri = $val end') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 -X POST \
@@ -219,7 +217,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: the Gemini 3 and later example sends the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and the Gemini 2.5 and earlier example only to `LOCATION-aiplatform.googleapis.com` for a value shaped like a single region (letters, `-`, letters, digits; not checked against that list). Any other value, `global` included, stops the example. The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
-- Adapted from the official docs: the source's `curl` examples put the body in an ANSI-C quoted `$'...'` string; here `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` are read from files as data and inserted with `jq -n --arg` (needs `jq`), and an empty or missing file stops the command. The source marks `VALIDATION_DATASET_URI` Optional; to omit it, remove the `VALIDATION_DATASET_URI=` line, `--arg val "$VALIDATION_DATASET_URI"` and the `"validationDatasetUri": $val` line with the comma before it.
+- Adapted from the official docs: the source's `curl` examples put the body in an ANSI-C quoted `$'...'` string; here `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` are read from files as data and inserted with `jq -n --arg` (needs `jq`), and an empty or missing training file stops the command. The source marks `VALIDATION_DATASET_URI` Optional, so `validationDatasetUri` is added to `supervisedTuningSpec` only when `validation-dataset-uri.txt` is not empty.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 
 ## Related
