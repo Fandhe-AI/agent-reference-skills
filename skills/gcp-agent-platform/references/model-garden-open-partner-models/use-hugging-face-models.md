@@ -36,7 +36,7 @@ case "${LOCATION}" in
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 read -rs HF_TOKEN && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-BODY=$(HF_TOKEN=$HF_TOKEN jq -n --arg m 'MODEL_ID' '{hugging_face_model_id: $m, model_config: ({accept_eula: true} + if env.HF_TOKEN != "" then {hugging_face_access_token: env.HF_TOKEN} else {} end)}') && [ -n "$BODY" ] &&
+BODY=$(HF_TOKEN="${HF_TOKEN}" jq -n --arg m 'MODEL_ID' '{hugging_face_model_id: $m, model_config: ({accept_eula: true} + if env.HF_TOKEN != "" then {hugging_face_access_token: env.HF_TOKEN} else {} end)}') && [ -n "$BODY" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
