@@ -6,7 +6,7 @@ source: https://contactcenterinsights.googleapis.com/$discovery/rest?version=v1
 
 ## Signature / Usage
 
-Message types referenced by the methods listed under `references/rest/contactcenterinsights/`.
+Message types in the `schemas` of the v1 Discovery document. Not all of them are referenced by the methods listed under `references/rest/contactcenterinsights/`: the `V1alpha1` and `V1main` copies are not, so to look up a request or response, use the full type name in the method entry.
 
 ### `GoogleCloudContactcenterinsightsV1alpha1QaAnswer`
 
