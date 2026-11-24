@@ -35,7 +35,7 @@ case "${LOCATION}" in
   *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-read -rs HF_TOKEN && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf 'HF token or Enter: ' >&2; read -rs HF_TOKEN && printf '\n' >&2 && TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 BODY=$(printf '%s' "${HF_TOKEN}" | jq -Rs --arg m 'MODEL_ID' 'rtrimstr("\n") as $t | {hugging_face_model_id: $m, model_config: ({accept_eula: true} + if $t != "" then {hugging_face_access_token: $t} else {} end)}') && [ -n "$BODY" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \

@@ -41,7 +41,7 @@ print(response.text)
 
 ### Python: streaming chat
 
-Caution (not in the official docs): this loop prints text before the final `finishReason`; if blocked content must not reach users, buffer it and show it only on an allowed final reason (process-blocked-responses.md in safety-responsible-ai).
+Caution (not in the official docs): for testing; the loop prints text before the final `finish_reason`; for users, buffer per candidate and show it only after `prompt_feedback` and an allowed final reason (process-blocked-responses.md in safety-responsible-ai).
 
 Adapted (not in the official docs): chunks with no text are skipped; the source's loop prints `None` for them (Notes).
 
