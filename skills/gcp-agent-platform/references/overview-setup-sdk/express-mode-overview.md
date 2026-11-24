@@ -10,7 +10,7 @@ Express mode (Preview) lets developers with a `@gmail.com` Google Account sign u
 
 ### Python with an API key
 
-Adapted (not in the official docs): the API key comes from the `GOOGLE_API_KEY` environment variable, not a string literal; the model is `gemini-2.5-flash` instead of the source's `gemini-3.5-flash` (Notes); the example-response comment lines after `print(response.text)` are left out.
+Adapted (not in the official docs): the API key comes from the `GOOGLE_API_KEY` environment variable, not a string literal; the model is `gemini-2.5-flash` instead of the source's `gemini-3.5-flash` (Notes); the example-response comments are left out.
 
 ```python
 import os
@@ -31,10 +31,12 @@ print(response.text)
 
 ### Endpoint after upgrading from express mode
 
-After you upgrade, specify your project ID and location instead of your API key, and authenticate with ADC or an OAuth access token ([authentication.md](./authentication.md)). Here and in the table, regions keep `LOCATION-`; `global` drops it; `us` / `eu` use `aiplatform.us.rep.googleapis.com` and `aiplatform.eu.rep.googleapis.com` (Notes):
+After you upgrade, specify your project ID and location instead of your API key, and authenticate with ADC or an OAuth access token ([authentication.md](./authentication.md)).
+
+Adapted (not in the official docs): `API_HOST` is `LOCATION-aiplatform.googleapis.com` (region), `aiplatform.googleapis.com` (`global`), `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (`us` / `eu`), also for the table's URL (Notes).
 
 ```bash
-https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
+https://API_HOST/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:streamGenerateContent
 ```
 
 ## Options / Props
@@ -74,10 +76,10 @@ https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 - Adapted from the official docs: the source writes `API_KEY = "YOUR_API_KEY"` with a `# TODO(developer): Update below line` comment; a literal key in code is replaced by an environment variable. Do not check API keys into source control.
 - `GOOGLE_API_KEY` is the environment variable that google-genai 3.6.1 itself reads for the API key (`google/genai/_api_client.py`, which prefers it over `GEMINI_API_KEY`). The example passes `vertexai=True`, which the SDK's `client.py` documents as the "Legacy flag for `enterprise`"; both forms are accepted by google-genai 3.6.1.
 - "Dynamic" in the rate-limit table links to the dynamic shared quota page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/resources/throughput-quota).
-- The source also shows the Console steps for sign-up, key management, billing, and upgrade (**Activate now** in Agent Studio).
+- The source also shows Console steps for sign-up, keys, billing and upgrade (**Activate now** in Agent Studio).
 - Express mode API keys do not generate customer-accessible `DATA_READ` audit logs.
 - Express mode API keys are Google Cloud API keys for the Agent Platform endpoint (`vertexai=True`); Gemini Developer API keys from Google AI Studio and the Gen AI SDK against that API are the `google-gemini-api` skill.
-- Not on this official page: for `global`, the host is `aiplatform.googleapis.com` and the path keeps `locations/global`, as the official function calling page writes it. For exactly `us` and `eu`, the locations page lists those `rep` hosts (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
+- Adapted from the official docs: the source's host is `LOCATION-aiplatform.googleapis.com`. Not on this official page: for `global`, the path keeps `locations/global`, as the official function calling page writes it. For exactly `us` and `eu`, the locations page lists those `rep` hosts (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/express-mode/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
