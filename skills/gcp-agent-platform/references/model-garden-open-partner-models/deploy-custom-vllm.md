@@ -64,7 +64,7 @@ ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 
 `REVIEWED_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU) and a full vLLM commit (CPU) that you have reviewed, or the build stops.
 
-Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), the `docker` arguments are double-quoted so that each expansion stays one argument, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes).
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid (the source shows `-   name:` followed by keys at a shallower indent), the `docker` arguments are double-quoted so that each expansion stays one argument, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes). Each image is tagged with its build's `$BUILD_ID` (Notes).
 
 ```yaml
 steps:
@@ -90,8 +90,8 @@ steps:
         exit 1
       fi
       echo "Quietly building container image for: $device_type"
-      docker build -t "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name" --build-arg "BASE_IMAGE=$base_image" . -q
-      docker push "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name"
+      docker build -t "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name:$BUILD_ID" --build-arg "BASE_IMAGE=$base_image" . -q
+      docker push "$LOCATION-docker.pkg.dev/$PROJECT_ID/${_REPOSITORY}/$image_name:$BUILD_ID"
 substitutions:
     _DEVICE_TYPE: gpu
     _BASE_IMAGE: vllm/vllm-openai@sha256:REVIEWED_DIGEST
@@ -146,6 +146,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - Adapted from the official docs: the source submits the checkout's `cloudbuild.yaml`, whose image references are unquoted. The command here passes the page's YAML with `--config=cloudbuild-adapted.yaml`, so a missing file stops the command instead of falling back to the upstream config, and names the directory as `[SOURCE]` with `.` (gcloud 593.0.0 help). The directory's files were compared at commit `fb92aa6`: https://github.com/GoogleCloudPlatform/vertex-ai-samples/tree/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/cloud-build (retrieved 2026-11-24).
 - Adapted from the official docs: the source clones the default branch. The steps pin the sample checkout to the compared commit and stop otherwise. The source's `BASE_IMAGE` values are tags and its CPU build uses vLLM's default branch; here they are placeholders that stop the script until replaced. No commit or digest is named because none was reviewed, and a commit does not pin base images that `docker/Dockerfile.cpu` pulls.
 - Adapted from the official docs: the source enables only the Agent Platform and Artifact Registry APIs, but builds with `gcloud builds submit`, whose client uses `https://cloudbuild.googleapis.com/` (`BASE_URL`, gcloud 593.0.0).
+- Adapted from the official docs: the source pushes `$image_name` with no tag, so every build moves `latest`. The example tags it with the default substitution `$BUILD_ID` ("ID of your build", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

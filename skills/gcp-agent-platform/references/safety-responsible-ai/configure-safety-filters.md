@@ -89,7 +89,7 @@ elif response.candidates:
 
 ### REST
 
-Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; required even for single-turn use), `TEXT`, `SAFETY_CATEGORY`, `METHOD` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
+Replace `LOCATION`, `PROJECT_ID`, `MODEL_ID` (for example `gemini-3.5-flash`), `ROLE` (`user` or `model`; see Notes), `TEXT`, `SAFETY_CATEGORY`, `METHOD` and `THRESHOLD` (see the tables below). `TEXT` is JSON string content: escape `"`, `\` and line breaks (`\"`, `\\`, `\n`).
 
 Adapted (not in the official docs): the host is written `API_HOST` (`aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` for `us` or `eu`, `LOCATION-aiplatform.googleapis.com` for a region) instead of the source's `LOCATION-aiplatform.googleapis.com` (Notes).
 
@@ -293,7 +293,7 @@ Output when a prompt is blocked by the jailbreak classifier:
 - The source also shows Console steps (Agent Studio, Safety settings), Go, Node.js, Java, PowerShell, a `snake_case` curl example and a sample response.
 - Adapted from the official docs: the source reads `response.candidates[0].finish_reason` directly. For a blocked prompt, `promptFeedback` is populated and "The `candidates` field isn't set" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/process-blocked-responses, retrieved 2026-11-21), and indexing it raises `TypeError` (measured offline with google-genai 3.6.1). The example prints `prompt_feedback.block_reason` in that case.
 - Adapted from the official docs: added `--no-buffer` (`man curl` 8.7.1: "Disables the buffering of the output stream.").
-- Corrected from the official docs: the source lists `ROLE` as `USER` or `MODEL`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." The source's "required" is kept as written.
+- Source inconsistency: the source's `ROLE` entry says "Specifying a role is required even in singleturn use cases." and lists `USER` or `MODEL`; `Content.role` in the Discovery document (`aiplatform.v1`, revision 20261114) says "Must be either 'user' or 'model'. If not set, the service will default to 'user'." This page uses the Discovery values; replace `ROLE` in the fence.
 - Source inconsistency: the source says "The default method is `SEVERITY`", while `SafetySetting.method` in the Discovery document (`aiplatform.v1`, revision 20261114) says "If not specified, the default behavior is to use the probability score" and `threshold` mentions only "harm probability". Both are kept as written; which default applies is unconfirmed.
 - Adapted from the official docs: the examples set `method`. Discovery lists `SEVERITY` and `PROBABILITY`; google-genai 3.6.1 has `HarmBlockMethod` and rejects `method` outside Agent Platform ("This field is not supported in Gemini API"). The sources state no per-model limit.
 - Adapted from the official docs: the source uses `request.json`; `safety-filters-request.json` keeps a body saved for another page from being sent.

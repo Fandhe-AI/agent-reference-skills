@@ -39,7 +39,7 @@ SERVICE_ACCOUNT_EMAIL = f"SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.co
 
 ### Upload to Model Registry and deploy
 
-Adapted (not in the official docs): registers the image by digest, because the build pushes the movable `latest` tag (Notes). Right after your build, replace `sha256:PUSHED_IMAGE_DIGEST` with the output of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu:latest --format='value(image_summary.digest)'`.
+Adapted (not in the official docs): registers the image by digest, read from your build's own tag so a concurrent build cannot change it (Notes). Replace `sha256:PUSHED_IMAGE_DIGEST` with the output of `gcloud artifacts docker images describe LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu:BUILD_ID --format='value(image_summary.digest)'`, where `BUILD_ID` is the `ID` that `gcloud builds submit` prints.
 
 ```python
 DOCKER_URI = f"LOCATION-docker.pkg.dev/PROJECT_ID/DOCKER_REPOSITORY/vllm-gpu@sha256:PUSHED_IMAGE_DIGEST"

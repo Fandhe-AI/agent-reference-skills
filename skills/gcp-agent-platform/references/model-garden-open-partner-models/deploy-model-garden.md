@@ -14,6 +14,8 @@ In Model Garden, in the **Features** filter, select **Open models** and **One-cl
 
 ### Deploy with the Agent Platform SDK for Python
 
+To run this example, install the `google-cloud-agentplatform` package first; it provides `agentplatform`.
+
 ```python
 import agentplatform
 from agentplatform import types
@@ -58,6 +60,7 @@ The model is served from a dedicated endpoint by default. To serve it from the s
 - The source also shows the console flow (Model Garden > model card > **Deploy model** > **Deploy**) and links notebooks.
 - Deploying provisions billable GPU resources; try it in a disposable project and delete the endpoint when done.
 - Partner models are deployed separately; see deploy-partner-models.md.
+- Install clause: the `google-cloud-agentplatform` 2.10.0 wheel ships `agentplatform` with this Model Garden client.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

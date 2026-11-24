@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ca
 
 # System Instructions for Safety
 
-Best practices for writing Gemini system instructions that steer the model toward safe, brand-aligned outputs. System instructions can augment or replace safety filters: they steer the model, whereas filters act as a barrier against motivated attack. System instructions aren't an independent block, so treat them as one layer: the system instructions page says they "don't fully prevent jailbreaks or leaks", and the safety overview lists a multi-layered approach (configurable filters + system instructions + DLP + Gemini as a filter).
+Best practices for writing Gemini system instructions that steer the model toward safe, brand-aligned outputs. System instructions steer the model, whereas safety filters "act as a barrier against motivated attack, blocking any harmful outputs the model might produce". System instructions aren't an independent block, so keep filters where blocking is required and treat instructions as one layer: the system instructions page says they "don't fully prevent jailbreaks or leaks", and the safety overview lists a multi-layered approach (configurable filters + system instructions + DLP + Gemini as a filter).
 
 ## Signature / Usage
 
@@ -102,6 +102,7 @@ help with this request. Is there anything else I can help you with?"
 - Test different instruction versions, iterate on observed behavior, and monitor outputs; Prompt Optimizer can improve prompts and system instructions.
 - The source code blocks are prompts, not code.
 - The "one layer" sentence in the introduction comes from two other official pages: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instruction-introduction and https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview (retrieved 2026-11-21). This page gives no procedure for changing filter settings; see configure-safety-filters.md.
+- Source wording: "System instructions can be used to augment or replace safety filters." The introduction omits "replace" because the same passage gives blocking to filters; keeping filters is editor guidance.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/safety-system-instructions (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

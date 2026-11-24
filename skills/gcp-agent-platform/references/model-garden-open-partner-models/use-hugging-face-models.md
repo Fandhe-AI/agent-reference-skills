@@ -19,7 +19,7 @@ For GKE, select **GKE** as the **Deployment environment** and follow the deploym
 
 ### Tune a deployment (borrowed snippet)
 
-The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a Hugging Face model: to deploy the model you chose, use the console steps above or the Colab notebooks.
+The example below is a general SDK deployment with a fixed model (Meta Llama 3.3) and container image, not a Hugging Face model: to deploy the model you chose, use the console steps above or the Colab notebooks. To run it, install the `google-cloud-agentplatform` package first; it provides `agentplatform`.
 
 The one-click defaults are a baseline; fine-tune with the Colab notebooks (vLLM, TGI, TEI, HF PyTorch inference) or the Python SDK:
 
@@ -72,6 +72,7 @@ print(f"Model deployed to endpoint: {response.endpoint}")
 - A model may be missing because it isn't a top trending model, isn't compatible with a supported serving container (for example the vLLM container for `text-generation` and `image-text-to-text`), or has an unsupported pipeline task. Options: deploy it yourself with the Colab notebooks, submit a feature request through your support engineer, or check back later.
 - The source has no code of its own; the Python snippet above is borrowed from the Model Garden deployment page and is not Hugging Face-specific.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden
+- Install clause: the `google-cloud-agentplatform` 2.10.0 wheel ships `agentplatform` with this Model Garden client.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-hugging-face-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
