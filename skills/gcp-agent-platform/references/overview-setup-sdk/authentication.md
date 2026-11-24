@@ -61,10 +61,10 @@ Adapted (not in the official docs): added `--condition=None` (Notes).
 gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com --member="user:USER_EMAIL" --role=roles/iam.serviceAccountUser --condition=None
 ```
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command does not use the active gcloud project (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command does not use the active gcloud project, and `--scopes=https://www.googleapis.com/auth/cloud-platform`, so the VM's default access scopes do not limit the token (Notes).
 
 ```bash
-gcloud compute instances create INSTANCE_NAME --project=PROJECT_ID --zone=ZONE --service-account=SERVICE_ACCOUNT_EMAIL
+gcloud compute instances create INSTANCE_NAME --project=PROJECT_ID --zone=ZONE --service-account=SERVICE_ACCOUNT_EMAIL --scopes=https://www.googleapis.com/auth/cloud-platform
 ```
 
 ## Notes
@@ -83,6 +83,7 @@ gcloud compute instances create INSTANCE_NAME --project=PROJECT_ID --zone=ZONE -
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud iam service-accounts create` and `gcloud compute instances create`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
+- Adapted from the official docs: added `--scopes=https://www.googleapis.com/auth/cloud-platform` to `gcloud compute instances create`. Compute Engine's default scopes do not include `cloud-platform`, and "an instance's access scopes determine the default OAuth scopes for requests made through the gcloud CLI and client libraries"; "The best practice is to set the full `cloud-platform` access scope on the instance, then control the service account's access using IAM roles." (https://docs.cloud.google.com/compute/docs/access/service-accounts, retrieved 2026-11-24). `--scopes=cloud-platform` is the alias that only the gcloud CLI recognizes (https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances, retrieved 2026-11-24).
 - Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
 
 ## Related

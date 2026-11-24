@@ -16,11 +16,13 @@ Open the Model Garden page in the Google Cloud console (https://console.cloud.go
 
 A Model Garden organization policy can allow or deny specific models and actions at the organization, folder, or project level:
 
+Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema (Notes).
+
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedModels
 spec:
   rules:
-    values:
+  - values:
       deniedValues:
       - publishers/meta/models/llama3:deploy
       - publishers/google/models/gemini-3.5-flash:tune
@@ -60,6 +62,7 @@ spec:
 - The source also lists deployment and serving options (Python SDK, CLI, REST API, console, Hex-LLM on Cloud TPUs, vLLM, xDiT, HuggingFace serving, Spot VMs / reservations), tuning notebooks, and evaluation videos as links only; they are not reproduced here.
 - Gemini Enterprise Agent Platform was formerly named Vertex AI.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/control-model-access
+- Corrected from the official docs: that page writes `values:` directly under `rules:`. In the Organization Policy v2 API, `spec.rules` is an array (`GoogleCloudOrgpolicyV2PolicySpec.rules`, `type: array`, Discovery revision 20261119, https://orgpolicy.googleapis.com/$discovery/rest?version=v2), and the official constraints guide writes `rules:` followed by `- values:` (https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

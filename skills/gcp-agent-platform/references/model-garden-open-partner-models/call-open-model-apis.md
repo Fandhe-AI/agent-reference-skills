@@ -16,7 +16,7 @@ Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commer
 
 `OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when it is no longer valid. The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
 
-Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, the source's sample call is left out, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
+Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, the source's sample call is left out, `self.client.api_key` is assigned after the refresh check instead of only inside it, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
 
 ```python
 from typing import Any
@@ -41,7 +41,7 @@ class OpenAICredentialsRefresher:
             if not self.creds.valid:
                 raise RuntimeError("Unable to refresh auth")
 
-            self.client.api_key = self.creds.token
+        self.client.api_key = self.creds.token
         return getattr(self.client, name)
 
 
@@ -177,6 +177,7 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Adapted from the official docs: the two Python samples use the client setup from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0) instead of `client = OpenAI()`. Measured with openai 3.58.0 and an in-memory transport: with only `OPENAI_BASE_URL` set, `OpenAI()` raises `OpenAIError` (missing credentials); with `OPENAI_API_KEY` also set, it sends that value as `Authorization: Bearer` to the configured URL.
+- Corrected from the official docs: that page assigns `self.client.api_key` only inside `if not self.creds.valid`, so credentials that are already valid, or that another caller refreshed, leave `PLACEHOLDER` or an old token in the client (measured with openai 3.58.0, fake credentials and an in-memory transport). The assignment runs on every attribute read here.
 - Corrected from the official docs: that page indents its `client = OpenAICredentialsRefresher(...)` lines into the class body, where the class name is not yet defined; they are at module level here. The refresh runs when an attribute of `client` is read, so call through `client` (for example `client.chat.completions.create`) instead of keeping `client.chat.completions` in a variable.
 - The same page says "By default, service account access tokens last for 1 hour." Its environment variable setup, which exports an access token as `OPENAI_API_KEY`, is not reproduced: child processes would inherit the token.
 - Corrected from the official docs: the source's streaming response puts `data:` only on the first line of multi-line JSON. In the SSE format every data line needs its own `data:` field: for a later line with a colon, "Collect the characters on the line before the first U+003A COLON character (:), and let field be that string", so it is a different field (https://html.spec.whatwg.org/multipage/server-sent-events.html, retrieved 2026-11-24). Each event is one line here, with the same keys and values; the live API's exact spacing is not claimed.
