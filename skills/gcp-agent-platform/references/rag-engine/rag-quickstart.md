@@ -20,7 +20,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER
 
 ### Create a corpus, import files, retrieve and generate
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md).
+Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). Not in the official docs: deleting the corpus leaves the role binding. If the `get-iam-policy` command above, run before the grant, showed no unconditional `roles/aiplatform.user` binding for your member, remove the one this page added when done with `gcloud projects remove-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None` (Notes); if the member already had it, keep it.
 
 Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. The `import_files` result is kept: the example prints the imported, failed and skipped file counts and stops unless at least one file was imported and none failed. Before the last `print(response.text)`, the example stops if the prompt was blocked or the first candidate has no `content` or a `finish_reason` other than `STOP` (Notes).
 
@@ -168,6 +168,7 @@ print(response.text)
 - This page uses the `agentplatform` package and `from google import genai`; other pages of this category use the `vertexai` rag module (`from vertexai import rag`, `from vertexai.preview import rag`).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
+- Not in the official docs: for `projects remove-iam-policy-binding`, gcloud 593.0.0 says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is removed."
 - Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings. With `--condition=None`, "a binding without a condition is added": a separate, unconditional project-level binding. Conditions on the user's existing bindings (for example an expiry) do not apply to it, so the access lasts as long as that binding exists. The check uses `--filter` (a gcloud 593.0.0 `projects get-iam-policy` list flag) with the global flags `--flatten` and `--format`, and the `--condition` keys `expression` and `title` (gcloud 593.0.0 `projects add-iam-policy-binding` help).
 
 ## Related
