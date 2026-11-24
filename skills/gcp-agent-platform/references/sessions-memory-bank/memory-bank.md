@@ -34,7 +34,7 @@ Memory Bank keeps an isolated collection of memories for each scope. Each memory
 
 ### Retrieve memories by scope
 
-`client` and `memory_bank` are created in api-quickstart.md. Build `SCOPE` per request from `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication, never from request input (as in generate-memories.md). Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart.
+`client` and `memory_bank` are created in api-quickstart.md. Build `SCOPE` per request from `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (not in the official docs: an internal key unique across all callers of the shared Runtime or Memory Bank, derived from the verified token's issuer, tenant and subject (e.g. `iss`+tenant+`sub`); store, compare and build `SCOPE` with it), never from request input (as in generate-memories.md). Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart.
 
 Adapted (not in the official docs): the scope is the authenticated caller's `SCOPE` instead of the literal user ID; an empty ID stops the example (Notes).
 

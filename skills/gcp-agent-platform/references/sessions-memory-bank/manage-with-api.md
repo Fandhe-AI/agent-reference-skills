@@ -41,7 +41,7 @@ for session in client.sessions.list(
     print(session)
 ```
 
-Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes). `USER_ID` is set from `AUTHENTICATED_USER_ID` (from the caller's authentication, never request input), and an empty ID stops the example before the list call.
+Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes). `USER_ID` is set from `AUTHENTICATED_USER_ID` (an internal key unique across all callers of the shared Runtime or Memory Bank, derived from the verified token's issuer, tenant and subject (e.g. `iss`+tenant+`sub`), never request input; store, compare and build `SCOPE` with it), and an empty ID stops the example before the list call.
 
 ```python
 # To list sessions for a specific user:

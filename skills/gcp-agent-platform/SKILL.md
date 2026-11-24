@@ -93,7 +93,7 @@ skills/gcp-agent-platform/
 | Sessions・Memory Bank・memory の生成と API 管理 | sessions-memory-bank | [references/sessions-memory-bank/README.md](references/sessions-memory-bank/README.md) |
 | Agent Identity・Agent Registry・エージェントとツールの検索・identity delegation | agent-identity-registry | [references/agent-identity-registry/README.md](references/agent-identity-registry/README.md) |
 | RAG Engine（コーパス・データ取り込み・retrieval と ranking・vector DB の選択・metadata search） | rag-engine | [references/rag-engine/README.md](references/rag-engine/README.md) |
-| Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行） | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
+| Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
 後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `security-iam-vpc-sc-cmek` / `agent-gateway-governance`。収録済みのページは各カテゴリの README.md の索引で確認する

@@ -30,7 +30,7 @@ created_runtime_name = sessions.api_resource.name
 
 ### Create a session and append events
 
-Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller, not from client input (not in the official docs).
+Memories generated from the session are keyed by the scope `{"user_id": "USER_ID"}` unless you provide a scope when generating. In a shared service, set `user_id` and `scope` on the server from the authenticated caller's key (an internal key unique across all callers of the shared Runtime or Memory Bank, derived from the verified token's issuer, tenant and subject (e.g. `iss`+tenant+`sub`)), not from client input (not in the official docs).
 
 Adapted (not in the official docs): the comment's `sessions.name` is written as `sessions.api_resource.name`, the resource name of the `Runtime` that `client.runtimes.create()` returns in google-cloud-agentplatform 2.10.0 (Notes). `USER_ID` and `SCOPE = {"user_id": USER_ID}` are defined first, and the session is created with `user_id=USER_ID`, so the later examples use the same scope (Notes). `name` is `sessions.api_resource.name`, the instance created (or got) above (Notes).
 
