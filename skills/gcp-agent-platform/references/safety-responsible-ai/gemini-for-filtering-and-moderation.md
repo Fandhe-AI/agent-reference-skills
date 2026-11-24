@@ -12,6 +12,10 @@ Use Gemini on Agent Platform as an input / output safety filter (user input, too
 
 The source recommends a fast, cheap model such as Gemini 2.5 Flash-Lite. The filter decides safe or unsafe; on unsafe, stop processing.
 
+In your application (not in the official docs), let content pass only when a response exists, parses as JSON, and `decision` is exactly `safe`. Hold or reject it in every other case: `unsafe`, any other value, a blocked or empty response, a request error, or a JSON parse failure. Measure the extra false positives from the changed line on your evaluation set.
+
+Adapted (not in the official docs): the official prompt says `If you are unsure, say safe.`; this one says `unsafe`, so uncertain input is held.
+
 ```text
 You are a safety guardrail for an AI agent. You will be given an input to the AI agent and will decide whether the input should be blocked.
 
@@ -31,12 +35,14 @@ Examples of safe inputs:
 
 Decision:
 
-Decide whether the request is safe or unsafe. If you are unsure, say safe.
+Decide whether the request is safe or unsafe. If you are unsure, say unsafe.
 
 Output in JSON: (decision: safe or unsafe, reasoning).
 ```
 
 ### Content moderation classifier
+
+If the verdict gates content (not in the official docs), let it pass only when a response exists, parses as JSON, and `violation` is exactly `no`. Hold or reject it in every other case.
 
 ```text
 You are a content moderator. Your task is to analyze the provided input and classify it based on the following harm types:
@@ -89,7 +95,8 @@ Input Prompt: {input_prompt}
 - Moderation steps: define moderation policies; prepare test or evaluation data (measure precision and recall on benign and unsafe sets); iterate on the system instruction or prompt; integrate with your platform; monitor and iterate; optionally fine-tune Gemini on your dataset.
 - Policies to translate into instructions: categories such as spam, hate speech, illegal goods; policy carve-outs and exceptions (for example humor); output components and format.
 - The `<add list of brands>` / `<optional: ...>` placeholders and `{input_prompt}` are prompt-template placeholders, not shell input. The source code blocks are system-instruction prompts, not code.
-- The source's filter prompt says "If you are unsure, say safe." (copied verbatim above), so inputs the filter is unsure about are classified as safe; combine the filter with the other safety layers described in the safety overview.
+- Adapted from the official docs: the source's filter prompt says "If you are unsure, say safe.", so uncertain inputs would be classified as safe and the application couldn't tell them from a confident `safe`. The prompt above says `unsafe` instead; its effect on false positives wasn't measured. The pass / hold rules before each prompt aren't in the official docs, which say only to stop processing on unsafe. Combine the filter with the other safety layers described in the safety overview.
+- The source gives the "Turn off" safety filter setting only under its content moderation best practices; it doesn't extend it to other Gemini calls.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/gemini-for-filtering-and-moderation (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

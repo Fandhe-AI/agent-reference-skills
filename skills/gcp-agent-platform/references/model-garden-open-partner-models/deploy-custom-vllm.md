@@ -93,17 +93,19 @@ substitutions:
 git clone https://github.com/GoogleCloudPlatform/vertex-ai-samples.git
 ```
 
+Save the corrected YAML above as `cloudbuild-adapted.yaml` in the checkout's `notebooks/official/prediction/vertexai_serving_vllm/cloud-build/` directory (not in the official docs). Keep that directory as the build context: it holds `entrypoint.sh`, which the Dockerfile copies, and `dockerfile`, which at the commit recorded in Notes matches the Dockerfile above except for its license header, so leave it in place.
+
 ### Build and push (GPU)
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and `.` as the build context, `--config` uses the saved `cloudbuild-adapted.yaml`, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
 
 ```bash
 DEVICE_TYPE="gpu"
 BASE_IMAGE="vllm/vllm-openai"
 cd vertex-ai-samples/notebooks/official/prediction/vertexai_serving_vllm/cloud-build && \
-gcloud builds submit \
+gcloud builds submit . \
     --project=PROJECT_ID \
-    --config=cloudbuild.yaml \
+    --config=cloudbuild-adapted.yaml \
     --region=LOCATION \
     --timeout="2h" \
     --machine-type=e2-highcpu-32 \
@@ -127,6 +129,7 @@ gcloud auth configure-docker LOCATION-docker.pkg.dev --quiet
 - Corrected from the official docs: `gcloud services enable` had no `--project` and used the project of the current gcloud configuration; `--project` is a gcloud-wide flag of the command (gcloud 593.0.0 help).
 - Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud artifacts repositories create` and `gcloud builds submit`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
 - Adapted from the official docs: the source leaves the image references, the `--build-arg` value and the `--substitutions` value unquoted. With `automapSubstitutions`, the script reads substitutions as environment variables ("Scripts don't directly support substitutions, but they support environment variables.", https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values, retrieved 2026-11-24), so bash expands the double-quoted forms.
+- Adapted from the official docs: the source submits the checkout's `cloudbuild.yaml`, whose image references are unquoted. The command here passes the page's YAML with `--config=cloudbuild-adapted.yaml`, so a missing file stops the command instead of falling back to the upstream config, and names the directory as `[SOURCE]` with `.` (gcloud 593.0.0 help). The directory's files were compared at commit `fb92aa6`: https://github.com/GoogleCloudPlatform/vertex-ai-samples/tree/fb92aa65d6d9563f8243232788a45fdfa663ea20/notebooks/official/prediction/vertexai_serving_vllm/cloud-build (retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
