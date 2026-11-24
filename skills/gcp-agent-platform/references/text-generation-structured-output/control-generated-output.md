@@ -20,6 +20,8 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Python: JSON response schema
 
+Adapted (not in the official docs): the example output has no trailing commas, so it is valid JSON (Notes).
+
 ```python
 from google import genai
 from google.genai.types import HttpOptions
@@ -63,9 +65,9 @@ print(response.text)
 #             "3/4 cup packed brown sugar",
 #             "1 teaspoon vanilla extract",
 #             "2 large eggs",
-#             "2 cups chocolate chips",
+#             "2 cups chocolate chips"
 #         ],
-#         "recipe_name": "Chocolate Chip Cookies",
+#         "recipe_name": "Chocolate Chip Cookies"
 #     }
 # ]
 ```
@@ -288,6 +290,7 @@ curl -q --fail-with-body -X POST \
 
 ## Notes
 
+- Adapted from the official docs: the source's example output has trailing commas.
 - Adapted from the official docs: the official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines both as arrays (`GenerateContentRequest.contents`, `Content.parts`).
 - GenerateContent REST placeholders: `GENERATE_RESPONSE_METHOD` is `streamGenerateContent` (streamed as it's generated, to reduce perceived latency) or `generateContent` (returned after it's fully generated); `LOCATION` is the region to process the request; `PROJECT_ID` is your project ID; `MODEL_ID` is the model ID of the multimodal model to use; `role` is `user` in this example (Notes); `TEXT` is the text instructions in the prompt; `RESPONSE_MIME_TYPE` is the format type of the generated candidate text (see `responseMimeType` in the `generateContent` reference); `RESPONSE_SCHEMA` is the schema the model follows (use `description` to describe the schema's purpose and its properties).
 - Supported schema fields (an unsupported field is ignored and the request is still handled): `anyOf`, `enum`, `format`, `items`, `maximum`, `maxItems`, `minimum`, `minItems`, `nullable`, `properties`, `description`, `propertyOrdering`, `required`; the constraints are in Options / Props. The source list does not name `type`, but the page's own schemas set `type` (`ARRAY`, `OBJECT`, `STRING`) and the Discovery `Schema` has `type` ("Optional. Data type of the schema field.", aiplatform v1).
