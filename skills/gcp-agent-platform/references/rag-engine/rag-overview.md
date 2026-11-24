@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # RAG Engine overview
 
-RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retrieval-Augmented Generation (RAG). It is a data framework for developing context-augmented LLM applications: private data is ingested, transformed, embedded and indexed into a corpus, retrieved at query time, and added as context for generation. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't supported.
+RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retrieval-Augmented Generation (RAG). It is a data framework for developing context-augmented LLM applications: private data is ingested, transformed, embedded and indexed into a corpus, retrieved at query time, and added as context for generation. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't supported.
 
 ## Signature / Usage
 

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Embedding models for RAG Engine
 
-The embedding model choices for a RAG corpus (publisher Agent Platform text embedding models, fine-tuned models, and OSS E5 models) and how to create a corpus with a publisher model (curl). The association between the embedding model and the corpus remains fixed for the lifetime of the corpus. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+The embedding model choices for a RAG corpus (publisher Agent Platform text embedding models, fine-tuned models, and OSS E5 models) and how to create a corpus with a publisher model (curl). The association between the embedding model and the corpus remains fixed for the lifetime of the corpus. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 

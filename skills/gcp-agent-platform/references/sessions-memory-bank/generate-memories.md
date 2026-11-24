@@ -133,12 +133,19 @@ client.memory_banks.memories.generate(
 
 ### Data source: Agent Platform Sessions
 
+Adapted (not in the official docs): the session is first fetched with `client.sessions.get` and its `user_id` compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input). An empty ID or a mismatch stops the example, and `SCOPE` is built from that ID (Notes).
+
 ```python
+session = client.sessions.get(name="SESSION_NAME")
+if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
+    raise PermissionError("the session does not belong to the caller")
+SCOPE = {"user_id": AUTHENTICATED_USER_ID}
+
 client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
       # For example, projects/.../locations/.../reasoningEngines/.../sessions/...
-      "session": "SESSION_NAME"
+      "session": session.name
   },
   # Optional when using Sessions. Defaults to {"user_id": session.user_id}.
   scope=SCOPE,
@@ -150,15 +157,20 @@ client.memory_banks.memories.generate(
 
 Optionally restrict to a time range of session events; if omitted, all events in the session are included.
 
-Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`.
+Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. The same session ownership check as above runs first.
 
 ```python
 import datetime
 
+session = client.sessions.get(name="SESSION_NAME")
+if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
+    raise PermissionError("the session does not belong to the caller")
+SCOPE = {"user_id": AUTHENTICATED_USER_ID}
+
 client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
-      "session": "SESSION_NAME",
+      "session": session.name,
       # Extract memories from the last hour of events.
       "start_time": datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(seconds=60 * 60),
       "end_time": datetime.datetime.now(tz=datetime.timezone.utc)
@@ -240,7 +252,8 @@ events =  [
   - `DELETED`: An existing memory was deleted because it contradicted newly extracted information.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the payload example passed `"events": EVENTS` after defining `events =  [`.
-- `SCOPE` and `file_name` are written as variable names, as in the source; assign your own values first.
+- `SCOPE` and `file_name` are written as variable names, as in the source; assign your own values first (the Sessions examples set `SCOPE` themselves).
+- Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID.
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.
 - Not every interaction creates or updates memories: Memory Bank only persists information judged valuable for future interactions and matching at least one of the instance's memory topics. Sensitive or personal data is instructed to be excluded but the system is not infallible, so assume some may be stored.
 - By default consolidation considers all existing memories for the same scope; only the most recent revision of a memory is used for comparison. Increase `revisions_per_candidate_count` when you create the instance to include more history. Each memory revision records `extracted_memories` (extraction output) and `fact` (consolidation output).

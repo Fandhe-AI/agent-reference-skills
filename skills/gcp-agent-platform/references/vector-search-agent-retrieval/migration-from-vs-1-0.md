@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vec
 
 # Migrate from Vector Search 1.0 to Agent Retrieval
 
-The `ImportDataObjects` API has a feature to move Vector Search 1.0 data into Agent Retrieval (formerly Vector Search 2.0). Migration has three steps: create a Collection with a matching schema, import the Vector Search 1.0 data from Cloud Storage (the source says to enable the conversion flag `detect_and_convert_vs1_json`), and understand how fields are transformed into the Data Object structure.
+Vector Search 1.0 data moves into Agent Retrieval (formerly Vector Search 2.0) through the `ImportDataObjects` API. Migration here has three steps: create a Collection with a matching schema, convert the Vector Search 1.0 data to the Data Object format and import the converted files from Cloud Storage, and understand how fields are transformed into the Data Object structure. The source describes an automatic conversion during import (flag `detect_and_convert_vs1_json`) that could not be confirmed in the API (Notes).
 
 ## Signature / Usage
 

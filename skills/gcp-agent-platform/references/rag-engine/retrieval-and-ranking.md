@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Retrieval and ranking (reranking)
 
-How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API or an LLM reranker, in a `GenerateContent` tool configuration or in a direct `retrieveContexts` call. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API or an LLM reranker, in a `GenerateContent` tool configuration or in a direct `retrieveContexts` call. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 

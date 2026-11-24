@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Vector database choices
 
-The vector databases supported by RAG Engine and how to connect one to a RAG corpus. `RagManagedDb` is the default and needs no provisioning; with any other database you are responsible for its lifecycle and scalability. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+The vector databases supported by RAG Engine and how to connect one to a RAG corpus. `RagManagedDb` is the default in Spanner mode (Serverless mode defaults to Managed Vector Search 2.0; [deployment-modes.md](./deployment-modes.md)) and needs no provisioning; with any other database you are responsible for its lifecycle and scalability. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 
-### Create a corpus on the default RagManagedDb (REST)
+### Create a corpus on RagManagedDb (REST, Spanner mode)
 
-The source page has no code block. This is a whole block from the `RagManagedDb` page in this category (KNN corpus creation).
+The source page has no code block. This is a whole block from the `RagManagedDb` page in this category (KNN corpus creation). The example assumes Spanner mode: the vector databases supported in Serverless mode ([deployment-modes.md](./deployment-modes.md)) do not include `RagManagedDb`.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
 
@@ -59,6 +59,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ## Notes
 
+- The comparison table's "(default)" for `RagManagedDb` is the source's wording; per [deployment-modes.md](./deployment-modes.md) it is the default in Spanner mode, and Serverless mode's default is Managed Vector Search 2.0.
 - The comparison table is copied from the source as one table, including its links. The words "easy simple fast quick" at the end of the `RagManagedDb` cell are in the source.
 - `RagManagedDb` offers both KNN and ANN search and allows switching to a basic tier for prototyping. The RAG Engine-managed Spanner instance used as the vector database is GA with billing enabled (billing: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing).
 - Per-database setup pages: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-vertexai-vector-search, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-weaviate-db, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-pinecone.

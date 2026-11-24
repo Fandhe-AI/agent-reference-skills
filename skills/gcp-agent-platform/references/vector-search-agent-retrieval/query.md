@@ -114,9 +114,11 @@ for response in page_result:
 POST https://vectorsearch.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/collections/COLLECTION_ID/dataObjects:aggregate
 ```
 
+Adapted (not in the official docs): `"aggregate": "count"` is written as `"COUNT"`, the enum value (Notes).
+
 ```json
 {
-  "aggregate": "count"
+  "aggregate": "COUNT"
 }
 ```
 
@@ -178,7 +180,7 @@ aggregateResults:
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/query (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - KNN queries can be sent to Collections containing a maximum of 100,000 Data Objects.
 - Filter expressions cannot be nested deeper than two levels.
-- Aggregation uses the `aggregate` endpoint (`dataObjects:aggregate`); the REST body uses `"count"`, the Python example uses `"COUNT"`, and gcloud uses `--aggregation-method=count`. All three are kept as the source writes them. The gcloud 593.0.0 help for `gcloud vector-search collections data-objects aggregate` describes the example as "aggregation method COUNT" and lists `count` as the only accepted value of `--aggregation-method`. There is no Discovery document or pinned client source for the `vectorsearch` API here, so the REST and Python enum spellings could not be checked.
+- Aggregation uses the `aggregate` endpoint (`dataObjects:aggregate`). Corrected from the official docs: the REST body sent `"aggregate": "count"`. Discovery `vectorsearch` v1, v1beta and v1alpha (revision 20261112) define `AggregateDataObjectsRequest.aggregate` with the enum values `AGGREGATION_METHOD_UNSPECIFIED` and `COUNT`, as the Python example uses, so the body sends `"COUNT"`. `--aggregation-method=count` is gcloud's own spelling: the gcloud 593.0.0 help for `gcloud vector-search collections data-objects aggregate` describes the example as "aggregation method COUNT" and lists `count` as the only accepted value.
 - The source also shows PowerShell and cmd.exe forms and the sample responses of the query and aggregate calls.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.

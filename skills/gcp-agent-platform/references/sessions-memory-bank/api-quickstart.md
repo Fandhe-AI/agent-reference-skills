@@ -57,6 +57,8 @@ client.sessions.events.append(
 
 ### Generate memories from the session
 
+Caution (not in the official docs): the session was created above for `USER_ID`. In a shared service, build `SCOPE` on the server from the authenticated caller (for example `{"user_id": "USER_ID"}`), and if the session name comes from a request, first check that the session's `user_id` is that caller, as in [generate-memories.md](./generate-memories.md).
+
 ```python
 client.memory_banks.memories.generate(
   name=memory_bank.name,

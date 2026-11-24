@@ -25,6 +25,8 @@ for response in responses:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
 
+The REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). For a Gemini 2.5 and earlier job in a single region such as `us-central1` (as created in [use.md](./use.md)), the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` (`https://REGION-aiplatform.googleapis.com` for the model) with the same path.
+
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
 ```bash
@@ -62,6 +64,8 @@ curl -q --globoff --fail-with-body -X POST \
 
 `tuning_job_name` is the resource name of an existing tuning job; the official sample does not assign it and only shows its format in a comment (`projects/.../locations/.../tuningJobs/...`), so set it before running. Caution (not in the official docs): `print(response.text)` is unchecked; first check `prompt_feedback.block_reason`, then a candidate with `content` and `finish_reason` `STOP`.
 
+Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set (Notes).
+
 ```python
 from google import genai
 from google.genai.types import HttpOptions
@@ -71,6 +75,12 @@ client = genai.Client(http_options=HttpOptions(api_version="v1"))
 # Get the tuning job and the tuned model.
 # Eg. tuning_job_name = "projects/123456789012/locations/us-central1/tuningJobs/123456789012345"
 tuning_job = client.tunings.get(name=tuning_job_name)
+if (
+    tuning_job.state != "JOB_STATE_SUCCEEDED"
+    or not tuning_job.tuned_model
+    or not tuning_job.tuned_model.endpoint
+):
+    raise SystemExit(f"{tuning_job_name}: {tuning_job.state}, no tuned model endpoint")
 
 contents = "Why is the sky blue?"
 
@@ -144,6 +154,7 @@ curl -q --globoff --fail-with-body -X DELETE \
 
 ## Notes
 
+- Adapted from the official docs: the evaluation sample reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)).
 - Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
 - Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
 - Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. `SRC_LOCATION` is the region of the tuned model (for example `us` or `eu`).
@@ -151,7 +162,7 @@ curl -q --globoff --fail-with-body -X DELETE \
 - Clean up (Discovery `aiplatform.v1`): `endpoints.undeployModel` "Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.", then `endpoints.delete` deletes the endpoint; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." Destructive: `models.delete` removes the tuned model; try it in a disposable project first. For `models.copy` the same document says "The source Model must exist in the same Project."
 - Model tuning metrics (collected automatically): `/train_total_loss` (loss for the tuning dataset at a training step), `/train_fraction_of_correct_next_step_preds` (the token accuracy at a training step), `/train_num_predictions` (number of predicted tokens at a training step).
 - Model validation metrics (when a validation dataset is configured): `/eval_total_loss` (loss for the validation dataset at a validation step), `/eval_fraction_of_correct_next_step_preds` (the token accuracy at a validation step), `/eval_num_predictions` (number of predicted tokens at a validation step). "If you don't specify a validation dataset when you create the tuning job, only the visualizations for the tuning metrics are available." Viewing tuning metrics in the console is only available for Gemini 2.5 and earlier models.
-- The source also shows Console steps, PowerShell, and the Gemini 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`); they are omitted here.
+- The source also shows Console steps, PowerShell, and the Gemini 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`); they are not repeated as examples here, and the host switch is described before the first REST example.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).

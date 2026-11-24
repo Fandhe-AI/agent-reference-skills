@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Use RagManagedDb with RAG Engine
 
-`RagManagedDb` is the enterprise-ready vector database RAG Engine uses by default (backed by Spanner) to store and retrieve vector representations of documents. This page covers the KNN and ANN retrieval strategies, importing data into an ANN corpus, and CMEK. The RAG Engine-managed Spanner instance is used as a vector database and is GA with billing enabled.
+`RagManagedDb` is the enterprise-ready vector database (backed by Spanner) that RAG Engine uses by default in Spanner mode to store and retrieve vector representations of documents; Serverless mode defaults to Managed Vector Search 2.0 ([deployment-modes.md](./deployment-modes.md)). This page covers the KNN and ANN retrieval strategies, importing data into an ANN corpus, and CMEK. The RAG Engine-managed Spanner instance is used as a vector database and is GA with billing enabled.
 
 ## Signature / Usage
 
@@ -266,7 +266,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   - Role on the key: `roles/cloudkms.cryptoKeyEncrypterDecrypter` (Cloud KMS CryptoKey Encrypter/Decrypter).
   - Admin role for setup: Typically `roles/cloudkms.admin`.
   - Quota metric: `aiplatform.googleapis.com/in_use_customer_managed_encryption_keys` (unique keys in use per project per region).
-- `RagManagedDb` is used by default and uses Spanner: you are charged for a Google-managed Spanner instance provisioned in a Google-tenant project using standard Spanner SKUs (billing page: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing).
+- `RagManagedDb` is used by default (in Spanner mode, per [deployment-modes.md](./deployment-modes.md)) and uses Spanner: you are charged for a Google-managed Spanner instance provisioned in a Google-tenant project using standard Spanner SKUs (billing page: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing).
 - ANN (and the ANN import / rebuild) is a Preview feature (subject to Pre-GA Offerings Terms). Only one concurrent index rebuild is supported per project in each location. The ANN approach needs the index rebuilt at least once, and optionally after significant imports, for optimal recall; you can use `ImportRagFiles` or `UploadRagFile`.
 - The REST samples use the `v1beta1` API (KNN, ANN, import) except CMEK creation, which uses `v1`. The source's import sample reads `LOCATION`, `PROJECT_ID` and `CORPUS_ID` from the shell without setting them; the example sets them as placeholders.
 - CMEK quota: each new unique Cloud KMS key used to create a resource such as a RAG corpus in a project and region consumes one unit, and the unit isn't released even if the resources using the key are deleted. Request a quota increase if you need more unique keys.

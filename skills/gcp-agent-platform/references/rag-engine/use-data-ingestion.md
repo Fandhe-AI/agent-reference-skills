@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Data ingestion
 
-How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint into a RAG corpus with the `ragFiles.import` method (v1beta1), which provides data connectors for these sources. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint into a RAG corpus with the `ragFiles.import` method (v1beta1), which provides data connectors for these sources. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 
@@ -51,9 +51,9 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Import from Jira (curl)
 
-Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email.
+Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [$query],` with `"projects": ["JIRA_PROJECT"],` and remove the `CUSTOM_QUERY=` line and `--arg query "$CUSTOM_QUERY"`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query is read from `custom-query.txt` (save it there first), and the body is built with `jq --arg` and sent on standard input (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query is read from `custom-query.txt` (save it there first), and the body is built with `jq --arg` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
 
 ```bash
 REGION=REGION
@@ -70,7 +70,6 @@ BODY=$(jq -n --arg query "$CUSTOM_QUERY" '{
   "import_rag_files_config": {
     "jiraSource": {
       "jiraQueries": [{
-        "projects": ["JIRA_PROJECT"],
         "customQueries": [$query],
         "email": "EMAIL",
         "serverUri": "SERVER_URI",
@@ -93,7 +92,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`).
+Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`.
 
 ```python
 from vertexai.preview import rag
@@ -107,7 +106,7 @@ vertexai.init(
 # Jira Example
 jira_query = rag.JiraQuery(
     email="EMAIL",
-    jira_projects=["JIRA_PROJECT"],
+    jira_projects=[],
     custom_queries=["CUSTOM_QUERY"],
     api_key="API_KEY_SECRET_VERSION",
     server_uri="SERVER_URI"
@@ -186,6 +185,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 ## Notes
 
+- Adapted from the official docs: the Jira REST and Python examples send both `projects` and `customQueries`. Discovery `aiplatform.v1` describes `projects` as "A list of Jira projects to import in their entirety.", so the examples here send only the JQL query; Python passes `jira_projects=[]` because `rag.JiraQuery` in google-cloud-aiplatform 2.10.0 is a dataclass with no field defaults.
 - Data sources:
   - Local file: Single-file upload with `upload_file`, up to 25 MB; a synchronous call.
   - Cloud Storage: Import file(s) from Cloud Storage.

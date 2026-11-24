@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Manage your RAG corpus
 
-Corpus management and file management operations for RAG tasks. A corpus, also called an index, is a collection of documents or a source of information that can be queried to retrieve relevant contexts for response generation. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+Corpus management and file management operations for RAG tasks. A corpus, also called an index, is a collection of documents or a source of information that can be queried to retrieve relevant contexts for response generation. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 
 ### Create a corpus (REST)
 
-The source page has no code block. This is a whole block from the `RagManagedDb` page in this category; it calls the `ragCorpora.create` method that this page lists.
+The source page has no code block. This is a whole block from the `RagManagedDb` page in this category; it calls the `ragCorpora.create` method that this page lists. The example assumes Spanner mode: the vector databases supported in Serverless mode ([deployment-modes.md](./deployment-modes.md)) do not include `RagManagedDb`.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host from `LOCATION` and stops unless it is `global`, `us`, `eu` or shaped like a region (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
 

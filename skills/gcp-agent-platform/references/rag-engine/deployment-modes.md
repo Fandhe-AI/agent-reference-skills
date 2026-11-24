@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # RAG Engine deployment modes
 
-RAG Engine offers two deployment modes, Serverless and Spanner, which determine where data is stored, how storage scales and how much infrastructure you manage. You can switch between them; data within each mode stays isolated from the other. The mode is a project-level setting read and changed with the `GetRagEngineConfig` and `UpdateRagEngineConfig` APIs. Some RAG features are Preview offerings (Pre-GA Offerings Terms apply). VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+RAG Engine offers two deployment modes, Serverless and Spanner, which determine where data is stored, how storage scales and how much infrastructure you manage. You can switch between them; data within each mode stays isolated from the other. The mode is a project-level setting read and changed with the `GetRagEngineConfig` and `UpdateRagEngineConfig` APIs. Some RAG features are Preview offerings (Pre-GA Offerings Terms apply). VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # RAG Engine quickstart (Python)
 
-Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly, and generate a grounded response with a RAG retrieval tool. By default, a RAG corpus uses `RagManagedDb`. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly, and generate a grounded response with a RAG retrieval tool. By default, a RAG corpus uses `RagManagedDb` in Spanner mode; Serverless mode defaults to Managed Vector Search 2.0 ([deployment-modes.md](./deployment-modes.md)). VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 

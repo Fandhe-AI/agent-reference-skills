@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Schema-based metadata search
 
-Define a metadata schema for a corpus, attach metadata to files in that corpus, and filter contexts during retrieval with a CEL expression. Metadata search is Preview (Pre-GA Offerings Terms apply), available only in the `v1beta1` API, and isn't supported in serverless mode. VPC Service Controls and CMEK are supported; data residency and AXT security controls aren't.
+Define a metadata schema for a corpus, attach metadata to files in that corpus, and filter contexts during retrieval with a CEL expression. Metadata search is Preview (Pre-GA Offerings Terms apply), available only in the `v1beta1` API, and isn't supported in serverless mode. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 
