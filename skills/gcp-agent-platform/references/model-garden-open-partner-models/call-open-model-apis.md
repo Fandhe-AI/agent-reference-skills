@@ -16,7 +16,7 @@ Enable the Agent Platform API (`aiplatform.googleapis.com`) and the Cloud Commer
 
 `OpenAI()` alone does not use ADC: it reads `OPENAI_API_KEY` and `OPENAI_BASE_URL`, and sends that key to that URL (Notes). Use this client instead. It gets an access token from ADC, which lasts 1 hour by default, and refreshes it when an attribute of `client` is read. Make each call through `client`: a kept `client.chat.completions` skips the refresh and sends the old token (Notes). The `base_url` is fixed to the `global` location. For a region, change the host, API version and `locations/` segment together, to `https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/endpoints/openapi` (the regional form on the official OpenAI authentication page, Notes).
 
-Adapted (not in the official docs): the `client = ...` lines are at module level instead of inside the class body, the source's sample call is left out, `self.client.api_key` is assigned after the refresh check instead of only inside it, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
+Adapted (not in the official docs): the `client = ...` lines are at module level, the source's sample call is left out, `self.client.api_key` is assigned on every read, and `locations/global` is written directly instead of `{location}`, so the host and path cannot disagree (Notes).
 
 ```python
 from typing import Any
@@ -106,7 +106,7 @@ curl -q --fail-with-body -X POST \
 
 Streaming response:
 
-Adapted (not in the official docs): each event is on one `data:` line; the source breaks the JSON across lines (Notes).
+Adapted (not in the official docs): each event is one `data:` line followed by a blank line; the source breaks the JSON across lines (Notes).
 
 ```text
 data: {"choices": [{"delta": {"content": "CONTENT", "role": "assistant"}, "index": 0, "logprobs": null}], "created": 1234567890, "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789", "model": "MODEL", "object": "chat.completion.chunk", "system_fingerprint": ""}
@@ -114,6 +114,7 @@ data: {"choices": [{"delta": {"content": "CONTENT", "role": "assistant"}, "index
 data: {"choices": [{"delta": {"content": "CONTENT", "role": "assistant"}, "finish_reason": "stop", "index": 0, "logprobs": null}], "created": 1234567890, "id": "2025-06-11|10:00:00.292195-07|9.7.144.202|-123456789", "model": "MODEL", "object": "chat.completion.chunk", "system_fingerprint": "", "usage": {"completion_tokens": 131, "prompt_tokens": 14, "total_tokens": 145}}
 
 data: [DONE]
+
 ```
 
 ### Non-streaming call (Python)
@@ -181,12 +182,12 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Adapted from the official docs: the source uses `request.json`; `open-model-chat-request.json` keeps a body saved for another page from being sent.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/call-open-model-apis (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
-- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first (`-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`). Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first (`-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`). On gcloud 593.0.0, `log_http=false` still logged the token.
 - Adapted from the official docs: the two Python samples use the client setup from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/openai/auth-and-credentials (retrieved 2026-11-24; CC BY 4.0, code samples Apache 2.0) instead of `client = OpenAI()`, which raises `OpenAIError` without `OPENAI_API_KEY` and sends any key that is set to the configured URL as `Authorization: Bearer` (openai 3.58.0, measured with an in-memory transport).
 - Corrected from the official docs: that page assigns `self.client.api_key` only inside `if not self.creds.valid`, so credentials that are already valid, or that another caller refreshed, leave `PLACEHOLDER` or an old token in the client (measured with openai 3.58.0, fake credentials and an in-memory transport). The assignment runs on every attribute read here.
 - Corrected from the official docs: that page indents its `client = OpenAICredentialsRefresher(...)` lines into the class body, where the class name is not yet defined; they are at module level here. Measured the same way: a kept `client.chat.completions` sent the expired token.
 - The same page says "By default, service account access tokens last for 1 hour." Its environment variable setup, which exports an access token as `OPENAI_API_KEY`, is not reproduced: child processes would inherit the token.
-- Corrected from the official docs: the source's streaming response puts `data:` only on the first line of multi-line JSON. In the SSE format every data line needs its own `data:` field: for a later line with a colon, "Collect the characters on the line before the first U+003A COLON character (:), and let field be that string", so it is a different field (https://html.spec.whatwg.org/multipage/server-sent-events.html, retrieved 2026-11-24). Each event is one line here, with the same keys and values.
+- Corrected from the official docs: the source's streaming response puts `data:` only on the first line of multi-line JSON. In the SSE format every data line needs its own `data:` field: for a later line with a colon, "Collect the characters on the line before the first U+003A COLON character (:), and let field be that string", so it is a different field (https://html.spec.whatwg.org/multipage/server-sent-events.html, retrieved 2026-11-24). Each event is one line here, with the same keys and values. A blank line follows `[DONE]` too: without it, "the incomplete event is not dispatched" (same spec).
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise; a project grant covers all its resources.
 - Adapted from the official docs: the official client sample uses the host `aiplatform.googleapis.com` with `locations/{location}` and `location = "global"`, so changing `location` would change only the path. That OpenAI authentication page's regional example uses `https://${LOCATION}-aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/endpoints/openapi` and the retrieved docs do not show a single-region host with `/v1/` on `endpoints/openapi`, so this sample is fixed to `global`.
 

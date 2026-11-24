@@ -54,7 +54,7 @@ spec:
 
 These examples create a new policy; to change an existing one, merge the value into its current `spec` and keep `spec.etag`, as described above.
 
-Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model; wider values are in the scope table (Notes).
+Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps one feature on one model (Notes).
 
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
@@ -68,7 +68,7 @@ spec:
 
 ### Enable `structured_outputs` for partner models
 
-Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps only the value for one feature on one model; wider values are in the scope table (Notes).
+Adapted (not in the official docs): `rules` is a list (`- values:`), as in the Organization Policy v2 schema; keeps one feature on one model (Notes).
 
 ```yaml
 name: organizations/ORGANIZATION_ID/policies/vertexai.allowedPartnerModelFeatures
