@@ -8,7 +8,7 @@ System instructions are a set of instructions that the model processes before it
 
 ## Signature / Usage
 
-Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters (a request that sets `system_instruction` in `GenerateContentConfig` with the Google Gen AI SDK for Python). Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and `GOOGLE_GENAI_USE_ENTERPRISE=True` first, as in [send-chat-prompts-gemini.md](./send-chat-prompts-gemini.md), so the client uses Agent Platform (not in the official docs for this page):
+Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters. Set `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION` and `GOOGLE_GENAI_USE_ENTERPRISE=True` first, as in [send-chat-prompts-gemini.md](./send-chat-prompts-gemini.md), so the client uses Agent Platform (not in the official docs for this page):
 
 ```python
 from google import genai

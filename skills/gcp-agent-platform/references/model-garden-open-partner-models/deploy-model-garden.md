@@ -60,7 +60,7 @@ The model is served from a dedicated endpoint by default. To serve it from the s
 - The source also shows the console flow and links notebooks.
 - Deploying provisions billable GPU resources; try it in a disposable project; when done, undeploy the model, then delete the endpoint (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/undeploy-model).
 - Partner models are deployed separately; see deploy-partner-models.md.
-- Install clause: the `google-cloud-agentplatform` 2.10.0 wheel ships `agentplatform` with this Model Garden client.
+- Install clause: `google-cloud-agentplatform` 2.10.0 ships `agentplatform` with this Model Garden client.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

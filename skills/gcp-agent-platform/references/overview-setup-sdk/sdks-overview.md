@@ -40,7 +40,7 @@ print(response.text)
 
 ### Python: quickstart in express mode
 
-Adapted (not in the official docs): the API key is read from the `GOOGLE_API_KEY` environment variable instead of a string literal in code; the model is `gemini-2.5-flash`, listed in the table in [express-mode-overview.md](./express-mode-overview.md), instead of the source's `gemini-3.5-flash` (Notes); the example-response comment lines after `print(response.text)` are left out.
+Adapted (not in the official docs): the API key comes from the `GOOGLE_API_KEY` environment variable, not a string literal; the model is `gemini-2.5-flash`, listed in the table in [express-mode-overview.md](./express-mode-overview.md), instead of the source's `gemini-3.5-flash` (Notes); the example-response comment lines after `print(response.text)` are left out.
 
 ```python
 import os
@@ -65,7 +65,7 @@ print(response.text)
 npm install @google/genai
 ```
 
-Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here, not imported from `./constants.js` (Notes). The SDK reads the API key from the environment (Notes). The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE` or, if that is unset, `GOOGLE_GENAI_USE_VERTEXAI`, each parsed as `true` or `false`; if neither is set or a value is invalid, the script stops before it creates a client (Notes).
+Adapted (not in the official docs): `MODEL_FLASH_LITE` is defined here, not imported from `./constants.js` (Notes). The SDK reads the API key from the environment (Notes). The destination comes from `GOOGLE_GENAI_USE_ENTERPRISE`, else `GOOGLE_GENAI_USE_VERTEXAI`; if neither is set or a value isn't `true` or `false`, the script stops before creating a client (Notes).
 
 ```javascript
 import {GoogleGenAI} from '@google/genai';

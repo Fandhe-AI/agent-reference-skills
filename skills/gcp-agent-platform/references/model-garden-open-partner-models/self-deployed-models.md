@@ -47,7 +47,7 @@ When done, undeploy the model, then delete the endpoint (https://docs.cloud.goog
 - Open weight models release pretrained weights (usable for inference and tuning) but not always the original dataset, architecture, or training code. Open source models typically make the entire codebase, including training scripts and data, public. Models are free to use and you may publish their outputs as long as you adhere to their licensing terms. Open models can also run on other infrastructure such as PyTorch or Jax.
 - Partner licenses are purchased and managed through Cloud Marketplace; you can deploy on on-demand hardware or use existing Compute Engine reservations and committed use discounts.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-model-garden
-- Install clause: the `google-cloud-agentplatform` 2.10.0 wheel ships `agentplatform` with this Model Garden client.
+- Install clause: `google-cloud-agentplatform` 2.10.0 ships `agentplatform` with this Model Garden client.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/self-deployed-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

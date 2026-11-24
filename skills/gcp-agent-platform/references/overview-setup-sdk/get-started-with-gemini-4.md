@@ -26,6 +26,8 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### First request (Python)
 
+Set up ADC first (`gcloud auth application-default login`, [gcp-auth.md](./gcp-auth.md)); the REST example uses gcloud CLI credentials (`gcloud init` or `gcloud auth login`) (not in the official docs).
+
 ```python
 from google import genai
 
@@ -106,7 +108,7 @@ print(response.text)
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/get-started-with-gemini-4 (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Adapted from the official docs: the official example passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays.
-- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `.curlrc` `trace` line cannot write the headers to a file. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`); `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`); `TOKEN` does not stay in the calling shell. Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token.
 - Source inconsistency: the migration table marks `MINIMAL` as supported on Gemini 3, but the per-model table on the thinking page (thinking.md in function-calling-thinking) lists only `LOW`, `MEDIUM`, `HIGH` for Gemini 3.8 Flash and Gemini 3.1 Pro.
 
 ## Related

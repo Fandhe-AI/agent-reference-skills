@@ -43,7 +43,7 @@ gcloud projects add-iam-policy-binding  PROJECT_ID \
 - Both bindings are project-level. Per the table, the entitlement role enables models and `aiplatform.endpoints.predict` sends prompts, so a principal that only calls an enabled model needs only the latter (not in the official docs).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/grant-access-open-models (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise; a project grant covers all its resources.
-- Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
+- Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts (or fails non-interactively) when the policy has conditional bindings.
 
 ## Related
 

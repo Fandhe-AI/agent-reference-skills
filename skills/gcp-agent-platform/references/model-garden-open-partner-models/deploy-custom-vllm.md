@@ -64,7 +64,7 @@ ENTRYPOINT ["/workspace/vllm/vertexai/entrypoint.sh"]
 
 `REVIEWED_DIGEST` and `REVIEWED_VLLM_COMMIT` are placeholders, not values: replace them with an image digest (GPU, TPU) and a full vLLM commit (CPU) that you have reviewed, or the build stops.
 
-Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid, the `docker` arguments are double-quoted so that each expansion stays one argument, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes); for CPU, first check that each `FROM` in that commit's `docker/Dockerfile.cpu` uses a reviewed digest. Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
+Adapted (not in the official docs): the first step line is indented as `- name:` so the YAML is valid, the `docker` arguments are double-quoted, and the script stops unless `_BASE_IMAGE` is a digest (GPU, TPU) or `_VLLM_COMMIT` a full commit (CPU) (Notes); for CPU, first check that each `FROM` in that commit's `docker/Dockerfile.cpu` uses a reviewed digest. Each image is tagged with its build's `$BUILD_ID` (Notes). `-f dockerfile` keeps an untracked `Dockerfile` from being used.
 
 ```yaml
 steps:
@@ -112,7 +112,7 @@ Save the corrected YAML above as `cloudbuild-adapted.yaml` in the checkout's `no
 
 Before submitting, check which account runs the build with `gcloud builds get-default-service-account --project=PROJECT_ID --region=LOCATION`. If it cannot push to `DOCKER_REPOSITORY`, grant it `roles/artifactregistry.writer` on that repository; `gcloud auth configure-docker` below does not give the build this access (Notes).
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, `git rev-parse` stops the build unless the checkout is at the pinned commit, the build context is a new directory holding only that commit's `dockerfile` and `entrypoint.sh`, `--config` uses the saved `cloudbuild-adapted.yaml`, `BASE_IMAGE` is a digest placeholder instead of the source's tag, and the `--substitutions` value is double-quoted so that it stays one argument (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID`, `git rev-parse` stops the build unless the checkout is at the pinned commit, the build context is a new directory holding only that commit's `dockerfile` and `entrypoint.sh`, `--config` uses the saved `cloudbuild-adapted.yaml`, `BASE_IMAGE` is a digest placeholder instead of the source's tag, and the `--substitutions` value is double-quoted (Notes).
 
 ```bash
 DEVICE_TYPE="gpu"
