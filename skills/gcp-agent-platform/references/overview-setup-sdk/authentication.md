@@ -57,10 +57,10 @@ Adapted (not in the official docs): added `--condition=None` (Notes).
 gcloud projects add-iam-policy-binding PROJECT_ID --member="serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com" --role=ROLE --condition=None
 ```
 
-Adapted (not in the official docs): added `--condition=None` (Notes).
+Adapted (not in the official docs): added `--project=PROJECT_ID` and `--condition=None` (Notes).
 
 ```bash
-gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com --member="user:USER_EMAIL" --role=roles/iam.serviceAccountUser --condition=None
+gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com --project=PROJECT_ID --member="user:USER_EMAIL" --role=roles/iam.serviceAccountUser --condition=None
 ```
 
 Adapted (not in the official docs): added `--project=PROJECT_ID` and `--scopes=https://www.googleapis.com/auth/cloud-platform` (Notes).
@@ -85,7 +85,7 @@ gcloud compute instances create INSTANCE_NAME --project=PROJECT_ID --zone=ZONE -
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples pass `TOKEN` as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style"; `printf` is a shell builtin, `<(...)` needs bash or zsh). `--fail-with-body` needs curl 7.76.0 or later (same manual: "Added in 7.76.0."). `-q` comes first (`-q, --disable`: "If used as the first parameter on the command line, the curlrc config file is not read or used."), so a `.curlrc` `trace` line cannot log the headers. The subshell starts with `set +x` (no token tracing), `set +a` (an inherited `set -a` would export `TOKEN` to `curl`) and `unset` (drops an inherited `export TOKEN`). Logging settings are ours; on gcloud 593.0.0, `log_http=false` still logged the token.
 - Role scope (not in the official docs): grant Token Creator and Service Account User on the service account (`SERVICE_ACCT_EMAIL`), as the `gcloud iam service-accounts add-iam-policy-binding` command does, not on the project (`gcp-foundation` skill, service account best practices). That command needs `iam.serviceAccounts.setIamPolicy`, as in Service Account Admin (`roles/iam.serviceAccountAdmin`). Other roles here are project-level, so they cover all its resources.
-- Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud iam service-accounts create` and `gcloud compute instances create`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
+- Adapted from the official docs: added `--project=PROJECT_ID` to `gcloud iam service-accounts create`, `gcloud iam service-accounts add-iam-policy-binding` and `gcloud compute instances create`; without it they use the project of the active gcloud configuration (gcloud-wide flag, gcloud 593.0.0 help).
 - Adapted from the official docs: added `--scopes=https://www.googleapis.com/auth/cloud-platform` to `gcloud compute instances create`. Compute Engine's default scopes do not include `cloud-platform`, and "an instance's access scopes determine the default OAuth scopes for requests made through the gcloud CLI and client libraries"; "The best practice is to set the full `cloud-platform` access scope on the instance, then control the service account's access using IAM roles." (https://docs.cloud.google.com/compute/docs/access/service-accounts, retrieved 2026-11-24). `--scopes=cloud-platform` is the alias that only the gcloud CLI recognizes (https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances, retrieved 2026-11-24).
 - Adapted from the official docs: added `--condition=None` to both grants (an unconditional binding); without it, gcloud 593.0.0 prompts (or fails non-interactively) when the policy has conditional bindings.
 
