@@ -55,7 +55,7 @@ client = OpenAICredentialsRefresher(
 
 ### Streaming call (Python)
 
-Adapted (not in the official docs): uses `client` from the section above instead of `from openai import OpenAI` and `client = OpenAI()` (Notes).
+Adapted (not in the official docs): uses `client` from the section above instead of `from openai import OpenAI` and `client = OpenAI()`, and skips chunks with empty `choices` (Notes).
 
 ```python
 stream = client.chat.completions.create(
@@ -65,6 +65,8 @@ stream = client.chat.completions.create(
     stream=True,
 )
 for chunk in stream:
+    if not chunk.choices:
+        continue
     print(chunk.choices[0].delta.content or "", end="")
 ```
 
@@ -173,6 +175,7 @@ For the REST form, use the same URL and curl command with `"stream": false` in `
 - Block global endpoint usage with the `constraints/gcp.restrictEndpointUsage` organization policy constraint.
 - The Chat Completions REST reference is the `v1beta1` `projects.locations.endpoints.chat/completions` method; the sample URL uses `v1`, as the source writes it.
 - The source also shows PowerShell variants of the REST call.
+- Adapted from the official docs: the source reads `chunk.choices[0]` on every chunk. In openai 3.58.0, `ChatCompletionChunk.choices` "Can also be empty for the last chunk if you set `stream_options: {"include_usage": true}`", and the official loop then raises `IndexError` (reproduced with an in-memory transport). Whether this endpoint sends such a chunk wasn't confirmed.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/maas/call-open-model-apis (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body`.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.

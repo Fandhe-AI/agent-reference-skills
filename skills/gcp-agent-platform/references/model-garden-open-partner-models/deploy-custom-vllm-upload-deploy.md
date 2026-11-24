@@ -53,10 +53,12 @@ accelerator_type = "NVIDIA_L4"
 accelerator_count = 1
 ```
 
-Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does (Notes).
+Adapted (not in the official docs): the functions take no token and `HF_TOKEN` is removed from `env_vars`; the TPU and CPU functions then pass no environment variables, as the official Cloud Storage notebook does; `aiplatform.init` names the project and region on this page (Notes).
 
 ```python
 from google.cloud import aiplatform
+
+aiplatform.init(project="PROJECT_ID", location="LOCATION")
 
 def upload_model_gpu(model_name, model_id, accelerator_count, docker_uri):
     vllm_args = [
@@ -193,6 +195,7 @@ for choice in result["choices"]:
 - Deploying creates billable endpoints (accelerators, min replica count 1); try it in a disposable project and delete the endpoint and unused models afterward.
 - Uses `google.cloud.aiplatform` (Model Registry and Endpoint classes); this is not the generative AI module of the Vertex AI SDK.
 - Not in the official docs: in google-cloud-aiplatform 2.10.0, `_allocate_traffic` gives the new model the whole split when `traffic_percentage=100` and leaves the other deployed models out of it. For an endpoint that already serves a model, pass a lower `traffic_percentage` or a `traffic_split`.
+- Adapted from the official docs: added `aiplatform.init(project="PROJECT_ID", location="LOCATION")` (keyword arguments of `init` in google-cloud-aiplatform 2.10.0). The `vertexai.init` call in deploy-custom-vllm.md doesn't carry over to a new Python process, and `Model.upload` / `Endpoint.create` would otherwise use the SDK's default project and location.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/deploy-custom-vllm (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: added `--project=PROJECT_ID`, so `service-accounts create` does not use the active gcloud project, and `--condition=None` (gcloud 593.0.0 help: "a binding without a condition is added"). The grant runs only if `service-accounts create` succeeds; to grant an account that already exists, run only the second command. The source's comment line between the commands is removed: in interactive zsh it ended the `&&` chain, and the grant ran after a failed create (measured on stubs).
 
