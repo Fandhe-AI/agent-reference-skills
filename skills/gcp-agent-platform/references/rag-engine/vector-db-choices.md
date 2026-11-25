@@ -12,7 +12,7 @@ The vector databases supported by RAG Engine and how to connect one to a RAG cor
 
 The source page has no code block. This is a whole block from the `RagManagedDb` page in this category (KNN corpus creation). The example assumes Spanner mode: the vector databases supported in Serverless mode ([deployment-modes.md](./deployment-modes.md)) do not include `RagManagedDb`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); the body is built with `jq` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c`), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); the body is built with `jq` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -26,7 +26,7 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-BODY=$(jq -n --rawfile name <(head -c 1048577 corpus-display-name.txt) 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
+BODY=$(set -o pipefail; head -c 1048577 corpus-display-name.txt | jq -n --rawfile name /dev/stdin 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
       "display_name" : ($name | text("corpus-display-name.txt")),
       "vector_db_config": {

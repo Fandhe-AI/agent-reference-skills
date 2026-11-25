@@ -54,15 +54,15 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 ### Import from Jira (curl)
 
-Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [($query | text("custom-query.txt"))],` with `"projects": ["JIRA_PROJECT"],` and remove `--rawfile query <(head -c 1048577 custom-query.txt)`.
+Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [($query | text("custom-query.txt"))],` with `"projects": ["JIRA_PROJECT"],` and delete the line that sets `QUERY`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built with `jq --rawfile` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c`), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built with `jq --rawfile` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 REGION=REGION
 
-( set +x; set +a; unset TOKEN BODY API_HOST
+( set +x; set +a; unset TOKEN QUERY EMAIL BODY API_HOST
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${REGION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
@@ -70,7 +70,9 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-BODY=$(jq -n --rawfile query <(head -c 1048577 custom-query.txt) --rawfile email <(head -c 1048577 jira-email.txt) 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
+QUERY=$(set -o pipefail; head -c 1048577 custom-query.txt | jq -n --rawfile v /dev/stdin '{query: $v}') || exit 1
+EMAIL=$(set -o pipefail; head -c 1048577 jira-email.txt | jq -n --rawfile v /dev/stdin '{email: $v}') || exit 1
+BODY=$(printf '%s\n' "$QUERY" "$EMAIL" | jq -s 'add | .query as $query | .email as $email | def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
   "import_rag_files_config": {
     "jiraSource": {
@@ -167,13 +169,13 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 
 `sharepoint-site-name.txt` holds `SHAREPOINT_SITE_NAME`: the source says "Use *{YOUR_ORG_ID}.sharepoint.com*", and Discovery `sharepointSiteName` "can be the site name or the site id"; the composite `SITE_ID` above is for the Graph paths. `sharepoint-folder-id.txt` holds `SHAREPOINT_FOLDER_ID`.
 
-Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); an empty folder ID stops it, since without one the whole drive is imported. The body is built with `jq --rawfile` and sent on standard input (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c`), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); an empty folder ID stops it, since without one the whole drive is imported. The body is built with `jq --rawfile` and sent on standard input (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 REGION=REGION
 
-( set +x; set +a; unset TOKEN API_HOST BODY
+( set +x; set +a; unset TOKEN SITE FOLDER API_HOST BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${REGION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
@@ -181,7 +183,9 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-BODY=$(jq -n --rawfile site <(head -c 1048577 sharepoint-site-name.txt) --rawfile folder <(head -c 1048577 sharepoint-folder-id.txt) 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
+SITE=$(set -o pipefail; head -c 1048577 sharepoint-site-name.txt | jq -n --rawfile v /dev/stdin '{site: $v}') || exit 1
+FOLDER=$(set -o pipefail; head -c 1048577 sharepoint-folder-id.txt | jq -n --rawfile v /dev/stdin '{folder: $v}') || exit 1
+BODY=$(printf '%s\n' "$SITE" "$FOLDER" | jq -s 'add | .site as $site | .folder as $folder | def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
   "import_rag_files_config": {
     "sharePointSources": {
