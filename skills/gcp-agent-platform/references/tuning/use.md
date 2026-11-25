@@ -28,6 +28,8 @@ Adapted (not in the official docs): the version is pinned (Notes).
 pip install google-genai==3.6.1
 ```
 
+The `# Example response:` comments below are the source's output for a `us-central1` job; for the `us` job above, expect `locations/us` in the resource names (Notes).
+
 Adapted (not in the official docs): removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and starts no new `get` after `MAX_WAIT_SECONDS`: each `get` gets the remaining time as its HTTP timeout (not a limit on the whole call), a state returned after the deadline is used as is (a late success counts), the state is checked before sleeping, and the sleep stops at the deadline; a wait timeout and a final state other than success exit with different messages, a success without `tuned_model.model` or `tuned_model.endpoint` exits too, and a `get` past its own timeout raises (Notes).
 
 ```python
