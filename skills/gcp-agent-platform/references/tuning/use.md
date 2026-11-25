@@ -172,13 +172,13 @@ Not in the official docs: the REST example sends the token of whatever credentia
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). Set `VALIDATION` for each run: `none` omits `validationDatasetUri`, `file` reads it from `validation-dataset-uri.txt`. Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and write that file and `training-dataset-uri.txt` there; each must be a single `gs://BUCKET/OBJECT` URI, of which only the shape is checked (`gs://`, a non-empty bucket part, `/`, a non-empty object name, no ASCII whitespace or NUL, no second `gs://`), not the bucket naming rules (rename or copy a dataset whose object name has ASCII whitespace); each file's value is read once, by `jq --rawfile`, which checks the shape and builds the body, and an unset or empty `RUN_DIR`, a missing file, a NUL byte, bytes that are not valid UTF-8 or a value that fails the check stop it before the token is read; the body is sent on standard input (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c`), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). Set `VALIDATION` for each run: `none` omits `validationDatasetUri`, `file` reads it from `validation-dataset-uri.txt`. Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and write that file and `training-dataset-uri.txt` there; each must be a single `gs://BUCKET/OBJECT` URI, of which only the shape is checked (`gs://`, a non-empty bucket part, `/`, a non-empty object name, no ASCII whitespace or NUL, no second `gs://`), not the bucket naming rules (rename or copy a dataset whose object name has ASCII whitespace); each file's value is read once, by `jq --rawfile`, which checks the shape and builds the body, and an unset or empty `RUN_DIR`, a missing file, a NUL byte, bytes that are not valid UTF-8 or a value that fails the check stop it before the token is read; the body is sent on standard input (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=us
 VALIDATION=none
-( set +x; set +a; unset TOKEN API_HOST BODY VALIDATION_FILE
+( set +x; set +a; unset TOKEN TRAIN VAL API_HOST BODY VALIDATION_FILE
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
   us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
@@ -192,7 +192,9 @@ case "$VALIDATION" in
   file) VALIDATION_FILE=validation-dataset-uri.txt ;;
   *) exit 1 ;;
 esac
-BODY=$(jq -n --arg validation "$VALIDATION" --rawfile train <(head -c 1048577 training-dataset-uri.txt) --rawfile val <(head -c 1048577 "$VALIDATION_FILE") 'def uri_check(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if startswith("gs://") and (.[5:] | (split("/") | .[0] != "" and (.[1:] | join("/")) != "") and (contains("gs://") | not)) and all(explode[]; . != 0 and . != 32 and (. < 9 or . > 13) and . != 65533) then . else error("not a single gs://BUCKET/OBJECT URI") end;
+TRAIN=$(set -o pipefail; head -c 1048577 training-dataset-uri.txt | jq -n --rawfile v /dev/stdin '{train: $v}') || exit 1
+VAL=$(set -o pipefail; head -c 1048577 "$VALIDATION_FILE" | jq -n --rawfile v /dev/stdin '{val: $v}') || exit 1
+BODY=$(printf '%s\n' "$TRAIN" "$VAL" | jq -s --arg validation "$VALIDATION" 'add | .train as $train | .val as $val | def uri_check(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if startswith("gs://") and (.[5:] | (split("/") | .[0] != "" and (.[1:] | join("/")) != "") and (contains("gs://") | not)) and all(explode[]; . != 0 and . != 32 and (. < 9 or . > 13) and . != 65533) then . else error("not a single gs://BUCKET/OBJECT URI") end;
 {
    "baseModel": "gemini-3.5-flash",
    "supervisedTuningSpec" : {
