@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-l
 
 # VPC Service Controls with Agent Platform
 
-VPC Service Controls creates a service perimeter that restricts API requests to the services it protects, to mitigate data exfiltration from Agent Platform; API access from outside the perimeter is denied unless the source is allowlisted. Outbound access of workloads is separate: an Agent Runtime agent deployed before its project joined the perimeter keeps access to the public internet, and the private services access producer network keeps its default internet route until VPC Service Controls for peerings is enabled (Notes). This page also absorbs the short networking index page (see Notes).
+VPC Service Controls creates a service perimeter that restricts API requests to the services it protects, to mitigate data exfiltration from Agent Platform; API access from outside the perimeter is denied by default and allowed only by an applicable access level or ingress rule (Notes). Outbound access of workloads is separate: an Agent Runtime agent deployed before its project joined the perimeter keeps access to the public internet, and the private services access producer network keeps its default internet route until VPC Service Controls for peerings is enabled (Notes). This page also absorbs the short networking index page (see Notes).
 
 ## Signature / Usage
 
@@ -12,15 +12,18 @@ VPC Service Controls creates a service perimeter that restricts API requests to 
 
 The perimeter blocks access to the public Python Package Index (PyPI). One option is a containerized component with dependencies built into the image; set `install_kfp_package=False` so the KFP compiler doesn't inject a pip install of `kfp`.
 
-Adapted (not in the official docs): `base_image` is a placeholder for the image you built (`gcr.io/deeplearning-platform-release/tf-cpu.2-17` in the source).
+Adapted (not in the official docs): the import and the function's signature and body are filled in, and `base_image` is a placeholder for the image you built (`gcr.io/deeplearning-platform-release/tf-cpu.2-17` in the source).
 
-```text
+```python
+from kfp.dsl import component
+
+
 @component(
     base_image='LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE',
     install_kfp_package=False,
 )
-def my_component(...):
-    ...
+def my_component() -> None:
+    pass
 ```
 
 ### Install PyPI packages in a perimeter: Artifact Registry
@@ -69,11 +72,8 @@ The source's other option is an Artifact Registry repository in VPC mode: store 
   - Agent Platform Pipelines
   - Private online inference endpoints
   - Agent Runtime
-- Models whose tuning pipelines support VPC Service Controls:
-  - `BERT`
-  - `T5`
-- Corrected from the official docs: the source's tuning list also has the `Gemini 2.5` family (linked to the supervised tuning models), `text-bison for PaLM 2` and the `textembedding-gecko` family, removed here because their retirement dates on the model versions page have passed (as of 2026-11-25): `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` October 20, 2026 (replacement `gemini-3.8-flash` among others), `text-bison` April 21, 2025 (`gemini-2.5-flash-lite`, itself past its date), `textembedding-gecko` versions by May 24, 2025 (`gemini-embedding-001`) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21). [security-controls.md](./security-controls.md) lists VPC-SC support for tuning per model.
-- Public access: by default Agent Platform APIs are reachable from the internet (IAM permissions are still required). Private Service Connect for Google APIs and Private Google Access don't remove public internet accessibility. When you establish a perimeter and include Agent Platform in its protected services, all public internet access to your Agent Platform instance (API access from outside) is blocked automatically, and users (programmatic or Google Cloud console) are denied unless they are in an allowlist (access level).
+- Tuning: see the Tuning rows in [security-controls.md](./security-controls.md). Source inconsistency: this page's source lists only the `Gemini 2.5` family, `text-bison for PaLM 2`, `BERT`, `T5` and the `textembedding-gecko` family, which doesn't match that table; the Gemini 2.5 Pro, Flash and Flash-Lite, `text-bison` and `textembedding-gecko` models are past their retirement dates (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Public access: by default Agent Platform APIs are reachable from the internet (IAM permissions are still required). Private Service Connect for Google APIs and Private Google Access don't remove public internet accessibility. When you establish a perimeter and include Agent Platform in its protected services, all public internet access to your Agent Platform instance (API access from outside) is blocked automatically, and the source says users are denied access "unless they are included in an allowlist". Corrected from the official docs: an access level or an ingress rule allows such a request (https://docs.cloud.google.com/vpc-service-controls/docs/use-access-levels, retrieved 2026-11-25).
 - Private access: best practice is the restricted Virtual IP (VIP) with Private Service Connect for Google APIs or Private Google Access so requests reach Google Cloud services without exposure to the internet. Private Service Connect for Google APIs also allows a custom IP address and DNS endpoint name.
 - Private services access (for example Pipelines, a Google-managed producer service in a single-tenant project and VPC network connected by VPC Network Peering): the producer network has a default internet route and unrestricted access to Google APIs. Enabling VPC Service Controls for peerings (`gcloud services vpc-peerings enable-vpc-service-controls`) on all supported services in your service networking producer network removes the IPv4 default route (destination `0.0.0.0/0`, next hop default internet gateway); creates Cloud DNS-managed private zones (including `googleapis.com`, `pkg.dev`, `gcr.io` and other domains) authorized for the producer VPC network; and resolves all host names in those zones to `199.36.153.4`, `199.36.153.5`, `199.36.153.6` and `199.36.153.7`. An alternative that doesn't affect existing Google-managed services: deploy a services VPC network with HA VPN to the consumer VPC network, deploy the Google-managed services in it, enable VPC Service Controls for peerings, advertise the private services access subnet as a custom route advertisement from the Cloud Router if on-premises reachability is needed, and update the service networking VPC peering with the export custom routes option.
 - PSC interface egress: without VPC Service Controls the Google-managed tenant keeps default internet access, except Agent Runtime, which doesn't provide internet egress (deploy a proxy VM with an RFC 1918 address). With VPC Service Controls the default internet access is blocked (not for an agent deployed before the project joined the perimeter, Limitations below); the recommended path is a proxy server inside the perimeter in an RFC 1918 subnet, a Cloud NAT gateway for the proxy VM, and the proxy (IP address or FQDN) defined in your runtime environment. No proxy is prescribed (examples: Squid, HAProxy, Envoy, TinyProxy).
@@ -91,7 +91,7 @@ The source's other option is an Artifact Registry repository in VPC mode: store 
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/networking (retrieved 2026-11-21; networking index page merged here; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source writes the role as `iam.serviceAccountUser`; the role ID is `roles/iam.serviceAccountUser` (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14).
 - Omitted: the source's Artifact Registry example, which imports `my_package` without installing it and gives two index URLs; kfp 2.18.2 passes the second as `--extra-index-url`, so a package name could be resolved from either repository (dependency confusion).
-- The pipeline component sample is a fragment (the source doesn't import `component`), so it is shown as text rather than runnable Python.
+- Adapted from the official docs: the source's pipeline component sample has no import and `def my_component(...): ...`, which isn't valid Python; checked with kfp 2.18.2.
 - Creating perimeters and Cloud KMS/VPC Service Controls generally is covered by the `gcp-security` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

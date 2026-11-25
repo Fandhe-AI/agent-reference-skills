@@ -127,11 +127,7 @@ curl -q --globoff --fail-with-body \
   - `PROJECT`: your project ID or number
   - `API_VERSION`: `v1` or `v1beta1` (`v1` in the examples)
   - `SERVING_PROFILE_ID`: 1-63 characters---lowercase letters, digits, and hyphens; it must start with a letter and end with a letter or digit. This value becomes the last component of the resource name.
-- CMEK support for Generative AI tuning pipelines:
-  - `BERT`
-  - `T5`
-  - `image-generation (GPU)`
-- Source inconsistency: that list has no Gemini models, while the security controls table lists CMEK support for tuning of Gemini models ([security-controls.md](./security-controls.md)).
+- Tuning: see the Tuning rows in [security-controls.md](./security-controls.md). Source inconsistency: this page's source lists only `BERT`, `T5` and `image-generation (GPU)` for Generative AI tuning pipelines, which doesn't match that table.
 - Not supported:
   - AutoML image model batch prediction (`BatchPredictionJob`)
   - TPU tuning

@@ -21,9 +21,9 @@ Grounding connects model responses to verifiable sources; the recommended best p
 
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking: the body of a `generateContent` (or `streamGenerateContent`) call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking. The complete command is in that guide.
 
-Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed, and `SIMILARITY_TOP_K` stands for a number (Notes).
+Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed, and `SIMILARITY_TOP_K` is `20`, the default in the console steps above (Notes).
 
-```text
+```json
 {
   "contents": [{
     "role": "user",
@@ -38,7 +38,7 @@ Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resour
           "rag_corpus": "RAG_CORPUS_RESOURCE"
         }],
         "rag_retrieval_config": {
-          "top_k": SIMILARITY_TOP_K,
+          "top_k": 20,
           "ranking": {
             "rank_service": {
               "model_name": "RANKER_MODEL_NAME"
@@ -54,7 +54,7 @@ Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resour
 ## Notes
 
 - Mix-and-match building: services and component APIs that implement the RAG lifecycle, such as the Agent Search on Gemini Enterprise Agent Platform Builder API, let you implement a RAG solution with the Grounding generation API (implement grounding, or link to a retrieval provider for the complete RAG lifecycle), the Document layout parser (Document AI and Gemini for document understanding, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/layout-parser-integration), Gemini Enterprise Agent Platform Vector Search (a highly performant search service with a high-quality vector database), and the Check grounding API (compares RAG output with the retrieved facts; the source says it "helps to ensure that all statements are grounded before returning the response to the user", but the API only returns an assessment such as `supportScore` (Discovery `discoveryengine.v1`, `CheckGroundingResponse`), so your application decides whether to return the response).
-- Replacements (from the retrieval and ranking page): `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `SIMILARITY_TOP_K` (optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
+- Replacements (from the retrieval and ranking page): `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `top_k` (`SIMILARITY_TOP_K` in the source; optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
 - Location: the retrieval and ranking page defines the request's location as a region, and the RAG Engine supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview#supported-regions) does not list `global`, so create the corpus in a listed region. The locations page lists among what the global endpoint doesn't support: "Retrieval-augmented generation (RAG) corpus (RAG requests are supported)" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Adapted from the official docs: the official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays, so the example wraps each in an array.
 - The snippet uses snake_case field names, as its source does.

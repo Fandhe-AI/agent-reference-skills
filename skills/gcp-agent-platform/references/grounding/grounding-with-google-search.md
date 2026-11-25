@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search Suggestions HTML (Notes). Replace or remove the example domains (`domain.com`, `domain2.com`). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer and, if present, the source URIs and the Search Suggestions HTML (Notes). Replace or remove the example domains (`domain.com`, `domain2.com`). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
 
 ```python
 from google import genai
@@ -62,16 +62,16 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
-metadata = candidate.grounding_metadata
-chunks = (metadata.grounding_chunks if metadata else None) or []
-sources = [chunk.web for chunk in chunks if chunk.web and chunk.web.uri]
-if not sources:
-    raise SystemExit("no grounding sources in the response")
 print(response.text)
-for source in sources:
-    print(source.uri)
-if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
+metadata = candidate.grounding_metadata
+if metadata and metadata.search_entry_point and metadata.search_entry_point.rendered_content:
     print(metadata.search_entry_point.rendered_content)
+chunks = (metadata.grounding_chunks if metadata else None) or []
+uris = [chunk.web.uri for chunk in chunks if chunk.web and chunk.web.uri]
+for uri in uris:
+    print(uri)
+if not uris:
+    print("no source URIs in the response")
 ```
 
 ### REST
@@ -202,19 +202,21 @@ When Search Suggestions are returned you must display the queries in `webSearchQ
 
 Adapted (not in the official docs): the payload is shown as `candidates[]` with `groundingMetadata.searchEntryPoint.renderedContent` (Notes).
 
-```text
-"candidates": [
-  {
-    "content": {
-      "role": "model",
-      "parts": [{ "text": "Monstera is a type of vine that thrives in bright indirect light..." }]
-    },
-    "groundingMetadata": {
-      "webSearchQueries": ["What's a monstera?"],
-      "searchEntryPoint": { "renderedContent": "RENDERED_HTML" }
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [{ "text": "Monstera is a type of vine that thrives in bright indirect light..." }]
+      },
+      "groundingMetadata": {
+        "webSearchQueries": ["What's a monstera?"],
+        "searchEntryPoint": { "renderedContent": "RENDERED_HTML" }
+      }
     }
-  }
-]
+  ]
+}
 ```
 
 ## Notes
@@ -236,7 +238,7 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - The REST examples use API version `v1`. The source's REST body template writes `exclude_domains` in snake case and is kept as written; the field in the Discovery document (`aiplatform.v1`, `GoogleCloudAiplatformV1ToolGoogleSearch`) is `excludeDomains`. The Python SDK field is `exclude_domains`.
 - The source's Search Suggestions `curl` example is the REST command with `googleSearch: {}` and the prompt "Why is the sky blue?"; its body is in [overview.md](./overview.md).
 - Distance line: this page uses the Google Gen AI SDK against the Agent Platform endpoint with Application Default Credentials (`GOOGLE_GENAI_USE_ENTERPRISE=True`); Gemini Developer API keys and Google AI Studio belong to the `google-gemini-api` skill.
-- The source also shows Console (Agent Studio), Go, Java, Node.js and PowerShell forms; they are omitted, as are the full JSON response example and the example-response comment lines after `print(response.text)`. The Search Suggestions fragment (a source JSON fragment with a trailing comma) is tagged `text`; the REST request template is tagged `text` because `LATITUDE` / `LONGITUDE` are unquoted numeric placeholders.
+- The source also shows Console (Agent Studio), Go, Java, Node.js and PowerShell forms; they are omitted, as are the full JSON response example and the example-response comment lines after `print(response.text)`. The Search Suggestions fragment (a source JSON fragment with a trailing comma) is wrapped in an object; the REST request template is tagged `text` because `LATITUDE` / `LONGITUDE` are unquoted numeric placeholders.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.

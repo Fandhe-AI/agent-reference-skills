@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search suggestions HTML (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements for Search suggestions (`webSearchQueries`, `searchEntryPoint.renderedContent`; Search Suggestions payload section below and Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer and, if present, the source URIs and the Search suggestions HTML (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements for Search suggestions (`webSearchQueries`, `searchEntryPoint.renderedContent`; Search Suggestions payload section below and Notes).
 
 ```python
 from google import genai
@@ -57,16 +57,16 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
-metadata = candidate.grounding_metadata
-chunks = (metadata.grounding_chunks if metadata else None) or []
-sources = [chunk.web for chunk in chunks if chunk.web and chunk.web.uri]
-if not sources:
-    raise SystemExit("no grounding sources in the response")
 print(response.text)
-for source in sources:
-    print(source.uri)
-if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
+metadata = candidate.grounding_metadata
+if metadata and metadata.search_entry_point and metadata.search_entry_point.rendered_content:
     print(metadata.search_entry_point.rendered_content)
+chunks = (metadata.grounding_chunks if metadata else None) or []
+uris = [chunk.web.uri for chunk in chunks if chunk.web and chunk.web.uri]
+for uri in uris:
+    print(uri)
+if not uris:
+    print("no source URIs in the response")
 ```
 
 ### REST
@@ -105,19 +105,21 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Adapted (not in the official docs): the payload is shown as `candidates[]` with `groundingMetadata.searchEntryPoint.renderedContent` (Notes).
 
-```text
-"candidates": [
-  {
-    "content": {
-      "role": "model",
-      "parts": [{ "text": "Monstera is a type of vine that thrives in bright indirect light..." }]
-    },
-    "groundingMetadata": {
-      "webSearchQueries": ["What's a monstera?"],
-      "searchEntryPoint": { "renderedContent": "RENDERED_HTML" }
+```json
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [{ "text": "Monstera is a type of vine that thrives in bright indirect light..." }]
+      },
+      "groundingMetadata": {
+        "webSearchQueries": ["What's a monstera?"],
+        "searchEntryPoint": { "renderedContent": "RENDERED_HTML" }
+      }
     }
-  }
-]
+  ]
+}
 ```
 
 ## Notes
@@ -131,14 +133,14 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - Search suggestion requirements: display exactly as provided (no changes to colors, fonts or appearance), keep it visible whenever the grounded response is shown, chip field the same width as the grounded response, follow Google's brand guidelines, take the user directly to the Search results page on tap with no extra screens, and show no other search results or suggestions next to it.
 - Corrected from the official docs: the source REST body writes `"text": PROMPT` without quotes inside a single-quoted `-d '...'` body; the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
 - Corrected from the official docs: the source's REST example uses `gemini-2.5-flash`; the model versions page gives it the retirement date October 20, 2026 and `gemini-3.8-flash` as a replacement. The Python example's `gemini-3.5-flash` is listed until May 19, 2027 or later. For VPC Service Controls the source links https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls, whose table has no row for Web Grounding for Enterprise (retrieved 2026-11-25).
-- The Search suggestions payload fragment (source tags it JSON, but it has a trailing comma and no enclosing object) is tagged `text`.
+- The Search suggestions payload fragment (the source's has a trailing comma and no enclosing object) is wrapped in an object here.
 - Distance line: the Gen AI SDK here targets the Agent Platform endpoint with ADC; Gemini Developer API keys are the `google-gemini-api` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/web-grounding-enterprise (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the source shows only `LOCATION-aiplatform.googleapis.com` and says to exclude the location for `global`. The `case` check sends the token only to the hosts on the locations page: `aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` for `us` / `eu`, and `LOCATION-aiplatform.googleapis.com` for a region of its Google model tables (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). A model is not available in every location.
 - Corrected from the official docs: the Search Suggestions example shows a `"predictions"` array with `"content"` as a string, but `generateContent` returns `GenerateContentResponse.candidates[]`, each with `content` (a `Content`) and `groundingMetadata` (`webSearchQueries`, and `searchEntryPoint.renderedContent` for the HTML / CSS), per the Discovery document (`aiplatform.v1`); the example shows that shape, with `RENDERED_HTML` standing for the returned HTML.
-- Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps and doesn't name `enterpriseWebSearch`.
+- Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps and doesn't name `enterpriseWebSearch`, so the example doesn't require it.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 - Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 

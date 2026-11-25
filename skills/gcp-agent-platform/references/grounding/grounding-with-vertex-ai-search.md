@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no retrieved source with a `uri`; it also prints the source URIs, for diagnosis (Notes). `DATA_STORE_LOCATION` is the data store's own location (`global`, `us` or `eu`), separate from the request's location.
+Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer and, if present, the source URIs, for diagnosis (Notes). `DATA_STORE_LOCATION` is the data store's own location (`global`, `us` or `eu`), separate from the request's location.
 
 ```python
 from google import genai
@@ -66,14 +66,14 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
+print(response.text)
 metadata = candidate.grounding_metadata
 chunks = (metadata.grounding_chunks if metadata else None) or []
-sources = [chunk.retrieved_context for chunk in chunks if chunk.retrieved_context and chunk.retrieved_context.uri]
-if not sources:
-    raise SystemExit("no grounding sources in the response")
-print(response.text)
-for source in sources:
-    print(source.uri)
+uris = [chunk.retrieved_context.uri for chunk in chunks if chunk.retrieved_context and chunk.retrieved_context.uri]
+for uri in uris:
+    print(uri)
+if not uris:
+    print("no source URIs in the response")
 ```
 
 ### REST
