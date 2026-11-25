@@ -26,9 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-An app that displays the response to users must also show the Search suggestions (`searchEntryPoint.renderedContent`) and follow the display requirements (the Search Suggestions payload section below and Notes). The example prints them to the terminal.
-
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search suggestions HTML (Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search suggestions HTML (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements for Search suggestions (`webSearchQueries`, `searchEntryPoint.renderedContent`; Search Suggestions payload section below and Notes).
 
 ```python
 from google import genai
@@ -73,7 +71,7 @@ if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
 
 ### REST
 
-The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does, and display the Search suggestions.
+The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does, and meet the display requirements for Search suggestions.
 
 Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). An empty or missing input file stops the command. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 

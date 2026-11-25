@@ -53,7 +53,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the API key is read from an environment variable instead of being a string literal in code; the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no retrieved source with a `uri`; it also prints the source URIs (Notes).
+Adapted (not in the official docs): the API key is read from an environment variable instead of being a string literal in code; the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no retrieved source with a `uri`; it also prints the source URIs, for diagnosis (Notes). `api_auth` is the source's field; Discovery marks it deprecated (Notes).
 
 ```python
 import os
@@ -284,7 +284,7 @@ The source gives the gateway hostname as `https://custom-search-gateway-UNIQUE_I
 |---|---|---|---|
 | `api_spec` | string | — | `"SIMPLE_SEARCH"` tells Gemini to use the predefined input and output schema. |
 | `endpoint` | string | — | The full URL to your API Gateway endpoint, such as `https://YOUR_GATEWAY_HOSTNAME/v0/search`. |
-| `apiAuth.apiKeyConfig.apiKeyString` | string | — | The API key Gemini uses to authenticate with your API, appended as `?key=<YOUR_API_KEY>` to the endpoint URL. |
+| `apiAuth.apiKeyConfig.apiKeyString` | string | — | (`apiAuth` is deprecated in Discovery, Notes) The API key Gemini uses to authenticate with your API, appended as `?key=<YOUR_API_KEY>` to the endpoint URL. |
 
 ## Notes
 

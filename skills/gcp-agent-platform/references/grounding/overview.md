@@ -8,7 +8,7 @@ Grounding connects model output to verifiable sources of information. Giving a m
 
 ## Signature / Usage
 
-Grounding is enabled by adding a tool to a `generateContent` request. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (the body of its `curl` example for Grounding with Google Search). An app that shows the response to users must also show the returned Search Suggestions and the links to sources; see the Python example, the REST command and the display requirements in [grounding-with-google-search.md](./grounding-with-google-search.md).
+Grounding is enabled by adding a tool to a `generateContent` request. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (the body of its `curl` example for Grounding with Google Search). An app that shows the response to users must meet the display requirements (inline citations, list of sources, Search Suggestions); see the Python example, the REST command and the display requirements in [grounding-with-google-search.md](./grounding-with-google-search.md).
 
 Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
 

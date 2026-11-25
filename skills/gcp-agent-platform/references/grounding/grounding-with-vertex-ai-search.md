@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no retrieved source with a `uri`; it also prints the source URIs (Notes).
+Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no retrieved source with a `uri`; it also prints the source URIs, for diagnosis (Notes). `DATA_STORE_LOCATION` is the data store's own location (`global`, `us` or `eu`), separate from the request's location.
 
 ```python
 from google import genai
@@ -41,7 +41,7 @@ from google.genai.types import (
 client = genai.Client(http_options=HttpOptions(api_version="v1"))
 
 # Replace with your Agent Search data store details
-DATASTORE_PATH = "projects/PROJECT_ID/locations/global/collections/default_collection/dataStores/DATASTORE_ID"
+DATASTORE_PATH = "projects/PROJECT_ID/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID"
 
 tool = Tool(
     retrieval=Retrieval(
@@ -90,7 +90,7 @@ The host depends on `LOCATION`; the URL above is the region form:
 - `us` or `eu`: `https://aiplatform.us.rep.googleapis.com` or `https://aiplatform.eu.rep.googleapis.com`
 - `global`: `https://aiplatform.googleapis.com` (with `locations/global` in the path)
 
-Adapted (not in the official docs): the `datastore` value is quoted so the request body is valid JSON, and the `model` field is removed (Notes).
+Adapted (not in the official docs): the `datastore` value is quoted so the request body is valid JSON, the `model` field is removed, and `DATA_STORE_LOCATION` replaces `global` (Notes).
 
 ```json
 {
@@ -103,7 +103,7 @@ Adapted (not in the official docs): the `datastore` value is quoted so the reque
   "tools": [{
     "retrieval": {
       "vertexAiSearch": {
-        "datastore": "projects/PROJECT_ID/locations/global/collections/default_collection/dataStores/DATASTORE_ID"
+        "datastore": "projects/PROJECT_ID/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID"
       }
     }
   }]
@@ -112,7 +112,7 @@ Adapted (not in the official docs): the `datastore` value is quoted so the reque
 
 The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). An empty or missing input file stops the command. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `DATA_STORE_LOCATION` is as in the body above. A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). An empty or missing input file stops the command. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -130,7 +130,7 @@ BODY=$(jq -n --rawfile prompt prompt.txt 'def text(f): until(endswith("\n") | no
 {
   contents: [{role: "user", parts: [{text: ($prompt | text("prompt.txt"))}]}],
   tools: [{retrieval: {vertexAiSearch: {
-    datastore: "projects/PROJECT_ID/locations/global/collections/default_collection/dataStores/DATASTORE_ID"}}}]
+    datastore: "projects/PROJECT_ID/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID"}}}]
 }') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
@@ -155,7 +155,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Supported models (grounding with your data): Gemini Robotics ER 2 (preview), Gemini Nano Banana 2.1, Gemini 4 Hydrogen, Gemini 4 Carbon for cyber, Gemini 4 Carbon, Gemini 4 Argon Cyber Permissive, Gemini 4 Argon, Gemini 3.8 Live, Gemini 3.8 Flash Cyber, Gemini 3.8 Flash, Gemini 3.7 Flash, Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro (preview), Gemini 3.1 Flash-Lite, Gemini 3.1 Flash Image, Gemini 3 Pro Image, Gemini 3 Flash (preview), Gemini 2.5 Flash with Gemini Live API native audio.
 - Corrected from the official docs: the source's supported models list also has models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), removed here: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Corrected from the official docs: the source's Python example uses `gemini-2.5-flash`; the example uses its replacement `gemini-3.8-flash`.
-- Prerequisites and limits: the `discoveryengine.servingConfigs.search` permission is required; Discovery Engine Viewer (`roles/discoveryengine.viewer`) reads all Discovery Engine resources, and Discovery Engine Editor (`roles/discoveryengine.editor`) reads and writes them and creates an Agent Search instance; a maximum of 10 data stores is supported per grounding request; AI Applications is available in `global` or the `eu` and `us` multi-region; the data store path is `projects/PROJECT_ID/locations/global/collections/default_collection/dataStores/DATASTORE_ID`.
+- Prerequisites and limits: the `discoveryengine.servingConfigs.search` permission is required; Discovery Engine Viewer (`roles/discoveryengine.viewer`) reads all Discovery Engine resources, and Discovery Engine Editor (`roles/discoveryengine.editor`) reads and writes them and creates an Agent Search instance; a maximum of 10 data stores is supported per grounding request; AI Applications is available in `global` or the `eu` and `us` multi-region; the data store path is `projects/PROJECT_ID/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID` (Adapted from the official docs: the source writes `locations/global` in its examples, but says data stores can be in `global`, `us` or `eu`).
 - Response fields: Role (the sender of the answer, always `model`); Text (the grounded answer generated by the LLM); Grounding metadata with Grounding chunks (results from your index that support the answer) and Grounding supports (a specific claim usable for citations: Segment, Grounding chunk index, and Confidence scores from 0 to 1, not available for Gemini 2.5 and later).
 - Setup order: enable AI Applications and activate the API, create a data store (website with Advanced website indexing, or unstructured documents from Cloud Storage with a synchronization frequency and optional Document Processing Options), then create an application. The data store ID is generated from the name; find it on the data store's Data page. The source shows these as Console steps (omitted here).
 - Source inconsistency: this page says Agent Search grounding "can be combined with Grounding with Google Search", but the Google Search grounding page says "Multiple tools are supported only when they are all search tools" and names the RAG Engine `retrieval` tool as non-search. The examples here send `retrieval.vertexAiSearch` alone (Python `v1`, REST `v1beta1`, `generateContent`). Neither page says whether it counts as a search tool or shows the combination, so a request with both is unconfirmed.

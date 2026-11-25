@@ -51,7 +51,7 @@ registries:
   - Resources governed per Agent Gateway instance: Up to 5,000 resources registered in Agent Registry
 - Availability: Agent Gateway is available for agents running on Gemini Enterprise Agent Platform and GKE; Limited Preview for agents running on Cloud Run and on Kubernetes clusters outside Google Cloud (Agent Gateway for cross-cloud).
 - For MCP traffic, the gateway inspects JSON-RPC requests to extract tool names and method attributes, enabling tool-level access policies across all deployment models.
-- Agent Gateway integrates with the Agent Identity Auth Manager to handle OAuth 2.0 handshakes and Workload Identity Federation (WIF) transparently, terminates mTLS handshakes, and routes via private VPC network attachments to enforce VPC Service Controls perimeter rules.
+- Agent Gateway integrates with the Agent Identity Auth Manager to handle OAuth 2.0 handshakes and Workload Identity Federation (WIF) transparently, terminates mTLS handshakes, and routes via private VPC network attachments to enforce VPC Service Controls perimeter rules (only gateways created after September 8, 2026 with VPC connectivity; [set-up-agent-gateway.md](./set-up-agent-gateway.md)).
 - Telemetry: Layer 7 and Layer 8 OpenTelemetry traces and access logs go to Cloud Logging and Cloud Trace.
 - Reference: gcloud `gcloud network-services agent-gateways` (https://docs.cloud.google.com/sdk/gcloud/reference/network-services/agent-gateways); REST `agentGateways` (https://docs.cloud.google.com/service-mesh/docs/reference/network-services/rest/v1/projects.locations.agentGateways).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

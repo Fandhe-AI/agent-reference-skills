@@ -119,13 +119,13 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 | Embeddings for Text | Tuning | Yes | Yes | Yes | Yes |
 | Embeddings for Text | RAG Engine | No | Yes | Yes | No |
 | Veo for Video Generation | Online prediction | Yes | No | No | Yes |
-| Partner Models (MaaS) | Online prediction | Yes | Yes | Yes | Yes |
+| Partner Models (MaaS) (OpenAI flagship models: see Notes) | Online prediction | Yes | Yes | Yes | Yes |
 | Open Models (MaaS) | Online prediction | Yes | Yes | Yes | Yes |
 
 ## Notes
 
 - Security controls are not supported for preview models.
-- Prompt logging for Partner and Open Models (MaaS) is turned off by default and adheres to the Agent Platform Zero Data Retention policy (see `zero-data-retention.md` in this category).
+- The source says prompt logging for Partner and Open Models (MaaS) is turned off by default and adheres to the Agent Platform Zero Data Retention policy. Corrected from the official docs: not for OpenAI flagship models, whose prompts, file inputs and responses Google Cloud logs by default for up to 30 days in Google-owned storage in the `us` multi-region; ZDR for them is off by default and approved per project, and other Advanced AI models may also be subject to logging ([zero-data-retention.md](./zero-data-retention.md); https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention).
 - Adapted from the official docs: the source page is one table with a heading row per model or feature group and icons labeled "Supported" / "Not supported"; here each heading is a column of its rows and the icons are `Yes` / `No`. The Markdown twin of the page, retrieved the same day, drops most heading rows and lacks the Gemini 4 Neon blocks, the Tuning row of Gemini 3.8 Flash and the Deferred tier row, so the table comes from the rendered page (retrieved 2026-11-25, "Last updated 2026-11-24 UTC"). It names models that pages retrieved earlier don't have (such as Gemini 4 Neon).
 - Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
