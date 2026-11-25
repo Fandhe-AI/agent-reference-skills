@@ -92,6 +92,14 @@ NOTES
         $ gcloud beta agent-identity auth-providers set-iam-policy
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud agent-identity auth-providers set-iam-policy my-auth-provider policy.json \
+    --location=us-central1 \
+    --project=PROJECT_ID
+```
+
 ### gcloud beta agent-identity auth-providers set-iam-policy
 
 ```text
@@ -120,7 +128,7 @@ SYNOPSIS
 
 ## Notes
 
-- Target project: the `set-iam-policy` examples on this page (verbatim from `gcloud help`) pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property; pass `--project=PROJECT_ID` or the fully qualified resource name so that a same-named resource in another project does not get the binding changed or its whole policy replaced.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `set-iam-policy` examples pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the runnable form passes `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

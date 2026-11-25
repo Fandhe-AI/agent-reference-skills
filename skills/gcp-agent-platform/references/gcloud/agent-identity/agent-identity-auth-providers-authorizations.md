@@ -144,6 +144,17 @@ NOTES
             add-iam-policy-binding
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud agent-identity auth-providers authorizations add-iam-policy-binding my-auth \
+    --auth-provider=my-auth-provider \
+    --location='us-central1' \
+    --member='user:PRINCIPAL_EMAIL' \
+    --role='roles/agentidentity.user' \
+    --project=PROJECT_ID
+```
+
 ### gcloud agent-identity auth-providers authorizations delete
 
 ```text
@@ -713,6 +724,17 @@ NOTES
             remove-iam-policy-binding
 ```
 
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud agent-identity auth-providers authorizations remove-iam-policy-binding my-auth \
+    --auth-provider=my-auth-provider \
+    --location='us-central1' \
+    --member='user:PRINCIPAL_EMAIL' \
+    --role='roles/agentidentity.user' \
+    --project=PROJECT_ID
+```
+
 ### gcloud agent-identity auth-providers authorizations set-iam-policy
 
 ```text
@@ -831,6 +853,15 @@ NOTES
 
         $ gcloud beta agent-identity auth-providers authorizations \
             set-iam-policy
+```
+
+Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
+
+```bash
+gcloud agent-identity auth-providers authorizations set-iam-policy my-auth policy.json \
+    --auth-provider=my-auth-provider \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud agent-identity auth-providers authorizations test-iam-permissions
@@ -1181,8 +1212,8 @@ SYNOPSIS
 
 ## Notes
 
-- Target project: the `add-iam-policy-binding` / `remove-iam-policy-binding` / `set-iam-policy` examples on this page (verbatim from `gcloud help`) pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property; pass `--project=PROJECT_ID` or the fully qualified resource name so that a same-named resource in another project does not get the binding changed or its whole policy replaced.
-- Example principal: the IAM examples on this page use `test-user@gmail.com` (verbatim from `gcloud help`), an address on a real email domain rather than a reserved example domain; replace it with the principal you have approval to grant or remove before running the example, because running it unchanged binds the role for that account if it exists (use a reserved `example.com` address only for syntax checks).
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` / `set-iam-policy` examples pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the runnable form passes `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the IAM examples use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the runnable form uses `PRINCIPAL_EMAIL` instead (replace it with the principal you have approval to change).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
