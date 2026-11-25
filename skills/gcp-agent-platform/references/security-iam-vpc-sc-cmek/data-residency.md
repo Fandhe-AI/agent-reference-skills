@@ -66,64 +66,64 @@ curl -q --globoff --fail-with-body -X POST \
 | Gemini 3.5 Transcribe (`gemini-3.5-transcribe, gemini-3.5-transcribe-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash Image (`gemini-3.1-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash-Lite (`gemini-3.1-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Flash, 128k (`gemini-2.5-flash`) (past retirement date) | Yes | Yes | Yes | Yes | Yes | Yes |   | Yes | Yes | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash, 1M (`gemini-2.5-flash`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   |   | Yes |   |
-| Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Pro, 1M (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Pro, 64k (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
-| Tuning for Gemini 2.5 Flash (`gemini-2.5-flash`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Tuning for Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Tuning for Gemini 2.5 Pro (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini Embeddings (`gemini-embedding-001`) (Yes for US / EU single-region endpoints; no `us` / `eu` endpoint) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash, 128k (`gemini-2.5-flash`) (past retirement date) | Yes (single regions only) | Yes (single regions only) | Yes | Yes | Yes | Yes |   | Yes | Yes | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash, 1M (`gemini-2.5-flash`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |   |   |   |   |   | Yes |   |
+| Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 1M (`gemini-2.5-pro`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 64k (`gemini-2.5-pro`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |   |   |   |   | Yes |   |   |
+| Tuning for Gemini 2.5 Flash (`gemini-2.5-flash`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Pro (`gemini-2.5-pro`) (past retirement date) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini Embeddings (`gemini-embedding-001`) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini Embedding 2 (`gemini-embedding-2`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Chirp 2: Transcription (`chirp_2`) |   |   |   |   |   |   | Yes |   |   |   |   | Yes |   |
-| Chirp 3: Transcription (`chirp_3`) | Yes | Yes |   |   |   |   |   |   |   |   | Yes | Yes |   |
-| Chirp 3: HD Voices | Yes | Yes |   |   | Yes |   |   |   |   |   | Yes | Yes |   |
-| Chirp 3: Instant Custom Voice | Yes | Yes |   |   | Yes |   |   |   |   |   | Yes | Yes |   |
-| Embeddings for Multimodal | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Embeddings for Text (`text-embedding-004`) | Yes | Yes |   | Yes |   |   |   | Yes | Yes |   | Yes |   |   |
-| Embeddings for Text (`text-embedding-005`) | Yes | Yes |   |   |   |   |   |   |   | Yes |   |   |   |
-| Embeddings for Text (`text-multilingual-embedding-002`) | Yes | Yes |   | Yes |   |   |   | Yes |   |   | Yes |   |   |
+| Chirp 2: Transcription (`chirp_2`) | Blank in source (us-central1 is listed) | Blank in source (europe-west4 is listed) |   |   |   |   | Yes |   |   |   |   | Yes |   |
+| Chirp 3: Transcription (`chirp_3`) | Unconfirmed (source: Yes; no US location listed) | Unconfirmed (source: Yes; no EU location listed) |   |   |   |   |   |   |   |   | Unconfirmed (source: Yes; region not listed) | Yes |   |
+| Chirp 3: HD Voices | Unconfirmed (source: Yes; no US location listed) | Unconfirmed (source: Yes; no EU location listed) |   |   | Unconfirmed (source: Yes; region not listed) |   |   |   |   |   | Unconfirmed (source: Yes; region not listed) | Yes |   |
+| Chirp 3: Instant Custom Voice | Unconfirmed (source: Yes; no US location listed) | Unconfirmed (source: Yes; no EU location listed) |   |   | Unconfirmed (source: Yes; region not listed) |   |   |   |   |   | Unconfirmed (source: Yes; region not listed) | Yes |   |
+| Embeddings for Multimodal | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   |   |   |   |   |
+| Embeddings for Text (`text-embedding-004`) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |   | Yes | Yes |   | Yes |   |   |
+| Embeddings for Text (`text-embedding-005`) | Yes (single regions only) | Yes (single regions only) |   |   |   |   |   |   |   | Yes |   |   |   |
+| Embeddings for Text (`text-multilingual-embedding-002`) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |   | Yes |   |   | Yes |   |   |
 
 ### Google Cloud partner model support
 
 | Model | US multi-region (processing boundary, not endpoint support) | EU multi-region (processing boundary, not endpoint support) | Belgium (europe-west1) | Netherlands (europe-west4) | Singapore (asia-southeast1) | Taiwan (asia-east1) |
 |---|---|---|---|---|---|---|
 | Anthropic's Anthropic's Claude Haiku 5.5 on Google Cloud | Yes | Yes |   |   |   |   |
-| Anthropic's Anthropic's Claude Opus 5.5 on Google Cloud | Yes | Yes |   |   | Yes |   |
-| Anthropic's Anthropic's Claude Sonnet 5.5 on Google Cloud | Yes | Yes |   |   | Yes |   |
-| Anthropic's Anthropic's Claude Sonnet 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
-| Anthropic's Anthropic's Claude Opus 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Opus 5.5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Anthropic's Claude Sonnet 5.5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Anthropic's Claude Sonnet 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Anthropic's Claude Opus 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
 | Anthropic's Claude Fable 5.2 on Google Cloud | Yes | Yes |   |   |   |   |
-| Anthropic's Anthropic's Claude Fable 5.1 on Google Cloud | Yes | Yes |   |   | Yes |   |
-| Anthropic's Anthropic's Claude Fable 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
-| Anthropic's Anthropic's Claude Haiku 4.5 on Google Cloud | Yes | Yes | Yes |   |   | Yes |
-| Anthropic's Anthropic's Claude Opus 4.5 on Google Cloud | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Anthropic's Claude Fable 5.1 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Anthropic's Claude Fable 5 on Google Cloud | Yes | Yes |   |   | Unconfirmed (source: Yes; region not listed) |   |
+| Anthropic's Anthropic's Claude Haiku 4.5 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   |   | Unconfirmed (source: Yes; region not listed) |
+| Anthropic's Anthropic's Claude Opus 4.5 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
 | Anthropic's Anthropic's Claude Opus 4.8 on Google Cloud | Yes | Yes |   |   |   |   |
 | Anthropic's Anthropic's Claude Opus 4.7 on Google Cloud | Yes | Yes |   |   |   |   |
-| Anthropic's Anthropic's Claude Opus 4.6 on Google Cloud | Yes | Yes | Yes |   | Yes |   |
-| Anthropic's Claude Sonnet 4.5 on Google Cloud (deprecated) | Yes | Yes | Yes |   | Yes |   |
-| Anthropic's Anthropic's Claude Sonnet 4.6 on Google Cloud | Yes | Yes | Yes |   |   |   |
-| Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   |   |   |
-| Anthropic's Claude 3 Haiku on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   | Yes |   |
-| Anthropic's Claude 3.7 Sonnet on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   |   |   |
-| Codestral 2 | Yes | Yes |   | Yes |   |   |
-| Mistral Medium 3 | Yes | Yes |   | Yes |   |   |
-| Mistral OCR (25.05) | Yes | Yes |   | Yes |   |   |
-| Mistral Small 3.1 (25.03) | Yes | Yes |   | Yes |   |   |
+| Anthropic's Anthropic's Claude Opus 4.6 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
+| Anthropic's Claude Sonnet 4.5 on Google Cloud (deprecated) | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
+| Anthropic's Anthropic's Claude Sonnet 4.6 on Google Cloud | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
+| Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated; past shutdown date) | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
+| Anthropic's Claude 3 Haiku on Google Cloud (deprecated; past shutdown date) | Yes (single regions only) | Yes (single regions only) | Yes |   | Yes |   |
+| Anthropic's Claude 3.7 Sonnet on Google Cloud (deprecated; past shutdown date) | Yes (single regions only) | Yes (single regions only) | Yes |   |   |   |
+| Codestral 2 | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |
+| Mistral Medium 3 | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |
+| Mistral OCR (25.05) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |
+| Mistral Small 3.1 (25.03) | Yes (single regions only) | Yes (single regions only) |   | Yes |   |   |
 
 ### Google Cloud open model support
 
 | Model | US multi-region (processing boundary, not endpoint support) | EU multi-region (processing boundary, not endpoint support) | Singapore (asia-southeast1) |
 |---|---|---|---|
 | DeepSeek-V4.1-Flash |   |   |   |
-| Gemma 4 26B A4B IT | Yes |   |   |
+| Gemma 4 26B A4B IT | Unconfirmed (source: Yes; only a global endpoint is listed) |   |   |
 | GLM 5.2 |   |   |   |
-| gpt-oss 120B | Yes |   |   |
-| Llama 4 Maverick 17B-128E (Preview) | Yes |   |   |
-| Llama 4 Scout 17B-16E (Preview) | Yes |   |   |
+| gpt-oss 120B | Unconfirmed (source: Yes; only a global endpoint is listed) |   |   |
+| Llama 4 Maverick 17B-128E (Preview) | Yes (single regions only) |   |   |
+| Llama 4 Scout 17B-16E (Preview) | Yes (single regions only) |   |   |
 
 ## Notes
 
@@ -137,8 +137,8 @@ curl -q --globoff --fail-with-body -X POST \
 - Multi-region endpoints are a foundational technical capability toward DoD Impact Level 5 (IL5) or ITAR requirements, but full compliance also needs customer-managed architecture, identity and access controls. Important: "Models not explicitly listed as supporting US multi-regions don't meet DoD IL5 commitments." IL5 customers must restrict access to those models on Global endpoints through organizational policies that block global endpoint traffic. Locational endpoints meet standard enterprise data governance and sovereign requirements (such as GDPR and HIPAA); workloads needing DoD IL5 or ITAR isolation should use jurisdictional endpoints as part of a broader compliant architecture.
 - European locational endpoints: local in-country processing varies by model type (specific models may have local processing in France or Germany, while others are processed within the broader EU multi-region boundary).
 - "Checkmarks in the following tables indicate the geographic boundary where ML processing occurs, not which endpoint types a model supports. A checkmark under **US multi-region** or **EU multi-region** applies when you call a supported `us` or `eu` multi-region endpoint or a supported US or EU single-region endpoint." The source's example is `gemini-embedding-001`: no `us` or `eu` endpoint, but requests to `us-central1` or `europe-west4` are processed within that multi-region.
-- Endpoints behind a `Yes` (not in the official docs; the locations page compared with these tables, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-25): the Gemini 2.5 rows, `gemini-embedding-001`, Embeddings for Multimodal, Embeddings for Text, Claude Haiku 4.5, Opus 4.5, Opus 4.6, Sonnet 4.5 and Sonnet 4.6 and the Claude 3 rows, Codestral 2 and the Mistral rows have US and EU single-region endpoints but no `us` / `eu` endpoint there; Gemma 4 26B A4B IT and gpt-oss 120B are listed only for `global`, and the Chirp 3 rows for no US or EU location, so for these the source doesn't show which endpoint the `Yes` is for.
-- Model names in the partner table are copied as the source writes them (including the repeated "Anthropic's Anthropic's" wording and the "(deprecated)" markers), apart from the past-date marks below; the column notes and the `gemini-embedding-001` mark are from the bullets above. Claude model configuration itself belongs to the `anthropic-*` skills.
+- Not in the official docs: "single regions only", "Unconfirmed" and "Blank in source" cells compare the source's `Yes` with the endpoints that the locations page lists for the model (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-25); it has one row for all Embeddings for Text models. The source's Taiwan `Yes` for Claude Haiku 4.5 was blank on 2026-11-25.
+- Model names in the partner table are copied as the source writes them (including the repeated "Anthropic's Anthropic's" wording and the "(deprecated)" markers), apart from the past-date marks below; the column notes and the cell notes are from the bullets above. Claude model configuration itself belongs to the `anthropic-*` skills.
 - Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21). Likewise for partner models: Claude 3.5 Haiku was to be shut down July 5, 2026, Claude 3 Haiku August 23, 2026 and Claude 3.7 Sonnet May 11, 2026; Claude Sonnet 4.5 will be on November 30, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models, retrieved 2026-11-21).
 - Blank cells mean no checkmark in the source. Supported endpoints for each model are on the Deployments and endpoints page; supported capabilities per model are on the Supported capabilities page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models (multi-region endpoints section). Claude request formats belong to the `anthropic-*` skills; the block is shown only for the multi-region endpoint and location.

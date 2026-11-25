@@ -50,6 +50,7 @@ Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
 - Adapted from the official docs: the source's body passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays.
 - The source page has no code block; the snippet is borrowed from the Google Search grounding page.
 - The source links an "Intro to grounding" notebook and a video; they are not reproduced.
+- The table's "compliance controls" of Web Grounding for Enterprise are about the grounding service ([web-grounding-enterprise.md](./web-grounding-enterprise.md)).
 - Responsible AI best practices and safety filters: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
