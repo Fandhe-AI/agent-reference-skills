@@ -37,7 +37,7 @@ skills/gcp-agent-platform/
   references/
     gcloud/                          # 機械生成: gcloud 593.0.0 の help（8 グループ）（分割投入中: 収録済みは agent-identity）
       README.md
-      agent-identity/ agent-registry/ developer-knowledge/ mldiagnostics/  # 分割投入中（20 / 21 ページ。収録済みは README 掲載分のみ）
+      agent-identity/  # 分割投入中（20 / 21 ページ。収録済みは README 掲載分のみ。後続 PR で投入: `agent-registry/` / `developer-knowledge/` / `mldiagnostics/`）
         README.md
         <command>.md
     overview-setup-sdk/              # 11 ページ

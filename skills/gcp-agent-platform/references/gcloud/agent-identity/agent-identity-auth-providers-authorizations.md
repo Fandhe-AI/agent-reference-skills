@@ -333,6 +333,8 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations get-iam-policy
 
+Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-identity auth-providers authorizations get-iam-policy - get
@@ -352,7 +354,8 @@ EXAMPLES
 
         $ gcloud agent-identity auth-providers authorizations \
             get-iam-policy my-auth --auth-provider=my-auth-provider \
-            --location=LOCATION
+            --location=LOCATION \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Authorization resource - The authorization for which to display the IAM
@@ -844,6 +847,8 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations test-iam-permissions
 
+Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-identity auth-providers authorizations test-iam-permissions -
@@ -865,7 +870,8 @@ EXAMPLES
         $ gcloud agent-identity auth-providers authorizations \
             test-iam-permissions my-auth --auth-provider=my-auth-provider \
             --location=us-central1 \
-            --permissions=agentidentity.authorizations.get
+            --permissions=agentidentity.authorizations.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Authorization resource - The authorization for which to test permissions.
@@ -1191,6 +1197,7 @@ SYNOPSIS
 ## Notes
 
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` / `set-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
