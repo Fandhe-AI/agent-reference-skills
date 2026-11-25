@@ -25,6 +25,8 @@ for response in responses:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
 
+Not in the official docs: the REST examples on this page use the gcloud CLI's active account, not ADC. Check it with `gcloud auth list --filter=status:ACTIVE --format="value(account)"`; it needs the required permissions on the project (`gcloud auth login` adds an account, `gcloud config set core/account ACCOUNT` switches to one; gcloud 593.0.0 help).
+
 The get and cancel REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `LOCATION` to `us` (the source's `TUNING_JOB_REGION`). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` with the same path; it is not shown here.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
@@ -147,24 +149,26 @@ curl -q --globoff --fail-with-body -X POST \
      }' )
 ```
 
-Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and right after each create request write its operation `name` there, to `copy-operation-name.txt` or `endpoint-operation-name.txt`; the deploy reads their `response.model` and `response.modelVersionId` / `response.name` (for a standard Create, "the response should be the resource"). Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: the empty check and `deployModel` are separate requests, and `trafficSplit` overwrites the split.
+Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and right after each create request write its operation `name` there, to `copy-operation-name.txt` or `endpoint-operation-name.txt`; the deploy reads their `response.model` and `response.modelVersionId` / `response.name` (for a standard Create, "the response should be the resource"). Set `PROJECT_ID` and `PROJECT_NUMBER` at the top to the ID and number of the same project, the one in the copy and endpoint requests. Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: the empty check and `deployModel` are separate requests, and `trafficSplit` overwrites the split.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Added `"trafficSplit": {"0": 100}`, so the new endpoint sends its traffic to this model (Notes). It reads both operation names in `RUN_DIR`, and stops if that is unset or empty. It deploys the copy's `response.model` at its `response.modelVersionId` (`@` and decimal digits) and the endpoint operation's `response.name` (not the source `MODEL_ID` / `ENDPOINT_ID`), and stops unless both are `done` without `error`, all names are under `PROJECT_ID` or `PROJECT_NUMBER` in `global` and the endpoint has no `deployedModels`; with `pipefail` a failed GET stops it even if `jq` accepts the body (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
+PROJECT_NUMBER=PROJECT_NUMBER
 ( set +x; set +a; set -o pipefail; unset TOKEN OP EP_OP MODEL_NAME ENDPOINT_NAME BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
 OP=$(cat copy-operation-name.txt) && EP_OP=$(cat endpoint-operation-name.txt) || { echo "operation name file missing" >&2; exit 1; }
-for o in "$OP" "$EP_OP"; do case "$o" in *[!/_.[:alnum:]-]*|*..*) echo "bad operation name" >&2; exit 1 ;; projects/PROJECT_ID/locations/global/operations/?*|projects/PROJECT_NUMBER/locations/global/operations/?*|projects/PROJECT_ID/locations/global/models/*/operations/?*|projects/PROJECT_NUMBER/locations/global/models/*/operations/?*|projects/PROJECT_ID/locations/global/endpoints/*/operations/?*|projects/PROJECT_NUMBER/locations/global/endpoints/*/operations/?*) ;; *) echo "operation of another project or location" >&2; exit 1 ;; esac; done
+for o in "$OP" "$EP_OP"; do case "$o" in *[!/_.[:alnum:]-]*|*..*) echo "bad operation name" >&2; exit 1 ;; "projects/${PROJECT_ID}/locations/global/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/operations/"?*|"projects/${PROJECT_ID}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_ID}/locations/global/endpoints/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/endpoints/"*"/operations/"?*) ;; *) echo "operation of another project or location" >&2; exit 1 ;; esac; done
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || { echo "no token" >&2; exit 1; }
 get() { curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      "https://aiplatform.googleapis.com/v1/$1"; }
 DONE='select(.done == true and .error == null) | .response'
 MODEL_NAME=$(get "$OP" | jq -er "$DONE"' | "\(.model | strings)@\(.modelVersionId | strings)"') || { echo "copy operation not done" >&2; exit 1; }
-case "$MODEL_NAME" in *@*@*|*[!/_.@[:alnum:]-]*|*@*[!0123456789]*) echo "bad model name" >&2; exit 1 ;; projects/PROJECT_ID/locations/global/models/?*@?*|projects/PROJECT_NUMBER/locations/global/models/?*@?*) ;; *) echo "model of another project or location" >&2; exit 1 ;; esac
+case "$MODEL_NAME" in *@*@*|*[!/_.@[:alnum:]-]*|*@*[!0123456789]*) echo "bad model name" >&2; exit 1 ;; "projects/${PROJECT_ID}/locations/global/models/"?*@?*|"projects/${PROJECT_NUMBER}/locations/global/models/"?*@?*) ;; *) echo "model of another project or location" >&2; exit 1 ;; esac
 ENDPOINT_NAME=$(get "$EP_OP" | jq -er "$DONE.name | strings") || { echo "endpoint operation not done" >&2; exit 1; }
-case "$ENDPOINT_NAME" in *[!/_.[:alnum:]-]*|*..*|*/endpoints/*/*) echo "bad endpoint name" >&2; exit 1 ;; projects/PROJECT_ID/locations/global/endpoints/?*|projects/PROJECT_NUMBER/locations/global/endpoints/?*) ;; *) echo "endpoint of another project or location" >&2; exit 1 ;; esac
+case "$ENDPOINT_NAME" in *[!/_.[:alnum:]-]*|*..*|*/endpoints/*/*) echo "bad endpoint name" >&2; exit 1 ;; "projects/${PROJECT_ID}/locations/global/endpoints/"?*|"projects/${PROJECT_NUMBER}/locations/global/endpoints/"?*) ;; *) echo "endpoint of another project or location" >&2; exit 1 ;; esac
 get "$ENDPOINT_NAME" | jq -e --arg n "$ENDPOINT_NAME" '.name == $n and ((.deployedModels // []) | length == 0)' >/dev/null || { echo "endpoint not readable or not empty" >&2; exit 1; }
 BODY=$(jq -n --arg model "$MODEL_NAME" '{
        "deployedModel": {
