@@ -12,7 +12,7 @@ Corpus management and file management operations for RAG tasks. A corpus, also c
 
 The source page has no code block. This is a whole block from the `RagManagedDb` page in this category; it calls the `ragCorpora.create` method that this page lists. The example assumes Spanner mode: the vector databases supported in Serverless mode ([deployment-modes.md](./deployment-modes.md)) do not include `RagManagedDb`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID

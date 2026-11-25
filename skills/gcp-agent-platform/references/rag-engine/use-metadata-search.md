@@ -127,7 +127,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read from `query.txt` (save it there first; the source uses `except share amounts`), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read from `query.txt` (write it for this run, never reusing an earlier run's file; the source uses `except share amounts`), and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID

@@ -32,7 +32,7 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with KNN (REST)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -89,7 +89,7 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with ANN (REST, Preview)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); `TREE_DEPTH` and `LEAF_COUNT` must be digits, and the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); `TREE_DEPTH` and `LEAF_COUNT` must be digits, and the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -127,7 +127,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ### Import data and rebuild the ANN index (REST, Preview)
 
-Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top, and the Cloud Storage URI is read from `gcs-uri.txt` (save it there first); `REBUILD_ANN_INDEX` must be `true` or `false`, and the body is built with `jq` (Notes).
+Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top, and the Cloud Storage URI is read from `gcs-uri.txt` (write it for this run; never reuse an earlier run's file); `REBUILD_ANN_INDEX` must be `true` or `false`, and the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -202,7 +202,7 @@ rag_corpus = rag.create_corpus(display_name=DISPLAY_NAME, encryption_spec=Encryp
 
 ### Create a corpus with CMEK (REST)
 
-Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments were rewritten as shell assignments and the variable was renamed to `CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (save it there first); the body is built with `jq` (Notes).
+Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments were rewritten as shell assignments and the variable was renamed to `CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=YOUR_PROJECT_ID

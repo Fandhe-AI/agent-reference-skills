@@ -12,7 +12,7 @@ RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retriev
 
 The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there first) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
