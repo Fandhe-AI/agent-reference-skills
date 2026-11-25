@@ -33,9 +33,11 @@ gcloud network-services agent-gateways export AGENT_GATEWAY_NAME \
  --project=PROJECT_ID
 ```
 
-In the exported file keep `protocols`, `googleManaged.governedAccessPath` (it cannot be changed after the gateway is created; the example below shows an Agent-to-Anywhere gateway, so keep the exported value such as `CLIENT_TO_AGENT` for other gateways), `registries` (unchanged, as exported), `description` and `labels`, remove output-only fields (`createTime`, `updateTime`, `agentGatewayCard`, `selfLink`), and point `agentConnectivityTemplate` at the new template (project number, not project ID; this applies to `agentConnectivityTemplate` only):
+In the exported file keep `protocols`, `googleManaged.governedAccessPath` (it cannot be changed after the gateway is created; the example below shows an Agent-to-Anywhere gateway, so keep the exported value such as `CLIENT_TO_AGENT` for other gateways), `registries` (unchanged, as exported), `description`, `labels` and `etag` (if the export has it), remove output-only fields (`createTime`, `updateTime`, `agentGatewayCard`, `selfLink`), and point `agentConnectivityTemplate` at the new template (project number, not project ID; this applies to `agentConnectivityTemplate` only):
 
-Adapted (not in the official docs): the `registries` entry is the placeholder `AGENT_REGISTRY_PATH` (as in set-up-agent-gateway.md) for the exported value, instead of a URI rebuilt with `PROJECT_NUMBER` (Notes).
+Not in the official docs: in gcloud 593.0.0 (`import.yaml` and the YAML command translator) the import sends the file to `agentGateways.patch` without an update mask, and with no mask "all fields will be overwritten" (Discovery `networkservices.v1`); keeping `etag` makes the import fail with 409 ABORTED if the gateway changed after the export, as Notes quote. On that error, export again and redo only the `agentConnectivityTemplate` change. Whether an export always carries `etag` is not verified.
+
+Adapted (not in the official docs): the `registries` entry is the placeholder `AGENT_REGISTRY_PATH` (as in set-up-agent-gateway.md) for the exported value, instead of a URI rebuilt with `PROJECT_NUMBER`, and `etag` is shown with the placeholder `EXPORTED_ETAG` (Notes).
 
 ```yaml
 name: projects/PROJECT_NUMBER/locations/LOCATION/agentGateways/AGENT_GATEWAY_NAME
@@ -46,6 +48,7 @@ googleManaged:
 registries:
   - AGENT_REGISTRY_PATH
 agentConnectivityTemplate: projects/PROJECT_NUMBER/locations/LOCATION/agentConnectivityTemplates/NEW_TEMPLATE_NAME
+etag: EXPORTED_ETAG
 ```
 
 ```bash
