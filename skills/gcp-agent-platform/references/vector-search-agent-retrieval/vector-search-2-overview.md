@@ -52,6 +52,7 @@ gcloud vector-search collections create COLLECTION_ID \
 - Key benefits listed by the source: client libraries with minimal code and auto-tuned performance (no VMs or replicas to configure); storing, retrieving and filtering documents by vector similarity and payload data in one place; automatically populated embedding fields using built-in models, bring your own embeddings (BYOE) and quickly created indexes; adaptable pricing with two models, usage-based for smaller workloads and resource-based for tuned performance.
 - Pricing estimate: use the Agent Retrieval pricing calculator and describe the Collection, choose the search method (KNN or ANN), the deployment (only available for the ANN search method), monthly traffic and data ingestion. Pricing page: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing?e=48754805#agent-retrieval
 - The gcloud group keeps the old product name (`gcloud vector-search`). Vector Search 1.0 (index and index endpoint based) is a different product, described in `vector-search-overview.md`.
+- Source inconsistency: "strict and relaxed schema validations" above vs [collections.md](./collections.md): `additionalProperties` "is always treated as `false`", so undeclared fields are rejected; the source does not say what relaxed changes.
 - The source also offers a Vector Search 2.0 Quickstart notebook (Colab, Colab Enterprise, Workbench, GitHub), which is omitted here.
 
 ## Related
