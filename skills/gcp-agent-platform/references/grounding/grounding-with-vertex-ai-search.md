@@ -84,9 +84,13 @@ Send a POST request to the publisher model endpoint (this page uses API version 
 POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent
 ```
 
-For `LOCATION=global`: `POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent`.
+The host depends on `LOCATION`; the URL above is the region form:
 
-Adapted (not in the official docs): the `datastore` value is quoted so the request body is valid JSON.
+- A region such as `us-central1`: `https://LOCATION-aiplatform.googleapis.com`
+- `us` or `eu`: `https://aiplatform.us.rep.googleapis.com` or `https://aiplatform.eu.rep.googleapis.com`
+- `global`: `https://aiplatform.googleapis.com` (with `locations/global` in the path)
+
+Adapted (not in the official docs): the `datastore` value is quoted so the request body is valid JSON, and the `model` field is removed (Notes).
 
 ```json
 {
@@ -102,8 +106,7 @@ Adapted (not in the official docs): the `datastore` value is quoted so the reque
         "datastore": "projects/PROJECT_ID/locations/global/collections/default_collection/dataStores/DATASTORE_ID"
       }
     }
-  }],
-  "model": "projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID"
+  }]
 }
 ```
 
@@ -166,9 +169,10 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Adapted from the official docs: the source's host is `LOCATION-aiplatform.googleapis.com` for every location. The `case` check sends the token only to the hosts on the locations page: `aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` for `us` / `eu`, and `LOCATION-aiplatform.googleapis.com` for a region of its Google model tables (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). A model is not available in every location.
+- Adapted from the official docs: the source shows only `LOCATION-aiplatform.googleapis.com` and says to exclude the location for `global`. The `case` check sends the token only to the hosts on the locations page: `aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` for `us` / `eu`, and `LOCATION-aiplatform.googleapis.com` for a region of its Google model tables (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). A model is not available in every location.
 - Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum.
-- Adapted from the official docs: the source puts the body, with the prompt in it, in `request.json` (`-d @request.json`); the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`. The source body also has `model`, which `GenerateContentRequest` in the Discovery document doesn't have; the URL names the model.
+- Adapted from the official docs: the source puts the body, with the prompt in it, in `request.json` (`-d @request.json`); the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
+- Corrected from the official docs: the source's request body also has `model`, which `GenerateContentRequest` in the Discovery document (`aiplatform.v1beta1`) doesn't have, so it is removed here; the URL names the model.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 - Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 

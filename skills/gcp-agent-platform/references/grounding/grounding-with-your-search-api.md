@@ -118,7 +118,11 @@ for source in sources:
 POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent
 ```
 
-For `LOCATION=global`: `POST https://aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/global/publishers/google/models/MODEL_ID:generateContent`.
+The host depends on `LOCATION`; the URL above is the region form:
+
+- A region such as `us-central1`: `https://LOCATION-aiplatform.googleapis.com`
+- `us` or `eu`: `https://aiplatform.us.rep.googleapis.com` or `https://aiplatform.eu.rep.googleapis.com`
+- `global`: `https://aiplatform.googleapis.com` (with `locations/global` in the path)
 
 ```json
 {
@@ -297,6 +301,7 @@ The source gives the gateway hostname as `https://custom-search-gateway-UNIQUE_I
 - `--allow-unauthenticated`: "If set, makes this a public function. This will allow all callers, without checking authentication." (gcloud 593.0.0 `functions deploy`). `--backend-auth-service-account`: "Service account which will be used to sign tokens for backends with authentication configured." (gcloud 593.0.0 `api-gateway api-configs create`).
 - API key restriction (Console steps summarized): enable the API Gateway API, create an API key, restrict it to your API Gateway managed service (named after your API, such as `Custom Search API for Gemini Grounding API`); `apigateway.googleapis.com` is needed only if you manage the gateway with that key, and a separate key or service account is usually used for management. The key travels as a URL query parameter.
 - The Discovery document for `aiplatform` v1 marks `apiAuth` as deprecated in favor of `authConfig` on `ExternalApi`; the source examples use `apiAuth`, copied as written. It also has `apiKeySecretVersion` ("The SecretManager secret version resource name storing API key.") next to `apiKeyString`; this feature's page documents only `apiKeyString`, so the examples don't use it. The source REST body writes `api_spec` in snake case (the Discovery field name is `apiSpec`).
+- Adapted from the official docs: the source shows only the region host and says to exclude the location for `global`; the `us` / `eu` hosts are from https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations (retrieved 2026-11-24).
 - The source REST uses API version `v1beta1`; the Python example sets `api_version="v1"`.
 - The source also shows PowerShell and response examples (with `"..."` placeholders); they are omitted.
 - Distance line: the Gen AI SDK here targets the Agent Platform endpoint with ADC; Gemini Developer API keys are the `google-gemini-api` skill.
