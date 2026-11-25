@@ -57,7 +57,7 @@ gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
 
 ### Modify IAP settings or Model Armor templates
 
-Save the `describe` output as `authz-extension.yaml`, omit output-only fields such as `createTime` and `updateTime`, and change only the fields you mean to change: the YAML files below show the source's fields and values (such as `timeout: 1s`), and an extension in use can have others (for example `enforcement_type` for Model Armor, [govern.md](./govern.md)). The import takes effect on live traffic; try it in a disposable project first (not in the official docs).
+Save the `describe` output as `authz-extension.yaml`, omit output-only fields such as `createTime` and `updateTime`, and change only the fields you mean to change: the YAML files below show the source's fields and values (such as `timeout: 1s`), and an extension in use can have others (for example `enforcement_type` for Model Armor, [govern.md](./govern.md)). The import takes effect on live traffic, for every policy that references the extension; try it in a disposable project first (not in the official docs).
 
 ```bash
 gcloud service-extensions authz-extensions list \
@@ -122,18 +122,11 @@ The console and gcloud do not support modifying Agent Runtime gateway bindings; 
 }
 ```
 
-Not in the official docs: this page shows no command for it, because the agent keeps running without the gateway's policies. The request fails while a manual revision traffic split is active, and when it succeeds it irreversibly archives all previous revisions, so there is no known-good revision to roll back to; try it in a disposable project first. It returns a long-running operation (Discovery `aiplatform.v1`): wait until it is `done` without `error`, and read the agent again before you rely on the change.
+Not in the official docs: this page shows no command for it, because the agent keeps running without the gateway's policies: from disassociation until a new binding is complete, stop requests to the agent, and resume them only after you confirm that the new gateway enforces its policies. The request fails while a manual revision traffic split is active, and when it succeeds it irreversibly archives all previous revisions, so there is no known-good revision to roll back to. It returns a long-running operation (Discovery `aiplatform.v1`): wait until it is `done` without `error`.
 
 ### Delete a gateway
 
-Not in the official docs: this page shows no delete commands. Deleting a policy removes its enforcement for every gateway it targets, at once, and the source documents no way to block new requests at the gateway first or to restore what was deleted. The source's order is:
-
-1. Disassociate every Gemini Enterprise app and Agent Runtime agent that references the gateway.
-2. Delete each `AuthzPolicy` that targets the gateway, then, optionally, any `AuthzExtension` that no other policy uses. "Always delete each `AuthzPolicy` **before** deleting the `AuthzExtension` that it references."
-3. Delete the gateway and confirm that it no longer appears in the list.
-4. Optionally, delete connectivity templates that no gateway references.
-
-Deletion also fails while a `TelemetryPolicy` targets the gateway (Notes), so before step 2 check what each `AuthzPolicy` and `TelemetryPolicy` targets and whether another gateway shares it, and before step 3 make sure that neither kind references this gateway any more; deleting a shared policy leaves the other gateway without it. The `AuthzPolicy` list:
+The source disassociates every app and agent first and deletes the gateway only after its policies: "Always delete each `AuthzPolicy` **before** deleting the `AuthzExtension` that it references." Not in the official docs: this page shows no command for deleting anything or for changing a shared policy; see the official page. Before any deletion, check whether each `AuthzPolicy` and `TelemetryPolicy` that targets this gateway targets it alone; don't delete a shared policy, remove only the reference to this gateway. What each `AuthzPolicy` targets:
 
 ```bash
 gcloud network-security authz-policies list \
@@ -169,16 +162,15 @@ gcloud network-security authz-policies list \
   - Newly referenced template project: `roles/modelarmor.user`
   - Gateway project: `roles/modelarmor.calloutUser`, `roles/serviceusage.serviceUsageConsumer`
   - The gateway service account is `agentGatewayCard.serviceExtensionsServiceAccount`.
-- Replacing a gateway (Agent Runtime): within one project and region all Agent Runtime agents must bind to the same gateway, and in-place gateway-to-gateway updates are not supported. Ensure every bound agent routes 100% of traffic to its latest revision (`trafficConfig.trafficSplitAlwaysLatest`), clear `agentGatewayConfig` to `{}` on each agent with `reasoningEngines.patch` and wait for each operation, then patch each agent to the replacement gateway resource name. For Gemini Enterprise apps, update the gateway resource name in the app's Security > Configuration.
-- Clearing or changing a gateway binding fails if a manual revision traffic split is active and irreversibly archives all previous revisions.
+- Replacing a gateway: within one project and region all Agent Runtime agents must bind to the same gateway, and in-place gateway-to-gateway updates are not supported, so the source has every agent disassociated first; see the caution under "Disassociate an Agent Runtime agent".
 - Disassociating a gateway from a Gemini Enterprise app stops routing its outbound traffic through the gateway; imported agents and MCP servers remain registered in Agent Registry but are not accessible until a gateway referencing the same Agent Registry is linked again.
 - The registry must be a single regional registry matching the gateway's region (and the app location for Gemini Enterprise).
 - To attach new IAP, Model Armor or custom authorization policies to an existing gateway, use gcloud as described in "Delegate authorization for Agent Gateway"; console sections appear only if the features were enabled at creation.
-- Deleting a gateway, policies, extensions, connectivity templates or Agent Runtime bindings is destructive and disrupts agent traffic; try these steps in a disposable project first. A connectivity template cannot be deleted while a gateway references it; underlying PSC network attachments, private DNS zones and Certificate Manager `TrustConfig` resources are removed separately. A `TelemetryPolicy` can be attached to multiple gateways (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway, retrieved 2026-11-21); the source gives no steps for removing one.
+- A connectivity template cannot be deleted while a gateway references it. A `TelemetryPolicy` can be attached to multiple gateways (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway, retrieved 2026-11-21); the source gives no steps for removing one.
 - Corrected from the official docs: the IAP extension example contained `iamEnforcementMode: "DRY_RUN" # Omit this line to enforce policies`; importing it as an update switches an enforcing extension to audit-only. The source's text: "Include `iamEnforcementMode: "DRY_RUN"` for audit-only mode, or remove `iamEnforcementMode` to enforce policies". The set-up guide describes dry-run as a mode where "the gateway permits all traffic through and only generates audit logs" and calls **Enforce policies** "recommended for production environments" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway, retrieved 2026-11-21).
 - `failOpen` does not turn dry-run decisions into blocks.
 - The immutable-settings table is the source table; its separator row, which the source places after the last row, is moved under the header so the table renders.
-- The source also shows Console steps for each task, and as commands the binding `curl` request and the `delete` commands described above.
+- The source also shows Console steps for each task, and the binding request and the deletions as commands.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - CLI tracks (gcloud 593.0.0 help): `service-extensions authz-extensions import` is GA as well as beta, so the GA command from the source is kept; set-up-agent-gateway.md imports the extension with `gcloud beta` as its source does.
 - `AgentGateway.etag` (Discovery `networkservices.v1`): "If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error." `AuthzExtension` has no such field.
