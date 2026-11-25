@@ -28,7 +28,7 @@ def my_component() -> None:
 
 ### Install PyPI packages in a perimeter: Artifact Registry
 
-The source's other option is an Artifact Registry repository in VPC mode: store the Python packages there and name its URL (`https://LOCATION-python.pkg.dev/PROJECT_ID/REPOSITORY/simple`) in the component's `pip_index_urls`. Not in the official docs: `pip_index_urls` only says where pip looks and adds no authentication, and by default `kfp` is installed from the same URLs too, so it must be there, or be turned off with `install_kfp_package=False` and be in the image (kfp 2.18.2, `component_factory.py`). No example is shown; with a custom container (above), nothing is installed at run time.
+The source's other option is an Artifact Registry repository in VPC mode: store the Python packages there and name its URL (`https://LOCATION-python.pkg.dev/PROJECT_ID/REPOSITORY/simple`) in the component's `pip_index_urls`. Not in the official docs: `pip_index_urls` only says where pip looks and adds no authentication, and by default `kfp` is installed from the same URLs too, so it must be there, or be turned off with `install_kfp_package=False` and be in the image (kfp 2.18.2, `component_factory.py`). No example is shown; with a custom container (above), nothing is installed at run time. kfp 2.18.2 adds `--trusted-host` to the generated `pip install` only for hosts passed in `pip_trusted_hosts` (`component_factory.make_index_url_options`), not for `pip_index_urls`; don't pass the repository host there, because pip then treats it as trusted "even though it does not have valid or any HTTPS" (`pip install --help`, pip 25.0.1).
 
 ## Notes
 
