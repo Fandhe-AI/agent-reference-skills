@@ -54,7 +54,7 @@ Adapted (not in the official docs): the source prints it over several lines; it 
 
 | Parameter | Description |
 |---|---|
-| `contents` | Required: `Content[]` The content of the current conversation with the model. It is an array even for single-turn queries (one element). For multi-turn queries, this is a repeated field that contains conversation history and the latest request. |
+| `contents` | Required: `Content[]` The content of the current conversation with the model. It is an array; even a single-turn tuning example needs a `user` turn with the input and a `model` turn with the expected response (Notes). For multi-turn queries, this is a repeated field that contains conversation history and the latest request. |
 | `systemInstruction` | Optional: `Content` See [Supported models](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use#supported_models). Instructions for the model to steer it toward better performance. For example, "Answer as concisely as possible" or "Don't use technical terms in your response". The `text` strings count toward the token limit. The `role` field of `systemInstruction` is ignored and doesn't affect the performance of the model. > [!NOTE] > **Note:** Only `text` should be used in `parts` and content in each `part` should be in a separate paragraph. |
 | `tools` | Optional. A piece of code that enables the system to interact with external systems to perform an action, or set of actions, outside of knowledge and scope of the model. See [Function calling](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/function-calling). |
 
@@ -86,7 +86,8 @@ Adapted (not in the official docs): the source prints it over several lines; it 
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the text-tuning page's dataset example is pretty-printed; the example here is the same JSON value on one line (each JSONL line holds one example).
-- Corrected from the official docs: the source's table types `contents` as `Content` and says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so a single turn is a one-element array.
+- Corrected from the official docs: the source's table types `contents` as `Content` and says that for single-turn queries "this is a single instance", but `contents` is a list in the example above and in Discovery `aiplatform.v1` (`GenerateContentRequest.contents`, `"type": "array"` of `Content`, with the same description), so `contents` is an array.
+- Source inconsistency: the `role` row says that "For non-multi-turn conversations, this field can be left blank or unset", but each supervised tuning example needs the input as a `user` turn and the expected response as a `model` turn ("The output labels should represent the correct answers or outcomes for each input."; the model "learns to mimic the ground truth in the tuning dataset", https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use), as in the one-line example above.
 
 ## Related
 
