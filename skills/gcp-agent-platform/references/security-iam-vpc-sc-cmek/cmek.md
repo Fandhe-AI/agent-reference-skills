@@ -32,7 +32,7 @@ When you create a supported resource through REST, add an `encryptionSpec` objec
 
 REST requests go to `https://aiplatform.LOCATION.rep.googleapis.com`; `LOCATION` is the multi-region `us` or `eu` and also the location of the key; the source allows `v1` and `v1beta1`. The `displayName`, `scope` (`GEMINI_LIVE` or `INTERACTIONS_API`) and `cmekConfig.encryptionSpec.kmsKeyName` fields are required. A serving profile changes encryption for the whole project, location and scope, not for one user or request (Caution in Notes); try it in a disposable project first.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `API_VERSION` is `v1`.
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `API_VERSION` is `v1`. `KMS_KEY_RESOURCE_NAME` is the key's full name, `projects/PROJECT/locations/LOCATION/keyRings/RING/cryptoKeys/KEY` in the source.
 
 ```bash
 PROJECT=PROJECT
@@ -54,7 +54,7 @@ curl -q --globoff --fail-with-body -X POST \
     "scope": "GEMINI_LIVE",
     "cmekConfig": {
       "encryptionSpec": {
-        "kmsKeyName": "projects/PROJECT/locations/LOCATION/keyRings/RING/cryptoKeys/KEY"
+        "kmsKeyName": "KMS_KEY_RESOURCE_NAME"
       }
     }
   }' )

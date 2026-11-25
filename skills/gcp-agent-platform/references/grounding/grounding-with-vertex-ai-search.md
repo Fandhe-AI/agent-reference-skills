@@ -117,6 +117,7 @@ Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit n
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
+DATA_STORE="projects/${PROJECT_ID}/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID"
 ( set +x; set +a; unset TOKEN BODY API_HOST
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
@@ -126,11 +127,10 @@ case "${LOCATION}" in
   us-west1|us-west4|us-central1|us-east1|us-east4|us-east5|us-south1|northamerica-northeast1|southamerica-east1|europe-west2|europe-west1|europe-west4|europe-west6|europe-west3|europe-north1|europe-central2|europe-west8|europe-southwest1|europe-west9|asia-south1|asia-southeast1|asia-east2|asia-east1|asia-northeast1|australia-southeast1|asia-northeast3|me-west1|me-central1|me-central2) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile prompt prompt.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+BODY=$(jq -n --rawfile prompt prompt.txt --arg data_store "$DATA_STORE" 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
 {
   contents: [{role: "user", parts: [{text: ($prompt | text("prompt.txt"))}]}],
-  tools: [{retrieval: {vertexAiSearch: {
-    datastore: "projects/PROJECT_ID/locations/DATA_STORE_LOCATION/collections/default_collection/dataStores/DATASTORE_ID"}}}]
+  tools: [{retrieval: {vertexAiSearch: {datastore: $data_store}}}]
 }') || exit 1
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
