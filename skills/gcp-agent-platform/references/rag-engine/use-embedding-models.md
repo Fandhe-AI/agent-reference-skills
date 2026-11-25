@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `us-central1` is replaced by `REGION`, which must be a region in the Supported regions table of [rag-overview.md](./rag-overview.md) (`us-central1`, `us-east1`, `us-east4` and `europe-west1` need an allowlist), or the command stops; the host, the path and the model's resource name are built from it, and `PROJECT_ID` and `MODEL` must be lowercase letters, digits and `-` (Notes). The display name is read from `corpus-display-name.txt` (write it for this run, never reusing an earlier run's file, for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes).
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `us-central1` is replaced by `REGION`, which must be a region in the Supported regions table of [rag-overview.md](./rag-overview.md) (`us-central1`, `us-east1`, `us-east4` and `europe-west1` need an allowlist), or the command stops; the host, the path and the model's resource name are built from it, and `PROJECT_ID` and `MODEL` must be lowercase letters, digits and `-` (Notes). The display name is read from `corpus-display-name.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run; for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes).
 
 ```bash
   REGION=REGION
@@ -23,6 +23,7 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
   # CreateRagCorpus
   # Input: REGION, PROJECT_ID, MODEL, CORPUS_DISPLAY_NAME
   ( set +x; set +a; unset TOKEN BODY ENDPOINT ENDPOINT_NAME
+  CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
   LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
   case "${REGION}" in
     us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) ENDPOINT="${REGION}-aiplatform.googleapis.com" ;;
@@ -31,9 +32,9 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
   case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
   case "${MODEL}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported MODEL" >&2; exit 1 ;; esac
   ENDPOINT_NAME="projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}"
-  CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
-  BODY=$(jq -n --arg name "$CORPUS_DISPLAY_NAME" --arg endpoint "$ENDPOINT_NAME" '{
-        "display_name" : $name,
+  BODY=$(jq -n --rawfile name corpus-display-name.txt --arg endpoint "$ENDPOINT_NAME" 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+  {
+        "display_name" : ($name | text("corpus-display-name.txt")),
         "vector_db_config" : {
               "rag_embedding_model_config" : {
                     "vertex_prediction_endpoint": {
@@ -97,7 +98,7 @@ Not in the official docs: `ragCorpora.create` returns a long-running operation (
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the source fixes `us-central1` in the host, the path and the model name; the example takes `REGION` from the 22 regions of the RAG Engine Supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), stops on any other value before the token is read, and builds all three from it, so the token goes only to that region's host. This page does not say in which regions each publisher model is available.
-- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and the body is sent with `--data-binary @-`, so quotes and `$(...)` stay literal.
 
 ## Related
 

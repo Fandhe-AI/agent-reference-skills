@@ -52,27 +52,27 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 ### Import from Jira (curl)
 
-Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [$query],` with `"projects": ["JIRA_PROJECT"],` and remove the `CUSTOM_QUERY=` line and `--arg query "$CUSTOM_QUERY"`.
+Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [($query | text("custom-query.txt"))],` with `"projects": ["JIRA_PROJECT"],` and remove `--rawfile query custom-query.txt`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (write them for this run; never reuse an earlier run's file), and the body is built with `jq --arg` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built with `jq --rawfile` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 REGION=REGION
 
-( set +x; set +a; unset TOKEN BODY API_HOST EMAIL
+( set +x; set +a; unset TOKEN BODY API_HOST
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
 case "${REGION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
-CUSTOM_QUERY=$(cat custom-query.txt) && [ -n "$CUSTOM_QUERY" ] || exit 1
-EMAIL=$(cat jira-email.txt) && [ -n "$EMAIL" ] || exit 1
-BODY=$(jq -n --arg query "$CUSTOM_QUERY" --arg email "$EMAIL" '{
+BODY=$(jq -n --rawfile query custom-query.txt --rawfile email jira-email.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+{
   "import_rag_files_config": {
     "jiraSource": {
       "jiraQueries": [{
-        "customQueries": [$query],
-        "email": $email,
+        "customQueries": [($query | text("custom-query.txt"))],
+        "email": ($email | text("jira-email.txt")),
         "serverUri": "SERVER_URI",
         "apiKeyConfig": {
           "apiKeySecretVersion": "API_KEY_SECRET_VERSION"
@@ -163,20 +163,20 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 
 `sharepoint-site-name.txt` holds `SHAREPOINT_SITE_NAME`: the source says "Use *{YOUR_ORG_ID}.sharepoint.com*", and Discovery `sharepointSiteName` "can be the site name or the site id"; the composite `SITE_ID` above is for the Graph paths. `sharepoint-folder-id.txt` holds `SHAREPOINT_FOLDER_ID`.
 
-Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (write them for this run, never reusing an earlier run's file; an empty folder ID stops it, since without one the whole drive is imported), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run); an empty folder ID stops it, since without one the whole drive is imported. The body is built with `jq --rawfile` and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 REGION=REGION
 
-( set +x; set +a; unset TOKEN API_HOST BODY SITE_NAME FOLDER_ID
+( set +x; set +a; unset TOKEN API_HOST BODY
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
 case "${REGION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
-SITE_NAME=$(cat sharepoint-site-name.txt) && [ -n "$SITE_NAME" ] || exit 1
-FOLDER_ID=$(cat sharepoint-folder-id.txt) && [ -n "$FOLDER_ID" ] || exit 1
-BODY=$(jq -n --arg site "$SITE_NAME" --arg folder "$FOLDER_ID" '{
+BODY=$(jq -n --rawfile site sharepoint-site-name.txt --rawfile folder sharepoint-folder-id.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+{
   "import_rag_files_config": {
     "sharePointSources": {
       "sharePointSources": [{
@@ -185,8 +185,8 @@ BODY=$(jq -n --arg site "$SITE_NAME" --arg folder "$FOLDER_ID" '{
           "apiKeySecretVersion": "API_KEY_SECRET_VERSION"
         },
         "tenantId": "SHAREPOINT_TENANT_ID",
-        "sharepointSiteName": $site,
-        "sharepointFolderId": $folder,
+        "sharepointSiteName": ($site | text("sharepoint-site-name.txt")),
+        "sharepointFolderId": ($folder | text("sharepoint-folder-id.txt")),
         "driveId": "SHAREPOINT_DRIVE_ID"
       }]
     }
@@ -236,7 +236,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Not in the official docs: https://learn.microsoft.com/en-us/graph/permissions-reference gives each an Application form "without a signed in user"; the Application rows of the drive-list, driveitem-get / list-children (`Files.Read.All`) and site-get (`Sites.Read.All`) tables match (pages above).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the Slack and SharePoint URLs unquoted; the examples double-quote them.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: `CUSTOM_QUERY` (JQL, free text) is read from `custom-query.txt` into a quoted variable and put in the body with `jq -n --arg` (needs `jq`) instead of the single-quoted `-d '...'` body, so quotes stay literal; the Jira `EMAIL` (`jira-email.txt`) and the SharePoint `SHAREPOINT_SITE_NAME` (`sharepoint-site-name.txt`) and `SHAREPOINT_FOLDER_ID` (`sharepoint-folder-id.txt`) are read and inserted the same way, and an empty or missing file stops the command.
+- Adapted from the official docs: `CUSTOM_QUERY` (JQL, free text) is read from `custom-query.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, instead of the single-quoted `-d '...'` body, and quotes stay literal; the Jira `EMAIL` (`jira-email.txt`) and the SharePoint `SHAREPOINT_SITE_NAME` (`sharepoint-site-name.txt`) and `SHAREPOINT_FOLDER_ID` (`sharepoint-folder-id.txt`) are read and inserted the same way, and an empty or missing file stops the command.
 
 ## Related
 

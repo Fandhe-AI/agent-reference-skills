@@ -128,13 +128,14 @@ Not in the official docs: `ragMetadata.batchCreate` returns a long-running opera
 
 Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read from `query.txt` (write it for this run, never reusing an earlier run's file; the source uses `except share amounts`), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read from `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run; the source uses `except share amounts`), and the body is built with `jq --rawfile` and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 RAG_CORPUS_ID=RAG_CORPUS_ID
 ( set +x; set +a; unset TOKEN BODY API_HOST
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
@@ -142,8 +143,8 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
 case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
-QUERY=$(cat query.txt) && [ -n "$QUERY" ] || exit 1
-BODY=$(jq -n --arg corpus "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}" --arg query "$QUERY" '{
+BODY=$(jq -n --arg corpus "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}" --rawfile query query.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+{
     "vertex_rag_store": {
        "rag_resources": [
          {
@@ -152,7 +153,7 @@ BODY=$(jq -n --arg corpus "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpo
        ]
     },
     "query": {
-      "text": $query,
+      "text": ($query | text("query.txt")),
       "rag_retrieval_config": {
          "top_k": 10,
          "filter": {
@@ -193,7 +194,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), and stops otherwise; `global`, `us` and `eu` are not in the table.
-- Adapted from the official docs: the source splices `QUERY="except share amounts"` into a single-quoted `-d '...'` body; the free-text query is read from `query.txt` into a quoted variable and the body is built with `jq -n --arg` (needs `jq`), so quotes and `$(...)` stay literal.
+- Adapted from the official docs: the source splices `QUERY="except share amounts"` into a single-quoted `-d '...'` body; the free-text query is read from `query.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes and `$(...)` stay literal.
 
 ## Related
 

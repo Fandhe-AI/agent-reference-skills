@@ -12,25 +12,26 @@ RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retriev
 
 The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions below (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions below (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query (`TEXT`) in `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-QUERY=$(cat query.txt) && [ -n "$QUERY" ] || exit 1
-BODY=$(jq -n --arg query "$QUERY" '{
+BODY=$(jq -n --rawfile query query.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+{
     "vertex_rag_store": {
       "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
         }]
     },
     "query": {
-      "text": $query,
+      "text": ($query | text("query.txt")),
       "rag_retrieval_config": {
         "top_k": 10,
         "ranking": {
@@ -98,7 +99,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array; `TEXT` is read from `query.txt` into a quoted variable and inserted with `jq -n --arg`, so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
+- Adapted from the official docs: the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array; `TEXT` is read from `query.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
 
 ## Related
 
