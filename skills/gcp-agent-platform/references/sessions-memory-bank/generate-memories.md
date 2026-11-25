@@ -149,7 +149,7 @@ import re
 
 
 def owned_session_name(session_id):
-    if not ALLOWED_RUNTIME_NAME or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", session_id):
+    if not ALLOWED_RUNTIME_NAME or not isinstance(session_id, str) or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", session_id):
         raise PermissionError("not a session ID")
     name = f"{ALLOWED_RUNTIME_NAME}/sessions/{session_id}"
     session = client.sessions.get(name=name)

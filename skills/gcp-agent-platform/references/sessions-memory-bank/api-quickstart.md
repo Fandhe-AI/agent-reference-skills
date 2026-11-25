@@ -136,7 +136,7 @@ Adapted (not in the official docs): removed `config={"wait_for_completion": True
 ```python
 import re
 
-if not memory_bank.name or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", REQUESTED_MEMORY_ID):
+if not memory_bank.name or not isinstance(REQUESTED_MEMORY_ID, str) or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", REQUESTED_MEMORY_ID):
     raise PermissionError("not a memory ID")
 name = f"{memory_bank.name}/memories/{REQUESTED_MEMORY_ID}"
 memory = client.memory_banks.memories.get(name=name)

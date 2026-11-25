@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `us-central1` is replaced by `REGION`, which must be a region in the Supported regions table of [rag-overview.md](./rag-overview.md) (`us-central1`, `us-east1`, `us-east4` and `europe-west1` need an allowlist), or the command stops; the host, the path and the model's resource name are built from it, and `PROJECT_ID` and `MODEL` must be lowercase letters, digits and `-` (Notes). The display name is read from `corpus-display-name.txt` (trailing newlines dropped) in `RUN_DIR` (an empty directory made for this run only and not shared with another run; for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes).
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `us-central1` is replaced by `REGION`, which must be a region in the Supported regions table of [rag-overview.md](./rag-overview.md) (`us-central1`, `us-east1`, `us-east4` and `europe-west1` need an allowlist), or the command stops; the host, the path and the model's resource name are built from it, and `PROJECT_ID` and `MODEL` must be lowercase letters, digits and `-` (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run; for example `my test corpus`; this replaces the source's display-name comment and assignment); the body is built with `jq` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes).
 
 ```bash
   REGION=REGION
@@ -32,7 +32,7 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
   case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
   case "${MODEL}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported MODEL" >&2; exit 1 ;; esac
   ENDPOINT_NAME="projects/${PROJECT_ID}/locations/${REGION}/publishers/google/models/${MODEL}"
-  BODY=$(jq -n --rawfile name corpus-display-name.txt --arg endpoint "$ENDPOINT_NAME" 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+  BODY=$(jq -n --rawfile name corpus-display-name.txt --arg endpoint "$ENDPOINT_NAME" 'def text(f): explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
   {
         "display_name" : ($name | text("corpus-display-name.txt")),
         "vector_db_config" : {

@@ -12,7 +12,7 @@ How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API 
 
 Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed (Notes), and the body is built with `jq` from the prompt (`INPUT_PROMPT`, sent as is) in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file, or one with NUL or U+FFFD (which `jq` writes for bytes that are not UTF-8), stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed (Notes), and the body is built with `jq` from the prompt (`INPUT_PROMPT`, sent as is) in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -25,7 +25,7 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOP_K="SIMILARITY_TOP_K" DIGIT=0123456789
 case "$TOP_K" in *[^$DIGIT]*) echo "TOP_K must be digits or empty" >&2; exit 1 ;; esac
-BODY=$(jq -n --rawfile prompt prompt.txt --arg top_k "$TOP_K" 'def text(f): if all(explode[]; . == 10) then error("empty " + f) else . end;
+BODY=$(jq -n --rawfile prompt prompt.txt --arg top_k "$TOP_K" 'def text(f): explode as $c | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif all($c[]; . == 10) then error("empty " + f) else . end;
 {
   contents: [{role: "user", parts: [{text: ($prompt | text("prompt.txt"))}]}],
   tools: [{retrieval: {vertex_rag_store: {
@@ -44,7 +44,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 `MODEL_NAME` is the Gemini model used for reranking; `TEXT` is the query text.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query (`TEXT`, sent as is) in `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file, or one with NUL or U+FFFD (which `jq` writes for bytes that are not UTF-8), stops the command. `rag_resources` is an array, and the body is built with `jq` from the query (`TEXT`, sent as is) in `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -55,7 +55,7 @@ case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile query query.txt 'def text(f): if all(explode[]; . == 10) then error("empty " + f) else . end;
+BODY=$(jq -n --rawfile query query.txt 'def text(f): explode as $c | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif all($c[]; . == 10) then error("empty " + f) else . end;
 {
     "vertex_rag_store": {
       "rag_resources": [{

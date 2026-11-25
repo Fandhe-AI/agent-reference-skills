@@ -112,12 +112,12 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 Run the following command; it sends the body on standard input:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` (trailing newlines dropped) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-BODY=$(jq -n --rawfile userId user-id.txt 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
+BODY=$(jq -n --rawfile userId user-id.txt 'def text(f): explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
   "userId": ($userId | text("user-id.txt"))
 }') || exit 1
@@ -164,7 +164,7 @@ import re
 
 
 def owned_session(session_id):
-    if not ALLOWED_RUNTIME_NAME or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", session_id):
+    if not ALLOWED_RUNTIME_NAME or not isinstance(session_id, str) or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", session_id):
         raise PermissionError("not a session ID")
     s = client.sessions.get(
         name=f"{ALLOWED_RUNTIME_NAME}/sessions/{session_id}",  # Required
@@ -262,7 +262,7 @@ Not in the official docs: the response is a long-running `Operation` (Discovery 
 
 ### Clean up
 
-This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (Delete a session, with `REQUESTED_SESSION_ID` set to the last segment of `created_session_name`, then of `ttl_session_name`).
+This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (Delete a session, with its first line as `session = owned_session(created_session_name.rpartition("/")[2])`, then again as `session = owned_session(ttl_session_name.rpartition("/")[2])`).
 
 Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, if it is set, and prints the delete operation's `name` (Notes).
 

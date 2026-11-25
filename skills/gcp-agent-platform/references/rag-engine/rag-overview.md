@@ -12,7 +12,7 @@ RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retriev
 
 The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions below (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query (`TEXT`, sent as is) in `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions below (Notes). An empty or missing input file, or one with NUL or U+FFFD (which `jq` writes for bytes that are not UTF-8), stops the command. `rag_resources` is an array, and the body is built with `jq` from the query (`TEXT`, sent as is) in `query.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -23,7 +23,7 @@ case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile query query.txt 'def text(f): if all(explode[]; . == 10) then error("empty " + f) else . end;
+BODY=$(jq -n --rawfile query query.txt 'def text(f): explode as $c | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif all($c[]; . == 10) then error("empty " + f) else . end;
 {
     "vertex_rag_store": {
       "rag_resources": [{
