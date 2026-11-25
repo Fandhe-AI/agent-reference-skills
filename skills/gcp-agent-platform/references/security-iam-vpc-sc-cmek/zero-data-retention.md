@@ -49,9 +49,9 @@ The response, as shown in the source:
 }
 ```
 
-### Turn off all caching
+### Turn off implicit caching
 
-Disables both in-memory and durable caching for the whole project, in all Google Cloud regions; requires `roles/aiplatform.admin`. Try it in a disposable project first.
+Disables implicit caching (both in-memory and durable) for the whole project, in all Google Cloud regions; explicit caches (`cachedContents`) are not covered (Notes); requires `roles/aiplatform.admin`. Try it in a disposable project first.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Removed the shell prompt `$ `, the unused `PROJECT_ID` variable and `gcloud config set project PROJECT_ID` (the URL names the project); the response is shown in a separate block (Notes).
 
@@ -83,7 +83,7 @@ The response, as shown in the source (it is an operation: check that it is `done
 
 ### Turn durable caching off or on
 
-The same `PATCH` request with another body. Both bodies send `"disableCache": false`, so if all caching was turned off, either one turns in-memory caching back on; get the setting first (Notes).
+The same `PATCH` request with another body. Both bodies send `"disableCache": false`, so if implicit caching was turned off, either one turns in-memory caching back on; get the setting first (Notes).
 
 Turn off durable caching (keep in-memory caching):
 
@@ -116,7 +116,7 @@ Turn on durable caching:
 | Name | Type | Default | Description |
 |---|---|---|---|
 | `retentionConfig.retentionType` | string | `DURABLE` | `DURABLE`: Durable and in-memory caching enabled (default); `EPHEMERAL`: Durable caching off, in-memory caching on. |
-| `disableCache` | boolean | — | `true`: All caching off. |
+| `disableCache` | boolean | — | `true`: implicit caching (in-memory and durable) off; explicit caches are not covered. |
 
 ## Notes
 
@@ -130,13 +130,14 @@ Turn on durable caching:
   - CodeMender session data: Retention: Session state stored encrypted in Spanner for up to seven (7) days from session creation; cleared within seconds at a terminal state, the remaining session record is deleted at the seven-day TTL; Source: "Customers can delete a session (removing all associated data) before the TTL expires." Not in the official docs: the session data has been stored by then, so deleting it shortens retention and isn't zero data retention; don't use it for workloads that require ZDR
   - Deep Research agent session data: Retention: Prompts and session data (search results, generated images) stored via the Interactions API for seven (7) days, encrypted at rest; Source: "Customers can delete a session (removing all associated data) before the TTL expires. This feature cannot be disabled when using the Deep Research agent." Not in the official docs: storage can't be turned off, and deleting shortens retention and isn't zero data retention; don't use this agent for workloads that require ZDR
   - Agent Platform Sandbox Snapshots: Retention: Snapshots stored only for the duration of the Sandbox TTL; Action for ZDR: Don't use the Sandbox API
+  - Explicit context caches (`cachedContents`): Retention: until the cache expires (60 minutes by default, no maximum) or is deleted; Action for ZDR: don't create explicit caches, and list the existing `cachedContents` in each location you use and delete them. The context caching overview page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview, retrieved 2026-11-25): "To prevent cache data retention, disable implicit caching and avoid creating explicit caches."
   - Session resumption for Gemini Live API: Retention: Disabled by default; when enabled in the API request, cached text, video and audio prompt data and model outputs stored for up to 24 hours (reconnect within 24 hours); Action for ZDR: Do not enable it
 - Implicit data caching tiers (Google models):
   - In-memory caching: Default: Enabled by default for supported Gemini models; Storage and lifetime: Stored only in memory, not at rest; scoped to your project and never served to another project; deleted no later than 24 hours after it's written; processed in the region that serves the request
   - Durable caching: Default: Enabled by default for supported Gemini models; Storage and lifetime: Stored at rest and encrypted with Google default encryption; scoped to your project; deleted no later than 24 hours after it's written, often sooner; stays within the selected location and its Data Residency requirements with a regional or multi-regional endpoint; with the global endpoint, requests and cached data can be served from any region
 - Cached data (both tiers) is used only to serve your requests faster and is never used to train or fine-tune models. CMEK isn't supported for durable caching (so the CMEK "Yes" of a Context caching row in [security-controls.md](./security-controls.md) doesn't cover it).
 - To disable durable caching across your organization rather than per project, contact your account team. Disabling or re-enabling caching applies to all Google Cloud regions.
-- Re-enabling all caching: the source shows a `PATCH` to `.../cacheConfig` with `"disableCache": false`; that block is not repeated here (both bodies under "Turn durable caching off or on" also send `"disableCache": false`). Try cache setting changes in a disposable project first, because they change project-wide behaviour.
+- Re-enabling implicit caching: the source shows a `PATCH` to `.../cacheConfig` with `"disableCache": false`; that block is not repeated here (both bodies under "Turn durable caching off or on" also send `"disableCache": false`). Try cache setting changes in a disposable project first, because they change project-wide behaviour.
 - OpenAI flagship models (OpenAI GPT Astra, Sol, Terra and Luna families, designated Advanced AI under the Advanced AI Safety Addendum): ZDR is available on an approved project basis but is off by default and configured at the Google Cloud project level. Existing ZDR approvals for the direct OpenAI API don't apply to Agent Platform, and `store: false` in Responses API requests doesn't enable ZDR on Agent Platform. By default Google Cloud logs prompts, file inputs and responses for up to 30 days in Google-owned storage in the `us` multi-region for safety and abuse monitoring. When ZDR is approved, requests are processed in real time without writing prompts, file inputs or responses to persistent disk, volatile RAM-only prompt caching is evicted within 24 hours, and operational and billing metadata (such as token counts and latency telemetry) are still recorded.
 - Request and verify OpenAI ZDR: contact your Google Cloud account team with the project IDs and numbers; after OpenAI approves, the configuration is distributed to all serving infrastructure within 24 hours. In Model Garden, the model page for an enabled OpenAI model in the approved project shows a **Zero Data Retention active** banner; then 30-day safety logging is disabled and acceptance of the Advanced AI Safety Addendum is no longer required.
 - Source inconsistency: the source introduces the agent products with "To achieve zero data retention for agent products, customers must adhere to the following conditions and retention schedules for each product", but for CodeMender and Deep Research it gives only deletion of data that is already stored.
