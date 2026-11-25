@@ -12,16 +12,13 @@ By default Agent Platform encrypts customer content at rest with Google default 
 
 Agent Platform runs operations through the Google-managed service agent `service-PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com` (named `Agent Platform Service Agent`). Grant it encrypt and decrypt on your key.
 
-Adapted (not in the official docs): added `--condition=None` (Notes).
-
 ```bash
 gcloud kms keys add-iam-policy-binding KEY_NAME \
   --keyring=KEY_RING_NAME \
   --location=REGION \
   --project=KMS_PROJECT_ID \
   --member=serviceAccount:service-AI_PLATFORM_PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com \
-  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter \
-  --condition=None
+  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter
 ```
 
 ### Create a resource with a key
@@ -159,7 +156,7 @@ curl -q --globoff --fail-with-body \
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Adapted from the official docs: the `case` check sends the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`; any other `LOCATION` stops the example before the token is read. The source also shows the list, update and delete requests as `curl` commands.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
+- Not in the official docs: if the key's policy has conditional bindings, gcloud 593.0.0 (`iam_util.py`) asks for a condition, and stops in non-interactive mode; then check the existing conditions and pass the condition you need with `--condition` (`None` adds an unconditional grant).
 - Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 
 ## Related

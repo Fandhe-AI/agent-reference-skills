@@ -12,16 +12,13 @@ Agent Platform implements Google Cloud security controls (data residency at rest
 
 The page has no code of its own. CMEK for a feature requires giving the Agent Platform service agent access to your Cloud KMS key.
 
-Adapted (not in the official docs): added `--condition=None` (Notes).
-
 ```bash
 gcloud kms keys add-iam-policy-binding KEY_NAME \
   --keyring=KEY_RING_NAME \
   --location=REGION \
   --project=KMS_PROJECT_ID \
   --member=serviceAccount:service-AI_PLATFORM_PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com \
-  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter \
-  --condition=None
+  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter
 ```
 
 ## Options / Props
@@ -130,7 +127,7 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 - Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls (retrieved 2026-11-25; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
+- Not in the official docs: if the key's policy has conditional bindings, gcloud 593.0.0 (`iam_util.py`) asks for a condition, and stops in non-interactive mode; then check the existing conditions and pass the condition you need with `--condition` (`None` adds an unconditional grant).
 
 ## Related
 

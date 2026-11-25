@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/po
 
 # Semantic governance policies overview
 
-Semantic governance is a security check layer (an "intent gate") for agents: a policy engine evaluates each proposed tool call against the user's intent and natural language constraints (NLCs) you write, and allows only calls that violate neither. It is a Preview feature and uses an LLM, so verdicts may not be accurate.
+Semantic governance is a security check layer (an "intent gate") for agents: a policy engine evaluates each proposed tool call against the user's intent and natural language constraints (NLCs) you write, and, in enforcement mode and for model responses that aren't streamed, allows only calls that violate neither. It is a Preview feature and uses an LLM, so verdicts may not be accurate.
 
 ## Signature / Usage
 

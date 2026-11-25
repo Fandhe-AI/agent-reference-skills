@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources
 
 # Data residency on Agent Platform
 
-Data stored at rest in the customer-selected location stays there regardless of which Agent Platform endpoint a request calls; features without data residency at rest are marked `No` in [security-controls.md](./security-controls.md). Where ML processing (training, tuning and inference) happens depends on the endpoint type: jurisdictional multi-region endpoints, locational endpoints or global endpoints. Requests to a `global` endpoint may be processed in any Google Cloud location and provide no data residency guarantees. Per-model ML processing locations follow.
+Data stored at rest in the customer-selected location stays there regardless of which Agent Platform endpoint a request calls; features without data residency at rest are marked `No` in [security-controls.md](./security-controls.md), whose Notes also give the logging exception for OpenAI flagship models. Where ML processing (training, tuning and inference) happens depends on the endpoint type: jurisdictional multi-region endpoints, locational endpoints or global endpoints. Requests to a `global` endpoint may be processed in any Google Cloud location and provide no data residency guarantees. Per-model ML processing locations follow.
 
 ## Signature / Usage
 

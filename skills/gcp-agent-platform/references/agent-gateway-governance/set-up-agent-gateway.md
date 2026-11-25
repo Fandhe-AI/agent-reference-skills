@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/ga
 
 # Set up an Agent Gateway
 
-Create an Agent Gateway resource to manage ingress (Client-to-Agent) or egress (Agent-to-Anywhere) traffic for agents on Agent Runtime and Gemini Enterprise: enable APIs, plan deployment, register destinations, attach an authorization policy, then create the gateway with the console, gcloud or Terraform.
+Create an Agent Gateway resource to manage ingress (Client-to-Agent) or egress (Agent-to-Anywhere) traffic for agents on Agent Runtime and Gemini Enterprise: enable APIs, plan deployment, create the gateway with gcloud or Terraform, then attach an authorization policy.
 
 ## Signature / Usage
 

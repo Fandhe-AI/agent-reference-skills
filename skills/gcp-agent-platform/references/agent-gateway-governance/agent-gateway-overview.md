@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/ga
 
 # Agent Gateway overview
 
-Agent Gateway is the governance and security enforcement layer for Google Cloud agent governance: the software-defined network entry and exit point for agentic interactions across managed runtimes, container platforms, IaaS VMs and cross-cloud environments. It enforces least-privilege postures for human-to-agent, agent-to-MCP-tool and agent-to-agent interactions.
+Agent Gateway is the governance and security enforcement layer for Google Cloud agent governance: the software-defined network entry and exit point for agentic interactions across managed runtimes, container platforms, IaaS VMs and cross-cloud environments. Through the policies attached to it, it enforces least-privilege postures for human-to-agent, agent-to-MCP-tool and agent-to-agent interactions.
 
 ## Signature / Usage
 
