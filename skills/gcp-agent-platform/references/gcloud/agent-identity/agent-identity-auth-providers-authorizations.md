@@ -1181,6 +1181,8 @@ SYNOPSIS
 
 ## Notes
 
+- Target project: the `add-iam-policy-binding` / `remove-iam-policy-binding` / `set-iam-policy` examples on this page (verbatim from `gcloud help`) pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property; pass `--project=PROJECT_ID` or the fully qualified resource name so that a same-named resource in another project does not get the binding changed or its whole policy replaced.
+- Example principal: the IAM examples on this page use `test-user@gmail.com` (verbatim from `gcloud help`), an address on a real email domain rather than a reserved example domain; replace it with the principal you have approval to grant or remove before running the example, because running it unchanged binds the role for that account if it exists (use a reserved `example.com` address only for syntax checks).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
