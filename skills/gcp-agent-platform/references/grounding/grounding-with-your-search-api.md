@@ -152,7 +152,7 @@ The source sends this body with the access token as in [grounding-with-google-se
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is parsed with `json.loads`, so a body that isn't valid JSON or is nested too deeply (`RecursionError`) also gets the fixed `400` (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is parsed with `json.loads`, so a body that isn't valid JSON or is nested too deeply (`RecursionError`) also gets the fixed `400`, as does a `query` that isn't valid UTF-8 (a lone surrogate such as `\ud800`, which `json.loads` accepts) (Notes).
 
 ```python
 import json
@@ -184,6 +184,10 @@ def custom_search_wrapper(request):
 
     if (not isinstance(request_json, dict) or not isinstance(request_json.get('query'), str)
             or not request_json['query'].strip() or len(request_json['query']) > MAX_QUERY_CHARS):
+        return jsonify({"error": "Invalid request. JSON body with 'query' field is required."}), 400
+    try:
+        request_json['query'].encode('utf-8')
+    except UnicodeEncodeError:
         return jsonify({"error": "Invalid request. JSON body with 'query' field is required."}), 400
 
     user_query = request_json['query']

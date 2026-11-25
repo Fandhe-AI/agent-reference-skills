@@ -16,6 +16,8 @@ Governance in Gemini Enterprise Agent Platform ("Agent Platform") is the framewo
 4. Configure Model Armor templates (prompt injections, jailbreaks, sensitive data leaks).
 5. Configure Semantic governance policies (natural language constraints on tool usage).
 6. Deploy Agent Gateway and monitor traffic. If any control runs in audit mode, query Cloud Logging for a consolidated "would have been blocked" report before switching to active enforcement.
+7. Not in the official docs: bind the agents or apps to the gateway; it governs only the traffic routed through it (gateway creation: [set-up-agent-gateway.md](./set-up-agent-gateway.md); Agent Runtime: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy).
+8. Not in the official docs: after switching to enforcement, send a request that the policies must deny and confirm that it is denied.
 
 ### Enforcement and audit mode
 
