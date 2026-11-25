@@ -153,6 +153,8 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 
 ### Import from SharePoint (curl)
 
+`sharepoint-site-name.txt` holds `SHAREPOINT_SITE_NAME`: the source says "Use *{YOUR_ORG_ID}.sharepoint.com*", and Discovery `sharepointSiteName` "can be the site name or the site id"; the composite `SITE_ID` above is for the Graph paths. `sharepoint-folder-id.txt` holds `SHAREPOINT_FOLDER_ID`.
+
 Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (save them there first; an empty folder ID stops it, since without one the whole drive is imported), and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
