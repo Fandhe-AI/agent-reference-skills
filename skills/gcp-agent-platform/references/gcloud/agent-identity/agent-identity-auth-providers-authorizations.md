@@ -1,0 +1,1191 @@
+---
+source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/authorizations
+---
+
+# gcloud agent-identity auth-providers authorizations
+
+## Signature / Usage
+
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+
+### gcloud agent-identity auth-providers authorizations add-iam-policy-binding
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations add-iam-policy-binding
+        - add IAM policy binding to an Agent Identity authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations add-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Add an IAM policy binding to the IAM policy of an Agent Identity
+    authorization. One binding consists of a member, and a role.
+
+EXAMPLES
+    To add an IAM policy binding for the role of 'roles/agentidentity.user' for
+    the user 'test-user@gmail.com' with authorization 'my-auth', authProvider
+    'my-auth-provider' and location 'us-central1', run:
+
+        $ gcloud agent-identity auth-providers authorizations \
+            add-iam-policy-binding my-auth \
+            --auth-provider=my-auth-provider --location='us-central1' \
+            --member='user:test-user@gmail.com' \
+            --role='roles/agentidentity.user'
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The authorization for which to add the IAM policy
+     binding. The arguments in this group can be used to specify the attributes
+     of this resource. (NOTE) Some attributes are not given arguments in this
+     group but can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+REQUIRED FLAGS
+     --member=PRINCIPAL
+        The principal to add the binding for. Should be of the form
+        user|group|serviceAccount:email or domain:domain.
+
+        Examples: user:test-user@gmail.com, group:admins@example.com,
+        serviceAccount:test123@example.domain.com, or
+        domain:example.domain.com.
+
+        Some resources also accept the following special values:
+        * allUsers - Special identifier that represents anyone who is on the
+          internet, with or without a Google account.
+        * allAuthenticatedUsers - Special identifier that represents anyone
+          who is authenticated with a Google account or a service account.
+
+     --role=ROLE
+        Role name to assign to the principal. The role name is the complete
+        path of a predefined role, such as roles/logging.viewer, or the role ID
+        for a custom role, such as
+        organizations/{ORGANIZATION_ID}/roles/logging.viewer.
+
+OPTIONAL FLAGS
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations \
+            add-iam-policy-binding
+
+        $ gcloud beta agent-identity auth-providers authorizations \
+            add-iam-policy-binding
+```
+
+### gcloud agent-identity auth-providers authorizations delete
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations delete - delete an
+        authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations delete
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Delete a single authorization.
+
+EXAMPLES
+    To delete authorization 'my-auth' for auth provider 'my-auth-provider' in
+    location 'us-central1' and project 'my-project', run:
+
+        $ gcloud agent-identity auth-providers authorizations delete \
+            my-auth --auth-provider=my-auth-provider \
+            --location=us-central1 --project=my-project
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The resource name of the authorization to delete.
+     Format:
+     projects/{project}/locations/{location}/authProviders/{auth_provider}/authorizations/{authorization}
+     The arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+FLAGS
+     --request-id=REQUEST_ID
+        An optional request ID to identify requests. Specify a unique request
+        ID so that if you must retry your request, the server will know to
+        ignore the request if it has already been completed. The server will
+        guarantee that for at least 60 minutes after the first request.
+
+        For example, consider a situation where you make an initial request and
+        the request times out. If you make the request again with the same
+        request ID, the server can check if original operation with the same
+        request ID was received, and if so, will ignore the second request.
+        This prevents clients from accidentally creating duplicate commitments.
+
+        The request ID must be a valid UUID with the exception that zero UUID
+        is not supported (00000000-0000-0000-0000-000000000000).
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations delete
+
+        $ gcloud beta agent-identity auth-providers authorizations delete
+```
+
+### gcloud agent-identity auth-providers authorizations describe
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations describe - describe an
+        authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations describe
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Get details of a single authorization.
+
+EXAMPLES
+    To describe authorization 'my-auth' for auth provider 'my-auth-provider' in
+    location 'us-central1' and project 'my-project', run:
+
+        $ gcloud agent-identity auth-providers authorizations describe \
+            my-auth --auth-provider=my-auth-provider \
+            --location=us-central1 --project=my-project
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The resource name of the authorization. The
+     arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations describe
+
+        $ gcloud beta agent-identity auth-providers authorizations describe
+```
+
+### gcloud agent-identity auth-providers authorizations get-iam-policy
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations get-iam-policy - get
+        the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations get-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--endpoint-mode=ENDPOINT_MODE] [--filter=EXPRESSION] [--limit=LIMIT]
+        [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    This command gets the IAM policy for an authorization.
+
+EXAMPLES
+    To print the IAM policy for a given authorization, run:
+
+        $ gcloud agent-identity auth-providers authorizations \
+            get-iam-policy my-auth --auth-provider=my-auth-provider \
+            --location=LOCATION
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The authorization for which to display the IAM
+     policy. The arguments in this group can be used to specify the attributes
+     of this resource. (NOTE) Some attributes are not given arguments in this
+     group but can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+FLAGS
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+LIST COMMAND FLAGS
+     --filter=EXPRESSION
+        Apply a Boolean filter EXPRESSION to each resource item to be listed.
+        If the expression evaluates True, then that item is listed. For more
+        details and examples of filter expressions, run $ gcloud topic filters.
+        This flag interacts with other flags that are applied in this order:
+        --flatten, --sort-by, --filter, --limit.
+
+     --limit=LIMIT
+        Maximum number of resources to list. The default is unlimited. This
+        flag interacts with other flags that are applied in this order:
+        --flatten, --sort-by, --filter, --limit.
+
+     --page-size=PAGE_SIZE
+        Some services group resource list output into pages. This flag
+        specifies the maximum number of resources per page. The default is
+        determined by the service if it supports paging, otherwise it is
+        unlimited (no paging). Paging may be applied before or after --filter
+        and --limit depending on the service.
+
+     --sort-by=[FIELD,...]
+        Comma-separated list of resource field key names to sort by. The
+        default order is ascending. Prefix a field with ``~'' for descending
+        order on that field. This flag interacts with other flags that are
+        applied in this order: --flatten, --sort-by, --filter, --limit.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations \
+            get-iam-policy
+
+        $ gcloud beta agent-identity auth-providers authorizations \
+            get-iam-policy
+```
+
+### gcloud agent-identity auth-providers authorizations list
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations list - list
+        authorizations
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations list
+        (--auth-provider=AUTH_PROVIDER : --location=LOCATION)
+        [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
+        [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    List authorizations for a given auth provider in a project and location.
+
+EXAMPLES
+    To list authorizations for auth provider 'my-auth-provider' in location
+    'us-central1' and project 'my-project', run:
+
+        $ gcloud agent-identity auth-providers authorizations list \
+            --auth-provider=my-auth-provider --location=us-central1 \
+            --project=my-project
+
+REQUIRED FLAGS
+     AuthProvider resource - The parent resource where the search is performed.
+     Format:
+     projects/{project}/locations/{location}/authProviders/{auth_provider} The
+     arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument --auth-provider on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       --auth-provider=AUTH_PROVIDER
+          ID of the authProvider or fully qualified identifier for the
+          authProvider.
+
+          To set the auth-provider attribute:
+          + provide the argument --auth-provider on the command line.
+
+          This flag argument must be specified if any of the other arguments in
+          this group are specified.
+
+       --location=LOCATION
+          The location id of the authProvider resource.
+
+          To set the location attribute:
+          + provide the argument --auth-provider on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+LIST COMMAND FLAGS
+     --filter=EXPRESSION
+        Apply a Boolean filter EXPRESSION to each resource item to be listed.
+        If the expression evaluates True, then that item is listed. For more
+        details and examples of filter expressions, run $ gcloud topic filters.
+        This flag interacts with other flags that are applied in this order:
+        --flatten, --sort-by, --filter, --limit.
+
+     --limit=LIMIT
+        Maximum number of resources to list. The default is unlimited. This
+        flag interacts with other flags that are applied in this order:
+        --flatten, --sort-by, --filter, --limit.
+
+     --page-size=PAGE_SIZE
+        Some services group resource list output into pages. This flag
+        specifies the maximum number of resources per page. The default is
+        determined by the service if it supports paging, otherwise it is
+        unlimited (no paging). Paging may be applied before or after --filter
+        and --limit depending on the service.
+
+     --sort-by=[FIELD,...]
+        Comma-separated list of resource field key names to sort by. The
+        default order is ascending. Prefix a field with ``~'' for descending
+        order on that field. This flag interacts with other flags that are
+        applied in this order: --flatten, --sort-by, --filter, --limit.
+
+     --uri
+        Print a list of resource URIs instead of the default output, and change
+        the command output to a list of URIs. If this flag is used with
+        --format, the formatting is applied on this URI list. To display URIs
+        alongside other keys instead, use the uri() transform.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations list
+
+        $ gcloud beta agent-identity auth-providers authorizations list
+```
+
+### gcloud agent-identity auth-providers authorizations remove-iam-policy-binding
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations
+        remove-iam-policy-binding - remove IAM policy binding from an Agent
+        Identity authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations
+        remove-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Remove an IAM policy binding from the IAM policy of an Agent Identity
+    authorization. One binding consists of a member, and a role.
+
+EXAMPLES
+    To remove an IAM policy binding for the role of 'roles/agentidentity.user'
+    for the user 'test-user@gmail.com' with authorization 'my-auth',
+    authProvider 'my-auth-provider' and location 'us-central1', run:
+
+        $ gcloud agent-identity auth-providers authorizations \
+            remove-iam-policy-binding my-auth \
+            --auth-provider=my-auth-provider --location='us-central1' \
+            --member='user:test-user@gmail.com' \
+            --role='roles/agentidentity.user'
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The authorization for which to remove the IAM
+     policy binding. The arguments in this group can be used to specify the
+     attributes of this resource. (NOTE) Some attributes are not given
+     arguments in this group but can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+REQUIRED FLAGS
+     --member=PRINCIPAL
+        The principal to remove the binding for. Should be of the form
+        user|group|serviceAccount:email or domain:domain.
+
+        Examples: user:test-user@gmail.com, group:admins@example.com,
+        serviceAccount:test123@example.domain.com, or
+        domain:example.domain.com.
+
+        Deleted principals have an additional deleted: prefix and a ?uid=UID
+        suffix, where UID is a unique identifier for the principal. Example:
+        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+
+        Some resources also accept the following special values:
+        * allUsers - Special identifier that represents anyone who is on the
+          internet, with or without a Google account.
+        * allAuthenticatedUsers - Special identifier that represents anyone
+          who is authenticated with a Google account or a service account.
+
+     --role=ROLE
+        The role to remove the principal from.
+
+OPTIONAL FLAGS
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations \
+            remove-iam-policy-binding
+
+        $ gcloud beta agent-identity auth-providers authorizations \
+            remove-iam-policy-binding
+```
+
+### gcloud agent-identity auth-providers authorizations set-iam-policy
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations set-iam-policy - set
+        the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations set-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        POLICY_FILE [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    This command replaces the existing IAM policy for an authorization, given
+    an authorization and a file encoded in JSON or YAML that contains the IAM
+    policy.
+
+EXAMPLES
+    The following command will read an IAM policy defined in a JSON file
+    'policy.json' and set it for an authorization with identifier 'my-auth' in
+    auth provider 'my-auth-provider' and location 'us-central1':
+
+        $ gcloud agent-identity auth-providers authorizations \
+            set-iam-policy my-auth policy.json \
+            --auth-provider=my-auth-provider --location=us-central1
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The authorization for which to set the IAM
+     policy. The arguments in this group can be used to specify the attributes
+     of this resource. (NOTE) Some attributes are not given arguments in this
+     group but can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+     POLICY_FILE
+        Path to a local JSON or YAML formatted file containing a valid policy.
+
+        The output of the get-iam-policy command is a valid file, as is any
+        JSON or YAML file conforming to the structure of a Policy
+        (https://cloud.google.com/iam/reference/rest/v1/Policy).
+
+FLAGS
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations \
+            set-iam-policy
+
+        $ gcloud beta agent-identity auth-providers authorizations \
+            set-iam-policy
+```
+
+### gcloud agent-identity auth-providers authorizations test-iam-permissions
+
+```text
+NAME
+    gcloud agent-identity auth-providers authorizations test-iam-permissions -
+        test IAM permissions for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud agent-identity auth-providers authorizations test-iam-permissions
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --permissions=[PERMISSIONS,...] [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Returns permissions that a caller has on the specified resource.
+
+EXAMPLES
+    To test if the caller has 'agentidentity.authorizations.get' permission on
+    an authorization, run:
+
+        $ gcloud agent-identity auth-providers authorizations \
+            test-iam-permissions my-auth --auth-provider=my-auth-provider \
+            --location=us-central1 \
+            --permissions=agentidentity.authorizations.get
+
+POSITIONAL ARGUMENTS
+     Authorization resource - The authorization for which to test permissions.
+     The arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument authorization on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       AUTHORIZATION
+          ID of the authorization or fully qualified identifier for the
+          authorization.
+
+          To set the authorization attribute:
+          + provide the argument authorization on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --auth-provider=AUTH_PROVIDER
+          The authProvider id of the authorization resource.
+
+          To set the auth-provider attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --auth-provider on the command line.
+
+       --location=LOCATION
+          The location id of the authorization resource.
+
+          To set the location attribute:
+          + provide the argument authorization on the command line with a
+            fully specified name;
+          + provide the argument --location on the command line.
+
+REQUIRED FLAGS
+     --permissions=[PERMISSIONS,...]
+        The permissions to test.
+
+OPTIONAL FLAGS
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers authorizations \
+            test-iam-permissions
+
+        $ gcloud beta agent-identity auth-providers authorizations \
+            test-iam-permissions
+```
+
+### gcloud beta agent-identity auth-providers authorizations add-iam-policy-binding
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations
+        add-iam-policy-binding - add IAM policy binding to an Agent Identity
+        authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations
+        add-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations delete
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations delete - delete an
+        authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations delete
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations describe
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations describe -
+        describe an authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations describe
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations get-iam-policy
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations get-iam-policy -
+        get the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations get-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--endpoint-mode=ENDPOINT_MODE] [--filter=EXPRESSION] [--limit=LIMIT]
+        [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations list
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations list - list
+        authorizations
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations list
+        (--auth-provider=AUTH_PROVIDER : --location=LOCATION)
+        [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
+        [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations remove-iam-policy-binding
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations
+        remove-iam-policy-binding - remove IAM policy binding from an Agent
+        Identity authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations
+        remove-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations set-iam-policy
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations set-iam-policy -
+        set the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations set-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        POLICY_FILE [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta agent-identity auth-providers authorizations test-iam-permissions
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers authorizations
+        test-iam-permissions - test IAM permissions for an Agent Identity
+        authorization
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers authorizations
+        test-iam-permissions
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --permissions=[PERMISSIONS,...] [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations add-iam-policy-binding
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations
+        add-iam-policy-binding - add IAM policy binding to an Agent Identity
+        authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations
+        add-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations delete
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations delete - delete
+        an authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations delete
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--request-id=REQUEST_ID] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations describe
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations describe -
+        describe an authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations describe
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations get-iam-policy
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations get-iam-policy -
+        get the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations get-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        [--endpoint-mode=ENDPOINT_MODE] [--filter=EXPRESSION] [--limit=LIMIT]
+        [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations list
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations list - list
+        authorizations
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations list
+        (--auth-provider=AUTH_PROVIDER : --location=LOCATION)
+        [--filter=EXPRESSION] [--limit=LIMIT] [--page-size=PAGE_SIZE]
+        [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations remove-iam-policy-binding
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations
+        remove-iam-policy-binding - remove IAM policy binding from an Agent
+        Identity authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations
+        remove-iam-policy-binding
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --member=PRINCIPAL --role=ROLE [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations set-iam-policy
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations set-iam-policy -
+        set the IAM policy for an Agent Identity authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations set-iam-policy
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        POLICY_FILE [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers authorizations test-iam-permissions
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers authorizations
+        test-iam-permissions - test IAM permissions for an Agent Identity
+        authorization
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers authorizations
+        test-iam-permissions
+        (AUTHORIZATION : --auth-provider=AUTH_PROVIDER --location=LOCATION)
+        --permissions=[PERMISSIONS,...] [--endpoint-mode=ENDPOINT_MODE]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+## Notes
+
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/authorizations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
+
+## Related
+
+- [README.md](./README.md)

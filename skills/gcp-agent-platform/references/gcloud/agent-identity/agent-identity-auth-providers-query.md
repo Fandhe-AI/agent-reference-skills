@@ -1,0 +1,109 @@
+---
+source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/query
+---
+
+# gcloud agent-identity auth-providers query
+
+## Signature / Usage
+
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+
+### gcloud agent-identity auth-providers query
+
+```text
+NAME
+    gcloud agent-identity auth-providers query - query auth providers used by a
+        workload
+
+SYNOPSIS
+    gcloud agent-identity auth-providers query --location=LOCATION
+        --workload-id=WORKLOAD_ID [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Query what auth providers are used by a given workload identifier.
+
+EXAMPLES
+    To query auth providers used by workload 'my-workload' in location
+    'us-central1' and project 'my-project', run:
+
+        $ gcloud agent-identity auth-providers query \
+            --location=us-central1 --project=my-project \
+            --workload-id=my-workload
+
+REQUIRED FLAGS
+     Location resource - The parent resource where the search is performed.
+     Format: projects/{project}/locations/{location} This represents a Cloud
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument --location on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       --location=LOCATION
+          ID of the location or fully qualified identifier for the location.
+
+          To set the location attribute:
+          + provide the argument --location on the command line.
+
+     --workload-id=WORKLOAD_ID
+        The workload identifier to filter by.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+API REFERENCE
+    This command uses the agentidentity/v1 API. The full documentation for this
+    API can be found at: https://cloud.google.com/iam/docs/
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha agent-identity auth-providers query
+
+        $ gcloud beta agent-identity auth-providers query
+```
+
+### gcloud beta agent-identity auth-providers query
+
+```text
+NAME
+    gcloud beta agent-identity auth-providers query - query auth providers used
+        by a workload
+
+SYNOPSIS
+    gcloud beta agent-identity auth-providers query --location=LOCATION
+        --workload-id=WORKLOAD_ID [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha agent-identity auth-providers query
+
+```text
+NAME
+    gcloud alpha agent-identity auth-providers query - query auth providers
+        used by a workload
+
+SYNOPSIS
+    gcloud alpha agent-identity auth-providers query --location=LOCATION
+        --workload-id=WORKLOAD_ID [GCLOUD_WIDE_FLAG ...]
+```
+
+## Notes
+
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/query (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
+
+## Related
+
+- [README.md](./README.md)
