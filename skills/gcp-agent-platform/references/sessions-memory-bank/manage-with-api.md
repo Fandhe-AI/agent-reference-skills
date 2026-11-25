@@ -12,7 +12,7 @@ How to list, create, get and delete sessions, and list and append session events
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name = remote_agent.api_resource.name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). It and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). These and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -21,7 +21,7 @@ client = agentplatform.Client(
   project="PROJECT_ID",
   location="LOCATION"
 )
-remote_agent = created_runtime_name = None
+remote_agent = created_runtime_name = ALLOWED_RUNTIME_NAME = None
 # If you don't have an Agent Runtime instance already, create an instance.
 remote_agent = client.runtimes.create()
 created_runtime_name = remote_agent.api_resource.name
@@ -296,7 +296,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Adapted from the official docs: `client.sessions.create` returns an operation (`RuntimeSessionOperation` in google-cloud-agentplatform 2.10.0); with the default `wait_for_completion` it waits, raises `RuntimeError` on an `error` or a missing `response` (`sessions.py`), and sets `response` to the created session, so the example needs no check of its own. The create example keeps `session.response.name` (as the Memory Bank quickstart reads it) in `created_session_name`, and the get example uses its last segment as the ID. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.
 - Adapted from the official docs: the list, create and TTL examples set `USER_ID = AUTHENTICATED_USER_ID` and stop on an empty ID, so creating a session does not depend on the list example. In a custom-ID `config`, `SESSION_ID` is a variable name, as in the source; assign your own value to it first, or write it as a string.
-- Not in the official docs: the create-instance example sets `remote_agent` and `created_runtime_name`, and the create-session example `session` and `created_session_name`, to `None` first, and each name only from that run's result, so after a rerun in the same Python session in which `create()` raises, Clean up deletes nothing and Get a session stops. A rerun also drops the earlier run's names, so Clean up no longer deletes the earlier instance: run Clean up before creating the instance again.
+- Not in the official docs: the create-instance example sets `remote_agent`, `created_runtime_name` and `ALLOWED_RUNTIME_NAME`, and the create-session example `session` and `created_session_name`, to `None` first, and each name only from that run's result, so after a rerun in the same Python session in which `create()` raises, Clean up deletes nothing and Get a session stops. A rerun also drops the earlier run's names, so Clean up no longer deletes the earlier instance: run Clean up before creating the instance again.
 - Adapted from the official docs: the source's list filter `"user_id=USER_ID"` sends `USER_ID` as text; the example builds `user_id="..."` from the variable, as in the Discovery example `user_id="123"` (`sessions.list` `filter`), and rejects an ID containing `"` or `\`, because the docs do not say how to escape them.
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, if it is set, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.

@@ -71,10 +71,10 @@ client.sessions.events.append(
 
 Caution (not in the official docs): the session was created above for `USER_ID`. In a shared service, build `SCOPE` on the server from the authenticated caller (here `{"user_id": USER_ID}`), and if a session ID comes from a request, check it and the session's `user_id` as in [generate-memories.md](./generate-memories.md).
 
-Adapted (not in the official docs): `session.response.name` is written as `created_session_name` (Notes).
+Adapted (not in the official docs): `session.response.name` is written as `created_session_name` (Notes). The returned operation's `error` is checked (Notes).
 
 ```python
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
     # `session` should have the format "projects/.../locations/.../reasoningEngines/.../sessions/...".
@@ -83,18 +83,24 @@ client.memory_banks.memories.generate(
   # Optional when using Sessions. Defaults to {"user_id": session.user_id}.
   scope=SCOPE
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 ### Upload memories
 
 Provide pre-extracted facts to consolidate with existing memories:
 
+Adapted (not in the official docs): the returned operation's `error` is checked (Notes).
+
 ```python
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
     name=memory_bank.name,
     direct_memories_source={"direct_memories": [{"fact": "FACT"}]},
     scope=SCOPE
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 Or write a memory directly with `CreateMemory` (no extraction or consolidation):
@@ -218,7 +224,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - Adapted from the official docs: on a shared Memory Bank, `filter="FILTER_STRING"` with `force=True` purges matching memories of every scope. The example puts `scope.user_id="..."` (from `SCOPE`, the caller's) first and joins `FILTER_STRING`, a condition your server sets (never request input), with `AND` (AIP-160, https://google.aip.dev/160). It drops the source's `filter_groups=FILTER_GROUPS`, because Discovery `aiplatform.v1beta1` (`PurgeMemoriesRequest`) and the source do not say how `filter` and `filter_groups` combine. It passes `force=False` ("the purge request will be validated but not executed") instead of the source's `force=True`, and `wait_for_completion: False` instead of `True`. `scope.user_id` also matches scopes with extra keys, so the page uses the purge only to count.
 - Corrected from the official docs: the purge comment was `# Set to false (default) if you want to purge memories asynchronously.`; in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
-- Not in the official docs: the generate examples discard the operation. In google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so check the `error` of the operation it returns (with `wait_for_completion: False`, after polling it until `done`).
+- Not in the official docs: in google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so the examples check `error` (with `wait_for_completion: False`, poll until `done` first).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here two blocks delete only `created_memory_bank_name` and `created_runtime_name`, as in manage-with-api.md, each only if its name is set.
 - Not in the official docs: the create example sets `memory_bank`, `sessions`, `created_memory_bank_name` and `created_runtime_name` to `None` before `create()`, and each name only from that run's result, so after a rerun in the same Python session in which `create()` raises, Clean up deletes nothing. A rerun also drops the earlier run's names, so Clean up no longer deletes those instances: run Clean up before running the create example again.

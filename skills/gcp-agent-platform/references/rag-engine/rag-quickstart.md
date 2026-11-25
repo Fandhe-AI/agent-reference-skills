@@ -16,7 +16,7 @@ The source says "Grant roles to your user account." and lists one role, `roles/a
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). The example prints the corpus name after creating it; if a later step fails, delete that corpus. Not in the official docs: if `create_corpus` raises `TimeoutError`, check the operation it names or list the corpora before running the example again. Not in the official docs: a corpus that has files is deleted only with `force=true` ("Otherwise, the request will only work if the RagCorpus has no RagFiles.", REST `ragCorpora.delete`, Discovery `aiplatform.v1` and `aiplatform.v1beta1`), which `client.rag.delete_corpus` in google-cloud-agentplatform 2.10.0 does not take, and the REST delete returns an operation to poll. Not in the official docs: this does not stop Spanner-mode billing; the `Unprovisioned` tier does, but "immediately deletes the dedicated Spanner instance and all RAG data in it" ([deployment-modes.md](./deployment-modes.md)), so use it only in a dedicated test project.
 
-Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The example prints the `import_files` file counts and stops unless at least one file was imported and none failed; before `print(response.text)` it stops if the prompt was blocked, the first candidate lacks `content` or `finish_reason` `STOP`, `response.text` is empty, or no grounding chunk has `retrieved_context` (Notes).
+Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The example prints the `import_files` file counts and stops unless at least one file was imported and none failed; before `print(response.text)` it stops if the prompt was blocked, the first candidate lacks `content` or `finish_reason` `STOP`, `response.text` is empty, or no grounding chunk has `retrieved_context.rag_chunk` (Notes).
 
 ```python
 import agentplatform
@@ -135,7 +135,7 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
 if not response.text:
     raise SystemExit("no answer text")
 gm = candidate.grounding_metadata
-chunks = [g.retrieved_context for g in (gm and gm.grounding_chunks) or [] if g.retrieved_context]
+chunks = [g.retrieved_context for g in (gm and gm.grounding_chunks) or [] if g.retrieved_context and g.retrieved_context.rag_chunk]
 if not chunks:
     raise SystemExit("no grounding from the corpus")
 print([c.uri or c.title for c in chunks])
@@ -150,7 +150,7 @@ print(response.text)
 
 - Adapted from the official docs: the source discards the return value of `client.rag.import_files`. In google-cloud-agentplatform 2.10.0 it waits for the operation (`await_operation`, default `timeout_seconds` 300, raising `TimeoutError`), raises `RuntimeError` on an operation `error`, and returns `ImportRagFilesResponse` (`imported_rag_files_count`, `failed_rag_files_count`, `skipped_rag_files_count`, `partial_failures_gcs_path`, `partial_failures_bigquery_table`, all `Optional`), so per-file failures do not raise.
 - Adapted from the official docs: added `print(rag_corpus.name)` after `create_corpus`, so the corpus to delete is known if a later step raises.
-- Adapted from the official docs: the source prints `response.text` unchecked; the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum), and that `response.text` is not empty (it skips parts with `thought` set and is `None` if no other part has text, `types.py`), then stops unless a grounding chunk has `retrieved_context` and prints those (`types.py`: `rag_chunk` "populated only when the RAG retrieval tool is used").
+- Adapted from the official docs: the source prints `response.text` unchecked; the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum), and that `response.text` is not empty (it skips parts with `thought` set and is `None` if no other part has text, `types.py`), then stops unless a grounding chunk has `retrieved_context.rag_chunk` and prints those (`types.py`: `rag_chunk` "populated only when the RAG retrieval tool is used").
 - Adapted from the official docs: the source's `gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE` command is omitted, because it grants the role on the whole project and the source has no step that removes it.
 - Sample configuration values:
   - Client location: `us-east5` for `agentplatform.Client`; `global` for the Gen AI SDK client (`genai.Client(vertexai=True, ...)`).

@@ -106,7 +106,7 @@ client.memory_banks.memories.generate(
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). In this and the following examples, `client` and `memory_bank` are the `agentplatform.Client` and the Memory Bank instance (`memory_bank = client.memory_banks.create()`) created in [api-quickstart.md](./api-quickstart.md); the official page does not define them.
 
-Adapted (not in the official docs): `"events": EVENTS` is written as `"events": events`, because the block defines the list as `events` and `EVENTS` is undefined. `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes).
+Adapted (not in the official docs): `"events": EVENTS` is written as `"events": events`, because the block defines the list as `events` and `EVENTS` is undefined. `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes). The returned operation's `error` is checked (Notes).
 
 ```python
 if not AUTHENTICATED_USER_ID:
@@ -123,7 +123,7 @@ events =  [
   }
 ]
 
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
     name=memory_bank.name,
     direct_contents_source={
       "events": events
@@ -134,13 +134,15 @@ client.memory_banks.memories.generate(
         "wait_for_completion": True
     }
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 ### Data source: Agent Platform Sessions
 
 Not in the official docs: the session check below is only as strong as the guarantee that a session name is not reused in the Runtime after a delete or TTL expiry; see Create a session in [manage-with-api.md](./manage-with-api.md).
 
-Adapted (not in the official docs): `REQUESTED_SESSION_ID` is only the session ID (the last segment of the session name) from the request. `owned_session_name` stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose (`sessions.api_resource.name` in [api-quickstart.md](./api-quickstart.md)), fetches it with `client.sessions.get` and compares its `user_id` with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example; the built name is what `generate` gets, and `SCOPE` is built from that user ID (Notes).
+Adapted (not in the official docs): `REQUESTED_SESSION_ID` is only the session ID (the last segment of the session name) from the request. `owned_session_name` stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose (`sessions.api_resource.name` in [api-quickstart.md](./api-quickstart.md)), fetches it with `client.sessions.get` and compares its `user_id` with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example; the built name is what `generate` gets, and `SCOPE` is built from that user ID (Notes). The returned operation's `error` is checked (Notes).
 
 ```python
 import re
@@ -159,7 +161,7 @@ def owned_session_name(session_id):
 session_name = owned_session_name(REQUESTED_SESSION_ID)
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
       # For example, projects/.../locations/.../reasoningEngines/.../sessions/...
@@ -171,11 +173,13 @@ client.memory_banks.memories.generate(
       "wait_for_completion": True
   }
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 Optionally restrict to a time range of session events; if omitted, all events in the session are included.
 
-Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. It calls `owned_session_name` (above) first.
+Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. It calls `owned_session_name` (above) first. The returned operation's `error` is checked (Notes).
 
 ```python
 import datetime
@@ -183,7 +187,7 @@ import datetime
 session_name = owned_session_name(REQUESTED_SESSION_ID)
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
       "session": session_name,
@@ -193,21 +197,25 @@ client.memory_banks.memories.generate(
   },
   scope=SCOPE
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 ### Data source: pre-extracted facts
 
-Adapted (not in the official docs): `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes).
+Adapted (not in the official docs): `SCOPE` is first built from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes). The returned operation's `error` is checked (Notes).
 
 ```python
 if not AUTHENTICATED_USER_ID:
     raise PermissionError("no authenticated user")
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
     name=memory_bank.name,
     direct_memories_source={"direct_memories": [{"fact": "FACT"}]},
     scope=SCOPE
 )
+if operation.error:
+    raise SystemExit(f"memory generation failed: {operation.error}")
 ```
 
 ### Multimodal input
@@ -280,7 +288,7 @@ events =  [
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.
 - Not every interaction creates or updates memories: Memory Bank only persists information judged valuable for future interactions and matching at least one of the instance's memory topics. Sensitive or personal data is instructed to be excluded but the system is not infallible, so assume some may be stored.
 - By default consolidation considers all existing memories for the same scope; only the most recent revision of a memory is used for comparison. Increase `revisions_per_candidate_count` when you create the instance to include more history. Each memory revision records `extracted_memories` (extraction output) and `fact` (consolidation output).
-- `GenerateMemories` is a long-running operation; `client.memory_banks.memories.generate` blocks and polls by default. Not in the official docs: the examples on this page discard the operation. In google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so check the `error` of the operation it returns (with `wait_for_completion: False`, after polling it until `done`). For production agents the source recommends `wait_for_completion` set to `False`, or `IngestEvents`, which decouples ingestion from generation and processes in the background by default.
+- `GenerateMemories` is a long-running operation; `client.memory_banks.memories.generate` blocks and polls by default. Not in the official docs: in google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so the examples check `error` (with `wait_for_completion: False`, poll until `done` first). For production agents the source recommends `wait_for_completion` set to `False`, or `IngestEvents`, which decouples ingestion from generation and processes in the background by default.
 - `GenerateMemories` ingests data and generates immediately; `IngestEvents` ingests continuously and generates when your triggering criteria (volume or time) are met.
 - Use a scope such as `{"user_id": "123", "session_id": "456"}` for session-level memories. `DELETED` memories return 404 on retrieval; use the get-memory call for `CREATED` or `UPDATED` ones.
 - Only text, inline files and file data are used for extraction; function calls and responses are ignored. Memories can be extracted from user-provided images, video and audio.
