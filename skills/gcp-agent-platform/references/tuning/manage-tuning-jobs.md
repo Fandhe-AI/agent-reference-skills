@@ -25,11 +25,11 @@ for response in responses:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
 
-Not in the official docs: the REST examples on this page use the gcloud CLI's active account, not ADC. Check it with `gcloud auth list --filter=status:ACTIVE --format="value(account)"`; it needs the required permissions on the project (`gcloud auth login` adds an account, `gcloud config set core/account ACCOUNT` switches to one; gcloud 593.0.0 help).
+Not in the official docs: the REST examples on this page use the gcloud CLI's active account, not ADC. Check it with `gcloud auth list --filter=status:ACTIVE --format="value(account)"`; if `gcloud config get auth/impersonate_service_account` or the environment variable `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` is set, the token is for that service account instead (gcloud 593.0.0 `auth/impersonate_service_account`: "all API requests will be made as the given service account"). That principal needs the required permissions on the project (`gcloud auth login` adds an account, `gcloud config set core/account ACCOUNT` switches to one; gcloud 593.0.0 help).
 
 The get and cancel REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `LOCATION` to `us` (the source's `TUNING_JOB_REGION`). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` with the same path; it is not shown here.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -40,6 +40,8 @@ case "${LOCATION}" in
   eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
@@ -59,7 +61,7 @@ def cancel_tuning_job(tuning_job_name: str) -> None:
     client.tunings.cancel(name=tuning_job_name)
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -70,6 +72,8 @@ case "${LOCATION}" in
   eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
@@ -151,7 +155,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Right after each create request write its operation `name` to `copy-operation-name.txt` or `endpoint-operation-name.txt` in `RUN_DIR`; the deploy reads their `response.model` and `response.modelVersionId` / `response.name` (for a standard Create, "the response should be the resource"). Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: the empty check and `deployModel` are separate requests, and `trafficSplit` overwrites the split.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Added `"trafficSplit": {"0": 100}`, so the new endpoint sends its traffic to this model (Notes). It reads both operation names in `RUN_DIR`, each once with `jq --rawfile` (jq 1.6 or later; measured with jq 1.7.1 only), and stops if `RUN_DIR` is unset or empty or a name has any other character (a NUL byte included). It deploys the copy's `response.model` at its `response.modelVersionId` (`@` and decimal digits) and the endpoint operation's `response.name` (not the source `MODEL_ID` / `ENDPOINT_ID`), and stops unless both are `done` without `error`, all names are under `PROJECT_ID` or `PROJECT_NUMBER` in `global` and the endpoint has no `deployedModels`; with `pipefail` a failed GET stops it even if `jq` accepts the body (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Added `"trafficSplit": {"0": 100}`, so the new endpoint sends its traffic to this model (Notes). It reads both operation names in `RUN_DIR`, each value once with `jq --rawfile` (jq 1.6 or later; measured with jq 1.7.1 only), and stops if `RUN_DIR` is unset or empty or a name has any other character (a NUL byte included). It deploys the copy's `response.model` at its `response.modelVersionId` (`@` and decimal digits) and the endpoint operation's `response.name` (not the source `MODEL_ID` / `ENDPOINT_ID`), and stops unless both are `done` without `error`, all names are under `PROJECT_ID` or `PROJECT_NUMBER` in `global` and the endpoint has no `deployedModels`; with `pipefail` a failed GET stops it even if `jq` accepts the body (Notes). Each input file over 1 MiB stops it before `jq` and the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -159,6 +163,8 @@ PROJECT_NUMBER=PROJECT_NUMBER
 ( set +x; set +a; set -o pipefail; unset TOKEN OP EP_OP MODEL_NAME ENDPOINT_NAME BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 NAME_CHECK='explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if explode - ("-./_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" | explode) == [] then . else error("bad operation name") end'
+size=$(wc -c < copy-operation-name.txt) || exit 1; [ "$size" -le 1048576 ] || { echo "copy-operation-name.txt is larger than 1 MiB" >&2; exit 1; }
+size=$(wc -c < endpoint-operation-name.txt) || exit 1; [ "$size" -le 1048576 ] || { echo "endpoint-operation-name.txt is larger than 1 MiB" >&2; exit 1; }
 OP=$(jq -nr --rawfile n copy-operation-name.txt "\$n | $NAME_CHECK") && EP_OP=$(jq -nr --rawfile n endpoint-operation-name.txt "\$n | $NAME_CHECK") || { echo "operation name file missing or bad" >&2; exit 1; }
 for o in "$OP" "$EP_OP"; do case "$o" in *[!/_.[:alnum:]-]*|*..*) echo "bad operation name" >&2; exit 1 ;; "projects/${PROJECT_ID}/locations/global/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/operations/"?*|"projects/${PROJECT_ID}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_ID}/locations/global/endpoints/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/endpoints/"*"/operations/"?*) ;; *) echo "operation of another project or location" >&2; exit 1 ;; esac; done
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || { echo "no token" >&2; exit 1; }
@@ -225,6 +231,7 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
+- Adapted from the official docs: the REST examples stop before the token unless `PROJECT_ID` is lowercase letters, digits and `-`, so a `/`, `?` or `#` in it cannot change the request path.
 
 ## Related
 
