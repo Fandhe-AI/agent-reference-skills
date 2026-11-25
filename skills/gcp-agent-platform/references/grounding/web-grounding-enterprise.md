@@ -87,8 +87,8 @@ case "${LOCATION}" in
   us-west1|us-west4|us-central1|us-east1|us-east4|us-east5|us-south1|northamerica-northeast1|southamerica-east1|europe-west2|europe-west1|europe-west4|europe-west6|europe-west3|europe-north1|europe-central2|europe-west8|europe-southwest1|europe-west9|asia-south1|asia-southeast1|asia-east2|asia-east1|asia-northeast1|australia-southeast1|asia-northeast3|me-west1|me-central1|me-central2) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile prompt prompt.txt 'if ($prompt | explode | any(. == 0 or . == 65533)) then error("prompt.txt: NUL, U+FFFD or not UTF-8")
-elif ($prompt | until(endswith("\n") | not; .[:-1])) == "" then error("empty prompt.txt") else . end |
+BODY=$(jq -n --rawfile prompt prompt.txt '($prompt | explode) as $c | if any($c[]; . == 0 or . == 65533) then error("prompt.txt: NUL, U+FFFD or not UTF-8")
+elif all($c[]; . == 10) then error("empty prompt.txt") else . end |
 {
   contents: [{role: "user", parts: [{text: $prompt}]}],
   tools: [{enterpriseWebSearch: {}}]

@@ -126,7 +126,7 @@ Not in the official docs: this page shows no command for it, because the agent k
 
 ### Delete a gateway
 
-The source disassociates every app and agent first and deletes the gateway only after its policies: "Always delete each `AuthzPolicy` **before** deleting the `AuthzExtension` that it references." Not in the official docs: this page shows no command for deleting anything or for changing a shared policy; see the official page. Before any deletion, check whether each `AuthzPolicy` and `TelemetryPolicy` that targets this gateway targets it alone; don't delete a shared policy, remove only the reference to this gateway. What each `AuthzPolicy` targets:
+The source disassociates every app and agent first and deletes the gateway only after its policies: "Always delete each `AuthzPolicy` **before** deleting the `AuthzExtension` that it references." Not in the official docs: this page shows no command for deleting anything or for changing a shared policy; see the official page. Before any deletion, check whether each `AuthzPolicy` and `TelemetryPolicy` that targets this gateway targets it alone; don't delete a shared policy (remove only the reference to this gateway) or anything else that is still referenced, such as an `AuthzExtension` in another policy's `customProvider.authzExtension.resources`, a connectivity template or a Model Armor template. What each `AuthzPolicy` targets and references:
 
 ```bash
 gcloud network-security authz-policies list \
