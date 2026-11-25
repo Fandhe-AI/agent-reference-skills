@@ -78,7 +78,7 @@ Use dry-run (`iamEnforcementMode: "DRY_RUN"`, or **Audit-only** in the console) 
   - Source inconsistency: the source's Permissions section says the permission "is always granted on the destination resource", while the same page says connections are blocked unless an explicit IAM policy grants access. Both are kept here; do not read "always granted" as access without an allow rule.
 - The CEL attribute tables are the source's attribute table (flattened in the Markdown twin), split by destination resource type under the same headings as the source.
 - UAPs as a feature are in Preview; UAPs that include only the `iap.googleapis.com/resources.egressViaIAP` permission are in General Availability.
-- By default all connections are blocked unless an explicit IAM policy grants access. A typical policy has at least one allow rule and one deny rule; deny rules override allow rules.
+- By default all connections are blocked unless an explicit IAM policy grants access (Agent-to-Anywhere only; see [set-up-agent-gateway.md](./set-up-agent-gateway.md)). A typical policy has at least one allow rule and one deny rule; deny rules override allow rules.
 - The `startsWith()`, `endsWith()` and `contains()` functions (or `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`) are supported only for `destination.unregistered.host` and `destination.unregistered.path`.
 - Agent identifiers in URN format (`urn:agent:...`) are used only for inventory and catalog lookup, not in IAM policy bindings.
 - In dry-run mode IAP logs disallowed communications to Cloud Audit Logs (`protoPayload.metadata.dryRun=true` and `protoPayload.authorizationInfo.granted=false`) but does not block them.

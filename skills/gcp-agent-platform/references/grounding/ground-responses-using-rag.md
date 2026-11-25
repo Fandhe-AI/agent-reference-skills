@@ -21,7 +21,7 @@ Grounding connects model responses to verifiable sources; the recommended best p
 
 Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking: the body of a `generateContent` (or `streamGenerateContent`) call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking. The complete command is in that guide.
 
-Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resources` are arrays, and `SIMILARITY_TOP_K` stands for a number (Notes).
+Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed, and `SIMILARITY_TOP_K` stands for a number (Notes).
 
 ```text
 {
@@ -33,7 +33,6 @@ Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resour
   }],
   "tools": [{
     "retrieval": {
-      "disable_attribution": false,
       "vertex_rag_store": {
         "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
@@ -58,7 +57,8 @@ Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resour
 - Replacements (from the retrieval and ranking page): `INPUT_PROMPT`; `RAG_CORPUS_RESOURCE` (format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}`); `SIMILARITY_TOP_K` (optional, the number of top contexts to retrieve); `RANKER_MODEL_NAME` (the reranking model, for example `semantic-ranker-default@latest`).
 - Location: the retrieval and ranking page defines the request's location as a region, and the RAG Engine supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview#supported-regions) does not list `global`, so create the corpus in a listed region. The locations page lists among what the global endpoint doesn't support: "Retrieval-augmented generation (RAG) corpus (RAG requests are supported)" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Adapted from the official docs: the official example passes a single object for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools` and `VertexRagStore.ragResources` as arrays, so the example wraps each in an array.
-- The snippet uses snake_case field names, as its source does. Discovery marks `disable_attribution` (`Retrieval.disableAttribution`) as "Deprecated. This option is no longer supported."
+- The snippet uses snake_case field names, as its source does.
+- Corrected from the official docs: the source sends `disable_attribution: false`; Discovery says of `Retrieval.disableAttribution` "Optional. Deprecated. This option is no longer supported.", so it is removed.
 - Search tools such as `googleSearch` can't be combined with non-search tools such as the RAG Engine `retrieval` tool in one `generateContent` request (see grounding-with-google-search.md).
 - RAG Engine itself (corpora, import, retrieval) is documented at https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview.
 - Responsible AI and safety filters: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai

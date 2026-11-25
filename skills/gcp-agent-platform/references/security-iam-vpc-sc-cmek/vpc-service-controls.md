@@ -25,16 +25,15 @@ def my_component(...):
 
 Create an Artifact Registry repository in VPC mode in your project, store the Python packages in it, and point the component at it.
 
-Adapted (not in the official docs): `packages_to_install` also has `my-package`, a placeholder for the distribution name of your own package, because the function imports `my_package` (Notes).
+Adapted (not in the official docs): `my_package` and the second index URL are removed (Notes); build internal packages into the container image as in the previous example.
 
 ```text
-@dsl.component(packages_to_install=["tensorflow", "my-package"],
-pip_index_urls=['https://us-central1-python.pkg.dev/mygcpproject1/pypi-repo1/simple', 'https://us-central1-python.pkg.dev/mygcpproject2/pypi-repo2/simple'],)
+@dsl.component(packages_to_install=["tensorflow"],
+pip_index_urls=['https://us-central1-python.pkg.dev/mygcpproject1/pypi-repo1/simple'],)
 def hello_world(text: str) -> str:
-    import my_package
     import tensorflow
 
-    return my_package.hello_world(text)
+    return text
 ```
 
 ## Notes
@@ -100,8 +99,8 @@ def hello_world(text: str) -> str:
 - Networking index page (absorbed): the Agent Platform networking documentation covers accessing the Agent Platform API (deployment endpoints, Shared VPC), network access with Agent Platform, accessing services through PSC endpoints, setting up a PSC interface for Agent Platform resources, VPC Service Controls with Agent Platform, and using Private Service Connect to access Agent Platform from on-premises (HA VPN, Cloud NAT).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/networking (retrieved 2026-11-21; networking index page merged here; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source writes the role as `iam.serviceAccountUser`; the role ID is `roles/iam.serviceAccountUser` (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14).
-- Corrected from the official docs: the source installs only `tensorflow` but imports `my_package`. `packages_to_install` takes pip requirements, so it needs the distribution name (which can differ from the import name) and can pin a version (`my-package==1.0.0`); kfp 2.18.2 passes them to `pip install` with the first URL as `--index-url` and the others as `--extra-index-url` (`component_factory.py`).
-- Both pipeline component samples are fragments of a pipeline component definition (the source imports neither `component` nor `dsl`, and `my_package` stands for your own package), so they are shown as text rather than runnable Python.
+- Corrected from the official docs: the source imports `my_package` without installing it and gives two index URLs. kfp 2.18.2 passes the first URL to `pip install` as `--index-url` and the others as `--extra-index-url` (`component_factory.py`), so a package name could be resolved from either repository (dependency confusion); the example uses one URL and no internal package.
+- Both pipeline component samples are fragments of a pipeline component definition (the source imports neither `component` nor `dsl`), so they are shown as text rather than runnable Python.
 - Creating perimeters and Cloud KMS/VPC Service Controls generally is covered by the `gcp-security` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

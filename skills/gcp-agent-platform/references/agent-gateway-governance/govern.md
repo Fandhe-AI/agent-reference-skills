@@ -41,7 +41,7 @@ EOF
   - Agent Gateway (Where are policies enforced?): Main entry and exit point for client-to-agent and agent-to-anywhere network traffic; applies security and governance policies.
   - Agent observability (What happened?): Agent Gateway exports network-layer telemetry for all agent interactions to Agent Observability.
 - Policy types:
-  - IAM Unified Access Policies: Access rules that link an agent's identity to approved tools and endpoints in Agent Registry. By default all connections are blocked unless an explicit IAM policy grants access.
+  - IAM Unified Access Policies: Access rules that link an agent's identity to approved tools and endpoints in Agent Registry. By default all connections are blocked unless an explicit IAM policy grants access (Agent-to-Anywhere only; Client-to-Agent gateways are not default-deny, [set-up-agent-gateway.md](./set-up-agent-gateway.md)).
   - Model Armor: Content security filters attached to gateways. Scans user prompts and tool responses in real time (prompt injection, sensitive data leaks, harmful content).
   - Semantic governance policies: Plain-language rules that control how agents use tools, enforced at runtime (for example, preventing unsafe combinations of tools).
   - Token management policies: Monitor and attribute LLM token usage and enforce shared token budgets across agents and applications.

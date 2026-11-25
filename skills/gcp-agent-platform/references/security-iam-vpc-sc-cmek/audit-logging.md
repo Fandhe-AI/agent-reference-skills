@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-l
 
 # Cloud Audit Logs for Agent Platform
 
-Agent Platform writes Admin Activity, Data Access and System Event audit logs to Cloud Audit Logs under the service name `aiplatform.googleapis.com` with the resource type `audited_resource`. This page lists which API operations fall into each audit log category, the log names, how to enable Data Access logs and how to read them.
+Agent Platform writes Admin Activity, Data Access and System Event audit logs to Cloud Audit Logs under the service name `aiplatform.googleapis.com` with the resource type `audited_resource`. This page lists which API operations fall into each audit log category, the log names, which logs are enabled by default and how to read them.
 
 ## Signature / Usage
 

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/ga
 
 # Manage Agent Gateway
 
-Post-deployment maintenance of Agent Gateway resources: view and inspect, understand which settings are immutable, update the registry, connectivity template, IAP settings and Model Armor templates, and what disassociating workloads and deleting a gateway involve.
+Post-deployment maintenance of Agent Gateway resources: view and inspect, understand which settings are immutable, update the connectivity template, IAP settings and Model Armor templates, and what disassociating workloads and deleting a gateway involve.
 
 ## Signature / Usage
 
