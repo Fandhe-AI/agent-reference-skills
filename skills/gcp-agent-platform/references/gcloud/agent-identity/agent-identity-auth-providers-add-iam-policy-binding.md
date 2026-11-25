@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-identity auth-providers add-iam-policy-binding
 
+Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-identity auth-providers add-iam-policy-binding - add IAM
@@ -26,13 +28,14 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of 'roles/agentidentity.user' for
-    the user 'test-user@gmail.com' with authProvider 'my-auth-provider' and
+    the user 'PRINCIPAL_EMAIL' with authProvider 'my-auth-provider' and
     location 'us-central1', run:
 
         $ gcloud agent-identity auth-providers add-iam-policy-binding \
             my-auth-provider --location='us-central1' \
-            --member='user:test-user@gmail.com' \
-            --role='roles/agentidentity.user'
+            --member='user:PRINCIPAL_EMAIL' \
+            --role='roles/agentidentity.user' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AuthProvider resource - The authProvider for which to add the IAM policy
@@ -107,16 +110,6 @@ NOTES
         $ gcloud beta agent-identity auth-providers add-iam-policy-binding
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud agent-identity auth-providers add-iam-policy-binding my-auth-provider \
-    --location='us-central1' \
-    --member='user:PRINCIPAL_EMAIL' \
-    --role='roles/agentidentity.user' \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta agent-identity auth-providers add-iam-policy-binding
 
 ```text
@@ -145,8 +138,8 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `add-iam-policy-binding` examples pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the runnable form passes `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the IAM examples use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the runnable form uses `PRINCIPAL_EMAIL` instead (replace it with the principal you have approval to change).
+- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

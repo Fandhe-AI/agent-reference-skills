@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-identity auth-providers set-iam-policy
 
+Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-identity auth-providers set-iam-policy - set the IAM policy
@@ -31,7 +33,8 @@ EXAMPLES
     'my-auth-provider' and location 'us-central1':
 
         $ gcloud agent-identity auth-providers set-iam-policy \
-            my-auth-provider policy.json --location=us-central1
+            my-auth-provider policy.json --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      AuthProvider resource - The authProvider for which to set the IAM policy.
@@ -92,14 +95,6 @@ NOTES
         $ gcloud beta agent-identity auth-providers set-iam-policy
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud agent-identity auth-providers set-iam-policy my-auth-provider policy.json \
-    --location=us-central1 \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta agent-identity auth-providers set-iam-policy
 
 ```text
@@ -128,7 +123,7 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `set-iam-policy` examples pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the runnable form passes `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `set-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
