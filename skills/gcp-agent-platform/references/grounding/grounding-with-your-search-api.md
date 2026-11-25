@@ -153,7 +153,7 @@ The source sends this body with the access token as in [grounding-with-google-se
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): a request other than `POST` gets `405` with `Allow: POST` as a streamed response, so its body is not read (Notes); the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is decoded as strict UTF-8 and parsed with `json.loads`, so a body that isn't UTF-8 (UTF-16 or UTF-32 included; a UTF-8 BOM is also rejected), isn't valid JSON, contains `NaN`, `Infinity` or a number that overflows to infinity (such as `1e999`), or is nested too deeply (`RecursionError`) also gets the fixed `400`, as does a `query` that isn't valid UTF-8 (a lone surrogate such as `\ud800`, which `json.loads` accepts) (Notes).
+Adapted (not in the official docs): a request other than `POST` gets `405` with `Allow: POST` as a streamed response, so its body is not read (Notes); the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets a streamed `413` (Notes), its log line no longer prints the query, and the first snippet no longer repeats the query; the body is decoded as strict UTF-8 and parsed with `json.loads`, so a body that isn't UTF-8 (UTF-16 or UTF-32 included; a UTF-8 BOM is also rejected), isn't valid JSON, contains `NaN`, `Infinity` or a number that overflows to infinity (such as `1e999`), or is nested too deeply (`RecursionError`) also gets the fixed `400`, as does a `query` that isn't valid UTF-8 (a lone surrogate such as `\ud800`, which `json.loads` accepts) (Notes).
 
 ```python
 import json
@@ -161,6 +161,7 @@ import math
 
 import functions_framework
 from flask import Response, jsonify
+from werkzeug.exceptions import RequestEntityTooLarge
 
 # Set to your search backend's documented maximum query length.
 MAX_QUERY_CHARS = 1000
@@ -189,11 +190,16 @@ def custom_search_wrapper(request):
         # Streamed, so that Functions Framework doesn't read the body afterwards.
         message = 'Only POST requests are accepted'
         return Response(iter([message]), 405, {'Allow': 'POST', 'Content-Length': str(len(message))})
-    if len(request.get_data()) > MAX_BODY_BYTES:
-        return 'Request body too large', 413
+    try:
+        body = request.get_data()
+    except RequestEntityTooLarge:
+        body = None
+    if body is None or len(body) > MAX_BODY_BYTES:
+        message = 'Request body too large'
+        return Response(iter([message]), 413, {'Content-Length': str(len(message))})
 
     try:
-        request_json = (json.loads(request.get_data().decode('utf-8'), parse_constant=reject_constant,
+        request_json = (json.loads(body.decode('utf-8'), parse_constant=reject_constant,
                                    parse_float=finite_float)
                         if request.is_json else None)
     except (ValueError, RecursionError):
@@ -344,7 +350,7 @@ The source gives the gateway hostname as `https://custom-search-gateway-UNIQUE_I
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter, and your request to Gemini carries it in the body as `apiKeyString`, so the check in the Caution covers both. Cloud Run "Request logs record incoming requests" (https://docs.cloud.google.com/run/docs/logging), and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend.
 - Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps; the source's response example for this tool has `groundingChunks[].retrievedContext`.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
-- Not in the official docs: Functions Framework 3.10.2 registers `read_request` as an `after_request` hook (`functions_framework/__init__.py`), which calls `flask.request.get_data()` for every response that isn't streamed. A plain `405` would therefore read the whole body of a non-`POST` request (measured: a chunked request body that never ends was read without limit), and with `max_content_length` set, a `Content-Length` over the limit made that hook raise and the request return `500`. The `405` is therefore a streamed response; `max_content_length` is set first and bounds the `POST` path.
+- Not in the official docs: Functions Framework 3.10.2 registers `read_request` as an `after_request` hook (`functions_framework/__init__.py`), which calls `flask.request.get_data()` for every response that isn't streamed. A plain `405` would therefore read the whole body of a non-`POST` request (measured: a chunked request body that never ends was read without limit), and with `max_content_length` set, a `Content-Length` over the limit made that hook raise and the request return `500`. The `405` is therefore a streamed response; `max_content_length` is set first and bounds the `POST` path, and the `413` (including Werkzeug's `RequestEntityTooLarge`, raised for a `Content-Length` over the limit) is also a streamed response, so the hook doesn't read the body again.
 
 ## Related
 

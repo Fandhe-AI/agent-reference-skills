@@ -35,7 +35,7 @@ registries:
   - AGENT_REGISTRY_PATH
 ```
 
-Not in the official docs: `import` creates the resource only if none of that name exists; otherwise it overwrites the existing one with this file without an update mask, dropping its labels and other fields (an extension's change applies to every policy that uses it). Use a new name and first confirm that `gcloud network-services agent-gateways describe AGENT_GATEWAY_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND; if the resource exists, update it as in [manage-agent-gateways.md](./manage-agent-gateways.md) instead. The same applies to the other `import` commands on this page.
+Not in the official docs: gcloud 593.0.0 has no `create` command for agent gateways, authorization extensions or authorization policies, and `import` creates the resource only if none of that name exists; otherwise it overwrites the existing one with this file without an update mask, dropping its labels and other fields (an extension's change applies to every policy that uses it), and checking with `describe` first can race with another writer. For a create that fails on an existing name, use the REST `create` method, which takes the ID as a query parameter (`agentGatewayId`, `authzExtensionId`, `authzPolicyId`; Discovery `networkservices.v1` / `networksecurity.v1`); Discovery doesn't name the error for an existing ID, and AIP-133 says "the service **must** error with `ALREADY_EXISTS`" (https://google.aip.dev/133). Use `import` as below only for a name that you know is new, and update an existing gateway as in [manage-agent-gateways.md](./manage-agent-gateways.md). The same applies to the other `import` commands on this page.
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
@@ -63,7 +63,7 @@ metadata:
 EOF
 ```
 
-Not in the official docs: use a new name; confirm first that `gcloud beta service-extensions authz-extensions describe AUTHORIZATION_EXTENSION_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND (see the egress gateway above).
+Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
@@ -89,7 +89,7 @@ customProvider:
 EOF
 ```
 
-Not in the official docs: use a new name; confirm first that `gcloud network-security authz-policies describe AUTHORIZATION_POLICY_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND (see the egress gateway above).
+Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
@@ -133,7 +133,7 @@ googleManaged:
   governedAccessPath: CLIENT_TO_AGENT
 ```
 
-Not in the official docs: use a new name and confirm first that `describe` for it fails with NOT_FOUND (see the egress gateway above).
+Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 

@@ -75,14 +75,13 @@ if not uris:
 
 The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does (the answer is presented as grounded only when `groundingSupports` is present), and meet the display requirements for Search suggestions.
 
-Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, one larger than 1 MiB (a local guard checked before `jq` and the token, not an API limit), or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c`), and one over 1 MiB stops it before the token (a local guard, not an API limit). A missing file, or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_NUMBER=PROJECT_NUMBER
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-size=$(wc -c < prompt.txt) || exit 1; [ "$size" -le 1048576 ] || { echo "prompt.txt is larger than 1 MiB" >&2; exit 1; }
 case "${LOCATION}" in
   global) API_HOST="aiplatform.googleapis.com" ;;
   us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
@@ -90,7 +89,8 @@ case "${LOCATION}" in
   us-west1|us-west4|us-central1|us-east1|us-east4|us-east5|us-south1|northamerica-northeast1|southamerica-east1|europe-west2|europe-west1|europe-west4|europe-west6|europe-west3|europe-north1|europe-central2|europe-west8|europe-southwest1|europe-west9|asia-south1|asia-southeast1|asia-east2|asia-east1|asia-northeast1|australia-southeast1|asia-northeast3|me-west1|me-central1|me-central2) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile prompt prompt.txt '($prompt | explode) as $c | if any($c[]; . == 0 or . == 65533) then error("prompt.txt: NUL, U+FFFD or not UTF-8")
+BODY=$(jq -n --rawfile prompt <(head -c 1048577 prompt.txt) 'if ($prompt | utf8bytelength) > 1048576 then error("prompt.txt is larger than 1 MiB") else . end |
+($prompt | explode) as $c | if any($c[]; . == 0 or . == 65533) then error("prompt.txt: NUL, U+FFFD or not UTF-8")
 elif all($c[]; . == 10) then error("empty prompt.txt") else . end |
 {
   contents: [{role: "user", parts: [{text: $prompt}]}],
