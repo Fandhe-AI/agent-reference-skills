@@ -138,6 +138,8 @@ client.memory_banks.memories.generate(
 
 ### Data source: Agent Platform Sessions
 
+Not in the official docs: the session check below is only as strong as the guarantee that a session name is not reused in the Runtime after a delete or TTL expiry; see Create a session in [manage-with-api.md](./manage-with-api.md).
+
 Adapted (not in the official docs): the example stops unless `SESSION_NAME` (the requested session) is directly under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose (ID without `/`, `?` or `#`); that name is then fetched with `client.sessions.get` and its `user_id` compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example, and `SCOPE` is built from that ID (Notes).
 
 ```python
