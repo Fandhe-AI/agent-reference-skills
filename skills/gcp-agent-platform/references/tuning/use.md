@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tu
 
 # Tune Gemini models by using supervised fine-tuning
 
-How to create a supervised fine-tuning job for a Gemini model. Jobs can be created with the Google Gen AI SDK, the REST API, or Colab Enterprise, and for Gemini 2.5 and earlier also with the Google Cloud console. Prepare a dataset first (see [prepare-data.md](./prepare-data.md)). Listing, getting and cancelling tuning jobs, and evaluating and copying tuned models, are in [manage-tuning-jobs.md](./manage-tuning-jobs.md).
+How to create a supervised fine-tuning job for a Gemini model. Jobs can be created with the Google Gen AI SDK, the REST API, or Colab Enterprise, and for Gemini 2.5 and earlier also with the Google Cloud console. Prepare a dataset first (see [prepare-data.md](./prepare-data.md)). Listing, getting and cancelling tuning jobs, and testing and copying tuned models, are in [manage-tuning-jobs.md](./manage-tuning-jobs.md).
 
 ## Signature / Usage
 
@@ -187,7 +187,7 @@ case "$VALIDATION" in
   file) VALIDATION_FILE=validation-dataset-uri.txt ;;
   *) exit 1 ;;
 esac
-BODY=$(jq -n --arg validation "$VALIDATION" --rawfile train training-dataset-uri.txt --rawfile val "$VALIDATION_FILE" 'def uri_check: until(endswith("\n") | not; .[:-1]) | if startswith("gs://") and (.[5:] | (split("/") | .[0] != "" and (.[1:] | join("/")) != "") and (contains("gs://") | not)) and all(explode[]; . != 0 and . != 32 and (. < 9 or . > 13) and . != 65533) then . else error("not a single gs://BUCKET/OBJECT URI") end;
+BODY=$(jq -n --arg validation "$VALIDATION" --rawfile train training-dataset-uri.txt --rawfile val "$VALIDATION_FILE" 'def uri_check: explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if startswith("gs://") and (.[5:] | (split("/") | .[0] != "" and (.[1:] | join("/")) != "") and (contains("gs://") | not)) and all(explode[]; . != 0 and . != 32 and (. < 9 or . > 13) and . != 65533) then . else error("not a single gs://BUCKET/OBJECT URI") end;
 {
    "baseModel": "gemini-3.5-flash",
    "supervisedTuningSpec" : {

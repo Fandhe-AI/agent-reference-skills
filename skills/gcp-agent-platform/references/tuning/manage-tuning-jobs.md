@@ -4,13 +4,13 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tu
 
 # Manage supervised tuning jobs and tuned models
 
-List, get and cancel a supervised fine-tuning job, evaluate the tuned model, copy it to the `global` region and serve it there, and read the tuning and validation metrics. This is the second half of the source page; creating a job is in [use.md](./use.md).
+List, get and cancel a supervised fine-tuning job, send a test prompt to the tuned model, copy it to the `global` region and serve it there, and read the tuning and validation metrics. This is the second half of the source page; creating a job is in [use.md](./use.md).
 
 ## Signature / Usage
 
 ### List, get and cancel a tuning job
 
-Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk). For every SDK example on this page (list, cancel, evaluate), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
+Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk). For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
 
 ```python
 from google import genai
@@ -78,9 +78,9 @@ curl -q --globoff --fail-with-body -X POST \
      "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID:cancel" )
 ```
 
-### Evaluate the tuned model
+### Send a test prompt to the tuned model
 
-`tuning_job_name` is the resource name of an existing tuning job; the official sample does not assign it and only shows its format in a comment (`projects/.../locations/.../tuningJobs/...`), so set it before running.
+This sends one prompt and checks that a complete answer comes back; to evaluate quality, see the evaluation category (evaluation-overview.md). The official sample does not assign `tuning_job_name`; set it before running.
 
 Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set, and before `print(response.text)` it stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty (Notes).
 
@@ -149,7 +149,7 @@ curl -q --globoff --fail-with-body -X POST \
      }' )
 ```
 
-Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and right after each create request write its operation `name` there, to `copy-operation-name.txt` or `endpoint-operation-name.txt`; the deploy reads their `response.model` and `response.modelVersionId` / `response.name` (for a standard Create, "the response should be the resource"). Set `PROJECT_ID` and `PROJECT_NUMBER` at the top to the ID and number of the same project, the one in the copy and endpoint requests. Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: the empty check and `deployModel` are separate requests, and `trafficSplit` overwrites the split.
+Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Right after each create request write its operation `name` to `copy-operation-name.txt` or `endpoint-operation-name.txt` in `RUN_DIR`; the deploy reads their `response.model` and `response.modelVersionId` / `response.name` (for a standard Create, "the response should be the resource"). Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: the empty check and `deployModel` are separate requests, and `trafficSplit` overwrites the split.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). Added `"trafficSplit": {"0": 100}`, so the new endpoint sends its traffic to this model (Notes). It reads both operation names in `RUN_DIR`, each once with `jq --rawfile` (jq 1.6 or later; measured with jq 1.7.1 only), and stops if `RUN_DIR` is unset or empty or a name has any other character (a NUL byte included). It deploys the copy's `response.model` at its `response.modelVersionId` (`@` and decimal digits) and the endpoint operation's `response.name` (not the source `MODEL_ID` / `ENDPOINT_ID`), and stops unless both are `done` without `error`, all names are under `PROJECT_ID` or `PROJECT_NUMBER` in `global` and the endpoint has no `deployedModels`; with `pipefail` a failed GET stops it even if `jq` accepts the body (Notes).
 
@@ -158,7 +158,7 @@ PROJECT_ID=PROJECT_ID
 PROJECT_NUMBER=PROJECT_NUMBER
 ( set +x; set +a; set -o pipefail; unset TOKEN OP EP_OP MODEL_NAME ENDPOINT_NAME BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-NAME_CHECK='until(endswith("\n") | not; .[:-1]) | if explode - ("-./_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" | explode) == [] then . else error("bad operation name") end'
+NAME_CHECK='explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if explode - ("-./_0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz" | explode) == [] then . else error("bad operation name") end'
 OP=$(jq -nr --rawfile n copy-operation-name.txt "\$n | $NAME_CHECK") && EP_OP=$(jq -nr --rawfile n endpoint-operation-name.txt "\$n | $NAME_CHECK") || { echo "operation name file missing or bad" >&2; exit 1; }
 for o in "$OP" "$EP_OP"; do case "$o" in *[!/_.[:alnum:]-]*|*..*) echo "bad operation name" >&2; exit 1 ;; "projects/${PROJECT_ID}/locations/global/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/operations/"?*|"projects/${PROJECT_ID}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/models/"*"/operations/"?*|"projects/${PROJECT_ID}/locations/global/endpoints/"*"/operations/"?*|"projects/${PROJECT_NUMBER}/locations/global/endpoints/"*"/operations/"?*) ;; *) echo "operation of another project or location" >&2; exit 1 ;; esac; done
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || { echo "no token" >&2; exit 1; }
@@ -190,12 +190,29 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes the whole model with every version. Not in the official docs: this page shows no command for it, because any check and the delete are separate requests, so a version added between them would be deleted too. `models.deleteVersion` deletes one version, but "Deleting the only version in the Model is not allowed."; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." (Discovery `aiplatform.v1`).
 
+## Options / Props
+
+| Name | Required | Format | Used by |
+|---|---|---|---|
+| `GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT` | Yes | Environment variables, as in [use.md](./use.md) | SDK examples |
+| `GOOGLE_CLOUD_LOCATION` | Yes | Environment variable: the job's location (`us` or `eu`) | SDK examples |
+| `tuning_job_name` | Yes | `projects/.../locations/.../tuningJobs/...` | SDK cancel and test prompt |
+| `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples |
+| `PROJECT_NUMBER` | Yes | Number of the `PROJECT_ID` project | REST deploy |
+| `LOCATION` | Yes | `us` or `eu` (the source's `TUNING_JOB_REGION`) | REST get and cancel |
+| `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel |
+| `SRC_LOCATION` | Yes | Region of the tuned model (for example `us` or `eu`) | REST copy |
+| `MODEL_ID@VERSION_ID` | Yes | Last segment of `tunedModel.model` (for example `1234567890@1`) | REST copy |
+| `RUN_DIR` | Yes | An empty directory made for this run only and not shared with another run | REST deploy |
+| `copy-operation-name.txt` | Yes | File in `RUN_DIR`: the copy operation's `name` | REST deploy |
+| `endpoint-operation-name.txt` | Yes | File in `RUN_DIR`: the endpoint creation operation's `name` | REST deploy |
+
 ## Notes
 
-- Adapted from the official docs: the evaluation sample reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)). Not in the official docs: the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum), and that `response.text` is not empty (it skips parts with `thought` set and is `None` if no other part has text, `types.py`).
+- Adapted from the official docs: the test prompt sample ("Evaluate the tuned model" in the source) reads `tuning_job.tuned_model.endpoint` without checking the job. google-genai 3.6.1 types `TuningJob.tuned_model` as `Optional[TunedModel]`, so the example stops unless the state is `JOB_STATE_SUCCEEDED` and an endpoint is set (the same state check as in [use.md](./use.md)). Not in the official docs: the example checks `prompt_feedback.block_reason`, then that the first candidate has `content` and `finish_reason` `STOP`, before `print(response.text)` (google-genai 3.6.1 types these fields as optional; `FinishReason` is a string enum), and that `response.text` is not empty (it skips parts with `thought` set and is `None` if no other part has text, `types.py`).
 - Cancel: "If you configured the Gen AI evaluation service to run automatically during tuning, any evaluations that are in progress still run to completion even if you cancel the tuning job."
 - Copy and serve: "To serve a tuned model on a global endpoint, copy an existing tuned model from a source region (such as `us` or `eu`) to the `global` region, create a global endpoint, and deploy the model to the endpoint."
-- Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. `SRC_LOCATION` is the region of the tuned model (for example `us` or `eu`). The copy-model page shows `"sourceModel": "projects/PROJECT_ID/locations/SOURCE_LOCATION/models/MODEL_ID[@VERSION_ID]"` and copies the default version without it (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/copy-model, retrieved 2026-11-21), so the example copies the versioned `TunedModel.model`.
+- Corrected from the official docs: `sourceModel` was `projects/SRC_PROJECT_ID/locations/SRC_LOCATION/models/MODEL_ID`; Discovery `aiplatform.v1` `CopyModelRequest.sourceModel` says "That Model must be in the same Project.", so the example uses `PROJECT_ID`. The copy-model page shows `"sourceModel": "projects/PROJECT_ID/locations/SOURCE_LOCATION/models/MODEL_ID[@VERSION_ID]"` and copies the default version without it (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/copy-model, retrieved 2026-11-21), so the example copies the versioned `TunedModel.model`.
 - Adapted from the official docs: the source's `deployModel` request has no `trafficSplit`. Discovery `aiplatform.v1` `DeployModelRequest.trafficSplit`: "If this field is non-empty, then the Endpoint's traffic_split will be overwritten with it. To refer to the ID of the just being deployed Model, a "0" should be used" ... "If this field is empty, then the Endpoint's traffic_split is not updated."; `Endpoint.trafficSplit`: "If a DeployedModel's ID is not listed in this map, then it receives no traffic."
 - Adapted from the official docs: the source deploys the source `MODEL_ID`, but `CopyModelRequest.modelId` is "Optional" (Discovery `aiplatform.v1`), so the example deploys `CopyModelResponse.model`, read with `operations.get` (`GET v1/{+name}`); the endpoint is the one its create operation returned, empty per `endpoints.get`. The deployed `model` is `response.model` + `@` + `response.modelVersionId` ("The version ID of the model that is copied."): `DeployedModel.model` "may contain version id" and "if no version is specified, the default version will be deployed", and `Model.versionId` "is an auto-incrementing decimal number in string representation" (Discovery `aiplatform.v1`). Not in the official docs: `set -o pipefail` makes `get ... | jq` fail when `curl` fails (stub-tested on bash 3.2, bash 5 and zsh). Returned names may use the project number (`projects/PROJECT_NUMBER/...` in an `endpoints.list` response, https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api).
 - Global endpoint serving: use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:generateContent` instead of the `.rep.googleapis.com` multi-region host. The source's note on CMEK, Data Residency Zones and where adapters are stored is quoted before the copy command (moved there from these Notes).
