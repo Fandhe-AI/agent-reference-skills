@@ -35,16 +35,7 @@ registries:
   - AGENT_REGISTRY_PATH
 ```
 
-Not in the official docs: gcloud 593.0.0 has no `create` command for agent gateways, authorization extensions or authorization policies, and `import` creates the resource only if none of that name exists; otherwise it overwrites the existing one with this file without an update mask, dropping its labels and other fields (an extension's change applies to every policy that uses it), and checking with `describe` first can race with another writer. For a create that fails on an existing name, use the REST `create` method, which takes the ID as a query parameter (`agentGatewayId`, `authzExtensionId`, `authzPolicyId`; Discovery `networkservices.v1` / `networksecurity.v1`); Discovery doesn't name the error for an existing ID, and AIP-133 says "the service **must** error with `ALREADY_EXISTS`" (https://google.aip.dev/133). Use `import` as below only for a name that you know is new, and update an existing gateway as in [manage-agent-gateways.md](./manage-agent-gateways.md). The same applies to the other `import` commands on this page.
-
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
-
-```bash
-gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
- --source="my-agent-gateway-egress.yaml" \
- --location=LOCATION \
- --project=PROJECT_ID
-```
+The source creates the gateway, the authorization extension and the authorization policy on this page with `gcloud ... import` from these YAML files; those commands are not reproduced here, because `import` overwrites an existing resource of the same name and gcloud 593.0.0 has no create-only command for them (Notes). To create one without overwriting, use the REST `create` method: `agentGateways.create` (`agentGatewayId`), `authzExtensions.create` (`authzExtensionId`) or `authzPolicies.create` (`authzPolicyId`) (Discovery `networkservices.v1` / `networksecurity.v1`); AIP-133 says that for an existing ID "the service **must** error with `ALREADY_EXISTS`" (https://google.aip.dev/133).
 
 ### Attach an IAP authorization policy (egress)
 
@@ -63,16 +54,7 @@ metadata:
 EOF
 ```
 
-Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
-
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
-
-```bash
-gcloud beta service-extensions authz-extensions import AUTHORIZATION_EXTENSION_NAME \
-  --source=iap-request-authz-extension.yaml \
-  --location=LOCATION \
-  --project=PROJECT_ID
-```
+The source creates the extension from this file with `gcloud beta service-extensions authz-extensions import` (not reproduced; see the egress gateway above).
 
 ```bash
 cat >iap-request-authz-policy.yaml <<EOF
@@ -89,16 +71,7 @@ customProvider:
 EOF
 ```
 
-Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
-
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
-
-```bash
-gcloud network-security authz-policies import AUTHORIZATION_POLICY_NAME \
-  --source=iap-request-authz-policy.yaml \
-  --location=LOCATION \
-  --project=PROJECT_ID
-```
+The source creates the policy from this file with `gcloud network-security authz-policies import` (not reproduced; see the egress gateway above).
 
 ### Egress gateway with Terraform
 
@@ -133,16 +106,7 @@ googleManaged:
   governedAccessPath: CLIENT_TO_AGENT
 ```
 
-Not in the official docs: this `import` overwrites an existing resource of that name (see the egress gateway above).
-
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
-
-```bash
-gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
- --source="my-agent-gateway-ingress.yaml" \
- --location=LOCATION \
- --project=PROJECT_ID
-```
+The source creates the gateway from this file with `gcloud network-services agent-gateways import` (not reproduced; see the egress gateway above).
 
 Creating the gateway attaches no content inspection: a Client-to-Agent gateway with no `CONTENT_AUTHZ` authorization policy lets inbound requests pass through uninspected (Notes). If the deployment relies on Model Armor for inbound requests, attach that policy before you send inbound traffic, and confirm that it runs in enforcement mode, not audit (dry-run) mode (see "Enforcement and audit mode" in [govern.md](./govern.md)). On Client-to-Agent traffic Model Armor screens only `reasoningEngines.streamQuery` requests and responses of ADK agents ([agent-gateway-overview.md](./agent-gateway-overview.md)), so confirm the scope and the denial on the call path you actually use (not in the official docs). Semantic governance checks the tool calls in the agent's model traffic ([semantic-governance-overview.md](./semantic-governance-overview.md)), not inbound requests as such: a policy on this inbound path alone doesn't show that tool calls are controlled, so rely on it only after you have seen that model traffic denied (not in the official docs). The attachment steps are not on this page; the source points to https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor, https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/delegate-authorization#configure-authz-ma and https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/policies/configure-semantic-governance.
 
@@ -179,7 +143,7 @@ Creating the gateway attaches no content inspection: a Client-to-Agent gateway w
   - Agent Registry: `agentregistry.agents.list`, `agentregistry.endpoints.list`, `agentregistry.mcpServers.list`
   - Network attachments and regions: `compute.networkAttachments.create`, `compute.networkAttachments.delete`, `compute.networkAttachments.get`, `compute.networkAttachments.list`, `compute.networkAttachments.update`, `compute.regionOperations.get`, `compute.regions.list`
   - Model Armor: `modelarmor.templates.list`
-  - Authorization policies: `networksecurity.authzPolicies.create`, `networksecurity.authzPolicies.delete`, `networksecurity.authzPolicies.get`, `networksecurity.authzPolicies.list`, `networksecurity.operations.get`. Not in the official docs: `gcloud network-security authz-policies import` first gets the policy, then creates it (`create`) or, if it exists, sends `authzPolicies.patch` (gcloud 593.0.0 `import.yaml` and the YAML command translator); for that update the networksecurity roles-permissions page lists `networksecurity.authzPolicies.update`, which this list omits (https://docs.cloud.google.com/iam/docs/roles-permissions/networksecurity, retrieved 2026-11-26)
+  - Authorization policies: `networksecurity.authzPolicies.create`, `networksecurity.authzPolicies.delete`, `networksecurity.authzPolicies.get`, `networksecurity.authzPolicies.list`, `networksecurity.operations.get`
   - Connectivity templates: `networkservices.agentConnectivityTemplates.create`, `networkservices.agentConnectivityTemplates.delete`, `networkservices.agentConnectivityTemplates.get`, `networkservices.agentConnectivityTemplates.list`, `networkservices.agentConnectivityTemplates.update`
   - Agent gateways: `networkservices.agentGateways.create`, `networkservices.agentGateways.delete`, `networkservices.agentGateways.get`, `networkservices.agentGateways.list`, `networkservices.agentGateways.update`, `networkservices.agentGateways.use`
   - Authorization extensions: `networkservices.authzExtensions.create`, `networkservices.authzExtensions.delete`, `networkservices.authzExtensions.get`, `networkservices.authzExtensions.list`, `networkservices.authzExtensions.update`, `networkservices.authzExtensions.use`, `networkservices.operations.get`
@@ -203,8 +167,8 @@ Creating the gateway attaches no content inspection: a Client-to-Agent gateway w
 - The Model Armor path requires granting the Agent Gateway service account permissions on the templates (especially when templates are in another project); see "Delegate authorization for Agent Gateway".
 - The source Terraform example also includes the IAP `google_network_services_authz_extension` and `google_network_security_authz_policy` resources, and a separate ingress gateway Terraform example; these and the Console steps are omitted here. The source also shows a dry-run variant of the IAP extension YAML (the same fields plus `iamEnforcementMode: "DRY_RUN"`); the enforcing variant is the one shown here.
 - `failOpen` does not turn dry-run decisions into blocks.
-- Creating, importing and attaching policies changes live traffic enforcement; try them in a disposable project first. The `import` commands also update an existing resource of that name (gcloud 593.0.0: "The ID of the new or updated AuthzExtension resource.").
-- Corrected from the official docs: the four `import` commands ended with `--location=LOCATION` and no `--project`, so they ran against the gcloud default project while the YAML names `projects/PROJECT_ID/...`; `--project` is a gcloud-wide flag of each command (gcloud 593.0.0 help, GCLOUD WIDE FLAGS).
+- Creating resources and attaching policies changes live traffic enforcement; try them in a disposable project first.
+- Not reproduced: the source's four `gcloud ... import` commands (gateways, authorization extension, authorization policy), because `import` also updates an existing resource of that name (gcloud 593.0.0: "The ID of the new or updated AuthzExtension resource.") without an update mask; see the source page for them.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

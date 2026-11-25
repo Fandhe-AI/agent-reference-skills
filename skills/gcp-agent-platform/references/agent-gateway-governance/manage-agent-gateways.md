@@ -46,7 +46,7 @@ gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
 
 ### Modify IAP settings or Model Armor templates
 
-The source's steps: list the extensions, save the `describe` output as `authz-extension.yaml` without output-only fields such as `createTime` and `updateTime`, edit it, and `import` it. Caution (not in the official docs): `AuthzExtension` has no `etag`, and gcloud 593.0.0 sends the imported file to `authzExtensions.patch` without an update mask, so all fields are overwritten (Discovery `networkservices.v1`) and a change someone else made after your `describe` (to `failOpen`, `metadata` or another field) is lost. Let one operator at a time change a given extension; with the REST API, `authzExtensions.patch` with `updateMask` set to the fields you change overwrites only those. The import takes effect on live traffic, for every policy that references the extension; try it in a disposable project first.
+The source lists the extensions, saves the `describe` output, edits it and imports it with `gcloud service-extensions authz-extensions import`; that import step is not reproduced (Notes). Not in the official docs: update an extension with `authzExtensions.patch` and an `updateMask` naming only the fields you change (Discovery `networkservices.v1`); `AuthzExtension` has no `etag`, so let one operator at a time change a given extension. A change applies to live traffic, for every policy that references the extension; try it in a disposable project first.
 
 ```bash
 gcloud service-extensions authz-extensions list \
@@ -63,14 +63,7 @@ gcloud service-extensions authz-extensions describe AUTHZ_EXTENSION_NAME \
 
 IAP extension: enforcement is the default when `iamEnforcementMode` is absent. Add `iamEnforcementMode: "DRY_RUN"` under `metadata` only in a staging environment or during a migration; in dry-run mode IAP does not enforce IAM policies and requests it would deny are not blocked (`failOpen: false` does not change that, it only controls what happens when the call to the extension fails or times out).
 
-Model Armor extension: change only `request_template_id` and `response_template_id` in `metadata.model_armor_settings` (a JSON string; `projects/MODEL_ARMOR_PROJECT_ID/locations/LOCATION/templates/TEMPLATE_ID`). Whether a match is blocked is set on each template, not here: its enforcement type must be `INSPECT_AND_BLOCK`, not `INSPECT_ONLY` ([govern.md](./govern.md)); `failOpen` only covers a failed or timed-out call. After the import, confirm that a request that must be blocked is refused (not in the official docs).
-
-```bash
-gcloud service-extensions authz-extensions import AUTHZ_EXTENSION_NAME \
- --source="authz-extension.yaml" \
- --location=LOCATION \
- --project=PROJECT_ID
-```
+Model Armor extension: change only `request_template_id` and `response_template_id` in `metadata.model_armor_settings` (a JSON string; `projects/MODEL_ARMOR_PROJECT_ID/locations/LOCATION/templates/TEMPLATE_ID`). Whether a match is blocked is set on each template, not here: its enforcement type must be `INSPECT_AND_BLOCK`, not `INSPECT_ONLY` ([govern.md](./govern.md)); `failOpen` only covers a failed or timed-out call. After the change, confirm that a request that must be blocked is refused (not in the official docs).
 
 ### Disassociate an Agent Runtime agent
 
@@ -131,12 +124,12 @@ gcloud network-security authz-policies list \
 - The registry must be a single regional registry matching the gateway's region (and the app location for Gemini Enterprise).
 - To attach new IAP, Model Armor or custom authorization policies to an existing gateway, use gcloud as described in "Delegate authorization for Agent Gateway"; console sections appear only if the features were enabled at creation.
 - A connectivity template cannot be deleted while a gateway references it. A `TelemetryPolicy` can be attached to multiple gateways (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/monitor-agent-gateway, retrieved 2026-11-21); the source gives no steps for removing one.
-- Not reproduced: the source's IAP extension YAML contains `iamEnforcementMode: "DRY_RUN" # Omit this line to enforce policies`; importing it as an update switches an enforcing extension to audit-only. The source's text: "Include `iamEnforcementMode: "DRY_RUN"` for audit-only mode, or remove `iamEnforcementMode` to enforce policies". The set-up guide describes dry-run as a mode where "the gateway permits all traffic through and only generates audit logs" and calls **Enforce policies** "recommended for production environments" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway, retrieved 2026-11-21).
+- Not reproduced: the source's IAP extension YAML contains `iamEnforcementMode: "DRY_RUN" # Omit this line to enforce policies`; applied as an update, it switches an enforcing extension to audit-only. The source's text: "Include `iamEnforcementMode: "DRY_RUN"` for audit-only mode, or remove `iamEnforcementMode` to enforce policies". The set-up guide describes dry-run as a mode where "the gateway permits all traffic through and only generates audit logs" and calls **Enforce policies** "recommended for production environments" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway, retrieved 2026-11-21).
 - `failOpen` does not turn dry-run decisions into blocks.
 - The immutable-settings table is the source table; its separator row, which the source places after the last row, is moved under the header so the table renders.
 - The source also shows Console steps for each task, IAP and Model Armor extension YAML (the Model Armor one without an enforcement type), and the binding request and the deletions as commands.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- CLI tracks (gcloud 593.0.0 help): `service-extensions authz-extensions import` is GA as well as beta, so the GA command from the source is kept; set-up-agent-gateway.md imports the extension with `gcloud beta` as its source does.
+- Not reproduced: the source's `gcloud service-extensions authz-extensions import` update step, because it sends the whole file to `authzExtensions.patch` without an update mask (gcloud 593.0.0), so a concurrent change to the extension is lost.
 - `AgentGateway.etag` (Discovery `networkservices.v1`): "If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error." `AuthzExtension` has no such field.
 - Not reproduced: the source's update YAML lists only `name`, `protocols`, `googleManaged`, `registries` and `agentConnectivityTemplate`, so importing it as shown would overwrite `description`, `labels` and the other fields; it also writes `- //agentregistry.googleapis.com/projects/PROJECT_NUMBER/locations/LOCATION` under `registries`, while the source explains `PROJECT_NUMBER` only for `agentConnectivityTemplate` ("requires the project number rather than the project ID"), the set-up examples use `PROJECT_ID` there, and the Discovery document (`networkservices.v1`, `AgentGateway.registries`) gives the format `//agentregistry.googleapis.com/projects/{project}/locations/{location}/`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
