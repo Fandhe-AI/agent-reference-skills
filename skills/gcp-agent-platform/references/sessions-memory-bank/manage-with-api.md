@@ -78,7 +78,7 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### Create a session
 
-Adapted (not in the official docs): `session_id=SESSION_ID` is passed inside `config`, because `client.sessions.create` in google-cloud-agentplatform 2.10.0 takes only `name`, `user_id` and `config`, and `session_id` is a field of its config (`CreateRuntimeSessionConfig`). The created session's name is kept in `created_session_name` for Get a session; with the default `wait_for_completion` the SDK raises `RuntimeError` if the create fails, and the example also stops if the operation has no `response` (Notes). `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example.
+Adapted (not in the official docs): `session_id=SESSION_ID` is passed inside `config`, because `client.sessions.create` in google-cloud-agentplatform 2.10.0 takes only `name`, `user_id` and `config`, and `session_id` is a field of its config (`CreateRuntimeSessionConfig`). The created session's name is kept in `created_session_name` for Get a session; the example stops if the operation has no `response` (Notes). `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example.
 
 ```python
 USER_ID = AUTHENTICATED_USER_ID
@@ -148,12 +148,15 @@ client.sessions.create(
 
 ### Get a session
 
-`client.sessions.get` takes only the session `name`, not a `user_id` (not in the official docs; see the Adapted note), so the example checks the returned session's `user_id` itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check.
+Not in the official docs: `client.sessions.get` takes no `user_id` (Adapted note below), so the example checks the returned session itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check.
 
-Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. The session's `user_id` is then compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input); an empty ID or a mismatch raises `PermissionError`. `owned_session` does this, and each example below calls it first. `SESSION_NAME` is `created_session_name` from Create a session when set, otherwise the placeholder (Notes).
+Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. `owned_session` requires `name` to be directly under `ALLOWED_RUNTIME_NAME`, then the session's `user_id` to equal `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input), else raises `PermissionError`; each example below calls it first. `SESSION_NAME` is `created_session_name` from Create a session when set, otherwise the placeholder (Notes).
 
 ```python
 def owned_session(name):
+    parent, sep, sid = name.rpartition("/sessions/")
+    if not sep or not parent or parent != ALLOWED_RUNTIME_NAME or not sid or any(c in sid for c in "/?#"):
+        raise PermissionError("session not in the allowed Runtime")
     s = client.sessions.get(
         name=name,  # Required
     )
@@ -167,7 +170,7 @@ session = owned_session(SESSION_NAME)
 #   'projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID'
 ```
 
-Not in the official docs: the REST examples for getting a session, listing its events and deleting it do not check ownership; they are for an administrator running them directly. A shared backend must first get the session and compare its `userId` with the authenticated caller, as the Python example does, before listing events or deleting.
+Not in the official docs: the REST examples do not check ownership and are for an administrator; a shared backend must first make the Python example's Runtime and `userId` checks before listing events or deleting.
 
 REST:
 
@@ -182,7 +185,7 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### List events in a session
 
-Adapted (not in the official docs): the block fetches and checks `session` itself with `owned_session` (Get a session) and uses its `name` (Notes).
+Adapted (not in the official docs): the block calls `owned_session` (Get a session) and uses `session.name` (Notes).
 
 ```python
 session = owned_session(SESSION_NAME)
@@ -203,7 +206,7 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### Append an event to a session
 
-Adapted (not in the official docs): the block fetches and checks `session` itself with `owned_session` (Get a session) and uses its `name` (Notes).
+Adapted (not in the official docs): the block calls `owned_session` (Get a session) and uses `session.name` (Notes).
 
 ```python
 import datetime
@@ -227,7 +230,7 @@ The `config` field `raw_event` can carry arbitrary data in session events, for i
 
 ### Delete a session
 
-Adapted (not in the official docs): the returned operation is saved and its `name` printed, and the block fetches and checks `session` itself with `owned_session` (Get a session) and uses its `name` (Notes).
+Adapted (not in the official docs): the returned operation is saved and its `name` printed, and the block calls `owned_session` (Get a session) and uses `session.name` (Notes).
 
 ```python
 session = owned_session(SESSION_NAME)
@@ -246,7 +249,7 @@ curl -q --globoff --fail-with-body -X DELETE \
      "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
 ```
 
-Not in the official docs: the response is a long-running `Operation` (Discovery `aiplatform.v1beta1`, Notes). Take its `name` (`.../operations/OPERATION_ID`) and poll `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`. A 2xx status alone does not mean the session is deleted. The source states: "You should receive a successful status code (2xx) and an empty response." (Source inconsistency, Notes)
+Not in the official docs: the response is a long-running `Operation` (Discovery `aiplatform.v1beta1`, Notes). Take its `name` (`.../operations/OPERATION_ID`) and poll `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`. The source states: "You should receive a successful status code (2xx) and an empty response." (Source inconsistency, Notes)
 
 ### Clean up
 
@@ -281,7 +284,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
-- Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, as in [generate-memories.md](./generate-memories.md). The list, append and delete examples each call `owned_session` and act on the returned `session.name`, so no operation uses a session checked elsewhere. In a server, keep `SESSION_NAME` and `created_session_name` request-local, never in module or global state (while `created_session_name` is set, Get a session uses it instead of the placeholder). The REST examples do not check it.
+- Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, and fetches only names directly under `ALLOWED_RUNTIME_NAME` (the Runtime name your server chose; ID without `/`, `?` or `#`), as in [generate-memories.md](./generate-memories.md). The list, append and delete examples each call it first. In a server, keep `SESSION_NAME` and `created_session_name` request-local, never in module or global state. The REST examples do not check it.
 - Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
 - Adapted from the official docs: `client.sessions.create` returns an operation (`RuntimeSessionOperation` in google-cloud-agentplatform 2.10.0); with the default `wait_for_completion` it waits, raises `RuntimeError` on `error` and sets `response` to the created session. The create example keeps `session.response.name` (as the Memory Bank quickstart reads it) in `created_session_name`, and the get example uses it as `name` when set. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.
@@ -290,7 +293,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, and only while it equals `remote_agent.api_resource.name`, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
 - Adapted from the official docs: the source discards the result of `client.sessions.delete`, which returns `DeleteRuntimeSessionOperation` (`name`, `metadata`, `done`, `error`) without waiting (google-cloud-agentplatform 2.10.0, `sessions.py`). Source inconsistency: the source says the REST delete returns an empty response, but in Discovery `aiplatform.v1beta1` (revision 20261124, the version the example calls) `sessions.delete` (`DELETE v1beta1/{+name}`) returns `GoogleLongrunningOperation`, as it does in `aiplatform.v1`; `operations.get` is `GET v1beta1/{+name}` for the `reasoningEngines/.../sessions/.../operations` and `reasoningEngines/.../operations` names.
-- The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists. In that run Get a session fetches `created_session_name`, and its check passes because Create a session sets `USER_ID` from `AUTHENTICATED_USER_ID`.
+- The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists. In that run Get a session fetches `created_session_name`, and its checks pass when `ALLOWED_RUNTIME_NAME` is `created_runtime_name`, because Create a session sets `USER_ID` from `AUTHENTICATED_USER_ID`.
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
