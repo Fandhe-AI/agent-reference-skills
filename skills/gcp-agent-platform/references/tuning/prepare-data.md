@@ -10,7 +10,7 @@ How to define a supervised fine-tuning dataset for a Gemini model: JSON Lines (J
 
 ### Dataset example for Gemini
 
-Each line of the JSONL file holds one example shaped like this schema (type names shown instead of values, so it is a schema sketch and not valid JSON):
+Each line of the JSONL file holds one example shaped like this schema (type names shown instead of values, so it is a schema sketch and not valid JSON). Its `parts` show only `text` and `fileData`, as in the source; `functionCall` and `functionResponse` parts are in the Parts table below:
 
 ```text
 {
@@ -83,6 +83,7 @@ Adapted (not in the official docs): the source prints it over several lines; it 
 - Upload datasets to a Cloud Storage bucket. The bucket region doesn't matter, but use a bucket in the same Google Cloud project where you tune.
 - Follow prompt design best practices in the training dataset: describe the task and the expected output in detail.
 - The source page has no sample JSONL line with real values; the schema above is the only code it shows.
+- Not in the official docs: the source says no more about `tools` than its row and gives no tuning example with it. `functionCall` and `functionResponse` parts name a function by its `FunctionDeclaration.name` (Parts table), the linked Function calling reference puts the declarations in `"tools": [{"function_declarations": [...]}]`, and Discovery `aiplatform.v1` (revision 20261114) describes `Tool.functionDeclarations` as "Optional. Function tool type. One or more function declarations to be passed to the model along with the current user query." So, inferred from these and not stated by the source, `tools` holds the declarations of the functions that the example's `functionCall` / `functionResponse` parts use.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the text-tuning page's dataset example is pretty-printed; the example here is the same JSON value on one line (each JSONL line holds one example).
