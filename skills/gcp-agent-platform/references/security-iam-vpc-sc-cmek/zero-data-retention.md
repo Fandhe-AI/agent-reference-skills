@@ -83,14 +83,15 @@ The response, as shown in the source (it is an operation: check that it is `done
 
 ### Turn durable caching off or on
 
-The same `PATCH` request with another body. Both bodies send `"disableCache": false`, so if implicit caching was turned off, either one turns in-memory caching back on; get the setting first (Notes).
+The same `PATCH` request with another body, sent to `.../cacheConfig?updateMask=retention_config` so that only the retention setting changes and `disableCache` keeps its stored value (Notes).
 
 Turn off durable caching (keep in-memory caching):
+
+Adapted (not in the official docs): `"disableCache": false` is removed from the body, and the request uses `updateMask=retention_config` (Notes).
 
 ```json
 {
   "name": "projects/PROJECT_ID/cacheConfig",
-  "disableCache": false,
   "retentionConfig": {
     "retentionType": "EPHEMERAL"
   }
@@ -99,10 +100,11 @@ Turn off durable caching (keep in-memory caching):
 
 Turn on durable caching:
 
+Adapted (not in the official docs): `"disableCache": false` is removed from the body, and the request uses `updateMask=retention_config` (Notes).
+
 ```json
 {
   "name": "projects/PROJECT_ID/cacheConfig",
-  "disableCache": false,
   "retentionConfig": {
     "retentionType": "DURABLE"
   }
@@ -137,7 +139,7 @@ Turn on durable caching:
   - Durable caching: Default: Enabled by default for supported Gemini models; Storage and lifetime: Stored at rest and encrypted with Google default encryption; scoped to your project; deleted no later than 24 hours after it's written, often sooner; stays within the selected location and its Data Residency requirements with a regional or multi-regional endpoint; with the global endpoint, requests and cached data can be served from any region
 - Cached data (both tiers) is used only to serve your requests faster and is never used to train or fine-tune models. CMEK isn't supported for durable caching (so the CMEK "Yes" of a Context caching row in [security-controls.md](./security-controls.md) doesn't cover it).
 - To disable durable caching across your organization rather than per project, contact your account team. Disabling or re-enabling caching applies to all Google Cloud regions.
-- Re-enabling implicit caching: the source shows a `PATCH` to `.../cacheConfig` with `"disableCache": false`; that block is not repeated here (both bodies under "Turn durable caching off or on" also send `"disableCache": false`). Try cache setting changes in a disposable project first, because they change project-wide behaviour.
+- Re-enabling implicit caching: the source shows a `PATCH` to `.../cacheConfig` with `"disableCache": false`; that block is not repeated here. Adapted from the official docs: the source's bodies for turning durable caching off or on also send `"disableCache": false` without an update mask, which turns implicit caching back on if it was off; here they omit it and use `updateMask=retention_config` ("Fields not covered by the mask keep their stored value", Discovery `aiplatform.v1`, `projects.updateCacheConfig`). Try cache setting changes in a disposable project first, because they change project-wide behaviour.
 - OpenAI flagship models (OpenAI GPT Astra, Sol, Terra and Luna families, designated Advanced AI under the Advanced AI Safety Addendum): ZDR is available on an approved project basis but is off by default and configured at the Google Cloud project level. Existing ZDR approvals for the direct OpenAI API don't apply to Agent Platform, and `store: false` in Responses API requests doesn't enable ZDR on Agent Platform. The source (this page, specific to OpenAI flagship models): "By default, Google Cloud logs prompts, file inputs, and responses for up to 30 days in Google-owned storage in the `us` multi-region for safety and abuse monitoring." Source inconsistency: the abuse monitoring page's general rule for "Non-Google Advanced AI models" says this data "is stored in the same region or multi-region selected by the customer for their project" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/abuse-monitoring, retrieved 2026-11-26), while this page gives the `us` multi-region for OpenAI flagship models; so don't assume either location: confirm the one that applies under your contract (the abuse monitoring page in the safety-responsible-ai category). When ZDR is approved, requests are processed in real time without writing prompts, file inputs or responses to persistent disk, volatile RAM-only prompt caching is evicted within 24 hours, and operational and billing metadata (such as token counts and latency telemetry) are still recorded.
 - Request and verify OpenAI ZDR: contact your Google Cloud account team with the project IDs and numbers; after OpenAI approves, the configuration is distributed to all serving infrastructure within 24 hours. In Model Garden, the model page for an enabled OpenAI model in the approved project shows a **Zero Data Retention active** banner; then 30-day safety logging is disabled and acceptance of the Advanced AI Safety Addendum is no longer required.
 - Source inconsistency: the source introduces the agent products with "To achieve zero data retention for agent products, customers must adhere to the following conditions and retention schedules for each product", but for CodeMender and Deep Research it gives only deletion of data that is already stored.
