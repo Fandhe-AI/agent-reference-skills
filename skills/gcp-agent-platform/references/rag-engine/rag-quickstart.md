@@ -12,10 +12,10 @@ Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly
 
 Run the command once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition, applies to the whole project and is not limited by conditions on existing bindings, so run it as written only in a test project of your own where no one else may grant the same role to your member meanwhile (a concurrent grant joins this binding, and the cleanup would remove it); otherwise use the shared-project form. In any project, first list the role's current bindings and their conditions (`gcloud projects get-iam-policy PROJECT_ID --flatten=bindings --filter=bindings.role:roles/aiplatform.user --format=yaml`) and note whether your member already has an unconditional one; the cleanup below depends on it. In a shared project, replace `--condition=None` with an expiring condition whose title is unique to this run (for example ending in a timestamp): `--condition='expression=request.time < timestamp("EXPIRY_TIME"),title=TITLE'` (Notes).
 
-Adapted (not in the official docs): added `--condition=None` (Notes).
+Adapted (not in the official docs): added `--condition=None`, and `ROLE` is written as `roles/aiplatform.user` (Notes).
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE --condition=None
+gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None
 ```
 
 ### Create a corpus, import files, retrieve and generate
@@ -158,7 +158,7 @@ print(response.text)
 - Placeholders in the gcloud command:
   - `PROJECT_ID`: Your project ID.
   - `USER_IDENTIFIER`: The identifier for your user account, for example `myemail@example.com`.
-  - `ROLE`: The IAM role granted to your user account (`roles/aiplatform.user`).
+- Adapted from the official docs: `--role=ROLE` is written as `roles/aiplatform.user` (the source's `ROLE` value), the role the check and cleanup use.
 - Sample configuration values:
   - Client location: `us-east5` for `agentplatform.Client`; `global` for the Gen AI SDK client (`genai.Client(vertexai=True, ...)`).
   - Embedding model: `publishers/google/models/text-embedding-005`.
