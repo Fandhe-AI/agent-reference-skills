@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/ga
 
 # Set up an Agent Gateway
 
-Create an Agent Gateway resource to manage ingress (Client-to-Agent) or egress (Agent-to-Anywhere) traffic for agents on Agent Runtime and Gemini Enterprise: enable APIs, plan deployment, create the gateway with gcloud or Terraform, then attach an authorization policy.
+Create an Agent Gateway resource to manage ingress (Client-to-Agent) or egress (Agent-to-Anywhere) traffic for agents on Agent Runtime and Gemini Enterprise: enable APIs, plan deployment, create the gateway with gcloud or Terraform, then attach an authorization policy. Creating the gateway doesn't route any agent through it: its policies apply only after the agent or app is associated with it (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy for Agent Runtime, https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/agent-gateway-ge-deploy for Gemini Enterprise; undoing it is in "Disassociate an Agent Runtime agent" in [manage-agent-gateways.md](./manage-agent-gateways.md)). Not in the official docs: before you rely on it, see a request that the policies should deny actually blocked.
 
 ## Signature / Usage
 
