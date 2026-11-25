@@ -162,17 +162,18 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ### Delete a tuned model
 
-Not in the official docs: run this after the `endpoints.undeployModel` operation is `done`. `MODEL_ID@VERSION_ID` is the last segment of the tuning job's `tunedModel.model` (for the copy, its `response.model` and `response.modelVersionId`). If that version still shows `deployedModels`, the fence stops; rerun it later. `deleteVersion` refuses the only version of a model; then delete the whole model below (Notes).
+Not in the official docs: run this after the `endpoints.undeployModel` operation is `done`. `MODEL_ID@VERSION_ID` is the last segment of the tuning job's `tunedModel.model` (for the copy, its `response.model` and `response.modelVersionId`). If the fence stops with `model version still deployed`, rerun it later; `models.get failed` or `not the expected version` means the credentials, the request or the IDs need fixing. `deleteVersion` refuses the only version of a model; then delete the whole model below (Notes).
 
 Adapted (not in the official docs): the source calls `models.delete` on `MODEL_ID`; this example calls `models.deleteVersion` on `MODEL_ID@VERSION_ID`. Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The `DELETE` is sent only if `models.get` of `MODEL_ID@VERSION_ID` returns `versionId` `VERSION_ID` and no `deployedModels` (Notes).
 
 ```bash
-( set +x; set +a; set -o pipefail; unset TOKEN
+( set +x; set +a; set -o pipefail; unset TOKEN MODEL
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
-curl -q --globoff --fail-with-body -X GET \
+MODEL=$(curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID@VERSION_ID" |
-  jq -e '.versionId == "VERSION_ID" and ((.deployedModels // []) | length == 0)' >/dev/null || { echo "model version still deployed" >&2; exit 1; }
+     "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID@VERSION_ID") || { echo "models.get failed" >&2; exit 1; }
+printf '%s' "$MODEL" | jq -e '.versionId == "VERSION_ID"' >/dev/null || { echo "not the expected version" >&2; exit 1; }
+printf '%s' "$MODEL" | jq -e '(.deployedModels // []) | length == 0' >/dev/null || { echo "model version still deployed" >&2; exit 1; }
 curl -q --globoff --fail-with-body -X DELETE \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID@VERSION_ID:deleteVersion" )
@@ -180,12 +181,17 @@ curl -q --globoff --fail-with-body -X DELETE \
 
 ### Delete the whole tuned model (all versions)
 
-This is the source's `models.delete` request. It deletes every version of `MODEL_ID`, not only the tuned one; use it when `deleteVersion` refuses the only version. Not in the official docs: run it after every version is undeployed; the service refuses it while any endpoint has a `DeployedModel` based on the model (Notes).
+This is the source's `models.delete` request. It deletes every version of `MODEL_ID`, not only the tuned one; use it only when `deleteVersion` refuses the only version. Not in the official docs: pause other updates to `MODEL_ID` (uploads or copies of new versions into it) until the delete operation is done; the fence lists the versions right before the `DELETE` and stops unless `VERSION_ID` is the only one (Notes). Run it after every version is undeployed; the service refuses it while any endpoint has a `DeployedModel` based on the model (Notes).
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The `DELETE` is sent only if `models.listVersions` of `MODEL_ID` lists `VERSION_ID` as the only version and returns no `nextPageToken` (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; set -o pipefail; unset TOKEN VERSIONS
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
+VERSIONS=$(curl -q --globoff --fail-with-body -X GET \
+     -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+     "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID:listVersions") || { echo "models.listVersions failed" >&2; exit 1; }
+printf '%s' "$VERSIONS" | jq -e '(.nextPageToken // "") == "" and (.models | type == "array") and ([.models[].versionId] == ["VERSION_ID"])' >/dev/null || { echo "VERSION_ID is not the only version" >&2; exit 1; }
 curl -q --globoff --fail-with-body -X DELETE \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      "https://aiplatform.REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/models/MODEL_ID" )
@@ -203,6 +209,7 @@ Not in the official docs: both deletes return an operation; the version or model
 - Adapted from the official docs: the source deploys the source `MODEL_ID`, but `CopyModelRequest.modelId` is "Optional" (Discovery `aiplatform.v1`), so the example deploys `CopyModelResponse.model`, read with `operations.get` (`GET v1/{+name}`); the endpoint is the one its create operation returned, empty per `endpoints.get`. The deployed `model` is `response.model` + `@` + `response.modelVersionId` ("The version ID of the model that is copied."): `DeployedModel.model` "may contain version id" and "if no version is specified, the default version will be deployed", and `Model.versionId` "is an auto-incrementing decimal number in string representation" (Discovery `aiplatform.v1`). Not in the official docs: `set -o pipefail` makes `get ... | jq` fail when `curl` fails (stub-tested on bash 3.2, bash 5 and zsh). Returned names may use the project number (`projects/PROJECT_NUMBER/...` in an `endpoints.list` response, https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/deploy-model-api).
 - Adapted from the official docs: the source deletes the tuned model with `models.delete` on `MODEL_ID`, which removes the whole model with every version. Discovery `aiplatform.v1` `models.deleteVersion`: "Deletes a Model version. Model version can only be deleted if there are no DeployedModels created from it. Deleting the only version in the Model is not allowed. Use DeleteModel for deleting the Model instead." Its `name` is "The name of the model version to be deleted, with a version ID explicitly included." The source's `models.delete` is kept as a separate step. Discovery does not say that `deleteVersion` refuses the default version.
 - Not in the official docs: before `deleteVersion`, the example reads `models.get` of `MODEL_ID@VERSION_ID` ("In order to retrieve a specific version of the model, also provide the version ID or version alias", Discovery `aiplatform.v1`) and stops unless its `versionId` is `VERSION_ID` and its `deployedModels` ("The pointers to DeployedModels created from this Model") is empty or absent. Discovery does not say whether a versioned `models.get` lists only that version's `deployedModels`; the check stays fail-closed, and `deleteVersion` itself refuses a version with DeployedModels.
+- Not in the official docs: before `models.delete`, the example reads `models.listVersions` (`GET v1/{+name}:listVersions`, "Lists versions of the specified model."; response `models`, "List of Model versions in the requested page.", and `nextPageToken`, "A token to retrieve the next page of results.", Discovery `aiplatform.v1`) and stops unless `models` holds exactly one version, `VERSION_ID`, and there is no `nextPageToken`. A version added after that list (`CopyModelRequest.parentModel` / `UploadModelRequest.parentModel`) would still be deleted, so pause other updates to the model first.
 - Global endpoint serving: use `https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:generateContent` instead of the `.rep.googleapis.com` multi-region host. The global region does not support CMEK or Data Residency Zones; adapters for global models are stored in the US region.
 - Clean up (Discovery `aiplatform.v1`): `endpoints.undeployModel` "Undeploys a Model from an Endpoint, removing a DeployedModel from it, and freeing all resources it's using.", then `endpoints.delete` deletes the endpoint; for `models.delete`, "A model cannot be deleted if any Endpoint resource has a DeployedModel based on the model in its deployed_models field." Not in the official docs: all three return an operation, and so does `models.deleteVersion` (Discovery `aiplatform.v1`); run `endpoints.delete`, `models.deleteVersion` and `models.delete` only after the undeploy operation is `done` without `error`. Destructive: `models.deleteVersion` removes the tuned version and `models.delete` removes every version of the model; try them in a disposable project first. For `models.copy` the same document says "The source Model must exist in the same Project."
 - Model tuning metrics (collected automatically): `/train_total_loss` (loss for the tuning dataset at a training step), `/train_fraction_of_correct_next_step_preds` (the token accuracy at a training step), `/train_num_predictions` (number of predicted tokens at a training step).
