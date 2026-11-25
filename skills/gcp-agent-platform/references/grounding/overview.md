@@ -46,7 +46,6 @@ Adapted (not in the official docs): `contents` and `parts` are arrays (Notes).
 ## Notes
 
 - Benefits stated in the source: reduces model hallucinations (content that isn't factual); anchors responses to your data sources; provides auditability through grounding support, which are links to sources.
-- For language support see "Supported languages for prompts": https://docs.cloud.google.com/gemini/docs/codeassist/supported-languages#supported_languages_for_prompts
 - Adapted from the official docs: the source's body passes a single object for `contents` and `parts`; the Discovery document (`aiplatform.v1`) defines `GenerateContentRequest.contents` and `Content.parts` as arrays.
 - The source page has no code block; the snippet is borrowed from the Google Search grounding page.
 - The source links an "Intro to grounding" notebook and a video; they are not reproduced.

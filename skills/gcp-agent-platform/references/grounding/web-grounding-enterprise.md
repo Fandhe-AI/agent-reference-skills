@@ -73,13 +73,14 @@ if not uris:
 
 The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does, and meet the display requirements for Search suggestions.
 
-Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, one larger than 1 MiB (a local guard checked before `jq` and the token, not an API limit), or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_NUMBER=PROJECT_NUMBER
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
+size=$(wc -c < prompt.txt) || exit 1; [ "$size" -le 1048576 ] || { echo "prompt.txt is larger than 1 MiB" >&2; exit 1; }
 case "${LOCATION}" in
   global) API_HOST="aiplatform.googleapis.com" ;;
   us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
