@@ -23,15 +23,15 @@ Not in the official docs: while a policy is in audit mode, requests it would den
 
 Enforce policies in production. Audit mode (dry-run) is a staging or migration step before enforcing: it logs evaluations without blocking access. For the IAM step, the authorization extension enforces when `iamEnforcementMode` is absent (or **Enforce policies** is selected in the Google Cloud console); set `iamEnforcementMode: "DRY_RUN"` in its `metadata` block (or select **Audit-only**) only while validating, then remove it. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway (enforcing authorization extension):
 
-```bash
-cat >iap-request-authz-extension.yaml <<EOF
+Save it as `iap-request-authz-extension.yaml` (a new file; don't overwrite an existing one). The source writes it with `cat >iap-request-authz-extension.yaml <<EOF`, which replaces a file of that name; the block shows the file's contents, as in the source.
+
+```yaml
 name: AUTHORIZATION_EXTENSION_NAME
 service: iap.googleapis.com
 failOpen: false
 timeout: 1s
 metadata:
   iapPolicyVersion: "V2"
-EOF
 ```
 
 ## Notes
@@ -59,6 +59,7 @@ EOF
 - The source page also links to Agent Registry, Agent Identity, sharing an agent, safety, agent relationship topology, cross-cloud setup, Agent Runtime routing, delegating authorization, monitoring, troubleshooting, Model Armor configuration and several codelabs and a whitepaper; those pages are not part of this category page.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway (retrieved 2026-11-21)
+- The source writes the YAML files with `cat >FILE <<EOF`, which replaces a file of that name; here each is shown as the file's contents (unchanged).
 
 ## Related
 

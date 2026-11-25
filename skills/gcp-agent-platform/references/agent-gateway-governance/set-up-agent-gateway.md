@@ -43,21 +43,22 @@ The extension and `AuthzPolicy` below are not the last step. In enforcement mode
 
 Without an attached `AuthzPolicy`, an Agent-to-Anywhere gateway adopts a default-deny policy and blocks all outbound traffic. Authorization extension that points to IAP. Enforcement is the default when `iamEnforcementMode` is absent, as in this example; add `iamEnforcementMode: "DRY_RUN"` under `metadata` only in a staging environment or during a migration (in dry-run mode IAP does not enforce IAM policies and requests it would deny are not blocked; `failOpen: false` only controls what happens when the call to the extension fails or times out).
 
-```bash
-cat >iap-request-authz-extension.yaml <<EOF
+Save it as `iap-request-authz-extension.yaml` (a new file; don't overwrite an existing one). The source writes it with `cat >iap-request-authz-extension.yaml <<EOF`, which replaces a file of that name; the block shows the file's contents, as in the source.
+
+```yaml
 name: AUTHORIZATION_EXTENSION_NAME
 service: iap.googleapis.com
 failOpen: false
 timeout: 1s
 metadata:
   iapPolicyVersion: "V2"
-EOF
 ```
 
 The source creates the extension from this file with `gcloud beta service-extensions authz-extensions import` (not reproduced; see the egress gateway above).
 
-```bash
-cat >iap-request-authz-policy.yaml <<EOF
+Save it as `iap-request-authz-policy.yaml` (a new file; don't overwrite an existing one). The source writes it with `cat >iap-request-authz-policy.yaml <<EOF`, which replaces a file of that name; the block shows the file's contents, as in the source.
+
+```yaml
 name: AUTHORIZATION_POLICY_NAME
 target:
   resources:
@@ -68,7 +69,6 @@ customProvider:
   authzExtension:
     resources:
       - "projects/PROJECT_ID/locations/LOCATION/authzExtensions/AUTHORIZATION_EXTENSION_NAME"
-EOF
 ```
 
 The source creates the policy from this file with `gcloud network-security authz-policies import` (not reproduced; see the egress gateway above).
@@ -170,6 +170,7 @@ Creating the gateway attaches no content inspection: a Client-to-Agent gateway w
 - Creating resources and attaching policies changes live traffic enforcement; try them in a disposable project first.
 - Not reproduced: the source's four `gcloud ... import` commands (gateways, authorization extension, authorization policy), because `import` also updates an existing resource of that name (gcloud 593.0.0: "The ID of the new or updated AuthzExtension resource.") without an update mask; see the source page for them.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- The source writes the YAML files with `cat >FILE <<EOF`, which replaces a file of that name; here each is shown as the file's contents (unchanged).
 
 ## Related
 
