@@ -57,7 +57,7 @@ gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
 
 ### Modify IAP settings or Model Armor templates
 
-Save the `describe` output as `authz-extension.yaml`, omit output-only fields such as `createTime` and `updateTime`, and change only the fields you mean to change: the YAML files below show the source's fields and values (such as `timeout: 1s`), and an extension in use can have others (for example `enforcement_type` for Model Armor, [govern.md](./govern.md)). The import takes effect on live traffic, for every policy that references the extension; try it in a disposable project first (not in the official docs).
+Save the `describe` output as `authz-extension.yaml`, omit output-only fields such as `createTime` and `updateTime`, and change only the fields you mean to change: the YAML below shows the source's fields and values (such as `timeout: 1s`), and an extension in use can have others. The import takes effect on live traffic, for every policy that references the extension; try it in a disposable project first (not in the official docs).
 
 ```bash
 gcloud service-extensions authz-extensions list \
@@ -85,21 +85,7 @@ metadata:
   iapPolicyVersion: "V2"
 ```
 
-Model Armor extension:
-
-```yaml
-name: AUTHZ_EXTENSION_NAME
-service: modelarmor.LOCATION.rep.googleapis.com
-failOpen: false
-timeout: 1s
-metadata:
-  model_armor_settings: '[
-    {
-      "request_template_id": "projects/MODEL_ARMOR_PROJECT_ID/locations/LOCATION/templates/REQUEST_TEMPLATE_ID",
-      "response_template_id": "projects/MODEL_ARMOR_PROJECT_ID/locations/LOCATION/templates/RESPONSE_TEMPLATE_ID"
-    }
-  ]'
-```
+Model Armor extension: change only `request_template_id` and `response_template_id` in `metadata.model_armor_settings` (a JSON string; `projects/MODEL_ARMOR_PROJECT_ID/locations/LOCATION/templates/TEMPLATE_ID`). Whether a match is blocked is set on each template, not here: its enforcement type must be `INSPECT_AND_BLOCK`, not `INSPECT_ONLY` ([govern.md](./govern.md)); `failOpen` only covers a failed or timed-out call. After the import, confirm that a request that must be blocked is refused (not in the official docs).
 
 ```bash
 gcloud service-extensions authz-extensions import AUTHZ_EXTENSION_NAME \
@@ -170,7 +156,7 @@ gcloud network-security authz-policies list \
 - Corrected from the official docs: the IAP extension example contained `iamEnforcementMode: "DRY_RUN" # Omit this line to enforce policies`; importing it as an update switches an enforcing extension to audit-only. The source's text: "Include `iamEnforcementMode: "DRY_RUN"` for audit-only mode, or remove `iamEnforcementMode` to enforce policies". The set-up guide describes dry-run as a mode where "the gateway permits all traffic through and only generates audit logs" and calls **Enforce policies** "recommended for production environments" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/set-up-agent-gateway, retrieved 2026-11-21).
 - `failOpen` does not turn dry-run decisions into blocks.
 - The immutable-settings table is the source table; its separator row, which the source places after the last row, is moved under the header so the table renders.
-- The source also shows Console steps for each task, and the binding request and the deletions as commands.
+- The source also shows Console steps for each task, a Model Armor extension YAML (without an enforcement type), and the binding request and the deletions as commands.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - CLI tracks (gcloud 593.0.0 help): `service-extensions authz-extensions import` is GA as well as beta, so the GA command from the source is kept; set-up-agent-gateway.md imports the extension with `gcloud beta` as its source does.
 - `AgentGateway.etag` (Discovery `networkservices.v1`): "If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error." `AuthzExtension` has no such field.
