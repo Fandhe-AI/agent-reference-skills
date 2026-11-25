@@ -116,7 +116,7 @@ Adapted (not in the official docs): the `model` field is removed (Notes).
 
 Not in the official docs: the command sends the prompt and `googleSearch` only; add `exclude_domains` and `toolConfig` to the `jq` object if you need them. The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does, and meet the display requirements (inline citations, list of sources, Search Suggestions).
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, or one that is empty or has only newlines, stops the command; the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -130,7 +130,8 @@ case "${LOCATION}" in
   us-west1|us-west4|us-central1|us-east1|us-east4|us-east5|us-south1|northamerica-northeast1|southamerica-east1|europe-west2|europe-west1|europe-west4|europe-west6|europe-west3|europe-north1|europe-central2|europe-west8|europe-southwest1|europe-west9|asia-south1|asia-southeast1|asia-east2|asia-east1|asia-northeast1|australia-southeast1|asia-northeast3|me-west1|me-central1|me-central2) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-BODY=$(jq -n --rawfile prompt prompt.txt 'if ($prompt | until(endswith("\n") | not; .[:-1])) == "" then error("empty prompt.txt") else . end |
+BODY=$(jq -n --rawfile prompt prompt.txt 'if ($prompt | explode | any(. == 0 or . == 65533)) then error("prompt.txt: NUL, U+FFFD or not UTF-8")
+elif ($prompt | until(endswith("\n") | not; .[:-1])) == "" then error("empty prompt.txt") else . end |
 {
   contents: [{role: "user", parts: [{text: $prompt}]}],
   tools: [{googleSearch: {}}]

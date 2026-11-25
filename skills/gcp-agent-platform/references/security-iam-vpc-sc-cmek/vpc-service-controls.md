@@ -12,7 +12,7 @@ VPC Service Controls creates a service perimeter that restricts API requests to 
 
 The perimeter blocks access to the public Python Package Index (PyPI). One option is a containerized component with dependencies built into the image; set `install_kfp_package=False` so the KFP compiler doesn't inject a pip install of `kfp`.
 
-Adapted (not in the official docs): the import and the function's signature and body are filled in, and `base_image` is a placeholder for the image you built (`gcr.io/deeplearning-platform-release/tf-cpu.2-17` in the source).
+Adapted (not in the official docs): the import and the function's signature and body are filled in, and `base_image` is a placeholder for the image you built (`gcr.io/deeplearning-platform-release/tf-cpu.2-17` in the source); the image must contain a compatible `kfp`, because the component runs `python3 -m kfp.dsl.executor_main` (kfp 2.18.2).
 
 ```python
 from kfp.dsl import component
@@ -28,7 +28,7 @@ def my_component() -> None:
 
 ### Install PyPI packages in a perimeter: Artifact Registry
 
-The source's other option is an Artifact Registry repository in VPC mode: store the Python packages there and name its URL (`https://LOCATION-python.pkg.dev/PROJECT_ID/REPOSITORY/simple`) in the component's `pip_index_urls`. Not in the official docs: `pip_index_urls` only says where pip looks and adds no authentication, and by default `kfp` is installed from the same URLs too, so it must be there or be turned off with `install_kfp_package=False` (kfp 2.18.2, `component_factory.py`). No example is shown; with a custom container (above), nothing is installed at run time.
+The source's other option is an Artifact Registry repository in VPC mode: store the Python packages there and name its URL (`https://LOCATION-python.pkg.dev/PROJECT_ID/REPOSITORY/simple`) in the component's `pip_index_urls`. Not in the official docs: `pip_index_urls` only says where pip looks and adds no authentication, and by default `kfp` is installed from the same URLs too, so it must be there, or be turned off with `install_kfp_package=False` and be in the image (kfp 2.18.2, `component_factory.py`). No example is shown; with a custom container (above), nothing is installed at run time.
 
 ## Notes
 
