@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tu
 
 # Tune Gemini models by using supervised fine-tuning
 
-How to create a supervised fine-tuning job for a Gemini model. Jobs can be created with the Google Cloud console, the Google Gen AI SDK, the REST API, or Colab Enterprise. Prepare a dataset first (see [prepare-data.md](./prepare-data.md)). Listing, getting and cancelling tuning jobs, and evaluating and copying tuned models, are in [manage-tuning-jobs.md](./manage-tuning-jobs.md).
+How to create a supervised fine-tuning job for a Gemini model. Jobs can be created with the Google Gen AI SDK, the REST API, or Colab Enterprise, and for Gemini 2.5 and earlier also with the Google Cloud console. Prepare a dataset first (see [prepare-data.md](./prepare-data.md)). Listing, getting and cancelling tuning jobs, and evaluating and copying tuned models, are in [manage-tuning-jobs.md](./manage-tuning-jobs.md).
 
 ## Signature / Usage
 
@@ -176,7 +176,7 @@ PROJECT_ID=PROJECT_ID
 LOCATION=us
 VALIDATION=none
 ( set +x; set +a; unset TOKEN API_HOST BODY VALIDATION_FILE
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
   us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
   eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
@@ -228,7 +228,7 @@ The source also has a Gemini 2.5 and earlier variant of this request (regional h
 - `TUNING_JOB_REGION` depends on the model: "For Gemini 3 and later models, use the `us` or `eu` multi-region endpoint." and "Multi-region endpoints aren't supported for Gemini 2.5 and earlier models. Use a regional endpoint, such as `us-central1`." The other request-data placeholders of the REST request are under Options / Props, from the source's list (the same for its Gemini 2.5 variant, apart from this sentence and the `METRIC_SPEC` group of the omitted `evaluationConfig` request).
 - The request-body template under "Create a tuning job: REST (Gemini 3 and later, `us` / `eu` multi-region endpoint)" uses unquoted placeholders (`EPOCH_COUNT`, `LEARNING_RATE_MULTIPLIER`, `EXPORT_LAST_CHECKPOINT_ONLY`), so it is shown as `text`; it is not valid JSON until they are replaced.
 - Integrated evaluation (REST, Gemini 2.5 and earlier): `METRIC_SPEC` is one or more of `pointwiseMetricSpec`, `pairwiseMetricSpec`, `exactMatchSpec`, `bleuSpec`, and `rougeSpec`; `CLOUD_STORAGE_BUCKET` stores the evaluation results. The request with `evaluationConfig` is omitted here.
-- Console: the tuned model name can be up to 128 characters.
+- Console (Gemini 2.5 and earlier only): the tuned model name can be up to 128 characters.
 - Hyperparameters: submit the first job without changing them; defaults are the recommended values from benchmarking. Epochs are adjusted automatically to the dataset size. Raise the learning rate multiplier to converge faster, lower it to avoid overfitting.
 - For `serviceAccount`, the Discovery document (`aiplatform.v1`, `TuningJob`) says "Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account."
 - Corrected from the official docs: the Python sample tunes `gemini-3.5-flash` with `evaluation_config` (a `FLUENCY` `Metric`, results under `output_gcs_uri`, a line the source leaves commented out), but the source offers `evaluationConfig` "For Gemini 2.5 and earlier models" in `us-central1`, and the supervised tuning page lists its supported models as `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`; the example omits it. The model versions page lists those models' retirement date as October 20, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21), so this page shows no job with integrated evaluation.
