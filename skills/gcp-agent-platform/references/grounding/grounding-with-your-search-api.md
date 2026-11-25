@@ -217,6 +217,8 @@ Not in the official docs: this page shows no deployment commands. The source dep
 
 `openapi-spec.yaml` (replace `YOUR_CLOUD_FUNCTION_TRIGGER_URL` with the trigger URL, format `https://....run.app`):
 
+Adapted (not in the official docs): `required`, `minLength`, `maxLength` (`MAX_QUERY_CHARS`) and the `413` response are added to match `main.py` and the contract above; `main.py` also refuses a blank `query` (`400`).
+
 ```yaml
 swagger: '2.0'
 info:
@@ -242,9 +244,12 @@ paths:
           required: true
           schema:
             type: object
+            required: [query]
             properties:
               query:
                 type: string
+                minLength: 1
+                maxLength: 1000
       security:
         - api_key_query: []
       responses:
@@ -254,6 +259,7 @@ paths:
             type: array
             items:
               type: object
+              required: [snippet, uri]
               properties:
                 snippet:
                   type: string
@@ -261,6 +267,8 @@ paths:
                   type: string
         '400':
           description: Invalid request
+        '413':
+          description: Request body too large
         '401':
           description: Unauthorized (Missing or invalid API key)
         '500':
