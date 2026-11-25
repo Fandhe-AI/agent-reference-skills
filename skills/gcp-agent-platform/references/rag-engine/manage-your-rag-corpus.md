@@ -19,7 +19,7 @@ PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 
 ( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac

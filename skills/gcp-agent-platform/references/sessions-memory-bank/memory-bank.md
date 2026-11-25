@@ -30,7 +30,7 @@ Memory Bank keeps an isolated collection of memories for each scope. Each memory
 - Step 3: (Sessions) `ListEvents`: The agent retrieves the conversation history.
 - Step 4a: (Memory Bank) `GenerateMemories`: At a chosen interval (end of every session or turn), extract facts about the user from conversation history.
 - Step 4b: (Memory Bank) `CreateMemory`: The agent writes memories directly (memory-as-a-tool) when it wants more control over the stored facts.
-- Step 5: (Memory Bank) `RetrieveMemories`: Retrieve all memories (simple retrieval) or only the most relevant ones (similarity search retrieval) and insert them into the prompt.
+- Step 5: (Memory Bank) `RetrieveMemories`: Retrieve all memories (simple retrieval) or only the most relevant ones (similarity search retrieval) and insert them into the prompt. Not in the official docs: in google-cloud-agentplatform 2.10.0 `memories.retrieve(...).page` is only the first page and the next page fails, so to get every memory iterate `client.memory_banks.memories.list` with the `scope` filter over all pages (Notes).
 
 ### Retrieve memories by scope
 

@@ -12,13 +12,13 @@ How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API 
 
 Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt (`INPUT_PROMPT`) in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, `disable_attribution` is removed (Notes), and the body is built with `jq` from the prompt (`INPUT_PROMPT`) in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
@@ -28,7 +28,7 @@ case "$TOP_K" in *[^$DIGIT]*) echo "TOP_K must be digits or empty" >&2; exit 1 ;
 BODY=$(jq -n --rawfile prompt prompt.txt --arg top_k "$TOP_K" 'def text(f): until(endswith("\n") | not; .[:-1]) | if . == "" then error("empty " + f) else . end;
 {
   contents: [{role: "user", parts: [{text: ($prompt | text("prompt.txt"))}]}],
-  tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
+  tools: [{retrieval: {vertex_rag_store: {
     rag_resources: [{rag_corpus: "RAG_CORPUS_RESOURCE"}],
     rag_retrieval_config: ((if $top_k == "" then {} else {top_k: ($top_k | tonumber)} end) +
       {ranking: {rank_service: {model_name: "RANKER_MODEL_NAME"}}})}}}]}') || exit 1
@@ -50,7 +50,7 @@ Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit n
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
@@ -112,6 +112,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
+- Corrected from the official docs: the generateContent example sends `disable_attribution: false`; Discovery (`aiplatform.v1`) says of `Retrieval.disableAttribution` "Optional. Deprecated. This option is no longer supported.", so it is removed.
 - Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays (`GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools`, `VertexRagStore.ragResources`); the example wraps each in an array. `INPUT_PROMPT` is read from `prompt.txt` the same way as `TEXT` below and `SIMILARITY_TOP_K` goes in as `TOP_K` with `--arg` and `tonumber`: a `case` check accepts only digits, and an empty `TOP_K` leaves `top_k` out (Discovery `RagRetrievalConfig.topK`: "Optional. The number of contexts to retrieve."). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array; `TEXT` is read from `query.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
 
 ## Related

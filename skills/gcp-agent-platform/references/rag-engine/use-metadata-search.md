@@ -12,7 +12,7 @@ You need an existing corpus and files; the API returns numeric `RAG_CORPUS_ID` a
 
 ### Define metadata schemas (batch create)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The IDs are checked and the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -27,7 +27,6 @@ esac
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
 case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
 BODY=$(jq -n --arg parent "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}" '{
-  "parent": $parent,
   "requests": [
     {
       "parent": $parent,
@@ -81,7 +80,7 @@ curl -q --globoff --fail-with-body -X GET \
 
 The attached metadata must conform to the corpus schema.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host; the IDs are checked and the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host; the IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -98,7 +97,6 @@ case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2
 case "${RAG_CORPUS_ID}" in ""|*[^$DIGIT]*) echo "RAG_CORPUS_ID must be digits" >&2; exit 1 ;; esac
 case "${RAG_FILE_ID}" in ""|*[^$DIGIT]*) echo "RAG_FILE_ID must be digits" >&2; exit 1 ;; esac
 BODY=$(jq -n --arg parent "projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragFiles/${RAG_FILE_ID}" '{
-  "parent": $parent,
   "requests": [
     {
       "parent": $parent,
@@ -135,7 +133,7 @@ PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 RAG_CORPUS_ID=RAG_CORPUS_ID
 ( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}" || exit 1
+CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
 LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
   us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
@@ -187,6 +185,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   - `LIST`: `list_value`
 - VPC Service Controls: metadata search is unavailable for projects that had VPC Service Controls enabled before metadata search was released to Preview; if you enable VPC Service Controls after the Preview release, it is available.
 - Omitted: the source's samples for batch-deleting schemas (`ragDataSchemas:batchDelete`), listing a file's metadata (`GET .../ragMetadata`), updating a metadata value (`PATCH .../ragMetadata/KEY`) and batch-deleting file metadata (`ragMetadata:batchDelete`). Delete operations are irreversible; try them in a disposable project first.
+- Corrected from the official docs: both `batchCreate` bodies also have a top-level `parent`; in Discovery (`aiplatform.v1beta1`) `parent` is the method's path parameter (in the URL) and the request bodies have only `requests`, so it is removed; each request keeps its own `parent`.
 - Adapted from the official docs: the source splices `PROJECT_ID`, `LOCATION`, `RAG_CORPUS_ID` and `RAG_FILE_ID` into JSON strings in single-quoted `-d` bodies. The examples stop unless `PROJECT_ID` is lowercase letters, digits and `-` and the corpus and file IDs are digits (the source: "the API returns a numeric `RAG_CORPUS_ID` and `RAG_FILE_ID`"), build the bodies with `jq -n --arg` and send them on standard input.
 - In the retrieval sample, `top_k` is 10 and `vector_distance_threshold` is 0.5 under `rag_retrieval_config.filter`.
 - Not in the official docs: a `metadata_filter` (or access to a corpus) is not a per-user boundary; see the access note in [use-data-ingestion.md](./use-data-ingestion.md) (Notes).
