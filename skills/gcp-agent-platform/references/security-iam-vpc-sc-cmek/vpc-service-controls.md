@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-l
 
 # VPC Service Controls with Agent Platform
 
-VPC Service Controls creates a service perimeter that mitigates data exfiltration from Agent Platform. Inside a perimeter, training data, models, online inference requests, batch inference results and Gemini models can't leave. For a perimeter that includes it, the source says "all public internet access to your Agent Platform instance is automatically blocked" except for allowlisted sources. That is access to the API from outside. Outbound access is separate: an Agent Runtime agent deployed before its project joined the perimeter keeps access to the public internet, and the private services access producer network keeps its default internet route until VPC Service Controls for peerings is enabled (Notes). This page also absorbs the short networking index page (see Notes).
+VPC Service Controls creates a service perimeter that restricts API requests to the services it protects, to mitigate data exfiltration from Agent Platform; API access from outside the perimeter is denied unless the source is allowlisted. Outbound access of workloads is separate: an Agent Runtime agent deployed before its project joined the perimeter keeps access to the public internet, and the private services access producer network keeps its default internet route until VPC Service Controls for peerings is enabled (Notes). This page also absorbs the short networking index page (see Notes).
 
 ## Signature / Usage
 
@@ -12,9 +12,11 @@ VPC Service Controls creates a service perimeter that mitigates data exfiltratio
 
 The perimeter blocks access to the public Python Package Index (PyPI). One option is a containerized component with dependencies built into the image; set `install_kfp_package=False` so the KFP compiler doesn't inject a pip install of `kfp`.
 
+Adapted (not in the official docs): `base_image` is a placeholder for the image you built (`gcr.io/deeplearning-platform-release/tf-cpu.2-17` in the source).
+
 ```text
 @component(
-    base_image='gcr.io/deeplearning-platform-release/tf-cpu.2-17',
+    base_image='LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE',
     install_kfp_package=False,
 )
 def my_component(...):
@@ -25,11 +27,11 @@ def my_component(...):
 
 Create an Artifact Registry repository in VPC mode in your project, store the Python packages in it, and point the component at it.
 
-Adapted (not in the official docs): `my_package` and the second index URL are removed (Notes); build internal packages into the container image as in the previous example.
+Adapted (not in the official docs): `my_package` and the second index URL are removed, and the first URL has placeholders (Notes); build internal packages into the container image as in the previous example.
 
 ```text
 @dsl.component(packages_to_install=["tensorflow"],
-pip_index_urls=['https://us-central1-python.pkg.dev/mygcpproject1/pypi-repo1/simple'],)
+pip_index_urls=['https://LOCATION-python.pkg.dev/PROJECT_ID/REPOSITORY/simple'],)
 def hello_world(text: str) -> str:
     import tensorflow
 
@@ -38,7 +40,7 @@ def hello_world(text: str) -> str:
 
 ## Notes
 
-- Artifacts that can't leave the perimeter:
+- Artifacts that, in the source's words, "can't leave your service perimeter" (see the outbound cases below for what stays open):
   - Training data for an AutoML model or custom model
   - Models that you created
   - Models that you searched by using Neural Architecture Search on Agent Platform
@@ -89,7 +91,7 @@ def hello_world(text: str) -> str:
 - Pipelines: the perimeter blocks access from Agent Platform to third-party APIs, so PyPI installs fail with `Connection to pypi.org timed out`. The service account of your environment must have the `roles/iam.serviceAccountUser` role (the source doesn't say on which resource); if the Artifact Registry repository has no public IP address, give the environment's service account access and configure connectivity. The source suggests `us-docker.pkg.dev/vertex-ai/training/tf-cpu.2-17:latest` as a base layer for your own image.
 - Perimeter creation: include all restricted services as a security best practice; alternatively include only the Agent Platform APIs you need.
 - Limitations:
-  - URL context live fetching is disabled for VPC-SC projects so that data exfiltration is blocked.
+  - URL context live fetching is disabled for VPC-SC projects.
   - Data labeling: add labelers' IP addresses to an access level.
   - Workbench custom kernels: configure DNS peering to send requests for `*.notebooks.googleusercontent.com` to the subnet 199.36.153.8/30 (`private.googleapis.com`) instead of 199.36.153.4/30 (`restricted.googleapis.com`).
   - Inference: endpoints must be created after the project is added to the service perimeter. An endpoint created before that (or in a project later removed from the perimeter) fails to accept model deployments, and a shared public endpoint also fails on requests.

@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search Suggestions HTML (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, `response.text` is empty, or the response has no web source with a `uri`; it also prints the source URIs and the Search Suggestions HTML (Notes). Replace or remove the example domains (`domain.com`, `domain2.com`). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
 
 ```python
 from google import genai
@@ -76,7 +76,7 @@ if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
 
 ### REST
 
-Endpoint and request body template. `LATITUDE` and `LONGITUDE` are unquoted numeric placeholders (optional end-user location); `exclude_domains` is optional.
+Endpoint and request body template. `LATITUDE` and `LONGITUDE` are unquoted numeric placeholders (optional end-user location); `exclude_domains` is optional (`domain.com` and `domain2.com` are examples).
 
 ```text
 POST https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_ID:generateContent

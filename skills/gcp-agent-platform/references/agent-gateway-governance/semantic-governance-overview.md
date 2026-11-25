@@ -12,13 +12,13 @@ Semantic governance is a security check layer (an "intent gate") for agents: a p
 
 Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/beta/ai/semantic-governance-policies/create (gcloud 593.0.0 help):
 
-Adapted (not in the official docs): added `--project=PROJECT_ID`, so the policy is created in the intended project instead of the project of the current gcloud configuration, as the Agent Gateway commands of this category do.
+Adapted (not in the official docs): added `--project=PROJECT_ID`, so the policy is created in the intended project instead of the project of the current gcloud configuration, as the Agent Gateway commands of this category do; the example values (`my-policy`, `us-central1`, `My Policy`, `constraint`, `agent-name`) are placeholders.
 
 ```bash
-gcloud beta ai semantic-governance-policies create my-policy \
+gcloud beta ai semantic-governance-policies create POLICY_ID \
     --project=PROJECT_ID \
-    --location=us-central1 --display-name="My Policy" \
-    --natural-language-constraint="constraint" --agent="agent-name"
+    --location=LOCATION --display-name="DISPLAY_NAME" \
+    --natural-language-constraint="CONSTRAINT" --agent="AGENT_NAME"
 ```
 
 ### Enforcement flow
@@ -70,7 +70,7 @@ gcloud beta ai semantic-governance-policies create my-policy \
   - Policy engine: Managed infrastructure that you provision and enable within your VPC network; hosts the runtime that processes and enforces the policies.
 - Verdicts:
   - `ALLOW`: The action proceeds.
-  - `DENY`: The action is blocked; the engine returns a structured denial response with a human-readable rationale to the calling agent.
+  - `DENY`: The action is blocked (in enforcement mode); the engine returns a structured denial response with a human-readable rationale to the calling agent.
 - Constraint scope and limits:
   - All tools for the agent: Applies to every tool available to the agent.
   - A single selected tool: Evaluated only when the agent proposes calling that tool; reference a parameter by name inside the constraint to constrain it.
