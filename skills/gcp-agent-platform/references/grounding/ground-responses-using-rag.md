@@ -19,7 +19,7 @@ Grounding connects model responses to verifiable sources; the recommended best p
 
 ### REST
 
-Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking: the body of a `generateContent` (or `streamGenerateContent`) call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking. The complete command is in retrieval-and-ranking.md in rag-engine.
+Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking: the body of a `generateContent` (or `streamGenerateContent`) call that retrieves from a RAG corpus through the `retrieval.vertex_rag_store` tool, with reranking. The complete command is in that guide.
 
 Adapted (not in the official docs): `contents`, `parts`, `tools` and `rag_resources` are arrays, and `SIMILARITY_TOP_K` stands for a number (Notes).
 

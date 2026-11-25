@@ -148,7 +148,7 @@ The source sends this body with the access token as in [grounding-with-google-se
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, its log line no longer prints the query, and the first snippet no longer repeats the query; the unused `import json` is removed (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, at most `MAX_BODY_BYTES` of the body are read, its log line no longer prints the query, and the first snippet no longer repeats the query; the unused `import json` is removed (Notes).
 
 ```python
 import functions_framework
@@ -156,12 +156,17 @@ from flask import jsonify
 
 # Set to your search backend's documented maximum query length.
 MAX_QUERY_CHARS = 1000
+# Placeholder: the largest request body you expect.
+MAX_BODY_BYTES = 16384
 
 @functions_framework.http
 def custom_search_wrapper(request):
     """
     HTTP Cloud Function to provide a minimal, fixed response for Gemini grounding.
     """
+    request.max_content_length = MAX_BODY_BYTES
+    request.get_data()
+
     if request.method != 'POST':
         return 'Only POST requests are accepted', 405
 
@@ -295,7 +300,7 @@ The source gives the gateway hostname as `https://custom-search-gateway-UNIQUE_I
 - The source also shows PowerShell and response examples (with `"..."` placeholders); they are omitted.
 - Distance line: the Gen AI SDK here targets the Agent Platform endpoint with ADC; Gemini Developer API keys are the `google-gemini-api` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-your-search-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails; it also prints the query, which can put user prompt text in the logs, and returns it in the first snippet, as grounding text for a fixed URI. `1000` is a placeholder, not a documented limit.
+- Adapted from the official docs: the source's wrapper checks only `not request_json or 'query' not in request_json`, so a non-object body or a non-string `query` reaches the string concatenation and fails; it also prints the query, which can put user prompt text in the logs, and returns it in the first snippet, as grounding text for a fixed URI. `1000` and `16384` are placeholders, not documented limits. Not in the official docs: Flask 3.1.3 `request.max_content_length` makes `request.get_data()` refuse a body whose `Content-Length` is over the limit with `413` before it is read; without `Content-Length` (chunked) only the first `MAX_BODY_BYTES` are read and parsed, and the request gets `400` if the cut breaks the JSON (measured with Functions Framework 3.10.2, Werkzeug 3.1.9 and gunicorn 27.0.1).
 - Key in logs (not in the official docs): Gemini sends the key as the `key` query parameter, and your request to Gemini carries it in the body as `apiKeyString`, so the check in the Caution covers both. Cloud Run "Request logs record incoming requests" (https://docs.cloud.google.com/run/docs/logging), and a log entry's `httpRequest.requestUrl` is "the host name, the path and the query portion of the URL that was requested" (https://docs.cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry); the official docs don't say whether API Gateway passes the query on to the backend.
 - Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps; the source's response example for this tool has `groundingChunks[].retrievedContext`.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.

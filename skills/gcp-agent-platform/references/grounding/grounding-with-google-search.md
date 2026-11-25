@@ -241,6 +241,7 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum.
 - Adapted from the official docs: the source puts the body, with the prompt in it, in `request.json` (`-d @request.json`); the example reads the prompt from `prompt.txt` with `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`. The source body also has `model`, which `GenerateContentRequest` in the Discovery document doesn't have; the URL names the model.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
+- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 
 ## Related
 

@@ -142,6 +142,7 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - Corrected from the official docs: the Search Suggestions example shows a `"predictions"` array with `"content"` as a string, but `generateContent` returns `GenerateContentResponse.candidates[]`, each with `content` (a `Content`) and `groundingMetadata` (`webSearchQueries`, and `searchEntryPoint.renderedContent` for the HTML / CSS), per the Discovery document (`aiplatform.v1`); the example shows that shape, with `RENDERED_HTML` standing for the returned HTML.
 - Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps and doesn't name `enterpriseWebSearch`.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
+- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 
 ## Related
 

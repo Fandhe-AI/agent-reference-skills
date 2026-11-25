@@ -34,14 +34,18 @@ Agent Platform writes Admin Activity, Data Access and System Event audit logs to
 
 ### Read project-level audit logs with gcloud
 
+Adapted (not in the official docs): added `protoPayload.serviceName="aiplatform.googleapis.com"`, so only Agent Platform entries are returned (Notes).
+
 ```bash
-gcloud logging read "logName : projects/PROJECT_ID/logs/cloudaudit.googleapis.com" \
+gcloud logging read 'logName : projects/PROJECT_ID/logs/cloudaudit.googleapis.com AND protoPayload.serviceName="aiplatform.googleapis.com"' \
     --project=PROJECT_ID
 ```
 
-Folder, organization and billing account variants use `--folder=FOLDER_ID`, `--organization=ORGANIZATION_ID` and `--billing-account=BILLING_ACCOUNT_ID` with the matching `logName : folders/...`, `organizations/...` or `billingAccounts/...` prefix. Add `--freshness` to read logs older than 1 day.
+Folder, organization and billing account variants use `--folder=FOLDER_ID`, `--organization=ORGANIZATION_ID` and `--billing-account=BILLING_ACCOUNT_ID` with the matching `logName : folders/...`, `organizations/...` or `billingAccounts/...` prefix; keep the `protoPayload.serviceName` condition. Add `--freshness` to read logs older than 1 day.
 
 ### Read audit logs with the Logging API (`entries.list` request body)
+
+Adapted (not in the official docs): added `protoPayload.serviceName="aiplatform.googleapis.com"`, so only Agent Platform entries are returned (Notes).
 
 ```json
 {
@@ -49,7 +53,7 @@ Folder, organization and billing account variants use `--folder=FOLDER_ID`, `--o
     "projects/PROJECT_ID"
   ],
   "pageSize": 5,
-  "filter": "logName : projects/PROJECT_ID/logs/cloudaudit.googleapis.com"
+  "filter": "logName : projects/PROJECT_ID/logs/cloudaudit.googleapis.com AND protoPayload.serviceName=\"aiplatform.googleapis.com\""
 }
 ```
 
@@ -80,6 +84,7 @@ Folder, organization and billing account variants use `--folder=FOLDER_ID`, `--o
 - Routing: audit logs can be routed like other logs (Cloud Storage, BigQuery, Pub/Sub, aggregated sinks for an organization). Sinks that exclude Data Access audit logs can be created if they push projects over log allotments. Pricing is in the Cloud Logging sections of the Google Cloud Observability pricing page.
 - The source also shows Console steps. Cloud Logging and Cloud Audit Logs in general belong to the `gcp-observability` skill.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/audit-logging (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's filters match the audit logs of every service in the project; the source gives the service name as `aiplatform.googleapis.com`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related

@@ -133,7 +133,7 @@ Not in the official docs: this page shows no delete commands. Deleting a policy 
 3. Delete the gateway and confirm that it no longer appears in the list.
 4. Optionally, delete connectivity templates that no gateway references.
 
-Before step 2, list the policies and what they target. A policy whose `target.resources` names another gateway too is shared: deleting it leaves that gateway without it.
+Deletion also fails while a `TelemetryPolicy` targets the gateway (Notes), so before step 2 check what each `AuthzPolicy` and `TelemetryPolicy` targets and whether another gateway shares it, and before step 3 make sure that neither kind references this gateway any more; deleting a shared policy leaves the other gateway without it. The `AuthzPolicy` list:
 
 ```bash
 gcloud network-security authz-policies list \
