@@ -35,6 +35,8 @@ registries:
   - AGENT_REGISTRY_PATH
 ```
 
+Not in the official docs: `import` creates the resource only if none of that name exists; otherwise it overwrites the existing one with this file without an update mask, dropping its labels and other fields (an extension's change applies to every policy that uses it). Use a new name and first confirm that `gcloud network-services agent-gateways describe AGENT_GATEWAY_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND; if the resource exists, update it as in [manage-agent-gateways.md](./manage-agent-gateways.md) instead. The same applies to the other `import` commands on this page.
+
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
 ```bash
@@ -61,6 +63,8 @@ metadata:
 EOF
 ```
 
+Not in the official docs: use a new name; confirm first that `gcloud beta service-extensions authz-extensions describe AUTHORIZATION_EXTENSION_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND (see the egress gateway above).
+
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
 ```bash
@@ -84,6 +88,8 @@ customProvider:
       - "projects/PROJECT_ID/locations/LOCATION/authzExtensions/AUTHORIZATION_EXTENSION_NAME"
 EOF
 ```
+
+Not in the official docs: use a new name; confirm first that `gcloud network-security authz-policies describe AUTHORIZATION_POLICY_NAME --location=LOCATION --project=PROJECT_ID` fails with NOT_FOUND (see the egress gateway above).
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
@@ -126,6 +132,8 @@ protocols:
 googleManaged:
   governedAccessPath: CLIENT_TO_AGENT
 ```
+
+Not in the official docs: use a new name and confirm first that `describe` for it fails with NOT_FOUND (see the egress gateway above).
 
 Adapted (not in the official docs): added `--project=PROJECT_ID`, so the command operates on the same project as the `projects/PROJECT_ID/...` resource names in the YAML files on this page instead of the gcloud default project.
 
