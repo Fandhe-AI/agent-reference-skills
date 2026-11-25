@@ -28,9 +28,9 @@ Adapted (not in the official docs): the version is pinned (Notes).
 pip install google-genai==3.6.1
 ```
 
-Replace both `gs://cloud-samples-data/...` URIs below with the URIs of the training and validation datasets you prepared ([prepare-data.md](./prepare-data.md)); otherwise the job tunes on the source's sample data. The `# Example response:` comments below are the source's output for a `us-central1` job; for the `us` job above, expect `locations/us` in the resource names (Notes).
+The `# Example response:` comments below are the source's output for a `us-central1` job; for the `us` job above, expect `locations/us` in the resource names (Notes).
 
-Adapted (not in the official docs): removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and starts no new `get` after `MAX_WAIT_SECONDS`: each `get` gets the remaining time as its HTTP timeout (not a limit on the whole call), a state returned after the deadline is used as is (a late success counts), the state is checked before sleeping, and the sleep stops at the deadline; a wait timeout and a final state other than success exit with different messages, a success without `tuned_model.model` or `tuned_model.endpoint` exits too, and a `get` past its own timeout raises (Notes).
+Adapted (not in the official docs): the source's `gs://cloud-samples-data/...` URIs are replaced by inputs, as in the REST examples: set `VALIDATION` (`none` or `file`) for each run and write `training-dataset-uri.txt` (and, for `file`, `validation-dataset-uri.txt`) with the URIs of the datasets you prepared ([prepare-data.md](./prepare-data.md)) for this run (never reuse an earlier run's file); a missing file, a value that is not a `gs://` URI or another `VALIDATION` raises `SystemExit` before `client.tunings.tune` (Notes). Removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and starts no new `get` after `MAX_WAIT_SECONDS`: each `get` gets the time remaining right before it, after the state is printed, as its HTTP timeout (not a limit on the whole call), a state returned after the deadline is used as is (a late success counts), the state is checked before sleeping, and the sleep stops at the deadline; a wait timeout and a final state other than success exit with different messages, a success without `tuned_model.model` or `tuned_model.endpoint` exits too, and a `get` past its own timeout raises (Notes).
 
 ```python
 import time
@@ -45,12 +45,30 @@ from google.genai.types import (
 
 client = genai.Client(http_options=HttpOptions(api_version="v1beta1"))
 
+VALIDATION = "none"  # Set for each run: "none" or "file".
+
+
+def dataset_uri(path):
+    try:
+        with open(path) as f:
+            uri = f.read().rstrip("\n")
+    except OSError as e:
+        raise SystemExit(f"{path}: {e}")
+    if not uri.startswith("gs://") or len(uri) == len("gs://"):
+        raise SystemExit(f"{path}: not a gs:// URI")
+    return uri
+
+
+if VALIDATION not in ("none", "file"):
+    raise SystemExit("VALIDATION must be none or file")
 training_dataset = TuningDataset(
-    gcs_uri="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl",
+    gcs_uri=dataset_uri("training-dataset-uri.txt"),
 )
-validation_dataset = TuningValidationDataset(
-    gcs_uri="gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_validation_data.jsonl",
-)
+validation_dataset = None
+if VALIDATION == "file":
+    validation_dataset = TuningValidationDataset(
+        gcs_uri=dataset_uri("validation-dataset-uri.txt"),
+    )
 
 tuning_job = client.tunings.tune(
     base_model="gemini-3.5-flash",
@@ -75,10 +93,10 @@ running_states = set(
 MAX_WAIT_SECONDS = 24 * 60 * 60
 deadline = time.monotonic() + MAX_WAIT_SECONDS
 while tuning_job.state in running_states:
+    print(tuning_job.state)
     remaining = deadline - time.monotonic()
     if remaining <= 0:
         break
-    print(tuning_job.state)
     tuning_job = client.tunings.get(
         name=tuning_job.name,
         config={"http_options": {"timeout": max(1, int(remaining * 1000))}},
@@ -225,7 +243,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 - Hyperparameters: submit the first job without changing them; defaults are the recommended values from benchmarking. Epochs are adjusted automatically to the dataset size. Raise the learning rate multiplier to converge faster, lower it to avoid overfitting.
 - If you use a customer-managed service account, grant it `roles/aiplatform.tuningServiceAgent` and grant the Tuning Service Agent `roles/iam.serviceAccountTokenCreator` on that service account. For `serviceAccount`, the Discovery document (`aiplatform.v1`, `TuningJob`) says "Users starting the pipeline must have the `iam.serviceAccounts.actAs` permission on this service account."
 - Corrected from the official docs: the Python sample tunes `gemini-3.5-flash` with `evaluation_config` (a `FLUENCY` `Metric`, results under `output_gcs_uri`, a line the source leaves commented out), but the source offers `evaluationConfig` "For Gemini 2.5 and earlier models" in `us-central1`, and the supervised tuning page lists its supported models as `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`; the example omits it. To evaluate during tuning, tune one of those models with `GOOGLE_CLOUD_LOCATION=us-central1` and pass `evaluation_config` in `CreateTuningJobConfig`.
-- As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` and `tuned_model`, `tuned_model.model` and `tuned_model.endpoint` are set (all `Optional` in google-genai 3.6.1). The loop also waits on `JOB_STATE_QUEUED` ("The job has been just created or resumed and processing has not yet begun."), `JOB_STATE_CANCELLING`, `JOB_STATE_PAUSED` and `JOB_STATE_UPDATING`, the non-terminal values of `TuningJob.state` in Discovery `aiplatform.v1`; a timeout exits with "still ...". No `get` starts after the deadline; its `http_options.timeout` is the remaining time in milliseconds (google-genai 3.6.1 `HttpOptions.timeout`: "Timeout for the request in milliseconds."), passed to the HTTP client as `timeout` (`_api_client.py`); httpx applies it per operation ("5s timeout on all operations", httpx 0.28.1 `Timeout`), so a `get` can return after the deadline, and its state is used as is. A `get` that runs past its timeout raises the HTTP client's timeout error instead of exiting with "still ..." (with no client `retry_options` the SDK makes one attempt, `_api_client.py`).
+- As written in the source, the Python sample loops while `tuning_job.state` is `JOB_STATE_PENDING` or `JOB_STATE_RUNNING` and then reads `tuning_job.tuned_model`; it does not branch on the final state. Adapted from the official docs: the loop stops after `MAX_WAIT_SECONDS` (24 hours, not from the docs; the job keeps running), and the sample exits unless the state is `JOB_STATE_SUCCEEDED` and `tuned_model`, `tuned_model.model` and `tuned_model.endpoint` are set (all `Optional` in google-genai 3.6.1). The loop also waits on `JOB_STATE_QUEUED` ("The job has been just created or resumed and processing has not yet begun."), `JOB_STATE_CANCELLING`, `JOB_STATE_PAUSED` and `JOB_STATE_UPDATING`, the non-terminal values of `TuningJob.state` in Discovery `aiplatform.v1`; a timeout exits with "still ...". No `get` starts after the deadline; its `http_options.timeout` is the time remaining right before the call (after the state is printed), in milliseconds (google-genai 3.6.1 `HttpOptions.timeout`: "Timeout for the request in milliseconds."), passed to the HTTP client as `timeout` (`_api_client.py`); httpx applies it per operation ("5s timeout on all operations", httpx 0.28.1 `Timeout`), so a `get` can return after the deadline, and its state is used as is. A `get` that runs past its timeout raises the HTTP client's timeout error instead of exiting with "still ..." (with no client `retry_options` the SDK makes one attempt, `_api_client.py`).
 - For thinking models the source recommends the thinking level `MINIMAL` (Gemini 3 and later) or a thinking budget of `0` ("for Gemini 2.5 and earlier models") on tuned tasks. Set `0` only for Gemini 2.5 Flash and Flash-Lite: the thinking page says "You can't turn off thinking for Gemini 2.5 Pro." and lists 128 as its minimum budget.
 - Console create / list / details / cancel / test / metrics are available for Gemini 2.5 and earlier only. The source also shows Console, PowerShell, Colab Enterprise side-panel steps, the 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`), and the REST request with `evaluationConfig`; they are omitted here.
 - Agent Platform was formerly Vertex AI; the SDK shown is the Google Gen AI SDK (`google-genai`) with the Agent Platform endpoint and ADC. API keys of Google AI Studio belong to the `google-gemini-api` skill.
@@ -236,6 +254,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: the Gemini 3 and later example sends the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24), and the Gemini 2.5 and earlier example only to `LOCATION-aiplatform.googleapis.com` for a value shaped like a single region (letters, `-`, letters, digits; not checked against that list). Any other value, `global` included, stops the example. The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
 - Adapted from the official docs: the source's `curl` examples put the body in an ANSI-C quoted `$'...'` string; here `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` are read from files as data and inserted with `jq -n --arg` (needs `jq`), and an empty or missing training file stops the command. The source marks `VALIDATION_DATASET_URI` Optional. Not in the official docs: each run sets `VALIDATION` (`none` omits `validationDatasetUri`; `file` reads `validation-dataset-uri.txt`, and a missing, empty or non-`gs://` file stops the command), so a file left by an earlier run is not used unless that run says `file`. The check follows this page's "Cloud Storage URI"; Discovery `aiplatform.v1` also accepts a Multimodal Dataset resource name, which these examples do not.
+- Adapted from the official docs: the Python sample sets `gcs_uri` to `gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl` and `sft_validation_data.jsonl`, the source's sample data. The example reads the training URI from `training-dataset-uri.txt` and, with `VALIDATION = "file"`, the validation URI from `validation-dataset-uri.txt` (the same files and rule as the REST examples, trailing newlines removed), and raises `SystemExit` before `client.tunings.tune` on a file that cannot be opened, a value that does not start with `gs://` or has nothing after it, or a `VALIDATION` other than `none` or `file`. With `none`, `validation_dataset` is `None` (`CreateTuningJobConfig.validation_dataset` is `Optional[TuningValidationDataset]`, default `None`, google-genai 3.6.1).
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 
 ## Related
