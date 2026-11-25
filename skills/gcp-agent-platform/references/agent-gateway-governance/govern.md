@@ -10,7 +10,7 @@ Governance in Gemini Enterprise Agent Platform ("Agent Platform") is the framewo
 
 ### Recommended order of configuration
 
-Not in the official docs: in step 6, bind the agents or apps to the gateway after deploying it and before monitoring; the gateway governs only the traffic routed through it, so an audit report before binding covers nothing (gateway creation: [set-up-agent-gateway.md](./set-up-agent-gateway.md); Agent Runtime: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy).
+Not in the official docs: in step 6, after deploying the gateway and before monitoring, bind the agents or apps to it (it governs only the traffic routed through it), attach the authorization policies they need (on a Client-to-Agent gateway, without a `CONTENT_AUTHZ` policy inbound requests pass uninspected; [set-up-agent-gateway.md](./set-up-agent-gateway.md)), and confirm in audit mode that evaluation entries for the requests you care about are logged; otherwise an empty "would have been blocked" report means nothing (gateway creation: [set-up-agent-gateway.md](./set-up-agent-gateway.md); Agent Runtime: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-gateway-runtime-deploy).
 
 1. Provision Agent Identities (workload identities, SPIFFE IDs) for your agents.
 2. Register destinations (tools, MCP servers, endpoints, agents) in Agent Registry.
