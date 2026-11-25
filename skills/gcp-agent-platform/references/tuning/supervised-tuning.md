@@ -86,7 +86,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 
 ## Notes
 
-- Supported models (list from the source): Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash.
+- Supported models (list from the source): Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash. The model versions page lists October 20, 2026 as the retirement date of `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Limitations: supervised fine-tuning is not a Covered Service and is excluded from the SLO of any Service Level Agreement.
 - The global region does not support Customer-Managed Encryption Keys (CMEK) and does not support Data Residency Zones (DRZ). Tuned model artifacts (adapters) for global models are stored in the US region because Cloud Storage does not offer a global bucket location.
 - For models that support thinking, the source recommends the thinking level `MINIMAL` (Gemini 3 and later) or a thinking budget of `0` ("for Gemini 2.5 and earlier models") to improve performance and reduce costs for tuned tasks; SFT omits the thinking process. Set `0` only for Gemini 2.5 Flash and Flash-Lite: the thinking page says "You can't turn off thinking for Gemini 2.5 Pro." and lists 128 as its minimum budget. To tune multi-step reasoning with `HIGH` thinking level, use reinforcement learning fine-tuning.
