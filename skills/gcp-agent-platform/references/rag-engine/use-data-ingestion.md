@@ -163,7 +163,7 @@ The `id` field of the JSON response is `SHAREPOINT_DRIVE_ID`. Not in the officia
 GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root/children
 ```
 
-Not in the official docs: this lists only the top level. For a nested folder, list each parent's children with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/items/ITEM_ID/children` until you reach it (for these and the root list, follow `@odata.nextLink` until you find the item or none is returned), or get it by path with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root:/FOLDER/PATH`, and use its `id` (Notes). If you cannot identify the folder, do not import: without a folder ID the whole drive is imported.
+Not in the official docs: this lists only the top level. For a nested folder, list each parent's children with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/items/ITEM_ID/children` until you reach it (for these and the root list, follow `@odata.nextLink` until you find the item or none is returned), or get it by path with `GET https://graph.microsoft.com/v1.0/drives/SHAREPOINT_DRIVE_ID/root:/FOLDER/PATH`, and use its `id` (Notes). In the path forms (`sites/{hostname}:/...` and `root:/...`), percent-encode each path segment and keep `/` (a space as `%20`, `#` as `%23`, `%` as `%25`, other non-ASCII characters as UTF-8 bytes), and before using a returned `id`, check that the item's `name` and location are the folder you meant. If you cannot identify the folder, do not import: without a folder ID the whole drive is imported.
 
 ### Import from SharePoint (curl)
 

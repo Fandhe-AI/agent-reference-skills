@@ -106,7 +106,7 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with ANN (REST, Preview)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); `TREE_DEPTH` must be 2 or 3 and `LEAF_COUNT` digits, and the body is built with `jq` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); `TREE_DEPTH` must be 2 or 3 and `LEAF_COUNT` 1 to 2147483647 (`int32`), and the body is built with `jq` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -123,7 +123,8 @@ esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
 case "$TREE_DEPTH" in 2|3) ;; *) echo "TREE_DEPTH must be 2 or 3" >&2; exit 1 ;; esac
-case "$LEAF_COUNT" in ""|*[^$DIGIT]*) echo "LEAF_COUNT must be digits" >&2; exit 1 ;; esac
+case "$LEAF_COUNT" in ""|*[^$DIGIT]*|???????????*) echo "LEAF_COUNT must be digits, 1 to 2147483647" >&2; exit 1 ;; esac
+[ "$LEAF_COUNT" -ge 1 ] && [ "$LEAF_COUNT" -le 2147483647 ] || { echo "LEAF_COUNT must be digits, 1 to 2147483647" >&2; exit 1; }
 BODY=$(set -o pipefail; head -c 1048577 corpus-display-name.txt | jq -n --rawfile name /dev/stdin --arg depth "$TREE_DEPTH" --arg leaves "$LEAF_COUNT" 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
       "display_name" : ($name | text("corpus-display-name.txt")),
@@ -200,6 +201,8 @@ Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit n
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") -H "Content-Type: application/json; charset=utf-8" -d "" "https://serviceusage.googleapis.com/v1beta1/projects/PROJECT_ID/services/aiplatform.googleapis.com:generateServiceIdentity" )
 ```
+
+Not in the official docs: the call returns a long-running `Operation` (`serviceusage.services.generateServiceIdentity`, Discovery `serviceusage.v1beta1`). Poll its `name` with `GET https://serviceusage.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`, stop on `error`, and then check the RAG Engine service agent as above before granting the key.
 
 ### Create a corpus with CMEK (Python)
 
