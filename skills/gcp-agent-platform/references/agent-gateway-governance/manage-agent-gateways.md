@@ -33,23 +33,9 @@ gcloud network-services agent-gateways export AGENT_GATEWAY_NAME \
  --project=PROJECT_ID
 ```
 
-In the exported file keep `protocols`, `googleManaged.governedAccessPath` (it cannot be changed after the gateway is created; the example below shows an Agent-to-Anywhere gateway, so keep the exported value such as `CLIENT_TO_AGENT` for other gateways), `registries` (unchanged, as exported), `description`, `labels` and `etag`, remove output-only fields (`createTime`, `updateTime`, `agentGatewayCard`, `selfLink`), and point `agentConnectivityTemplate` at the new template (project number, not project ID; this applies to `agentConnectivityTemplate` only):
+In the exported file change only `agentConnectivityTemplate`, to `projects/PROJECT_NUMBER/locations/LOCATION/agentConnectivityTemplates/NEW_TEMPLATE_NAME` (project number, not project ID), keep every other field as exported (including `etag`, `labels` and `description`), and remove the output-only fields (`createTime`, `updateTime`, `agentGatewayCard`, `selfLink`); then import it:
 
 Not in the official docs: in gcloud 593.0.0 (`import.yaml` and the YAML command translator) the import sends the file to `agentGateways.patch` without an update mask, and with no mask "all fields will be overwritten" (Discovery `networkservices.v1`); use this import only if the exported file contains `etag`, which makes it fail with 409 ABORTED if the gateway changed after the export (Notes); if it has no `etag`, stop. On a 409, export again and redo only the `agentConnectivityTemplate` change.
-
-Adapted (not in the official docs): the `registries` entry is the placeholder `AGENT_REGISTRY_PATH` (as in set-up-agent-gateway.md) for the exported value, instead of a URI rebuilt with `PROJECT_NUMBER`, and `etag` is shown with the placeholder `EXPORTED_ETAG` (Notes).
-
-```yaml
-name: projects/PROJECT_NUMBER/locations/LOCATION/agentGateways/AGENT_GATEWAY_NAME
-protocols:
-  - MCP
-googleManaged:
-  governedAccessPath: AGENT_TO_ANYWHERE
-registries:
-  - AGENT_REGISTRY_PATH
-agentConnectivityTemplate: projects/PROJECT_NUMBER/locations/LOCATION/agentConnectivityTemplates/NEW_TEMPLATE_NAME
-etag: EXPORTED_ETAG
-```
 
 ```bash
 gcloud network-services agent-gateways import AGENT_GATEWAY_NAME \
@@ -152,7 +138,7 @@ gcloud network-security authz-policies list \
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/gateways/manage-agent-gateways (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - CLI tracks (gcloud 593.0.0 help): `service-extensions authz-extensions import` is GA as well as beta, so the GA command from the source is kept; set-up-agent-gateway.md imports the extension with `gcloud beta` as its source does.
 - `AgentGateway.etag` (Discovery `networkservices.v1`): "If the provided etag does not match the server's etag, the request will fail with a 409 ABORTED error." `AuthzExtension` has no such field.
-- Adapted from the official docs: the update example wrote `- //agentregistry.googleapis.com/projects/PROJECT_NUMBER/locations/LOCATION` under `registries`, while the source explains `PROJECT_NUMBER` only for `agentConnectivityTemplate` ("requires the project number rather than the project ID"), the set-up examples use `PROJECT_ID` there, and the Discovery document (`networkservices.v1`, `AgentGateway.registries`) gives the format `//agentregistry.googleapis.com/projects/{project}/locations/{location}/`.
+- Not reproduced: the source's update YAML lists only `name`, `protocols`, `googleManaged`, `registries` and `agentConnectivityTemplate`, so importing it as shown would overwrite `description`, `labels` and the other fields; it also writes `- //agentregistry.googleapis.com/projects/PROJECT_NUMBER/locations/LOCATION` under `registries`, while the source explains `PROJECT_NUMBER` only for `agentConnectivityTemplate` ("requires the project number rather than the project ID"), the set-up examples use `PROJECT_ID` there, and the Discovery document (`networkservices.v1`, `AgentGateway.registries`) gives the format `//agentregistry.googleapis.com/projects/{project}/locations/{location}/`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related

@@ -152,7 +152,7 @@ The source sends this body with the access token as in [grounding-with-google-se
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is decoded as strict UTF-8 and parsed with `json.loads`, so a body that isn't UTF-8 (UTF-16 or UTF-32 included; a UTF-8 BOM is also rejected), isn't valid JSON, contains `NaN`, `Infinity` or a number that overflows to infinity (such as `1e999`), or is nested too deeply (`RecursionError`) also gets the fixed `400`, as does a `query` that isn't valid UTF-8 (a lone surrogate such as `\ud800`, which `json.loads` accepts) (Notes).
+Adapted (not in the official docs): a request other than `POST` gets `405` with `Allow: POST`; the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is decoded as strict UTF-8 and parsed with `json.loads`, so a body that isn't UTF-8 (UTF-16 or UTF-32 included; a UTF-8 BOM is also rejected), isn't valid JSON, contains `NaN`, `Infinity` or a number that overflows to infinity (such as `1e999`), or is nested too deeply (`RecursionError`) also gets the fixed `400`, as does a `query` that isn't valid UTF-8 (a lone surrogate such as `\ud800`, which `json.loads` accepts) (Notes).
 
 ```python
 import json
@@ -188,7 +188,7 @@ def custom_search_wrapper(request):
         return 'Request body too large', 413
 
     if request.method != 'POST':
-        return 'Only POST requests are accepted', 405
+        return 'Only POST requests are accepted', 405, {'Allow': 'POST'}
 
     try:
         request_json = (json.loads(request.get_data().decode('utf-8'), parse_constant=reject_constant,
