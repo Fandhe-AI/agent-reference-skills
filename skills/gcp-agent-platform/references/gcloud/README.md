@@ -1,0 +1,5 @@
+# gcloud command groups
+
+| Name | Description | Path |
+|---|---|---|
+| gcloud agent-identity | 99 commands across release tracks (partially added: 20 / 21 pages so far; for pages not listed, see the official reference) | [agent-identity/README.md](./agent-identity/README.md) |
