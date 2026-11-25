@@ -25,15 +25,23 @@ for response in responses:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
 
-The get, cancel and delete REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `TUNING_JOB_REGION` to `us` (`aiplatform.us.rep.googleapis.com`). For a Gemini 2.5 and earlier job in a single region such as `us-central1` (as created by the Gemini 2.5 and earlier REST example in use.md), the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` (`https://REGION-aiplatform.googleapis.com` for the model) with the same path. Not in the official docs: get, list and cancel a job in the location it was created in.
+The get, cancel and delete REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `LOCATION` to `us` (the source's `TUNING_JOB_REGION`, and `REGION` for the model). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` (`https://REGION-aiplatform.googleapis.com` for the model) with the same path; it is not shown here. Not in the official docs: get, list and cancel a job in the location it was created in.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+PROJECT_ID=PROJECT_ID
+LOCATION=us
+( set +x; set +a; unset TOKEN API_HOST
+case "${LOCATION}" in
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs/TUNING_JOB_ID" )
+     "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID" )
 ```
 
 ```python
@@ -49,15 +57,23 @@ def cancel_tuning_job(tuning_job_name: str) -> None:
     client.tunings.cancel(name=tuning_job_name)
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+PROJECT_ID=PROJECT_ID
+LOCATION=us
+( set +x; set +a; unset TOKEN API_HOST
+case "${LOCATION}" in
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d "" \
-     "https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs/TUNING_JOB_ID:cancel" )
+     "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID:cancel" )
 ```
 
 ### Evaluate the tuned model
@@ -168,29 +184,37 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 This is the source's `models.delete` request, which deletes the whole model with every version. Not in the official docs: run it after the `endpoints.undeployModel` operation is `done` (call it on each `endpoint` in the model's `deployedModels`, with its `deployedModelId`, Discovery `aiplatform.v1`); the fence deletes the model that the tuning job `TUNING_JOB_ID` itself names, and stops unless that model has exactly one version. Pause other updates to the model (uploads, copies or tuning jobs that add versions to it) until the delete operation is done: the version check and the `DELETE` are separate requests (Notes). If the model has more versions, or for the copy in `global`, this page gives no command: see `models.deleteVersion` in the REST reference and https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/versioning.
 
-Adapted (not in the official docs): the source's typed `MODEL_ID` is replaced by the job's `tunedModel.model`; the `DELETE` is sent only if that name is a versioned model of `PROJECT_ID` or `PROJECT_NUMBER` in `REGION`, `models.get` of it returns the same model and `versionId` and no `deployedModels`, and `models.listVersions` lists that version only (Notes). Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): the source's typed `MODEL_ID` is replaced by the job's `tunedModel.model`; the `DELETE` is sent only if that name is a versioned model of `PROJECT_ID` or `PROJECT_NUMBER` in `LOCATION`, `models.get` of it returns the same model and `versionId` and no `deployedModels`, and `models.listVersions` lists that version only (Notes). Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes).
 
 ```bash
-( set +x; set +a; set -o pipefail; unset TOKEN MODEL_NAME MODEL VERSIONS
+PROJECT_ID=PROJECT_ID
+PROJECT_NUMBER=PROJECT_NUMBER
+LOCATION=us
+( set +x; set +a; set -o pipefail; unset TOKEN API_HOST MODEL_NAME MODEL VERSIONS
+case "${LOCATION}" in
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] || exit 1
 get() { curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://aiplatform.REGION.rep.googleapis.com/v1/$1"; }
-MODEL_NAME=$(get "projects/PROJECT_ID/locations/REGION/tuningJobs/TUNING_JOB_ID" | jq -er '.tunedModel.model | strings') || { echo "tuningJobs.get failed or the job has no tuned model" >&2; exit 1; }
+     "https://${API_HOST}/v1/$1"; }
+MODEL_NAME=$(get "projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID" | jq -er '.tunedModel.model | strings') || { echo "tuningJobs.get failed or the job has no tuned model" >&2; exit 1; }
 case "$MODEL_NAME" in
   *@*@*|*[!/_.@[:alnum:]-]*|*..*|*@*[!0123456789]*|*/models/*/*) MODEL_NAME= ;;
-  projects/PROJECT_ID/locations/REGION/models/?*@?*|projects/PROJECT_NUMBER/locations/REGION/models/?*@?*) ;;
+  "projects/${PROJECT_ID}/locations/${LOCATION}/models/"?*@?*|"projects/${PROJECT_NUMBER}/locations/${LOCATION}/models/"?*@?*) ;;
   *) MODEL_NAME= ;;
 esac
 [ -n "$MODEL_NAME" ] || { echo "not a versioned model of this project and region" >&2; exit 1; }
 MODEL=$(get "$MODEL_NAME") || { echo "models.get failed" >&2; exit 1; }
-printf '%s' "$MODEL" | jq -e --arg n "$MODEL_NAME" '($n | split("@")) as [$m, $v] | .versionId == $v and (.name | strings | split("@") | length <= 2 and (.[1] // $v) == $v and (.[0] | split("/") | .[0] == "projects" and (.[1] == "PROJECT_ID" or .[1] == "PROJECT_NUMBER") and .[2:] == ($m | split("/"))[2:]))' >/dev/null || { echo "not the expected model version" >&2; exit 1; }
+printf '%s' "$MODEL" | jq -e --arg n "$MODEL_NAME" --arg p "$PROJECT_ID" --arg pn "$PROJECT_NUMBER" '($n | split("@")) as [$m, $v] | .versionId == $v and (.name | strings | split("@") | length <= 2 and (.[1] // $v) == $v and (.[0] | split("/") | .[0] == "projects" and (.[1] == $p or .[1] == $pn) and .[2:] == ($m | split("/"))[2:]))' >/dev/null || { echo "not the expected model version" >&2; exit 1; }
 printf '%s' "$MODEL" | jq -e '(.deployedModels // []) | length == 0' >/dev/null || { echo "model version still deployed" >&2; exit 1; }
 VERSIONS=$(get "${MODEL_NAME%@*}:listVersions") || { echo "models.listVersions failed" >&2; exit 1; }
 printf '%s' "$VERSIONS" | jq -e --arg v "${MODEL_NAME#*@}" '(.nextPageToken // "") == "" and (.models | type == "array") and ([.models[].versionId] == [$v])' >/dev/null || { echo "the model has other versions (for example, BASE_MODEL was a tuned model); nothing deleted" >&2; exit 1; }
 curl -q --globoff --fail-with-body -X DELETE \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://aiplatform.REGION.rep.googleapis.com/v1/${MODEL_NAME%@*}" )
+     "https://${API_HOST}/v1/${MODEL_NAME%@*}" )
 ```
 
 Not in the official docs: the delete returns an operation; the model is deleted only when that operation is `done` without `error`.
@@ -211,6 +235,7 @@ Not in the official docs: the delete returns an operation; the model is deleted 
 - Model validation metrics (when a validation dataset is configured): `/eval_total_loss` (loss for the validation dataset at a validation step), `/eval_fraction_of_correct_next_step_preds` (the token accuracy at a validation step), `/eval_num_predictions` (number of predicted tokens at a validation step). "If you don't specify a validation dataset when you create the tuning job, only the visualizations for the tuning metrics are available." Viewing tuning metrics in the console is only available for Gemini 2.5 and earlier models.
 - The source also shows Console steps, PowerShell, and the Gemini 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`); they are not repeated as examples here, and the host switch is described before the first REST example.
 - Agent Platform was formerly Vertex AI.
+- Adapted from the official docs: the get, cancel and delete examples build the host from `LOCATION` and send the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24); any other value stops them before the token is read, as in [use.md](./use.md).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.

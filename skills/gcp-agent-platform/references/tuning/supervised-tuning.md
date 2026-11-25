@@ -26,7 +26,7 @@ Gemini 3 and later:
 https://aiplatform.TUNING_JOB_REGION.rep.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs
 ```
 
-Gemini 2.5 and earlier:
+Gemini 2.5 and earlier (listed as retired, Notes):
 
 ```text
 https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/TUNING_JOB_REGION/tuningJobs
@@ -62,7 +62,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 | Supported endpoint for tuned model serving | `us` and `eu` multi-region endpoints, and `global` |
 | UI support | No |
 
-### Dataset limits: Gemini 2.5 Flash, Gemini 2.5 Flash-Lite
+### Dataset limits: Gemini 2.5 Flash, Gemini 2.5 Flash-Lite (listed as retired, Notes)
 
 | Specification | Value |
 |---|---|
@@ -73,7 +73,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 | Maximum training dataset size | 10M text-only examples or 300K multimodal examples |
 | Adapter size | Supported values are 1, 2, 4, 8, and 16 |
 
-### Dataset limits: Gemini 2.5 Pro
+### Dataset limits: Gemini 2.5 Pro (listed as retired, Notes)
 
 | Specification | Value |
 |---|---|
@@ -86,7 +86,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 
 ## Notes
 
-- Supported models (list from the source): Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash. The model versions page lists October 20, 2026 as the retirement date of `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Supported models (list from the source): Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash. Listed as retired: the model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026, so do not start new jobs on them. Current: `gemini-3.5-flash-lite` July 21, 2027 or later, `gemini-3.5-flash` May 19, 2027 or later, `gemini-3.1-flash-lite` May 7, 2027 or later (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Limitations: supervised fine-tuning is not a Covered Service and is excluded from the SLO of any Service Level Agreement.
 - The global region does not support Customer-Managed Encryption Keys (CMEK) and does not support Data Residency Zones (DRZ). Tuned model artifacts (adapters) for global models are stored in the US region because Cloud Storage does not offer a global bucket location.
 - For models that support thinking, the source recommends the thinking level `MINIMAL` (Gemini 3 and later) or a thinking budget of `0` ("for Gemini 2.5 and earlier models") to improve performance and reduce costs for tuned tasks; SFT omits the thinking process. Set `0` only for Gemini 2.5 Flash and Flash-Lite: the thinking page says "You can't turn off thinking for Gemini 2.5 Pro." and lists 128 as its minimum budget. To tune multi-step reasoning with `HIGH` thinking level, use reinforcement learning fine-tuning.
@@ -96,7 +96,7 @@ https://TUNING_JOB_REGION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locat
 - Quota: enforced on the number of concurrent tuning jobs. Every project has a default quota to run at least one tuning job. This is a global quota shared across all regions and supported models; request additional quota for `Global concurrent tuning jobs`. For automatic evaluation during tuning see the Gen AI evaluation service quotas.
 - Pricing: training tokens = tokens in the training dataset multiplied by the number of epochs. Inference costs for the tuned model still apply, at the same price for each stable Gemini version. Evaluations run during tuning are charged as batch prediction jobs. Prices are not copied; see https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#model-tuning.
 - Use cases named by the source: classification (specific word or phrase output), summarization in a specific format (for example removing PII), extractive question answering, chat persona; also when prompts are not consistent enough, the task is too complicated to define in a prompt, or to shorten context by removing few-shot examples.
-- Evaluating tuned models: tuning and validation metrics after the job, or the integrated Gen AI evaluation service (Preview), which supports these interfaces, models and regions: "**Supported interfaces**: Google Gen AI SDK and REST API."; "**Supported models**: `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`."; supported regions are listed at https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#supported-regions.
+- Evaluating tuned models: tuning and validation metrics after the job, or the integrated Gen AI evaluation service (Preview), which supports these interfaces, models and regions: "**Supported interfaces**: Google Gen AI SDK and REST API."; "**Supported models**: `gemini-2.5-pro`, `gemini-2.5-flash`, and `gemini-2.5-flash-lite`." (all listed as retired, above); supported regions are listed at https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/evaluation-overview#supported-regions.
 - Agent Platform was formerly Vertex AI.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - The source labels the two `tuningJobs` URLs `bash`; they are URLs, not commands, so they are shown as `text`.
