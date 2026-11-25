@@ -53,7 +53,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the API key is read from an environment variable instead of being a string literal in code; the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer and, if present, the source URIs, for diagnosis (Notes). `api_auth` is the source's field; Discovery marks it deprecated (Notes).
+Adapted (not in the official docs): the API key is read from an environment variable instead of being a string literal in code; the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date; the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty, and stops as not grounded if `grounding_metadata` is missing or has no `grounding_chunks` or `grounding_supports`; only then does it print the answer and, if present, the source URIs, for diagnosis (Notes). `api_auth` is the source's field; Discovery marks it deprecated (Notes).
 
 ```python
 import os
@@ -102,10 +102,11 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
-print(response.text)
 metadata = candidate.grounding_metadata
-chunks = (metadata.grounding_chunks if metadata else None) or []
-uris = [chunk.retrieved_context.uri for chunk in chunks if chunk.retrieved_context and chunk.retrieved_context.uri]
+if not metadata or not metadata.grounding_chunks or not metadata.grounding_supports:
+    raise SystemExit("not grounded: no grounding chunks or grounding supports in the response")
+print(response.text)
+uris = [chunk.retrieved_context.uri for chunk in metadata.grounding_chunks if chunk.retrieved_context and chunk.retrieved_context.uri]
 for uri in uris:
     print(uri)
 if not uris:

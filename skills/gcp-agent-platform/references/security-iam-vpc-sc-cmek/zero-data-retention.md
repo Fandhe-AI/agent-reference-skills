@@ -83,9 +83,9 @@ The response, as shown in the source (it is an operation: check that it is `done
 
 ### Turn durable caching off or on
 
-The same `PATCH` request with another body, sent to `.../cacheConfig?updateMask=retention_config` so that only the retention setting changes and `disableCache` keeps its stored value (Notes).
+The same `PATCH` request with another body, sent to `.../cacheConfig?updateMask=retention_config` so that only the retention setting changes and `disableCache` keeps its stored value (Notes). While `disableCache` is `true` caching stays off ("If set to true, disables GenAI caching.", Discovery `aiplatform.v1`, `CacheConfig`), so neither body turns caching on; to do that, re-enable implicit caching first (Notes, "Re-enabling implicit caching").
 
-Turn off durable caching (keep in-memory caching):
+Turn off durable caching (in-memory caching stays on only if implicit caching is on):
 
 Adapted (not in the official docs): `"disableCache": false` is removed from the body, and the request uses `updateMask=retention_config` (Notes).
 
@@ -117,8 +117,8 @@ Adapted (not in the official docs): `"disableCache": false` is removed from the 
 
 | Name | Type | Default | Description |
 |---|---|---|---|
-| `retentionConfig.retentionType` | string | `DURABLE` | `DURABLE`: Durable and in-memory caching enabled (default); `EPHEMERAL`: Durable caching off, in-memory caching on. |
-| `disableCache` | boolean | — | `true`: implicit caching (in-memory and durable) off; explicit caches are not covered. |
+| `retentionConfig.retentionType` | string | `DURABLE` | `DURABLE`: Durable and in-memory caching enabled (default); `EPHEMERAL`: Durable caching off, in-memory caching on. Applies only while `disableCache` isn't `true`. |
+| `disableCache` | boolean | — | `true`: implicit caching (in-memory and durable) off, whatever `retentionConfig` says; explicit caches are not covered. |
 
 ## Notes
 

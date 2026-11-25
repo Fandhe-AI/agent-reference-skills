@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer and, if present, the source URIs and the Search Suggestions HTML (Notes). Replace or remove the example domains (`domain.com`, `domain2.com`). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty, and stops as not grounded if `grounding_metadata` is missing or has no `grounding_chunks` or `grounding_supports`; only then does it print the answer and, if present, the source URIs and the Search Suggestions HTML (Notes). Replace or remove the example domains (`domain.com`, `domain2.com`). This output is for diagnosis; to show a response to users you must meet the source's display requirements: inline citations (`groundingSupports[].segment` and `groundingChunkIndices`), the list of sources, and the Search Suggestions (`searchEntryPoint.renderedContent`) (Search Suggestions section below and Notes).
 
 ```python
 from google import genai
@@ -62,12 +62,13 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
-print(response.text)
 metadata = candidate.grounding_metadata
-if metadata and metadata.search_entry_point and metadata.search_entry_point.rendered_content:
+if not metadata or not metadata.grounding_chunks or not metadata.grounding_supports:
+    raise SystemExit("not grounded: no grounding chunks or grounding supports in the response")
+print(response.text)
+if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
     print(metadata.search_entry_point.rendered_content)
-chunks = (metadata.grounding_chunks if metadata else None) or []
-uris = [chunk.web.uri for chunk in chunks if chunk.web and chunk.web.uri]
+uris = [chunk.web.uri for chunk in metadata.grounding_chunks if chunk.web and chunk.web.uri]
 for uri in uris:
     print(uri)
 if not uris:
@@ -114,7 +115,7 @@ Adapted (not in the official docs): the `model` field is removed (Notes).
 }
 ```
 
-Not in the official docs: the command sends the prompt and `googleSearch` only; add `exclude_domains` and `toolConfig` to the `jq` object if you need them. The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does, and meet the display requirements (inline citations, list of sources, Search Suggestions).
+Not in the official docs: the command sends the prompt and `googleSearch` only; add `exclude_domains` and `toolConfig` to the `jq` object if you need them. The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` (with `groundingChunks` and `groundingSupports`) as the Python example does, and meet the display requirements (inline citations, list of sources, Search Suggestions).
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, one larger than 1 MiB (a local guard checked before `jq` and the token, not an API limit), or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
