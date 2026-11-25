@@ -60,22 +60,22 @@ curl -q --globoff --fail-with-body -X POST \
 | Gemini 3.8 Flash (`gemini-3.8-flash`) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
 | Gemini 3.8 Flash Cyber (`gemini-3.8-flash-cyber`) | Yes |   |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.7 Flash (`gemini-3.7-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 3.6 Flash (`gemini-3.6-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.6 Flash (`gemini-3.6-flash`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   | Yes |   |   |   |
 | Gemini 3.5 Flash (`gemini-3.5-flash`) | Yes | Yes |   | Yes |   | Yes |   | Yes | Yes | Yes | Yes | Yes |   |
 | Gemini 3.5 Transcribe (`gemini-3.5-transcribe, gemini-3.5-transcribe-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash Image (`gemini-3.1-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 3.1 Flash-Lite (`gemini-3.1-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Flash, 128k (`gemini-2.5-flash`) | Yes | Yes | Yes | Yes | Yes | Yes |   | Yes | Yes | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash, 1M (`gemini-2.5-flash`) | Yes | Yes |   | Yes |   |   |   |   |   |   |   | Yes |   |
+| Gemini 2.5 Flash, 128k (`gemini-2.5-flash`) (past retirement date) | Yes | Yes | Yes | Yes | Yes | Yes |   | Yes | Yes | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash, 1M (`gemini-2.5-flash`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   |   | Yes |   |
 | Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Pro, 1M (`gemini-2.5-pro`) | Yes | Yes |   | Yes |   |   |   |   |   |   |   |   |   |
-| Gemini 2.5 Pro, 64k (`gemini-2.5-pro`) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
-| Tuning for Gemini 2.5 Flash (`gemini-2.5-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Tuning for Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
-| Tuning for Gemini 2.5 Pro (`gemini-2.5-pro`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 1M (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 64k (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
+| Tuning for Gemini 2.5 Flash (`gemini-2.5-flash`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Pro (`gemini-2.5-pro`) (past retirement date) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini Embeddings (`gemini-embedding-001`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Gemini Embedding 2 (`gemini-embedding-2`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
 | Chirp 2: Transcription (`chirp_2`) |   |   |   |   |   |   | Yes |   |   |   |   | Yes |   |
@@ -106,9 +106,9 @@ curl -q --globoff --fail-with-body -X POST \
 | Anthropic's Anthropic's Claude Opus 4.6 on Google Cloud | Yes | Yes | Yes |   | Yes |   |
 | Anthropic's Claude Sonnet 4.5 on Google Cloud (deprecated) | Yes | Yes | Yes |   | Yes |   |
 | Anthropic's Anthropic's Claude Sonnet 4.6 on Google Cloud | Yes | Yes | Yes |   |   |   |
-| Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated) | Yes | Yes | Yes |   |   |   |
-| Anthropic's Claude 3 Haiku on Google Cloud (deprecated) | Yes | Yes | Yes |   | Yes |   |
-| Anthropic's Claude 3.7 Sonnet on Google Cloud (deprecated) | Yes | Yes | Yes |   |   |   |
+| Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   |   |   |
+| Anthropic's Claude 3 Haiku on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Claude 3.7 Sonnet on Google Cloud (deprecated; past shutdown date) | Yes | Yes | Yes |   |   |   |
 | Codestral 2 | Yes | Yes |   | Yes |   |   |
 | Mistral Medium 3 | Yes | Yes |   | Yes |   |   |
 | Mistral OCR (25.05) | Yes | Yes |   | Yes |   |   |
@@ -138,7 +138,7 @@ curl -q --globoff --fail-with-body -X POST \
 - European locational endpoints: local in-country processing varies by model type (specific models may have local processing in France or Germany, while others are processed within the broader EU multi-region boundary).
 - A checkmark under **US multi-region** or **EU multi-region** applies when you call a supported `us` or `eu` multi-region endpoint or a supported US or EU single-region endpoint. Example: `gemini-embedding-001` doesn't support the `us` or `eu` multi-region endpoints, but requests to single-region endpoints such as `us-central1` or `europe-west4` are processed within that multi-region.
 - Model names in the partner table are copied as the source writes them (including the repeated "Anthropic's Anthropic's" wording and the "(deprecated)" markers). Claude model configuration itself belongs to the `anthropic-*` skills.
-- The model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026 and `gemini-3.6-flash` November 19, 2026, so don't start new work on them; `gemini-live-2.5-flash-native-audio` December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21). Likewise for partner models: Claude 3.5 Haiku was to be shut down July 5, 2026, Claude 3 Haiku August 23, 2026 and Claude 3.7 Sonnet May 11, 2026; Claude Sonnet 4.5 will be on November 30, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/deprecations/partner-models, retrieved 2026-11-21).
 - Blank cells mean no checkmark in the source. Supported endpoints for each model are on the Deployments and endpoints page; supported capabilities per model are on the Supported capabilities page.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models (multi-region endpoints section). Claude request formats belong to the `anthropic-*` skills; the block is shown only for the multi-region endpoint and location.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)

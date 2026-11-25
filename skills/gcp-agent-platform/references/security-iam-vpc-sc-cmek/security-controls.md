@@ -62,9 +62,9 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 | Gemini 3.7 Flash | Online prediction | Yes | Yes | Yes | Yes |
 | Gemini 3.7 Flash | Batch inference | Yes | Yes | Yes | No |
 | Gemini 3.7 Flash | Context caching | Yes | Yes | Yes | Yes |
-| Gemini 3.6 Flash | Online prediction | Yes | Yes | Yes | Yes |
-| Gemini 3.6 Flash | Batch inference | Yes | Yes | Yes | No |
-| Gemini 3.6 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.6 Flash (past retirement date) | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.6 Flash (past retirement date) | Batch inference | Yes | Yes | Yes | No |
+| Gemini 3.6 Flash (past retirement date) | Context caching | Yes | Yes | Yes | Yes |
 | Gemini 3.5 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
 | Gemini 3.5 Flash-Lite | Batch inference | Yes | No | Yes | No |
 | Gemini 3.5 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
@@ -87,26 +87,26 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 | Gemini 3.1 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
 | Gemini 3.1 Flash-Lite | Batch inference | Yes | No | Yes | No |
 | Gemini 3.1 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Pro | Online prediction | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Pro | Batch inference | Yes | No | Yes | No |
-| Gemini 2.5 Pro | Tuning | Yes | Yes | Yes | No |
-| Gemini 2.5 Pro | Context caching | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Pro | RAG Engine | No | Yes | Yes | No |
-| Gemini 2.5 Pro | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Pro (past retirement date) | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Pro (past retirement date) | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Pro (past retirement date) | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Pro (past retirement date) | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Pro (past retirement date) | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Pro (past retirement date) | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
 | Gemini 2.5 Flash Image | Online prediction | Yes | Yes | Yes | Yes |
 | Gemini 2.5 Flash Image | Batch inference | Yes | No | Yes | No |
-| Gemini 2.5 Flash | Online prediction | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash | Batch inference | Yes | No | Yes | No |
-| Gemini 2.5 Flash | Tuning | Yes | Yes | Yes | No |
-| Gemini 2.5 Flash | Context caching | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash | RAG Engine | No | Yes | Yes | No |
-| Gemini 2.5 Flash | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
-| Gemini 2.5 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash-Lite | Batch inference | Yes | No | Yes | No |
-| Gemini 2.5 Flash-Lite | Tuning | Yes | Yes | Yes | No |
-| Gemini 2.5 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
-| Gemini 2.5 Flash-Lite | RAG Engine | No | Yes | Yes | No |
-| Gemini 2.5 Flash-Lite | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Flash (past retirement date) | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash (past retirement date) | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Flash (past retirement date) | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Flash (past retirement date) | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash (past retirement date) | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Flash (past retirement date) | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Flash-Lite (past retirement date) | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash-Lite (past retirement date) | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Flash-Lite (past retirement date) | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Flash-Lite (past retirement date) | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash-Lite (past retirement date) | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Flash-Lite (past retirement date) | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
 | Gemini 2.5 Flash with Gemini Live API native audio | Online prediction | Yes | No | Yes | Yes |
 | Gemini 3.5 Transcribe | Online prediction | Yes | Yes | Yes | Yes |
 | Deferred tier | Deferred model calls | No | No | Yes | Yes |
@@ -127,7 +127,7 @@ gcloud kms keys add-iam-policy-binding KEY_NAME \
 - Security controls are not supported for preview models.
 - Prompt logging for Partner and Open Models (MaaS) is turned off by default and adheres to the Agent Platform Zero Data Retention policy (see `zero-data-retention.md` in this category).
 - Adapted from the official docs: the source page is one table with a heading row per model or feature group and icons labeled "Supported" / "Not supported"; here each heading is a column of its rows and the icons are `Yes` / `No`. The Markdown twin of the page, retrieved the same day, drops most heading rows and lacks the Gemini 4 Neon blocks, the Tuning row of Gemini 3.8 Flash and the Deferred tier row, so the table comes from the rendered page (retrieved 2026-11-25, "Last updated 2026-11-24 UTC"). It names models that pages retrieved earlier don't have (such as Gemini 4 Neon).
-- The model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026 and `gemini-3.6-flash` November 19, 2026, so don't start new work on them; `gemini-live-2.5-flash-native-audio` December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Adapted from the official docs: the source table doesn't mark retired models; rows marked "past retirement date" are for models whose retirement date on the model versions page has passed (as of 2026-11-25; date; replacement listed there), so don't choose them for new work: Gemini 2.5 Pro (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash`), Gemini 2.5 Flash and Gemini 2.5 Flash-Lite (October 20, 2026; `gemini-3.8-flash` or `gemini-3.5-flash-lite`) and Gemini 3.6 Flash (November 19, 2026; `gemini-3.8-flash`). `gemini-live-2.5-flash-native-audio` retires December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls (retrieved 2026-11-25; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
