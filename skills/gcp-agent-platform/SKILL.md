@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform。旧 Vertex AI）のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `tuning` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（`gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - 概要・セットアップ・認証・SDK（Google Gen AI SDK）・Gemini Developer API からの移行
 - Gemini モデルの利用（text generation・structured output・function calling・thinking・grounding・context caching・batch inference・embeddings・Live API）
@@ -42,6 +42,7 @@ skills/gcp-agent-platform/
     embeddings/                      # 5 ページ
     live-api/                        # 8 ページ
     model-garden-open-partner-models/   # 12 ページ
+    tuning/                          # 5 ページ
     evaluation/                      # 12 ページ
     consumption-provisioned-throughput/ # 8 ページ
     safety-responsible-ai/           # 8 ページ
@@ -65,7 +66,7 @@ skills/gcp-agent-platform/
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. 旧名で探されたとき → Vertex AI は Agent Platform、Agent Engine は Agent Runtime、Vector Search 2.0 は Agent Retrieval を引く
 
-未投入カテゴリ（`gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `tuning` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://deepreview.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 、https://ml.googleapis.com/$discovery/rest?version=v1 、https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1alpha ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（`gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://deepreview.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 、https://ml.googleapis.com/$discovery/rest?version=v1 、https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1alpha ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -79,6 +80,7 @@ skills/gcp-agent-platform/
 | テキスト embeddings・task type・batch embeddings | embeddings | [references/embeddings/README.md](references/embeddings/README.md) |
 | Live API（WebSocket / SDK・音声・映像ストリーム・セッション管理・言語と音声の設定） | live-api | [references/live-api/README.md](references/live-api/README.md) |
 | Model Garden のモデル探索・オープン / パートナーモデルの呼び出しとデプロイ・Hugging Face・vLLM・モデルアクセスの制御 | model-garden-open-partner-models | [references/model-garden-open-partner-models/README.md](references/model-garden-open-partner-models/README.md) |
+| supervised tuning・tuning データの準備・tuning ジョブの管理 | tuning | [references/tuning/README.md](references/tuning/README.md) |
 | Gen AI evaluation service（データセット・ルーブリック・agent 評価・online 評価・結果の表示） | evaluation | [references/evaluation/README.md](references/evaluation/README.md) |
 | Provisioned Throughput の購入と利用・pay-as-you-go（standard / priority）・429 エラーとリトライ | consumption-provisioned-throughput | [references/consumption-provisioned-throughput/README.md](references/consumption-provisioned-throughput/README.md) |
 | safety filter・責任ある AI・ブロックされた応答の処理・abuse monitoring・model observability | safety-responsible-ai | [references/safety-responsible-ai/README.md](references/safety-responsible-ai/README.md) |
@@ -88,7 +90,7 @@ skills/gcp-agent-platform/
 | Agent Identity・Agent Registry・エージェントとツールの検索・identity delegation | agent-identity-registry | [references/agent-identity-registry/README.md](references/agent-identity-registry/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `tuning` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `grounding` / `security-iam-vpc-sc-cmek` / `sessions-memory-bank` / `agent-gateway-governance` / `rag-engine` / `vector-search-agent-retrieval`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
