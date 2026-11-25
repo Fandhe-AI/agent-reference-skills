@@ -26,7 +26,7 @@ export GOOGLE_CLOUD_LOCATION=global
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
-Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty, and stops as not grounded if `grounding_metadata` is missing or has no `grounding_chunks` or `grounding_supports`; only then does it print the answer and, if present, the source URIs and the Search suggestions HTML (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements for Search suggestions (`webSearchQueries`, `searchEntryPoint.renderedContent`; Search Suggestions payload section below and Notes).
+Adapted (not in the official docs): the example stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty; it then prints the answer, a note not to present it as grounded when `grounding_metadata` has no `grounding_supports`, and, if present, the Search suggestions HTML and source URIs (Notes). This output is for diagnosis; to show a response to users you must meet the source's display requirements for Search suggestions (`webSearchQueries`, `searchEntryPoint.renderedContent`; Search Suggestions payload section below and Notes).
 
 ```python
 from google import genai
@@ -57,13 +57,14 @@ if not candidate or not candidate.content or candidate.finish_reason != "STOP":
     raise SystemExit(f"no complete answer: {candidate.finish_reason if candidate else None}")
 if not response.text:
     raise SystemExit("no answer text")
-metadata = candidate.grounding_metadata
-if not metadata or not metadata.grounding_chunks or not metadata.grounding_supports:
-    raise SystemExit("not grounded: no grounding chunks or grounding supports in the response")
 print(response.text)
-if metadata.search_entry_point and metadata.search_entry_point.rendered_content:
+metadata = candidate.grounding_metadata
+if not metadata or not metadata.grounding_supports:
+    print("no grounding supports in the response: don't present the answer as grounded")
+if metadata and metadata.search_entry_point and metadata.search_entry_point.rendered_content:
     print(metadata.search_entry_point.rendered_content)
-uris = [chunk.web.uri for chunk in metadata.grounding_chunks if chunk.web and chunk.web.uri]
+chunks = (metadata.grounding_chunks if metadata else None) or []
+uris = [chunk.web.uri for chunk in chunks if chunk.web and chunk.web.uri]
 for uri in uris:
     print(uri)
 if not uris:
@@ -72,7 +73,7 @@ if not uris:
 
 ### REST
 
-The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` (with `groundingChunks` and `groundingSupports`) as the Python example does, and meet the display requirements for Search suggestions.
+The response is JSON: before you show it to users, check `promptFeedback`, `finishReason` and `groundingMetadata` as the Python example does (the answer is presented as grounded only when `groundingSupports` is present), and meet the display requirements for Search suggestions.
 
 Adapted (not in the official docs): the model is `gemini-3.8-flash`, because `gemini-2.5-flash` is past its retirement date (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops on any value that is not `global`, `us`, `eu` or a listed region (Notes). A missing file, one larger than 1 MiB (a local guard checked before `jq` and the token, not an API limit), or one that is empty or has only newlines, stops the command. `prompt.txt` must be UTF-8: `jq` replaces invalid bytes with U+FFFD, so a file with U+FFFD or NUL stops it too; otherwise the prompt is sent as it is in the file. The body is built with `jq` from the prompt in `prompt.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run) and sent on standard input (Notes).
 
@@ -143,7 +144,7 @@ Adapted (not in the official docs): the payload is shown as `candidates[]` with 
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the source shows only `LOCATION-aiplatform.googleapis.com` and says to exclude the location for `global`. The `case` check sends the token only to the hosts on the locations page: `aiplatform.googleapis.com` for `global`, `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` for `us` / `eu`, and `LOCATION-aiplatform.googleapis.com` for a region of its Google model tables (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). A model is not available in every location.
 - Corrected from the official docs: the Search Suggestions example shows a `"predictions"` array with `"content"` as a string, but `generateContent` returns `GenerateContentResponse.candidates[]`, each with `content` (a `Content`) and `groundingMetadata` (`webSearchQueries`, and `searchEntryPoint.renderedContent` for the HTML / CSS), per the Discovery document (`aiplatform.v1`); the example shows that shape, with `RENDERED_HTML` standing for the returned HTML.
-- Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps and doesn't name `enterpriseWebSearch`, so the example doesn't require it.
+- Adapted from the official docs: the source prints `response.text` directly. google-genai 3.6.1 types `prompt_feedback`, `candidates`, `content`, `finish_reason`, `grounding_metadata` and `grounding_chunks` as optional and `response.text` is `None` without text parts, so the example checks them first; `FinishReason` is a string enum. The Discovery document describes `groundingChunks` for Google Search, Vertex AI Search and Google Maps and doesn't name `enterpriseWebSearch`, and the source's response shape has only `webSearchQueries` and `searchEntryPoint`, so the example requires neither `groundingChunks` nor a grounded answer; it labels the answer as grounded only when `groundingSupports` is present.
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 - Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 
