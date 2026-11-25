@@ -8,7 +8,7 @@ Ground Gemini in any search service you own. During a generation request Gemini 
 
 ## Signature / Usage
 
-Caution: Gemini sends the search API key in the request URL (`?key=`), and request logs can record it, so treat the flow on this page as illustrative. The key is also in the `generateContent` request body as `apiKeyString`. Use a dummy `EXTERNAL_API_KEY`, and don't issue or send a real key until you have confirmed that it is not recorded in API Gateway or search backend URL logs, or in any logs or traces that capture generation request bodies (Notes).
+Caution: Gemini sends the search API key in the request URL (`?key=`), and request logs can record it, so treat the flow on this page as illustrative. The key is also in the `generateContent` request body as `apiKeyString`. Don't issue a production key until, with a throwaway valid key in an isolated project set up the same way, you have confirmed that a request reached the search backend and that the key is not in API Gateway or Cloud Run logs or traces, or in any that capture generation request bodies, and have deleted that key (Notes).
 
 ### Search API contract
 
