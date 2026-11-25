@@ -12,7 +12,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals.
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals. `LOCATION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
 ```python
 from vertexai.preview import rag
@@ -20,6 +20,14 @@ import vertexai
 
 PROJECT_ID = "YOUR_PROJECT_ID"
 LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+RAG_ENGINE_REGIONS = (
+    "us-central1", "us-east4", "us-east1", "europe-west3", "europe-west4", "asia-east1",
+    "asia-northeast1", "asia-northeast3", "asia-south1", "asia-southeast1", "europe-central2",
+    "europe-north1", "europe-southwest1", "europe-west1", "europe-west2", "europe-west6",
+    "europe-west8", "europe-west9", "us-east5", "us-south1", "us-west1", "us-west4",
+)
+if LOCATION not in RAG_ENGINE_REGIONS:
+    raise SystemExit("unsupported LOCATION")
 DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
 
 # Initialize Agent Platform API once per session
@@ -32,17 +40,15 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with KNN (REST)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is shaped like a single region; `global`, `us` and `eu` are rejected (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); the body is built with `jq` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The display name is read from `corpus-display-name.txt` (write it for this run; never reuse an earlier run's file); the body is built with `jq` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 
 ( set +x; set +a; unset TOKEN BODY API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
@@ -66,7 +72,7 @@ Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests
 
 ### Create a corpus with ANN (Python, Preview)
 
-Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `TREE_DEPTH` / `LEAF_COUNT` are set to the defaults that the source's comments give (2 and 500).
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `TREE_DEPTH` / `LEAF_COUNT` are set to the defaults that the source's comments give (2 and 500). `LOCATION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
 ```python
 from vertexai.preview import rag
@@ -74,6 +80,14 @@ import vertexai
 
 PROJECT_ID = "YOUR_PROJECT_ID"
 LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+RAG_ENGINE_REGIONS = (
+    "us-central1", "us-east4", "us-east1", "europe-west3", "europe-west4", "asia-east1",
+    "asia-northeast1", "asia-northeast3", "asia-south1", "asia-southeast1", "europe-central2",
+    "europe-north1", "europe-southwest1", "europe-west1", "europe-west2", "europe-west6",
+    "europe-west8", "europe-west9", "us-east5", "us-south1", "us-west1", "us-west4",
+)
+if LOCATION not in RAG_ENGINE_REGIONS:
+    raise SystemExit("unsupported LOCATION")
 DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
 TREE_DEPTH = 2 # Optional: Acceptable values are 2 or 3. Default is 2.
 LEAF_COUNT = 500 # Optional: Default is 500.
@@ -98,10 +112,9 @@ TREE_DEPTH=TREE_DEPTH
 LEAF_COUNT=LEAF_COUNT
 
 ( set +x; set +a; unset TOKEN BODY API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
+DIGIT=0123456789
 case "${LOCATION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
@@ -136,10 +149,8 @@ CORPUS_ID=CORPUS_ID
 REBUILD_ANN_INDEX=true
 
 ( set +x; set +a; unset TOKEN BODY API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 case "$REBUILD_ANN_INDEX" in true|false) ;; *) echo "REBUILD_ANN_INDEX must be true or false" >&2; exit 1 ;; esac
@@ -182,7 +193,7 @@ curl -q --globoff --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %
 
 ### Create a corpus with CMEK (Python)
 
-Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `vertexai.init` gets `location=LOCATION` (Notes).
+Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `vertexai.init` gets `location=LOCATION`; `LOCATION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
 ```python
 import vertexai
@@ -192,6 +203,14 @@ from google.cloud.aiplatform_v1.types.encryption_spec import EncryptionSpec
 
 PROJECT_ID = "YOUR_PROJECT_ID"
 LOCATION = "YOUR_RAG_ENGINE_LOCATION"
+RAG_ENGINE_REGIONS = (
+    "us-central1", "us-east4", "us-east1", "europe-west3", "europe-west4", "asia-east1",
+    "asia-northeast1", "asia-northeast3", "asia-south1", "asia-southeast1", "europe-central2",
+    "europe-north1", "europe-southwest1", "europe-west1", "europe-west2", "europe-west6",
+    "europe-west8", "europe-west9", "us-east5", "us-south1", "us-west1", "us-west4",
+)
+if LOCATION not in RAG_ENGINE_REGIONS:
+    raise SystemExit("unsupported LOCATION")
 DISPLAY_NAME = "YOUR_RAG_CORPUS_DISPLAY_NAME"
 KMS_KEY_NAME = "YOUR_KMS_KEY_NAME"
 
@@ -210,10 +229,8 @@ LOCATION=YOUR_RAG_ENGINE_LOCATION
 KMS_KEY_NAME=YOUR_KMS_KEY_NAME
 
 ( set +x; set +a; unset TOKEN BODY API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${LOCATION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 CORPUS_DISPLAY_NAME=$(cat corpus-display-name.txt) && [ -n "$CORPUS_DISPLAY_NAME" ] || exit 1
@@ -275,7 +292,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
 - Corrected from the official docs: the CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`), not the key's region; the example passes `location=LOCATION`.
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
-- Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` for a value shaped like a single region (letters, `-`, letters, digits; not checked against the regions table in [rag-overview.md](./rag-overview.md)), and stops otherwise. `global`, `us` and `eu` are rejected, as in [use-data-ingestion.md](./use-data-ingestion.md), because the RAG Engine regions table lists none of them.
+- Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), and stops otherwise; `global`, `us` and `eu` are not in the table. The Python examples raise `SystemExit` before `vertexai.init` for any other `LOCATION`.
 - Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal; the import's Cloud Storage URI (object names can hold spaces and quotes) is read from `gcs-uri.txt` the same way. `TREE_DEPTH` / `LEAF_COUNT` pass a digits-only `case` check and go in with `tonumber`, and `REBUILD_ANN_INDEX` must be `true` or `false` (Discovery `aiplatform.v1`: `treeDepth` and `leafCount` are integers, `rebuildAnnIndex` a boolean).
 
 ## Related

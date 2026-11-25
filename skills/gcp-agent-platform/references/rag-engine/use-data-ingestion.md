@@ -12,16 +12,14 @@ How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint i
 
 Create a corpus first. To get messages from a specific channel, change `CHANNEL_ID`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
 
 ```bash
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN API_HOST
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${REGION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -55,16 +53,14 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`), so to import whole projects instead, replace `"customQueries": [$query],` with `"projects": ["JIRA_PROJECT"],` and remove the `CUSTOM_QUERY=` line and `--arg query "$CUSTOM_QUERY"`.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (write them for this run; never reuse an earlier run's file), and the body is built with `jq --arg` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (write them for this run; never reuse an earlier run's file), and the body is built with `jq --arg` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
 
 ```bash
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN BODY API_HOST EMAIL
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${REGION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 CUSTOM_QUERY=$(cat custom-query.txt) && [ -n "$CUSTOM_QUERY" ] || exit 1
@@ -95,15 +91,25 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`. The result is then checked: the example stops if any file failed or none was imported or skipped (Notes).
+Adapted (not in the official docs): the source sample is indented by four spaces and has no import line; it was dedented and `from vertexai.preview import rag` was added, with `import vertexai` and the `vertexai.init(...)` call of the source's SharePoint Python sample on this page (in google-cloud-aiplatform 2.10.0 only `vertexai.preview.rag.import_files` takes `chunk_size` and `chunk_overlap`). Only the JQL query is sent: `jira_projects=[]` (Notes); for whole projects, set `jira_projects=["JIRA_PROJECT"]` and `custom_queries=[]`. The result is then checked: the example stops if any file failed or none was imported or skipped (Notes). `REGION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
 ```python
 from vertexai.preview import rag
 import vertexai
 
+REGION = "REGION"
+RAG_ENGINE_REGIONS = (
+    "us-central1", "us-east4", "us-east1", "europe-west3", "europe-west4", "asia-east1",
+    "asia-northeast1", "asia-northeast3", "asia-south1", "asia-southeast1", "europe-central2",
+    "europe-north1", "europe-southwest1", "europe-west1", "europe-west2", "europe-west6",
+    "europe-west8", "europe-west9", "us-east5", "us-south1", "us-west1", "us-west4",
+)
+if REGION not in RAG_ENGINE_REGIONS:
+    raise SystemExit("unsupported REGION")
+
 vertexai.init(
     project="PROJECT_ID",
-    location="REGION",
+    location=REGION,
 )
 
 # Jira Example
@@ -121,7 +127,7 @@ source = rag.JiraSource(
 response = rag.import_files(
     corpus_name=(
         "projects/PROJECT_ID/locations/"
-        "REGION/ragCorpora/RAG_CORPUS_ID"
+        f"{REGION}/ragCorpora/RAG_CORPUS_ID"
     ),
     source=source,
     chunk_size=512,
@@ -155,16 +161,14 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 
 `sharepoint-site-name.txt` holds `SHAREPOINT_SITE_NAME`: the source says "Use *{YOUR_ORG_ID}.sharepoint.com*", and Discovery `sharepointSiteName` "can be the site name or the site id"; the composite `SITE_ID` above is for the Graph paths. `sharepoint-folder-id.txt` holds `SHAREPOINT_FOLDER_ID`.
 
-Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check, before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (write them for this run, never reusing an earlier run's file; an empty folder ID stops it, since without one the whole drive is imported), and the body is built with `jq --arg` and sent on standard input (Notes).
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (write them for this run, never reusing an earlier run's file; an empty folder ID stops it, since without one the whole drive is imported), and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN API_HOST BODY SITE_NAME FOLDER_ID
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
 case "${REGION}" in
-  *[^$LOWER$DIGIT-]*|-*|*-*-*|*[$DIGIT]*-*|*-[$DIGIT]*|*[$DIGIT]*[$LOWER]*) ;;
-  *-*[$DIGIT]) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${REGION}-aiplatform.googleapis.com" ;;
 esac
 [ -n "${API_HOST:-}" ] || { echo "unsupported REGION" >&2; exit 1; }
 SITE_NAME=$(cat sharepoint-site-name.txt) && [ -n "$SITE_NAME" ] || exit 1
@@ -216,11 +220,11 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   - BigQuery: Format: `bq://my-project.my-dataset.my-table`; Behavior: The table need not exist (it is created); if it exists, the schema is verified.
 - Data deduplication: a file is skipped when it has been imported, hasn't changed, and its chunking configuration hasn't changed; `response.skipped_rag_files_count` is the number of skipped files. The system checks path, filename and `version_id` (a file hash of the content); a content update to the same filename and path reindexes the file.
 - Corrected from the official docs: the source reads import results and times from `response.metadata`, but `rag.import_files` returns `ImportRagFilesResponse` (no `metadata`) with `imported_rag_files_count`, `failed_rag_files_count` and `skipped_rag_files_count`. With REST the operation's `metadata` (`ImportRagFilesOperationMetadata`) has `genericMetadata.createTime` / `updateTime` and `progressPercentage` (google-cloud-aiplatform 2.10.0 `aiplatform_v1beta1` types; Discovery types it as `any`).
-- Adapted from the official docs: the source's `curl` samples send the token to `https://ENDPOINT/...` without defining `ENDPOINT`. The examples set `REGION` at the top and send the token only to `REGION-aiplatform.googleapis.com` (the `LOCATION-aiplatform.googleapis.com` host of the other pages of this category) for a value shaped like a region (letters, `-`, letters, digits, such as `us-central1`); anything else stops with "unsupported REGION" before the token is read.
+- Adapted from the official docs: the source's `curl` samples send the token to `https://ENDPOINT/...` without defining `ENDPOINT`. The examples set `REGION` at the top and send the token only to `REGION-aiplatform.googleapis.com` (the `LOCATION-aiplatform.googleapis.com` host of the other pages of this category) for one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview); anything else stops with "unsupported REGION" before the token is read. The Jira Python example stops with `SystemExit` before `vertexai.init` for the same values.
 - `API_KEY_SECRET_VERSION` (and `client_secret` in the SharePoint SDK form) is a Secret Manager secret version resource name, not the token itself. Grant **Secret Manager Secret Accessor** to your project's RAG Engine service account so it can read the stored secret.
 - The introduction names SharePoint as a data source, but the source's "Data sources supported for RAG" list omits it.
 - Corrected from the official docs: the source's code span is wrapped across a line and renders as `Browser SiteLists.Read.All`; the Microsoft Graph permission is `BrowserSiteLists.Read.All` ("Read all browser site lists for your organization"; "Allows an app to read all browser site lists configured for your organization, without a signed-in user."), which reads browser site lists, not SharePoint content. It is kept, in its own sentence, as an unexplained source requirement: the source lists it as required for the connector but does not say why, and none of the steps shown read browser site lists. The same reference lists Graph `Files.Read.All` and `Sites.Read.All`; the SharePoint API `Sites.Read.All` is not in it. Source: https://learn.microsoft.com/en-us/graph/permissions-reference (`microsoftgraph/microsoft-graph-docs-contrib` commit `b3f17d6c390add0437ac482cf8f9f849f8a5eb60`, `concepts/permissions-reference.md`)
-- Corrected from the official docs: the Jira Python sample (`jira_query = rag.JiraQuery(` and the following lines) is indented by four spaces and does not import `rag`; it was dedented and `from vertexai.preview import rag` was added. `rag.JiraQuery` (`email`, `jira_projects`, `custom_queries`, `api_key`, `server_uri`) and `rag.JiraSource(queries=...)` match google-cloud-aiplatform 2.10.0. The source's Jira sample does not call `vertexai.init(...)`; the example adds `import vertexai` and the `vertexai.init(project="PROJECT_ID", location="REGION")` call from the SharePoint sample.
+- Corrected from the official docs: the Jira Python sample (`jira_query = rag.JiraQuery(` and the following lines) is indented by four spaces and does not import `rag`; it was dedented and `from vertexai.preview import rag` was added. `rag.JiraQuery` (`email`, `jira_projects`, `custom_queries`, `api_key`, `server_uri`) and `rag.JiraSource(queries=...)` match google-cloud-aiplatform 2.10.0. The source's Jira sample does not call `vertexai.init(...)`; the example adds `import vertexai` and the `vertexai.init(project="PROJECT_ID", location="REGION")` call from the SharePoint sample, with `REGION` set and checked first and used in `corpus_name`.
 - Corrected from the official docs: the SharePoint curl body wrote `"sharePointSource": [{` and `"apiKeyConfig": {` inside `sharePointSources`; the v1beta1 Discovery document names the repeated field `sharePointSources` and the secret field `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed.
 - Omitted: the Slack Python sample (it uses `protobuf.timestamp_pb2` and `SlackChannel` without importing them) and the SharePoint Python sample (`from vertexai.preview import rag`, `resources.SharePointSources`, `vertexai.init`). The source also shows Console steps.
 - Supported document types and file size limits: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-documents

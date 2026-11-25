@@ -94,6 +94,8 @@ if session.error or not session.response:
 created_session_name = session.response.name
 ```
 
+Not in the official docs: in a shared backend, `USER_ID` (read from `user-id.txt` below) must be the `AUTHENTICATED_USER_ID` your server looked up from the verified token, never request input, as in the Python example.
+
 REST request. The request body contains an unquoted placeholder, so it is shown as text:
 
 ```text
