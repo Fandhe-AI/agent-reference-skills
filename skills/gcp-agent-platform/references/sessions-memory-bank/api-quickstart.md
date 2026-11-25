@@ -164,21 +164,23 @@ Not in the official docs: if a name is printed, poll it with `operations.get` (`
 
 ### Clean up
 
-This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone. If you used an existing instance, it stops without deleting anything: delete the Memory Bank with `client.memory_banks.delete(name=memory_bank.name, force=True)` only if `memory_bank.name` equals `created_memory_bank_name` (the bank created above), delete only the session created here with `client.sessions.delete(name=session.response.name)` (Delete a session in manage-with-api.md), and keep the instance.
+This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone. If you used an existing instance, the example keeps it (`created_runtime_name` is `None`) and still deletes the Memory Bank created above; delete only the session created here with `client.sessions.delete(name=session.response.name)` (Delete a session in manage-with-api.md).
 
-Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0. Each delete operation is saved and its `name` printed. Unless `memory_bank` is `created_memory_bank_name` and `sessions` is `created_runtime_name`, the instances created above, the example stops before deleting anything (Notes).
+Adapted (not in the official docs): `sessions.name` is written as `sessions.api_resource.name`, because `client.runtimes.create()` returns a `Runtime` whose resource name is `api_resource.name` (it has no `name` field) in google-cloud-agentplatform 2.10.0. Each delete operation is saved and its `name` printed. Each instance is deleted on its own, only if its saved name (`created_memory_bank_name`, `created_runtime_name`) is set and equals `memory_bank.name` or `sessions.api_resource.name`; a missing name (for example after `client.runtimes.create()` failed) skips only that instance, and a mismatch prints a message and skips it (Notes).
 
 ```python
 bank_name = globals().get("created_memory_bank_name")
-if not bank_name or bank_name != memory_bank.name:
-    raise RuntimeError("memory_bank was not created on this page; nothing deleted")
+if bank_name and bank_name == memory_bank.name:
+    operation = client.memory_banks.delete(name=bank_name, force=True)
+    print(operation.name)
+elif bank_name:
+    print("memory_bank is not the bank created on this page; not deleted")
 name = globals().get("created_runtime_name")
-if not name or name != sessions.api_resource.name:
-    raise RuntimeError("sessions was not created on this page; nothing deleted")
-operation = client.memory_banks.delete(name=bank_name, force=True)
-print(operation.name)
-operation = client.runtimes.delete(name=name, force=True)
-print(operation.name)
+if name and name == sessions.api_resource.name:
+    operation = client.runtimes.delete(name=name, force=True)
+    print(operation.name)
+elif name:
+    print("sessions is not the instance created on this page; not deleted")
 ```
 
 Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1/{+name}` in Discovery `aiplatform.v1`).
@@ -209,7 +211,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - Corrected from the official docs: the purge comment was `# Set to false (default) if you want to purge memories asynchronously.`; in google-cloud-agentplatform 2.10.0 `wait_for_completion` defaults to `True` (`types/common.py:13711`).
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
-- Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here it deletes only `created_memory_bank_name` and `created_runtime_name`, as in manage-with-api.md.
+- Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here it deletes only `created_memory_bank_name` and `created_runtime_name`, as in manage-with-api.md, each on its own: a name that is not set or does not match skips only that instance.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - Not in the official docs: `.page` is only the first page ("at most 3 memories" unless `page_size` is set); in google-cloud-agentplatform 2.10.0, iterating the `retrieve` pager raises `ValidationError` on page 2 (`RetrieveMemoriesConfig` has no `page_token`). To enumerate a scope, iterate `client.memory_banks.memories.list` with the `scope` filter.
 - Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.
