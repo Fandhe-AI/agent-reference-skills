@@ -12,7 +12,7 @@ How to list, create, get and delete sessions, and list and append session events
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")`, `created_runtime_name = None` and `ALLOWED_RUNTIME_NAME = remote_agent.api_resource.name` in place of the `client.runtimes.create()` line and the two lines after it (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). These and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). These, `remote_agent` and the session names `created_session_name` and `ttl_session_name` (for Clean up) are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -22,6 +22,7 @@ client = agentplatform.Client(
   location="LOCATION"
 )
 remote_agent = created_runtime_name = ALLOWED_RUNTIME_NAME = None
+created_session_name = ttl_session_name = None
 # If you don't have an Agent Runtime instance already, create an instance.
 remote_agent = client.runtimes.create()
 created_runtime_name = remote_agent.api_resource.name
@@ -263,7 +264,7 @@ Not in the official docs: the response is a long-running `Operation` (Discovery 
 
 ### Clean up
 
-This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (Delete a session, with its first line as `session = owned_session(created_session_name.rpartition("/")[2])`, then again as `session = owned_session(ttl_session_name.rpartition("/")[2])`).
+This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (for each of `created_session_name` and `ttl_session_name` that is not `None`, run Delete a session with its first line as `session = owned_session(NAME.rpartition("/")[2])`, `NAME` being that variable).
 
 Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, if it is set, and prints the delete operation's `name` (Notes).
 
@@ -290,7 +291,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - `USER_ID`: Your own user ID, with a character limit of 128 (for example `user-123`).
 - `SESSION_ID`: Optional custom session ID. If the first character is a letter, up to 63 characters of `[a-z0-9-]`, and the last character must be a letter or number. If the first character is a number, up to 9 characters of `[0-9]` with no leading zeros. These rules prevent collisions with system-generated IDs.
 - Not in the official docs: Discovery `aiplatform.v1beta1` `sessions.create` `sessionId`: "Optional. The user defined ID to use for session, which will become the final component of the session resource name. If not provided, Vertex AI will generate a value for this ID." ... "An ID made up only of digits cannot be reused by a new session until the original session has been permanently deleted, which happens some time after you delete it. An ID containing a letter becomes available again as soon as the session is deleted." It does not say whether a generated ID is ever reused.
-- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; if `gcloud config get auth/impersonate_service_account` or the environment variable `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` is set, the token is for that service account instead (gcloud 593.0.0 `auth/impersonate_service_account`: "all API requests will be made as the given service account"). That principal needs the required permissions on the project.
+- Not in the official docs: the REST examples send the token of whatever credential gcloud resolves, not Application Default Credentials: the active account (`core/account`) unless `CLOUDSDK_AUTH_ACCESS_TOKEN`, `auth/access_token_file` or `auth/impersonate_service_account` overrides it (gcloud 593.0.0 `core/credentials/store.py`), and the token subshell unsets none of these. Before running, check without printing a token: `gcloud config get` for those three properties, and whether `CLOUDSDK_AUTH_ACCESS_TOKEN`, `CLOUDSDK_AUTH_ACCESS_TOKEN_FILE` and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` are set (for example `[ -n "${CLOUDSDK_AUTH_ACCESS_TOKEN+x}" ]`). That principal needs the required permissions on the project; the gcloud authorization pages (config-auth) of the gcp-cli skill cover these settings.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
