@@ -10,17 +10,25 @@ Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly
 
 ### Grant the required role
 
-Run the command once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition, applies to the whole project and is not limited by conditions on existing bindings, so run it as written only in a test project of your own where no one else may grant the same role to your member meanwhile (a concurrent grant joins this binding, and the cleanup would remove it); otherwise use the shared-project form. In any project, first list the role's current bindings and their conditions (`gcloud projects get-iam-policy PROJECT_ID --flatten=bindings --filter=bindings.role:roles/aiplatform.user --format=yaml`) and note whether your member already has an unconditional one; the cleanup below depends on it. In a shared project, replace `--condition=None` with an expiring condition whose title is unique to this run (for example ending in a timestamp): `--condition='expression=request.time < timestamp("EXPIRY_TIME"),title=TITLE'` (Notes).
+Run the step once for the role `roles/aiplatform.user`. Not in the official docs: the binding below has no condition, applies to the whole project and is not limited by conditions on existing bindings, so run it as written only in a test project of your own where no one else may grant the same role to your member meanwhile (a concurrent grant joins this binding, and the cleanup would remove it); otherwise use the shared-project form. The example first saves the project's IAM policy and stops if that fails or the output is not a policy; only if that policy had no unconditional `roles/aiplatform.user` binding for your member and the grant then succeeded does it write `iam-grant-added.txt`, and [Remove the role binding](#remove-the-role-binding) removes only the binding that file records. In a shared project, replace `--condition=None` in both commands with the same expiring condition whose title is unique to this run (for example ending in a timestamp): `--condition='expression=request.time < timestamp("EXPIRY_TIME"),title=TITLE'` (Notes).
 
-Adapted (not in the official docs): added `--condition=None`, and `ROLE` is written as `roles/aiplatform.user` (Notes).
+Adapted (not in the official docs): added `--condition=None`, and `ROLE` is written as `roles/aiplatform.user`; the grant runs in a subshell after the policy check and records a binding it added in `iam-grant-added.txt` (Notes).
 
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None
+PROJECT_ID=PROJECT_ID
+MEMBER="user:USER_IDENTIFIER"
+( set +x; unset HAD
+rm -f iam-grant-added.txt || exit 1
+gcloud projects get-iam-policy "$PROJECT_ID" --format=json > iam-policy-before.json || exit 1
+HAD=$(jq -r --arg m "$MEMBER" 'if type == "object" then [(.bindings // [])[] | select(.role == "roles/aiplatform.user" and .condition == null and any(.members[]?; ascii_downcase == ($m | ascii_downcase)))] | length else error("not a policy") end' iam-policy-before.json) || exit 1
+case "$HAD" in ''|*[^0-9]*) exit 1 ;; esac
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="$MEMBER" --role=roles/aiplatform.user --condition=None || exit 1
+if [ "$HAD" = 0 ]; then printf '%s %s\n' "$PROJECT_ID" "$MEMBER" > iam-grant-added.txt; fi )
 ```
 
 ### Create a corpus, import files, retrieve and generate
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). Not in the official docs: deleting the corpus leaves the role binding. If the pre-grant check above showed no unconditional `roles/aiplatform.user` binding for your member, remove the one this page added when done with `gcloud projects remove-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=roles/aiplatform.user --condition=None` (Notes); if the member already had it, keep it. If you used the shared-project form, remove only that binding by passing the same `--condition` value instead (gcloud removes only an exact match). The example prints the corpus name after creating it; if a later step fails, delete that corpus. Not in the official docs: this does not stop Spanner-mode billing; the `Unprovisioned` tier does, but "immediately deletes the dedicated Spanner instance and all RAG data in it" ([deployment-modes.md](./deployment-modes.md)), so use it only in a dedicated test project.
+Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). Not in the official docs: deleting the corpus leaves the role binding; remove it when done with [Remove the role binding](#remove-the-role-binding). The example prints the corpus name after creating it; if a later step fails, delete that corpus. Not in the official docs: this does not stop Spanner-mode billing; the `Unprovisioned` tier does, but "immediately deletes the dedicated Spanner instance and all RAG data in it" ([deployment-modes.md](./deployment-modes.md)), so use it only in a dedicated test project.
 
 Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The example prints the `import_files` file counts and stops unless at least one file was imported and none failed; before `print(response.text)` it stops if the prompt was blocked, the first candidate lacks `content` or `finish_reason` `STOP`, or no grounding chunk has `retrieved_context` (Notes).
 
@@ -150,6 +158,21 @@ print(response.text)
 # ...
 ```
 
+### Remove the role binding
+
+Not in the official docs: run it in the directory of the grant step, with the same `PROJECT_ID` and `MEMBER`. It removes the binding only if `iam-grant-added.txt` records that the grant step added it for this project and member; without that file it removes nothing, and a binding your member had before is kept.
+
+Adapted (not in the official docs): the cleanup uses the grant's `--member`, `--role` and `--condition` values, removes nothing without a matching `iam-grant-added.txt`, and deletes that file after a successful removal (Notes).
+
+```bash
+PROJECT_ID=PROJECT_ID
+MEMBER="user:USER_IDENTIFIER"
+( set +x
+[ -f iam-grant-added.txt ] || { echo "no binding added by the grant step; nothing removed"; exit 0; }
+[ "$(cat iam-grant-added.txt)" = "$PROJECT_ID $MEMBER" ] || { echo "iam-grant-added.txt is for another project or member; nothing removed" >&2; exit 1; }
+gcloud projects remove-iam-policy-binding "$PROJECT_ID" --member="$MEMBER" --role=roles/aiplatform.user --condition=None && rm -f iam-grant-added.txt )
+```
+
 ## Notes
 
 - Adapted from the official docs: the source discards the return value of `client.rag.import_files`. In google-cloud-agentplatform 2.10.0 it waits for the operation (`await_operation`, default `timeout_seconds` 300, raising `TimeoutError`), raises `RuntimeError` on an operation `error`, and returns `ImportRagFilesResponse` (`imported_rag_files_count`, `failed_rag_files_count`, `skipped_rag_files_count`, `partial_failures_gcs_path`, `partial_failures_bigquery_table`, all `Optional`), so per-file failures do not raise.
@@ -177,7 +200,8 @@ print(response.text)
 - Not in the official docs: the expiring condition follows the gcloud 593.0.0 `projects remove-iam-policy-binding` example `--condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,...'`; removal with it affects only a binding whose condition matches exactly (quoted below).
 - Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Not in the official docs: for `projects remove-iam-policy-binding`, gcloud 593.0.0 says "When the condition is explicitly specified as None (--condition=None), a binding without a condition is removed. Otherwise, only a binding with a condition that exactly matches the specified condition (including the optional description) is removed."
-- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings. With `--condition=None`, "a binding without a condition is added": a separate, unconditional project-level binding. Conditions on the user's existing bindings (for example an expiry) do not apply to it, so the access lasts as long as that binding exists. The check uses `--filter` (a gcloud 593.0.0 `projects get-iam-policy` list flag) with the global flags `--flatten` and `--format`, and the `--condition` keys `expression` and `title` (gcloud 593.0.0 `projects add-iam-policy-binding` help).
+- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings. With `--condition=None`, "a binding without a condition is added": a separate, unconditional project-level binding. Conditions on the user's existing bindings (for example an expiry) do not apply to it, so the access lasts as long as that binding exists. The check reads `gcloud projects get-iam-policy PROJECT_ID --format=json`, a single Policy (gcloud 593.0.0 `projects set-iam-policy` help: "The output of the get-iam-policy command is a valid file, as is any JSON or YAML file conforming to the structure of a Policy"; `projects_api.py` requests policy version 3), and counts with `jq` the bindings whose `role` is `roles/aiplatform.user`, which have no `condition` and whose `members` include your member, compared case-insensitively (`Policy.bindings`, `Binding.role`, `members` and `condition`, Discovery `cloudresourcemanager.v1` revision 20261107). The `--condition` keys `expression` and `title` are from gcloud 593.0.0 `projects add-iam-policy-binding` help.
+- Not in the official docs: `iam-grant-added.txt` is written last, only when the policy check exited 0, its output was a policy with no such binding (a count of `0`) and `add-iam-policy-binding` exited 0; it holds the project and member. The grant step deletes a stale file first, and stops without writing it if the check, `jq` (for example on empty output) or the grant fails, so a failed check is never read as "no binding". The cleanup removes nothing without the file, stops if it names another project or member, and deletes it after a successful removal, so running it again removes nothing. A time-bound condition (the shared-project form) also limits the access if the cleanup is never run.
 
 ## Related
 
