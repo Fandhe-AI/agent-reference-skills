@@ -112,11 +112,12 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 Run the following command; it sends the body on standard input:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes). Each input file over 1 MiB stops it before `jq` and the token (a local guard, not an API limit).
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
 CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
+size=$(wc -c < user-id.txt) || exit 1; [ "$size" -le 1048576 ] || { echo "user-id.txt is larger than 1 MiB" >&2; exit 1; }
 BODY=$(jq -n --rawfile userId user-id.txt 'def text(f): explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
 {
   "userId": ($userId | text("user-id.txt"))
@@ -289,7 +290,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - `USER_ID`: Your own user ID, with a character limit of 128 (for example `user-123`).
 - `SESSION_ID`: Optional custom session ID. If the first character is a letter, up to 63 characters of `[a-z0-9-]`, and the last character must be a letter or number. If the first character is a number, up to 9 characters of `[0-9]` with no leading zeros. These rules prevent collisions with system-generated IDs.
 - Not in the official docs: Discovery `aiplatform.v1beta1` `sessions.create` `sessionId`: "Optional. The user defined ID to use for session, which will become the final component of the session resource name. If not provided, Vertex AI will generate a value for this ID." ... "An ID made up only of digits cannot be reused by a new session until the original session has been permanently deleted, which happens some time after you delete it. An ID containing a letter becomes available again as soon as the session is deleted." It does not say whether a generated ID is ever reused.
-- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
+- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; if `gcloud config get auth/impersonate_service_account` or the environment variable `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` is set, the token is for that service account instead (gcloud 593.0.0 `auth/impersonate_service_account`: "all API requests will be made as the given service account"). That principal needs the required permissions on the project.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/sessions/manage-with-api (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
