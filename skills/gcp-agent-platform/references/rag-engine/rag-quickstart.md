@@ -166,6 +166,7 @@ print(response.text)
 - Omitted: the source's four `curl` steps (create corpus, import files, retrieve, generate). They were written as `console` blocks with `//` comments and, in steps 3 and 4, a JSON body and the `curl` command in one block with a missing comma and an unquoted `TEXT`. Step 3 also put `similarity_top_k` under `query` (the v1 Discovery document's `RagQuery` has only `text` and `ragRetrievalConfig`; `similarityTopK` exists only in v1beta1, where it is marked deprecated) and `vector_distance_threshold` under `vertex_rag_store` (marked deprecated in the Discovery document; the Python sample above sets it through `RagRetrievalConfig.filter`). Use the REST samples on the other pages of this category (ingestion, retrieval and ranking, `RagManagedDb`).
 - The source also shows a notebook (Colab, Colab Enterprise, Workbench).
 - This page uses the `agentplatform` package and `from google import genai`; other pages of this category use the `vertexai` rag module (`from vertexai import rag`, `from vertexai.preview import rag`).
+- The model versions page lists these retirement dates: `text-embedding-005` April 1, 2027; `gemini-3.8-flash` September 2, 2027 or later (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

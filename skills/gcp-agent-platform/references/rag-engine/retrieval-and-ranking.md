@@ -15,6 +15,7 @@ Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there for this run; never reuse an earlier run's file) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
 case "${LOCATION}" in
@@ -35,7 +36,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
 ```
 
 ### Rerank with the LLM reranker (REST)
@@ -45,6 +46,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
 case "${LOCATION}" in
@@ -75,7 +77,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   -H "Content-Type: application/json" \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   --data-binary @- \
-"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}:retrieveContexts" )
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}:retrieveContexts" )
 ```
 
 ## Options / Props
@@ -103,6 +105,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - The `retrieveContexts` sample on the metadata search page writes `rag_resources` as an array.
 - Not in the official docs: access to a corpus is not a per-user boundary; see the access note in [use-data-ingestion.md](./use-data-ingestion.md) (Notes).
 - Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md), and stops otherwise; `global`, `us` and `eu` are not in the table.
+- The model versions page lists September 2, 2027 or later as the retirement date of `gemini-3.8-flash` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.

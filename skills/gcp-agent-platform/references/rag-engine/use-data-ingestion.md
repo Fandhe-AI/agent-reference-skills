@@ -15,6 +15,7 @@ Create a corpus first. To get messages from a specific channel, change `CHANNEL_
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN API_HOST
@@ -26,7 +27,7 @@ TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcl
 curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
-"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
 -d '{
   "import_rag_files_config": {
     "slack_source": {
@@ -56,6 +57,7 @@ Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The JQL query and `EMAIL` are read from `custom-query.txt` and `jira-email.txt` (write them for this run; never reuse an earlier run's file), and the body is built with `jq --arg` and sent on standard input (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN BODY API_HOST EMAIL
@@ -84,7 +86,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
 ```
 
 ### Import from Jira (Python)
@@ -164,6 +166,7 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `REGION` is set at the top, and the host is built from it after a `case` check against the Supported regions in [rag-overview.md](./rag-overview.md), before the token is read (Notes). `SHAREPOINT_SITE_NAME` and `SHAREPOINT_FOLDER_ID` are read from `sharepoint-site-name.txt` and `sharepoint-folder-id.txt` (write them for this run, never reusing an earlier run's file; an empty folder ID stops it, since without one the whole drive is imported), and the body is built with `jq --arg` and sent on standard input (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 REGION=REGION
 
 ( set +x; set +a; unset TOKEN API_HOST BODY SITE_NAME FOLDER_ID
@@ -194,7 +197,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://${API_HOST}/v1beta1/projects/PROJECT_ID/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
+"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${REGION}/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
 ```
 
 ## Options / Props

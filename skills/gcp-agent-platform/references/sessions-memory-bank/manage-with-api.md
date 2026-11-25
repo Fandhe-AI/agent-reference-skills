@@ -12,7 +12,7 @@ How to list, create, get and delete sessions, and list and append session events
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name = remote_agent.api_resource.name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks. It and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). It and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -25,6 +25,7 @@ remote_agent = created_runtime_name = None
 # If you don't have an Agent Runtime instance already, create an instance.
 remote_agent = client.runtimes.create()
 created_runtime_name = remote_agent.api_resource.name
+ALLOWED_RUNTIME_NAME = remote_agent.api_resource.name
 
 # Optionally, print out the Agent Runtime resource name. You will need the
 # resource name to interact with Sessions later on.
@@ -133,13 +134,14 @@ The response is a long-running operation that you can query to check the creatio
 
 Set a time to live; the server calculates the expiration as `create_time + ttl` for new sessions or `update_time + ttl` for updated sessions.
 
-Adapted (not in the official docs): `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes).
+Adapted (not in the official docs): `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes). The created session's name is kept in `ttl_session_name`, reset to `None` first, for the clean-up.
 
 ```python
 USER_ID = AUTHENTICATED_USER_ID
 if not USER_ID:
     raise PermissionError("no authenticated user")
-client.sessions.create(
+ttl_session_name = None
+ttl_operation = client.sessions.create(
     name=remote_agent.api_resource.name,  # Required
     user_id=USER_ID, # Required
     config={
@@ -147,6 +149,7 @@ client.sessions.create(
         "ttl": f"{24 * 60 * 60 * 10}s"
     }
 )
+ttl_session_name = ttl_operation.response.name
 ```
 
 ### Get a session
@@ -258,7 +261,7 @@ Not in the official docs: the response is a long-running `Operation` (Discovery 
 
 ### Clean up
 
-This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created (Delete a session; the TTL example creates one too, which List sessions shows) and keep the instance.
+This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (Delete a session, with `REQUESTED_SESSION_ID` set to the last segment of `created_session_name`, then of `ttl_session_name`).
 
 Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, if it is set, and prints the delete operation's `name` (Notes).
 
@@ -298,7 +301,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, if it is set, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
 - Adapted from the official docs: the source discards the result of `client.sessions.delete`, which returns `DeleteRuntimeSessionOperation` (`name`, `metadata`, `done`, `error`) without waiting (google-cloud-agentplatform 2.10.0, `sessions.py`). Source inconsistency: the source says the REST delete returns an empty response, but in Discovery `aiplatform.v1beta1` (revision 20261124, the version the example calls) `sessions.delete` (`DELETE v1beta1/{+name}`) returns `GoogleLongrunningOperation`, as it does in `aiplatform.v1`; `operations.get` is `GET v1beta1/{+name}` for the `reasoningEngines/.../sessions/.../operations` and `reasoningEngines/.../operations` names.
-- The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists. In that run Get a session fetches `created_session_name`, and its checks pass when `ALLOWED_RUNTIME_NAME` is `created_runtime_name`, because Create a session sets `USER_ID` from `AUTHENTICATED_USER_ID`.
+- The source puts Delete a session before List events and Append an event; it is moved after them here so that, run top to bottom, the event examples use a session that still exists. In that run Get a session fetches `created_session_name`, and its checks pass, because `ALLOWED_RUNTIME_NAME` is that Runtime's name and Create a session sets `USER_ID` from `AUTHENTICATED_USER_ID`.
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.

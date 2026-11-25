@@ -15,6 +15,7 @@ The source page has no code block. This is a whole block from the retrieval page
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions below (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
 
 ```bash
+PROJECT_ID=PROJECT_ID
 LOCATION=LOCATION
 ( set +x; set +a; unset TOKEN BODY API_HOST
 case "${LOCATION}" in
@@ -45,7 +46,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   -H "Content-Type: application/json" \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   --data-binary @- \
-"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}:retrieveContexts" )
+"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}:retrieveContexts" )
 ```
 
 ## Options / Props
