@@ -1,0 +1,111 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls
+---
+
+# VPC Service Controls with Agent Platform
+
+VPC Service Controls creates a service perimeter that mitigates data exfiltration from Agent Platform. Inside a perimeter, training data, models, online inference requests, batch inference results and Gemini models can't leave. Including Agent Platform in a perimeter blocks all public internet access unless sources are allowlisted, and affects Pipelines, Agent Runtime, tuning and endpoints. This page also absorbs the short networking index page (see Notes).
+
+## Signature / Usage
+
+### Install PyPI packages in a perimeter: custom container
+
+The perimeter blocks access to the public Python Package Index (PyPI). One option is a containerized component with dependencies built into the image; set `install_kfp_package=False` so the KFP compiler doesn't inject a pip install of `kfp`.
+
+```text
+@component(
+    base_image='gcr.io/deeplearning-platform-release/tf-cpu.2-17',
+    install_kfp_package=False,
+)
+def my_component(...):
+    ...
+```
+
+### Install PyPI packages in a perimeter: Artifact Registry
+
+Create an Artifact Registry repository in VPC mode in your project, store the Python packages in it, and point the component at it.
+
+```text
+@dsl.component(packages_to_install=["tensorflow"],
+pip_index_urls=['https://us-central1-python.pkg.dev/mygcpproject1/pypi-repo1/simple', 'https://us-central1-python.pkg.dev/mygcpproject2/pypi-repo2/simple'],)
+def hello_world(text: str) -> str:
+    import my_package
+    import tensorflow
+
+    return my_package.hello_world(text)
+```
+
+## Notes
+
+- Artifacts that can't leave the perimeter:
+  - Training data for an AutoML model or custom model
+  - Models that you created
+  - Models that you searched by using Neural Architecture Search on Agent Platform
+  - Requests for online inferences
+  - Results from a batch inference request
+  - Gemini models
+- Agent Platform APIs that you can add to a perimeter:
+  - Gemini Enterprise Agent Platform supports the following services and features:
+    - Batch inference
+    - Datasets
+    - Agent Platform Feature Store (Bigtable online serving)
+    - Agent Platform Feature Store (optimized online serving) (Deprecated)
+    - Generative AI on Gemini Enterprise Agent Platform (Gemini)
+    - Model Registry
+    - Online inference
+    - Open model tuning
+    - Semantic governance policy
+    - Semantic governance policy engine
+    - Vector Search (index creation)
+    - Vector Search (index query)
+    - Custom training (control plane)
+    - Custom training (data plane)
+    - Agent Platform Pipelines
+    - Private online inference endpoints
+    - Colab Enterprise
+    - Agent Runtime
+    - Managed training clusters
+    - Agent Platform sandboxes
+  - Notebooks API supports the following service: Gemini Enterprise Agent Platform Workbench
+- APIs deployed with private services access (extra networking needed):
+  - Vector Search (index query)
+  - Custom training (data plane)
+  - Agent Platform Pipelines
+  - Private online prediction endpoints
+- APIs deployed with Private Service Connect interface (extra networking needed):
+  - Custom training (data plane)
+  - Agent Platform Pipelines
+  - Private online inference endpoints
+  - Agent Runtime
+- Models whose tuning pipelines support VPC Service Controls:
+  - The `Gemini 2.5` family of models
+  - `text-bison for PaLM 2`
+  - `BERT`
+  - `T5`
+  - The `textembedding-gecko` family of models
+- Retirement: the model versions page lists `text-bison` and `textembedding-gecko` versions in its retired models table and gives the `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` models the retirement date October 20, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Public access: by default Agent Platform APIs are reachable from the internet (IAM permissions are still required). Private Service Connect for Google APIs and Private Google Access don't remove public internet accessibility. When you establish a perimeter and include Agent Platform in its protected services, all public internet access to your Agent Platform instance is blocked automatically, and users (programmatic or Google Cloud console) are denied unless they are in an allowlist (access level).
+- Private access: best practice is the restricted Virtual IP (VIP) with Private Service Connect for Google APIs or Private Google Access so requests reach Google Cloud services without exposure to the internet. Private Service Connect for Google APIs also allows a custom IP address and DNS endpoint name.
+- Private services access (for example Pipelines, a Google-managed producer service in a single-tenant project and VPC network connected by VPC Network Peering): the producer network has a default internet route and unrestricted access to Google APIs. Enabling VPC Service Controls for peerings (`gcloud services vpc-peerings enable-vpc-service-controls`) on all supported services in your service networking producer network removes the IPv4 default route (destination `0.0.0.0/0`, next hop default internet gateway); creates Cloud DNS-managed private zones (including `googleapis.com`, `pkg.dev`, `gcr.io` and other domains) authorized for the producer VPC network; and resolves all host names in those zones to `199.36.153.4`, `199.36.153.5`, `199.36.153.6` and `199.36.153.7`. An alternative that doesn't affect existing Google-managed services: deploy a services VPC network with HA VPN to the consumer VPC network, deploy the Google-managed services in it, enable VPC Service Controls for peerings, advertise the private services access subnet as a custom route advertisement from the Cloud Router if on-premises reachability is needed, and update the service networking VPC peering with the export custom routes option.
+- PSC interface egress: without VPC Service Controls the Google-managed tenant keeps default internet access, except Agent Runtime, which doesn't provide internet egress (deploy a proxy VM with an RFC 1918 address). With VPC Service Controls the default internet access is blocked; the recommended path is a proxy server inside the perimeter in an RFC 1918 subnet, a Cloud NAT gateway for the proxy VM, and the proxy (IP address or FQDN) defined in your runtime environment. No proxy is prescribed (examples: Squid, HAProxy, Envoy, TinyProxy).
+- Pipelines: the perimeter blocks access from Agent Platform to third-party APIs, so PyPI installs fail with `Connection to pypi.org timed out`. The service account of your environment must have the `iam.serviceAccountUser` role (the source doesn't say on which resource); if the Artifact Registry repository has no public IP address, give the environment's service account access and configure connectivity. The source suggests `us-docker.pkg.dev/vertex-ai/training/tf-cpu.2-17:latest` as a base layer for your own image.
+- Perimeter creation: include all restricted services as a security best practice; alternatively include only the Agent Platform APIs you need.
+- Limitations:
+  - URL context live fetching is disabled for VPC-SC projects so that data exfiltration is blocked.
+  - Data labeling: add labelers' IP addresses to an access level.
+  - Workbench custom kernels: configure DNS peering to send requests for `*.notebooks.googleusercontent.com` to the subnet 199.36.153.8/30 (`private.googleapis.com`) instead of 199.36.153.4/30 (`restricted.googleapis.com`).
+  - Inference: endpoints must be created after the project is added to the service perimeter. An endpoint created before that (or in a project later removed from the perimeter) fails to accept model deployments, and a shared public endpoint also fails on requests.
+  - Agent Runtime: the project must be part of a service perimeter before you deploy the agent. An agent deployed earlier isn't secured by VPC Service Controls and keeps access to the public internet.
+  - Model Garden 1-click public (dedicated endpoint) deployments aren't supported in a VPC-SC environment; use a private endpoint that supports VPC Service Controls.
+  - Request and response logging isn't available with VPC Service Controls.
+- Networking index page (absorbed): the Agent Platform networking documentation covers accessing the Agent Platform API (deployment endpoints, Shared VPC), network access with Agent Platform, accessing services through PSC endpoints, setting up a PSC interface for Agent Platform resources, VPC Service Controls with Agent Platform, and using Private Service Connect to access Agent Platform from on-premises (HA VPN, Cloud NAT).
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/networking (retrieved 2026-11-21; networking index page merged here; CC BY 4.0, code samples Apache 2.0)
+- Both pipeline component samples are fragments of a pipeline component definition (the source imports neither `component` nor `dsl`, and `my_package` stands for your own package), so they are shown as text rather than runnable Python.
+- Creating perimeters and Cloud KMS/VPC Service Controls generally is covered by the `gcp-security` skill.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [access-control.md](./access-control.md)
+- [cmek.md](./cmek.md)
+- [security-controls.md](./security-controls.md)

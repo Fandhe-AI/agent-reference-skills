@@ -1,0 +1,140 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls
+---
+
+# Security controls by Generative AI feature
+
+Agent Platform implements Google Cloud security controls (data residency at rest, CMEK, VPC Service Controls and Access Transparency) for models and training data. The matrix below shows which control each Generative AI feature supports. Security controls are not supported for preview models.
+
+## Signature / Usage
+
+### Grant the key permission needed for CMEK on a feature
+
+The page has no code of its own. CMEK for a feature requires giving the Agent Platform service agent access to your Cloud KMS key.
+
+Adapted (not in the official docs): added `--condition=None` (Notes).
+
+```bash
+gcloud kms keys add-iam-policy-binding KEY_NAME \
+  --keyring=KEY_RING_NAME \
+  --location=REGION \
+  --project=KMS_PROJECT_ID \
+  --member=serviceAccount:service-AI_PLATFORM_PROJECT_NUMBER@gcp-sa-aiplatform.iam.gserviceaccount.com \
+  --role=roles/cloudkms.cryptoKeyEncrypterDecrypter \
+  --condition=None
+```
+
+## Options / Props
+
+### Security controls matrix
+
+| Model or feature group | Feature | [Data residency (at rest)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency) | [Customer-managed encryption keys (CMEK)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek) | [VPC Service Controls (VPC-SC)](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/vpc-service-controls) | [Access Transparency (AXT)](https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview) |
+|---|---|---|---|---|---|
+| Gemini 4 Neon | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Neon | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Neon | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Neon for cyber | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Neon for cyber | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Neon for cyber | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Hydrogen | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Hydrogen | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Hydrogen | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Carbon | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Carbon | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Carbon | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Carbon for cyber | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Carbon for cyber | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Carbon for cyber | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Argon | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Argon | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Argon | Context caching | Yes | No | Yes | Yes |
+| Gemini 4 Argon Cyber Permissive | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 4 Argon Cyber Permissive | Batch inference | Yes | Yes | Yes | Yes |
+| Gemini 4 Argon Cyber Permissive | Context caching | Yes | No | Yes | Yes |
+| Gemini 3.8 Live | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.8 Flash Cyber | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.8 Flash Cyber | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.8 Flash | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.8 Flash | Batch inference | Yes | Yes | Yes | No |
+| Gemini 3.8 Flash | Tuning | Yes | Yes | Yes | No |
+| Gemini 3.8 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini Omni 1.2 Flash | Online prediction | No | No | Yes | Yes |
+| Gemini 3.7 Flash | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.7 Flash | Batch inference | Yes | Yes | Yes | No |
+| Gemini 3.7 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.6 Flash | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.6 Flash | Batch inference | Yes | Yes | Yes | No |
+| Gemini 3.6 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.5 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.5 Flash-Lite | Batch inference | Yes | No | Yes | No |
+| Gemini 3.5 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) | Batch inference | Yes | No | Yes | No |
+| Gemini 3.1 Flash-Lite Image (Nano Banana 2 Lite) | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3 Pro Image | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3 Pro Image | Batch inference | Yes | No | Yes | No |
+| Gemini 3 Pro Image | Context caching | Yes | Yes | Yes | Yes |
+| Gemini Nano Banana 2.1 | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini Nano Banana 2.1 | Batch inference | Yes | No | Yes | No |
+| Gemini Nano Banana 2.1 | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash Image | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash Image | Batch inference | Yes | No | Yes | No |
+| Gemini 3.1 Flash Image | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.5 Flash | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.5 Flash | Batch inference | Yes | Yes | Yes | No |
+| Gemini 3.5 Flash | Tuning | Yes | Yes | Yes | No |
+| Gemini 3.5 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 3.1 Flash-Lite | Batch inference | Yes | No | Yes | No |
+| Gemini 3.1 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Pro | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Pro | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Pro | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Pro | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Pro | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Pro | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Flash Image | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash Image | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Flash | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Flash | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Flash | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Flash | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Flash-Lite | Online prediction | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash-Lite | Batch inference | Yes | No | Yes | No |
+| Gemini 2.5 Flash-Lite | Tuning | Yes | Yes | Yes | No |
+| Gemini 2.5 Flash-Lite | Context caching | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash-Lite | RAG Engine | No | Yes | Yes | No |
+| Gemini 2.5 Flash-Lite | Grounding with Google Search and Grounding with Google Maps | No | No | No | No |
+| Gemini 2.5 Flash with Gemini Live API native audio | Online prediction | Yes | No | Yes | Yes |
+| Gemini 3.5 Transcribe | Online prediction | Yes | Yes | Yes | Yes |
+| Deferred tier | Deferred model calls | No | No | Yes | Yes |
+| Gemini Embedding 2 | Online prediction | No | No | Yes | No |
+| Embeddings for Multimodal | Online prediction | Yes | Yes | Yes | Yes |
+| Embeddings for Multimodal | Batch prediction | Yes | Yes | Yes | Yes |
+| Embeddings for Multimodal | Tuning | Yes | Yes | Yes | Yes |
+| Embeddings for Text | Online prediction | Yes | Yes | Yes | Yes |
+| Embeddings for Text | Batch prediction | Yes | Yes | Yes | Yes |
+| Embeddings for Text | Tuning | Yes | Yes | Yes | Yes |
+| Embeddings for Text | RAG Engine | No | Yes | Yes | No |
+| Veo for Video Generation | Online prediction | Yes | No | No | Yes |
+| Partner Models (MaaS) | Online prediction | Yes | Yes | Yes | Yes |
+| Open Models (MaaS) | Online prediction | Yes | Yes | Yes | Yes |
+
+## Notes
+
+- Security controls are not supported for preview models.
+- Prompt logging for Partner and Open Models (MaaS) is turned off by default and adheres to the Agent Platform Zero Data Retention policy (see `zero-data-retention.md` in this category).
+- Adapted from the official docs: the source page is one table with a heading row per model or feature group and icons labeled "Supported" / "Not supported"; here each heading is a column of its rows and the icons are `Yes` / `No`. The Markdown twin of the page, retrieved the same day, drops most heading rows and lacks the Gemini 4 Neon blocks, the Tuning row of Gemini 3.8 Flash and the Deferred tier row, so the table comes from the rendered page (retrieved 2026-11-25, "Last updated 2026-11-24 UTC"). It names models that pages retrieved earlier don't have (such as Gemini 4 Neon).
+- The model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026 and `gemini-3.6-flash` November 19, 2026, so don't start new work on them; `gemini-live-2.5-flash-native-audio` December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/cmek
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/security-controls (retrieved 2026-11-25; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: added `--condition=None` (an unconditional binding); without it, gcloud 593.0.0 prompts for a condition, or fails in non-interactive mode, when the policy has conditional bindings.
+
+## Related
+
+- [cmek.md](./cmek.md)
+- [vpc-service-controls.md](./vpc-service-controls.md)
+- [data-residency.md](./data-residency.md)
+- [zero-data-retention.md](./zero-data-retention.md)

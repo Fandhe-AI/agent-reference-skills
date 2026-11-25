@@ -1,0 +1,153 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency
+---
+
+# Data residency on Agent Platform
+
+Data stored at rest in the customer-selected location stays there regardless of which Agent Platform endpoint a request calls. Where ML processing (training, tuning and inference) happens depends on the endpoint type: jurisdictional multi-region endpoints, locational endpoints or global endpoints. Requests to a `global` endpoint may be processed in any Google Cloud location and provide no data residency guarantees. Per-model ML processing locations follow.
+
+## Signature / Usage
+
+### Multi-region endpoint request (borrowed example)
+
+The page has no code of its own. This block from the partner models page sends a model request to the `us` multi-region endpoint (`aiplatform.us.rep.googleapis.com`, location `us`); set `LOCATION=eu` for the `eu` endpoint. It uses Application Default Credentials (gcp-auth.md in overview-setup-sdk).
+
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu`, instead of the source's exported `ENDPOINT` (Notes).
+
+```bash
+PROJECT_ID=YOUR_PROJECT_ID
+LOCATION=us
+MODEL_ID=claude-opus-4-7
+( set +x; set +a; unset TOKEN API_HOST
+case "${LOCATION}" in
+  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
+  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth application-default print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+  -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+  -H "Content-Type: application/json" \
+  "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/anthropic/models/${MODEL_ID}:rawPredict" \
+  -d '{
+    "max_tokens": 300,
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Why is the sky blue?"
+          }
+        ]
+      }
+    ],
+    "anthropic_version": "vertex-2023-10-16"
+  }' )
+```
+
+## Options / Props
+
+### Google models
+
+| Model | US multi-region | EU multi-region | Brazil (southamerica-east1) | Canada (northamerica-northeast1) | France (europe-west9) | Germany (europe-west3) | Netherlands (europe-west4) | United Kingdom (europe-west2) | Australia (australia-southeast1) | India (asia-south1) | Japan (asia-northeast1) | Singapore (asia-southeast1) | South Korea (asia-northeast3) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Gemini 4 Hydrogen (`gemini-4-hydrogen`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 4 Carbon (`gemini-4-carbon`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 4 Argon (`gemini-4-argon`) | Yes | Yes |   |   |   |   |   | Yes |   |   |   | Yes |   |
+| Gemini 4 Argon Cyber Permissive (`gemini-4-argon-cyber-permissive`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.8 Live (`gemini-3.8-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.8 Flash (`gemini-3.8-flash`) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
+| Gemini 3.8 Flash Cyber (`gemini-3.8-flash-cyber`) | Yes |   |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.7 Flash (`gemini-3.7-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.6 Flash (`gemini-3.6-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.5 Flash-Lite (`gemini-3.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   | Yes |   |   |   |
+| Gemini 3.5 Flash (`gemini-3.5-flash`) | Yes | Yes |   | Yes |   | Yes |   | Yes | Yes | Yes | Yes | Yes |   |
+| Gemini 3.5 Transcribe (`gemini-3.5-transcribe, gemini-3.5-transcribe-live`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.1 Flash Image (`gemini-3.1-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 3.1 Flash-Lite (`gemini-3.1-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash Live API Native Audio (`gemini-live-2.5-flash-native-audio`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash, 128k (`gemini-2.5-flash`) | Yes | Yes | Yes | Yes | Yes | Yes |   | Yes | Yes | Yes | Yes | Yes | Yes |
+| Gemini 2.5 Flash, 1M (`gemini-2.5-flash`) | Yes | Yes |   | Yes |   |   |   |   |   |   |   | Yes |   |
+| Gemini 2.5 Flash Image (`gemini-2.5-flash-image`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 1M (`gemini-2.5-pro`) | Yes | Yes |   | Yes |   |   |   |   |   |   |   |   |   |
+| Gemini 2.5 Pro, 64k (`gemini-2.5-pro`) | Yes | Yes |   | Yes |   |   |   |   |   |   | Yes |   |   |
+| Tuning for Gemini 2.5 Flash (`gemini-2.5-flash`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Flash-Lite (`gemini-2.5-flash-lite`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Tuning for Gemini 2.5 Pro (`gemini-2.5-pro`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini Embeddings (`gemini-embedding-001`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Gemini Embedding 2 (`gemini-embedding-2`) | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Chirp 2: Transcription (`chirp_2`) |   |   |   |   |   |   | Yes |   |   |   |   | Yes |   |
+| Chirp 3: Transcription (`chirp_3`) | Yes | Yes |   |   |   |   |   |   |   |   | Yes | Yes |   |
+| Chirp 3: HD Voices | Yes | Yes |   |   | Yes |   |   |   |   |   | Yes | Yes |   |
+| Chirp 3: Instant Custom Voice | Yes | Yes |   |   | Yes |   |   |   |   |   | Yes | Yes |   |
+| Embeddings for Multimodal | Yes | Yes |   |   |   |   |   |   |   |   |   |   |   |
+| Embeddings for Text (`text-embedding-004`) | Yes | Yes |   | Yes |   |   |   | Yes | Yes |   | Yes |   |   |
+| Embeddings for Text (`text-embedding-005`) | Yes | Yes |   |   |   |   |   |   |   | Yes |   |   |   |
+| Embeddings for Text (`text-multilingual-embedding-002`) | Yes | Yes |   | Yes |   |   |   | Yes |   |   | Yes |   |   |
+
+### Google Cloud partner model support
+
+| Model | US multi-region | EU multi-region | Belgium (europe-west1) | Netherlands (europe-west4) | Singapore (asia-southeast1) | Taiwan (asia-east1) |
+|---|---|---|---|---|---|---|
+| Anthropic's Anthropic's Claude Haiku 5.5 on Google Cloud | Yes | Yes |   |   |   |   |
+| Anthropic's Anthropic's Claude Opus 5.5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Sonnet 5.5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Sonnet 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Opus 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Claude Fable 5.2 on Google Cloud | Yes | Yes |   |   |   |   |
+| Anthropic's Anthropic's Claude Fable 5.1 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Fable 5 on Google Cloud | Yes | Yes |   |   | Yes |   |
+| Anthropic's Anthropic's Claude Haiku 4.5 on Google Cloud | Yes | Yes | Yes |   |   | Yes |
+| Anthropic's Anthropic's Claude Opus 4.5 on Google Cloud | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Anthropic's Claude Opus 4.8 on Google Cloud | Yes | Yes |   |   |   |   |
+| Anthropic's Anthropic's Claude Opus 4.7 on Google Cloud | Yes | Yes |   |   |   |   |
+| Anthropic's Anthropic's Claude Opus 4.6 on Google Cloud | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Claude Sonnet 4.5 on Google Cloud (deprecated) | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Anthropic's Claude Sonnet 4.6 on Google Cloud | Yes | Yes | Yes |   |   |   |
+| Anthropic's Claude 3.5 Haiku on Google Cloud (deprecated) | Yes | Yes | Yes |   |   |   |
+| Anthropic's Claude 3 Haiku on Google Cloud (deprecated) | Yes | Yes | Yes |   | Yes |   |
+| Anthropic's Claude 3.7 Sonnet on Google Cloud (deprecated) | Yes | Yes | Yes |   |   |   |
+| Codestral 2 | Yes | Yes |   | Yes |   |   |
+| Mistral Medium 3 | Yes | Yes |   | Yes |   |   |
+| Mistral OCR (25.05) | Yes | Yes |   | Yes |   |   |
+| Mistral Small 3.1 (25.03) | Yes | Yes |   | Yes |   |   |
+
+### Google Cloud open model support
+
+| Model | US multi-region | EU multi-region | Singapore (asia-southeast1) |
+|---|---|---|---|
+| DeepSeek-V4.1-Flash |   |   |   |
+| Gemma 4 26B A4B IT | Yes |   |   |
+| GLM 5.2 |   |   |   |
+| gpt-oss 120B | Yes |   |   |
+| Llama 4 Maverick 17B-128E (Preview) | Yes |   |   |
+| Llama 4 Scout 17B-16E (Preview) | Yes |   |   |
+
+## Notes
+
+- Endpoint types and ML processing:
+  - Jurisdictional multi-region endpoints (`us`, `eu`): Stays within that geographical region (such as the United States or the European Union)
+  - Locational endpoints (like `us-central1`, `europe-west1`): Stays within the broader multi-regional or country jurisdiction associated with that region (for example, requests to us-central1 are processed within the United States); in Europe, in-country processing varies by model type
+  - Global endpoints (like `https://aiplatform.googleapis.com`): Anywhere globally; no regional isolation or data residency guarantees
+- Data at rest (such as custom model weights or metadata) stays in the specific Google Cloud location you chose, independent of the endpoint called. "ML processing" means processing that produces model weights (tuning and training) or applies the model to data for inference.
+- The European Union multi-region (`eu`) endpoint strictly covers data residency within EU member states; geographies outside the European Union political boundary, including the United Kingdom and Switzerland, are excluded from this endpoint.
+- Multi-region endpoints remove regional resource silos: instead of separate Provisioned Throughput allocations for individual regions (such as `us-central1` and `us-east4`) you can deploy a single Provisioned Throughput commitment covering the whole jurisdictional boundary (such as the United States). Purchasing Provisioned Throughput is a commitment.
+- Multi-region endpoints are a foundational technical capability toward DoD Impact Level 5 (IL5) or ITAR requirements, but full compliance also needs customer-managed architecture, identity and access controls. Important: "Models not explicitly listed as supporting US multi-regions don't meet DoD IL5 commitments." IL5 customers must restrict access to those models on Global endpoints through organizational policies that block global endpoint traffic. Locational endpoints meet standard enterprise data governance and sovereign requirements (such as GDPR and HIPAA); workloads needing DoD IL5 or ITAR isolation should use jurisdictional endpoints as part of a broader compliant architecture.
+- European locational endpoints: local in-country processing varies by model type (specific models may have local processing in France or Germany, while others are processed within the broader EU multi-region boundary).
+- A checkmark under **US multi-region** or **EU multi-region** applies when you call a supported `us` or `eu` multi-region endpoint or a supported US or EU single-region endpoint. Example: `gemini-embedding-001` doesn't support the `us` or `eu` multi-region endpoints, but requests to single-region endpoints such as `us-central1` or `europe-west4` are processed within that multi-region.
+- Model names in the partner table are copied as the source writes them (including the repeated "Anthropic's Anthropic's" wording and the "(deprecated)" markers). Claude model configuration itself belongs to the `anthropic-*` skills.
+- The model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026 and `gemini-3.6-flash` November 19, 2026, so don't start new work on them; `gemini-live-2.5-flash-native-audio` December 13, 2026 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
+- Blank cells mean no checkmark in the source. Supported endpoints for each model are on the Deployments and endpoints page; supported capabilities per model are on the Supported capabilities page.
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/use-partner-models (multi-region endpoints section). Claude request formats belong to the `anthropic-*` skills; the block is shown only for the multi-region endpoint and location.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/data-residency (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Adapted from the official docs: the source exports `ENDPOINT` and `LOCATION` separately; here the host follows from `LOCATION`, so the token goes only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
+
+## Related
+
+- [security-controls.md](./security-controls.md)
+- [zero-data-retention.md](./zero-data-retention.md)
+- [cmek.md](./cmek.md)
