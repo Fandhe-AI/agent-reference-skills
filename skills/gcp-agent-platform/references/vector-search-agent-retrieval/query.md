@@ -181,6 +181,7 @@ aggregateResults:
 ## Notes
 
 - Not in the official docs: `dataObjects:query` returns at most `page_size` objects; send `nextPageToken` from the response as `page_token` until it is empty (Discovery `vectorsearch.v1`).
+- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/query-search/query (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - KNN queries can be sent to Collections containing a maximum of 100,000 Data Objects.
 - Filter expressions cannot be nested deeper than two levels.

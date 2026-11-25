@@ -230,6 +230,7 @@ For data written fresh, the default Data Object format has one Data Object per J
 ## Notes
 
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/data-objects/data-objects (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0): the JSONL example under "JSONL", shown as `text` because it is not valid JSON as written (`...` placeholders, a comma after `movie_runtime_info`).
+- Not in the official docs: the REST examples use the active gcloud CLI account (`gcloud auth list`), not Application Default Credentials; it needs the required permissions on the project.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/migration-from-vs-1_0 (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the first curl example had `},` after the `properties` object of `embedding_metadata` (a trailing comma, invalid JSON); the comma was removed.
 - The migration examples use the `v1beta` API (`vectorsearch.googleapis.com/v1beta/...`, `vectorsearch_v1beta`), unlike the Collections page, which uses `v1`.

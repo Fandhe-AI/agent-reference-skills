@@ -27,7 +27,7 @@ gcloud vector-search collections create COLLECTION_ID \
 |---------|-------------|
 | Collection | A container for a set of related JSON objects. This is similar to a table in a relational database. You can create many Collections within a single database. |
 | Data Object | An individual JSON object stored within a Collection. |
-| Collection: schema | Defines the structure and constraints of the Data Objects within a Collection. It can be configured for both strict and relaxed schema validations. |
+| Collection: schema | Defines the structure and constraints of the Data Objects within a Collection. Validation is strict: `additionalProperties` is always treated as `false`, so undeclared fields are rejected (Notes). |
 | Collection Index | Enables efficient approximate nearest neighbor (ANN) search across Data Objects within a Collection. A Collection can have multiple Indexes, such as one for each vector field in your Data Objects. |
 
 ### Supported regions
@@ -52,7 +52,7 @@ gcloud vector-search collections create COLLECTION_ID \
 - Key benefits listed by the source: client libraries with minimal code and auto-tuned performance (no VMs or replicas to configure); storing, retrieving and filtering documents by vector similarity and payload data in one place; automatically populated embedding fields using built-in models, bring your own embeddings (BYOE) and quickly created indexes; adaptable pricing with two models, usage-based for smaller workloads and resource-based for tuned performance.
 - Pricing estimate: "Agent Retrieval pricing includes the cost of virtual machines used to host deployed indexes, as well as expenses for building and updating indexes. Even a minimal setup (under $100 per month) can accommodate high throughput for moderate-sized use cases." Use the Agent Retrieval pricing calculator and describe the Collection, choose the search method (KNN or ANN), the deployment (only available for the ANN search method), monthly traffic and data ingestion. Pricing page: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing?e=48754805#agent-retrieval
 - The gcloud group keeps the old product name (`gcloud vector-search`). Vector Search 1.0 (index and index endpoint based) is a different product, described in `vector-search-overview.md`.
-- Source inconsistency: "strict and relaxed schema validations" above vs [collections.md](./collections.md): `additionalProperties` "is always treated as `false`", so undeclared fields are rejected; the source does not say what relaxed changes.
+- Corrected from the official docs: the source's schema row says "It can be configured for both strict and relaxed schema validations." and does not say what relaxed changes; the Collections page says "the `additionalProperties` keyword is always treated as `false` regardless of how it is defined in your schema." ([collections.md](./collections.md)), so the row follows that page.
 - The source also offers a Vector Search 2.0 Quickstart notebook (Colab, Colab Enterprise, Workbench, GitHub), which is omitted here.
 
 ## Related
