@@ -150,6 +150,8 @@ print(operation.name)
 
 Not in the official docs: the call returns the operation without waiting; check it as in Clean up below.
 
+Not in the official docs: `memories.delete` takes no condition (Discovery `aiplatform.v1beta1`: only `name`; `DeleteMemoryConfig`: only `http_options`), so a memory deleted and created again under the same name after the `scope` check would be deleted unchecked. Use this example only where the service generates every memory ID (this page passes no `memory_id`) and names are not reused; whether a generated ID can be reused is not documented. Do not use it where callers can choose the ID (`memoryId` of `memories.create`) or in a shared environment where a name can be reused.
+
 By criteria:
 
 Adapted (not in the official docs): this is a dry run (`force=False`) that does not wait and prints how many memories would be purged, or the operation name if it is not done yet. The filter always starts with the caller's scope, `scope.user_id="..."` (the form of the source's scope example), joined with `AND` to the value of `FILTER_STRING`, a non-empty condition your server sets (never request input); for a scope-only purge drop the `AND ({FILTER_STRING})` part. `filter_groups` is not passed, because how it combines with `filter` is not documented, so the scope could not be guaranteed. A `SCOPE` other than `{"user_id": ...}`, or a user ID with `"` or `\`, stops the example, and the `wait_for_completion` comment is corrected (Notes).
@@ -175,7 +177,7 @@ else:
     print(operation.name)
 ```
 
-Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount`. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above, which checks `memory.scope == SCOPE` first.
+Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount`. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above (under its conditions), which checks `memory.scope == SCOPE` first.
 
 ### Clean up
 

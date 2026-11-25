@@ -112,7 +112,7 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 
 Run the following command; it sends the body on standard input:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The user ID is read from `user-id.txt` (trailing newlines dropped) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
