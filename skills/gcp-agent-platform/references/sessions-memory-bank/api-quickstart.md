@@ -10,9 +10,9 @@ Use the Agent Platform SDK (`agentplatform`) to call Memory Bank directly: gener
 
 ### Create a Memory Bank instance and a Sessions instance
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `sessions = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
+Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `sessions = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name = sessions.api_resource.name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instances' names are saved in `created_memory_bank_name` and `created_runtime_name`, which Clean up checks.
+Adapted (not in the official docs): the created instances' names are saved in `created_memory_bank_name` and `created_runtime_name`, which Clean up checks. These and `memory_bank` and `sessions` are first reset to `None`, so a rerun that fails keeps no names from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -22,6 +22,7 @@ client = agentplatform.Client(
   location="LOCATION"
 )
 
+memory_bank = sessions = created_memory_bank_name = created_runtime_name = None
 memory_bank = client.memory_banks.create()
 created_memory_bank_name = memory_bank.name
 sessions = client.runtimes.create()
@@ -212,6 +213,7 @@ Not in the official docs: both calls return the delete operation without waiting
 - Not in the official docs: in google-cloud-agentplatform 2.10.0, when `wait_for_completion` has to poll, `purge()` returns the polled operation as `MemoryOperation`, whose `response` is a `Memory`; reading `purge_count` then raises `AttributeError` (measured with the 2.10.0 types; `memories.py`, `types/common.py`). Without waiting, `purge()` returns `PurgeMemoriesOperation`, whose `response` is `PurgeMemoriesResponse` (`purge_count`). Discovery has `operations.get` for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*`; which shape a purge operation name has is not documented.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the delete-by-name example passed `config={ "wait_for_completion": True }` (with the comment `# Set to false (default) if you want to delete the memory asynchronously.`), and the clean-up called `client.runtimes.delete(name=sessions.name, force=True)`, which force-deletes whatever instance `sessions` holds; here it deletes only `created_memory_bank_name` and `created_runtime_name`, as in manage-with-api.md, each on its own: a name that is not set or does not match skips only that instance.
+- Not in the official docs: the create example sets `memory_bank`, `sessions`, `created_memory_bank_name` and `created_runtime_name` to `None` before `create()`, and each name only from that run's result, so after a rerun in the same Python session in which `create()` raises, Clean up deletes nothing. A rerun also drops the earlier run's names, so Clean up no longer deletes those instances: run Clean up before running the create example again.
 - Corrected from the official docs: the create-session comment says "The name can be fetched using `sessions.name`."; in google-cloud-agentplatform 2.10.0 `Runtime` has no `name` field (its fields are `api_client`, `api_async_client` and `api_resource`), so the resource name is `sessions.api_resource.name`.
 - Not in the official docs: `.page` is only the first page ("at most 3 memories" unless `page_size` is set); in google-cloud-agentplatform 2.10.0, iterating the `retrieve` pager raises `ValidationError` on page 2 (`RetrieveMemoriesConfig` has no `page_token`). To enumerate a scope, iterate `client.memory_banks.memories.list` with the `scope` filter.
 - Corrected from the official docs: `memories.create` and `memories.retrieve` used `scope={"user_id": "123"}` (comment `# Retrieve memories for User ID 123.`) while generation uses `SCOPE`, so the retrieval did not return the generated memories; both use `SCOPE`.

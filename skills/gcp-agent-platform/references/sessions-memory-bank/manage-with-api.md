@@ -10,9 +10,9 @@ How to list, create, get and delete sessions, and list and append session events
 
 ### Create an Agent Runtime instance
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
+Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name = remote_agent.api_resource.name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks.
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks. It and `remote_agent` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -21,6 +21,7 @@ client = agentplatform.Client(
   project="PROJECT_ID",
   location="LOCATION"
 )
+remote_agent = created_runtime_name = None
 # If you don't have an Agent Runtime instance already, create an instance.
 remote_agent = client.runtimes.create()
 created_runtime_name = remote_agent.api_resource.name
@@ -78,23 +79,23 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### Create a session
 
-Adapted (not in the official docs): `session_id=SESSION_ID` is passed inside `config`, because `client.sessions.create` in google-cloud-agentplatform 2.10.0 takes only `name`, `user_id` and `config`, and `session_id` is a field of its config (`CreateRuntimeSessionConfig`). The created session's name is kept in `created_session_name` for Get a session; the example stops if the operation has no `response` (Notes). `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example.
+Adapted (not in the official docs): the source's `session_id=SESSION_ID` is removed, so the service generates the session ID (Notes). `session` and `created_session_name` are first reset to `None`; the created session's name is kept in `created_session_name` for Get a session, and the example stops if the operation has no `response` (Notes). `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example.
 
 ```python
+session = created_session_name = None
 USER_ID = AUTHENTICATED_USER_ID
 if not USER_ID:
     raise PermissionError("no authenticated user")
 session = client.sessions.create(
     name=remote_agent.api_resource.name,  # Required
     user_id=USER_ID, # Required
-    config={"session_id": SESSION_ID},
 )
 if session.error or not session.response:
     raise RuntimeError(f"create failed: {session.error}")
 created_session_name = session.response.name
 ```
 
-Not in the official docs: in a shared backend, leave out `config={"session_id": SESSION_ID}` so that the service generates the ID, or never reuse an ID in the same Runtime: a custom ID can be reused after its session is deleted (also when its TTL expires), and the ownership check in Get a session is only as strong as that (Notes).
+Not in the official docs: the example lets the service generate the session ID ("If not provided, Vertex AI will generate a value for this ID.", Discovery, Notes). Pass a custom ID, as `config={"session_id": SESSION_ID}` (the SDK takes it in its config), only if you can guarantee that no ID is reused in the same Runtime: a custom ID can be reused after its session is deleted (also when its TTL expires), and the ownership check in Get a session is only as strong as that (Notes).
 
 Not in the official docs: the REST create, like the other REST examples on this page, is for an administrator or a single CLI run; a shared backend uses the Python example, which keeps `AUTHENTICATED_USER_ID` in the request and builds the request from it.
 
@@ -290,10 +291,11 @@ Not in the official docs: treat the instance as deleted only when that operation
 - By default `client.sessions.list` and the REST list return sessions sorted by `create_time desc`, which keeps pagination stable when active sessions update concurrently. The Python SDK does not expose an `order_by` option; use the REST API to sort by another field.
 - Corrected from the official docs: the get-session example passed `user_id=USER_ID, # Required` to `client.sessions.get`.
 - Adapted from the official docs: the get-session example raises `PermissionError` unless the fetched session's `user_id` (`Session.userId`, "Required. Immutable. String id provided by the user", Discovery `aiplatform.v1beta1`) equals a non-empty `AUTHENTICATED_USER_ID`, and fetches only names directly under `ALLOWED_RUNTIME_NAME` (the Runtime name your server chose; ID without `/`, `?` or `#`), as in [generate-memories.md](./generate-memories.md). The list, append and delete examples each call it first. In a server, keep `USER_ID`, `SESSION_NAME` and `created_session_name` request-local, never in module or global state. The REST examples do not check it.
-- Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`.
+- Corrected from the official docs: the create-session example passed `session_id=SESSION_ID,` as a keyword argument of `client.sessions.create`, which in google-cloud-agentplatform 2.10.0 takes only `name`, `user_id` and `config`; `session_id` is a field of its config (`CreateRuntimeSessionConfig`). The example leaves it out, so the service generates the ID (Discovery, above).
 - Adapted from the official docs: `client.sessions.create` returns an operation (`RuntimeSessionOperation` in google-cloud-agentplatform 2.10.0); with the default `wait_for_completion` it waits, raises `RuntimeError` on `error` and sets `response` to the created session. The create example keeps `session.response.name` (as the Memory Bank quickstart reads it) in `created_session_name`, and the get example uses it as `name` when set. Later examples on this page reassign `session` from `client.sessions.get`, which returns the session itself.
 - The REST samples use API version `v1beta1`.
-- Adapted from the official docs: the list, create and TTL examples set `USER_ID = AUTHENTICATED_USER_ID` and stop on an empty ID, so creating a session does not depend on the list example. `SESSION_ID` is a variable name, as in the source; assign your own value to it first, or write it as a string.
+- Adapted from the official docs: the list, create and TTL examples set `USER_ID = AUTHENTICATED_USER_ID` and stop on an empty ID, so creating a session does not depend on the list example. In a custom-ID `config`, `SESSION_ID` is a variable name, as in the source; assign your own value to it first, or write it as a string.
+- Not in the official docs: the create-instance example sets `remote_agent` and `created_runtime_name`, and the create-session example `session` and `created_session_name`, to `None` first, and each name only from that run's result, so after a rerun in the same Python session in which `create()` raises, Clean up deletes nothing and Get a session falls back to the placeholder. A rerun also drops the earlier run's names, so Clean up no longer deletes the earlier instance: run Clean up before creating the instance again.
 - Adapted from the official docs: the source's list filter `"user_id=USER_ID"` sends `USER_ID` as text; the example builds `user_id="..."` from the variable, as in the Discovery example `user_id="123"` (`sessions.list` `filter`), and rejects an ID containing `"` or `\`, because the docs do not say how to escape them.
 - CMEK cannot be used with the `global` endpoint, and CMEK instances that also deploy an agent support single-region locations only. Protect session traffic with VPC Service Controls; see [sessions.md](./sessions.md).
 - Corrected from the official docs: the clean-up called `remote_agent.delete(force=True)`, which deletes the instance in `remote_agent` (an existing one too) with all its sessions and memories, and returns `None` without waiting (google-cloud-agentplatform 2.10.0, `types/common.py`). The example deletes only `created_runtime_name`, and only while it equals `remote_agent.api_resource.name`, with `client.runtimes.delete`, which returns `DeleteRuntimeOperation` (`name`, `metadata`, `done`, `error`) without waiting (`runtimes.py`). Try the delete calls in a disposable project first.
