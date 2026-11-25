@@ -10,7 +10,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 ### Create a corpus with KNN (Python)
 
-Requires ADC (gcp-auth.md in overview-setup-sdk).
+Requires ADC (gcp-auth.md in overview-setup-sdk). In the Python examples on this page, the created corpus's name is `rag_corpus.name`.
 
 Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals. `LOCATION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
@@ -193,6 +193,8 @@ curl -q --globoff --fail-with-body -X POST -H @<(printf 'Authorization: Bearer %
 
 ### Create a corpus with CMEK (Python)
 
+CMEK needs Spanner mode: it is not supported in Serverless mode ([deployment-modes.md](./deployment-modes.md)).
+
 Adapted (not in the official docs): the source assigns unquoted placeholders (`PROJECT_ID = YOUR_PROJECT_ID`), which are undefined names in Python; they were written as string literals, and `vertexai.init` gets `location=LOCATION`; `LOCATION` must be one of the Supported regions in [rag-overview.md](./rag-overview.md), or the example stops before `vertexai.init` (Notes).
 
 ```python
@@ -263,7 +265,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 |---|---|---|---|
 | `tree_depth` | — | `2` | Number of layers in the tree. Acceptable values are 2 or 3. About 10,000 RAG files: 2; more files than that: 3. |
 | `leaf_count` | — | `500` | Number of leaf nodes; each holds groups of related vectors and their centroid. Recommended `10 * sqrt(num of RAG files in your RAG corpus)`. |
-| `rebuild_ann_index` | — | — | `ImportRagFiles` request field that rebuilds the ANN index. Rebuild at least once before querying the corpus; optionally again after importing significant data. |
+| `rebuild_ann_index` | — | `false` | `ImportRagFiles` request field that rebuilds the ANN index (default from `vertexai.preview.rag.import_files`, google-cloud-aiplatform 2.10.0). Rebuild at least once before querying the corpus; optionally again after importing significant data. |
 
 ## Notes
 
@@ -289,9 +291,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Source inconsistency: the steps to create the RAG Engine service agent call `generateServiceIdentity` for `aiplatform.googleapis.com`, while the key is granted to `service-YOUR_PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com`; the source does not say how the two relate, and only says to verify afterwards that the RAG Engine agent exists. gcloud 593.0.0 (`surface/services/identity/create.py`) prints `Service identity created: {email}` when the response has `email`, otherwise `Service identity created`.
 - Corrected from the official docs: the CMEK REST sample assigns `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`) and sets `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME` while the body reads `${CORPUS_DISPLAY_NAME}`; the assignments were written as `PROJECT_ID=YOUR_PROJECT_ID` and the variable named `CORPUS_DISPLAY_NAME` (read from `corpus-display-name.txt`).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the `aiplatform` URLs unquoted; the examples double-quote them.
-- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Corrected from the official docs: the CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`), not the key's region; the example passes `location=LOCATION`.
-- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 - Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), and stops otherwise; `global`, `us` and `eu` are not in the table. The Python examples raise `SystemExit` before `vertexai.init` for any other `LOCATION`.
 - Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` into a quoted variable, the body is built with `jq -n --arg` (needs `jq`) and sent with `--data-binary @-`, so quotes and `$(...)` stay literal; the import's Cloud Storage URI (object names can hold spaces and quotes) is read from `gcs-uri.txt` the same way. `TREE_DEPTH` / `LEAF_COUNT` pass a digits-only `case` check and go in with `tonumber`, and `REBUILD_ANN_INDEX` must be `true` or `false` (Discovery `aiplatform.v1`: `treeDepth` and `leafCount` are integers, `rebuildAnnIndex` a boolean).
 

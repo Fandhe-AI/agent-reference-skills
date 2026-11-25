@@ -12,14 +12,20 @@ How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API 
 
 Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there for this run; never reuse an earlier run's file) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `contents`, `parts`, `tools` and `rag_resources` are arrays, and the body is built with `jq` from the prompt in `prompt.txt` (write `INPUT_PROMPT` there for this run; never reuse an earlier run's file) and sent on standard input; replace `SIMILARITY_TOP_K` with a whole number, or set `TOP_K=""` to leave `top_k` out (the default); anything else stops before the request (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN BODY
+LOCATION=LOCATION
+( set +x; set +a; unset TOKEN BODY API_HOST
+case "${LOCATION}" in
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
 TOP_K="SIMILARITY_TOP_K" DIGIT=0123456789
 case "$TOP_K" in *[^$DIGIT]*) echo "TOP_K must be digits or empty" >&2; exit 1 ;; esac
-BODY=$(jq -n --rawfile prompt prompt.txt --arg top_k "$TOP_K" '{
-  contents: [{role: "user", parts: [{text: ($prompt | rtrimstr("\n"))}]}],
+INPUT_PROMPT=$(cat prompt.txt) && [ -n "$INPUT_PROMPT" ] || exit 1
+BODY=$(jq -n --arg prompt "$INPUT_PROMPT" --arg top_k "$TOP_K" '{
+  contents: [{role: "user", parts: [{text: $prompt}]}],
   tools: [{retrieval: {disable_attribution: false, vertex_rag_store: {
     rag_resources: [{rag_corpus: "RAG_CORPUS_RESOURCE"}],
     rag_retrieval_config: ((if $top_k == "" then {} else {top_k: ($top_k | tonumber)} end) +
@@ -29,25 +35,31 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
+"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
 ```
 
 ### Rerank with the LLM reranker (REST)
 
 `MODEL_NAME` is the Gemini model used for reranking; `TEXT` is the query text.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). An empty or missing input file stops the command. `rag_resources` is an array, and the body is built with `jq` from the query in `query.txt` (write `TEXT` there for this run; never reuse an earlier run's file) and sent on standard input (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN BODY
-BODY=$(jq -n --rawfile query query.txt '{
+LOCATION=LOCATION
+( set +x; set +a; unset TOKEN BODY API_HOST
+case "${LOCATION}" in
+  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
+esac
+[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
+QUERY=$(cat query.txt) && [ -n "$QUERY" ] || exit 1
+BODY=$(jq -n --arg query "$QUERY" '{
     "vertex_rag_store": {
       "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
         }]
     },
     "query": {
-      "text": ($query | rtrimstr("\n")),
+      "text": $query,
       "rag_retrieval_config": {
         "top_k": 10,
         "ranking": {
@@ -63,7 +75,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
   -H "Content-Type: application/json" \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   --data-binary @- \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" )
+"https://${API_HOST}/v1/projects/PROJECT_ID/locations/${LOCATION}:retrieveContexts" )
 ```
 
 ## Options / Props
@@ -89,10 +101,12 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Omitted: the source's two Python samples. The first imports `vertexai.generative_models` (`GenerativeModel`, `Tool`). The second builds `CORPUS_NAME` as `projects/[PROJECT_ID]/locations/LOCATION/ragCorpora/RAG_CORPUS_RESOURCE`, which contradicts its own definition of `RAG_CORPUS_RESOURCE` as the full corpus name.
 - Deprecated: the Agent Platform deprecations page lists "Generative AI module in the Vertex AI SDK" with deprecation date June 24, 2025 and removal date June 24, 2026; use the Google Gen AI SDK instead (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/deprecations, retrieved 2026-11-21).
 - The `retrieveContexts` sample on the metadata search page writes `rag_resources` as an array.
+- Not in the official docs: access to a corpus is not a per-user boundary; see the access note in [use-data-ingestion.md](./use-data-ingestion.md) (Notes).
+- Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md), and stops otherwise; `global`, `us` and `eu` are not in the table.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
-- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
-- Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays (`GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools`, `VertexRagStore.ragResources`); the example wraps each in an array. `INPUT_PROMPT` is read from `prompt.txt` with `jq -n --rawfile` and `SIMILARITY_TOP_K` goes in as `TOP_K` with `--arg` and `tonumber`: a `case` check accepts only digits, and an empty `TOP_K` leaves `top_k` out (Discovery `RagRetrievalConfig.topK`: "Optional. The number of contexts to retrieve."). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array; `TEXT` is read from `query.txt` with `jq -n --rawfile` (jq 1.6 or later; one final newline is dropped), so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
+- Adapted from the official docs: the generateContent example passes single objects for `contents`, `parts`, `tools` and `vertex_rag_store.rag_resources`, which the Discovery document (`aiplatform.v1`) defines as arrays (`GenerateContentRequest.contents`, `Content.parts`, `GenerateContentRequest.tools`, `VertexRagStore.ragResources`); the example wraps each in an array. `INPUT_PROMPT` is read from `prompt.txt` the same way as `TEXT` below and `SIMILARITY_TOP_K` goes in as `TOP_K` with `--arg` and `tonumber`: a `case` check accepts only digits, and an empty `TOP_K` leaves `top_k` out (Discovery `RagRetrievalConfig.topK`: "Optional. The number of contexts to retrieve."). Likewise, the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array; `TEXT` is read from `query.txt` into a quoted variable and inserted with `jq -n --arg`, so quotes or newlines in it cannot break the JSON, and the body is sent with `--data-binary @-`.
 
 ## Related
 

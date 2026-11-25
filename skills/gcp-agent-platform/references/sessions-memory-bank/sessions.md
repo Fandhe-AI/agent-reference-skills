@@ -57,7 +57,6 @@ print(remote_agent.api_resource.name)
 - By default Google Cloud encrypts session state and conversation events at rest with Google-owned and Google-managed keys. To use CMEK, specify `encryption_spec` (`kms_key_name`) when you create the parent Agent Runtime instance; all sessions and events under that instance inherit it.
 - Agent Runtime was formerly Vertex AI Agent Engine; Sessions is the Agent Platform name for the session service of that product.
 - The source also links to Sessions with ADK and to IAM Conditions for Sessions (not in this category).
-- Role scope (not in the official docs): the roles on this page are granted on the project unless stated otherwise, and project-level grants apply to all resources in the project.
 
 ## Related
 

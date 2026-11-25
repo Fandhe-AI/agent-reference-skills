@@ -53,6 +53,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragDataSchemas:batchCreate" )
 ```
 
+Not in the official docs: `ragDataSchemas.batchCreate` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before attaching metadata.
+
 ### List metadata schemas
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes).
@@ -120,6 +122,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 "https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${RAG_CORPUS_ID}/ragFiles/${RAG_FILE_ID}/ragMetadata:batchCreate" )
 ```
 
+Not in the official docs: `ragMetadata.batchCreate` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before filtering on it.
+
 ### Filter contexts with metadata
 
 Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
@@ -184,9 +188,10 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Omitted: the source's samples for batch-deleting schemas (`ragDataSchemas:batchDelete`), listing a file's metadata (`GET .../ragMetadata`), updating a metadata value (`PATCH .../ragMetadata/KEY`) and batch-deleting file metadata (`ragMetadata:batchDelete`). Delete operations are irreversible; try them in a disposable project first.
 - Adapted from the official docs: the source splices `PROJECT_ID`, `LOCATION`, `RAG_CORPUS_ID` and `RAG_FILE_ID` into JSON strings in single-quoted `-d` bodies. The examples stop unless `PROJECT_ID` is lowercase letters, digits and `-` and the corpus and file IDs are digits (the source: "the API returns a numeric `RAG_CORPUS_ID` and `RAG_FILE_ID`"), build the bodies with `jq -n --arg` and send them on standard input.
 - In the retrieval sample, `top_k` is 10 and `vector_distance_threshold` is 0.5 under `rag_retrieval_config.filter`.
+- Not in the official docs: a `metadata_filter` (or access to a corpus) is not a per-user boundary; see the access note in [use-data-ingestion.md](./use-data-ingestion.md) (Notes).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-metadata-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
-- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs. Measured on gcloud 593.0.0 only: `log_http=false` still logged the token.
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), and stops otherwise; `global`, `us` and `eu` are not in the table.
 - Adapted from the official docs: the source splices `QUERY="except share amounts"` into a single-quoted `-d '...'` body; the free-text query is read from `query.txt` into a quoted variable and the body is built with `jq -n --arg` (needs `jq`), so quotes and `$(...)` stay literal.
 

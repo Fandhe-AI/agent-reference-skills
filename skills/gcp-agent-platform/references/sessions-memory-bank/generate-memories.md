@@ -140,22 +140,30 @@ client.memory_banks.memories.generate(
 
 Not in the official docs: the session check below is only as strong as the guarantee that a session name is not reused in the Runtime after a delete or TTL expiry; see Create a session in [manage-with-api.md](./manage-with-api.md).
 
-Adapted (not in the official docs): the example stops unless `SESSION_NAME` (the requested session) is directly under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose (ID without `/`, `?` or `#`); that name is then fetched with `client.sessions.get` and its `user_id` compared with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example, and `SCOPE` is built from that ID (Notes).
+Adapted (not in the official docs): `REQUESTED_SESSION_ID` is only the session ID (the last segment of the session name) from the request. `owned_session_name` stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose, fetches it with `client.sessions.get` and compares its `user_id` with `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never from request input; store, compare and build `SCOPE` with it). An empty ID or a mismatch stops the example; the built name is what `generate` gets, and `SCOPE` is built from that user ID (Notes).
 
 ```python
-parent, sep, sid = SESSION_NAME.rpartition("/sessions/")
-if not sep or not parent or parent != ALLOWED_RUNTIME_NAME or not sid or any(c in sid for c in "/?#"):
-    raise PermissionError("session not in the allowed Runtime")
-session = client.sessions.get(name=SESSION_NAME)
-if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
-    raise PermissionError("the session does not belong to the caller")
+import re
+
+
+def owned_session_name(session_id):
+    if not ALLOWED_RUNTIME_NAME or not re.fullmatch("[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", session_id):
+        raise PermissionError("not a session ID")
+    name = f"{ALLOWED_RUNTIME_NAME}/sessions/{session_id}"
+    session = client.sessions.get(name=name)
+    if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
+        raise PermissionError("the session does not belong to the caller")
+    return name
+
+
+session_name = owned_session_name(REQUESTED_SESSION_ID)
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 
 client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
       # For example, projects/.../locations/.../reasoningEngines/.../sessions/...
-      "session": SESSION_NAME
+      "session": session_name
   },
   # Optional when using Sessions. Defaults to {"user_id": session.user_id}.
   scope=SCOPE,
@@ -167,23 +175,18 @@ client.memory_banks.memories.generate(
 
 Optionally restrict to a time range of session events; if omitted, all events in the session are included.
 
-Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. The same session checks as above run first.
+Adapted (not in the official docs): the source comment says "last hour" but `seconds=24 * 60` is 24 minutes; changed to `seconds=60 * 60`. It calls `owned_session_name` (above) first.
 
 ```python
 import datetime
 
-parent, sep, sid = SESSION_NAME.rpartition("/sessions/")
-if not sep or not parent or parent != ALLOWED_RUNTIME_NAME or not sid or any(c in sid for c in "/?#"):
-    raise PermissionError("session not in the allowed Runtime")
-session = client.sessions.get(name=SESSION_NAME)
-if not AUTHENTICATED_USER_ID or session.user_id != AUTHENTICATED_USER_ID:
-    raise PermissionError("the session does not belong to the caller")
+session_name = owned_session_name(REQUESTED_SESSION_ID)
 SCOPE = {"user_id": AUTHENTICATED_USER_ID}
 
 client.memory_banks.memories.generate(
   name=memory_bank.name,
   vertex_session_source={
-      "session": SESSION_NAME,
+      "session": session_name,
       # Extract memories from the last hour of events.
       "start_time": datetime.datetime.now(tz=datetime.timezone.utc) - datetime.timedelta(seconds=60 * 60),
       "end_time": datetime.datetime.now(tz=datetime.timezone.utc)
@@ -247,7 +250,7 @@ events =  [
 | `direct_contents_source.events` | — | — | Events (`Content` dictionaries or objects) provided in the payload, for use with a session store other than Agent Platform Sessions. |
 | `vertex_session_source.session` | — | — | Fully qualified session name. Optional `start_time` and `end_time` select a range of events. |
 | `direct_memories_source.direct_memories` | — | — | Pre-extracted facts (`{"fact": ...}`); up to 5 per request. |
-| `scope` | Dictionary | With Sessions, `{"user_id": session.user_id}` | Identifies the memory collection; only memories with the same scope are consolidated. An explicit `scope` overrides the default. |
+| `scope` | Dictionary | With Sessions, `{"user_id": session.user_id}` | Identifies the memory collection; only memories with the same scope are consolidated. Required for the other two sources (google-cloud-agentplatform 2.10.0: "This is optional if vertex_session_source is used, otherwise it must be specified."). An explicit `scope` overrides the default. |
 | `config.wait_for_completion` | — | `True` | `True` blocks and polls the long-running operation; `False` runs generation in the background. |
 | `config.disable_consolidation` | — | — | `True` extracts only, without consolidation. |
 | `config.allowed_topics` | — | — | Restrict extraction for one request to a subset of the configured topics. |
@@ -273,11 +276,11 @@ events =  [
 - Corrected from the official docs: the source's disable-consolidation fragment has no comma between `...` and `config=` (its `wait_for_completion` fragment has one); the comma is added here.
 - `file_name` is written as a variable name, as in the source; assign your own value first.
 - Adapted from the official docs: the source leaves `SCOPE` undefined; the events, Sessions and pre-extracted facts examples set `SCOPE = {"user_id": AUTHENTICATED_USER_ID}` per request and stop on an empty ID.
-- Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID. Before `get` they check that the name's parent is `ALLOWED_RUNTIME_NAME`, and pass that name to `generate`.
+- Adapted from the official docs: the Sessions examples take the session name and `SCOPE` independently, so a session name from a request could add another user's conversation to the caller's memories. They take only an ID from the request, build the name under `ALLOWED_RUNTIME_NAME`, and first call `client.sessions.get`, which in google-cloud-agentplatform 2.10.0 returns `types.Session` with `user_id` ("Required. Immutable. String id provided by the user"), check it against `AUTHENTICATED_USER_ID`, and build `SCOPE` from that ID. They pass the name they built to `generate`. Not in the official docs: the pattern is Discovery's rule for a custom `sessionId` ("This value may be up to 63 characters, and valid characters are `[a-z0-9-]`. The first and last characters must be a letter or number.", `aiplatform.v1beta1`); the format of a generated ID is not documented, so one outside the pattern is rejected.
 - Corrected from the official docs: the time-range example comment "Extract memories from the last hour of events." was paired with `datetime.timedelta(seconds=24 * 60)` (24 minutes); the sample here uses `seconds=60 * 60`.
 - Not every interaction creates or updates memories: Memory Bank only persists information judged valuable for future interactions and matching at least one of the instance's memory topics. Sensitive or personal data is instructed to be excluded but the system is not infallible, so assume some may be stored.
 - By default consolidation considers all existing memories for the same scope; only the most recent revision of a memory is used for comparison. Increase `revisions_per_candidate_count` when you create the instance to include more history. Each memory revision records `extracted_memories` (extraction output) and `fact` (consolidation output).
-- `GenerateMemories` is a long-running operation; `client.memory_banks.memories.generate` blocks and polls by default. For production agents the source recommends `wait_for_completion` set to `False`, or `IngestEvents`, which decouples ingestion from generation and processes in the background by default.
+- `GenerateMemories` is a long-running operation; `client.memory_banks.memories.generate` blocks and polls by default. Not in the official docs: the examples on this page discard the operation. In google-cloud-agentplatform 2.10.0 `memories.generate` raises `RuntimeError` on an operation `error` only if it had to poll (`memories.py`), so check the `error` of the operation it returns (with `wait_for_completion: False`, after polling it until `done`). For production agents the source recommends `wait_for_completion` set to `False`, or `IngestEvents`, which decouples ingestion from generation and processes in the background by default.
 - `GenerateMemories` ingests data and generates immediately; `IngestEvents` ingests continuously and generates when your triggering criteria (volume or time) are met.
 - Use a scope such as `{"user_id": "123", "session_id": "456"}` for session-level memories. `DELETED` memories return 404 on retrieval; use the get-memory call for `CREATED` or `UPDATED` ones.
 - Only text, inline files and file data are used for extraction; function calls and responses are ignored. Memories can be extracted from user-provided images, video and audio.
