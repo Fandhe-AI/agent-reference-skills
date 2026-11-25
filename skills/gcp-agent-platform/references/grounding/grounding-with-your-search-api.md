@@ -152,9 +152,11 @@ The source sends this body with the access token as in [grounding-with-google-se
 
 ### Set up an endpoint: Cloud Run functions wrapper (`main.py`)
 
-Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the unused `import json` is removed (Notes).
+Adapted (not in the official docs): the function returns `400` unless the body is a JSON object whose `query` is a non-blank string of at most `MAX_QUERY_CHARS` characters, a body over `MAX_BODY_BYTES` gets `413`, its log line no longer prints the query, and the first snippet no longer repeats the query; the body is parsed with `json.loads`, so a body that isn't valid JSON or is nested too deeply (`RecursionError`) also gets the fixed `400` (Notes).
 
 ```python
+import json
+
 import functions_framework
 from flask import jsonify
 
@@ -175,7 +177,10 @@ def custom_search_wrapper(request):
     if request.method != 'POST':
         return 'Only POST requests are accepted', 405
 
-    request_json = request.get_json(silent=True)
+    try:
+        request_json = json.loads(request.get_data()) if request.is_json else None
+    except (ValueError, RecursionError):
+        request_json = None
 
     if (not isinstance(request_json, dict) or not isinstance(request_json.get('query'), str)
             or not request_json['query'].strip() or len(request_json['query']) > MAX_QUERY_CHARS):
