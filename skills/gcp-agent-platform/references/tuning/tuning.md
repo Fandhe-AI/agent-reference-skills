@@ -23,11 +23,13 @@ Rewards are evaluated on a `[-1, 1]` scale and the model updates a parameter-eff
 
 This page has no code of its own; the block below is the environment setup used before creating a tuning job.
 
+Adapted (not in the official docs): the source's comment `# Use us-central1 for Gemini 2.5 and earlier models` is moved to Notes; for Gemini 3 and later set `GOOGLE_CLOUD_LOCATION` to `us` or `eu`.
+
 ```bash
 # Replace PROJECT_ID with your project ID, and set GOOGLE_CLOUD_LOCATION to
 # the region where the tuning job runs.
 export GOOGLE_CLOUD_PROJECT=PROJECT_ID
-export GOOGLE_CLOUD_LOCATION=us # Use us-central1 for Gemini 2.5 and earlier models
+export GOOGLE_CLOUD_LOCATION=us
 export GOOGLE_GENAI_USE_ENTERPRISE=True
 ```
 
@@ -45,6 +47,7 @@ Not in the official docs: for strict output formatting, SFT teaches the format b
 
 ## Notes
 
+- Adapted from the official docs: the source's environment example ends `GOOGLE_CLOUD_LOCATION=us` with the comment "Use us-central1 for Gemini 2.5 and earlier models"; it is kept here, for existing Gemini 2.5 jobs and models (listed as retired), not in the example.
 - Models that support each method (lists from the source): supervised fine-tuning: Gemini 3.5 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash; preference tuning: Gemini 2.5 Flash-Lite, Gemini 2.5 Flash; reinforcement learning fine-tuning: Gemini 3.5 Flash, Gemini 3.1 Flash-Lite; tuning checkpoints: Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash; continuous tuning: Gemini 3.5 Flash, Gemini 3.1 Flash-Lite, Gemini 2.5 Pro, Gemini 2.5 Flash-Lite, Gemini 2.5 Flash. Listed as retired: the model versions page gives `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` the retirement date October 20, 2026, so do not start new jobs on them. Current: `gemini-3.5-flash-lite` July 21, 2027 or later, `gemini-3.5-flash` May 19, 2027 or later, `gemini-3.1-flash-lite` May 7, 2027 or later (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Continuous tuning: "You can run additional supervised fine-tuning epochs on a tuned model (`SFT -> SFT`), apply reinforcement learning fine-tuning on top of a supervised fine-tuned checkpoint to combine strict formatting with enhanced reasoning (`SFT -> RLFT`), or continue training from a previous reinforcement learning checkpoint (`RLFT -> RLFT`)."
 - Tuning compared to prompt design: start with prompting, then move to fine-tuning if required. Fine-tuning is most effective with labeled data (about 100 examples or more) and for complex or unique tasks. High-quality, well-labeled data matters more than quantity, and it should reflect the production prompt distribution, format and context.
