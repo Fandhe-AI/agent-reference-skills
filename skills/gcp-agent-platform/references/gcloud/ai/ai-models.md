@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai models copy
 
-Adapted (not in the official docs): in this help text, the `copy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `copy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -28,8 +28,7 @@ EXAMPLES
     europe-west4, run:
 
         $ gcloud ai models copy \
-            --source-model=projects/PROJECT_ID/locations/us-central1/models/\
-        MODEL_ID --region=projects/PROJECT_ID/locations/europe-west4
+            --source-model=projects/PROJECT_ID/locations/us-central1/models/MODEL_ID --region=projects/PROJECT_ID/locations/europe-west4
 
 REQUIRED FLAGS
      --source-model=SOURCE_MODEL
@@ -1010,6 +1009,7 @@ SYNOPSIS
 - Corrected from the official docs: the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions say "An example of this argument would be ["cat", "/tmp/healthy"].", but both flags are comma-separated lists (`[HEALTH_PROBE_EXEC,...]` / `[STARTUP_PROBE_EXEC,...]` in the SYNOPSIS; `type=arg_parsers.ArgList()` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0): `ArgList()` turns `cat,/tmp/healthy` into the two-element list `cat`, `/tmp/healthy`, while it turns the JSON-style value into the elements `["cat"` and ` "/tmp/healthy"]`. This page writes `cat,/tmp/healthy` there (Adapted).
 - Corrected from the official docs: the `upload` example passes a fixed container image (`--container-image-uri="gcr.io/example/my-image"`) and a fixed Cloud Storage path (`--artifact-uri='gs://bucket/path'`, in a bucket named `bucket`); this page writes the placeholders of the SYNOPSIS, `CONTAINER_IMAGE_URI` and `ARTIFACT_URI`, there (Adapted). Specify an image and a path that you have checked.
 - Caution (the help text above is verbatim): the `--container-image-uri` description of `gcloud ai models upload` says "URI of the Model serving container file in the Container Registry (e.g. gcr.io/myproject/server:latest).". Container Registry has been shut down: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable. `gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown. Artifact Registry is the recommended service for container image storage and management and provides the same container management features plus more." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19; also in `artifact-registry-docker-gcr-transition/transition-from-gcr.md` of the gcp-devops skill). Use an image stored in Artifact Registry; a `gcr.io` URL keeps working only when that `gcr.io` repository is hosted on Artifact Registry.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

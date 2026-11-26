@@ -329,7 +329,7 @@ NOTES
 
 ### gcloud ai indexes remove-datapoints
 
-Adapted (not in the official docs): in this help text, the `remove-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the `remove-datapoints` example names the datapoints to remove with placeholders (`DATAPOINT_ID_1,DATAPOINT_ID_2`), and its description names the index as `INDEX_ID`, as the command does (Notes); the `--datapoints-from-file` description says that the file lists the IDs of the datapoints to remove, as the command reads it (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `remove-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the `remove-datapoints` example names the datapoints to remove with placeholders (`DATAPOINT_ID_1,DATAPOINT_ID_2`), and its description names the index as `INDEX_ID`, as the command does (Notes); the `--datapoints-from-file` description says that the file lists the IDs of the datapoints to remove, as the command reads it (Notes); the `remove-datapoints` example names its file `datapoint-ids.json` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -351,7 +351,7 @@ EXAMPLES
     Or put datapoint ids in a json file and run:
 
         $ gcloud ai indexes remove-datapoints INDEX_ID \
-            --datapoints-from-file=example.json --project=PROJECT_ID \
+            --datapoints-from-file=datapoint-ids.json --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -535,7 +535,7 @@ gcloud ai indexes update INDEX_ID \
 
 ### gcloud ai indexes upsert-datapoints
 
-Adapted (not in the official docs): in this help text, the `upsert-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the description of the `upsert-datapoints` example names the index as `INDEX_ID`, as the command does (Notes); the `INDEX` resource is described as the index that the data points are upserted into (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `upsert-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the description of the `upsert-datapoints` example names the index as `INDEX_ID`, as the command does (Notes); the `INDEX` resource is described as the index that the data points are upserted into (Notes); the `upsert-datapoints` example names its file `datapoints.json` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -551,7 +551,7 @@ EXAMPLES
     To upsert datapoints into an index 'INDEX_ID', run:
 
         $ gcloud ai indexes upsert-datapoints INDEX_ID \
-            --datapoints-from-file=example.json --project=PROJECT_ID \
+            --datapoints-from-file=datapoints.json --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -847,6 +847,7 @@ SYNOPSIS
 - Corrected from the official docs: the `stream-update` choice of `--index-update-method` (`gcloud ai indexes create`) says it ``can update datapoints with upsert-datapoints and`delete-datapoints``, but `gcloud ai indexes` has no `delete-datapoints` command (Google Cloud CLI 593.0.0: "Invalid choice: 'delete-datapoints'."); the command that removes datapoints is `gcloud ai indexes remove-datapoints` (the only `*-datapoints` commands in `surface/ai/indexes/` are `upsert_datapoints` and `remove_datapoints`), so this page writes `remove-datapoints` there (Adapted). The missing space and the backquote before it (and `usingdatapoints` in the `batch-update` choice) come from `GetIndexUpdateMethod` in `command_lib/ai/flags.py`, which joins the strings without a space, and are left verbatim.
 - Corrected from the official docs: the `remove-datapoints` example removes datapoints with fixed IDs (`--datapoint-ids=example1,example2`) from "an index '123'"; as for other examples that change existing resources, this page names them with placeholders (`--datapoint-ids=DATAPOINT_ID_1,DATAPOINT_ID_2`, and "an index 'INDEX_ID'" in the descriptions of the `remove-datapoints` and `upsert-datapoints` examples) (Adapted).
 - Corrected from the official docs: for `gcloud ai indexes remove-datapoints`, the `--datapoints-from-file` description says "Path to a local JSON file that contains the data points that need to be added to the index.", the text it shares with `upsert-datapoints` (`GetDatapointsFilePathArg` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0). The command reads the file as the IDs of the datapoints to remove: `RemoveDatapoints` in `api_lib/ai/indexes/client.py` loads it with `yaml.load_path` and passes the result as `datapointIds` of `RemoveDatapointsRequest`, a list of strings that the Discovery document of the Agent Platform API (`aiplatform` v1, retrieved 2026-11-14) describes as "A list of datapoint ids to be deleted." This page writes the description (in the help text and in the `## Options / Props` table) as a JSON file that lists those IDs as an array of strings, with the example `["DATAPOINT_ID_1", "DATAPOINT_ID_2"]` (Adapted).
+- Corrected from the official docs: the `remove-datapoints` and `upsert-datapoints` examples both pass `--datapoints-from-file=example.json`, although the two files hold different contents (the IDs of the datapoints to remove, and the datapoints to upsert); this page names them `datapoint-ids.json` and `datapoints.json` (Adapted).
 - Corrected from the official docs: the `update` example ("To update index 123 under project example in region us-central1") omits the `INDEX` positional argument, which the SYNOPSIS requires (`(INDEX : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX must be specified."). This page writes `gcloud ai indexes update INDEX_ID ...` in the example and its runnable form, and "index INDEX_ID under project PROJECT_ID" in its description (Adapted).
 - Corrected from the official docs: the `INDEX` resource of `gcloud ai indexes upsert-datapoints` is described as "Index to upsert data points from." (`flags.AddIndexResourceArg(parser, 'to upsert data points from')` in `surface/ai/indexes/upsert_datapoints.py` of Google Cloud CLI 593.0.0), but `INDEX` is the index that the data points are upserted into (the NAME line: "upsert data points into the specified index"); they come from the file that `--datapoints-from-file` names. This page writes "Index to upsert data points into." (Adapted). The `remove-datapoints` text ("Index to remove data points from.") is correct and left as it is.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.

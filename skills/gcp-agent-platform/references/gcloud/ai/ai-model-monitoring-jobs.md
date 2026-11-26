@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-monitoring-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATASET_ID`, `ENDPOINT_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the `create` example names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATASET_ID`, `ENDPOINT_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the example in the `--notification-channels` description names the project and the existing resources with placeholders (`PROJECT_ID`, `CHANNEL_ID_1`, `CHANNEL_ID_2`); the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the `create` example names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -137,7 +137,7 @@ OPTIONAL FLAGS
 
      --notification-channels=[NOTIFICATION_CHANNELS,...]
         Comma-separated notification channel list. e.g.
-        --notification-channels=projects/fake-project/notificationChannels/123,projects/fake-project/notificationChannels/456
+        --notification-channels=projects/PROJECT_ID/notificationChannels/CHANNEL_ID_1,projects/PROJECT_ID/notificationChannels/CHANNEL_ID_2
 
      --predict-instance-schema=PREDICT_INSTANCE_SCHEMA
         YAML schema file uri(Google Cloud Storage) describing the format of a
@@ -704,7 +704,7 @@ NOTES
 
 ### gcloud ai model-monitoring-jobs update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`MONITORING_JOB_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MONITORING_JOB_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`MONITORING_JOB_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MONITORING_JOB_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the example in the `--notification-channels` description names the project and the existing resources with placeholders (`PROJECT_ID`, `CHANNEL_ID_1`, `CHANNEL_ID_2`); the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -796,7 +796,7 @@ FLAGS
 
      --notification-channels=[NOTIFICATION_CHANNELS,...]
         Comma-separated notification channel list. e.g.
-        --notification-channels=projects/fake-project/notificationChannels/123,projects/fake-project/notificationChannels/456
+        --notification-channels=projects/PROJECT_ID/notificationChannels/CHANNEL_ID_1,projects/PROJECT_ID/notificationChannels/CHANNEL_ID_2
 
      --prediction-sampling-rate=PREDICTION_SAMPLING_RATE
         Prediction sampling rate.
@@ -1145,7 +1145,7 @@ SYNOPSIS
 | `gcloud ai model-monitoring-jobs create` | `--labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to add. |
 | `gcloud ai model-monitoring-jobs create` | `--log-ttl=LOG_TTL` | OPTIONAL FLAGS | TTL of BigQuery tables in user projects which stores logs(Day-based unit). |
 | `gcloud ai model-monitoring-jobs create` | `--monitoring-frequency=MONITORING_FREQUENCY` | OPTIONAL FLAGS | Monitoring frequency, unit is 1 hour. Default: 24. |
-| `gcloud ai model-monitoring-jobs create` | `--notification-channels=[NOTIFICATION_CHANNELS,...]` | OPTIONAL FLAGS | Comma-separated notification channel list. e.g. --notification-channels=projects/fake-project/notificationChannels/123,projects/fake-project/notificationChannels/456 |
+| `gcloud ai model-monitoring-jobs create` | `--notification-channels=[NOTIFICATION_CHANNELS,...]` | OPTIONAL FLAGS | Comma-separated notification channel list. e.g. --notification-channels=projects/PROJECT\_ID/notificationChannels/CHANNEL\_ID\_1,projects/PROJECT\_ID/notificationChannels/CHANNEL\_ID\_2 |
 | `gcloud ai model-monitoring-jobs create` | `--predict-instance-schema=PREDICT_INSTANCE_SCHEMA` | OPTIONAL FLAGS | YAML schema file uri(Google Cloud Storage) describing the format of a single instance, which are given to format this Endpoint's prediction. |
 | `gcloud ai model-monitoring-jobs create` | `--region=REGION` | OPTIONAL FLAGS | ID of the region or fully qualified identifier for the region. |
 | `gcloud ai model-monitoring-jobs create` | `--sample-predict-request=SAMPLE_PREDICT_REQUEST` | OPTIONAL FLAGS | Path to a local file containing the body of a JSON object. |
@@ -1184,7 +1184,7 @@ SYNOPSIS
 | `gcloud ai model-monitoring-jobs update` | `--emails=[EMAILS,...]` | FLAGS | Comma-separated email address list. e.g. --emails=a@example.com,b@example.com |
 | `gcloud ai model-monitoring-jobs update` | `--log-ttl=LOG_TTL` | FLAGS | TTL of BigQuery tables in user projects which stores logs(Day-based unit). |
 | `gcloud ai model-monitoring-jobs update` | `--monitoring-frequency=MONITORING_FREQUENCY` | FLAGS | Monitoring frequency, unit is 1 hour. |
-| `gcloud ai model-monitoring-jobs update` | `--notification-channels=[NOTIFICATION_CHANNELS,...]` | FLAGS | Comma-separated notification channel list. e.g. --notification-channels=projects/fake-project/notificationChannels/123,projects/fake-project/notificationChannels/456 |
+| `gcloud ai model-monitoring-jobs update` | `--notification-channels=[NOTIFICATION_CHANNELS,...]` | FLAGS | Comma-separated notification channel list. e.g. --notification-channels=projects/PROJECT\_ID/notificationChannels/CHANNEL\_ID\_1,projects/PROJECT\_ID/notificationChannels/CHANNEL\_ID\_2 |
 | `gcloud ai model-monitoring-jobs update` | `--prediction-sampling-rate=PREDICTION_SAMPLING_RATE` | FLAGS | Prediction sampling rate. |
 | `gcloud ai model-monitoring-jobs update` | `--update-labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to update. |
 | `gcloud ai model-monitoring-jobs update` | `--clear-labels` | FLAGS | Remove all labels. |
@@ -1201,6 +1201,7 @@ SYNOPSIS
 - Corrected from the official docs: the `--feature-attribution-thresholds` description of `gcloud ai model-monitoring-jobs create` and `update` gives the example `feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2` without the leading `--`, which gcloud reads as a positional argument (Google Cloud CLI 593.0.0: "unrecognized arguments: feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2 (did you mean '--feature-attribution-thresholds'?)"); this page writes `--feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2` there (Adapted).
 - Corrected from the official docs: the `create` example (`--gcs-uris`) and the YAML examples of the `--monitoring-config-from-file` descriptions (`create` and `update`) name Cloud Storage buckets with fixed names (`gs://test-bucket/dataset.csv`, `gs://fake-bucket/training_data.csv`). Bucket names are global, so a copied command or file could read or write a same-named bucket that someone else owns; this page writes the placeholder `BUCKET_NAME` for the bucket and keeps the rest of the path (Adapted).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `a@gmail.com`, `b@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `a@example.com` for `a@gmail.com`, `b@example.com` for `b@gmail.com`.
+- Corrected from the official docs: the value examples in the `--notification-channels` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID`, `CHANNEL_ID_1`, `CHANNEL_ID_2` there (Adapted). Replace them with your values.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
