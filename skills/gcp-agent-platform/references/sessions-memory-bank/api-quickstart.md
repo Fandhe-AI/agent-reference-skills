@@ -156,7 +156,7 @@ Adapted (not in the official docs): this polling request is not in the source. I
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME?fields=name,done,error" )
+     "https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME?fields=name,done,error,response" )
 ```
 
 Not in the official docs: `memories.delete` takes no condition (Discovery `aiplatform.v1beta1`: only `name`; `DeleteMemoryConfig`: only `http_options`), so a memory deleted and created again under the same name after the `scope` check would be deleted unchecked. Use this example only where the service generates every memory ID (this page passes no `memory_id`) and names are not reused; whether a generated ID can be reused is not documented. Do not use it where callers can choose the ID (`memoryId` of `memories.create`) or in a shared environment where a name can be reused.
@@ -187,7 +187,7 @@ else:
     print(operation.name)
 ```
 
-Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount` if there is a `response`. If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above (under its conditions), which checks `memory.scope == SCOPE` first.
+Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`; the polling request under Remove memories, whose `fields` includes `response`) until `done`, stop on `error`, and read `response.purgeCount` if there is a `response` (the JSON name of `purge_count`: google-genai models read camelCase aliases, and Discovery has no schema for this response, Notes). If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above (under its conditions), which checks `memory.scope == SCOPE` first.
 
 ### Clean up
 
