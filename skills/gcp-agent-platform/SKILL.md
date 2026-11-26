@@ -48,6 +48,7 @@ skills/gcp-agent-platform/
     embeddings/                      # 5 ページ
     live-api/                        # 8 ページ
     model-garden-open-partner-models/   # 12 ページ
+    tuning/                          # 5 ページ
     evaluation/                      # 12 ページ
     consumption-provisioned-throughput/ # 8 ページ
     safety-responsible-ai/           # 8 ページ
@@ -97,6 +98,7 @@ skills/gcp-agent-platform/
 | テキスト embeddings・task type・batch embeddings | embeddings | [references/embeddings/README.md](references/embeddings/README.md) |
 | Live API（WebSocket / SDK・音声・映像ストリーム・セッション管理・言語と音声の設定） | live-api | [references/live-api/README.md](references/live-api/README.md) |
 | Model Garden のモデル探索・オープン / パートナーモデルの呼び出しとデプロイ・Hugging Face・vLLM・モデルアクセスの制御 | model-garden-open-partner-models | [references/model-garden-open-partner-models/README.md](references/model-garden-open-partner-models/README.md) |
+| supervised tuning（SFT）・preference tuning・RLFT（reward scorer）・チェックポイント・継続チューニング・tuning データの準備・tuning ジョブの管理 | tuning | [references/tuning/README.md](references/tuning/README.md) |
 | Gen AI evaluation service（データセット・ルーブリック・agent 評価・online 評価・結果の表示） | evaluation | [references/evaluation/README.md](references/evaluation/README.md) |
 | Provisioned Throughput の購入と利用・pay-as-you-go（standard / priority）・429 エラーとリトライ | consumption-provisioned-throughput | [references/consumption-provisioned-throughput/README.md](references/consumption-provisioned-throughput/README.md) |
 | safety filter・責任ある AI・ブロックされた応答の処理・abuse monitoring・model observability | safety-responsible-ai | [references/safety-responsible-ai/README.md](references/safety-responsible-ai/README.md) |
@@ -111,7 +113,7 @@ skills/gcp-agent-platform/
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `rest` / `rest-schemas` / `iam` / `tuning` / `gcloud/agent-registry` / `gcloud/ai-platform` / `gcloud/developer-knowledge` / `gcloud/gemini` / `gcloud/mldiagnostics` / `gcloud/vector-search`。一部だけ収録済み: `gcloud/agent-identity`（20 / 21 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `rest` / `rest-schemas` / `iam` / `gcloud/agent-registry` / `gcloud/ai-platform` / `gcloud/developer-knowledge` / `gcloud/gemini` / `gcloud/mldiagnostics` / `gcloud/vector-search`。一部だけ収録済み: `gcloud/agent-identity`（20 / 21 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 

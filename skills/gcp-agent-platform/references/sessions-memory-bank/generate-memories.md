@@ -82,13 +82,16 @@ client.memory_banks.memories.generate(
 
 ### Run in the background and disable consolidation
 
+Adapted (not in the official docs): the returned operation is kept in `operation` and its `name` is printed, so the background generation can be tracked as in the Notes (`generate()` returns a `GenerateMemoriesOperation`, which has `name`, in google-cloud-agentplatform 2.10.0).
+
 ```text
-client.memory_banks.memories.generate(
+operation = client.memory_banks.memories.generate(
     ...,
     config={
         "wait_for_completion": False
     }
 )
+print(operation.name)
 ```
 
 Adapted (not in the official docs): added the comma after `...` (Notes).
@@ -281,6 +284,7 @@ events =  [
   - `DELETED`: An existing memory was deleted because it contradicted newly extracted information.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/generate-memories (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the payload example passed `"events": EVENTS` after defining `events =  [`.
+- Adapted from the official docs: the source's `wait_for_completion: False` fragment discards the return value of `generate()`; the example keeps it and prints `operation.name` (`def generate(...) -> types.GenerateMemoriesOperation` in `memories.py`; `GenerateMemoriesOperation.name` in `types/common.py`).
 - Corrected from the official docs: the source's disable-consolidation fragment has no comma between `...` and `config=` (its `wait_for_completion` fragment has one); the comma is added here.
 - `file_name` is written as a variable name, as in the source; assign your own value first.
 - Adapted from the official docs: the source leaves `SCOPE` undefined; the events, Sessions and pre-extracted facts examples set `SCOPE = {"user_id": AUTHENTICATED_USER_ID}` per request and stop on an empty ID.
