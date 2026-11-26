@@ -62,7 +62,7 @@ skills/gcp-agent-platform/
 
 完成形では手書きの 22 カテゴリが合計 158 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 54 / `agent-identity` 99 / `agent-registry` 81 / `developer-knowledge` 9 / `mldiagnostics` 13
+- `references/gcloud/` のコマンド数（リリーストラック合算、全グループ投入後の予定）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 54 / `agent-identity` 99 / `agent-registry` 81 / `developer-knowledge` 9 / `mldiagnostics` 13。現時点で収録済みは `agent-identity` の 82 / 99 コマンド（`references/gcloud/README.md` の表示）で、ほかのグループは後続 PR で投入する
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（5）: `aiplatform`（Agent Platform API。スキーマ 3859）/ `agentregistry`（74）/ `deepreview`（28）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
 - `references/iam/`（後続 PR で投入） は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search の事前定義ロールと権限
 
