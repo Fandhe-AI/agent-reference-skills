@@ -48,15 +48,16 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`); to import whole projects, use the source's Jira example with `"projects": ["JIRA_PROJECT"]` ("Import files from Jira", https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CUSTOM_QUERY`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). `jq` (needed for this example) builds the body with a fixed program from two quoted here-documents, the official JSON (up to `JSON_END`) and the free text `CUSTOM_QUERY` (up to `TEXT_END`), so no value is read by the shell; a line holding only `JSON_END` or `TEXT_END` cannot be part of them. In the JSON, write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`) and replace the unquoted numbers; a placeholder left unreplaced or JSON that is not valid makes `fromjson` fail, and then neither the token is read nor anything sent.
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
-{ BODY=$(jq -n --rawfile v /dev/stdin '{
+{ BODY=$(jq -n --rawfile t /dev/fd/3 --rawfile v /dev/fd/4 '$t | fromjson | .import_rag_files_config.jiraSource.jiraQueries[0].customQueries[0] = ($v | rtrimstr("\n"))') && [ -n "$BODY" ]; } 3<<'JSON_END' 4<<'TEXT_END' &&
+{
   "import_rag_files_config": {
     "jiraSource": {
       "jiraQueries": [{
-        "customQueries": [($v | rtrimstr("\n"))],
+        "customQueries": ["CUSTOM_QUERY"],
         "email": "EMAIL",
         "serverUri": "SERVER_URI",
         "apiKeyConfig": {
@@ -65,9 +66,10 @@ Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit n
       }]
     }
   }
-}') && [ -n "$BODY" ]; } <<'EOF' &&
+}
+JSON_END
 CUSTOM_QUERY
-EOF
+TEXT_END
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \

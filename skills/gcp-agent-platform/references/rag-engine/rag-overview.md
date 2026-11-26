@@ -12,18 +12,19 @@ RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retriev
 
 The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table below (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`TEXT`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table below (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). `jq` (needed for this example) builds the body with a fixed program from two quoted here-documents, the official JSON (up to `JSON_END`) and the free text `TEXT` (up to `TEXT_END`), so no value is read by the shell; a line holding only `JSON_END` or `TEXT_END` cannot be part of them. In the JSON, write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`) and replace the unquoted numbers; a placeholder left unreplaced or JSON that is not valid makes `fromjson` fail, and then neither the token is read nor anything sent.
 
 ```bash
 ( set +x; set +a; unset TOKEN BODY
-{ BODY=$(jq -n --rawfile v /dev/stdin '{
+{ BODY=$(jq -n --rawfile t /dev/fd/3 --rawfile v /dev/fd/4 '$t | fromjson | .query.text = ($v | rtrimstr("\n"))') && [ -n "$BODY" ]; } 3<<'JSON_END' 4<<'TEXT_END' &&
+{
     "vertex_rag_store": {
       "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
         }]
     },
     "query": {
-      "text": ($v | rtrimstr("\n")),
+      "text": "TEXT",
       "rag_retrieval_config": {
         "top_k": 10,
         "ranking": {
@@ -33,9 +34,10 @@ Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit n
         }
       }
     }
-  }') && [ -n "$BODY" ]; } <<'EOF' &&
+  }
+JSON_END
 TEXT
-EOF
+TEXT_END
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \

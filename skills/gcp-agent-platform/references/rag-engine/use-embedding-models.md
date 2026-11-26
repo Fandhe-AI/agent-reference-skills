@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes). The free text (`YOUR_CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes). `jq` (needed for this example) builds the body with a fixed program from two quoted here-documents, the official JSON (up to `JSON_END`) and the free text `YOUR_CORPUS_DISPLAY_NAME` (up to `TEXT_END`), so no value is read by the shell; a line holding only `JSON_END` or `TEXT_END` cannot be part of them. In the JSON, write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`) and replace the unquoted numbers; a placeholder left unreplaced or JSON that is not valid makes `fromjson` fail, and then neither the token is read nor anything sent.
 
 ```bash
 # Set YOUR_ENDPOINT_NAME to your choice of publisher Gecko model. Note that the full resource name of the publisher model is required.
@@ -20,8 +20,9 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
 
 # CreateRagCorpus
 ( set +x; set +a; unset TOKEN BODY
-{ BODY=$(jq -n --rawfile v /dev/stdin '{
-      "display_name" : ($v | rtrimstr("\n")),
+{ BODY=$(jq -n --rawfile t /dev/fd/3 --rawfile v /dev/fd/4 '$t | fromjson | .display_name = ($v | rtrimstr("\n"))') && [ -n "$BODY" ]; } 3<<'JSON_END' 4<<'TEXT_END' &&
+{
+      "display_name" : "YOUR_CORPUS_DISPLAY_NAME",
       "vector_db_config" : {
             "rag_embedding_model_config" : {
                   "vertex_prediction_endpoint": {
@@ -29,9 +30,10 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
                   }
             }
       }
-}') && [ -n "$BODY" ]; } <<'EOF' &&
+}
+JSON_END
 YOUR_CORPUS_DISPLAY_NAME
-EOF
+TEXT_END
 TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
