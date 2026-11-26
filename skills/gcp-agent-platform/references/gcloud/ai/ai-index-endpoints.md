@@ -489,7 +489,7 @@ NOTES
 
 ### gcloud ai index-endpoints mutate-deployed-index
 
-Adapted (not in the official docs): in this help text, the `mutate-deployed-index` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `mutate-deployed-index` example names the target project with the `PROJECT_ID` placeholder; the `mutate-deployed-index` example passes service accounts to `--allowed-issuers`, the format that the flag description requires, also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -514,7 +514,7 @@ EXAMPLES
     with 2 min replica count and 10 max replica count under project example in
     region us-central1, within vertex-ai-ip-ranges-1 and vertex-ai-ip-ranges-2,
     within deployment group test, enabling access logging, with JWT audiences
-    aud1 and aud2, JWT issuers issuer1 and issuer2 run:
+    aud1 and aud2, JWT issuers SERVICE_ACCOUNT_NAME_1@PROJECT_ID.iam.gserviceaccount.com and SERVICE_ACCOUNT_NAME_2@PROJECT_ID.iam.gserviceaccount.com run:
 
         $ gcloud ai index-endpoints mutate-deployed-index 456 \
             --project=PROJECT_ID --region=us-central1 \
@@ -522,7 +522,7 @@ EXAMPLES
             --max-replica-count=10 \
             --reserved-ip-ranges=vertex-ai-ip-ranges-1,\
         vertex-ai-ip-ranges-2 --enable-access-logging \
-            --audiences=aud1,aud2 --allowed-issuers=issuer1,issuer2 \
+            --audiences=aud1,aud2 --allowed-issuers=SERVICE_ACCOUNT_NAME_1@PROJECT_ID.iam.gserviceaccount.com,SERVICE_ACCOUNT_NAME_2@PROJECT_ID.iam.gserviceaccount.com \
             --deployment-group=test
 
 POSITIONAL ARGUMENTS
@@ -636,7 +636,7 @@ gcloud ai index-endpoints mutate-deployed-index 456 \
     --reserved-ip-ranges=vertex-ai-ip-ranges-1,vertex-ai-ip-ranges-2 \
     --enable-access-logging \
     --audiences=aud1,aud2 \
-    --allowed-issuers=issuer1,issuer2 \
+    --allowed-issuers=SERVICE_ACCOUNT_NAME_1@PROJECT_ID.iam.gserviceaccount.com,SERVICE_ACCOUNT_NAME_2@PROJECT_ID.iam.gserviceaccount.com \
     --deployment-group=test
 ```
 
@@ -1130,6 +1130,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-index` / `mutate-deployed-index` / `undeploy-index` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai index-endpoints update` (added: `INDEX_ENDPOINT --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `create` example in `gcloud help` passes `--network=projects/123/global/networks/test-network`, a fixed project number and network name that `--project=PROJECT_ID` does not change (it sets where the index endpoint is created), so this page writes `projects/PROJECT_NUMBER/global/networks/NETWORK` in the example and its description (Adapted). The `--network` description on this page gives no format; the `network` field of `GoogleCloudAiplatformV1IndexEndpoint` in the Discovery document of the Agent Platform API (`aiplatform` v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14) gives "Format (https://cloud.google.com/compute/docs/reference/rest/v1/networks/insert): `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in '12345', and {network} is network name." Replace `PROJECT_NUMBER` with the number of the project that has the VPC network and `NETWORK` with its name.
+- Corrected from the official docs: the `mutate-deployed-index` example passes `--allowed-issuers=issuer1,issuer2`, while the `--allowed-issuers` description on this page says "Each entry must be a valid Google service account, in the following format: service-account-name@project-id.iam.gserviceaccount.com"; this page writes `--allowed-issuers=SERVICE_ACCOUNT_NAME_1@PROJECT_ID.iam.gserviceaccount.com,SERVICE_ACCOUNT_NAME_2@PROJECT_ID.iam.gserviceaccount.com` in the example and its runnable form, and the same two service accounts in its description (Adapted). Replace them with the service accounts whose JWTs the deployed index accepts.
 - Corrected from the official docs: the `update` example ("To update display name of index endpoint 123 under project example in region us-central1") omits the `INDEX_ENDPOINT` positional argument, which the SYNOPSIS requires (`(INDEX_ENDPOINT : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX_ENDPOINT must be specified."). This page writes `gcloud ai index-endpoints update INDEX_ENDPOINT --display-name=new-name --project=PROJECT_ID --region=us-central1` in the example and its runnable form, and "index endpoint INDEX_ENDPOINT under project PROJECT_ID" in its description (Adapted); the example already passes `--region` and `--project`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
