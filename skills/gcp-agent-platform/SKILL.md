@@ -56,8 +56,11 @@ skills/gcp-agent-platform/
     ml-inference-registry-diagnostics/  # 9 ページ
     agent-runtime-develop/           # 8 ページ
     agent-runtime-deploy-manage/     # 6 ページ
+    sessions-memory-bank/            # 5 ページ
     agent-gateway-governance/        # 6 ページ
     agent-identity-registry/         # 8 ページ
+    rag-engine/                      # 10 ページ
+    vector-search-agent-retrieval/   # 6 ページ
     gemini-cloud-assist-code-assist/ # 8 ページ
 ```
 
@@ -103,11 +106,14 @@ skills/gcp-agent-platform/
 | online inference・endpoint の種類（dedicated / private）・Model Registry・ML Diagnostics | ml-inference-registry-diagnostics | [references/ml-inference-registry-diagnostics/README.md](references/ml-inference-registry-diagnostics/README.md) |
 | Agent Runtime の概要・セットアップ・ADK / カスタムエージェントの開発 | agent-runtime-develop | [references/agent-runtime-develop/README.md](references/agent-runtime-develop/README.md) |
 | エージェントのデプロイ（コード / コンテナ）・設定・runtime contract・管理・呼び出し | agent-runtime-deploy-manage | [references/agent-runtime-deploy-manage/README.md](references/agent-runtime-deploy-manage/README.md) |
+| Sessions・Memory Bank・memory の生成と API 管理 | sessions-memory-bank | [references/sessions-memory-bank/README.md](references/sessions-memory-bank/README.md) |
 | Agent Gateway のセットアップと管理・semantic governance・governance 用 IAM | agent-gateway-governance | [references/agent-gateway-governance/README.md](references/agent-gateway-governance/README.md) |
 | Agent Identity・Agent Registry・エージェントとツールの検索・identity delegation | agent-identity-registry | [references/agent-identity-registry/README.md](references/agent-identity-registry/README.md) |
+| RAG Engine（コーパス・データ取り込み・retrieval と ranking・vector DB の選択・metadata search） | rag-engine | [references/rag-engine/README.md](references/rag-engine/README.md) |
+| Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `rest` / `rest-schemas` / `iam` / `sessions-memory-bank` / `rag-engine` / `vector-search-agent-retrieval` / `gcloud/agent-registry` / `gcloud/ai-platform` / `gcloud/developer-knowledge` / `gcloud/gemini` / `gcloud/mldiagnostics` / `gcloud/vector-search`。一部だけ収録済み: `gcloud/agent-identity`（20 / 21 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `rest` / `rest-schemas` / `iam` / `gcloud/agent-registry` / `gcloud/ai-platform` / `gcloud/developer-knowledge` / `gcloud/gemini` / `gcloud/mldiagnostics` / `gcloud/vector-search`。一部だけ収録済み: `gcloud/agent-identity`（20 / 21 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 

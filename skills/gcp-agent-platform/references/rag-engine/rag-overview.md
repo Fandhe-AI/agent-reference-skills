@@ -1,0 +1,108 @@
+---
+source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview
+---
+
+# RAG Engine overview
+
+RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retrieval-Augmented Generation (RAG). It is a data framework for developing context-augmented LLM applications: private data is ingested, transformed, embedded and indexed into a corpus, retrieved at query time, and added as context for generation. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't supported.
+
+## Signature / Usage
+
+### Retrieve contexts from a corpus
+
+The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
+
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table below (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). `jq` (needed for this example) builds the body with a fixed program from two quoted here-documents, the official JSON (up to `JSON_END`) and the free text `TEXT` (up to `TEXT_END`), so no value is read by the shell; a line holding only `JSON_END` or `TEXT_END` cannot be part of them. In the JSON, write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`) and replace the unquoted numbers; `fromjson` stops only JSON that is not valid (an unquoted number placeholder left unreplaced included), and then neither the token is read nor anything sent; a placeholder inside quotes is valid JSON and would be sent as is, so replace every placeholder before running.
+
+```bash
+( set +x; set +a; unset TOKEN BODY
+{ BODY=$(jq -n --rawfile t /dev/fd/3 --rawfile v /dev/fd/4 '$t | fromjson | .query.text = ($v | rtrimstr("\n"))') && [ -n "$BODY" ]; } 3<<'JSON_END' 4<<'TEXT_END' &&
+{
+    "vertex_rag_store": {
+      "rag_resources": [{
+          "rag_corpus": "RAG_CORPUS_RESOURCE"
+        }]
+    },
+    "query": {
+      "text": "TEXT",
+      "rag_retrieval_config": {
+        "top_k": 10,
+        "ranking": {
+          "llm_ranker": {
+            "model_name": "MODEL_NAME"
+          }
+        }
+      }
+    }
+  }
+JSON_END
+TEXT
+TEXT_END
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" )
+```
+
+## Options / Props
+
+### Supported regions
+
+| Region | Location | Description | Launch stage |
+|---|---|---|---|
+| `us-central1` | Iowa | `v1` and `v1beta1` versions are supported. | Allowlist, GA |
+| `us-east4` | Virginia | `v1` and `v1beta1` versions are supported. | Allowlist, GA |
+| `us-east1` | Moncks Corner, SC | `v1` and `v1beta1` versions are supported. | Allowlist, Preview |
+| `europe-west3` | Frankfurt, Germany | `v1` and `v1beta1` versions are supported. | GA |
+| `europe-west4` | Eemshaven, Netherlands | `v1` and `v1beta1` versions are supported. | GA |
+| `asia-east1` | Taiwan | `v1` and `v1beta1` versions are supported. | Preview |
+| `asia-northeast1` | Tokyo | `v1` and `v1beta1` versions are supported. | Preview |
+| `asia-northeast3` | Seoul | `v1` and `v1beta1` versions are supported. | Preview |
+| `asia-south1` | Mumbai | `v1` and `v1beta1` versions are supported. | Preview |
+| `asia-southeast1` | Singapore | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-central2` | Warsaw | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-north1` | Finland | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-southwest1` | Madrid | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-west1` | Belgium | `v1` and `v1beta1` versions are supported. | Allowlist, Preview |
+| `europe-west2` | London | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-west6` | Zürich | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-west8` | Milan | `v1` and `v1beta1` versions are supported. | Preview |
+| `europe-west9` | Paris | `v1` and `v1beta1` versions are supported. | Preview |
+| `us-east5` | Columbus, OH | `v1` and `v1beta1` versions are supported. | Preview |
+| `us-south1` | Dallas, TX | `v1` and `v1beta1` versions are supported. | Preview |
+| `us-west1` | Oregon | `v1` and `v1beta1` versions are supported. | Preview |
+| `us-west4` | Las Vegas, NV | `v1` and `v1beta1` versions are supported. | Preview |
+
+## Notes
+
+- In the retrieval example, `RAG_CORPUS_RESOURCE` is the RAG corpus resource name, format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}` (the retrieval page's source and Discovery `aiplatform.v1` `ragCorpus`), and `MODEL_NAME` is the model used for reranking: "The LLM reranker supports only Gemini models" (supported list: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-rag-models#supported-gemini-models; see [retrieval-and-ranking.md](./retrieval-and-ranking.md)).
+- RAG process stages (in order):
+  - Data ingestion: Ingest data from different data sources, for example local files, Cloud Storage and Google Drive.
+  - Data transformation: Conversion of the data in preparation for indexing, for example splitting into chunks.
+  - Embedding: Numerical representations of words or pieces of text that capture semantic meaning and context; related text has closer embeddings in the vector space.
+  - Data indexing: RAG Engine creates an index called a corpus that structures the knowledge base for searching.
+  - Retrieval: The retrieval component searches the knowledge base for information relevant to the query.
+  - Generation: The retrieved information is added to the original query as context so the model generates grounded, relevant responses.
+- You must be added to the allowlist to access RAG Engine in `us-central1`, `us-east1`, `us-east4` and `europe-west1`. For users with existing projects there is no impact; for users with new projects, you can try other regions ("If you'd like to experiment with RAG Engine, try other regions.").
+- If you use a RAG Engine-managed Spanner instance as a vector database in a location that is GA, Google Cloud bills you for that Spanner instance (see the RAG Engine billing page: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing).
+- To delete a RAG Engine, see the `updateRagEngineConfig` parameters for v1 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1/projects.locations/updateRagEngineConfig) and v1beta1 (https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/v1beta1/projects.locations/updateRagEngineConfig). Try destructive changes in a disposable project first.
+- Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/retrieval-and-ranking (the Retrieval stage).
+- The `retrieveContexts` sample on the metadata search page writes `rag_resources` as an array.
+- The source also shows a Console entry point ("Try RAG Engine").
+- Not in the official docs: access to a corpus is not a per-user boundary; see the access note in [use-data-ingestion.md](./use-data-ingestion.md) (Notes).
+- Adapted from the official docs: the source sets shell variables (such as `PROJECT_ID=PROJECT_ID` and `LOCATION=LOCATION`) and splices them into the URL and the body; the examples write the placeholders literally, so no shell variable sets the host that the token is sent to. A body with an unquoted placeholder (a number or a boolean) is valid JSON only after it is replaced.
+- Not in the official docs: the REST examples send the token of whatever credential gcloud resolves, not Application Default Credentials: the active account (`core/account`) unless `CLOUDSDK_AUTH_ACCESS_TOKEN`, `auth/access_token_file`, `auth/credential_file_override` (a hidden property, not in the help) or `auth/impersonate_service_account` overrides it (gcloud 593.0.0 `core/credentials/store.py`), and the token subshell unsets none of these. Before running, check without printing a token: `gcloud config get` for `core/account` and those three `auth/` properties, and whether `CLOUDSDK_AUTH_ACCESS_TOKEN`, `CLOUDSDK_AUTH_ACCESS_TOKEN_FILE`, `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` are set (for example `[ -n "${CLOUDSDK_AUTH_ACCESS_TOKEN+x}" ]`). That principal needs the required permissions on the project; the gcloud authorization pages (config-auth) of the gcp-cli skill cover these settings.
+- Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
+- Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
+- Adapted from the official docs: the official retrieveContexts example passes one object for `vertex_rag_store.rag_resources`, an array in the Discovery document (`aiplatform.v1`, `RetrieveContextsRequestVertexRagStore.ragResources`), and the example wraps it in an array.
+
+## Related
+
+- [rag-quickstart.md](./rag-quickstart.md)
+- [deployment-modes.md](./deployment-modes.md)
+- [vector-db-choices.md](./vector-db-choices.md)
+- [use-data-ingestion.md](./use-data-ingestion.md)
+- [use-embedding-models.md](./use-embedding-models.md)
