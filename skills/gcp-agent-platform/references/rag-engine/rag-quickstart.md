@@ -10,7 +10,7 @@ Create a RAG corpus, import files from Cloud Storage, retrieve contexts directly
 
 ### Required role
 
-The source says "Grant roles to your user account." and lists one role, `roles/aiplatform.user`. Not in the official docs: this page does not grant the role; the source's `gcloud projects add-iam-policy-binding` step grants it on the whole project, and the grant stays until it is removed, so have the project's administrator grant and revoke it (the command is in the gcp-foundation skill).
+The source says "Grant roles to your user account." and lists one role, `roles/aiplatform.user`. Not in the official docs: this page does not grant the role; the source's `gcloud projects add-iam-policy-binding` step grants it on the whole project, and the grant stays until it is removed, so have the project's administrator grant and revoke it (the command is in the gcp-foundation skill). Not in the official docs: imported files are read by the corpus project's Vertex RAG Data Service Agent, `service-PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com` (https://docs.cloud.google.com/iam/docs/service-agents), whose role `roles/aiplatform.ragServiceAgent` is "used by Vertex RAG to access user imported data, Vertex AI, Document AI processors, and Vector Search in the project" and includes `storage.objects.get` and `storage.objects.list` (https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform); for a bucket in another project, that agent needs those read permissions on the bucket, and the official pages name no role to grant for it.
 
 ### Create a corpus, import files, retrieve and generate
 

@@ -196,7 +196,7 @@ Not in the official docs: this request also returns a long-running operation and
 - Adapted from the official docs: the Jira REST and Python examples send both `projects` and `customQueries`. Discovery `aiplatform.v1` describes `projects` as "A list of Jira projects to import in their entirety.", so the examples here send only the JQL query; Python passes `jira_projects=[]` because `rag.JiraQuery` in google-cloud-aiplatform 2.10.0 is a dataclass with no field defaults.
 - Data sources:
   - Local file: Single-file upload with `upload_file`, up to 25 MB; a synchronous call.
-  - Cloud Storage: Import file(s) from Cloud Storage.
+  - Cloud Storage: Import file(s) from Cloud Storage. Not in the official docs: the corpus project's Vertex RAG Data Service Agent reads the files; for a bucket in another project, see the note on that agent in [rag-quickstart.md](./rag-quickstart.md).
   - Google Drive: Import a directory from Google Drive. Grant the **Agent Platform RAG Data Service Agent** service account (IAM page, **Include Google-provided role grant**) `Viewer` on the Drive folder or file; otherwise no files are imported and no error message displays. The Drive resource ID is in the web URL.
   - Slack: Data connector. App permissions: `channels:history`, `groups:history`, `im:history`, `mpim:history`; install to the workspace; store the API token in Secret Manager.
   - Jira: Data connector. API token from the Atlassian site; stored in Secret Manager. `projects` expand to queries (`MyProject` becomes `project = MyProject`); `customQueries` use JQL.
