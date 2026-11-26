@@ -716,7 +716,7 @@ NOTES
 
 ### gcloud ai index-endpoints update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INDEX_ENDPOINT --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INDEX_ENDPOINT --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the `update` example passes the `INDEX_ENDPOINT` positional argument that the SYNOPSIS requires, also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -729,10 +729,10 @@ SYNOPSIS
         [--clear-labels | --remove-labels=[KEY,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To update display name of index endpoint 123 under project example in
+    To update display name of index endpoint INDEX_ENDPOINT under project PROJECT_ID in
     region us-central1, run:
 
-        $ gcloud ai index-endpoints update --display-name=new-name \
+        $ gcloud ai index-endpoints update INDEX_ENDPOINT --display-name=new-name \
             --project=PROJECT_ID --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -824,7 +824,7 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud ai index-endpoints update 123 \
+gcloud ai index-endpoints update INDEX_ENDPOINT \
     --display-name=new-name \
     --project=PROJECT_ID \
     --region=us-central1
@@ -1130,8 +1130,8 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-index` / `mutate-deployed-index` / `undeploy-index` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai index-endpoints update` (added: `INDEX_ENDPOINT --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `create` example in `gcloud help` passes `--network=projects/123/global/networks/test-network`, a fixed project number and network name that `--project=PROJECT_ID` does not change (it sets where the index endpoint is created), so this page writes `projects/PROJECT_NUMBER/global/networks/NETWORK` in the example and its description (Adapted). The `--network` description on this page gives no format; the `network` field of `GoogleCloudAiplatformV1IndexEndpoint` in the Discovery document of the Agent Platform API (`aiplatform` v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14) gives "Format (https://cloud.google.com/compute/docs/reference/rest/v1/networks/insert): `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in '12345', and {network} is network name." Replace `PROJECT_NUMBER` with the number of the project that has the VPC network and `NETWORK` with its name.
+- Corrected from the official docs: the `update` example ("To update display name of index endpoint 123 under project example in region us-central1") omits the `INDEX_ENDPOINT` positional argument, which the SYNOPSIS requires (`(INDEX_ENDPOINT : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX_ENDPOINT must be specified."). This page writes `gcloud ai index-endpoints update INDEX_ENDPOINT --display-name=new-name --project=PROJECT_ID --region=us-central1` in the example and its runnable form, and "index endpoint INDEX_ENDPOINT under project PROJECT_ID" in its description (Adapted); the example already passes `--region` and `--project`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `update` example ("To update display name of index endpoint 123 under project example in region us-central1") omits the `INDEX_ENDPOINT` positional argument, which the SYNOPSIS requires (`(INDEX_ENDPOINT : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX_ENDPOINT must be specified."); the runnable form adds `123`, the index endpoint named in the text of the example.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
