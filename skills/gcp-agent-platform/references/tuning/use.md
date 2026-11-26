@@ -119,6 +119,8 @@ if tuning_job.tuned_model.checkpoints:
     # Checkpoint 2:  checkpoint_id='2' epoch=2 step=20 endpoint='projects/123456789012/locations/us-central1/endpoints/123456789012345'
 ```
 
+Not in the official docs: if `client.tunings.tune` gives no response (a dropped connection or a timeout, so the job name is not known), do not rerun it at once: first list the tuning jobs of the same project and location as in [manage-tuning-jobs.md](./manage-tuning-jobs.md#list-get-and-cancel-a-tuning-job) and check by display name (`tuned_model_display_name`) and creation time (`create_time`) whether this run's job was created; if it was, follow that job instead of rerunning.
+
 ### Create a tuning job: REST (Gemini 3 and later, `us` / `eu` multi-region endpoint)
 
 Not in the official docs: the REST example sends the token of whatever credential gcloud resolves, not Application Default Credentials: the active account (`core/account`) unless `CLOUDSDK_AUTH_ACCESS_TOKEN`, `auth/access_token_file`, `auth/credential_file_override` (a hidden property, not in the help) or `auth/impersonate_service_account` overrides it (gcloud 593.0.0 `core/credentials/store.py`), and the token subshell unsets none of these. Before running, check without printing a token: `gcloud config get` for `core/account` and those three `auth/` properties, and whether `CLOUDSDK_AUTH_ACCESS_TOKEN`, `CLOUDSDK_AUTH_ACCESS_TOKEN_FILE`, `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` are set (for example `[ -n "${CLOUDSDK_AUTH_ACCESS_TOKEN+x}" ]`). That principal needs the required permissions on the project; the gcloud authorization pages (config-auth) of the gcp-cli skill cover these settings.
@@ -169,6 +171,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 --data-binary @- \
 "https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs" )
 ```
+
+Not in the official docs: if the create request gives no response (a dropped connection or a timeout, so the job `name` is not known), do not resend it at once: first list the tuning jobs of the same project and location (the Python list in [manage-tuning-jobs.md](./manage-tuning-jobs.md#list-get-and-cancel-a-tuning-job); `tuningJobs.list` is `GET v1/{+parent}/tuningJobs` in Discovery `aiplatform.v1`) and check by `tunedModelDisplayName` and `createTime` whether this run's job was created; if it was, follow that job instead of resending.
 
 The source also has a Gemini 2.5 and earlier variant of this request (regional host `https://TUNING_JOB_REGION-aiplatform.googleapis.com`). It is not shown: the model versions page lists October 20, 2026 as the retirement date of `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 
