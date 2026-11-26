@@ -12,22 +12,24 @@ RAG Engine offers two deployment modes, Serverless and Spanner, which determine 
 
 The source page has no code block. This is a whole block from the `RagManagedDb` page in this category; `RagManagedDb` is available as a vector database in Spanner mode (see the comparison table).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
--d '{
-      "display_name" : "CORPUS_DISPLAY_NAME",
+jq -n --rawfile v /dev/stdin '{
+      "display_name" : ($v | rtrimstr("\n")),
       "vector_db_config": {
         "ragManagedDb": {
           "knn": {}
         }
       }
-    }' )
+    }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
+CORPUS_DISPLAY_NAME
+EOF
 ```
 
 Not in the official docs: `ragCorpora.create` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before using the corpus.
@@ -54,7 +56,7 @@ Not in the official docs: `ragCorpora.create` returns a long-running operation (
 - Serverless mode is the most affordable and recommended way to start; it is not tier-managed. Its RAG managed database stores RAG resources (`RagCorpus`, `RagFiles`, `RagMetadata`, `DataSchema` and so on) and can no longer be used for embedding indexing and vector search; by default RAG Engine provisions a Vector Search 2.0 collection in your project for them (you see and control its usage and costs). The source says CMEK is not supported in Serverless mode.
 - Spanner mode is assigned as the default if a mode choice isn't explicitly selected; it is for workloads that need compliance features such as CMEK or dedicated, isolated database instances.
 - Switching: allowed only while no operations are ongoing in the active mode. Only one mode is active at a time; resources (corpora, imported and uploaded files, parsed embeddings) stay tied to the mode active at creation, and retrieval (directly or through Gemini) only sees the active mode's corpora and files. Switching neither moves nor deletes data; the API is the same unified Agent Platform RAG API.
-- Deleting data: for Serverless, set the active mode to Serverless, call `ListRagCorpora`, then delete each corpus with `DeleteRagCorpus` (not in the official docs: check the corpus name first; a corpus that still has files needs the REST `force=true`, and the delete is a long-running operation to poll until `done` without `error`, see [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)). For Spanner, set the active mode to Spanner and update `RagEngineConfig` to the `Unprovisioned` tier, which stops billing; data deleted this way cannot be recovered. Try these in a disposable project first.
+- Deleting data: for Serverless, set the active mode to Serverless, call `ListRagCorpora`, then delete each corpus with `DeleteRagCorpus` (not in the official docs: `ListRagCorpora` returns pages of at most 100 corpora (`pageSize`, Discovery `aiplatform.v1beta1`), so pass each `nextPageToken` as `pageToken` until it is empty, collect every name, and check them all before deleting any; a corpus that still has files needs the REST `force=true`, and the delete is a long-running operation to poll until `done` without `error`, see [manage-your-rag-corpus.md](./manage-your-rag-corpus.md)). For Spanner, set the active mode to Spanner and update `RagEngineConfig` to the `Unprovisioned` tier, which stops billing; data deleted this way cannot be recovered. Try these in a disposable project first.
 - The banner on the overview page says CMEK is supported while this page says Serverless mode has no CMEK; the details are in this page's comparison table. The source's default descriptions differ by section (`RagManagedDb` with KNN, Spanner mode with Basic tier, or Vector Search 2.0 under Serverless).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-ragmanageddb-with-rag
 - Related pages: switching modes https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/switching-modes, Spanner mode https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/spanner-mode, Serverless mode https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/serverless-mode, billing https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-engine-billing.

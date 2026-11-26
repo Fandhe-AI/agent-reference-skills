@@ -46,19 +46,15 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`); to import whole projects, use the source's Jira example with `"projects": ["JIRA_PROJECT"]` ("Import files from Jira", https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). A `"` or `\` in the JQL query or the email must be escaped as JSON (`\"`, `\\`), and a `'` cannot appear inside the single-quoted body. The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). A `"` or `\` in the email must be escaped as JSON (`\"`, `\\`), and a `'` cannot appear in it. The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CUSTOM_QUERY`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
--d '{
+jq -n --rawfile v /dev/stdin '{
   "import_rag_files_config": {
     "jiraSource": {
       "jiraQueries": [{
-        "customQueries": ["CUSTOM_QUERY"],
+        "customQueries": [($v | rtrimstr("\n"))],
         "email": "EMAIL",
         "serverUri": "SERVER_URI",
         "apiKeyConfig": {
@@ -67,7 +63,13 @@ curl -q --globoff --fail-with-body -X POST \
       }]
     }
   }
-}' )
+}' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
+CUSTOM_QUERY
+EOF
 ```
 
 ### Import from Jira (Python)

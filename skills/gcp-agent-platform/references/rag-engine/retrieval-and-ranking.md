@@ -12,19 +12,15 @@ How to rerank retrieved RAG Engine contexts with the Agent Platform ranking API 
 
 Enable the Discovery Engine API first. `GENERATION_METHOD` is `generateContent` or `streamGenerateContent`; `RANKER_MODEL_NAME` is for example `semantic-ranker-default@latest`; `MODEL_NAME` is for example `gemini-3.8-flash`; `SIMILARITY_TOP_K` is optional.
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays and `disable_attribution` is removed (Notes); `SIMILARITY_TOP_K` is a whole number (`topK` is `int32` in Discovery). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `contents`, `parts`, `tools` and `rag_resources` are arrays and `disable_attribution` is removed (Notes); `SIMILARITY_TOP_K` is a whole number (`topK` is `int32` in Discovery). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`INPUT_PROMPT`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" \
--d '{
+jq -n --rawfile v /dev/stdin '{
   "contents": [{
     "role": "user",
     "parts": [{
-      "text": "INPUT_PROMPT"
+      "text": ($v | rtrimstr("\n"))
     }]
   }],
   "tools": [{
@@ -44,29 +40,31 @@ curl -q --globoff --fail-with-body -X POST \
       }
     }
   }]
-}' )
+}' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/publishers/google/models/MODEL_NAME:GENERATION_METHOD" )
+INPUT_PROMPT
+EOF
 ```
 
 ### Rerank with the LLM reranker (REST)
 
 `MODEL_NAME` is the Gemini model used for reranking; `TEXT` is the query text.
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`TEXT`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" \
--d '{
+jq -n --rawfile v /dev/stdin '{
     "vertex_rag_store": {
       "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
         }]
     },
     "query": {
-      "text": "TEXT",
+      "text": ($v | rtrimstr("\n")),
       "rag_retrieval_config": {
         "top_k": 10,
         "ranking": {
@@ -76,7 +74,13 @@ curl -q --globoff --fail-with-body -X POST \
         }
       }
     }
-  }' )
+  }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" )
+TEXT
+EOF
 ```
 
 ## Options / Props

@@ -40,22 +40,24 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with KNN (REST)
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
--d '{
-      "display_name" : "CORPUS_DISPLAY_NAME",
+jq -n --rawfile v /dev/stdin '{
+      "display_name" : ($v | rtrimstr("\n")),
       "vector_db_config": {
         "ragManagedDb": {
           "knn": {}
         }
       }
-    }' )
+    }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
+CORPUS_DISPLAY_NAME
+EOF
 ```
 
 Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests on this page return a long-running operation (Discovery `aiplatform.v1beta1` and `aiplatform.v1`); poll its `name` on the same host and API version with `GET /VERSION/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before the next step; for `ragFiles.import`, also, reading a missing count as 0, stop if `response.failedRagFilesCount` is above 0 or if `response.importedRagFilesCount` and `response.skippedRagFilesCount` are both 0 (0 imported with skipped files is an unchanged re-import) (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; its int64 counts are JSON strings and may be absent when 0).
@@ -93,16 +95,12 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with ANN (REST, Preview)
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Replace `TREE_DEPTH` with 2 or 3 and `LEAF_COUNT` with a whole number (unquoted). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Replace `TREE_DEPTH` with 2 or 3 and `LEAF_COUNT` with a whole number (unquoted). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
--d '{
-      "display_name" : "CORPUS_DISPLAY_NAME",
+jq -n --rawfile v /dev/stdin '{
+      "display_name" : ($v | rtrimstr("\n")),
       "vector_db_config": {
         "ragManagedDb": {
           "ann": {
@@ -111,7 +109,13 @@ curl -q --globoff --fail-with-body -X POST \
           }
         }
       }
-    }' )
+    }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
+CORPUS_DISPLAY_NAME
+EOF
 ```
 
 ### Import data and rebuild the ANN index (REST, Preview)
@@ -188,20 +192,22 @@ rag_corpus = rag.create_corpus(display_name=DISPLAY_NAME, encryption_spec=Encryp
 
 ### Create a corpus with CMEK (REST)
 
-Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments are dropped and the placeholders are written in the URL and the body. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments are dropped and the placeholders are written in the URL and the body. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
--d '{
-      "display_name" : "CORPUS_DISPLAY_NAME",
+jq -n --rawfile v /dev/stdin '{
+      "display_name" : ($v | rtrimstr("\n")),
       "encryption_spec" : {
         "kms_key_name" : "KMS_KEY_NAME"
       }
-    }' )
+    }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
+CORPUS_DISPLAY_NAME
+EOF
 ```
 
 ## Options / Props
@@ -249,7 +255,7 @@ curl -q --globoff --fail-with-body -X POST \
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Corrected from the official docs: the CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`), not the key's region; the example passes `location=LOCATION`.
 - Adapted from the official docs: the source sets shell variables (such as `PROJECT_ID=PROJECT_ID` and `LOCATION=LOCATION`) and splices them into the URL and the body; the examples write the placeholders literally, so no shell variable sets the host that the token is sent to. A body with an unquoted placeholder (a number or a boolean) is valid JSON only after it is replaced. The Python examples raise `SystemExit` before `vertexai.init` for a `LOCATION` that is not in the Supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview).
-- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body; the examples write the placeholders in the body, so a `"` or `\` in the display name or the Cloud Storage URI must be escaped as JSON and a `'` cannot appear in them. `treeDepth` and `leafCount` are integers and `rebuildAnnIndex` a boolean (Discovery `aiplatform.v1`), so those placeholders are unquoted.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body; the examples write the placeholders in the body, so a `"` or `\` in the Cloud Storage URI must be escaped as JSON and a `'` cannot appear in it; the free-text display name goes through a quoted here-document and `jq`. `treeDepth` and `leafCount` are integers and `rebuildAnnIndex` a boolean (Discovery `aiplatform.v1`), so those placeholders are unquoted.
 - The source's retrieval strategy table has no header for its third column; it is named Characteristics here.
 
 ## Related

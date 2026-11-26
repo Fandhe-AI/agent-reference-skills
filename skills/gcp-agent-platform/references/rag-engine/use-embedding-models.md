@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes).
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes). The free text (`YOUR_CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
 
 ```bash
 # Set YOUR_ENDPOINT_NAME to your choice of publisher Gecko model. Note that the full resource name of the publisher model is required.
@@ -20,12 +20,8 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
 
 # CreateRagCorpus
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
-"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
--d '{
-      "display_name" : "YOUR_CORPUS_DISPLAY_NAME",
+jq -n --rawfile v /dev/stdin '{
+      "display_name" : ($v | rtrimstr("\n")),
       "vector_db_config" : {
             "rag_embedding_model_config" : {
                   "vertex_prediction_endpoint": {
@@ -33,7 +29,13 @@ curl -q --globoff --fail-with-body -X POST \
                   }
             }
       }
-}' )
+}' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+--data-binary @- \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
+YOUR_CORPUS_DISPLAY_NAME
+EOF
 ```
 
 Not in the official docs: `ragCorpora.create` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before using the corpus.
@@ -84,7 +86,7 @@ Not in the official docs: `ragCorpora.create` returns a long-running operation (
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the URL unquoted; the examples double-quote it.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the source fixes `us-central1` in the host, the path and the model name; the example writes `LOCATION` in all three (replace it with a region of the RAG Engine Supported regions table, https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), so no shell variable sets the host that the token is sent to. This page does not say in which regions each publisher model is available.
-- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body; the example writes the placeholders in the body instead, so a `"` or `\` in the display name must be escaped as JSON and a `'` cannot appear in it.
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body; the example writes the placeholders in the body instead, and the free-text display name goes through a quoted here-document and `jq`.
 
 ## Related
 
