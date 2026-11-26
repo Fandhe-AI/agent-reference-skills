@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai models copy
 
-Adapted (not in the official docs): in this help text, the `copy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `copy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -24,12 +24,12 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To copy a model 123 of project example from region us-central1 to region
+    To copy a model MODEL_ID of project PROJECT_ID from region us-central1 to region
     europe-west4, run:
 
         $ gcloud ai models copy \
             --source-model=projects/PROJECT_ID/locations/us-central1/models/\
-        123 --region=projects/PROJECT_ID/locations/europe-west4
+        MODEL_ID --region=projects/PROJECT_ID/locations/europe-west4
 
 REQUIRED FLAGS
      --source-model=SOURCE_MODEL
@@ -99,7 +99,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 
 ```bash
 gcloud ai models copy \
-    --source-model=projects/PROJECT_ID/locations/us-central1/models/123 \
+    --source-model=projects/PROJECT_ID/locations/us-central1/models/MODEL_ID \
     --region=projects/PROJECT_ID/locations/europe-west4
 ```
 

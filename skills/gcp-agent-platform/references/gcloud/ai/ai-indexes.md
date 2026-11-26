@@ -329,7 +329,7 @@ NOTES
 
 ### gcloud ai indexes remove-datapoints
 
-Adapted (not in the official docs): in this help text, the `remove-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `remove-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the `remove-datapoints` example names the datapoints to remove with placeholders (`DATAPOINT_ID_1,DATAPOINT_ID_2`), and its description names the index as `INDEX_ID`, as the command does (Notes); the `--datapoints-from-file` description says that the file lists the IDs of the datapoints to remove, as the command reads it (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -342,10 +342,10 @@ SYNOPSIS
           | --datapoints-from-file=DATAPOINTS_FROM_FILE) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To remove datapoints from an index '123', run:
+    To remove datapoints from an index 'INDEX_ID', run:
 
         $ gcloud ai indexes remove-datapoints INDEX_ID \
-            --datapoint-ids=example1,example2 --project=PROJECT_ID \
+            --datapoint-ids=DATAPOINT_ID_1,DATAPOINT_ID_2 --project=PROJECT_ID \
             --region=us-central1
 
     Or put datapoint ids in a json file and run:
@@ -394,8 +394,9 @@ REQUIRED FLAGS
           List of index datapoint ids to be removed from the index.
 
        --datapoints-from-file=DATAPOINTS_FROM_FILE
-          Path to a local JSON file that contains the data points that need to
-          be added to the index.
+          Path to a local JSON file that lists the IDs of the data points to be
+          removed from the index, as a JSON array of strings (for example,
+          ["DATAPOINT_ID_1", "DATAPOINT_ID_2"]).
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -534,7 +535,7 @@ gcloud ai indexes update INDEX_ID \
 
 ### gcloud ai indexes upsert-datapoints
 
-Adapted (not in the official docs): in this help text, the `upsert-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `upsert-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the description of the `upsert-datapoints` example names the index as `INDEX_ID`, as the command does (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -547,7 +548,7 @@ SYNOPSIS
         [--update-mask=[UPDATE_MASK_PATH,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To upsert datapoints into an index '123', run:
+    To upsert datapoints into an index 'INDEX_ID', run:
 
         $ gcloud ai indexes upsert-datapoints INDEX_ID \
             --datapoints-from-file=example.json --project=PROJECT_ID \
@@ -823,7 +824,7 @@ SYNOPSIS
 | `gcloud ai indexes remove-datapoints` | `INDEX` | POSITIONAL ARGUMENTS | ID of the index or fully qualified identifier for the index. |
 | `gcloud ai indexes remove-datapoints` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the index. |
 | `gcloud ai indexes remove-datapoints` | `--datapoint-ids=[DATAPOINT_IDS,...]` | REQUIRED FLAGS | List of index datapoint ids to be removed from the index. |
-| `gcloud ai indexes remove-datapoints` | `--datapoints-from-file=DATAPOINTS_FROM_FILE` | REQUIRED FLAGS | Path to a local JSON file that contains the data points that need to be added to the index. (Corrected in Notes: for this command, the file lists the IDs of the datapoints to remove.) |
+| `gcloud ai indexes remove-datapoints` | `--datapoints-from-file=DATAPOINTS_FROM_FILE` | REQUIRED FLAGS | Path to a local JSON file that lists the IDs of the data points to be removed from the index, as a JSON array of strings (for example, \["DATAPOINT\_ID\_1", "DATAPOINT\_ID\_2"\]). |
 | `gcloud ai indexes update` | `INDEX` | POSITIONAL ARGUMENTS | ID of the index or fully qualified identifier for the index. |
 | `gcloud ai indexes update` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the index. |
 | `gcloud ai indexes update` | `--description=DESCRIPTION` | FLAGS | Description of the index. |
@@ -843,9 +844,10 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `remove-datapoints` / `update` / `upsert-datapoints` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`INDEX_ID`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai indexes update` (added: `INDEX_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `create` example passes `--encryption-kms-key-name=kms-key-name`, while the `--encryption-kms-key-name` description on this page says the key "Has the form: projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key." and "needs to be in the same region as where the compute resource is created"; this page writes `--encryption-kms-key-name=projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY` in the example, and the same in its description (Adapted). Replace it with the resource name of your key in the region of the index.
-- Corrected from the official docs: the `stream-update` choice of `--index-update-method` (`gcloud ai indexes create`) says it "can update datapoints with upsert-datapoints and`delete-datapoints", but `gcloud ai indexes` has no `delete-datapoints` command (Google Cloud CLI 593.0.0: "Invalid choice: 'delete-datapoints'."); the command that removes datapoints is `gcloud ai indexes remove-datapoints` (the only `*-datapoints` commands in `surface/ai/indexes/` are `upsert_datapoints` and `remove_datapoints`), so this page writes `remove-datapoints` there (Adapted). The missing space and the backquote before it (and `usingdatapoints` in the `batch-update` choice) come from `GetIndexUpdateMethod` in `command_lib/ai/flags.py`, which joins the strings without a space, and are left verbatim.
+- Corrected from the official docs: the `stream-update` choice of `--index-update-method` (`gcloud ai indexes create`) says it ``can update datapoints with upsert-datapoints and`delete-datapoints``, but `gcloud ai indexes` has no `delete-datapoints` command (Google Cloud CLI 593.0.0: "Invalid choice: 'delete-datapoints'."); the command that removes datapoints is `gcloud ai indexes remove-datapoints` (the only `*-datapoints` commands in `surface/ai/indexes/` are `upsert_datapoints` and `remove_datapoints`), so this page writes `remove-datapoints` there (Adapted). The missing space and the backquote before it (and `usingdatapoints` in the `batch-update` choice) come from `GetIndexUpdateMethod` in `command_lib/ai/flags.py`, which joins the strings without a space, and are left verbatim.
+- Corrected from the official docs: the `remove-datapoints` example removes datapoints with fixed IDs (`--datapoint-ids=example1,example2`) from "an index '123'"; as for other examples that change existing resources, this page names them with placeholders (`--datapoint-ids=DATAPOINT_ID_1,DATAPOINT_ID_2`, and "an index 'INDEX_ID'" in the descriptions of the `remove-datapoints` and `upsert-datapoints` examples) (Adapted).
+- Corrected from the official docs: for `gcloud ai indexes remove-datapoints`, the `--datapoints-from-file` description says "Path to a local JSON file that contains the data points that need to be added to the index.", the text it shares with `upsert-datapoints` (`GetDatapointsFilePathArg` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0). The command reads the file as the IDs of the datapoints to remove: `RemoveDatapoints` in `api_lib/ai/indexes/client.py` loads it with `yaml.load_path` and passes the result as `datapointIds` of `RemoveDatapointsRequest`, a list of strings that the Discovery document of the Agent Platform API (`aiplatform` v1, retrieved 2026-11-14) describes as "A list of datapoint ids to be deleted." This page writes the description (in the help text and in the `## Options / Props` table) as a JSON file that lists those IDs as an array of strings, with the example `["DATAPOINT_ID_1", "DATAPOINT_ID_2"]` (Adapted).
 - Corrected from the official docs: the `update` example ("To update index 123 under project example in region us-central1") omits the `INDEX` positional argument, which the SYNOPSIS requires (`(INDEX : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX must be specified."). This page writes `gcloud ai indexes update INDEX_ID ...` in the example and its runnable form, and "index INDEX_ID under project PROJECT_ID" in its description (Adapted).
-- Corrected from the official docs (the help text above is verbatim): for `gcloud ai indexes remove-datapoints`, the `--datapoints-from-file` description says the file "contains the data points that need to be added to the index", the text it shares with `upsert-datapoints` (`GetDatapointsFilePathArg` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0). The command reads the file as the IDs of the datapoints to remove: `api_lib/ai/indexes/client.py` passes its contents as `datapointIds` of `RemoveDatapointsRequest`, which the Discovery document of the Agent Platform API (`aiplatform` v1, retrieved 2026-11-14) describes as "A list of datapoint ids to be deleted.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
