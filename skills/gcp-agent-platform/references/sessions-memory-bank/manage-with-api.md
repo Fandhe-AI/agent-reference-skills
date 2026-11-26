@@ -10,9 +10,9 @@ How to list, create, get and delete sessions, and list and append session events
 
 ### Create an Agent Runtime instance
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `remote_agent = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID")`, `created_runtime_name = None` and `ALLOWED_RUNTIME_NAME = remote_agent.api_resource.name` in place of the `client.runtimes.create()` line and the two lines after it (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
+Requires ADC (gcp-auth.md in overview-setup-sdk). The examples on this page work only on the instance created here (not in the official docs).
 
-Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). These, `remote_agent` and the session names `created_session_name` and `ttl_session_name` (for Clean up) are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
+Adapted (not in the official docs): the created instance's name is saved in `created_runtime_name`, which Clean up checks, and `ALLOWED_RUNTIME_NAME` is set for Get a session (in a server, the Runtime name your server chose). These, `remote_agent` and the session names `created_session_name` and `ttl_session_name` are first reset to `None`, so a rerun that fails keeps no name from an earlier run; run Clean up before running this again (Notes).
 
 ```python
 import agentplatform
@@ -136,7 +136,7 @@ The response is a long-running operation that you can query to check the creatio
 
 Set a time to live; the server calculates the expiration as `create_time + ttl` for new sessions or `update_time + ttl` for updated sessions.
 
-Adapted (not in the official docs): `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes). The created session's name is kept in `ttl_session_name`, reset to `None` first, for the clean-up.
+Adapted (not in the official docs): `USER_ID` is first set from `AUTHENTICATED_USER_ID`, and an empty ID stops the example (Notes). The created session's name is kept in `ttl_session_name`, reset to `None` first.
 
 ```python
 USER_ID = AUTHENTICATED_USER_ID
@@ -156,7 +156,7 @@ ttl_session_name = ttl_operation.response.name
 
 ### Get a session
 
-Not in the official docs: `client.sessions.get` takes no `user_id` (Adapted note below), so the example checks the returned session itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check.
+Not in the official docs: `client.sessions.get` takes no `user_id` (Adapted note below), so the example checks the returned session itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check. The check and the get, append or delete after it are separate requests, so on a shared backend use these examples only where no session ID can be reused for another user in between (Create a session); otherwise give each user a separate Runtime.
 
 Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. `owned_session` takes only a session ID, stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose, then requires the session's `user_id` to equal `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input), else raises `PermissionError`; each example below calls it first. `REQUESTED_SESSION_ID` (in a server, the ID from the request) is the last segment of `created_session_name` from Create a session (Notes).
 
@@ -263,7 +263,7 @@ Not in the official docs: the response is a long-running `Operation` (Discovery 
 
 ### Clean up
 
-This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`); delete the sessions you created (`created_session_name`, `ttl_session_name`) with Delete a session above.
+This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone.
 
 Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, if it is set, and prints the delete operation's `name` (Notes).
 
