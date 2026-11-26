@@ -43,7 +43,7 @@ Not in the official docs: `ragCorpora.create` returns a long-running operation (
 - Corpus operations: REST reference base: `https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/<v1|v1beta1>/projects.locations.ragCorpora/<method>`.
   - Create a RAG corpus: Description: Create a corpus to import or upload documents.; REST method: `create`
   - Update a RAG corpus: Description: Update a previously-created corpus to import or upload documents.; REST method: `patch`
-  - List a RAG corpus: Description: List all of the RAG corpora.; REST method: `list`
+  - List a RAG corpus: Description: List all of the RAG corpora.; REST method: `list`. Not in the official docs: it lists one location (`parent` is `projects/{project}/locations/{location}`) in pages of at most 100 corpora (`pageSize`, Discovery `aiplatform.v1` and `aiplatform.v1beta1`), so call it for each location and pass each `nextPageToken` as `pageToken` until it is empty (as in Deleting data in [deployment-modes.md](./deployment-modes.md)).
   - Get a RAG corpus: Description: Get the metadata describing the corpus.; REST method: `get`
   - Delete a RAG corpus: Description: Delete the corpus.; REST method: `delete`
 - File operations: REST reference base: `https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest/<v1|v1beta1>/projects.locations.ragCorpora.ragFiles/<method>`.
