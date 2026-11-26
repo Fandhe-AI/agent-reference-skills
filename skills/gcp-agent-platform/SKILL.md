@@ -84,7 +84,7 @@ skills/gcp-agent-platform/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| `gcloud ai` / `ai-platform` / `gemini` / `vector-search` / `agent-identity` / `agent-registry` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| `gcloud ai` / `ai-platform` / `gemini` / `vector-search` / `agent-identity` / `agent-registry` / `developer-knowledge` / `mldiagnostics` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | Agent Platform の概要・利用可能なモデル・セットアップ・認証・API キー・Express mode・SDK の一覧 | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | Gemini Developer API（Google AI Studio）から Agent Platform への移行・Gen AI SDK の使い分け | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | チャット・テキスト生成・system instruction・JSON / structured output | text-generation-structured-output | [references/text-generation-structured-output/README.md](references/text-generation-structured-output/README.md) |
