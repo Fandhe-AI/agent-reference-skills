@@ -1195,56 +1195,56 @@ SYNOPSIS
 
 ## Options / Props
 
-| Command | Argument | Help section | Group | Description |
-| --- | --- | --- | --- | --- |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | — | The principal to add the binding for. |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | — | Role name to assign to the principal. |
-| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | — | Specifies endpoint mode for a given command. |
-| `gcloud agent-identity auth-providers authorizations delete` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations delete` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations delete` | `--request-id=REQUEST_ID` | FLAGS | — | An optional request ID to identify requests. |
-| `gcloud agent-identity auth-providers authorizations describe` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations describe` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | — | Specifies endpoint mode for a given command. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | — | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | — | Maximum number of resources to list. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | — | Some services group resource list output into pages. |
-| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | — | Comma-separated list of resource field key names to sort by. |
-| `gcloud agent-identity auth-providers authorizations list` | `--auth-provider=AUTH_PROVIDER` | REQUIRED FLAGS | This must be specified. | ID of the authProvider or fully qualified identifier for the authProvider. |
-| `gcloud agent-identity auth-providers authorizations list` | `--location=LOCATION` | REQUIRED FLAGS | This must be specified. | The location id of the authProvider resource. |
-| `gcloud agent-identity auth-providers authorizations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | — | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
-| `gcloud agent-identity auth-providers authorizations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | — | Maximum number of resources to list. |
-| `gcloud agent-identity auth-providers authorizations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | — | Some services group resource list output into pages. |
-| `gcloud agent-identity auth-providers authorizations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | — | Comma-separated list of resource field key names to sort by. |
-| `gcloud agent-identity auth-providers authorizations list` | `--uri` | LIST COMMAND FLAGS | — | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | — | The principal to remove the binding for. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | — | The role to remove the principal from. |
-| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | — | Specifies endpoint mode for a given command. |
-| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | This must be specified. | Path to a local JSON or YAML formatted file containing a valid policy. |
-| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | — | Specifies endpoint mode for a given command. |
-| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authorization or fully qualified identifier for the authorization. |
-| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | The authProvider id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authorization resource. |
-| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | — | The permissions to test. |
-| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | — | Specifies endpoint mode for a given command. |
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to add the binding for. |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | Role name to assign to the principal. |
+| `gcloud agent-identity auth-providers authorizations add-iam-policy-binding` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud agent-identity auth-providers authorizations delete` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations delete` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations delete` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations delete` | `--request-id=REQUEST_ID` | FLAGS | An optional request ID to identify requests. |
+| `gcloud agent-identity auth-providers authorizations describe` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations describe` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud agent-identity auth-providers authorizations get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud agent-identity auth-providers authorizations list` | `--auth-provider=AUTH_PROVIDER` | REQUIRED FLAGS | ID of the authProvider or fully qualified identifier for the authProvider. |
+| `gcloud agent-identity auth-providers authorizations list` | `--location=LOCATION` | REQUIRED FLAGS | The location id of the authProvider resource. |
+| `gcloud agent-identity auth-providers authorizations list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud agent-identity auth-providers authorizations list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. |
+| `gcloud agent-identity auth-providers authorizations list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
+| `gcloud agent-identity auth-providers authorizations list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
+| `gcloud agent-identity auth-providers authorizations list` | `--uri` | LIST COMMAND FLAGS | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | The principal to remove the binding for. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | The role to remove the principal from. |
+| `gcloud agent-identity auth-providers authorizations remove-iam-policy-binding` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `POLICY_FILE` | POSITIONAL ARGUMENTS | Path to a local JSON or YAML formatted file containing a valid policy. |
+| `gcloud agent-identity auth-providers authorizations set-iam-policy` | `--endpoint-mode=ENDPOINT_MODE` | FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `AUTHORIZATION` | POSITIONAL ARGUMENTS | ID of the authorization or fully qualified identifier for the authorization. |
+| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--auth-provider=AUTH_PROVIDER` | POSITIONAL ARGUMENTS | The authProvider id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authorization resource. |
+| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--permissions=[PERMISSIONS,...]` | REQUIRED FLAGS | The permissions to test. |
+| `gcloud agent-identity auth-providers authorizations test-iam-permissions` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the help lines that introduce the groups an argument is nested in (conditions such as "This must be specified." / "At most one of these can be specified:", and the first sentence of a sub-group, such as "Configuration for 3-legged OAuth (3LO) authentication."); it does not show every constraint, so follow the conditions of each level and of each flag in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/agentidentity.user` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.

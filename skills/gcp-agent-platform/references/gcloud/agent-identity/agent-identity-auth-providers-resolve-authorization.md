@@ -44,15 +44,15 @@ SYNOPSIS
 
 ## Options / Props
 
-| Command | Argument | Help section | Group | Description |
-| --- | --- | --- | --- | --- |
-| `gcloud beta agent-identity auth-providers resolve-authorization` | `AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authProvider or fully qualified identifier for the authProvider. |
-| `gcloud beta agent-identity auth-providers resolve-authorization` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authProvider resource. |
-| `gcloud beta agent-identity auth-providers resolve-authorization` | `--client-user-id=CLIENT_USER_ID` | REQUIRED FLAGS | — | The user ID of the client for whom the authorization is resolved. |
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud beta agent-identity auth-providers resolve-authorization` | `AUTH_PROVIDER` | POSITIONAL ARGUMENTS | ID of the authProvider or fully qualified identifier for the authProvider. |
+| `gcloud beta agent-identity auth-providers resolve-authorization` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the authProvider resource. |
+| `gcloud beta agent-identity auth-providers resolve-authorization` | `--client-user-id=CLIENT_USER_ID` | REQUIRED FLAGS | The user ID of the client for whom the authorization is resolved. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the help lines that introduce the groups an argument is nested in (conditions such as "This must be specified." / "At most one of these can be specified:", and the first sentence of a sub-group, such as "Configuration for 3-legged OAuth (3LO) authentication."); it does not show every constraint, so follow the conditions of each level and of each flag in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26).
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
