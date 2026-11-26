@@ -12,17 +12,17 @@ Use the Agent Platform SDK (`agentplatform`) to call Memory Bank directly: gener
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). To use an existing instance, put `sessions = client.runtimes.get(name="projects/PROJECT_ID/locations/LOCATION/reasoningEngines/REASONING_ENGINE_ID")` and `created_runtime_name = None` in place of the `client.runtimes.create()` and `created_runtime_name = sessions.api_resource.name` lines (not in the official docs; `Runtimes.get(*, name, config)` returns a `Runtime` in google-cloud-agentplatform 2.10.0).
 
-Adapted (not in the official docs): the created instances' names are saved in `created_memory_bank_name` and `created_runtime_name`, which Clean up checks. These and `memory_bank` and `sessions` are first reset to `None`, so a rerun that fails keeps no names from an earlier run; run Clean up before running this again, also after a failure (Notes).
+Adapted (not in the official docs): the created instances' names are saved in `created_memory_bank_name` and `created_runtime_name`, which Clean up checks. These, `created_session_name`, `memory_bank` and `sessions` are first reset to `None`, before the client is created, so a rerun that fails keeps no names from an earlier run; run Clean up before running this again, also after a failure (Notes).
 
 ```python
 import agentplatform
 
+memory_bank = sessions = created_memory_bank_name = created_runtime_name = created_session_name = None
 client = agentplatform.Client(
   project="PROJECT_ID",
   location="LOCATION"
 )
 
-memory_bank = sessions = created_memory_bank_name = created_runtime_name = None
 memory_bank = client.memory_banks.create()
 created_memory_bank_name = memory_bank.name
 sessions = client.runtimes.create()
@@ -182,7 +182,7 @@ Not in the official docs: if a name is printed, poll it with `operations.get` (`
 
 ### Clean up
 
-This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone. If you used an existing instance, the example keeps it (`created_runtime_name` is `None`) and still deletes the Memory Bank created above; delete only the session created here with `client.sessions.delete(name=created_session_name)` (Delete a session in manage-with-api.md).
+This deletes the Memory Bank and the Agent Runtime instance created by the quickstart. Both calls pass `force=True`, which also deletes their child resources (memories and sessions); this cannot be undone. If you used an existing instance, the example keeps it (`created_runtime_name` is `None`) and still deletes the Memory Bank created above; delete only the session created here, and only if `created_session_name` is set (by this run's session creation), with `client.sessions.delete(name=created_session_name)` (Delete a session in manage-with-api.md).
 
 Adapted (not in the official docs): the Memory Bank is deleted in its own block, only if `created_memory_bank_name` is set, and the delete operation's `name` is printed (Notes).
 
