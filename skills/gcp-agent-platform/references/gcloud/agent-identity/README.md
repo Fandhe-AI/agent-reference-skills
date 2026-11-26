@@ -22,3 +22,4 @@
 | gcloud agent-identity auth-providers test-iam-permissions | 3 commands (alpha, beta, ga); agent-identity auth-providers test-iam-permissions … | [agent-identity-auth-providers-test-iam-permissions.md](./agent-identity-auth-providers-test-iam-permissions.md) |
 | gcloud agent-identity auth-providers undelete | 3 commands (alpha, beta, ga); agent-identity auth-providers undelete … | [agent-identity-auth-providers-undelete.md](./agent-identity-auth-providers-undelete.md) |
 | gcloud agent-identity auth-providers update | 3 commands (alpha, beta, ga); agent-identity auth-providers update … | [agent-identity-auth-providers-update.md](./agent-identity-auth-providers-update.md) |
+| gcloud agent-identity connectors | 17 commands (alpha); alpha agent-identity connectors add-iam-policy-binding … | [agent-identity-connectors.md](./agent-identity-connectors.md) |
