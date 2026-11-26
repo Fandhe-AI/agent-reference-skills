@@ -34,10 +34,9 @@ pip install google-genai==3.6.1
 
 The `# Example response:` comments below are the source's output for a `us-central1` job; for the `us` job above, expect `locations/us` in the resource names (Notes).
 
-Adapted (not in the official docs): the source's `gs://cloud-samples-data/...` URIs are replaced by inputs: set `VALIDATION` (`none` or `file`) in the code and the environment variable `RUN_DIR`, an empty directory made for this run only and not shared with another run, and write there `training-dataset-uri.txt` (and, for `file`, `validation-dataset-uri.txt`) with the URIs of the datasets you prepared ([prepare-data.md](./prepare-data.md)); an unset or empty `RUN_DIR`, a missing file, bytes that are not valid UTF-8, a value that fails the shape check (a NUL byte included; bucket naming rules are not checked; rename or copy a dataset whose object name has ASCII whitespace) or another `VALIDATION` raises `SystemExit` before `client.tunings.tune` (Notes). `tuning_job.name` is printed with `flush=True` as soon as `client.tunings.tune` returns, so the job can be tracked or cancelled with [manage-tuning-jobs.md](./manage-tuning-jobs.md) if polling fails (Notes). Removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and starts no new `get` after `MAX_WAIT_SECONDS`: each `get` gets the time remaining right before it, after the state is printed, as its HTTP timeout (not a limit on the whole call), a state returned after the deadline is used as is (a late success counts), the state is checked before sleeping, and the sleep stops at the deadline; a wait timeout and a final state other than success exit with different messages, a success without `tuned_model.model` or `tuned_model.endpoint` exits too, and a `get` past its own timeout raises (Notes).
+Adapted (not in the official docs): the source's `gs://cloud-samples-data/...` URIs are written as `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI`, the REST request's placeholders; replace them with the `gs://` URIs of the datasets you prepared ([prepare-data.md](./prepare-data.md)), and without a validation dataset delete `validation_dataset` and its `config` argument (Notes). `tuning_job.name` is printed with `flush=True` as soon as `client.tunings.tune` returns, so the job can be tracked or cancelled with [manage-tuning-jobs.md](./manage-tuning-jobs.md) if polling fails (Notes). Removed `evaluation_config` (with `output_gcs_uri` and the imports only it used), because integrated evaluation does not support `gemini-3.5-flash` (Notes). The wait covers every non-terminal job state and starts no new `get` after `MAX_WAIT_SECONDS`: each `get` gets the time remaining right before it, after the state is printed, as its HTTP timeout (not a limit on the whole call), a state returned after the deadline is used as is (a late success counts), the state is checked before sleeping, and the sleep stops at the deadline; a wait timeout and a final state other than success exit with different messages, a success without `tuned_model.model` or `tuned_model.endpoint` exits too, and a `get` past its own timeout raises (Notes).
 
 ```python
-import os
 import time
 
 from google import genai
@@ -48,41 +47,14 @@ from google.genai.types import (
     TuningValidationDataset,
 )
 
-RUN_DIR = os.environ.get("RUN_DIR")
-if not RUN_DIR:
-    raise SystemExit("set RUN_DIR")
-
 client = genai.Client(http_options=HttpOptions(api_version="v1beta1"))
 
-VALIDATION = "none"  # Set for each run: "none" or "file".
-
-
-def dataset_uri(path):
-    try:
-        with open(path, "rb") as f:
-            data = f.read(1048577)
-        if len(data) > 1048576:
-            raise SystemExit(f"{path} is larger than 1 MiB")
-        uri = data.decode("utf-8").rstrip("\n")
-    except (OSError, UnicodeDecodeError) as e:
-        raise SystemExit(f"{path}: {e}")
-    bucket, _, obj = uri.removeprefix("gs://").partition("/")
-    if (not uri.startswith("gs://") or not bucket or not obj
-            or any(c in uri for c in " \t\n\r\v\f\x00") or "gs://" in uri[len("gs://"):]):
-        raise SystemExit(f"{path}: not a gs://BUCKET/OBJECT URI")
-    return uri
-
-
-if VALIDATION not in ("none", "file"):
-    raise SystemExit("VALIDATION must be none or file")
 training_dataset = TuningDataset(
-    gcs_uri=dataset_uri(os.path.join(RUN_DIR, "training-dataset-uri.txt")),
+    gcs_uri="TRAINING_DATASET_URI",
 )
-validation_dataset = None
-if VALIDATION == "file":
-    validation_dataset = TuningValidationDataset(
-        gcs_uri=dataset_uri(os.path.join(RUN_DIR, "validation-dataset-uri.txt")),
-    )
+validation_dataset = TuningValidationDataset(
+    gcs_uri="VALIDATION_DATASET_URI",
+)
 
 tuning_job = client.tunings.tune(
     base_model="gemini-3.5-flash",
@@ -174,27 +146,24 @@ Not in the official docs: the REST example sends the token of whatever credentia
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `TUNING_JOB_REGION` is written as `us` in the host and the path (Notes). The example sends no validation dataset; to send one, add the source's `"validationDatasetUri": "VALIDATION_DATASET_URI",` to `supervisedTuningSpec` (request body above). Set `RUN_DIR`, an empty directory made for this run only and not shared with another run, and write `training-dataset-uri.txt` there; it must be a single `gs://BUCKET/OBJECT` URI, of which only the shape is checked (`gs://`, a non-empty bucket part, `/`, a non-empty object name, no ASCII whitespace or NUL, no second `gs://`), not the bucket naming rules (rename or copy a dataset whose object name has ASCII whitespace); its value is read once, by `jq --rawfile`, which checks the shape and builds the body, and an unset or empty `RUN_DIR`, a missing file, a NUL byte, bytes that are not valid UTF-8 or a value that fails the check stop it before the token is read; the body is sent on standard input (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's `PROJECT_ID=PROJECT_ID` and `LOCATION=us` lines are dropped and the URL is written with `PROJECT_ID` and `us` in place of `${PROJECT_ID}` and `${LOCATION}` (Notes). Otherwise this is the source's example curl command: replace `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` with your `gs://` URIs, and without a validation dataset delete the `"validationDatasetUri"` line and the comma at the end of the line before it.
 
 ```bash
-( set +x; set +a; unset TOKEN TRAIN BODY
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-TRAIN=$(set -o pipefail; head -c 1048577 training-dataset-uri.txt | jq -n --rawfile v /dev/stdin '{train: $v}') || exit 1
-BODY=$(printf '%s\n' "$TRAIN" | jq -s 'add | .train as $train | def uri_check(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if startswith("gs://") and (.[5:] | (split("/") | .[0] != "" and (.[1:] | join("/")) != "") and (contains("gs://") | not)) and all(explode[]; . != 0 and . != 32 and (. < 9 or . > 13) and . != 65533) then . else error("not a single gs://BUCKET/OBJECT URI") end;
-{
-   "baseModel": "gemini-3.5-flash",
-   "supervisedTuningSpec" : {
-      "trainingDatasetUri": ($train | uri_check("training-dataset-uri.txt"))
-   },
-   "tunedModelDisplayName": "tuned_gemini"
-}') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body \
 -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json; charset=utf-8" \
---data-binary @- \
-"https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs" )
+"https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs" \
+-d \
+$'{
+   "baseModel": "gemini-3.5-flash",
+   "supervisedTuningSpec" : {
+      "trainingDatasetUri": "TRAINING_DATASET_URI",
+      "validationDatasetUri": "VALIDATION_DATASET_URI"
+   },
+   "tunedModelDisplayName": "tuned_gemini"
+}' )
 ```
 
 The source also has a Gemini 2.5 and earlier variant of this request (regional host `https://TUNING_JOB_REGION-aiplatform.googleapis.com`). It is not shown: the model versions page lists October 20, 2026 as the retirement date of `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
@@ -206,8 +175,8 @@ The source also has a Gemini 2.5 and earlier variant of this request (regional h
 | `PROJECT_ID` | Your [project ID](https://docs.cloud.google.com/resource-manager/docs/creating-managing-projects#identifiers). |
 | `TUNING_JOB_REGION` | The [region](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations) where the tuning job runs. This is also the default region for where the tuned model is uploaded. |
 | `BASE_MODEL` | Name of the foundation model to tune. |
-| `TRAINING_DATASET_URI` | Cloud Storage URI of your training dataset. The dataset must be formatted as a JSONL file. Not in the official docs: that is the requirement for the `gs://` file; the API field `trainingDatasetUri` also takes the resource name of a Multimodal Dataset (Discovery `aiplatform.v1`), and the example on this page takes only a `gs://` URI. For best results, provide at least 100 to 500 examples. For more information, see [About supervised tuning datasets](./prepare-data.md). |
-| `VALIDATION_DATASET_URI` | Optional: The Cloud Storage URI of your validation dataset file. Not in the official docs: as for `TRAINING_DATASET_URI`, the API field also takes a Multimodal Dataset resource name; the example accepts only `gs://`. |
+| `TRAINING_DATASET_URI` | Cloud Storage URI of your training dataset. The dataset must be formatted as a JSONL file. Not in the official docs: that is the requirement for the `gs://` file; the API field `trainingDatasetUri` also takes the resource name of a Multimodal Dataset (Discovery `aiplatform.v1`), and the examples on this page are written for a `gs://` URI. For best results, provide at least 100 to 500 examples. For more information, see [About supervised tuning datasets](./prepare-data.md). |
+| `VALIDATION_DATASET_URI` | Optional: The Cloud Storage URI of your validation dataset file. Not in the official docs: as for `TRAINING_DATASET_URI`, the API field also takes a Multimodal Dataset resource name; the examples are written for `gs://`. |
 | `EPOCH_COUNT` | Optional: The number of complete passes the model makes over the entire training dataset during training. Leave it unset to use the [pre-populated recommended value](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/tuning#supervisedtuningspec). |
 | `ADAPTER_SIZE` | Optional: The [Adapter size](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/tuning#adaptersize) to use for the tuning job. For example, `ADAPTER_SIZE_FOUR` (Discovery `aiplatform.v1`). The adapter size influences the number of trainable parameters for the tuning job. A larger adapter size implies that the model can learn more complex tasks, but it requires a larger training dataset and longer training times. |
 | `LEARNING_RATE_MULTIPLIER` | Optional: A multiplier to apply to the recommended learning rate. Leave it unset to use the [recommended value](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/tuning#supervisedtuningspec). |
@@ -239,8 +208,8 @@ The source also has a Gemini 2.5 and earlier variant of this request (regional h
 - Corrected from the official docs: the `SERVICE_ACCOUNT` row leaves out the source's sentence "If you plan to use a customer-managed Service Account, you must grant the `roles/aiplatform.tuningServiceAgent` role to the service account.", and its next sentence, "Also grant the ...", is written as "If you plan to use a customer-managed Service Account, grant the ...".
 - Source inconsistency: the access control page says of this role "Do not grant service agent roles to any principals except service agents." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control, retrieved 2026-11-21). Neither page states which permissions a customer-managed service account needs instead; confirm that with the official pages before using one.
 - Adapted from the official docs: the REST example writes the source's `TUNING_JOB_REGION` as `us`, the Python example's `GOOGLE_CLOUD_LOCATION`, in the host and the path; for an `eu` job, replace `us` with `eu` in both (`aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
-- Adapted from the official docs: the source's `curl` examples put the body in an ANSI-C quoted `$'...'` string; here `TRAINING_DATASET_URI` is read from a file in `RUN_DIR` as data by `jq -n --rawfile` (jq 1.6 or later), so they are in no process argument, and an empty or missing training file stops the command. The source marks `VALIDATION_DATASET_URI` Optional, but its examples send a validation dataset, and [prepare-data.md](./prepare-data.md)'s source says "We strongly recommend that you provide a validation dataset." The REST example sends no validation dataset (the request body above shows where `validationDatasetUri` goes). Not in the official docs: the shape check (`gs://`, a non-empty bucket part, `/`, a non-empty object name, no ASCII whitespace or NUL, no second `gs://`) rejects values such as `gs://bucket`, `gs://bucket/`, `gs:///x`, `gs://b/ x` and several lines before anything is sent; it does not check the bucket naming rules (it accepts `gs://bad:bucket/train.jsonl`) or that the bucket or object exists. Not in the official docs: each file's value is read once, by `--rawfile` (at most 1 MiB + 1 byte, as one string); `uri_check` stops on more than 1 MiB, removes trailing newlines, applies the shape check and stops (`error`, non-zero exit) unless the value passes, and the checked value is the one in the body, so a file changed after that read cannot change what is sent. It rejects NUL (code point 0), ASCII whitespace (tab, newline, vertical tab, form feed, carriage return, space) and U+FFFD, which jq puts in place of bytes that are not valid UTF-8 (a file `gs://b/<0xFF>.jsonl` reads as `gs://b/\ufffd.jsonl`), so it cannot tell them from a U+FFFD in the file and rejects both. The Python example decodes strictly, so it accepts a U+FFFD that is in the file; only this example cannot be used for such an object name. Measured with jq 1.7.1 only (macOS `/usr/bin/jq`): a NUL byte reaches the check as code point 0 and invalid bytes as U+FFFD; other jq versions are untested. `uri_check` uses no regular expressions. The check follows this page's "Cloud Storage URI"; Discovery `aiplatform.v1` also accepts a Multimodal Dataset resource name, which this example does not.
-- Adapted from the official docs: the Python sample sets `gcs_uri` to `gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl` and `sft_validation_data.jsonl`, the source's sample data. The example reads, in `RUN_DIR`, the training URI from `training-dataset-uri.txt` and, with `VALIDATION = "file"`, the validation URI from `validation-dataset-uri.txt` (the same files and rule as the REST example, read once in binary, at most 1 MiB + 1 byte (over 1 MiB raises `SystemExit`, a local guard, not an API limit), decoded as UTF-8 whatever the default encoding is, trailing newlines removed; a carriage return is kept, which the check rejects as in the shell), and raises `SystemExit` before `client.tunings.tune` on an unset or empty `RUN_DIR`, a file that cannot be read or is not valid UTF-8 (`OSError` and `UnicodeDecodeError`, with the file name), a value that fails the shape check of the REST example (with the same ASCII whitespace: space, tab, newline, carriage return, vertical tab and form feed; a U+FFFD in valid UTF-8 is accepted), or a `VALIDATION` other than `none` or `file`; a NUL byte (`\x00`) is rejected too, as in the shell.
+- Adapted from the official docs: the REST example is the source's "Example curl command" with the token, host and `curl` option changes above; its body is the source's ANSI-C quoted `$'...'` string, so a `\` or `'` in a URI must be written `\\` or `\'`. The source marks `VALIDATION_DATASET_URI` Optional, but its examples send a validation dataset, and [prepare-data.md](./prepare-data.md)'s source says "We strongly recommend that you provide a validation dataset."
+- Adapted from the official docs: the Python sample sets `gcs_uri` to `gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl` and `sft_validation_data.jsonl`, the source's sample data; the example writes the placeholders `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` instead. Not in the official docs: left unreplaced, the placeholders name no Cloud Storage object, so the request is expected to fail instead of starting a job on the source's sample data (that API error was not checked).
 - Adapted from the official docs: while waiting, the Python sample prints only `tuning_job.state`; here `print(tuning_job.name, flush=True)` follows `client.tunings.tune`, so the job's resource name (`projects/.../locations/.../tuningJobs/...`) is shown, and written out even when standard output is a pipe or file, before the first `get`. If a `get` raises (for example a network error or its HTTP timeout), the job may keep running: get or cancel it with that name ([manage-tuning-jobs.md](./manage-tuning-jobs.md): `cancel_tuning_job(tuning_job_name)` takes the full name, the REST examples its last segment as `TUNING_JOB_ID`) instead of running the sample again, which creates another job. With `none`, `validation_dataset` is `None` (`CreateTuningJobConfig.validation_dataset` is `Optional[TuningValidationDataset]`, default `None`, google-genai 3.6.1).
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.
 
