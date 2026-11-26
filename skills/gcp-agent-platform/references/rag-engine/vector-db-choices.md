@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag
 
 # Vector database choices
 
-The vector databases supported by RAG Engine and how to connect one to a RAG corpus. `RagManagedDb` is the default in Spanner mode (Serverless mode defaults to Managed Vector Search 2.0; [deployment-modes.md](./deployment-modes.md)) and needs no provisioning; with any other database you are responsible for its lifecycle and scalability. VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
+The vector databases supported by RAG Engine and how to connect one to a RAG corpus. `RagManagedDb` is the default in Spanner mode (Serverless mode defaults to Managed Vector Search 2.0; [deployment-modes.md](./deployment-modes.md)) and needs no provisioning; with any other database you are responsible for its lifecycle and scalability. Not in the official docs: that does not cover the Serverless mode default, the Vector Search 2.0 collection that RAG Engine provisions in your project ([deployment-modes.md](./deployment-modes.md)); what you manage yourself is a vector database you provision and specify for the corpus (the source: "RAG Engine lets you provision and use your vector database within your RAG corpus. In this case, you are responsible for the lifecycle and scalability of your vector database."). VPC Service Controls and CMEK (Spanner mode only) are supported; data residency and AXT security controls aren't.
 
 ## Signature / Usage
 
