@@ -24,7 +24,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Create a tuning job: Python
 
-Requires ADC (gcp-auth.md in overview-setup-sdk). If `GOOGLE_API_KEY` or `GEMINI_API_KEY` is set, unset both and check that an ADC call to your project and location succeeds first, as in migrate-google-ai.md in overview-setup-sdk.
+Requires ADC ([gcp-auth.md](../overview-setup-sdk/gcp-auth.md)). If `GOOGLE_API_KEY` or `GEMINI_API_KEY` is set, unset both and check that an ADC call to your project and location succeeds first, as in [migrate-google-ai.md](../overview-setup-sdk/migrate-google-ai.md).
 
 Adapted (not in the official docs): the version is pinned (Notes).
 
@@ -146,24 +146,28 @@ Not in the official docs: the REST example sends the token of whatever credentia
 }
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's `PROJECT_ID=PROJECT_ID` and `LOCATION=us` lines are dropped and the URL is written with `PROJECT_ID` and `us` in place of `${PROJECT_ID}` and `${LOCATION}` (Notes). Otherwise this is the source's example curl command: replace `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` with your `gs://` URIs (with no `\`, `"` or `'`, Notes), and without a validation dataset delete the `"validationDatasetUri"` line and the comma at the end of the line before it.
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's `PROJECT_ID=PROJECT_ID` and `LOCATION=us` lines are dropped and the URL is written with `PROJECT_ID` and `us` in place of `${PROJECT_ID}` and `${LOCATION}` (Notes). Otherwise the body is the source's example body: `jq` (needed for this example) builds it from a quoted here-document whose line 1 is the training dataset URI (`TRAINING_DATASET_URI`) and optional line 2 the validation dataset URI (`VALIDATION_DATASET_URI`); without a validation dataset delete line 2, and `validationDatasetUri` is left out. An empty line, an empty line 1 or more than two lines makes `jq` fail, and then neither the token is read nor anything sent (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-curl -q --globoff --fail-with-body \
+( set +x; set +a; unset TOKEN BODY
+{ BODY=$(jq -n --rawfile v /dev/stdin '($v | rtrimstr("\n") | split("\n")) as $u | if ($u | length) < 1 or ($u | length) > 2 or any($u[]; . == "") then error("line 1: the training dataset URI; line 2 (optional): the validation dataset URI") else . end |
+{
+   "baseModel": "gemini-3.5-flash",
+   "supervisedTuningSpec" : ({
+      "trainingDatasetUri": $u[0]
+   } + (if ($u | length) == 2 then {"validationDatasetUri": $u[1]} else {} end)),
+   "tunedModelDisplayName": "tuned_gemini"
+}') && [ -n "$BODY" ]; } <<'EOF' &&
+TRAINING_DATASET_URI
+VALIDATION_DATASET_URI
+EOF
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body \
 -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json; charset=utf-8" \
-"https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs" \
--d \
-$'{
-   "baseModel": "gemini-3.5-flash",
-   "supervisedTuningSpec" : {
-      "trainingDatasetUri": "TRAINING_DATASET_URI",
-      "validationDatasetUri": "VALIDATION_DATASET_URI"
-   },
-   "tunedModelDisplayName": "tuned_gemini"
-}' )
+--data-binary @- \
+"https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs" )
 ```
 
 The source also has a Gemini 2.5 and earlier variant of this request (regional host `https://TUNING_JOB_REGION-aiplatform.googleapis.com`). It is not shown: the model versions page lists October 20, 2026 as the retirement date of `gemini-2.5-pro`, `gemini-2.5-flash` and `gemini-2.5-flash-lite` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
@@ -208,7 +212,7 @@ The source also has a Gemini 2.5 and earlier variant of this request (regional h
 - Corrected from the official docs: the `SERVICE_ACCOUNT` row leaves out the source's sentence "If you plan to use a customer-managed Service Account, you must grant the `roles/aiplatform.tuningServiceAgent` role to the service account.", and its next sentence, "Also grant the ...", is written as "If you plan to use a customer-managed Service Account, grant the ...".
 - Source inconsistency: the access control page says of this role "Do not grant service agent roles to any principals except service agents." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/access-control, retrieved 2026-11-21). Neither page states which permissions a customer-managed service account needs instead; confirm that with the official pages before using one.
 - Adapted from the official docs: the REST example writes the source's `TUNING_JOB_REGION` as `us`, the Python example's `GOOGLE_CLOUD_LOCATION`, in the host and the path; for an `eu` job, replace `us` with `eu` in both (`aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24). The source uses `us` or `eu` for Gemini 3 and later and a region for Gemini 2.5 and earlier.
-- Adapted from the official docs: the REST example is the source's "Example curl command" with the token, host and `curl` option changes above. Not in the official docs: the example writes the URIs into the JSON body as they are, so use it for `gs://` URIs with no `\`, `"` or `'`. The source marks `VALIDATION_DATASET_URI` Optional, but its examples send a validation dataset, and [prepare-data.md](./prepare-data.md)'s source says "We strongly recommend that you provide a validation dataset."
+- Adapted from the official docs: the REST example is the source's "Example curl command" with the token, host and `curl` option changes above. Not in the official docs: the URIs are read by `jq` as data, one per line, so tabs, quotes and `\` in them stay data and the body stays valid JSON; one URI per line is safe because "Object names cannot contain Carriage Return or Line Feed characters." (Cloud Storage objects, "Naming considerations", https://docs.cloud.google.com/storage/docs/objects, retrieved 2026-11-26). The source marks `VALIDATION_DATASET_URI` Optional, but its examples send a validation dataset, and [prepare-data.md](./prepare-data.md)'s source says "We strongly recommend that you provide a validation dataset."
 - Adapted from the official docs: the Python sample sets `gcs_uri` to `gs://cloud-samples-data/ai-platform/generative_ai/gemini/text/sft_train_data.jsonl` and `sft_validation_data.jsonl`, the source's sample data; the example writes the placeholders `TRAINING_DATASET_URI` and `VALIDATION_DATASET_URI` instead. Not in the official docs: left unreplaced, the placeholders name no Cloud Storage object, so the request is expected to fail instead of starting a job on the source's sample data (that API error was not checked).
 - Adapted from the official docs: while waiting, the Python sample prints only `tuning_job.state`; here `print(tuning_job.name, flush=True)` follows `client.tunings.tune`, so the job's resource name (`projects/.../locations/.../tuningJobs/...`) is shown, and written out even when standard output is a pipe or file, before the first `get`. If a `get` raises (for example a network error or its HTTP timeout), the job may keep running: get or cancel it with that name ([manage-tuning-jobs.md](./manage-tuning-jobs.md): `cancel_tuning_job(tuning_job_name)` takes the full name, the REST examples its last segment as `TUNING_JOB_ID`) instead of running the sample again, which creates another job. Without those two parts, `CreateTuningJobConfig` gets no `validation_dataset`, which is then `None`: `validation_dataset: Optional[TuningValidationDataset] = Field(default=None, ...)` in `class CreateTuningJobConfig` (google-genai 3.6.1 `google/genai/types.py`).
 - Adapted from the official docs: the source runs `pip install --upgrade google-genai`; the example pins 3.6.1, the version checked for this page.

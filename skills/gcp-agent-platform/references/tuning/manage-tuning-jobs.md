@@ -10,7 +10,7 @@ List, get and cancel a supervised fine-tuning job, send a test prompt to the tun
 
 ### List, get and cancel a tuning job
 
-Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk) after `GOOGLE_API_KEY` and `GEMINI_API_KEY` are unset, as in use.md. For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
+Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials ([gcp-auth.md](../overview-setup-sdk/gcp-auth.md)) after `GOOGLE_API_KEY` and `GEMINI_API_KEY` are unset, as in use.md. For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
 
 ```python
 from google import genai
@@ -64,9 +64,9 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Send a test prompt to the tuned model
 
-This sends one prompt and checks that a complete answer comes back; to evaluate quality, see the evaluation category (evaluation-overview.md). The official sample does not assign `tuning_job_name`; set it before running. The source recommends "the thinking level to `MINIMAL` (for Gemini 3 and later models) on tuned tasks" (thinking budget `0` for Gemini 2.5 and earlier; supervised-tuning.md); this sample, like the source's, sets no `thinking_config`, so it does not test the tuned model with that setting.
+This sends one prompt and checks that a complete answer comes back; to evaluate quality, see the evaluation category ([evaluation-overview.md](../evaluation/evaluation-overview.md)). The official sample does not assign `tuning_job_name`; the example assigns a placeholder to replace. The source recommends "the thinking level to `MINIMAL` (for Gemini 3 and later models) on tuned tasks" (thinking budget `0` for Gemini 2.5 and earlier; supervised-tuning.md); this sample, like the source's, sets no `thinking_config`, so it does not test the tuned model with that setting.
 
-Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set, and before `print(response.text)` it stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty (Notes).
+Adapted (not in the official docs): `tuning_job_name`, which the source shows only in a comment, is assigned the placeholder `projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID` (replace `PROJECT_ID` and `TUNING_JOB_ID`; `eu` for an `eu` job). After `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set, and before `print(response.text)` it stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty (Notes).
 
 ```python
 from google import genai
@@ -76,6 +76,7 @@ client = genai.Client(http_options=HttpOptions(api_version="v1"))
 
 # Get the tuning job and the tuned model.
 # Eg. tuning_job_name = "projects/123456789012/locations/us-central1/tuningJobs/123456789012345"
+tuning_job_name = "projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID"
 tuning_job = client.tunings.get(name=tuning_job_name)
 if (
     tuning_job.state != "JOB_STATE_SUCCEEDED"
@@ -164,8 +165,8 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 | `GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT` | Yes | Environment variables, as in [use.md](./use.md) | SDK examples |
 | `GOOGLE_CLOUD_LOCATION` | Yes | Environment variable: the job's location (`us` or `eu`) | SDK examples |
 | `tuning_job_name` | Yes | `projects/.../locations/.../tuningJobs/...` | SDK cancel and test prompt |
-| `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples |
-| `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel |
+| `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples and SDK test prompt |
+| `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel, SDK test prompt |
 | `SRC_LOCATION` | Yes | Region of the tuned model (for example `us` or `eu`) | REST copy |
 | `MODEL_ID@VERSION_ID` | Yes | Last segment of `tunedModel.model` (for example `1234567890@1`) | REST copy |
 | `COPIED_MODEL_ID@COPIED_VERSION_ID` | Yes | Last segment of the copy operation's `response.model`, `@`, and its `response.modelVersionId` (not the source `MODEL_ID`) | REST deploy |
