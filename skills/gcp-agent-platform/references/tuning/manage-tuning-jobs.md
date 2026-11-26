@@ -84,7 +84,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 ### Send a test prompt to the tuned model
 
-This sends one prompt and checks that a complete answer comes back; to evaluate quality, see the evaluation category (evaluation-overview.md). The official sample does not assign `tuning_job_name`; set it before running.
+This sends one prompt and checks that a complete answer comes back; to evaluate quality, see the evaluation category (evaluation-overview.md). The official sample does not assign `tuning_job_name`; set it before running. The source recommends "the thinking level to `MINIMAL` (for Gemini 3 and later models) on tuned tasks" (thinking budget `0` for Gemini 2.5 and earlier; supervised-tuning.md); this sample, like the source's, sets no `thinking_config`, so it does not test the tuned model with that setting.
 
 Adapted (not in the official docs): after `client.tunings.get`, the example stops unless the job state is `JOB_STATE_SUCCEEDED` and `tuned_model.endpoint` is set, and before `print(response.text)` it stops if the prompt was blocked, the first candidate has no `content` or a `finish_reason` other than `STOP`, or `response.text` is empty (Notes).
 
