@@ -114,7 +114,7 @@ NOTES
 
 ### gcloud ai endpoints delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -125,9 +125,9 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To delete an endpoint 123 under project example in region us-central1, run:
+    To delete an endpoint ENDPOINT_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai endpoints delete 123 --project=PROJECT_ID \
+        $ gcloud ai endpoints delete ENDPOINT_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -181,7 +181,7 @@ NOTES
 
 ### gcloud ai endpoints deploy-model
 
-Adapted (not in the official docs): in this help text, the `deploy-model` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy-model` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`, `MODEL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -204,11 +204,11 @@ SYNOPSIS
         [--traffic-split=[DEPLOYED_MODEL_ID=VALUE,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To deploy a model 456 to an endpoint 123 under project example in region
+    To deploy a model MODEL_ID to an endpoint ENDPOINT_ID under project PROJECT_ID in region
     us-central1, run:
 
-        $ gcloud ai endpoints deploy-model 123 --project=PROJECT_ID \
-            --region=us-central1 --model=456 \
+        $ gcloud ai endpoints deploy-model ENDPOINT_ID --project=PROJECT_ID \
+            --region=us-central1 --model=MODEL_ID \
             --display-name=my_deployed_model
 
 POSITIONAL ARGUMENTS
@@ -442,7 +442,7 @@ NOTES
 
 ### gcloud ai endpoints direct-predict
 
-Adapted (not in the official docs): in this help text, the `direct-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `direct-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -529,7 +529,7 @@ NOTES
 
 ### gcloud ai endpoints direct-raw-predict
 
-Adapted (not in the official docs): in this help text, the `direct-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `direct-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -808,7 +808,7 @@ NOTES
 
 ### gcloud ai endpoints predict
 
-Adapted (not in the official docs): in this help text, the `predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -897,7 +897,7 @@ NOTES
 
 ### gcloud ai endpoints raw-predict
 
-Adapted (not in the official docs): in this help text, the `raw-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `raw-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1014,7 +1014,7 @@ gcloud ai endpoints raw-predict ENDPOINT_ID \
 
 ### gcloud ai endpoints stream-direct-predict
 
-Adapted (not in the official docs): in this help text, the `stream-direct-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `stream-direct-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1103,7 +1103,7 @@ NOTES
 
 ### gcloud ai endpoints stream-direct-raw-predict
 
-Adapted (not in the official docs): in this help text, the `stream-direct-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `stream-direct-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1190,7 +1190,7 @@ NOTES
 
 ### gcloud ai endpoints stream-raw-predict
 
-Adapted (not in the official docs): in this help text, the `stream-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the endpoint with the `ENDPOINT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `stream-raw-predict` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1308,7 +1308,7 @@ gcloud ai endpoints stream-raw-predict ENDPOINT_ID \
 
 ### gcloud ai endpoints undeploy-model
 
-Adapted (not in the official docs): in this help text, the `undeploy-model` example names the target project with the `PROJECT_ID` placeholder; the `undeploy-model` example names the deployed model with the `DEPLOYED_MODEL_ID` placeholder, also in its description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `undeploy-model` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOYED_MODEL_ID`, `ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1321,10 +1321,10 @@ SYNOPSIS
         [--traffic-split=[DEPLOYED_MODEL_ID=VALUE,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To undeploy a deployed model DEPLOYED_MODEL_ID from an endpoint 123 under project example in
+    To undeploy a model DEPLOYED_MODEL_ID from an endpoint ENDPOINT_ID under project PROJECT_ID in
     region us-central1, run:
 
-        $ gcloud ai endpoints undeploy-model 123 --project=PROJECT_ID \
+        $ gcloud ai endpoints undeploy-model ENDPOINT_ID --project=PROJECT_ID \
             --region=us-central1 --deployed-model-id=DEPLOYED_MODEL_ID
 
 POSITIONAL ARGUMENTS
@@ -1386,7 +1386,7 @@ NOTES
 
 ### gcloud ai endpoints update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`ENDPOINT --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`ENDPOINT_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ENDPOINT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1404,9 +1404,9 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To update an endpoint 123 under project example in region us-central1, run:
+    To update an endpoint ENDPOINT_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai endpoints update 123 --project=PROJECT_ID \
+        $ gcloud ai endpoints update ENDPOINT_ID --project=PROJECT_ID \
             --region=us-central1 --display-name=new_name
 
 POSITIONAL ARGUMENTS
@@ -1466,11 +1466,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud ai endpoints update ENDPOINT --region=REGION --project=PROJECT_ID --clear-labels
+              $ gcloud ai endpoints update ENDPOINT_ID --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud ai endpoints update ENDPOINT --region=REGION --project=PROJECT_ID --clear-labels \
+              $ gcloud ai endpoints update ENDPOINT_ID --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1639,8 +1639,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-model` / `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` / `undeploy-model` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. The `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` examples are included because they send a request (from a local file or the command line) to the endpoint they name; where one of them names the endpoint with the fixed ID `123`, it is written as `ENDPOINT_ID`.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai endpoints update` (added: `ENDPOINT --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-model` / `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` / `undeploy-model` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. The `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` examples are included because they send a request (from a local file or the command line) to the endpoint they name. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`DEPLOYED_MODEL_ID`, `ENDPOINT_ID`, `MODEL_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai endpoints update` (added: `ENDPOINT_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `undeploy-model` example passes `--deployed-model-id=456`, the value that the `deploy-model` example uses as the Model Registry model ID (`--model=456`), while the flag takes the ID of the deployed model on the endpoint; this page writes the placeholder `DEPLOYED_MODEL_ID` in the example and its description (Adapted). The value is the `deployedModels[].id` in the output of `gcloud ai endpoints describe` (`GoogleCloudAiplatformV1Endpoint.deployedModels` and `GoogleCloudAiplatformV1DeployedModel.id` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.

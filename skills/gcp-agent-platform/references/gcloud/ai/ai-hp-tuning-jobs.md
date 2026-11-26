@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai hp-tuning-jobs cancel
 
-Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`HP_TUNING_JOB_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,9 +25,9 @@ DESCRIPTION
     If the job is already finished, the command will not perform any operation.
 
 EXAMPLES
-    To cancel a job 123 under project example in region us-central1, run:
+    To cancel a job HP_TUNING_JOB_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai hp-tuning-jobs cancel 123 --project=PROJECT_ID \
+        $ gcloud ai hp-tuning-jobs cancel HP_TUNING_JOB_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -675,7 +675,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`HP_TUNING_JOB_ID`), also in their descriptions.
 - Corrected from the official docs: the YAML example in the `--config` description of `gcloud ai hp-tuning-jobs create` uses the container image `gcr.io/ucaip-test/ucaip-training-test` in `trialJobSpec.workerPoolSpecs[].containerSpec.imageUri`, a fixed test image named in the help text, not an image you have checked; this page writes the placeholder `IMAGE_URI` there (Adapted). Specify an image that you have checked and that runs the training code to tune: code that takes the hyperparameters of each trial and reports the metric to optimize. A pre-built training container from https://cloud.google.com/vertex-ai/docs/training/pre-built-containers provides only the framework and does not include such code.
 - Corrected from the official docs: the `stream-logs` example repeats the command name (`stream-logs stream-logs HP_TUNING_JOB`), so `stream-logs` is taken as the job and `HP_TUNING_JOB` as an extra argument (gcloud 593.0.0: "unrecognized arguments: HP_TUNING_JOB"), and it gives no `--region`, which the SYNOPSIS requires (`gcloud ai hp-tuning-jobs stream-logs (HPTUNING_JOB : --region=REGION)`; without it or the `ai/region` property, gcloud 593.0.0 fails with "Error parsing [hptuning_job]"). This page writes `gcloud ai hp-tuning-jobs stream-logs HP_TUNING_JOB --region=REGION --project=PROJECT_ID` (Adapted; the project is also required: without `--project` or the `core/project` property, gcloud 593.0.0 fails with "Failed to find attribute [project]"); replace `HP_TUNING_JOB` with the job ID, `REGION` with its region and `PROJECT_ID` with its project.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
