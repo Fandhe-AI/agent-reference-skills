@@ -27,25 +27,15 @@ for response in responses:
 
 Not in the official docs: the REST examples on this page send the token of whatever credential gcloud resolves, not Application Default Credentials: the active account (`core/account`) unless `CLOUDSDK_AUTH_ACCESS_TOKEN`, `auth/access_token_file`, `auth/credential_file_override` (a hidden property, not in the help) or `auth/impersonate_service_account` overrides it (gcloud 593.0.0 `core/credentials/store.py`), and the token subshell unsets none of these. Before running, check without printing a token: `gcloud config get` for `core/account` and those three `auth/` properties, and whether `CLOUDSDK_AUTH_ACCESS_TOKEN`, `CLOUDSDK_AUTH_ACCESS_TOKEN_FILE`, `CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE` and `CLOUDSDK_AUTH_IMPERSONATE_SERVICE_ACCOUNT` are set (for example `[ -n "${CLOUDSDK_AUTH_ACCESS_TOKEN+x}" ]`). That principal needs the required permissions on the project; the gcloud authorization pages (config-auth) of the gcp-cli skill cover these settings.
 
-The get and cancel REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `LOCATION` to `us` (the source's `TUNING_JOB_REGION`). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` with the same path; it is not shown here.
+The get and cancel REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`, which the examples use (the source's `TUNING_JOB_REGION`). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` with the same path; it is not shown here.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `TUNING_JOB_REGION` is written as `us` in the host and the path (Notes).
 
 ```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=us
-( set +x; set +a; unset TOKEN API_HOST
-case "${LOCATION}" in
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X GET \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
-     "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID" )
+     "https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID" )
 ```
 
 ```python
@@ -61,25 +51,15 @@ def cancel_tuning_job(tuning_job_name: str) -> None:
     client.tunings.cancel(name=tuning_job_name)
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `TUNING_JOB_REGION` is written as `us` in the host and the path (Notes).
 
 ```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=us
-( set +x; set +a; unset TOKEN API_HOST
-case "${LOCATION}" in
-  us) API_HOST="aiplatform.us.rep.googleapis.com" ;;
-  eu) API_HOST="aiplatform.eu.rep.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
 curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
      -d "" \
-     "https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/tuningJobs/TUNING_JOB_ID:cancel" )
+     "https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID:cancel" )
 ```
 
 ### Send a test prompt to the tuned model
@@ -185,7 +165,6 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 | `GOOGLE_CLOUD_LOCATION` | Yes | Environment variable: the job's location (`us` or `eu`) | SDK examples |
 | `tuning_job_name` | Yes | `projects/.../locations/.../tuningJobs/...` | SDK cancel and test prompt |
 | `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples |
-| `LOCATION` | Yes | `us` or `eu` (the source's `TUNING_JOB_REGION`) | REST get and cancel |
 | `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel |
 | `SRC_LOCATION` | Yes | Region of the tuned model (for example `us` or `eu`) | REST copy |
 | `MODEL_ID@VERSION_ID` | Yes | Last segment of `tunedModel.model` (for example `1234567890@1`) | REST copy |
@@ -206,11 +185,11 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 - Model validation metrics (when a validation dataset is configured): `/eval_total_loss` (loss for the validation dataset at a validation step), `/eval_fraction_of_correct_next_step_preds` (the token accuracy at a validation step), `/eval_num_predictions` (number of predicted tokens at a validation step). "If you don't specify a validation dataset when you create the tuning job, only the visualizations for the tuning metrics are available." Viewing tuning metrics in the console is only available for Gemini 2.5 and earlier models (listed as retired, [supervised-tuning.md](./supervised-tuning.md)).
 - The source also shows Console steps, PowerShell, and the Gemini 2.5-and-earlier REST list / get / cancel / generateContent / delete variants (regional host `https://REGION-aiplatform.googleapis.com`); they are not repeated as examples here, and the host switch is described before the first REST example.
 - Agent Platform was formerly Vertex AI.
-- Adapted from the official docs: the get and cancel examples build the host from `LOCATION` and send the token only to `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` (exactly `us` or `eu`; https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24); any other value stops them before the token is read, as in [use.md](./use.md).
+- Adapted from the official docs: the get and cancel examples write the source's `TUNING_JOB_REGION` as `us` in the host and the path; for an `eu` job, replace `us` with `eu` in both (`aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: the get and cancel REST examples stop before the token unless `PROJECT_ID` is lowercase letters, digits and `-`, so a `/`, `?` or `#` in it cannot change the request path. The copy, endpoint creation and deploy examples have literal placeholders in the URL.
+- The REST examples have literal placeholders (`PROJECT_ID`, `TUNING_JOB_ID` and the IDs in copy, endpoint creation and deploy) in the URL.
 
 ## Related
 
