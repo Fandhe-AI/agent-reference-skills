@@ -97,7 +97,7 @@ EXAMPLES
 
 ### gcloud alpha agent-identity connectors create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors create` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION --flags-file=api-key-flags.yaml`), using the first alternative of each required choice (`--api-key=API_KEY`) with the API key read from a flags file and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -116,8 +116,7 @@ SYNOPSIS
 EXAMPLES
     To create the connector, run:
 
-        $ gcloud alpha agent-identity connectors create \
-            --project=PROJECT_ID
+        $ gcloud alpha agent-identity connectors create CONNECTOR --location=LOCATION --flags-file=api-key-flags.yaml --project=PROJECT_ID
 ```
 
 ### gcloud alpha agent-identity connectors delete
@@ -201,7 +200,7 @@ EXAMPLES
 
 ### gcloud alpha agent-identity connectors query
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors query` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION --workload-id=WORKLOAD_ID`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors query` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION --workload-id=WORKLOAD_ID`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -212,14 +211,14 @@ SYNOPSIS
         --workload-id=WORKLOAD_ID [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To query all connectors, run:
+    To query connectors filtered by workload WORKLOAD_ID in location LOCATION, run:
 
         $ gcloud alpha agent-identity connectors query --location=LOCATION --workload-id=WORKLOAD_ID --project=PROJECT_ID
 ```
 
 ### gcloud alpha agent-identity connectors query-workloads
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors query-workloads` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors query-workloads` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -230,7 +229,7 @@ SYNOPSIS
         (CONNECTOR : --location=LOCATION) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To query all connectors, run:
+    To query connector CONNECTOR in location LOCATION, run:
 
         $ gcloud alpha agent-identity connectors query-workloads CONNECTOR --location=LOCATION --project=PROJECT_ID
 ```
@@ -263,7 +262,7 @@ EXAMPLES
 
 ### gcloud alpha agent-identity connectors revoke-authorization
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors revoke-authorization` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION --user-id=USER_ID`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors revoke-authorization` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION --user-id=USER_ID`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -276,7 +275,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To revoke all connectors, run:
+    To revoke the authorization of user USER_ID for connector CONNECTOR in location LOCATION, run:
 
         $ gcloud alpha agent-identity connectors revoke-authorization CONNECTOR --location=LOCATION --user-id=USER_ID --project=PROJECT_ID
 ```
@@ -329,7 +328,7 @@ EXAMPLES
 
 ### gcloud alpha agent-identity connectors undelete
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors undelete` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors undelete` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -341,14 +340,14 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To undelete all connectors, run:
+    To undelete connector CONNECTOR in location LOCATION, run:
 
         $ gcloud alpha agent-identity connectors undelete CONNECTOR --location=LOCATION --project=PROJECT_ID
 ```
 
 ### gcloud alpha agent-identity connectors update
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors update` example adds the arguments that the SYNOPSIS requires (`CONNECTOR --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `gcloud alpha agent-identity connectors update` example adds the arguments that the SYNOPSIS requires and a field to change (`CONNECTOR --location=LOCATION --description=DESCRIPTION`) and the target project (`--project=PROJECT_ID`), and its description is changed to match those arguments; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -377,9 +376,9 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To update the connector, run:
+    To update the description of the connector, run:
 
-        $ gcloud alpha agent-identity connectors update CONNECTOR --location=LOCATION --project=PROJECT_ID
+        $ gcloud alpha agent-identity connectors update CONNECTOR --location=LOCATION --description=DESCRIPTION --project=PROJECT_ID
 ```
 
 ## Options / Props
@@ -496,21 +495,28 @@ EXAMPLES
 - Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
 - Role ID: `gcloud help` writes `roles/iamconnectors.user` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors authorizations delete` example in `gcloud alpha agent-identity connectors authorizations delete --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`AUTHORIZATION --connector=CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors authorizations describe` example in `gcloud alpha agent-identity connectors authorizations describe --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`AUTHORIZATION --connector=CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs: the `gcloud alpha agent-identity connectors create` example in `gcloud alpha agent-identity connectors create --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION --flags-file=api-key-flags.yaml`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Adapted from the official docs (required choice): the SYNOPSIS of `gcloud alpha agent-identity connectors create` requires one of 3 alternatives; the example uses the first one listed (`--api-key=API_KEY`). The other alternatives and their flags are in the SYNOPSIS and the flags on this page.
+- Adapted from the official docs: the `gcloud alpha agent-identity connectors create` example passes the API key with `--flags-file=api-key-flags.yaml` (see `gcloud topic flags-file`), a YAML file that contains the line `--api-key: API_KEY`, instead of `--api-key=API_KEY` on the command line, where a real key stays in the shell history and is visible in the process list. The file holds the key in plain text: keep it where only you can read it, do not commit it to a repository, and delete it after use.
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors delete` example in `gcloud alpha agent-identity connectors delete --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors describe` example in `gcloud alpha agent-identity connectors describe --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors list` example in `gcloud alpha agent-identity connectors list --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`--location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors query` example in `gcloud alpha agent-identity connectors query --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`--location=LOCATION --workload-id=WORKLOAD_ID`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs (example description): the description of the `gcloud alpha agent-identity connectors query` example in `gcloud help` ("To query all connectors, run:") does not match the arguments that the example now passes; this page writes "To query connectors filtered by workload WORKLOAD_ID in location LOCATION, run:" (Adapted).
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors query-workloads` example in `gcloud alpha agent-identity connectors query-workloads --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs (example description): the description of the `gcloud alpha agent-identity connectors query-workloads` example in `gcloud help` ("To query all connectors, run:") does not match the arguments that the example now passes; this page writes "To query connector CONNECTOR in location LOCATION, run:" (Adapted).
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors revoke-authorization` example in `gcloud alpha agent-identity connectors revoke-authorization --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION --user-id=USER_ID`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs (example description): the description of the `gcloud alpha agent-identity connectors revoke-authorization` example in `gcloud help` ("To revoke all connectors, run:") does not match the arguments that the example now passes; this page writes "To revoke the authorization of user USER_ID for connector CONNECTOR in location LOCATION, run:" (Adapted).
 - Corrected from the official docs: the `gcloud alpha agent-identity connectors undelete` example in `gcloud alpha agent-identity connectors undelete --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
-- Corrected from the official docs: the `gcloud alpha agent-identity connectors update` example in `gcloud alpha agent-identity connectors update --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs (example description): the description of the `gcloud alpha agent-identity connectors undelete` example in `gcloud help` ("To undelete all connectors, run:") does not match the arguments that the example now passes; this page writes "To undelete connector CONNECTOR in location LOCATION, run:" (Adapted).
+- Corrected from the official docs: the `gcloud alpha agent-identity connectors update` example in `gcloud alpha agent-identity connectors update --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`CONNECTOR --location=LOCATION --description=DESCRIPTION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
+- Corrected from the official docs (update example): the `gcloud alpha agent-identity connectors update` example names no field to change; the example here adds `--description=DESCRIPTION`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
+- Corrected from the official docs (example description): the description of the `gcloud alpha agent-identity connectors update` example in `gcloud help` ("To update the connector, run:") does not match the arguments that the example now passes; this page writes "To update the description of the connector, run:" (Adapted).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26), except the examples marked Adapted (see the Corrected lines above).
-- Incomplete example: the `gcloud alpha agent-identity connectors create` example gives only the command, without the arguments that the SYNOPSIS requires (`(CONNECTOR : --location=LOCATION) (--api-key=API_KEY | --three-legged-oauth-authorization-url=THREE_LEGGED_OAUTH_AUTHORIZATION_URL --three-legged-oauth-client-id=THREE_LEGGED_OAUTH_CLIENT_ID --three-legged-oauth-client-secret=THREE_LEGGED_OAUTH_CLIENT_SECRET --three-legged-oauth-token-url=THREE_LEGGED_OAUTH_TOKEN_URL | --two-legged-oauth-client-id=TWO_LEGGED_OAUTH_CLIENT_ID --two-legged-oauth-client-secret=TWO_LEGGED_OAUTH_CLIENT_SECRET --two-legged-oauth-token-endpoint=TWO_LEGGED_OAUTH_TOKEN_ENDPOINT)`); complete it from the SYNOPSIS and flags on this page.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
