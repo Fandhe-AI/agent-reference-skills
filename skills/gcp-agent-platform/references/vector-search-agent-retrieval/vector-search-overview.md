@@ -10,10 +10,12 @@ Vector Search is a vector search engine built on Google Research technology and 
 
 The overview page itself has no code. The following example from the gcloud help shows how an index of this product is created (the metadata file describes the index configuration):
 
+Adapted (not in the official docs): `kms-key-name` is written as the full CryptoKey resource name that the flag takes, `projects/KEY_PROJECT_ID/locations/KEY_LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME`, with the key in the index's region (Notes).
+
 ```bash
 gcloud ai indexes create --display-name=index --description=test \
     --metadata-file=path/to/your/metadata.json --project=example \
-    --region=us-central1 --encryption-kms-key-name=kms-key-name
+    --region=us-central1 --encryption-kms-key-name=projects/KEY_PROJECT_ID/locations/KEY_LOCATION/keyRings/KEY_RING/cryptoKeys/KEY_NAME
 ```
 
 ## Options / Props
@@ -36,6 +38,7 @@ gcloud ai indexes create --display-name=index --description=test \
 
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/ai/indexes/create (gcloud 593.0.0 help)
+- Adapted from the official docs: the help example passes `--encryption-kms-key-name=kms-key-name`; the same help describes the flag as "The Cloud KMS resource identifier of the customer managed encryption key used to protect a resource. Has the form: projects/my-project/locations/my-region/keyRings/my-kr/cryptoKeys/my-key." and "The key needs to be in the same region as where the compute resource is created.", and Discovery `aiplatform.v1` `EncryptionSpec.kmsKeyName` says "It must have the format `projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{crypto_key}`."
 - Pricing includes the cost of virtual machines used to host deployed indexes and the cost of building and updating indexes; see the pricing page (https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing#vector-search). Dataset size and restricts (filtering) affect shard count: a high number of restricts increases memory usage and causes more shards to be created in order to distribute memory load.
 - The Python SDK classes listed by the source are `MatchingEngineIndex` and `MatchingEngineIndexEndpoint`; the Python client packages are `index_endpoint_service`, `index_service` and `match_service`; the Java clients are `IndexServiceClient`, `IndexEndpointServiceClient` and `MatchServiceClient`.
 - Related products named by the source: the Agent Search ranking API (reranks documents against a query, useful for results from sources including Vector Search), Feature Store (retrieves feature values for items returned by queries), and Agent Platform Pipelines (automates embedding generation and index create/update).
