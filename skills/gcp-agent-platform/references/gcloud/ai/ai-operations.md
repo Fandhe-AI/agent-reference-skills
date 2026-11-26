@@ -10,9 +10,11 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai operations describe
 
+Adapted (not in the official docs): in this help text, the NAME line drops "index" ("gets detailed information about the given operation id") (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
-    gcloud ai operations describe - gets detailed index information about the
+    gcloud ai operations describe - gets detailed information about the
         given operation id
 
 SYNOPSIS
@@ -97,9 +99,11 @@ NOTES
 
 ### gcloud beta ai operations describe
 
+Adapted (not in the official docs): in this help text, the NAME line drops "index" ("gets detailed information about the given operation id") (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
-    gcloud beta ai operations describe - gets detailed index information about
+    gcloud beta ai operations describe - gets detailed information about
         the given operation id
 
 SYNOPSIS
@@ -110,9 +114,11 @@ SYNOPSIS
 
 ### gcloud alpha ai operations describe
 
+Adapted (not in the official docs): in this help text, the NAME line drops "index" ("gets detailed information about the given operation id") (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
-    gcloud alpha ai operations describe - gets detailed index information about
+    gcloud alpha ai operations describe - gets detailed information about
         the given operation id
 
 SYNOPSIS
@@ -133,9 +139,9 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (the text is left verbatim in the help text above): the NAME line of `gcloud ai operations describe` (GA, beta and alpha) says that it "gets detailed index information about the given operation id", the summary of `gcloud ai indexes describe` ("gets detailed index information about the given index id"; `surface/ai/operations/describe.py` of Google Cloud CLI 593.0.0 has the same docstring). The command describes the operation that `OPERATION` names: POSITIONAL ARGUMENTS gives "Operation resource - The ID of the operation." and `OPERATION` is the "ID of the operation or fully qualified identifier for the operation."; `--index` ("ID of the index. Applies to operations belongs to an index resource. Do not set otherwise.") and `--index-endpoint` ("ID of the index endpoint. Applies to operations belongs to an index endpoint resource. Do not set otherwise.") only name the parent resource of that operation.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the NAME line of `gcloud ai operations describe` (GA, beta and alpha) says that it "gets detailed index information about the given operation id", the summary of `gcloud ai indexes describe` ("gets detailed index information about the given index id"; `surface/ai/operations/describe.py` of Google Cloud CLI 593.0.0 has the same docstring). The command describes the operation that `OPERATION` names: POSITIONAL ARGUMENTS gives "Operation resource - The ID of the operation." and `OPERATION` is the "ID of the operation or fully qualified identifier for the operation."; `--index` ("ID of the index. Applies to operations belongs to an index resource. Do not set otherwise.") and `--index-endpoint` ("ID of the index endpoint. Applies to operations belongs to an index endpoint resource. Do not set otherwise.") only name the parent resource of that operation. This page drops "index" from the NAME line: "gets detailed information about the given operation id" (Adapted).
+- Text taken verbatim (except the examples, flag descriptions and NAME lines marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/ai/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
