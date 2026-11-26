@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-identity auth-providers create
 
-Adapted (not in the official docs): in this help text, the example reads the API key from a flags file (`--flags-file=api-key-flags.yaml`) instead of the command line; the example principal in the `--workload-ids` description writes the project number (`{PROJECT_NUMBER}`) instead of `{PROJECT_ID}`, as the Agent identity page does (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the example reads the API key from a flags file (`--flags-file=api-key-flags.yaml`) instead of the command line; the example principal in the `--workload-ids` description writes the project number (`{PROJECT_NUMBER}`) instead of `{PROJECT_ID}`, as the Agent identity page does (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,10 +32,10 @@ DESCRIPTION
 
 EXAMPLES
     To create an API key auth provider 'my-auth-provider' in location
-    'us-central1' and project 'my-project', run:
+    'us-central1' and project 'PROJECT_ID', run:
 
         $ gcloud agent-identity auth-providers create my-auth-provider \
-            --location=us-central1 --project=my-project --flags-file=api-key-flags.yaml
+            --location=us-central1 --project=PROJECT_ID --flags-file=api-key-flags.yaml
 
 POSITIONAL ARGUMENTS
      AuthProvider resource - Identifier. The full resource name of the auth
@@ -386,6 +386,7 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs: the example in `gcloud help` passes the API key on the command line (`--api-key=...`), where a real key stays in the shell history and is visible in the process list; the example here reads it from a YAML flags file (`--flags-file=api-key-flags.yaml`, see `gcloud topic flags-file`) that contains the line `--api-key: API_KEY`. The file holds the key in plain text: keep it where only you can read it, do not commit it to a repository, and delete it after use.
 - Corrected from the official docs: the `--workload-ids` description in `gcloud help` gives the example principal `principal://agents.global.org-${ORG_ID}.system.id.goog/resources/aiplatform/projects/{PROJECT_ID}/locations/{LOCATIONS}/reasoningEngines/{ID}`, while the Agent identity page writes the `projects/` part of the same principal as the project number (`principal://agents.global.org-ORGANIZATION_ID.system.id.goog/resources/aiplatform/projects/PROJECT_NUMBER/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity); this page writes `{PROJECT_NUMBER}` there (Adapted), so do not reuse the project ID that you pass to `--project`. Not in the official docs: take the exact principal of each agent from the agent itself, as `agent-identity-registry/agent-identity.md` in this skill describes, rather than building it by hand.
 - Text taken verbatim (except the examples and lines marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
