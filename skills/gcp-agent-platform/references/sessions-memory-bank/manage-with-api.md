@@ -35,16 +35,18 @@ print(remote_agent.api_resource.name)
 
 ### List sessions
 
-Not in the official docs: without a filter, the list returns and prints every session in the runtime, so that form is for an administrator only. A shared backend lists only the caller's sessions with the filtered form below.
+Not in the official docs: without a filter, the list returns every session in the runtime, so that form is for an administrator only. A shared backend lists only the caller's sessions with the filtered form below.
+
+Adapted (not in the official docs): `print(session)` is written as `print(session.name)`, so no session state is printed (Notes).
 
 ```python
 for session in client.sessions.list(
     name=remote_agent.api_resource.name,  # Required
 ):
-    print(session)
+    print(session.name)
 ```
 
-Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes). `USER_ID` is set from `AUTHENTICATED_USER_ID` (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never request input; store, compare and build `SCOPE` with it), and an empty ID stops the example before the list call.
+Adapted (not in the official docs): the filter `"user_id=USER_ID"` sent `USER_ID` as text; it is built from the `USER_ID` variable in the quoted form of the Discovery example `user_id="123"`, and an ID with `"` or `\` is rejected (Notes). `USER_ID` is set from `AUTHENTICATED_USER_ID` (an internal ID assigned to exactly one authenticated principal and never reused (e.g. a user-table primary key), looked up from the verified token, never request input; store, compare and build `SCOPE` with it), and an empty ID stops the example before the list call. `print(session)` is written as `print(session.name)` (Notes).
 
 ```python
 # To list sessions for a specific user:
@@ -57,7 +59,7 @@ for session in client.sessions.list(
     name=remote_agent.api_resource.name,  # Required
     config={"filter": f'user_id="{USER_ID}"'},
 ):
-    print(session)
+    print(session.name)
 ```
 
 The REST examples on this page keep the source's host `LOCATION-aiplatform.googleapis.com`, which is right only for a region. When `LOCATION` is `global`, `us` or `eu`, replace that host in each URL with `aiplatform.googleapis.com`, `aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com` respectively, and keep the path, `LOCATION` in it included (Notes).
@@ -195,14 +197,14 @@ curl -q --globoff --fail-with-body -X GET \
 
 ### List events in a session
 
-Adapted (not in the official docs): the block calls `owned_session` (Get a session) and uses `session.name` (Notes).
+Adapted (not in the official docs): the block calls `owned_session` (Get a session) and uses `session.name` (Notes); `print(session_event)` is written as `print(session_event.name)`, so no event content is printed.
 
 ```python
 session = owned_session(REQUESTED_SESSION_ID)
 for session_event in client.sessions.events.list(
     name=session.name,
 ):
-    print(session_event)
+    print(session_event.name)
 ```
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
@@ -310,6 +312,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; here the body goes to `curl` on standard input (`--data-binary @-`), so an existing `request.json` is neither sent nor changed. `Session.userId` is a string (Discovery `aiplatform.v1beta1`), so the body is built with `jq -n --rawfile` (jq 1.6 or later), which JSON-escapes any `"` or `\` in `USER_ID`; the ID is read from `user-id.txt` as data and is in no process argument, so spaces, quotes and `$(...)` stay literal, and an empty or missing file stops the command.
 - The REST examples keep the source's region host `LOCATION-aiplatform.googleapis.com`; `global` uses `aiplatform.googleapis.com` and `us` / `eu` use `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
+- Adapted from the official docs: the source prints whole `Session` and `SessionEvent` objects, which hold `session_state` and the event `content` and `raw_event` (google-cloud-agentplatform 2.10.0 `types/common.py`); the examples print only their `name`.
 
 ## Related
 
