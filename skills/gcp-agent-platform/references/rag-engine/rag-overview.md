@@ -77,6 +77,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ## Notes
 
+- In the retrieval example, `RAG_CORPUS_RESOURCE` is the RAG corpus resource name, format `projects/{project}/locations/{location}/ragCorpora/{rag_corpus}` (the retrieval page's source and Discovery `aiplatform.v1` `ragCorpus`), and `MODEL_NAME` is the model used for reranking: "The LLM reranker supports only Gemini models" (supported list: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/supported-rag-models#supported-gemini-models; see [retrieval-and-ranking.md](./retrieval-and-ranking.md)).
 - RAG process stages (in order):
   - Data ingestion: Ingest data from different data sources, for example local files, Cloud Storage and Google Drive.
   - Data transformation: Conversion of the data in preparation for indexing, for example splitting into chunks.
