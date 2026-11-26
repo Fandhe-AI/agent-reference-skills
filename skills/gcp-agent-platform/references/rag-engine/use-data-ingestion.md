@@ -42,7 +42,7 @@ curl -q --globoff --fail-with-body -X POST \
 EOF
 ```
 
-Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and, reading a missing count as 0, stop if `failedRagFilesCount` is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set, or if `importedRagFilesCount` and `skippedRagFilesCount` are both 0 (no file found); only then is the import complete. 0 imported with skipped files is an unchanged re-import (Data deduplication in Notes).
+Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and, reading a missing count as 0, stop if `failedRagFilesCount` is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set, or if `importedRagFilesCount` and `skippedRagFilesCount` are both 0 (no file found); only then is the import complete and the files ready for retrieval. 0 imported with skipped files is an unchanged re-import (Data deduplication in Notes).
 
 ### Import from Jira (curl)
 
@@ -77,6 +77,8 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 --data-binary @- \
 "https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
 ```
+
+Not in the official docs: this request also returns a long-running operation and the files are not imported when it returns; poll it and check `error` and the counts as described after [Import from Slack (curl)](#import-from-slack-curl) before using the files for retrieval.
 
 ### Import from Jira (Python)
 
@@ -179,6 +181,8 @@ curl -q --globoff --fail-with-body -X POST \
 }
 EOF
 ```
+
+Not in the official docs: this request also returns a long-running operation and the files are not imported when it returns; poll it and check `error` and the counts as described after [Import from Slack (curl)](#import-from-slack-curl) before using the files for retrieval.
 
 ## Options / Props
 

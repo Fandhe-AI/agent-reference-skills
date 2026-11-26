@@ -101,15 +101,17 @@ Not in the official docs: the example lets the service generate the session ID (
 
 Not in the official docs: the REST create, like the other REST examples on this page, is for an administrator or a single CLI run; a shared backend uses the Python example, which keeps `AUTHENTICATED_USER_ID` in the request and builds the request from it.
 
-REST request. The request body contains an unquoted placeholder, so it is shown as text:
+REST request:
 
 ```text
 POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions
 ```
 
+Adapted (not in the official docs): `USER_ID` is quoted, as in the command below, because `Session.userId` is a string (Notes).
+
 ```text
 {
-  "userId": USER_ID
+  "userId": "USER_ID"
 }
 ```
 
@@ -306,7 +308,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; the example sends the body on standard input from a quoted here-document and quotes `USER_ID`, because `Session.userId` is a string (Discovery `aiplatform.v1beta1`).
+- Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; the example sends the body on standard input from a quoted here-document and quotes `USER_ID` in it and in the request body shown before it, because `Session.userId` is a string (Discovery `aiplatform.v1beta1`).
 - The REST examples keep the source's region host `LOCATION-aiplatform.googleapis.com`; `global` uses `aiplatform.googleapis.com` and `us` / `eu` use `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Adapted from the official docs: the source prints whole `Session` and `SessionEvent` objects, which hold `session_state` and the event `content` and `raw_event` (google-cloud-agentplatform 2.10.0 `types/common.py`); the examples print only their `name`.
 
