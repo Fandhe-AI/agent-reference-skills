@@ -12,7 +12,7 @@ Vector Search 1.0 data moves into Agent Retrieval (formerly Vector Search 2.0) t
 
 First, create a Collection with a data schema that mirrors the structure of your Vector Search 1.0 data. Not in the official docs: `768` must match your 1.0 vectors; before creating the Collection, read the 1.0 index with `indexes.get` and set `dimensions` to its `metadata.config.dimensions` (where the 1.0 create-index request sets it; Discovery `aiplatform` leaves `metadata` to `metadataSchemaUri`). For CMEK, set `encryption_spec` in the create request: it is immutable (Discovery `vectorsearch.v1beta`), and "CMEK cannot be enabled for existing Collections." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/cmek, retrieved 2026-11-21).
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `embedding_metadata`, which made the JSON body invalid. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `embedding_metadata`, which made the JSON body invalid. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The body goes to `curl` on standard input from a quoted here-document, so no value in it is read by the shell: write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -20,7 +20,8 @@ curl -q --globoff --fail-with-body -X POST \
   'https://vectorsearch.googleapis.com/v1beta/projects/PROJECT_ID/locations/LOCATION/collections?collection_id=COLLECTION_ID' \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H 'Content-Type: application/json' \
-  -d '{
+  --data-binary @- <<'EOF' )
+{
     "data_schema": {
       "type": "object",
       "properties": {
@@ -90,7 +91,8 @@ curl -q --globoff --fail-with-body -X POST \
         "sparse_vector": {}
       }
     }
-  }' )
+  }
+EOF
 ```
 
 Not in the official docs: `collections.create` returns a long-running operation (Discovery `vectorsearch.v1beta`). Poll its `name` with `operations.get` until `done` is true, and stop if `error` is set, before importing.
@@ -101,7 +103,7 @@ Import only into a new, empty Collection: records without an ETag override exist
 
 `contents_uri` in both examples below is a URI prefix (Discovery `vectorsearch.v1beta`), one that matches only this export, of the Vector Search 1.0 files, or of data already in the Data Object format; use a new `error_uri` prefix for each run. The data-objects page says: "Parsing handles both supported JSON shapes: the **default** format (with a top-level `vectors`/`data` object) and the **v1** format (with `embedding`, `sparse_embedding`, `restricts`, or `numeric_restricts`). The format is auto-detected per record." Its import formats include "Vector Search JSON" and "Vector Search AVRO", for "migrating an existing Vector Search (Vector Search 1.0) JSON dataset" (or AVRO) to "reuse it as-is". Neither example sets `detect_and_convert_vs1_json`, the flag the source names; the request has no such field (Notes). Data transformation shows a 1.0 record and the Data Object it becomes.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The body goes to `curl` on standard input from a quoted here-document, so no value in it is read by the shell: write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -109,12 +111,14 @@ curl -q --globoff --fail-with-body -X POST \
 "https://vectorsearch.googleapis.com/v1beta/projects/PROJECT_ID/locations/LOCATION/collections/COLLECTION_ID:importDataObjects" \
   -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
   -H "Content-Type: application/json" \
-  -d '{
+  --data-binary @- <<'EOF' )
+{
     "gcs_import": {
       "contents_uri": "gs://your-bucket/path/to/your-data.jsonl",
       "error_uri": "gs://your-bucket/path/to/import-errors/"
     }
-  }' )
+  }
+EOF
 ```
 
 Not in the official docs: when the operation is done without `error`, check `failure_count` in its metadata (`ImportDataObjectsMetadata`, google-cloud-vectorsearch 0.11.6), read what was written under `error_uri` for records that failed, and compare the number of datapoints you exported from Vector Search 1.0 with the number of Data Objects in the Collection (Count all Data Objects in [query.md](./query.md); this holds only if the Collection was empty before the import). Then check the data and the search separately. (a) Data: page through every Data Object with `queryDataObjects` (filter `{}`, which "matches all data objects"; `outputFields.dataFields` and `outputFields.vectorFields` `["*"]`; each `nextPageToken` as `pageToken` until empty, Discovery `vectorsearch.v1beta`), match it with the exported 1.0 record by ID, with no ID missing on either side, and compare the dense and sparse vectors, the restrict fields and the `embedding_metadata` fields you migrated. (b) Filters: for each filter type your 1.0 queries use (allow, deny, numeric), prepare records that satisfy the filter and records that don't, and run queries that return all of them without the filter through your production query path with it; the former must be returned and the latter must not. With an ANN index, "every filtered field must be listed in `Index.filter_fields` at index creation" and unsupported filters may be "silently ignored, so do not rely on the error" (Discovery `vectorsearch.v1beta`, `VectorSearch.filter`). No filter on a field nested inside another object is documented, so if the mapped restrict fields cannot be filtered, first move them into fields listed in `filter_fields` ("Data Object string, numeric, and boolean fields are pushed down to the Index to allow for inline filtering", https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/indexes/indexes). (c) Compare the top-k results of representative searches on both sides against the expected results of your business-critical queries and the minimum overlap with the 1.0 top-k (or recall@k against known correct results) that you set before migrating; a 1.0 numeric restrict only narrows a nearest-neighbor search's candidates, so these need not be identical. Switch traffic to the Collection only when no record failed, the counts match, (a) agrees, (b) returns every record that satisfies the filter and none that doesn't, and (c) meets that threshold, checked after you stop writes to 1.0 and either import a final export into a new empty Collection (then switch to that one) or apply every add, update and delete up to cutover. The optional `output_uri` receives the IDs and etags of the imported Data Objects.

@@ -12,7 +12,7 @@ How to ingest data from Cloud Storage, Google Drive, Slack, Jira or SharePoint i
 
 Create a corpus first. To get messages from a specific channel, change `CHANNEL_ID`.
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The body goes to `curl` on standard input from a quoted here-document, so no value in it is read by the shell: write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -20,7 +20,8 @@ curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 "https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
--d '{
+--data-binary @- <<'EOF' )
+{
   "import_rag_files_config": {
     "slack_source": {
       "channels": [
@@ -37,7 +38,8 @@ curl -q --globoff --fail-with-body -X POST \
       ]
     }
   }
-}' )
+}
+EOF
 ```
 
 Not in the official docs: each `ragFiles.import` request on this page returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`; then read `response` (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; Discovery has no schema for it), whose int64 counts are JSON strings and may be absent when 0, and, reading a missing count as 0, stop if `failedRagFilesCount` is above 0, reading the failed files at `partialFailuresGcsPath` or `partialFailuresBigqueryTable` if a partial-failure sink was set, or if `importedRagFilesCount` and `skippedRagFilesCount` are both 0 (no file found); only then is the import complete. 0 imported with skipped files is an unchanged re-import (Data deduplication in Notes).
@@ -46,11 +48,11 @@ Not in the official docs: each `ragFiles.import` request on this page returns a 
 
 Provide `projects` or `customQueries`. `SERVER_URI` is `{YOUR_ORG_ID}.atlassian.net`; `EMAIL` is your Atlassian email. The example sends only `customQueries` (JQL). `projects` imports each listed project in its entirety (it is expanded to `project = JIRA_PROJECT`); to import whole projects, use the source's Jira example with `"projects": ["JIRA_PROJECT"]` ("Import files from Jira", https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-data-ingestion).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). A `"` or `\` in the email must be escaped as JSON (`\"`, `\\`), and a `'` cannot appear in it. The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CUSTOM_QUERY`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Only `customQueries` is sent; the source sends `projects` as well (Notes). The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`CUSTOM_QUERY`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-jq -n --rawfile v /dev/stdin '{
+( set +x; set +a; unset TOKEN BODY
+{ BODY=$(jq -n --rawfile v /dev/stdin '{
   "import_rag_files_config": {
     "jiraSource": {
       "jiraQueries": [{
@@ -63,13 +65,15 @@ jq -n --rawfile v /dev/stdin '{
       }]
     }
   }
-}' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+}') && [ -n "$BODY" ]; } <<'EOF' &&
+CUSTOM_QUERY
+EOF
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
 "https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" )
-CUSTOM_QUERY
-EOF
 ```
 
 ### Import from Jira (Python)
@@ -146,7 +150,7 @@ Not in the official docs: this lists only the top level. For a nested folder, li
 
 `SHAREPOINT_SITE_NAME`: the source says "Use *{YOUR_ORG_ID}.sharepoint.com*", and Discovery `sharepointSiteName` "can be the site name or the site id"; the composite `SITE_ID` above is for the Graph paths.
 
-Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Do not leave `SHAREPOINT_FOLDER_ID` empty: without one the whole drive is imported. The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
+Adapted (not in the official docs): the source wrote `"sharePointSource"` for the array key and `"apiKeyConfig"` for the client secret; in the v1beta1 Discovery document `SharePointSources` has the array `sharePointSources` and `SharePointSource` has `clientSecret` (an `ApiAuthApiKeyConfig`), so both keys were renamed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Do not leave `SHAREPOINT_FOLDER_ID` empty: without one the whole drive is imported. The source's `https://ENDPOINT/...` is written as `https://REGION-aiplatform.googleapis.com/...`; replace `REGION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The body goes to `curl` on standard input from a quoted here-document, so no value in it is read by the shell: write each value as the content of a JSON string (`\"` for `"`, `\\` for `\`); a line holding only `EOF` cannot be part of it.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -154,7 +158,8 @@ curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 "https://REGION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/REGION/ragCorpora/RAG_CORPUS_ID/ragFiles:import" \
--d '{
+--data-binary @- <<'EOF' )
+{
   "import_rag_files_config": {
     "sharePointSources": {
       "sharePointSources": [{
@@ -169,7 +174,8 @@ curl -q --globoff --fail-with-body -X POST \
       }]
     }
   }
-}' )
+}
+EOF
 ```
 
 ## Options / Props

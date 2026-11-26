@@ -12,11 +12,11 @@ RAG Engine, a component of Gemini Enterprise Agent Platform, facilitates Retriev
 
 The source page has no code block. This is a whole block from the retrieval page in this category (REST `retrieveContexts` with the LLM reranker).
 
-Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table below (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`TEXT`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_resources` is an array (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table below (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes). The free text (`TEXT`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
 
 ```bash
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-jq -n --rawfile v /dev/stdin '{
+( set +x; set +a; unset TOKEN BODY
+{ BODY=$(jq -n --rawfile v /dev/stdin '{
     "vertex_rag_store": {
       "rag_resources": [{
           "rag_corpus": "RAG_CORPUS_RESOURCE"
@@ -33,13 +33,15 @@ jq -n --rawfile v /dev/stdin '{
         }
       }
     }
-  }' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+  }') && [ -n "$BODY" ]; } <<'EOF' &&
+TEXT
+EOF
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
 "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION:retrieveContexts" )
-TEXT
-EOF
 ```
 
 ## Options / Props

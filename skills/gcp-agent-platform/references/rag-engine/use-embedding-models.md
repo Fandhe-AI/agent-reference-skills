@@ -10,7 +10,7 @@ The embedding model choices for a RAG corpus (publisher Agent Platform text embe
 
 ### Create a corpus with a publisher model (curl)
 
-Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes). The free text (`YOUR_CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it.
+Adapted (not in the official docs): the `//` comment lines of the source (not valid in shell) were rewritten as `#` comments, and the source's `ENDPOINT=`, `PROJECT_ID=`, `ENDPOINT_NAME=` and `CORPUS_DISPLAY_NAME=` assignments and the `us-central1` in the host and the path are written as the placeholders `LOCATION`, `PROJECT_ID`, `YOUR_ENDPOINT_NAME` and `YOUR_CORPUS_DISPLAY_NAME`. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `rag_embedding_model_config` is sent under `vector_db_config` (Notes). Replace `LOCATION` in the host, the path and the model's resource name with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes). The free text (`YOUR_CORPUS_DISPLAY_NAME`) goes in a quoted here-document, from which `jq` builds the JSON (quotes, `\` and newlines included); a line holding only `EOF` cannot be part of it. `jq` (needed for this example) builds the body from a quoted here-document first, and the token is read and the request sent only if that succeeds and the body is not empty; the other values in the `jq` program are not read by the shell either, but are written as the content of JSON strings (`\"` for `"`, `\\` for `\`).
 
 ```bash
 # Set YOUR_ENDPOINT_NAME to your choice of publisher Gecko model. Note that the full resource name of the publisher model is required.
@@ -19,8 +19,8 @@ Adapted (not in the official docs): the `//` comment lines of the source (not va
 # For example, "my test corpus"
 
 # CreateRagCorpus
-( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-jq -n --rawfile v /dev/stdin '{
+( set +x; set +a; unset TOKEN BODY
+{ BODY=$(jq -n --rawfile v /dev/stdin '{
       "display_name" : ($v | rtrimstr("\n")),
       "vector_db_config" : {
             "rag_embedding_model_config" : {
@@ -29,13 +29,15 @@ jq -n --rawfile v /dev/stdin '{
                   }
             }
       }
-}' <<'EOF' | curl -q --globoff --fail-with-body -X POST \
+}') && [ -n "$BODY" ]; } <<'EOF' &&
+YOUR_CORPUS_DISPLAY_NAME
+EOF
+TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
 --data-binary @- \
 "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" )
-YOUR_CORPUS_DISPLAY_NAME
-EOF
 ```
 
 Not in the official docs: `ragCorpora.create` returns a long-running operation (Discovery `aiplatform.v1beta1`); poll its `name` on the same host with `GET /v1beta1/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before using the corpus.
