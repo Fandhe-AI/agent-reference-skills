@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-garden models deploy
 
-Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -69,7 +69,7 @@ REQUIRED FLAGS
         be in the convention of Hugging Face models, e.g.
         meta-llama/Meta-Llama-3-8B. If it is a Custom Weights model, it should
         be in the format of gs://{gcs_bucket_uri}, e.g.
-        gs://-model-garden-public-us/llama3.1/Meta-Llama-3.1-8B-Instruct.
+        gs://BUCKET_NAME/PATH_TO_WEIGHTS.
 
 OPTIONAL FLAGS
      --accelerator-count=ACCELERATOR_COUNT
@@ -571,7 +571,8 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` / `list-deployment-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: the `--model` description of `gcloud ai model-garden models deploy` gives the Custom Weights example `gs://-model-garden-public-us/llama3.1/Meta-Llama-3.1-8B-Instruct`, but a Cloud Storage bucket name must start and end with a number or letter (bucket naming requirements, https://docs.cloud.google.com/storage/docs/buckets; also in `cloud-storage-basics/buckets.md` of the gcp-storage skill), so `-model-garden-public-us` is not a valid bucket name; this page writes `gs://BUCKET_NAME/PATH_TO_WEIGHTS` there (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/ai/model-garden (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
