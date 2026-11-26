@@ -46,7 +46,7 @@ EXAMPLES
             --agent-spec-type=no-spec \
             --interfaces="url=https://example.com/api,protocolBinding=http-j\
         son" \
-        --project=PROJECT_ID
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Service resource - Identifier. The resource name of the Service. Format:

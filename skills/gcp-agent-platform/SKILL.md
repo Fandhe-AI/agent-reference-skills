@@ -37,7 +37,10 @@ skills/gcp-agent-platform/
   references/
     gcloud/                          # 機械生成: gcloud 593.0.0 の help（8 グループ）（分割投入中: 収録済みは agent-identity / agent-registry）
       README.md
-      agent-identity/ agent-registry/
+      agent-identity/
+        README.md
+        <command>.md
+      agent-registry/  # 分割投入中（9 / 19 ページ。収録済みは README 掲載分のみ）
         README.md
         <command>.md
     overview-setup-sdk/              # 11 ページ
@@ -113,7 +116,7 @@ skills/gcp-agent-platform/
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `rest` / `rest-schemas` / `iam` / `gcloud/ai-platform` / `gcloud/developer-knowledge` / `gcloud/gemini` / `gcloud/mldiagnostics` / `gcloud/vector-search`。一部だけ収録済み: `gcloud/agent-registry`（9 / 19 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/ai` / `gcloud/ai-platform` / `gcloud/gemini` / `gcloud/vector-search` / `gcloud/developer-knowledge` / `gcloud/mldiagnostics` / `rest` / `rest-schemas` / `iam`。一部だけ収録済み: `gcloud/agent-registry`（9 / 19 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
