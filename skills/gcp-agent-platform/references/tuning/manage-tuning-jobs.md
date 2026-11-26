@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tu
 
 # Manage supervised tuning jobs and tuned models
 
-List, get and cancel a supervised fine-tuning job, send a test prompt to the tuned model, copy it to the `global` region and serve it there, and read the tuning and validation metrics. This is the second half of the source page; creating a job is in [use.md](./use.md).
+List, get and cancel a supervised fine-tuning job, send a test prompt to the tuned model, copy it to the `global` region and serve it there, and the names of the tuning and validation metrics a job collects (the source shows them in the console for Gemini 2.5 and earlier only, and gives no other place to read them). This is the second half of the source page; creating a job is in [use.md](./use.md).
 
 ## Signature / Usage
 
@@ -29,7 +29,7 @@ Not in the official docs: the REST examples on this page send the token of whate
 
 The get and cancel REST examples on this page use the source's host for Gemini 3 and later, where the job or model is in the `us` or `eu` multi-region (`aiplatform.us.rep.googleapis.com` or `aiplatform.eu.rep.googleapis.com`). A job from the Python example in [use.md](./use.md) (`GOOGLE_CLOUD_LOCATION=us`) is in `us`: set `LOCATION` to `us` (the source's `TUNING_JOB_REGION`). For a Gemini 2.5 and earlier job in a single region such as `us-central1`, the source's other REST variant uses `https://TUNING_JOB_REGION-aiplatform.googleapis.com` with the same path; it is not shown here.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -61,7 +61,7 @@ def cancel_tuning_job(tuning_job_name: str) -> None:
     client.tunings.cancel(name=tuning_job_name)
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check picks the API host and stops unless `LOCATION` is `us` or `eu` (Notes). `PROJECT_ID` must be lowercase letters, digits and `-` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -127,7 +127,7 @@ print(response.text)
 
 Before copying, the source's note: "The global region does not support Customer-Managed Encryption Keys (CMEK) and does not support Data Residency Zones (DRZ). Tuned model artifacts (adapters) for global models are stored in the US region because Cloud Storage does not offer a global bucket location."
 
-Adapted (not in the official docs): `sourceModel` uses `PROJECT_ID`, the project in the URL, instead of `SRC_PROJECT_ID`, and `MODEL_ID@VERSION_ID`, the last segment of the tuning job's `tunedModel.model` (for example `1234567890@1` in [use.md](./use.md)), so the tuned version is copied (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): `sourceModel` uses `PROJECT_ID`, the project in the URL, instead of `SRC_PROJECT_ID`, and `MODEL_ID@VERSION_ID`, the last segment of the tuning job's `tunedModel.model` (for example `1234567890@1` in [use.md](./use.md)), so the tuned version is copied (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -140,7 +140,7 @@ curl -q --globoff --fail-with-body -X POST \
      "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models:copy" )
 ```
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -155,7 +155,7 @@ curl -q --globoff --fail-with-body -X POST \
 
 Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Before deploying, show what this run created and check it by eye: the copied version with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models/COPIED_MODEL_ID@COPIED_VERSION_ID` (`models.get` takes `@` and a version ID), `COPIED_MODEL_ID` being the last segment of the copy operation's `response.model` and `COPIED_VERSION_ID` its `response.modelVersionId`; the copy request sets no `modelId`, so the copy gets a new ID, and the deploy uses that ID from `response.model`, not the source `MODEL_ID`; and the endpoint with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID`, `ENDPOINT_ID` being the last segment of the endpoint creation operation's `response.name`. Deploy only if both are the ones this run created (display name and create time) and the endpoint has no `deployedModels`, then put those IDs in the request below. Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: `trafficSplit` overwrites the split.
 
-Adapted (not in the official docs): `MODEL_ID` is written as `COPIED_MODEL_ID@COPIED_VERSION_ID`, the copied version checked above, and `"trafficSplit": {"0": 100}` is added, so the new endpoint sends its traffic to this model (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): `MODEL_ID` is written as `COPIED_MODEL_ID@COPIED_VERSION_ID`, the copied version checked above, and `"trafficSplit": {"0": 100}` is added, so the new endpoint sends its traffic to this model (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
