@@ -81,7 +81,7 @@ NOTES
 
 ### gcloud ai custom-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example and the flag descriptions use the placeholder `IMAGE_URI` instead of the fixed test image `gcr.io/ucaip-test/ucaip-training-test`; specify an image that you have checked (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -109,7 +109,7 @@ EXAMPLES
         $ gcloud ai custom-jobs create --region=us-central1 \
             --project=PROJECT_ID \
             --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',\
-        container-image-uri='gcr.io/ucaip-test/ucaip-training-test' \
+        container-image-uri='IMAGE_URI' \
             --display-name=test
 
 REQUIRED FLAGS
@@ -135,7 +135,7 @@ REQUIRED FLAGS
                   machineType: n1-highmem-2
                 replicaCount: 1
                 containerSpec:
-                  imageUri: gcr.io/ucaip-test/ucaip-training-test
+                  imageUri: IMAGE_URI
                   args:
                   - port=8500
                   command:
@@ -213,7 +213,7 @@ REQUIRED FLAGS
               disallowed.
 
               Example:
-              --worker-pool-spec=replica-count=1,machine-type=n1-highmem-2,container-image-uri=gcr.io/ucaip-test/ucaip-training-test
+              --worker-pool-spec=replica-count=1,machine-type=n1-highmem-2,container-image-uri=IMAGE_URI
 
            executor-image-uri, python-module
               Specify these fields to train using a pre-built container and
@@ -383,7 +383,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud ai custom-jobs create \
     --region=us-central1 \
     --project=PROJECT_ID \
-    --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',container-image-uri='gcr.io/ucaip-test/ucaip-training-test' \
+    --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',container-image-uri='IMAGE_URI' \
     --display-name=test
 ```
 
@@ -542,9 +542,7 @@ NOTES
 
 ### gcloud ai custom-jobs local-run
 
-Adapted (not in the official docs): in this help text, the `local-run` example names the target project with the `PROJECT_ID` placeholder; the example in the `[-- ARGS ...]` description passes the required `--executor-image-uri` instead of `--base-image`, which gcloud 593.0.0 rejects (Notes); the rest of the help text is verbatim (see Notes).
-
-Caution (not in the official docs): do not paste the first `local-run` example below as is. It passes `--requirements=pandas,scipy>=1.3.0` unquoted, and the shell reads `>=1.3.0` as an output redirection; use the runnable form after this help text, which quotes the value.
+Adapted (not in the official docs): in this help text, the `local-run` example names the target project with the `PROJECT_ID` placeholder; the first `local-run` example single-quotes the `--requirements` value, which the shell would otherwise read as an output redirection (Notes); the DESCRIPTION names the 'local-package-path' flag instead of 'work-dir', which is not a flag of this command (Notes); the example in the `[-- ARGS ...]` description passes the required `--executor-image-uri` instead of `--base-image`, which gcloud 593.0.0 rejects (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -563,9 +561,9 @@ DESCRIPTION
     Packages your training code into a Docker image and executes it locally.
 
     You should execute this command in the top folder which includes all the
-    code and resources you want to pack and run, or specify the 'work-dir' flag
+    code and resources you want to pack and run, or specify the 'local-package-path' flag
     to point to it. Any other path you specified via flags should be a relative
-    path to the work-dir and under it; otherwise it will be unaccessible.
+    path to the local-package-path and under it; otherwise it will be unaccessible.
 
     Supposing your directories are like the following structures:
 
@@ -607,7 +605,7 @@ EXAMPLES
 
         $ gcloud ai custom-jobs local-run --python-module=my_training.task \
             --executor-image-uri=gcr.io/my/image \
-            --requirements=pandas,scipy>=1.3.0 \
+            --requirements='pandas,scipy>=1.3.0' \
             --project=PROJECT_ID
 
     To execute a python script using local GPU, run:
@@ -1039,10 +1037,11 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` / `local-run` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
+- Corrected from the official docs: the `create` example and the `--config` and `--worker-pool-spec` descriptions of `gcloud ai custom-jobs create` use the container image `gcr.io/ucaip-test/ucaip-training-test`, a fixed test image named in the help text, not an image you have checked; this page writes the placeholder `IMAGE_URI` (the metavar of `--executor-image-uri` on this page) in the example, those descriptions and the runnable form (Adapted). Specify a container image that you have checked yourself, such as a pre-built training container from https://cloud.google.com/vertex-ai/docs/training/pre-built-containers (the list that the `--executor-image-uri` description points to) or your own image.
+- Corrected from the official docs: the `local-run` example passes `--requirements=pandas,scipy>=1.3.0` unquoted; the shell reads `>=1.3.0` as an output redirection, so gcloud receives only `--requirements=pandas,scipy` and the output goes to a file named `=1.3.0`; this page single-quotes the value (`--requirements='pandas,scipy>=1.3.0'`) in the example and in its runnable form (Adapted).
+- Corrected from the official docs: the DESCRIPTION of `gcloud ai custom-jobs local-run` says "specify the 'work-dir' flag to point to it" and "a relative path to the work-dir", but the command has no `--work-dir` flag; the flag that sets the directory is `--local-package-path` (SYNOPSIS and OPTIONAL FLAGS: "local path of the directory where the python-module or script exists."). In Google Cloud CLI 593.0.0, `--work-dir` is only a suggestion alias of `--local-package-path` (gcloud 593.0.0: "unrecognized arguments: --work-dir=... (did you mean '--local-package-path'?)"), so this page writes 'local-package-path' in both places of that paragraph (Adapted). The flag descriptions below write the same directory as `work_dir` (left verbatim).
 - Corrected from the official docs: the example in the `[-- ARGS ...]` description of `gcloud ai custom-jobs local-run` passes `--base-image=gcr.io/my/image`, which is not in the SYNOPSIS, and omits the required `--executor-image-uri`; gcloud 593.0.0 rejects it ("unrecognized arguments: --base-image=gcr.io/my/image (did you mean '--executor-image-uri'?)"; `--base-image` is only a suggestion alias of `--executor-image-uri`). This page writes `--executor-image-uri=gcr.io/my/image` there (Adapted).
-- Corrected from the official docs (the help text above is verbatim): the DESCRIPTION of `gcloud ai custom-jobs local-run` says "specify the 'work-dir' flag to point to it", but the command has no `--work-dir` flag; the flag that sets the directory is `--local-package-path` (SYNOPSIS and OPTIONAL FLAGS: "local path of the directory where the python-module or script exists."). In Google Cloud CLI 593.0.0, `--work-dir` is only a suggestion alias of `--local-package-path` (gcloud 593.0.0: "unrecognized arguments: --work-dir=..."), so read "work-dir" in that paragraph as `--local-package-path`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `local-run` example passes `--requirements=pandas,scipy>=1.3.0` unquoted; the shell reads `>=1.3.0` as an output redirection, so gcloud receives only `--requirements=pandas,scipy` and the output goes to a file named `=1.3.0`; the runnable form single-quotes the value.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
