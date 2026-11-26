@@ -669,7 +669,7 @@ SYNOPSIS
 | `gcloud ai hp-tuning-jobs stream-logs` | `HPTUNING_JOB` | POSITIONAL ARGUMENTS | ID of the hyperparameter tuning job or fully qualified identifier for the hyperparameter tuning job. |
 | `gcloud ai hp-tuning-jobs stream-logs` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the hyperparameter tuning job. |
 | `gcloud ai hp-tuning-jobs stream-logs` | `--allow-multiline-logs` | FLAGS | Output multiline log messages as single records. |
-| `gcloud ai hp-tuning-jobs stream-logs` | `--polling-interval=POLLING_INTERVAL; default=60` | FLAGS | Number of seconds to wait between efforts to fetch the latest log messages. |
+| `gcloud ai hp-tuning-jobs stream-logs` | `--polling-interval=POLLING_INTERVAL` | FLAGS | Number of seconds to wait between efforts to fetch the latest log messages. Default: 60. |
 | `gcloud ai hp-tuning-jobs stream-logs` | `--task-name=TASK_NAME` | FLAGS | If set, display only the logs for this particular task. |
 
 ## Notes

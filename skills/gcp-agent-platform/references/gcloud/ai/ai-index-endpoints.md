@@ -180,7 +180,7 @@ NOTES
 
 ### gcloud ai index-endpoints deploy-index
 
-Adapted (not in the official docs): in this help text, the `deploy-index` example names the target project with the `PROJECT_ID` placeholder; the deployed index ID uses underscores instead of hyphens, as the API requires, also in the description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy-index` example names the target project with the `PROJECT_ID` placeholder; the deployed index ID uses underscores instead of hyphens, as the API requires (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -489,7 +489,7 @@ NOTES
 
 ### gcloud ai index-endpoints mutate-deployed-index
 
-Adapted (not in the official docs): in this help text, the `mutate-deployed-index` example names the target project with the `PROJECT_ID` placeholder; the deployed index ID uses underscores instead of hyphens, as the API requires, also in the description (Notes); the `mutate-deployed-index` example passes service accounts to `--allowed-issuers`, the format that the flag description requires, also in its description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `mutate-deployed-index` example names the target project with the `PROJECT_ID` placeholder; the `mutate-deployed-index` example names the existing deployed index with the `DEPLOYED_INDEX_ID` placeholder, also in its description (Notes); the `mutate-deployed-index` example passes service accounts to `--allowed-issuers`, the format that the flag description requires, also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -510,7 +510,7 @@ DESCRIPTION
     Mutate an existing deployed index from a Vertex AI index endpoint.
 
 EXAMPLES
-    To mutated a deployed index deployed_index_123 from an index endpoint 456
+    To mutated a deployed index DEPLOYED_INDEX_ID from an index endpoint 456
     with 2 min replica count and 10 max replica count under project example in
     region us-central1, within vertex-ai-ip-ranges-1 and vertex-ai-ip-ranges-2,
     within deployment group test, enabling access logging, with JWT audiences
@@ -518,7 +518,7 @@ EXAMPLES
 
         $ gcloud ai index-endpoints mutate-deployed-index 456 \
             --project=PROJECT_ID --region=us-central1 \
-            --deployed-index-id=deployed_index_123 --min-replica-count=2 \
+            --deployed-index-id=DEPLOYED_INDEX_ID --min-replica-count=2 \
             --max-replica-count=10 \
             --reserved-ip-ranges=vertex-ai-ip-ranges-1,\
         vertex-ai-ip-ranges-2 --enable-access-logging \
@@ -630,7 +630,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 gcloud ai index-endpoints mutate-deployed-index 456 \
     --project=PROJECT_ID \
     --region=us-central1 \
-    --deployed-index-id=deployed_index_123 \
+    --deployed-index-id=DEPLOYED_INDEX_ID \
     --min-replica-count=2 \
     --max-replica-count=10 \
     --reserved-ip-ranges=vertex-ai-ip-ranges-1,vertex-ai-ip-ranges-2 \
@@ -642,7 +642,7 @@ gcloud ai index-endpoints mutate-deployed-index 456 \
 
 ### gcloud ai index-endpoints undeploy-index
 
-Adapted (not in the official docs): in this help text, the `undeploy-index` example names the target project with the `PROJECT_ID` placeholder; the deployed index ID uses underscores instead of hyphens, as the API requires, also in the description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `undeploy-index` example names the target project with the `PROJECT_ID` placeholder; the `undeploy-index` example names the existing deployed index with the `DEPLOYED_INDEX_ID` placeholder, also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -654,11 +654,11 @@ SYNOPSIS
         --deployed-index-id=DEPLOYED_INDEX_ID [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To undeploy the deployed-index deployed_index_345 from an index endpoint
+    To undeploy the deployed-index DEPLOYED_INDEX_ID from an index endpoint
     456 under project example in region us-central1, run:
 
         $ gcloud ai index-endpoints undeploy-index 456 --project=PROJECT_ID \
-            --region=us-central1 --deployed-index-id=deployed_index_345
+            --region=us-central1 --deployed-index-id=DEPLOYED_INDEX_ID
 
 POSITIONAL ARGUMENTS
      Index endpoint resource - The index endpoint to undeploy an index. The
@@ -1130,7 +1130,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-index` / `mutate-deployed-index` / `undeploy-index` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai index-endpoints update` (added: `INDEX_ENDPOINT --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `create` example in `gcloud help` passes `--network=projects/123/global/networks/test-network`, a fixed project number and network name that `--project=PROJECT_ID` does not change (it sets where the index endpoint is created), so this page writes `projects/PROJECT_NUMBER/global/networks/NETWORK` in the example and its description (Adapted). The `--network` description on this page gives no format; the `network` field of `GoogleCloudAiplatformV1IndexEndpoint` in the Discovery document of the Agent Platform API (`aiplatform` v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14) gives "Format (https://cloud.google.com/compute/docs/reference/rest/v1/networks/insert): `projects/{project}/global/networks/{network}`. Where {project} is a project number, as in '12345', and {network} is network name." Replace `PROJECT_NUMBER` with the number of the project that has the VPC network and `NETWORK` with its name.
-- Corrected from the official docs: the `deploy-index`, `mutate-deployed-index` and `undeploy-index` examples pass `--deployed-index-id=deployed-index-345` and `--deployed-index-id=deployed-index-123`, but the `id` field of `GoogleCloudAiplatformV1DeployedIndex` in the Discovery document of the Agent Platform API (`aiplatform` v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14) says "The ID can be up to 128 characters long and must start with a letter and only contain letters, numbers, and underscores."; this page writes `deployed_index_345` and `deployed_index_123` in the examples, their descriptions and the runnable form (Adapted). The `--display-name` value is left as it is.
+- Corrected from the official docs: the `deploy-index`, `mutate-deployed-index` and `undeploy-index` examples pass `--deployed-index-id=deployed-index-345` and `--deployed-index-id=deployed-index-123`, but the `id` field of `GoogleCloudAiplatformV1DeployedIndex` in the Discovery document of the Agent Platform API (`aiplatform` v1, https://aiplatform.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14) says "The ID can be up to 128 characters long and must start with a letter and only contain letters, numbers, and underscores."; this page writes `deployed_index_345` in the `deploy-index` example (the ID that it creates) and the placeholder `DEPLOYED_INDEX_ID` in the `mutate-deployed-index` and `undeploy-index` examples (an existing deployed index), in the examples, their descriptions and the runnable form (Adapted). The value of `DEPLOYED_INDEX_ID` is the `deployedIndexes[].id` in the output of `gcloud ai index-endpoints describe`. The `--display-name` value is left as it is.
 - Corrected from the official docs: the `mutate-deployed-index` example passes `--allowed-issuers=issuer1,issuer2`, while the `--allowed-issuers` description on this page says "Each entry must be a valid Google service account, in the following format: service-account-name@project-id.iam.gserviceaccount.com"; this page writes `--allowed-issuers=SERVICE_ACCOUNT_NAME_1@PROJECT_ID.iam.gserviceaccount.com,SERVICE_ACCOUNT_NAME_2@PROJECT_ID.iam.gserviceaccount.com` in the example and its runnable form, and the same two service accounts in its description (Adapted). Replace them with the service accounts whose JWTs the deployed index accepts.
 - Corrected from the official docs: the `update` example ("To update display name of index endpoint 123 under project example in region us-central1") omits the `INDEX_ENDPOINT` positional argument, which the SYNOPSIS requires (`(INDEX_ENDPOINT : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX_ENDPOINT must be specified."). This page writes `gcloud ai index-endpoints update INDEX_ENDPOINT --display-name=new-name --project=PROJECT_ID --region=us-central1` in the example and its runnable form, and "index endpoint INDEX_ENDPOINT under project PROJECT_ID" in its description (Adapted); the example already passes `--region` and `--project`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.

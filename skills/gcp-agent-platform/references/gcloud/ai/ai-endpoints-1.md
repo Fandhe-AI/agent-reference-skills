@@ -1308,7 +1308,7 @@ gcloud ai endpoints stream-raw-predict ENDPOINT_ID \
 
 ### gcloud ai endpoints undeploy-model
 
-Adapted (not in the official docs): in this help text, the `undeploy-model` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `undeploy-model` example names the target project with the `PROJECT_ID` placeholder; the `undeploy-model` example names the deployed model with the `DEPLOYED_MODEL_ID` placeholder, also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1321,11 +1321,11 @@ SYNOPSIS
         [--traffic-split=[DEPLOYED_MODEL_ID=VALUE,...]] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To undeploy a model 456 from an endpoint 123 under project example in
+    To undeploy a deployed model DEPLOYED_MODEL_ID from an endpoint 123 under project example in
     region us-central1, run:
 
         $ gcloud ai endpoints undeploy-model 123 --project=PROJECT_ID \
-            --region=us-central1 --deployed-model-id=456
+            --region=us-central1 --deployed-model-id=DEPLOYED_MODEL_ID
 
 POSITIONAL ARGUMENTS
      Endpoint resource - The endpoint to undeploy a model from. The arguments
@@ -1641,6 +1641,7 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `deploy-model` / `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` / `undeploy-model` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. The `direct-predict` / `direct-raw-predict` / `explain` / `predict` / `raw-predict` / `stream-direct-predict` / `stream-direct-raw-predict` / `stream-raw-predict` examples are included because they send a request (from a local file or the command line) to the endpoint they name; where one of them names the endpoint with the fixed ID `123`, it is written as `ENDPOINT_ID`.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai endpoints update` (added: `ENDPOINT --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: the `undeploy-model` example passes `--deployed-model-id=456`, the value that the `deploy-model` example uses as the Model Registry model ID (`--model=456`), while the flag takes the ID of the deployed model on the endpoint; this page writes the placeholder `DEPLOYED_MODEL_ID` in the example and its description (Adapted). The value is the `deployedModels[].id` in the output of `gcloud ai endpoints describe` (`GoogleCloudAiplatformV1Endpoint.deployedModels` and `GoogleCloudAiplatformV1DeployedModel.id` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
