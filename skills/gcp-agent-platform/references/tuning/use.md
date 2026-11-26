@@ -22,7 +22,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 
 ### Create a tuning job: Python
 
-Requires ADC (gcp-auth.md in overview-setup-sdk).
+Requires ADC (gcp-auth.md in overview-setup-sdk). If `GOOGLE_API_KEY` or `GEMINI_API_KEY` is set, unset both and check that an ADC call to your project and location succeeds first, as in migrate-google-ai.md in overview-setup-sdk.
 
 Adapted (not in the official docs): the version is pinned (Notes).
 

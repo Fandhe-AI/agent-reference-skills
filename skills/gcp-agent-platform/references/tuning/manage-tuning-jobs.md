@@ -10,7 +10,7 @@ List, get and cancel a supervised fine-tuning job, send a test prompt to the tun
 
 ### List, get and cancel a tuning job
 
-Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk). For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
+Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials (gcp-auth.md in overview-setup-sdk) after `GOOGLE_API_KEY` and `GEMINI_API_KEY` are unset, as in use.md. For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
 
 ```python
 from google import genai
