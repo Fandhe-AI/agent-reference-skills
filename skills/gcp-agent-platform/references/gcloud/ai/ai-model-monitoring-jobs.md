@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-monitoring-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATASET_ID`, `ENDPOINT_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATASET_ID`, `ENDPOINT_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the `create` example names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -69,7 +69,7 @@ EXAMPLES
             --prediction-sampling-rate=0.2 \
             --feature-thresholds=feat1=0.1,feat2=0.2,feat3=0.2,feat4=0.3 \
             --target-field=price --data-format=csv \
-            --gcs-uris=gs://test-bucket/dataset.csv
+            --gcs-uris=gs://BUCKET_NAME/dataset.csv
 
     To create a model deployment monitoring job with skew detection for all the
     deployed models under the endpoint ENDPOINT_ID, with training dataset from Vertex
@@ -238,7 +238,7 @@ OPTIONAL FLAGS
                     dataFormat: csv
                     gcsSource:
                       uris:
-                      - gs://fake-bucket/training_data.csv
+                      - gs://BUCKET_NAME/training_data.csv
                     targetField: price
                   trainingPredictionSkewDetectionConfig:
                     skewThresholds:
@@ -704,7 +704,7 @@ NOTES
 
 ### gcloud ai model-monitoring-jobs update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`MONITORING_JOB_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MONITORING_JOB_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`MONITORING_JOB_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MONITORING_JOB_ID`), also in its description; the email addresses and domains on real email domains use the reserved `example.com` domain; the YAML example in the `--monitoring-config-from-file` description names the existing deployed models with placeholders (`DEPLOYED_MODEL_ID_1`, `DEPLOYED_MODEL_ID_2`) (Notes); the example in the `--feature-attribution-thresholds` description writes the flag with its leading `--` (Notes); the YAML example in the `--monitoring-config-from-file` description names the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -852,7 +852,7 @@ FLAGS
                     dataFormat: csv
                     gcsSource:
                       uris:
-                      - gs://fake-bucket/training_data.csv
+                      - gs://BUCKET_NAME/training_data.csv
                     targetField: price
                   trainingPredictionSkewDetectionConfig:
                     skewThresholds:
@@ -1199,6 +1199,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `pause` / `resume` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`DATASET_ID`, `ENDPOINT_ID`, `MONITORING_JOB_ID`), also in their descriptions. The `deployedModelId` values in the YAML examples of the `--monitoring-config-from-file` descriptions (`create` and `update`; `5251549009234886656` and `2945706000021192704`) name existing deployed models, so they are written as `DEPLOYED_MODEL_ID_1` and `DEPLOYED_MODEL_ID_2` (two placeholders, because the example configures two different deployed models). The value is the `deployedModels[].id` in the output of `gcloud ai endpoints describe` (`GoogleCloudAiplatformV1Endpoint.deployedModels` and `GoogleCloudAiplatformV1DeployedModel.id` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14).
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud ai model-monitoring-jobs update` (added: `MONITORING_JOB_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the `--feature-attribution-thresholds` description of `gcloud ai model-monitoring-jobs create` and `update` gives the example `feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2` without the leading `--`, which gcloud reads as a positional argument (Google Cloud CLI 593.0.0: "unrecognized arguments: feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2 (did you mean '--feature-attribution-thresholds'?)"); this page writes `--feature-attribution-thresholds=feat1=0.1,feat2,feat3=0.2` there (Adapted).
+- Corrected from the official docs: the `create` example (`--gcs-uris`) and the YAML examples of the `--monitoring-config-from-file` descriptions (`create` and `update`) name Cloud Storage buckets with fixed names (`gs://test-bucket/dataset.csv`, `gs://fake-bucket/training_data.csv`). Bucket names are global, so a copied command or file could read or write a same-named bucket that someone else owns; this page writes the placeholder `BUCKET_NAME` for the bucket and keeps the rest of the path (Adapted).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `a@gmail.com`, `b@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `a@example.com` for `a@gmail.com`, `b@example.com` for `b@gmail.com`.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

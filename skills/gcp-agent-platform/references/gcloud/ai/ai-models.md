@@ -494,7 +494,7 @@ NOTES
 
 ### gcloud ai models upload
 
-Adapted (not in the official docs): in this help text, the `upload` example names the target project with the `PROJECT_ID` placeholder; the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `upload` example names the target project with the `PROJECT_ID` placeholder; the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions give their example as the comma-separated list `cat,/tmp/healthy` that the flags take (Notes); the `upload` example passes the placeholders `CONTAINER_IMAGE_URI` and `ARTIFACT_URI` of the SYNOPSIS (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -534,9 +534,9 @@ EXAMPLES
     To upload a model under project example in region us-central1, run:
 
         $ gcloud ai models upload \
-            --container-image-uri="gcr.io/example/my-image" \
+            --container-image-uri=CONTAINER_IMAGE_URI \
             --description=example-model --display-name=my-model \
-            --artifact-uri='gs://bucket/path' --project=PROJECT_ID \
+            --artifact-uri=ARTIFACT_URI --project=PROJECT_ID \
             --region=us-central1
 
 REQUIRED FLAGS
@@ -573,7 +573,7 @@ OPTIONAL FLAGS
 
      --container-health-probe-exec=[HEALTH_PROBE_EXEC,...]
         Exec specifies the action to take. Used by health probe. An example of
-        this argument would be ["cat", "/tmp/healthy"].
+        this argument would be cat,/tmp/healthy.
 
      --container-health-probe-period-seconds=CONTAINER_HEALTH_PROBE_PERIOD_SECONDS
         How often (in seconds) to perform the health probe. Default to 10
@@ -599,7 +599,7 @@ OPTIONAL FLAGS
 
      --container-startup-probe-exec=[STARTUP_PROBE_EXEC,...]
         Exec specifies the action to take. Used by startup probe. An example of
-        this argument would be ["cat", "/tmp/healthy"].
+        this argument would be cat,/tmp/healthy.
 
      --container-startup-probe-period-seconds=CONTAINER_STARTUP_PROBE_PERIOD_SECONDS
         How often (in seconds) to perform the startup probe. Default to 10
@@ -1007,6 +1007,8 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `copy` / `delete` / `delete-version` / `list-version` / `upload` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`MODEL_ID`, `VERSION_ID`), also in their descriptions.
 - Corrected from the official docs: the `--container-args` description says "If not specified and no --command is provided", but the command has no `--command` flag; the flag that sets the entrypoint is `--container-command` (SYNOPSIS; Google Cloud CLI 593.0.0: "unrecognized arguments: --command=... (did you mean '--container-command'?)"), so this page writes `--container-command` there (Adapted).
+- Corrected from the official docs: the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions say "An example of this argument would be ["cat", "/tmp/healthy"].", but both flags are comma-separated lists (`[HEALTH_PROBE_EXEC,...]` / `[STARTUP_PROBE_EXEC,...]` in the SYNOPSIS; `type=arg_parsers.ArgList()` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0): `ArgList()` turns `cat,/tmp/healthy` into the two-element list `cat`, `/tmp/healthy`, while it turns the JSON-style value into the elements `["cat"` and ` "/tmp/healthy"]`. This page writes `cat,/tmp/healthy` there (Adapted).
+- Corrected from the official docs: the `upload` example passes a fixed container image (`--container-image-uri="gcr.io/example/my-image"`) and a fixed Cloud Storage path (`--artifact-uri='gs://bucket/path'`, in a bucket named `bucket`); this page writes the placeholders of the SYNOPSIS, `CONTAINER_IMAGE_URI` and `ARTIFACT_URI`, there (Adapted). Specify an image and a path that you have checked.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-garden models deploy
 
-Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the description of the first `deploy` example names the model as the command passes it (`google/gemma2@gemma-2-9b`) (Notes); the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the description of the first `deploy` example names the model as the command passes it (`google/gemma2@gemma-2-9b`) (Notes); the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions give their example as the comma-separated list `cat,/tmp/healthy` that the flags take (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -111,7 +111,7 @@ OPTIONAL FLAGS
 
      --container-health-probe-exec=[HEALTH_PROBE_EXEC,...]
         Exec specifies the action to take. Used by health probe. An example of
-        this argument would be ["cat", "/tmp/healthy"].
+        this argument would be cat,/tmp/healthy.
 
      --container-health-probe-period-seconds=CONTAINER_HEALTH_PROBE_PERIOD_SECONDS
         How often (in seconds) to perform the health probe. Default to 10
@@ -141,7 +141,7 @@ OPTIONAL FLAGS
 
      --container-startup-probe-exec=[STARTUP_PROBE_EXEC,...]
         Exec specifies the action to take. Used by startup probe. An example of
-        this argument would be ["cat", "/tmp/healthy"].
+        this argument would be cat,/tmp/healthy.
 
      --container-startup-probe-period-seconds=CONTAINER_STARTUP_PROBE_PERIOD_SECONDS
         How often (in seconds) to perform the startup probe. Default to 10
@@ -559,7 +559,7 @@ SYNOPSIS
 | `gcloud ai model-garden models list` | `--full-resource-name` | FLAGS | Whether to return the full resource name of the model. |
 | `gcloud ai model-garden models list` | `--model-filter=MODEL_FILTER` | FLAGS | Filter to apply to the model names or the display names of the list of models. |
 | `gcloud ai model-garden models list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
-| `gcloud ai model-garden models list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. Default: 1000. |
+| `gcloud ai model-garden models list` | `--limit=LIMIT` | LIST COMMAND FLAGS | Maximum number of resources to list. Default: 1000. (Note in the EXAMPLES above: the default limit is set to 500 with a page size of 100 when listing supported Hugging Face models.) |
 | `gcloud ai model-garden models list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | Some services group resource list output into pages. |
 | `gcloud ai model-garden models list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | Comma-separated list of resource field key names to sort by. |
 | `gcloud ai model-garden models list-deployment-config` | `--model=MODEL` | REQUIRED FLAGS | The model to be deployed. |
@@ -573,7 +573,9 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` / `list-deployment-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs: the `--model` description of `gcloud ai model-garden models deploy` gives the Custom Weights example `gs://-model-garden-public-us/llama3.1/Meta-Llama-3.1-8B-Instruct`, but a Cloud Storage bucket name must start and end with a number or letter (bucket naming requirements, https://docs.cloud.google.com/storage/docs/buckets; also in `cloud-storage-basics/buckets.md` of the gcp-storage skill), so `-model-garden-public-us` is not a valid bucket name; this page writes `gs://BUCKET_NAME/PATH_TO_WEIGHTS` there (Adapted); and the description of the first `deploy` example names the model `google/gemma2/gemma2-9b`, while its command passes `--model=google/gemma2@gemma-2-9b`, the `{publisher_name}/{model_name}@{model_version_name}` format that the `--model` description gives, so this page writes `google/gemma2@gemma-2-9b` in that description (Adapted).
 - Corrected from the official docs: the `--container-args` description says "If not specified and no --command is provided", but the command has no `--command` flag; the flag that sets the entrypoint is `--container-command` (SYNOPSIS; Google Cloud CLI 593.0.0: "unrecognized arguments: --command=... (did you mean '--container-command'?)"), so this page writes `--container-command` there (Adapted).
+- Corrected from the official docs: the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions say "An example of this argument would be ["cat", "/tmp/healthy"].", but both flags are comma-separated lists (`[HEALTH_PROBE_EXEC,...]` / `[STARTUP_PROBE_EXEC,...]` in the SYNOPSIS; `type=arg_parsers.ArgList()` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0): `ArgList()` turns `cat,/tmp/healthy` into the two-element list `cat`, `/tmp/healthy`, while it turns the JSON-style value into the elements `["cat"` and ` "/tmp/healthy"]`. This page writes `cat,/tmp/healthy` there (Adapted).
 - Corrected from the official docs: the `--hugging-face-access-token` description of `gcloud ai model-garden models list-deployment-config` says "You can use the gcloud ai alpha/beta model-garden models list command", but the release track comes right after `gcloud`: `gcloud ai alpha ...` is rejected (Google Cloud CLI 593.0.0: "(gcloud.ai) Invalid choice: 'alpha'."), while `gcloud alpha ai model-garden models list` and `gcloud beta ai model-garden models list` exist (both on this page), so this page writes those two commands there (Adapted).
+- Caution: the `deploy` example passes the Hugging Face access token on the command line (`--hugging-face-access-token={hf_token}`), as the official docs do; a token written directly on the command line can remain in the shell history and in the process arguments.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
