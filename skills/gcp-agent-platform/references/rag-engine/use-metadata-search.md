@@ -12,7 +12,7 @@ You need an existing corpus and files; the API returns numeric `RAG_CORPUS_ID` a
 
 ### Define metadata schemas (batch create)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -56,7 +56,7 @@ Not in the official docs: `ragDataSchemas.batchCreate` returns a long-running op
 
 ### List metadata schemas
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host, and the IDs are checked (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -80,7 +80,7 @@ curl -q --globoff --fail-with-body -X GET \
 
 The attached metadata must conform to the corpus schema.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host; the IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host; the IDs are checked and the body is built with `jq`, without the top-level `parent` (Notes).
 
 ```bash
 PROJECT_ID=PROJECT_ID
@@ -126,7 +126,7 @@ Not in the official docs: `ragMetadata.batchCreate` returns a long-running opera
 
 Add a `metadata_filter` CEL (Common Expression Language) expression to a `RetrieveContexts` request; only files whose metadata matches are considered.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read as is from `query.txt` (UTF-8; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run; the source uses `except share amounts`), and the body is built with `jq --rawfile` and sent on standard input (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host, and the IDs are checked (Notes). The query text is read as is from `query.txt` (UTF-8; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run; the source uses `except share amounts`), and the body is built with `jq --rawfile` and sent on standard input (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
 
 ```bash
 PROJECT_ID=PROJECT_ID

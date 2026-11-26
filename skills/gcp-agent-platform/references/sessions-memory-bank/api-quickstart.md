@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/mem
 
 # Memory Bank API quickstart
 
-Use the Agent Platform SDK (`agentplatform`) to call Memory Bank directly: generate memories from Sessions events, upload memories, retrieve them and remove them. Use this path if you do not want an agent framework to orchestrate the calls, or you use a framework other than the Agent Development Kit (ADK). Complete "Set up for Memory Bank" first.
+Use the Agent Platform SDK (`agentplatform`) to call Memory Bank directly: generate memories from Sessions events, upload memories, retrieve them and remove them. Use this path if you do not want an agent framework to orchestrate the calls, or you use a framework other than the Agent Development Kit (ADK). Complete "Set up for Memory Bank" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/setup) first.
 
 ## Signature / Usage
 

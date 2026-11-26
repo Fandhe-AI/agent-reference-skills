@@ -16,7 +16,7 @@ POST https://vectorsearch.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATI
 
 Send the request with the body on standard input:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes). The body goes to `curl` on stdin (`-d @-`) in a here-document instead of through `request.json`, so a leftover file cannot be sent, and the `output_fields` values are arrays (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The body goes to `curl` on stdin (`-d @-`) in a here-document instead of through `request.json`, so a leftover file cannot be sent, and the `output_fields` values are arrays (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&

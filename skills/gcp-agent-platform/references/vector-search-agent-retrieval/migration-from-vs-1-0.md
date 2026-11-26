@@ -12,7 +12,7 @@ Vector Search 1.0 data moves into Agent Retrieval (formerly Vector Search 2.0) t
 
 First, create a Collection with a data schema that mirrors the structure of your Vector Search 1.0 data. Not in the official docs: `768` must match your 1.0 vectors; before creating the Collection, read the 1.0 index with `indexes.get` and set `dimensions` to its `metadata.config.dimensions` (where the 1.0 create-index request sets it; Discovery `aiplatform` leaves `metadata` to `metadataSchemaUri`). For CMEK, set `encryption_spec` in the create request: it is immutable (Discovery `vectorsearch.v1beta`), and "CMEK cannot be enabled for existing Collections." (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search-2/cmek, retrieved 2026-11-21).
 
-Adapted (not in the official docs): removed the trailing comma after the `properties` object of `embedding_metadata`, which made the JSON body invalid. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): removed the trailing comma after the `properties` object of `embedding_metadata`, which made the JSON body invalid. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -101,7 +101,7 @@ Import only into a new, empty Collection: records without an ETag override exist
 
 `contents_uri` in both examples below is a URI prefix (Discovery `vectorsearch.v1beta`), one that matches only this export, of the Vector Search 1.0 files, or of data already in the Data Object format; use a new `error_uri` prefix for each run. The data-objects page says: "Parsing handles both supported JSON shapes: the **default** format (with a top-level `vectors`/`data` object) and the **v1** format (with `embedding`, `sparse_embedding`, `restricts`, or `numeric_restricts`). The format is auto-detected per record." Its import formats include "Vector Search JSON" and "Vector Search AVRO", for "migrating an existing Vector Search (Vector Search 1.0) JSON dataset" (or AVRO) to "reuse it as-is". Neither example sets `detect_and_convert_vs1_json`, the flag the source names; the request has no such field (Notes). Data transformation shows a 1.0 record and the Data Object it becomes.
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
