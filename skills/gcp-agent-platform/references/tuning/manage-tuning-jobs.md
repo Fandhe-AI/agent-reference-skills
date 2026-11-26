@@ -12,6 +12,8 @@ List, get and cancel a supervised fine-tuning job, send a test prompt to the tun
 
 Not in the official docs for this page: `genai.Client()` reads the environment variables set in [use.md](./use.md) (`GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT`, `GOOGLE_CLOUD_LOCATION`) and uses Application Default Credentials ([gcp-auth.md](../overview-setup-sdk/gcp-auth.md)) after `GOOGLE_API_KEY` and `GEMINI_API_KEY` are unset, as in use.md. For every SDK example on this page (list, cancel, test prompt), set `GOOGLE_CLOUD_LOCATION` to the location the job was created in (`us` in use.md; `eu` for an `eu` job): `tunings.list()` lists only that location's jobs (google-genai 3.6.1 requests `projects/PROJECT/locations/LOCATION/tuningJobs`, `_api_client.py`). The `# Example response:` and `# Eg.` comments are the source's, for a `us-central1` job; for a `us` job, expect `locations/us` in the resource names.
 
+Adapted (not in the official docs): each job's `tuned_model_display_name` and `create_time` are printed after `response.name`, to tell the jobs apart by display name and creation time; either can be `None` (Notes).
+
 ```python
 from google import genai
 from google.genai.types import HttpOptions
@@ -20,7 +22,7 @@ client = genai.Client(http_options=HttpOptions(api_version="v1"))
 
 responses = client.tunings.list()
 for response in responses:
-    print(response.name)
+    print(response.name, response.tuned_model_display_name, response.create_time)
     # Example response:
     # projects/123456789012/locations/us-central1/tuningJobs/123456789012345
 ```
@@ -188,6 +190,7 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 - Agent Platform was formerly Vertex AI.
 - Adapted from the official docs: the get and cancel examples write the source's `TUNING_JOB_REGION` as `us` in the host and the path; for an `eu` job, replace `us` with `eu` in both (`aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the list example prints only `response.name` in the source; it also prints `tuned_model_display_name` and `create_time`, both `Optional` fields of `TuningJob` (google-genai 3.6.1 `google/genai/types.py`).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - The REST examples have literal placeholders (`PROJECT_ID`, `TUNING_JOB_ID` and the IDs in copy, endpoint creation and deploy) in the URL.

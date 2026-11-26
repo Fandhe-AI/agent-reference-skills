@@ -43,8 +43,6 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 | **Preference tuning** | Optimizes pairwise preferences (chosen vs. rejected responses) | Hundreds to thousands of preference pairs | Aligning model behavior with subjective human preferences, helpfulness, or conversational tone. Not in the official docs: the models the source lists for it (Gemini 2.5 Flash and Flash-Lite) are listed as retired (Notes), and the source lists no current model. |
 | **Reinforcement learning fine-tuning (RLFT)** | Generates candidate reasoning traces and responses (`MINIMAL` or `HIGH` thinking level) and maximizes scores from up to 16 weighted reward functions | Dozens to a few hundred prompts with `references` metadata | Multi-step reasoning, complex domain rules, verifiable tasks (such as code or SQL generation), and optimizing thinking models without degrading reasoning quality. |
 
-Not in the official docs: for strict output formatting, SFT teaches the format but does not make every response match a schema; when a strict format is the contract, validate each response ([supervised-tuning.md](./supervised-tuning.md), Notes).
-
 ## Notes
 
 - Adapted from the official docs: the source's environment example ends `GOOGLE_CLOUD_LOCATION=us` with the comment "Use us-central1 for Gemini 2.5 and earlier models"; it is kept here, for existing Gemini 2.5 jobs and models (listed as retired), not in the example.
@@ -55,6 +53,7 @@ Not in the official docs: for strict output formatting, SFT teaches the format b
 - Parameter-efficient (adapter) tuning updates a small subset of parameters; full fine-tuning updates all parameters and demands higher computational resources for tuning and serving. Parameter-efficient tuning is more resource efficient and can adapt with a smaller dataset.
 - Tuning checkpoints are chosen by epoch for supervised fine-tuning or by step interval (`checkpointInterval`) for RLFT.
 - Unlike SFT, which omits intermediate thinking tokens during training, RLFT directly optimizes multi-step reasoning.
+- Not in the official docs: for strict output formatting, SFT teaches the format but does not make every response match a schema; when a strict format is the contract, validate each response ([supervised-tuning.md](./supervised-tuning.md), Notes).
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (the source page has no code block).
 - Pricing is not copied: see https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing#model-tuning.
 - Product naming: Agent Platform was formerly Vertex AI.
