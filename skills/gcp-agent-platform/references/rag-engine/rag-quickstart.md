@@ -16,7 +16,7 @@ The source says "Grant roles to your user account." and lists one role, `roles/a
 
 Requires ADC (gcp-auth.md in overview-setup-sdk). The example creates a corpus; delete it when done (`delete` in manage-your-rag-corpus.md). The example prints the corpus name after creating it; if a later step fails, delete that corpus. Not in the official docs: if `create_corpus` raises `TimeoutError`, check the operation it names or list the corpora before running the example again. Not in the official docs: a corpus that has files is deleted only with `force=true` ("Otherwise, the request will only work if the RagCorpus has no RagFiles.", REST `ragCorpora.delete`, Discovery `aiplatform.v1` and `aiplatform.v1beta1`), which `client.rag.delete_corpus` in google-cloud-agentplatform 2.10.0 does not take, and the REST delete returns an operation to poll. Not in the official docs: this does not stop Spanner-mode billing; the `Unprovisioned` tier does, but "immediately deletes the dedicated Spanner instance and all RAG data in it" ([deployment-modes.md](./deployment-modes.md)), so use it only in a dedicated test project.
 
-Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The example prints the `import_files` file counts and stops unless at least one file was imported and none failed; before `print(response.text)` it stops if the prompt was blocked, the first candidate lacks `content` or `finish_reason` `STOP`, `response.text` is empty, or no `grounding_chunks` entry has `retrieved_context`, which only checks that context was retrieved, not that it supports the answer (Notes).
+Adapted (not in the official docs): the four variable lines under `# TODO(developer): Update and un-comment below lines` were un-commented as that comment instructs, keeping the source's example values; replace them with your own values. `rag_corpus.name` is printed after `create_corpus`. The example prints the `import_files` file counts and stops unless at least one file was imported and none failed; before `print(response.text)` it stops if the prompt was blocked, the first candidate lacks `content` or `finish_reason` `STOP`, `response.text` is empty, or no `grounding_chunks` entry has `retrieved_context`, which only checks that context was retrieved, not that it supports the answer (Notes). `print(response)` after `retrieve_contexts` is written to print only the number of contexts, so no retrieved text is printed (Notes).
 
 ```python
 import agentplatform
@@ -96,7 +96,7 @@ response = client.rag.retrieve_contexts(
         rag_retrieval_config=rag_retrieval_config,
     ),
 )
-print(response)
+print(len(response.contexts.contexts or []) if response.contexts else 0)
 
 # Enhance generation
 # Create a RAG retrieval tool
@@ -168,6 +168,7 @@ print(response.text)
 - This page uses the `agentplatform` package and `from google import genai`; other pages of this category use the `vertexai` rag module (`from vertexai import rag`, `from vertexai.preview import rag`).
 - The model versions page lists these retirement dates: `text-embedding-005` April 1, 2027; `gemini-3.8-flash` September 2, 2027 or later (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-quickstart (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source prints the whole `retrieve_contexts` response, whose contexts hold the retrieved `text` (google-cloud-agentplatform 2.10.0 `RagContextsContext`); the example prints only their number, and keeps the source's `print(response.text)`, the generated answer that this quickstart is about.
 
 ## Related
 

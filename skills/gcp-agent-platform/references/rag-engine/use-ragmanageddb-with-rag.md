@@ -184,7 +184,7 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 
 ### Trigger creation of the RAG Engine service agent
 
-The source runs these commands when the RAG Engine service agent isn't present yet, to trigger its creation, and then says to verify that it was created. Both calls create the service identity of `aiplatform.googleapis.com`; gcloud 593.0.0 prints `Service identity created: EMAIL` from the response. Before granting the key, check in IAM (**Include Google-provided role grants**) that `service-PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com` exists; the printed email is not necessarily that agent (Notes).
+The source runs these commands when the RAG Engine service agent isn't present yet, to trigger its creation, and then says to verify that it was created. Both calls create the service identity of `aiplatform.googleapis.com`; gcloud 593.0.0 prints `Service identity created: EMAIL` from the response. Before granting the key, check in IAM (**Include Google-provided role grants**) that `service-PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com` exists; the printed email is not necessarily that agent (Notes). The source's first step is to enable the Resource Manager API, and it gives no further step if the agent still does not appear. Not in the official docs: that agent in IAM is a precondition for CMEK, so if it does not appear, do not create a CMEK corpus and ask Google Cloud support.
 
 Adapted (not in the official docs): `--projects=PROJECT_ID` became `--project=PROJECT_ID`; the gcloud 593.0.0 help for `gcloud beta services identity create` has `--project` and no `--projects`.
 

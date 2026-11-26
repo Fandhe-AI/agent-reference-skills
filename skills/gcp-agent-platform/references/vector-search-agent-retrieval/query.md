@@ -78,7 +78,7 @@ gcloud vector-search collections data-objects query \
 
 Requires ADC (gcp-auth.md in overview-setup-sdk).
 
-Adapted (not in the official docs): added `output_fields` (Notes).
+Adapted (not in the official docs): added `output_fields` (Notes); `print(response)` is written as `print(response.name)`, so no Data Object data is printed.
 
 ```python
 from google.cloud import vectorsearch_v1
@@ -108,7 +108,7 @@ page_result = data_object_search_service_client.query_data_objects(request=reque
 
 # Handle the response
 for response in page_result:
-    print(response)
+    print(response.name)
 ```
 
 ### Count all Data Objects (aggregate)
@@ -192,6 +192,7 @@ aggregateResults:
 - Adapted from the official docs: the source shows the body on its own and sends it with `-d @request.json`; here the body goes to `curl` in a quoted here-document (`-d @-`), so an existing `request.json` is neither sent nor changed.
 - Adapted from the official docs: the Python query set no `output_fields`, so "`data` is omitted from results" (no `director` / `genre`); google-cloud-vectorsearch 0.11.6 `QueryDataObjectsRequest.output_fields` is an `OutputFields` with repeated `data_fields`, `vector_fields` and `metadata_fields`.
 - Corrected from the official docs: the REST body sent `data_fields`, `vector_fields` and `metadata_fields` as the string `"*"`. Discovery `vectorsearch` v1 and v1beta (revision 20261112) define `OutputFields.dataFields`, `vectorFields` and `metadataFields` as `"type": "array"` of `string` ("Use `"*"` in a list to return all fields of that kind."), so the body sends `["*"]`.
+- Adapted from the official docs: the source prints each whole `DataObject`, which holds its `data` and `vectors` (google-cloud-vectorsearch 0.11.6); the example prints only its `name`.
 
 ## Related
 
