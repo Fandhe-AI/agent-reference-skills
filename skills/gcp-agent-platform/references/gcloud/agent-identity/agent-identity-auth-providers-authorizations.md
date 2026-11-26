@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-identity auth-providers authorizations add-iam-policy-binding
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -84,9 +84,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:test123@example.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -333,7 +333,7 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations get-iam-policy
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -582,7 +582,7 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations remove-iam-policy-binding
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -658,13 +658,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:test123@example.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -724,7 +724,7 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations set-iam-policy
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -837,7 +837,7 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations test-iam-permissions
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1189,6 +1189,7 @@ SYNOPSIS
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist. If the whole policy must be replaced, save the current policy of the same resource with `get-iam-policy --format=json` (the POLICY_FILE description says "The output of the get-iam-policy command is a valid file"), check that the command succeeded, edit only the bindings you need while keeping the other bindings, the conditions and the `etag`, and then run `set-iam-policy` with that file; with the `etag` in the file, the call fails if the policy changed in the meantime instead of overwriting the concurrent change.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (email addresses only; the rest of the help text above is verbatim): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `test123@example.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
