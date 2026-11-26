@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-garden models deploy
 
-Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -92,7 +92,7 @@ OPTIONAL FLAGS
 
      --container-args=[ARG,...]
         Comma-separated arguments passed to the command run by the container
-        image. If not specified and no --command is provided, the container
+        image. If not specified and no --container-command is provided, the container
         image's default command is used.
 
      --container-command=[COMMAND,...]
@@ -318,7 +318,7 @@ NOTES
 
 ### gcloud ai model-garden models list-deployment-config
 
-Adapted (not in the official docs): in this help text, the `list-deployment-config` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `list-deployment-config` example names the target project with the `PROJECT_ID` placeholder; the `--hugging-face-access-token` description names `gcloud alpha ai model-garden models list` and `gcloud beta ai model-garden models list`, with the release track right after `gcloud` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -358,9 +358,9 @@ FLAGS
         The access token from Hugging Face needed to read the model artifacts
         of gated models in order to generate the deployment configs. It is only
         needed when the Hugging Face model to deploy is gated and not verified
-        by Model Garden. You can use the gcloud ai alpha/beta model-garden
-        models list command to find out which ones are verified by Model
-        Garden.
+        by Model Garden. You can use the gcloud alpha ai model-garden
+        models list or gcloud beta ai model-garden models list command to
+        find out which ones are verified by Model Garden.
 
 LIST COMMAND FLAGS
      --filter=EXPRESSION
@@ -572,6 +572,8 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `deploy` / `list-deployment-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
 - Corrected from the official docs: the `--model` description of `gcloud ai model-garden models deploy` gives the Custom Weights example `gs://-model-garden-public-us/llama3.1/Meta-Llama-3.1-8B-Instruct`, but a Cloud Storage bucket name must start and end with a number or letter (bucket naming requirements, https://docs.cloud.google.com/storage/docs/buckets; also in `cloud-storage-basics/buckets.md` of the gcp-storage skill), so `-model-garden-public-us` is not a valid bucket name; this page writes `gs://BUCKET_NAME/PATH_TO_WEIGHTS` there (Adapted).
+- Corrected from the official docs: the `--container-args` description says "If not specified and no --command is provided", but the command has no `--command` flag; the flag that sets the entrypoint is `--container-command` (SYNOPSIS; Google Cloud CLI 593.0.0: "unrecognized arguments: --command=... (did you mean '--container-command'?)"), so this page writes `--container-command` there (Adapted).
+- Corrected from the official docs: the `--hugging-face-access-token` description of `gcloud ai model-garden models list-deployment-config` says "You can use the gcloud ai alpha/beta model-garden models list command", but the release track comes right after `gcloud`: `gcloud ai alpha ...` is rejected (Google Cloud CLI 593.0.0: "(gcloud.ai) Invalid choice: 'alpha'."), while `gcloud alpha ai model-garden models list` and `gcloud beta ai model-garden models list` exist (both on this page), so this page writes those two commands there (Adapted).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
