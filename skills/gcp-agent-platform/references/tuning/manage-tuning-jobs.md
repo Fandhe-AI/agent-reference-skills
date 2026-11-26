@@ -40,6 +40,8 @@ curl -q --globoff --fail-with-body -X GET \
      "https://aiplatform.us.rep.googleapis.com/v1/projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID" )
 ```
 
+Adapted (not in the official docs): the source only defines `cancel_tuning_job`; the example also calls it with `tuning_job_name`, the full resource name of the job you checked (for example with the get example above), assigned the placeholder `projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID` (replace `PROJECT_ID` and `TUNING_JOB_ID`; `eu` for an `eu` job) (Notes).
+
 ```python
 from google import genai
 from google.genai.types import HttpOptions
@@ -51,6 +53,10 @@ def cancel_tuning_job(tuning_job_name: str) -> None:
     # Cancel the tuning job.
     # Eg. tuning_job_name = "projects/123456789012/locations/us-central1/tuningJobs/123456789012345"
     client.tunings.cancel(name=tuning_job_name)
+
+
+tuning_job_name = "projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID"
+cancel_tuning_job(tuning_job_name)
 ```
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). `TUNING_JOB_REGION` is written as `us` in the host and the path (Notes).
@@ -167,8 +173,8 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 | `GOOGLE_GENAI_USE_ENTERPRISE`, `GOOGLE_CLOUD_PROJECT` | Yes | Environment variables, as in [use.md](./use.md) | SDK examples |
 | `GOOGLE_CLOUD_LOCATION` | Yes | Environment variable: the job's location (`us` or `eu`) | SDK examples |
 | `tuning_job_name` | Yes | `projects/.../locations/.../tuningJobs/...` | SDK cancel and test prompt |
-| `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples and SDK test prompt |
-| `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel, SDK test prompt |
+| `PROJECT_ID` | Yes | Project ID; the same project in copy, endpoint creation and deploy | REST examples, SDK cancel and test prompt |
+| `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel, SDK cancel and test prompt |
 | `SRC_LOCATION` | Yes | Region of the tuned model (for example `us` or `eu`) | REST copy |
 | `MODEL_ID@VERSION_ID` | Yes | Last segment of `tunedModel.model` (for example `1234567890@1`) | REST copy |
 | `COPIED_MODEL_ID@COPIED_VERSION_ID` | Yes | Last segment of the copy operation's `response.model`, `@`, and its `response.modelVersionId` (not the source `MODEL_ID`) | REST deploy |
@@ -190,6 +196,7 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 - Agent Platform was formerly Vertex AI.
 - Adapted from the official docs: the get and cancel examples write the source's `TUNING_JOB_REGION` as `us` in the host and the path; for an `eu` job, replace `us` with `eu` in both (`aiplatform.eu.rep.googleapis.com`, https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning/use (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's cancel sample only defines `cancel_tuning_job`; the example also assigns `tuning_job_name` the placeholder `projects/PROJECT_ID/locations/us/tuningJobs/TUNING_JOB_ID`, as in the test prompt example, and calls it.
 - Adapted from the official docs: the list example prints only `response.name` in the source; it also prints `tuned_model_display_name` and `create_time`, both `Optional` fields of `TuningJob` (google-genai 3.6.1 `google/genai/types.py`).
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
