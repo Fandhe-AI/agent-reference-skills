@@ -248,7 +248,7 @@ operation = client.sessions.delete(name=session.name)
 print(operation.name)
 ```
 
-Not in the official docs: treat the session as deleted only when that operation is done without `error` (not with the `v1` request of Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` with `operations.get` on `v1beta1`, the API version google-cloud-agentplatform 2.10.0 sends on (see the polling request in api-quickstart.md; `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`), on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`.
+Not in the official docs: treat the session as deleted only when that operation is done without `error` (not with the `v1` request of Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` with `operations.get` on `v1beta1`, the API version google-cloud-agentplatform 2.10.0 sends on (see the polling request in api-quickstart.md; `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`), on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`. If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes).
 
@@ -273,7 +273,7 @@ if created_runtime_name:
     print(operation.name)
 ```
 
-Not in the official docs: treat the instance as deleted only when that operation is done without `error` (not with the `v1` request of Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` with `operations.get` on `v1beta1`, the API version google-cloud-agentplatform 2.10.0 sends on (see the polling request in api-quickstart.md; `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`), on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`.
+Not in the official docs: treat the instance as deleted only when that operation is done without `error` (not with the `v1` request of Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` with `operations.get` on `v1beta1`, the API version google-cloud-agentplatform 2.10.0 sends on (see the polling request in api-quickstart.md; `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`), on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`. If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value.
 
 ## Options / Props
 

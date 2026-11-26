@@ -150,7 +150,7 @@ print(operation.name)
 
 Not in the official docs: the call returns the operation without waiting; treat the memory as deleted only when that operation is done without `error`. Request the printed `operation.name` as is (`OPERATION_NAME`) with `operations.get` on the API version and host the SDK sent the delete to: `v1beta1` (google-cloud-agentplatform 2.10.0 uses google-genai's default for Agent Platform, `v1beta1` unless `GOOGLE_GENAI_API_VERSION` is set) and `LOCATION-aiplatform.googleapis.com` for a region (for `global`, `us` or `eu`, the hosts on manage-with-api.md). Discovery `aiplatform.v1beta1` has `operations.get` (`GET v1beta1/{+name}`) for both `memoryBanks/*/operations/*` and `memoryBanks/*/memories/*/operations/*` names. Repeat until `done` is true.
 
-Adapted (not in the official docs): this polling request is not in the source. It uses `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`; the token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace, and `TOKEN` is not exported to `curl`, as in the REST examples of manage-with-api.md (Notes).
+Adapted (not in the official docs): this polling request is not in the source. It uses `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`; the token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace, and `TOKEN` is not exported to `curl`, as in the REST examples of manage-with-api.md (Notes). If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value.
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -187,7 +187,7 @@ else:
     print(operation.name)
 ```
 
-Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount` if there is a `response`. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above (under its conditions), which checks `memory.scope == SCOPE` first.
+Not in the official docs: if a name is printed, poll it with `operations.get` (`GET v1beta1/{+name}`, Discovery `aiplatform.v1beta1`) until `done`, stop on `error`, and read `response.purgeCount` if there is a `response`. If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value. Do not rerun it with `force=True`: `scope.user_id="..."` also matches memories whose scope has other keys (such as `session_id`), Discovery documents no exact-scope purge filter, and the dry run does not fix the set (with `force` false the request "will be validated but not executed", Discovery `aiplatform.v1beta1`), so a forced purge can irreversibly delete other scopes' memories and ones generated after the dry run. To delete, iterate `client.memory_banks.memories.list` over all pages (`filter` supports `scope` "as a JSON string with equality match only" and `topics`), keep the IDs (the last segment of each name) you select and delete each with the By resource name example above (under its conditions), which checks `memory.scope == SCOPE` first.
 
 ### Clean up
 
@@ -209,7 +209,7 @@ if created_runtime_name:
     print(operation.name)
 ```
 
-Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name with the polling request under Remove memories above, on `v1beta1`, the API version the same `client` sent the deletes on, and on the same host the delete went to (for `global`, `us` or `eu`, not `LOCATION-aiplatform.googleapis.com`; the hosts are on manage-with-api.md) (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`).
+Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name with the polling request under Remove memories above, on `v1beta1`, the API version the same `client` sent the deletes on, and on the same host the delete went to (for `global`, `us` or `eu`, not `LOCATION-aiplatform.googleapis.com`; the hosts are on manage-with-api.md) (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1beta1/{+name}` in Discovery `aiplatform.v1beta1`). If `GOOGLE_GENAI_API_VERSION` is set, replace `v1beta1` in the URL with its value.
 
 ## Options / Props
 
