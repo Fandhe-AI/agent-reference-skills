@@ -153,9 +153,9 @@ curl -q --globoff --fail-with-body -X POST \
      }' )
 ```
 
-Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Before deploying, show what this run created and check it by eye: the copied version with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models/MODEL_ID@VERSION_ID` (`models.get` takes `@` and a version ID), `MODEL_ID` being the last segment of the copy operation's `response.model` and `VERSION_ID` its `response.modelVersionId`, and the endpoint with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID`, `ENDPOINT_ID` being the last segment of the endpoint creation operation's `response.name`. Deploy only if both are the ones this run created (display name and create time) and the endpoint has no `deployedModels`, then put those IDs in the request below. Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: `trafficSplit` overwrites the split.
+Not in the official docs: copy, endpoint creation and the `deployModel` call below return long-running operations (Discovery `aiplatform.v1`). Poll each operation's `name` with `operations.get` until `done` is true, and stop if `error` is set; wait for the `deployModel` operation before sending requests to the endpoint. Before deploying, show what this run created and check it by eye: the copied version with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/models/COPIED_MODEL_ID@COPIED_VERSION_ID` (`models.get` takes `@` and a version ID), `COPIED_MODEL_ID` being the last segment of the copy operation's `response.model` and `COPIED_VERSION_ID` its `response.modelVersionId`; the copy request sets no `modelId`, so the copy gets a new ID, and the deploy uses that ID from `response.model`, not the source `MODEL_ID`; and the endpoint with `GET https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID`, `ENDPOINT_ID` being the last segment of the endpoint creation operation's `response.name`. Deploy only if both are the ones this run created (display name and create time) and the endpoint has no `deployedModels`, then put those IDs in the request below. Use a new endpoint only for this, with no other deploy or traffic change until `deployModel` is done: `trafficSplit` overwrites the split.
 
-Adapted (not in the official docs): `MODEL_ID` is written as `MODEL_ID@VERSION_ID`, the copied version checked above, and `"trafficSplit": {"0": 100}` is added, so the new endpoint sends its traffic to this model (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
+Adapted (not in the official docs): `MODEL_ID` is written as `COPIED_MODEL_ID@COPIED_VERSION_ID`, the copied version checked above, and `"trafficSplit": {"0": 100}` is added, so the new endpoint sends its traffic to this model (Notes). Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
 ```bash
 ( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
@@ -165,7 +165,7 @@ curl -q --globoff --fail-with-body -X POST \
      "https://aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/global/endpoints/ENDPOINT_ID:deployModel" \
      -d '{
        "deployedModel": {
-         "model": "projects/PROJECT_ID/locations/global/models/MODEL_ID@VERSION_ID",
+         "model": "projects/PROJECT_ID/locations/global/models/COPIED_MODEL_ID@COPIED_VERSION_ID",
          "displayName": "tuned_deploy_model",
          "automaticResources": {"minReplicaCount": 1, "maxReplicaCount": 1}
        },
@@ -188,7 +188,8 @@ The source calls `models.delete` (`DELETE .../models/MODEL_ID`), which deletes t
 | `LOCATION` | Yes | `us` or `eu` (the source's `TUNING_JOB_REGION`) | REST get and cancel |
 | `TUNING_JOB_ID` | Yes | Last segment of the job's name | REST get and cancel |
 | `SRC_LOCATION` | Yes | Region of the tuned model (for example `us` or `eu`) | REST copy |
-| `MODEL_ID@VERSION_ID` | Yes | Copy: last segment of `tunedModel.model` (for example `1234567890@1`); deploy: the copied model's ID and `response.modelVersionId` | REST copy and deploy |
+| `MODEL_ID@VERSION_ID` | Yes | Last segment of `tunedModel.model` (for example `1234567890@1`) | REST copy |
+| `COPIED_MODEL_ID@COPIED_VERSION_ID` | Yes | Last segment of the copy operation's `response.model`, `@`, and its `response.modelVersionId` (not the source `MODEL_ID`) | REST deploy |
 | `ENDPOINT_ID` | Yes | Last segment of the endpoint creation operation's `response.name` | REST deploy |
 
 ## Notes

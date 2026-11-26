@@ -38,7 +38,7 @@ export GOOGLE_GENAI_USE_ENTERPRISE=True
 | Tuning method | How it works | Typical dataset size | Best suited for |
 |---|---|---|---|
 | **Supervised fine-tuning (SFT)** | Trains on labeled input-output demonstrations | Hundreds to thousands of labeled examples | Strict output formatting, classification, sentiment analysis, entity extraction, and domain-specific style or tone. |
-| **Preference tuning** | Optimizes pairwise preferences (chosen vs. rejected responses) | Hundreds to thousands of preference pairs | Aligning model behavior with subjective human preferences, helpfulness, or conversational tone. |
+| **Preference tuning** | Optimizes pairwise preferences (chosen vs. rejected responses) | Hundreds to thousands of preference pairs | Aligning model behavior with subjective human preferences, helpfulness, or conversational tone. Not in the official docs: the models the source lists for it (Gemini 2.5 Flash and Flash-Lite) are listed as retired (Notes), and the source lists no current model. |
 | **Reinforcement learning fine-tuning (RLFT)** | Generates candidate reasoning traces and responses (`MINIMAL` or `HIGH` thinking level) and maximizes scores from up to 16 weighted reward functions | Dozens to a few hundred prompts with `references` metadata | Multi-step reasoning, complex domain rules, verifiable tasks (such as code or SQL generation), and optimizing thinking models without degrading reasoning quality. |
 
 ## Notes
