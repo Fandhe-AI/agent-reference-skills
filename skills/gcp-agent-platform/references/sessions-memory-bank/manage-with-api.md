@@ -158,7 +158,7 @@ ttl_session_name = ttl_operation.response.name
 
 Not in the official docs: `client.sessions.get` takes no `user_id` (Adapted note below), so the example checks the returned session itself. Grant the `aiplatform.sessions.*` permissions only to that backend's service identity, not to end users, so that every call goes through this check. The check and the get, append or delete after it are separate requests, so on a shared backend use these examples only where no session ID can be reused for another user in between (Create a session); otherwise give each user a separate Runtime.
 
-Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. `owned_session` takes only a session ID, stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose, then requires the session's `user_id` to equal `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input), else raises `PermissionError`; each example below calls it first. `REQUESTED_SESSION_ID` (in a server, the ID from the request) is the last segment of `created_session_name` from Create a session (Notes).
+Adapted (not in the official docs): removed `user_id=USER_ID, # Required`, because `client.sessions.get` in google-cloud-agentplatform 2.10.0 takes only `name` and `config` (keyword-only), so an extra `user_id` keyword raises `TypeError`. `owned_session` takes only a session ID, stops with `PermissionError` unless the whole ID matches the pattern (Notes), builds the name under `ALLOWED_RUNTIME_NAME`, the Runtime name your server chose, then requires the session's `user_id` to equal `AUTHENTICATED_USER_ID`, the user ID your server took from the caller's authentication (never from request input), else raises `PermissionError`; each example below calls it first. `REQUESTED_SESSION_ID` (in a server, the ID from the request) is the last segment of `created_session_name` from Create a session (Notes); the example stops if `created_session_name` is not set.
 
 ```python
 import re
@@ -174,6 +174,8 @@ def owned_session(session_id):
         raise PermissionError("the session does not belong to the caller")
     return s
 
+if not created_session_name:
+    raise SystemExit("no session name: check the result of Create a session")
 REQUESTED_SESSION_ID = created_session_name.rpartition("/")[2]
 session = owned_session(REQUESTED_SESSION_ID)
 # session.name will correspond to
