@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai model-garden models deploy
 
-Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the description of the first `deploy` example names the model as the command passes it (`google/gemma2@gemma-2-9b`) (Notes); the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions give their example as the comma-separated list `cat,/tmp/healthy` that the flags take (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `deploy` example names the target project with the `PROJECT_ID` placeholder, also in its description; the Custom Weights example in the `--model` description uses the placeholder `gs://BUCKET_NAME/PATH_TO_WEIGHTS` instead of an invalid bucket name (Notes); the description of the first `deploy` example names the model as the command passes it (`google/gemma2@gemma-2-9b`) (Notes); the `--container-args` description names the `--container-command` flag instead of `--command`, which is not a flag of this command (Notes); the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions give their example as the comma-separated list `cat,/tmp/healthy` that the flags take (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -47,14 +47,14 @@ SYNOPSIS
 
 EXAMPLES
     To deploy a Model Garden model google/gemma2@gemma-2-9b under project
-    example in region us-central1, run:
+    PROJECT_ID in region us-central1, run:
 
         $ gcloud ai model-garden models deploy \
             --model=google/gemma2@gemma-2-9b --project=PROJECT_ID \
             --region=us-central1
 
     To deploy a Hugging Face model meta-llama/Meta-Llama-3-8B under project
-    example in region us-central1, run:
+    PROJECT_ID in region us-central1, run:
 
         $ gcloud ai model-garden models deploy \
             --model=meta-llama/Meta-Llama-3-8B \
@@ -575,6 +575,7 @@ SYNOPSIS
 - Corrected from the official docs: the `--container-args` description says "If not specified and no --command is provided", but the command has no `--command` flag; the flag that sets the entrypoint is `--container-command` (SYNOPSIS; Google Cloud CLI 593.0.0: "unrecognized arguments: --command=... (did you mean '--container-command'?)"), so this page writes `--container-command` there (Adapted).
 - Corrected from the official docs: the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions say "An example of this argument would be ["cat", "/tmp/healthy"].", but both flags are comma-separated lists (`[HEALTH_PROBE_EXEC,...]` / `[STARTUP_PROBE_EXEC,...]` in the SYNOPSIS; `type=arg_parsers.ArgList()` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0): `ArgList()` turns `cat,/tmp/healthy` into the two-element list `cat`, `/tmp/healthy`, while it turns the JSON-style value into the elements `["cat"` and ` "/tmp/healthy"]`. This page writes `cat,/tmp/healthy` there (Adapted).
 - Corrected from the official docs: the `--hugging-face-access-token` description of `gcloud ai model-garden models list-deployment-config` says "You can use the gcloud ai alpha/beta model-garden models list command", but the release track comes right after `gcloud`: `gcloud ai alpha ...` is rejected (Google Cloud CLI 593.0.0: "(gcloud.ai) Invalid choice: 'alpha'."), while `gcloud alpha ai model-garden models list` and `gcloud beta ai model-garden models list` exist (both on this page), so this page writes those two commands there (Adapted).
+- Source inconsistency: the first `gcloud ai model-garden models list` example says "To list all models in Model Garden, run:" with `gcloud ai model-garden models list` and no flags, but `--limit` has "The default is 1000." and the Note in the same EXAMPLES says "Since the number of Hugging Face models is large, the default limit is set to 500 with a page size of 100 when listing supported Hugging Face models." and "To list all models in Model Garden, use --limit=unlimited." Run unchanged, the example returns at most 1000 models (500 when listing Hugging Face models); add `--limit=unlimited`, as that Note says, to list all of them. The example is left as it is.
 - Corrected from the official docs (the text is left verbatim in the help text above): the `--model` description of `gcloud ai model-garden models list-deployment-config` begins with "The model to be deployed.", the text of `gcloud ai model-garden models deploy`. This command does not deploy the model: its help has no DESCRIPTION section, and its NAME line says that it lists "the machine specifications supported by and verified for a model in Model Garden" (`surface/ai/model_garden/models/list_deployment_config.py` of Google Cloud CLI 593.0.0: "The command lists the deployment configurations of a given model supported by Model Garden."), so `--model` names the model whose supported machine specifications are listed, in the format that the rest of the description gives. The `## Options / Props` table notes the same correction.
 - Caution: the `deploy` example passes the Hugging Face access token on the command line (`--hugging-face-access-token={hf_token}`), as the official docs do; a token written directly on the command line can remain in the shell history and in the process arguments.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

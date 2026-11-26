@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai indexes create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` example passes the full resource name of a key to `--encryption-kms-key-name`, the form that the flag description gives, also in its description (Notes); the `stream-update` choice of `--index-update-method` names the `remove-datapoints` command instead of `delete-datapoints`, which does not exist (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; the `create` example passes the full resource name of a key to `--encryption-kms-key-name`, the form that the flag description gives, also in its description (Notes); the `stream-update` choice of `--index-update-method` names the `remove-datapoints` command instead of `delete-datapoints`, which does not exist (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -25,7 +25,7 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To create an index under project example in region us-central1, encrypted
+    To create an index under project PROJECT_ID in region us-central1, encrypted
     with KMS key projects/PROJECT_ID/locations/KMS_LOCATION/keyRings/KEYRING/cryptoKeys/KEY, run:
 
         $ gcloud ai indexes create --display-name=index --description=test \
@@ -416,7 +416,7 @@ NOTES
 
 ### gcloud ai indexes update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INDEX_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the `update` example passes the `INDEX` positional argument that the SYNOPSIS requires (as `INDEX_ID`), also in its description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INDEX_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; the `update` example passes the `INDEX` positional argument that the SYNOPSIS requires (as `INDEX_ID`), also in its description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME

@@ -730,7 +730,7 @@ DESCRIPTION
 
 EXAMPLES
     To update display name of model deployment monitoring job MONITORING_JOB_ID under project
-    example in region us-central1, run:
+    PROJECT_ID in region us-central1, run:
 
         $ gcloud ai model-monitoring-jobs update MONITORING_JOB_ID \
             --display-name=new-name --project=PROJECT_ID --region=us-central1
