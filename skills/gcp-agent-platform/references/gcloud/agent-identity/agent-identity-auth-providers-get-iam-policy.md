@@ -139,8 +139,20 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Group | Description |
+| --- | --- | --- | --- | --- |
+| `gcloud agent-identity auth-providers get-iam-policy` | `AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authProvider or fully qualified identifier for the authProvider. |
+| `gcloud agent-identity auth-providers get-iam-policy` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authProvider resource. |
+| `gcloud agent-identity auth-providers get-iam-policy` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | — | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud agent-identity auth-providers get-iam-policy` | `--limit=LIMIT` | LIST COMMAND FLAGS | — | Maximum number of resources to list. |
+| `gcloud agent-identity auth-providers get-iam-policy` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | — | Some services group resource list output into pages. |
+| `gcloud agent-identity auth-providers get-iam-policy` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | — | Comma-separated list of resource field key names to sort by. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them (for a command that has no GA version, the help of the track that carries the EXAMPLES on this page); each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the conditions that the help gives for the groups an argument is nested in (for example "This must be specified. / At most one of these can be specified:"), so a flag in REQUIRED FLAGS is required only as those conditions say; sub-groups and the conditions inside each description (such as "must be specified if any of the other arguments in this group are specified") are in the help text. Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

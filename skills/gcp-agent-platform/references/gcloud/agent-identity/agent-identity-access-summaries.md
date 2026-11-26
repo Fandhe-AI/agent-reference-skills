@@ -222,8 +222,22 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Group | Description |
+| --- | --- | --- | --- | --- |
+| `gcloud agent-identity access-summaries describe` | `ACCESS_SUMMARY` | POSITIONAL ARGUMENTS | This must be specified. | ID of the accessSummary or fully qualified identifier for the accessSummary. |
+| `gcloud agent-identity access-summaries describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the accessSummary resource. |
+| `gcloud agent-identity access-summaries list` | `--location=LOCATION` | REQUIRED FLAGS | This must be specified. | ID of the location or fully qualified identifier for the location. |
+| `gcloud agent-identity access-summaries list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | — | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud agent-identity access-summaries list` | `--limit=LIMIT` | LIST COMMAND FLAGS | — | Maximum number of resources to list. |
+| `gcloud agent-identity access-summaries list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | — | Some services group resource list output into pages. |
+| `gcloud agent-identity access-summaries list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | — | Comma-separated list of resource field key names to sort by. |
+| `gcloud agent-identity access-summaries list` | `--uri` | LIST COMMAND FLAGS | — | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them (for a command that has no GA version, the help of the track that carries the EXAMPLES on this page); each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the conditions that the help gives for the groups an argument is nested in (for example "This must be specified. / At most one of these can be specified:"), so a flag in REQUIRED FLAGS is required only as those conditions say; sub-groups and the conditions inside each description (such as "must be specified if any of the other arguments in this group are specified") are in the help text. Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

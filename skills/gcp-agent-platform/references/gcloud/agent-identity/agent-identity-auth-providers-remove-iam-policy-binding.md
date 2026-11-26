@@ -138,8 +138,18 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Group | Description |
+| --- | --- | --- | --- | --- |
+| `gcloud agent-identity auth-providers remove-iam-policy-binding` | `AUTH_PROVIDER` | POSITIONAL ARGUMENTS | This must be specified. | ID of the authProvider or fully qualified identifier for the authProvider. |
+| `gcloud agent-identity auth-providers remove-iam-policy-binding` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the authProvider resource. |
+| `gcloud agent-identity auth-providers remove-iam-policy-binding` | `--member=PRINCIPAL` | REQUIRED FLAGS | — | The principal to remove the binding for. |
+| `gcloud agent-identity auth-providers remove-iam-policy-binding` | `--role=ROLE` | REQUIRED FLAGS | — | The role to remove the principal from. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them (for a command that has no GA version, the help of the track that carries the EXAMPLES on this page); each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the conditions that the help gives for the groups an argument is nested in (for example "This must be specified. / At most one of these can be specified:"), so a flag in REQUIRED FLAGS is required only as those conditions say; sub-groups and the conditions inside each description (such as "must be specified if any of the other arguments in this group are specified") are in the help text. Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Role ID: `roles/agentidentity.user` is written as in `gcloud help`, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14); before running the example, confirm that the role exists and can be granted on the target resource (for example with `gcloud iam roles describe roles/agentidentity.user`), or use a role you have confirmed.
 - Corrected from the official docs (email addresses only; the rest of the help text above is verbatim): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `test123@example.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.

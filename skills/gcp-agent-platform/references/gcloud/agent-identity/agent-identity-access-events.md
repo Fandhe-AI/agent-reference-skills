@@ -45,8 +45,22 @@ EXAMPLES
           --project="my-project"
 ```
 
+## Options / Props
+
+| Command | Argument | Help section | Group | Description |
+| --- | --- | --- | --- | --- |
+| `gcloud alpha agent-identity access-events describe` | `ACCESS_EVENT` | POSITIONAL ARGUMENTS | This must be specified. | ID of the accessEvent or fully qualified identifier for the accessEvent. |
+| `gcloud alpha agent-identity access-events describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | This must be specified. | The location id of the accessEvent resource. |
+| `gcloud alpha agent-identity access-events list` | `--location=LOCATION` | REQUIRED FLAGS | — | Location to list access events for. |
+| `gcloud alpha agent-identity access-events list` | `--filter=EXPRESSION` | LIST COMMAND FLAGS | — | Apply a Boolean filter EXPRESSION to each resource item to be listed. |
+| `gcloud alpha agent-identity access-events list` | `--limit=LIMIT` | LIST COMMAND FLAGS | — | Maximum number of resources to list. |
+| `gcloud alpha agent-identity access-events list` | `--page-size=PAGE_SIZE` | LIST COMMAND FLAGS | — | Some services group resource list output into pages. |
+| `gcloud alpha agent-identity access-events list` | `--sort-by=[FIELD,...]` | LIST COMMAND FLAGS | — | Comma-separated list of resource field key names to sort by. |
+| `gcloud alpha agent-identity access-events list` | `--uri` | LIST COMMAND FLAGS | — | Print a list of resource URIs instead of the default output, and change the command output to a list of URIs. |
+
 ## Notes
 
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them (for a command that has no GA version, the help of the track that carries the EXAMPLES on this page); each description is the first sentence of the help description, verbatim. Group lists, from the outermost, the conditions that the help gives for the groups an argument is nested in (for example "This must be specified. / At most one of these can be specified:"), so a flag in REQUIRED FLAGS is required only as those conditions say; sub-groups and the conditions inside each description (such as "must be specified if any of the other arguments in this group are specified") are in the help text. Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs: the `gcloud alpha agent-identity access-events describe` example in `gcloud alpha agent-identity access-events describe --help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders (`ACCESS_EVENT --location=LOCATION`), plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property, so replace them with your values.
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26), like the rest of the help text, except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha.
