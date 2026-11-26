@@ -76,7 +76,7 @@ retrieved_memories = client.memory_banks.memories.retrieve(
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 - Memory Bank is for stateful, personalized agents; unlike RAG, whose knowledge base is static and external, its memories evolve with context provided by the agent. Typical uses: long-term personalization, LLM-driven knowledge extraction, dynamic and evolving context.
 - Prompt injection and memory poisoning: see the governance bullets in these Notes; this is the agent builder's responsibility in addition to Agent Platform shared responsibility.
-- The block above is the only code on the source page; its `...` elisions are the source's.
+- The memory example under Memory shape is the only code on this source page; its `...` elisions are the source's. The retrieval example under Retrieve memories by scope is taken from the API quickstart page (https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank/api-quickstart), as its lead says.
 - The source links a quickstart (ADK), setup, event ingestion, fetch memories, revisions, IAM conditions and Memory Bank ADK usage; those pages are not in this category.
 - Adapted from the official docs: the retrieve example used `scope={"user_id": "123"}` and the comment `# Retrieve memories for User ID 123.`; it builds `SCOPE` from `AUTHENTICATED_USER_ID` instead.
 - Not in the official docs: `.page` is only the first page ("at most 3 memories" by default); to enumerate a scope, iterate `client.memory_banks.memories.list` with the `scope` filter (api-quickstart.md Notes).
