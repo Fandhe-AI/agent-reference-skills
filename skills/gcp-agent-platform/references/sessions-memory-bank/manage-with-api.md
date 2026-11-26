@@ -113,22 +113,16 @@ POST https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/loca
 }
 ```
 
-Run the following command; it sends the body on standard input:
+Run the following command:
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The user ID is read from `user-id.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run), and the body is built from it with `jq` and goes to `curl` on stdin instead of through `request.json`, so a leftover file cannot be sent (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The body is written with `-d` instead of `request.json`, and `USER_ID` is quoted because `Session.userId` is a string (Notes).
 
 ```bash
-( set +x; set +a; unset TOKEN BODY
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-BODY=$(set -o pipefail; head -c 1048577 user-id.txt | jq -n --rawfile userId /dev/stdin 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
-{
-  "userId": ($userId | text("user-id.txt"))
-}') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
      -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
      -H "Content-Type: application/json; charset=utf-8" \
-     --data-binary @- \
+     -d '{"userId": "USER_ID"}' \
      "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions" )
 ```
 
@@ -310,7 +304,7 @@ Not in the official docs: treat the instance as deleted only when that operation
 - The source's REST "Append an event" section repeats the create-session request (`POST .../sessions` with `{"userId": USER_ID}`) rather than an `events:append` request, so no REST append example is kept here. The Console and PowerShell forms, and the absolute-time `expire_time` Python example, are also omitted.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing).
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
-- Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; here the body goes to `curl` on standard input (`--data-binary @-`), so an existing `request.json` is neither sent nor changed. `Session.userId` is a string (Discovery `aiplatform.v1beta1`), so the body is built with `jq -n --rawfile` (jq 1.6 or later), which JSON-escapes any `"` or `\` in `USER_ID`; the ID is read from `user-id.txt` as data and is in no process argument, so spaces, quotes and `$(...)` stay literal, and an empty or missing file stops the command.
+- Adapted from the official docs: the source sends `{"userId": USER_ID}` with `-d @request.json`; the example writes the body with `-d` and quotes `USER_ID`, because `Session.userId` is a string (Discovery `aiplatform.v1beta1`). A `"` or `\` in it must be escaped as JSON, and a `'` cannot appear inside the single-quoted body.
 - The REST examples keep the source's region host `LOCATION-aiplatform.googleapis.com`; `global` uses `aiplatform.googleapis.com` and `us` / `eu` use `aiplatform.us.rep.googleapis.com` / `aiplatform.eu.rep.googleapis.com` (https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations, retrieved 2026-11-24).
 - Adapted from the official docs: the source prints whole `Session` and `SessionEvent` objects, which hold `session_state` and the event `content` and `raw_event` (google-cloud-agentplatform 2.10.0 `types/common.py`); the examples print only their `name`.
 

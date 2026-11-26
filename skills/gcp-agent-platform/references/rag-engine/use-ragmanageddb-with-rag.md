@@ -40,35 +40,22 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with KNN (REST)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). A `case` check builds the API host from `LOCATION` and stops unless it is one of the Supported regions in [rag-overview.md](./rag-overview.md) (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); the body is built with `jq` (Notes). `PROJECT_ID` must be ASCII letters, digits and `-` only (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
 
 ```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-
-( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-case "${LOCATION}" in
-  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-BODY=$(set -o pipefail; head -c 1048577 corpus-display-name.txt | jq -n --rawfile name /dev/stdin 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
-{
-      "display_name" : ($name | text("corpus-display-name.txt")),
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
+-d '{
+      "display_name" : "CORPUS_DISPLAY_NAME",
       "vector_db_config": {
         "ragManagedDb": {
           "knn": {}
         }
       }
-    }') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
---data-binary @- \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+    }' )
 ```
 
 Not in the official docs: the `ragCorpora.create` and `ragFiles.import` requests on this page return a long-running operation (Discovery `aiplatform.v1beta1` and `aiplatform.v1`); poll its `name` on the same host and API version with `GET /VERSION/OPERATION_NAME` (`operations.get`) until `done` is true, and stop on `error`, before the next step; for `ragFiles.import`, also, reading a missing count as 0, stop if `response.failedRagFilesCount` is above 0 or if `response.importedRagFilesCount` and `response.skippedRagFilesCount` are both 0 (0 imported with skipped files is an unchanged re-import) (`ImportRagFilesResponse` in google-cloud-aiplatform 2.10.0; its int64 counts are JSON strings and may be absent when 0).
@@ -106,80 +93,45 @@ rag_corpus = rag.create_corpus(
 
 ### Create a corpus with ANN (REST, Preview)
 
-Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); `TREE_DEPTH` must be 2 or 3 and `LEAF_COUNT` 1 to 2147483647 (`int32`), and the body is built with `jq` (Notes). `PROJECT_ID` must be ASCII letters, digits and `-` only (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): Added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). Replace `TREE_DEPTH` with 2 or 3 and `LEAF_COUNT` with a whole number (unquoted). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
 
 ```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-TREE_DEPTH=TREE_DEPTH
-LEAF_COUNT=LEAF_COUNT
-
-( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${LOCATION}" in
-  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-case "$TREE_DEPTH" in 2|3) ;; *) echo "TREE_DEPTH must be 2 or 3" >&2; exit 1 ;; esac
-case "$LEAF_COUNT" in ""|*[^$DIGIT]*|???????????*) echo "LEAF_COUNT must be digits, 1 to 2147483647" >&2; exit 1 ;; esac
-[ "$LEAF_COUNT" -ge 1 ] && [ "$LEAF_COUNT" -le 2147483647 ] || { echo "LEAF_COUNT must be digits, 1 to 2147483647" >&2; exit 1; }
-BODY=$(set -o pipefail; head -c 1048577 corpus-display-name.txt | jq -n --rawfile name /dev/stdin --arg depth "$TREE_DEPTH" --arg leaves "$LEAF_COUNT" 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
-{
-      "display_name" : ($name | text("corpus-display-name.txt")),
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
+-H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
+-H "Content-Type: application/json" \
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
+-d '{
+      "display_name" : "CORPUS_DISPLAY_NAME",
       "vector_db_config": {
         "ragManagedDb": {
           "ann": {
-            "tree_depth": ($depth | tonumber),
-            "leaf_count": ($leaves | tonumber)
+            "tree_depth": TREE_DEPTH,
+            "leaf_count": LEAF_COUNT
           }
         }
       }
-    }') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
--H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
--H "Content-Type: application/json" \
---data-binary @- \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+    }' )
 ```
 
 ### Import data and rebuild the ANN index (REST, Preview)
 
-Adapted (not in the official docs): `<true/false>` became `true` (set `false` to skip the rebuild); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host (Notes). `PROJECT_ID`, `LOCATION` and `CORPUS_ID` are set at the top, and the Cloud Storage URI is read from `gcs-uri.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); `REBUILD_ANN_INDEX` must be `true` or `false`, and the body is built with `jq` (Notes). `PROJECT_ID` must be ASCII letters, digits and `-` only, and `CORPUS_ID` digits (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): `<true/false>` is written as the placeholder `REBUILD_ANN_INDEX` (replace it with `true` or `false`, unquoted); `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string); the trailing comma after it, which made the JSON invalid, was removed. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
 
 ```bash
-PROJECT_ID=PROJECT_ID
-LOCATION=LOCATION
-CORPUS_ID=CORPUS_ID
-REBUILD_ANN_INDEX=true
-
-( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-case "${LOCATION}" in
-  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-case "${CORPUS_ID}" in ""|*[^$DIGIT]*) echo "CORPUS_ID must be digits" >&2; exit 1 ;; esac
-case "$REBUILD_ANN_INDEX" in true|false) ;; *) echo "REBUILD_ANN_INDEX must be true or false" >&2; exit 1 ;; esac
-BODY=$(set -o pipefail; head -c 1048577 gcs-uri.txt | jq -n --rawfile uri /dev/stdin --arg rebuild "$REBUILD_ANN_INDEX" 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
-{
-  "import_rag_files_config": {
-    "gcs_source": {
-      "uris": [($uri | text("gcs-uri.txt"))]
-      },
-    "rebuild_ann_index": ($rebuild == "true")
-  }
-}') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
---data-binary @- \
-"https://${API_HOST}/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora/${CORPUS_ID}/ragFiles:import" )
+"https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/ragCorpora/CORPUS_ID/ragFiles:import" \
+-d '{
+  "import_rag_files_config": {
+    "gcs_source": {
+      "uris": ["GCS_URI"]
+      },
+    "rebuild_ann_index": REBUILD_ANN_INDEX
+  }
+}' )
 ```
 
 ### Trigger creation of the RAG Engine service agent
@@ -236,34 +188,20 @@ rag_corpus = rag.create_corpus(display_name=DISPLAY_NAME, encryption_spec=Encryp
 
 ### Create a corpus with CMEK (REST)
 
-Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments were rewritten as shell assignments, and the display name comes from a file instead. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`, and double-quoted the URL. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The same `case` check picks the host (Notes). The display name is read from `corpus-display-name.txt` (UTF-8, trailing newlines dropped; U+FFFD, which `jq` writes for invalid bytes, or NUL stops it) in `RUN_DIR` (an empty directory made for this run only and not shared with another run); the body is built with `jq` (Notes). `PROJECT_ID` must be ASCII letters, digits and `-` only (Notes). Each input file is read once, at most 1 MiB + 1 byte (`head -c` piped to `jq --rawfile ... /dev/stdin` with `pipefail`, so a failed read stops it), and one over 1 MiB stops it before the token (a local guard, not an API limit).
+Adapted (not in the official docs): the source wrote `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`, which is not a shell assignment) and set `DISPLAY_NAME` while the request body uses `${CORPUS_DISPLAY_NAME}`; the assignments are dropped and the placeholders are written in the URL and the body. Also added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments and trace; `TOKEN` is not exported to `curl` (Notes). The source's shell variables are written as literal placeholders: replace `LOCATION` in both the host and the path with a region of the Supported regions table in [rag-overview.md](./rag-overview.md) (some regions need an allowlist; see that table and its Notes) and the other placeholders with your values (Notes).
 
 ```bash
-PROJECT_ID=YOUR_PROJECT_ID
-LOCATION=YOUR_RAG_ENGINE_LOCATION
-KMS_KEY_NAME=YOUR_KMS_KEY_NAME
-
-( set +x; set +a; unset TOKEN BODY API_HOST
-CDPATH= cd -- "${RUN_DIR:?set RUN_DIR}/." || exit 1
-case "${LOCATION}" in
-  us-central1|us-east4|us-east1|europe-west3|europe-west4|asia-east1|asia-northeast1|asia-northeast3|asia-south1|asia-southeast1|europe-central2|europe-north1|europe-southwest1|europe-west1|europe-west2|europe-west6|europe-west8|europe-west9|us-east5|us-south1|us-west1|us-west4) API_HOST="${LOCATION}-aiplatform.googleapis.com" ;;
-esac
-[ -n "${API_HOST:-}" ] || { echo "unsupported LOCATION" >&2; exit 1; }
-LOWER=abcdefghijklmnopqrstuvwxyz DIGIT=0123456789
-case "${PROJECT_ID}" in ""|*[^$LOWER$DIGIT-]*) echo "unsupported PROJECT_ID" >&2; exit 1 ;; esac
-BODY=$(set -o pipefail; head -c 1048577 corpus-display-name.txt | jq -n --rawfile name /dev/stdin --arg kms "$KMS_KEY_NAME" 'def text(f): if utf8bytelength > 1048576 then error(f + " is larger than 1 MiB") else . end | explode as $c | .[:reduce range($c | length) as $i (0; if $c[$i] == 10 then . else $i + 1 end)] | if any($c[]; . == 0 or . == 65533) then error("NUL or U+FFFD in " + f) elif . == "" then error("empty " + f) else . end;
-{
-      "display_name" : ($name | text("corpus-display-name.txt")),
-      "encryption_spec" : {
-        "kms_key_name" : $kms
-      }
-    }') || exit 1
-TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
-printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
+( set +x; set +a; unset TOKEN; TOKEN=$(CLOUDSDK_CORE_DISABLE_FILE_LOGGING=true CLOUDSDK_CORE_LOG_HTTP=false gcloud auth print-access-token) && [ -n "$TOKEN" ] &&
+curl -q --globoff --fail-with-body -X POST \
 -H @<(printf 'Authorization: Bearer %s\n' "$TOKEN") \
 -H "Content-Type: application/json" \
---data-binary @- \
-"https://${API_HOST}/v1/projects/${PROJECT_ID}/locations/${LOCATION}/ragCorpora" )
+"https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/ragCorpora" \
+-d '{
+      "display_name" : "CORPUS_DISPLAY_NAME",
+      "encryption_spec" : {
+        "kms_key_name" : "KMS_KEY_NAME"
+      }
+    }' )
 ```
 
 ## Options / Props
@@ -306,14 +244,13 @@ printf '%s' "$BODY" | curl -q --globoff --fail-with-body -X POST \
 - Corrected from the official docs: the import REST sample sets `REBUILD_ANN_INDEX=<true/false>` (a shell redirection, not an assignment) and writes `"uris": '\""${GCS_URI}"\"',` (followed by a trailing comma); here `REBUILD_ANN_INDEX=true`, the trailing comma is removed, and `uris` is rewritten to the array form that the Discovery document (`aiplatform.v1beta1`) defines for `GcsSource.uris` (the official example passes a single string).
 - Corrected from the official docs: `gcloud beta services identity create --service=aiplatform.googleapis.com --projects=PROJECT_ID` was replaced by `--project=PROJECT_ID`.
 - Source inconsistency: the steps to create the RAG Engine service agent call `generateServiceIdentity` for `aiplatform.googleapis.com`, while the key is granted to `service-YOUR_PROJECT_NUMBER@gcp-sa-vertex-rag.iam.gserviceaccount.com`; the source does not say how the two relate, and only says to verify afterwards that the RAG Engine agent exists. gcloud 593.0.0 (`surface/services/identity/create.py`) prints `Service identity created: {email}` when the response has `email`, otherwise `Service identity created`.
-- Corrected from the official docs: the CMEK REST sample assigns `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`) and sets `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME` while the body reads `${CORPUS_DISPLAY_NAME}`; the assignments were written as `PROJECT_ID=YOUR_PROJECT_ID`, and the name is read from `corpus-display-name.txt`.
+- Corrected from the official docs: the CMEK REST sample assigns `PROJECT_ID = YOUR_PROJECT_ID` (spaces around `=`) and sets `DISPLAY_NAME = YOUR_RAG_CORPUS_DISPLAY_NAME` while the body reads `${CORPUS_DISPLAY_NAME}`; the example drops the assignments and writes `PROJECT_ID`, `LOCATION`, `CORPUS_DISPLAY_NAME` and `KMS_KEY_NAME` as placeholders.
 - Adapted from the official docs: the source's `curl` commands have no `--fail-with-body` or `--globoff` (no `{}[]` globbing) and leave the `aiplatform` URLs unquoted; the examples double-quote them.
 - Corrected from the official docs: the source's `-H "Authorization: Bearer $(gcloud auth print-access-token)"` puts the token in curl's process arguments; the examples read it into `TOKEN` and pass it as a header file (`man curl` 8.7.1, `-H`: "This option can take an argument in @filename style" ... "Added in 7.55.0."; `printf` is a shell builtin, `<(...)` needs bash or zsh). These examples need curl 7.76.0 or later (`--fail-with-body`; `-H @file` needs 7.55.0); `man curl` 8.7.1 ends the `--fail-with-body` entry with "Added in 7.76.0.". `-q` is the first argument because for `-q, --disable` the manual says "If used as the first parameter on the command line, the curlrc config file is not read or used.", so a `trace` line in `.curlrc` cannot write the headers to a file. The subshell starts with `set +x` (no tracing of the token) and `set +a` (an inherited `set -a` would export `TOKEN` to `curl`), and `unset` at its start also drops an inherited `export TOKEN`; `TOKEN` does not stay in the calling shell. Logging settings are not from the docs.
 - Corrected from the official docs: the CMEK Python sample calls `vertexai.init(project=PROJECT_ID)` without `location=LOCATION`. google-cloud-aiplatform 2.10.0 then takes the location from `GOOGLE_CLOUD_REGION` or `CLOUD_ML_REGION`, else `us-central1` (`initializer.py`, `constants/base.py`), not the key's region; the example passes `location=LOCATION`.
-- Adapted from the official docs: the `case` check sends the token only to `LOCATION-aiplatform.googleapis.com` when `LOCATION` is one of the 22 regions of the Supported regions table in [rag-overview.md](./rag-overview.md) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview), and stops otherwise; `global`, `us` and `eu` are not in the table. The Python examples raise `SystemExit` before `vertexai.init` for any other `LOCATION`.
-- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body. The free-text display name is read from `corpus-display-name.txt` by `jq -n --rawfile` (jq 1.6 or later), so it is in no process argument, and the body is sent with `--data-binary @-`, so quotes and `$(...)` stay literal; the import's Cloud Storage URI (object names can hold spaces and quotes) is read from `gcs-uri.txt` the same way. `TREE_DEPTH` / `LEAF_COUNT` pass a digits-only `case` check and go in with `tonumber`, and `REBUILD_ANN_INDEX` must be `true` or `false` (Discovery `aiplatform.v1`: `treeDepth` and `leafCount` are integers, `rebuildAnnIndex` a boolean).
+- Adapted from the official docs: the source sets shell variables (such as `PROJECT_ID=PROJECT_ID` and `LOCATION=LOCATION`) and splices them into the URL and the body; the examples write the placeholders literally, so no shell variable sets the host that the token is sent to. A body with an unquoted placeholder (a number or a boolean) is valid JSON only after it is replaced. The Python examples raise `SystemExit` before `vertexai.init` for a `LOCATION` that is not in the Supported regions table (https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/rag-overview).
+- Adapted from the official docs: the source splices shell variables into a single-quoted `-d '...'` body; the examples write the placeholders in the body, so a `"` or `\` in the display name or the Cloud Storage URI must be escaped as JSON and a `'` cannot appear in them. `treeDepth` and `leafCount` are integers and `rebuildAnnIndex` a boolean (Discovery `aiplatform.v1`), so those placeholders are unquoted.
 - The source's retrieval strategy table has no header for its third column; it is named Characteristics here.
-- Adapted from the official docs: the REST examples stop before the token unless `PROJECT_ID` is ASCII letters, digits and `-` only and `CORPUS_ID` digits (the API returns a numeric corpus ID, [use-metadata-search.md](./use-metadata-search.md)); `TREE_DEPTH` must be 2 or 3, the acceptable values in the table below, so a `/`, `?` or `#` in it cannot change the request path.
 
 ## Related
 
