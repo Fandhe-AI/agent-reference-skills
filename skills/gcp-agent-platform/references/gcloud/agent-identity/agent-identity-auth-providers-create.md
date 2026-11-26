@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-identity auth-providers create
 
+Adapted (not in the official docs): in the EXAMPLES of this help text, the example reads the API key from a flags file (`--flags-file=api-key-flags.yaml`) instead of the command line; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-identity auth-providers create - create an auth provider
@@ -33,7 +35,7 @@ EXAMPLES
     'us-central1' and project 'my-project', run:
 
         $ gcloud agent-identity auth-providers create my-auth-provider \
-            --location=us-central1 --project=my-project --api-key=my-api-key
+            --location=us-central1 --project=my-project --flags-file=api-key-flags.yaml
 
 POSITIONAL ARGUMENTS
      AuthProvider resource - Identifier. The full resource name of the auth
@@ -350,8 +352,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the example in `gcloud help` passes the API key on the command line (`--api-key=...`), where a real key stays in the shell history and is visible in the process list; the example here reads it from a YAML flags file (`--flags-file=api-key-flags.yaml`, see `gcloud topic flags-file`) that contains the line `--api-key: API_KEY`. Create that file readable only by you (for example `chmod 600 api-key-flags.yaml`) and do not commit it to a repository.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

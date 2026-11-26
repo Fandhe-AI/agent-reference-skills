@@ -724,7 +724,7 @@ NOTES
 
 ### gcloud agent-identity auth-providers authorizations set-iam-policy
 
-Adapted (not in the official docs): in the EXAMPLES of this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and first save the current policy of the same resource with `get-iam-policy` into the policy file; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in the EXAMPLES of this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -740,22 +740,6 @@ DESCRIPTION
     This command replaces the existing IAM policy for an authorization, given
     an authorization and a file encoded in JSON or YAML that contains the IAM
     policy.
-
-EXAMPLES
-    The following command will read an IAM policy defined in a JSON file
-    'policy.json' and set it for an authorization with identifier 'my-auth' in
-    auth provider 'my-auth-provider' and location 'us-central1':
-
-        $ gcloud agent-identity auth-providers authorizations \
-            get-iam-policy my-auth \
-            --auth-provider=my-auth-provider --location=us-central1 \
-            --project=PROJECT_ID \
-            --format=json > policy.json
-
-        $ gcloud agent-identity auth-providers authorizations \
-            set-iam-policy my-auth policy.json \
-            --auth-provider=my-auth-provider --location=us-central1 \
-            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Authorization resource - The authorization for which to set the IAM
@@ -1202,12 +1186,12 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` / `set-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed or its whole policy replaced; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
-- Read-modify-write (not in the official examples): `set-iam-policy` replaces the whole policy with the file, so a file without the existing bindings revokes them. The examples here first save the current policy of the same resource with the matching `get-iam-policy` command into the policy file (the POLICY_FILE description says "The output of the get-iam-policy command is a valid file"); keep its bindings, conditions and `etag`, edit only the bindings you need, and then run `set-iam-policy` with that file; with the `etag` in the file, the call fails if the policy changed in the meantime instead of overwriting the concurrent change.
+- Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist. If the whole policy must be replaced, save the current policy of the same resource with `get-iam-policy --format=json` (the POLICY_FILE description says "The output of the get-iam-policy command is a valid file"), check that the command succeeded, edit only the bindings you need while keeping the other bindings, the conditions and the `etag`, and then run `set-iam-policy` with that file; with the `etag` in the file, the call fails if the policy changed in the meantime instead of overwriting the concurrent change.
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (IAM policy examples only; the rest of the help text above is verbatim): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-identity/auth-providers/authorizations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
