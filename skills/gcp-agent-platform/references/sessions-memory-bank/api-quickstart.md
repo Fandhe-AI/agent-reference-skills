@@ -199,7 +199,7 @@ if created_runtime_name:
     print(operation.name)
 ```
 
-Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1/{+name}` in Discovery `aiplatform.v1`).
+Not in the official docs: both calls return the delete operation without waiting. Treat a resource as deleted only when its operation is done without `error`: request each printed name as in Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage, on the same host the delete went to (for `global`, `us` or `eu`, not `LOCATION-aiplatform.googleapis.com`; the hosts are on manage-with-api.md) (`memoryBanks.operations.get` and `reasoningEngines.operations.get` are `GET v1/{+name}` in Discovery `aiplatform.v1`).
 
 ## Options / Props
 

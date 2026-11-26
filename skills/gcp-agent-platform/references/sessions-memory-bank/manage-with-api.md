@@ -248,7 +248,7 @@ operation = client.sessions.delete(name=session.name)
 print(operation.name)
 ```
 
-Not in the official docs: treat the session as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage).
+Not in the official docs: treat the session as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`.
 
 Adapted (not in the official docs): added `--fail-with-body` (HTTP errors exit non-zero) and `--globoff`. The token is read with gcloud logging off (nothing is sent if that fails or is empty) and kept out of curl's arguments, trace and environment (Notes).
 
@@ -259,11 +259,11 @@ curl -q --globoff --fail-with-body -X DELETE \
      "https://LOCATION-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION/reasoningEngines/AGENT_ENGINE_ID/sessions/SESSION_ID" )
 ```
 
-Not in the official docs: the response is a long-running `Operation` (Discovery `aiplatform.v1beta1`, Notes). Take its `name` (`.../operations/OPERATION_ID`) and poll `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`) until `done` is `true`; the session is deleted only if the operation has no `error`. The source states: "You should receive a successful status code (2xx) and an empty response." (Source inconsistency, Notes)
+Not in the official docs: the response is a long-running `Operation` (Discovery `aiplatform.v1beta1`, Notes). Take its `name` (`.../operations/OPERATION_ID`) and poll `GET https://LOCATION-aiplatform.googleapis.com/v1beta1/OPERATION_NAME` (`operations.get`), on the host the DELETE went to (for `global`, `us` or `eu`, the host given above), until `done` is `true`; the session is deleted only if the operation has no `error`. The source states: "You should receive a successful status code (2xx) and an empty response." (Source inconsistency, Notes)
 
 ### Clean up
 
-This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`): delete only the sessions you created and keep the instance (for each of `created_session_name` and `ttl_session_name` that is not `None`, run Delete a session with its first line as `session = owned_session(NAME.rpartition("/")[2])`, `NAME` being that variable).
+This deletes the Agent Runtime instance created in Create an Agent Runtime instance. It passes `force=True`, which also deletes the child resources (sessions and memories) of the instance; this cannot be undone. If you used an existing instance, it deletes nothing (`created_runtime_name` is `None`); delete the sessions you created (`created_session_name`, `ttl_session_name`) with Delete a session above.
 
 Adapted (not in the official docs): the source's `remote_agent.delete(force=True)` deletes whatever instance `remote_agent` holds and returns `None`; this deletes only `created_runtime_name`, if it is set, and prints the delete operation's `name` (Notes).
 
@@ -273,7 +273,7 @@ if created_runtime_name:
     print(operation.name)
 ```
 
-Not in the official docs: treat the instance as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage).
+Not in the official docs: treat the instance as deleted only when that operation is done without `error` (Wait for the operation on manage-deployed-agents.md in agent-runtime-deploy-manage), polling `operation.name` on the same host the delete went to: the host for `LOCATION` given above, not always `LOCATION-aiplatform.googleapis.com`.
 
 ## Options / Props
 
