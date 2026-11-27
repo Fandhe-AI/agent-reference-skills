@@ -3,6 +3,7 @@
 | Name | Description | Path |
 |---|---|---|
 | Agent Platform API (aiplatform) part 1 | 151 schemas, `CloudAiLargeModelsVisionExperimentsResponse` … `GenaiUrlContextCallStepUrlContextCallStepArguments` | [aiplatform-1.md](./aiplatform-1.md) |
+| Agent Platform API (aiplatform) part 2 | 160 schemas, `GenaiUrlContextResultContentUrlContextResult` … `GenaiVertexV1beta1AudioData` | [aiplatform-2.md](./aiplatform-2.md) |
 | Agent Platform API (aiplatform) part 10 | 160 schemas, `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` … `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` | [aiplatform-10.md](./aiplatform-10.md) |
 | Agent Platform API (aiplatform) part 11 | 144 schemas, `GoogleCloudAiplatformV1SavedQuery` … `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs` | [aiplatform-11.md](./aiplatform-11.md) |
 | Agent Platform API (aiplatform) part 12 | 151 schemas, `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` … `GoogleCloudAiplatformV1TensorboardTensor` | [aiplatform-12.md](./aiplatform-12.md) |
@@ -13,3 +14,4 @@
 | Agent Platform API (aiplatform) part 17 | 150 schemas, `GoogleCloudAiplatformV1beta1ExplanationSpecOverride` … `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse` | [aiplatform-17.md](./aiplatform-17.md) |
 | Agent Platform API (aiplatform) part 18 | 146 schemas, `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` … `GoogleCloudAiplatformV1beta1ListExecutionsResponse` | [aiplatform-18.md](./aiplatform-18.md) |
 | Agent Platform API (aiplatform) part 19 | 150 schemas, `GoogleCloudAiplatformV1beta1ListExtensionsResponse` … `GoogleCloudAiplatformV1beta1ModelExportFormat` | [aiplatform-19.md](./aiplatform-19.md) |
+| Agent Platform API (aiplatform) part 20 | 140 schemas, `GoogleCloudAiplatformV1beta1ModelGardenSource` … `GoogleCloudAiplatformV1beta1PipelineJobDetail` | [aiplatform-20.md](./aiplatform-20.md) |
