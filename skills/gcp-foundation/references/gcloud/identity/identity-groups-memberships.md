@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud identity groups memberships add
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships add - create a new membership in an
@@ -27,8 +29,8 @@ EXAMPLES
     To create a new membership in a group:
 
         $ gcloud identity groups memberships add \
-            --group-email="eng-discuss@foo.com" \
-            --member-email="user@foo.com"
+            --group-email="eng-discuss@example.com" \
+            --member-email="user@example.com"
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -69,6 +71,8 @@ NOTES
 
 ### gcloud identity groups memberships check-transitive-membership
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships check-transitive-membership - check a
@@ -86,7 +90,7 @@ EXAMPLES
     To check if a potential member has a transitive membership in a group.
 
         $ gcloud identity groups memberships check-transitive-membership \
-            --group-email=eng@foo.com --member-email=eng-discuss@foo.com
+            --group-email=eng@example.com --member-email=eng-discuss@example.com
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -118,6 +122,8 @@ NOTES
 
 ### gcloud identity groups memberships delete
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships delete - delete a membership from an
@@ -134,8 +140,8 @@ EXAMPLES
     To delete a memberships from a group:
 
         $ gcloud identity groups memberships delete \
-            --group-email="eng-discuss@foo.com" \
-            --member-email="user@foo.com"
+            --group-email="eng-discuss@example.com" \
+            --member-email="user@example.com"
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -168,6 +174,8 @@ NOTES
 
 ### gcloud identity groups memberships describe
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships describe - describe a membership in a
@@ -184,8 +192,8 @@ EXAMPLES
     To describe a membership in a group:
 
         $ gcloud identity groups memberships describe \
-            --group-email="eng-discuss@foo.com" \
-            --member-email="user@foo.com"
+            --group-email="eng-discuss@example.com" \
+            --member-email="user@example.com"
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -216,6 +224,8 @@ NOTES
 
 ### gcloud identity groups memberships get-membership-graph
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships get-membership-graph - get a membership
@@ -233,13 +243,13 @@ EXAMPLES
     To get a membership graph of just a member.
 
         $ gcloud identity groups memberships get-membership-graph \
-            --member-email=eng-discuss@foo.com \
+            --member-email=eng-discuss@example.com \
             --labels=cloudidentity.googleapis.com/groups.discussion_forum
 
     To get a membership graph between a member and a group.
 
         $ gcloud identity groups memberships get-membership-graph \
-            --member-email=eng-discuss@foo.com --group-email=eng@foo.com \
+            --member-email=eng-discuss@example.com --group-email=eng@example.com \
             --labels=cloudidentity.googleapis.com/groups.discussion_forum
 
 REQUIRED FLAGS
@@ -275,6 +285,8 @@ NOTES
 
 ### gcloud identity groups memberships list
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships list - list memberships in an existing
@@ -293,7 +305,7 @@ EXAMPLES
     To list memberships of a group:
 
         $ gcloud identity groups memberships list \
-            --group-email="eng-discuss@foo.com" --limit=50
+            --group-email="eng-discuss@example.com" --limit=50
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -363,6 +375,8 @@ NOTES
 
 ### gcloud identity groups memberships modify-membership-roles
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships modify-membership-roles -
@@ -383,8 +397,8 @@ EXAMPLES
     To add a new membership role to an existing group-member pair.
 
         $ gcloud identity groups memberships modify-membership-roles \
-            --group-email="eng-discuss@foo.com" \
-            --member-email="user@foo.com" --add-roles=OWNER
+            --group-email="eng-discuss@example.com" \
+            --member-email="user@example.com" --add-roles=OWNER
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -434,6 +448,8 @@ NOTES
 
 ### gcloud identity groups memberships search-transitive-groups
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships search-transitive-groups - search
@@ -452,7 +468,7 @@ EXAMPLES
 
         $ gcloud identity groups memberships search-transitive-groups \
             --labels=cloudidentity.googleapis.com/groups.discussion_forum \
-            --member-email=eng-discuss@foo.com --page-size=10
+            --member-email=eng-discuss@example.com --page-size=10
 
 REQUIRED FLAGS
      --labels=LABELS
@@ -491,6 +507,8 @@ NOTES
 
 ### gcloud identity groups memberships search-transitive-memberships
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud identity groups memberships search-transitive-memberships - search
@@ -506,7 +524,7 @@ DESCRIPTION
 
 EXAMPLES
     To search transitive memberships of a group.        $ gcloud identity groups memberships search-transitive-memberships \
-            --group-email=eng@foo.com --page-size=10
+            --group-email=eng@example.com --page-size=10
 
 REQUIRED FLAGS
      --group-email=GROUP_EMAIL
@@ -782,8 +800,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `eng-discuss@foo.com`, `user@foo.com`, `eng@foo.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `eng-discuss@example.com` for `eng-discuss@foo.com`, `user@example.com` for `user@foo.com`, `eng@example.com` for `eng@foo.com`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/identity/groups/memberships (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

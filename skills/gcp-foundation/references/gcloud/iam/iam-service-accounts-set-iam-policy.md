@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam service-accounts set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam service-accounts set-iam-policy - set IAM policy for a service
@@ -39,13 +41,6 @@ DESCRIPTION
     on a project, use the $ gcloud projects commands.
 
 EXAMPLES
-    The following command will read an IAM policy from 'policy.json' and set it
-    for a service account with
-    'my-iam-account@my-project.iam.gserviceaccount.com' as the identifier:
-
-        $ gcloud iam service-accounts set-iam-policy \
-            my-iam-account@my-project.iam.gserviceaccount.com policy.json
-
     See https://cloud.google.com/iam/docs/managing-policies for details of the
     policy file format and contents.
 
@@ -53,7 +48,7 @@ POSITIONAL ARGUMENTS
      SERVICE_ACCOUNT
         The service account whose policy to set. The account should be
         formatted either as a numeric service account ID or as an email, like
-        this: 123456789876543212345 or my-iam-account@somedomain.com.
+        this: 123456789876543212345 or my-iam-account@example.com.
 
      POLICY_FILE
         Path to a local JSON or YAML formatted file containing a valid policy.
@@ -100,8 +95,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `my-iam-account@somedomain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `my-iam-account@example.com` for `my-iam-account@somedomain.com`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/set-iam-policy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
