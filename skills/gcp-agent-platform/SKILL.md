@@ -62,9 +62,9 @@ skills/gcp-agent-platform/
     rest/                            # 機械生成: Discovery 由来のメソッド表（5 API）
       README.md
       aiplatform/ agentregistry/ deepreview/ ml/ datalabeling/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（5 API）（分割投入中: 収録済みは agentregistry / aiplatform / datalabeling）
+    rest-schemas/                    # 機械生成: メッセージスキーマ（5 API）
       README.md
-      aiplatform/ agentregistry/ datalabeling/
+      aiplatform/ agentregistry/ deepreview/ ml/ datalabeling/
     iam/                             # 機械生成: IAM roles-permissions（19 ファイル）
       README.md
       aiplatform-1.md ... aiplatform-6.md
@@ -107,16 +107,12 @@ skills/gcp-agent-platform/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/README.md` でグループを選び、グループの README.md からコマンドを引く。`gcloud ai` は `--region`、`gcloud vector-search` / `gcloud gemini` / `gcloud agent-registry` は `--location` が必須になることが多い。GA と beta / alpha で存在するコマンド・フラグが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は `aiplatform` / `agentregistry` / `deepreview` / `ml` / `datalabeling`（分割投入中: メッセージ型は `references/rest-schemas/README.md` に載っている API（`agentregistry` / `aiplatform` / `datalabeling`）だけが収録済み。未収録の API と、収録済みの API でもページに無い型は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く）。
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `aiplatform` / `agentregistry` / `deepreview` / `ml` / `datalabeling`
 4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/aiplatform.user`）で `references/iam/` 配下を grep する。`aiplatform` のロールは 6 ファイルに分かれるため全体を grep する
 5. 旧名で探されたとき → Vertex AI は Agent Platform、Agent Engine は Agent Runtime、Vector Search 2.0 は Agent Retrieval を引く
 6. Vector Search 2.0 と Gemini Cloud Assist / Gemini Code Assist の REST は同梱の Discovery に無いため、`references/rest/` に無い。gcloud・IAM・ガイドで確認する
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
-
-分割投入中のカテゴリ（`rest-schemas/datalabeling`: 1 / 2 ページ）は、その README に載っているページだけが収録済み。
-
-分割投入中: `references/rest-schemas/` は `agentregistry` / `aiplatform` / `datalabeling` のみ収録済みで、`deepreview` / `ml` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
 
@@ -149,8 +145,6 @@ skills/gcp-agent-platform/
 | RAG Engine（コーパス・データ取り込み・retrieval と ranking・vector DB の選択・metadata search） | rag-engine | [references/rag-engine/README.md](references/rag-engine/README.md) |
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/deepreview` / `rest-schemas/ml`。一部だけ収録済み: `rest-schemas/datalabeling`（1 / 2 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
