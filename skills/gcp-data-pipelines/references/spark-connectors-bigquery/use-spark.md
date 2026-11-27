@@ -162,6 +162,8 @@ spark = SparkSession \
 .getOrCreate()
 ```
 
+The source's command below uploads `requirements.txt` to the bucket and passes `--deps-bucket`, but this does not install the packages in `requirements.txt` into the batch: the gcloud 593.0.0 help describes `--deps-bucket` only as "A Cloud Storage bucket to upload workload dependencies". To make Python dependencies available, use `--py-files` ("Comma-separated list of Python scripts to be passed to the PySpark framework. Supported file types: .py, .egg and .zip.") or `--container-image` ("Optional custom container image to use for the batch/session runtime environment"), with a custom container image that has the dependencies installed (see Notes).
+
 ```bash
 gcloud dataproc batches submit pyspark FILENAME.py \
     --region=REGION \

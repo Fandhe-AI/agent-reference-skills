@@ -80,13 +80,13 @@ gcloud metastore services create SERVICE \
 - When autoscaling is enabled, existing scaling factors settings are cleared. When it is disabled, existing autoscaling settings are cleared and the scaling factor is set to the last `autoscaling_factor` configured on the service.
 - The minimum and maximum autoscaling factors are optional; if not set, the defaults are `0.1` and `6`.
 
-Adapted (not in the official docs): the URL is quoted (see Notes).
+Adapted (not in the official docs): the URL is quoted; the query parameter and body fields use the `metastore` v1 Discovery names (`serviceId`, `scalingConfig`, `autoscalingConfig`, `autoscalingEnabled`, `limitConfig`, `maxScalingFactor`, `minScalingFactor`) instead of the source's snake_case names (see Notes).
 
 ```bash
 curl -X POST -s -i -H "Authorization: Bearer $(gcloud auth print-access-token)" \
--d '{"scaling_config":{"autoscaling_config":{"autoscaling_enabled": true,"limit_config":{"max_scaling_factor":MAX_SCALING_FACTOR,"min_scaling_factor": MIN_SCALING_FACTOR}}}}' \
+-d '{"scalingConfig":{"autoscalingConfig":{"autoscalingEnabled": true,"limitConfig":{"maxScalingFactor":MAX_SCALING_FACTOR,"minScalingFactor": MIN_SCALING_FACTOR}}}}' \
 -H "Content-Type:application/json" \
-"https://metastore.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/services?service_id=SERVICE_ID"
+"https://metastore.googleapis.com/v1/projects/PROJECT_ID/locations/us-central1/services?serviceId=SERVICE_ID"
 ```
 
 ### Shared VPC: grant the service agent in the network project
@@ -105,7 +105,7 @@ gcloud projects add-iam-policy-binding NETWORK_PROJECT_ID \
 - Adapted from the official docs: the Dataproc Metastore 2 default command also showed `--scaling-factor=SCALING_FACTOR`; this page keeps `--instance-size=INSTANCE_SIZE` (the defaults use a medium instance size). Use `--scaling-factor=SCALING_FACTOR` instead of `--instance-size` if you want a scaling factor. In gcloud 593.0.0, `INSTANCE_SIZE` must be one of `extra-large`, `extra-small`, `large`, `medium` or `small`.
 - The advanced flag list is not runnable as one command in gcloud 593.0.0. The help allows at most one of `--instance-size`, `--scaling-factor`, `--tier` or the pair `--max-scaling-factor` / `--min-scaling-factor`, and at most one of `--consumer-subnetworks`, `--network` or `--network-config-from-file`; `--data-catalog-sync` is a flag without a value, and `--tier` takes `developer` or `enterprise`. Pick one flag from each group.
 - Source inconsistency: the autoscaling REST text defines `MIN_INSTANCES` / `MAX_INSTANCES` (defaults `0.1` / `6`) while the command uses `MIN_SCALING_FACTOR` / `MAX_SCALING_FACTOR`; the command is kept as written. The URL hard-codes `us-central1`.
-- Source inconsistency: the autoscaling request is kept as the source writes it (query parameter `service_id`, body fields `scaling_config`, `autoscaling_config`, `autoscaling_enabled`, `limit_config`, `max_scaling_factor`, `min_scaling_factor`). The `metastore` v1 Discovery document names the `services.create` query parameter `serviceId` and the fields `scalingConfig`, `autoscalingConfig`, `autoscalingEnabled`, `limitConfig`, `maxScalingFactor` and `minScalingFactor`.
+- Corrected from the official docs: the autoscaling request sends `?service_id=SERVICE_ID` and the body `{"scaling_config":{"autoscaling_config":{"autoscaling_enabled": true,"limit_config":{"max_scaling_factor":...,"min_scaling_factor": ...}}}}`. The `metastore` v1 Discovery document names the `services.create` query parameter `serviceId` and the fields `Service.scalingConfig`, `ScalingConfig.autoscalingConfig`, `AutoscalingConfig.autoscalingEnabled` / `limitConfig` and `LimitConfig.maxScalingFactor` / `minScalingFactor`; the request uses those names.
 - If the Hive warehouse directory is on Cloud Storage, set `hive.metastore.warehouse.dir` as a config override; the service needs object read and write permission on that directory.
 - For gRPC endpoints, VPC networks are not relevant (network settings are disabled). For Thrift, the service and the cluster must use the same Shared VPC network; with Private Service Connect use subnetworks from the Shared VPC network.
 - The Shared VPC grant lets users with `metastore.services.create` in the service project indirectly create addresses and peerings in the network project. If the service agent doesn't exist yet, attempt a creation with a non-existent network to trigger it, then rerun the binding.

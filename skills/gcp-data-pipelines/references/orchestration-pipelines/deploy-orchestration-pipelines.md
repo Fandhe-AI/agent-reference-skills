@@ -57,7 +57,7 @@ actions:
         local: {}
 ```
 
-Save as `/scripts/hello_world.py`:
+Create a `scripts` subdirectory in the repository (the directory with `deployment.yaml`), and save the file as `scripts/hello_world.py` relative to that directory, the path that `mainFilePath` uses (see Notes):
 
 ```python
 def main():
@@ -245,10 +245,11 @@ export DEPLOY_VAR_VARIABLE_NAME_1=value_1
 ## Notes
 
 - Source: https://docs.cloud.google.com/orchestration-pipelines/deploy-orchestration-pipelines (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source says "Create a new subdirectory named `scripts` in your repository, and save the following file as `/scripts/hello_world.py`", while the action's `mainFilePath` is the relative path `"scripts/hello_world.py"`; the file goes to `scripts/hello_world.py` in the repository, not to the absolute path `/scripts/hello_world.py`.
 - The `init` `--service-account` value is only a variable. The runner environment still runs every action with the service account specified when it was created, even if the variable is set to a different service account.
 - `--local` deployments are always paused; scheduled triggers do not fire. Trigger a manual run instead.
-- Alternative to `--environment`: pass `--runner` with the full runner resource ID, for example `//composer.googleapis.com/projects/example-project/locations/us-central1/environments/example-runner-environment`. The full resource path of the example environment is `//composer.googleapis.com/projects/example-development-project/locations/us-central1/environments/example-runner-environment`.
-- Source inconsistency: the source says that for `deploy` "you can run this command for a specific runner environment. In this case, replace the `--environment` argument with the `--runner` argument", but the gcloud 593.0.0 beta help for `deploy` has no `--runner` flag and requires `--environment=ENVIRONMENT`.
+- In the gcloud 593.0.0 beta help, `gcloud beta orchestration-pipelines deploy` requires `--environment=ENVIRONMENT` ("The target environment for the deployment.") and has no `--runner` flag, so pass `--environment`. (`--runner` exists for `list`, `describe`, `trigger`, `runs list`, `runs describe`, `pause`, `unpause` and `delete`.) The full resource path of the example environment is `//composer.googleapis.com/projects/example-development-project/locations/us-central1/environments/example-runner-environment`.
+- Source inconsistency: the source says for both `deploy` commands "As an alternative, you can run this command for a specific runner environment. In this case, replace the `--environment` argument with the `--runner` argument and specify the full resource ID of your runner environment. Example: `//composer.googleapis.com/projects/example-project/locations/us-central1/environments/example-runner-environment`." The gcloud 593.0.0 beta help for `deploy` has no `--runner` flag and requires `--environment=ENVIRONMENT`; the instruction above follows the help.
 - The deploy command also accepts `--pipeline`, `--validate`, `--version`, `--async`, `--[no-]paused` and `--rollback` in the gcloud 593.0.0 beta help; the source does not describe them.
 - GitHub Action setup (from the source): create a separate service account for the workflow (a Google Account cannot be used; do not use the runner environment's service account because its permissions are too broad), assign roles that allow deployment and validation, create a service account key, and store it in the repository secret `GCP_SA_KEY`. Anyone who obtains that key can act with the workflow service account's roles, so grant it only the roles needed for deployment and validation.
 - The `deployment.yaml` examples in the source also contain `...` elisions (for example around `variables`); only contiguous parts are shown here. The source's two-environment example and the full `jobs:` workflow with `steps:` are omitted because of those elisions. The source also shows example `deploy` command output (bundle ID, version ID, status) that is omitted here.
