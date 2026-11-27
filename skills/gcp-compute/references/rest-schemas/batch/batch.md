@@ -106,7 +106,7 @@ Message types referenced by the methods listed under `references/rest/batch/`.
 
 ### `AgentTask`
 
-- TODO(b/182501497) The message needs to be redefined when the Agent API server updates data in storage per the backend design.
+- TODO((internal link)) The message needs to be redefined when the Agent API server updates data in storage per the backend design.
 - Version: v1
 
 | Field | Type | Description |
@@ -776,7 +776,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v1 of `batch` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://batch.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

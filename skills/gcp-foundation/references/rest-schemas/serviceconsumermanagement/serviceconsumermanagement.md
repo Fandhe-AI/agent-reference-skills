@@ -1385,7 +1385,7 @@ Message types referenced by the methods listed under `references/rest/servicecon
 | Field | Type | Description |
 |---|---|---|
 | `email` | string | The email address of the service account. |
-| `iamAccountName` | string | Deprecated. See b/136209818. |
+| `iamAccountName` | string | Deprecated. See (internal link). |
 | `name` | string | P4 SA resource name. An example name would be: `services/serviceconsumermanagement.googleapis.com/projects/123/serviceAccounts/default` |
 | `tag` | string | The P4 SA configuration tag. This must be defined in activation_grants. If not specified when creating the account, the tag is set to "default". |
 | `uniqueId` | string | The unique and stable id of the service account. |
@@ -1463,7 +1463,7 @@ Message types referenced by the methods listed under `references/rest/servicecon
 | Field | Type | Description |
 |---|---|---|
 | `email` | string | The email address of the service account. |
-| `iamAccountName` | string | Deprecated. See b/136209818. |
+| `iamAccountName` | string | Deprecated. See (internal link). |
 | `name` | string | P4 SA resource name. An example name would be: `services/serviceconsumermanagement.googleapis.com/projects/123/serviceAccounts/default` |
 | `tag` | string | The P4 SA configuration tag. This must be defined in activation_grants. If not specified when creating the account, the tag is set to "default". |
 | `uniqueId` | string | The unique and stable id of the service account. |
@@ -1482,7 +1482,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `serviceconsumermanagement` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Descriptions are verbatim from Discovery, which drops angle-bracket placeholders of the source comments: a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Source: https://serviceconsumermanagement.googleapis.com/$discovery/rest?version=v1, https://serviceconsumermanagement.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 

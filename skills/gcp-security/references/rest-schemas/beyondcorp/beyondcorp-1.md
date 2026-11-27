@@ -83,7 +83,7 @@ Message types referenced by the methods listed under `references/rest/beyondcorp
 | `applicationEndpoint` | string | application_endpoint is the endpoint of the application the form of host:port. For example, "localhost:80". |
 | `applicationName` | string | application_name represents the given name of the application the connection is connecting with. |
 | `gateway` | array<CloudSecurityZerotrustApplinkAppConnectorProtoGateway> | gateway lists all instances running a gateway in GCP. They all connect to a connector on the host. |
-| `name` | string | name is the unique ID for each connection. TODO(b/190732451) returns connection name from user-specified name in config. Now, name = ${application_name}:${application_endpoint} |
+| `name` | string | name is the unique ID for each connection. TODO((internal link)) returns connection name from user-specified name in config. Now, name = ${application_name}:${application_endpoint} |
 | `project` | string | project represents the consumer project the connection belongs to. |
 | `tunnelsPerGateway` | integer (uint32) | tunnels_per_gateway reflects the number of tunnels between a connector and a gateway. |
 | `userPort` | integer (int32) | user_port specifies the reserved port on gateways for user connections. |
@@ -1659,6 +1659,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1alpha of `beyondcorp` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://beyondcorp.googleapis.com/$discovery/rest?version=v1, https://beyondcorp.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related

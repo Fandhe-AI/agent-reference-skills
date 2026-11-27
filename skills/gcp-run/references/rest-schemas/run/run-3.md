@@ -29,11 +29,11 @@ Message types referenced by the methods listed under `references/rest/run/`.
 
 | Field | Type | Description |
 |---|---|---|
-| `canonicalCode` | integer (int32) | copybara:strip_begin(b/383363683) copybara:strip_end_and_replace optional int32 canonical_code = 6; |
-| `code` | integer (int32) | Numeric code drawn from the space specified below. Often, this is the canonical error space, and code is drawn from google3/util/task/codes.proto copybara:strip_begin(b/383363683) copybara:strip_end_and_replace optional int32 code = 1; |
-| `message` | string | Detail message copybara:strip_begin(b/383363683) copybara:strip_end_and_replace optional string message = 3; |
-| `messageSet` | Proto2BridgeMessageSet | message_set associates an arbitrary proto message with the status. copybara:strip_begin(b/383363683) copybara:strip_end_and_replace optional proto2.bridge.MessageSet message_set = 5; |
-| `space` | string | copybara:strip_begin(b/383363683) Space to which this status belongs copybara:strip_end_and_replace optional string space = 2; // Space to which this status belongs |
+| `canonicalCode` | integer (int32) | copybara:strip_begin((internal link)) copybara:strip_end_and_replace optional int32 canonical_code = 6; |
+| `code` | integer (int32) | Numeric code drawn from the space specified below. Often, this is the canonical error space, and code is drawn from (internal link) copybara:strip_begin((internal link)) copybara:strip_end_and_replace optional int32 code = 1; |
+| `message` | string | Detail message copybara:strip_begin((internal link)) copybara:strip_end_and_replace optional string message = 3; |
+| `messageSet` | Proto2BridgeMessageSet | message_set associates an arbitrary proto message with the status. copybara:strip_begin((internal link)) copybara:strip_end_and_replace optional proto2.bridge.MessageSet message_set = 5; |
+| `space` | string | copybara:strip_begin((internal link)) Space to which this status belongs copybara:strip_end_and_replace optional string space = 2; // Space to which this status belongs |
 
 ### `Volume`
 
@@ -116,6 +116,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v2, v1 of `run` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://run.googleapis.com/$discovery/rest?version=v2, https://run.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related
