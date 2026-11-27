@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instance-templates create-with-container
 
+Adapted (not in the official docs): in this help text, the `create-with-container` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-templates create-with-container - creates a Compute
@@ -97,7 +99,8 @@ EXAMPLES
         $ gcloud compute instance-templates create-with-container \
             instance-template-1 \
             --container-image=gcr.io/google-containers/busybox \
-            --container-command='echo "Hello world"'
+            --container-command='echo "Hello world"' \
+            --project=PROJECT_ID
 
     To create a template running gcr.io/google-containers/busybox in privileged
     mode, run:
@@ -105,7 +108,8 @@ EXAMPLES
         $ gcloud compute instance-templates create-with-container \
             instance-template-1 \
             --container-image=gcr.io/google-containers/busybox \
-            --container-privileged
+            --container-privileged \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1041,6 +1045,8 @@ NOTES
 
 ### gcloud compute instance-templates delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-templates delete - delete Compute Engine virtual
@@ -1057,7 +1063,8 @@ DESCRIPTION
 EXAMPLES
     To delete the instance template named 'INSTANCE-TEMPLATE', run:
 
-        $ gcloud compute instance-templates delete INSTANCE-TEMPLATE
+        $ gcloud compute instance-templates delete INSTANCE-TEMPLATE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -1091,6 +1098,8 @@ NOTES
 
 ### gcloud compute instance-templates describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-templates describe - describe a virtual machine
@@ -1107,7 +1116,8 @@ DESCRIPTION
 EXAMPLES
     To describe the instance template named 'INSTANCE-TEMPLATE', run:
 
-        $ gcloud compute instance-templates describe INSTANCE-TEMPLATE
+        $ gcloud compute instance-templates describe INSTANCE-TEMPLATE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1141,6 +1151,8 @@ NOTES
 
 ### gcloud compute instance-templates export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-templates export - export an instance template
@@ -1158,7 +1170,8 @@ EXAMPLES
     An instance template can be exported by running:
 
         $ gcloud compute instance-templates export NAME \
-            --destination=<path-to-file>
+            --destination=<path-to-file> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1224,10 +1237,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud compute instance-templates export NAME \
-    --destination=PATH_TO_FILE
+    --destination=PATH_TO_FILE \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute instance-templates get-iam-policy
+
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_TEMPLATE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1251,7 +1267,8 @@ EXAMPLES
     To print the IAM policy for a given instance template, run:
 
         $ gcloud compute instance-templates get-iam-policy \
-            my-instance-template
+            INSTANCE_TEMPLATE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance template resource - The instance template to display the IAM
@@ -1321,6 +1338,8 @@ NOTES
 
 ### gcloud compute instance-templates import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instance-templates import - import an instance template
@@ -1338,7 +1357,8 @@ EXAMPLES
     An instance template can be imported by running:
 
         $ gcloud compute instance-templates import NAME \
-            --source=<path-to-file>
+            --source=<path-to-file> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1406,7 +1426,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud compute instance-templates import NAME \
-    --source=PATH_TO_FILE
+    --source=PATH_TO_FILE \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute instance-templates list
@@ -1510,11 +1531,14 @@ NOTES
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create-with-container` / `delete` / `export` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instance-templates create-with-container`: "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers."; `gcloud compute instance-templates create-with-container --confidential-compute`: "The --confidential-compute flag will soon be deprecated. Please use --confidential-compute-type=SEV instead"; `gcloud compute instance-templates create-with-container --scopes`: "DEPRECATION WARNING: https://www.googleapis.com/auth/sqlservice account scope and sql alias do not provide SQL instance management capabilities and have been deprecated. Please, use https://www.googleapis.com/auth/sqlservice.admin or sql-admin to manage your Google SQL Service instances."; `gcloud compute instance-templates list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute instance-templates list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instance-templates (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
