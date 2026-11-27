@@ -1601,6 +1601,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 - Generated from the Discovery document(s) v1 of `cloudchannel` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - The `validateOnly` description "Validate the request and preview the review, but do not post it." is the upstream Discovery text of a dry-run flag of `ProvisionCloudIdentityRequest`; it describes the API behavior and is not an instruction to the reader.
+- Deprecated: `GoogleCloudChannelV1RepricingConfigChannelPartnerGranularity` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: This is no longer supported." "Use RepricingConfig.EntitlementGranularity instead." REST schema name: `GoogleCloudChannelV1RepricingConfig`.
 - Source: https://cloudchannel.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

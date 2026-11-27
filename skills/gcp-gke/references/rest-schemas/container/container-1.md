@@ -1641,6 +1641,10 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `container` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Deprecated: `AvailableVersion` (v1beta1) (the schema; its Discovery description). The Discovery document states no replacement.
+- Deprecated: `CompliancePostureConfig` (v1, v1beta1) (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Compliance Posture is no longer supported."
+- Deprecated: `DesiredEnterpriseConfig` (v1, v1beta1) (the schema; its Discovery description). The Discovery document states no replacement.
+- Deprecated: `EnterpriseConfig` (v1, v1beta1) (the schema; its Discovery description). The Discovery document states no replacement.
 - Source: https://container.googleapis.com/$discovery/rest?version=v1, https://container.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
