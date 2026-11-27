@@ -71,11 +71,13 @@ gcloud dns managed-zones create ZONE_NAME \
  --project=PROJECT_ID
 ```
 
-Adapted (not in the official docs): the `transaction start` and `transaction add` commands pass the same `--project=PROJECT_ID` as `managed-zones create` and `transaction execute`, and the `add` commands quote the record name because of the `*` wildcard (see Notes).
+Adapted (not in the official docs): the `transaction start` command passes the same `--project=PROJECT_ID` as `managed-zones create` and `transaction execute` (see Notes).
 
 ```bash
 gcloud dns record-sets transaction start --zone=ZONE_NAME --project=PROJECT_ID
 ```
+
+Adapted (not in the official docs): the record name is quoted because of the `*` wildcard, and the command passes `--project=PROJECT_ID` like the other DNS steps (see Notes).
 
 ```bash
 gcloud dns record-sets transaction add --name="*.dataproc.cloud.google.com." \
@@ -84,6 +86,8 @@ gcloud dns record-sets transaction add --name="*.dataproc.cloud.google.com." \
     --ttl=300 \
     --project=PROJECT_ID
 ```
+
+Adapted (not in the official docs): the record name is quoted, and the command passes `--project=PROJECT_ID` like the other DNS steps (see Notes).
 
 ```bash
 gcloud dns record-sets transaction add --name="dataproc.cloud.google.com." \
