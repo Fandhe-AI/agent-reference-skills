@@ -1,0 +1,964 @@
+---
+source: https://docs.cloud.google.com/sdk/gcloud/reference/composer/environments/create
+---
+
+# gcloud composer environments create
+
+## Signature / Usage
+
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+
+### gcloud composer environments create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud composer environments create - create and initialize a Cloud
+        Composer environment
+
+SYNOPSIS
+    gcloud composer environments create (ENVIRONMENT : --location=LOCATION)
+        [--airflow-configs=[KEY=VALUE,...]]
+        [--airflow-database-retention-days=AIRFLOW_DATABASE_RETENTION_DAYS]
+        [--async] [--cloud-sql-machine-type=CLOUD_SQL_MACHINE_TYPE]
+        [--cloud-sql-preferred-zone=CLOUD_SQL_PREFERRED_ZONE]
+        [--composer-internal-ipv4-cidr-block=COMPOSER_INTERNAL_IPV4_CIDR_BLOCK]
+        [--disable-logs-in-cloud-logging-only] [--disk-size=DISK_SIZE]
+        [--enable-high-resilience] [--enable-logs-in-cloud-logging-only]
+        [--env-variables=[NAME=VALUE,...]]
+        [--environment-size=ENVIRONMENT_SIZE] [--labels=[KEY=VALUE,...]]
+        [--machine-type=MACHINE_TYPE] [--network-attachment=NETWORK_ATTACHMENT]
+        [--node-count=NODE_COUNT] [--oauth-scopes=[SCOPE,...]]
+        [--python-version=PYTHON_VERSION] [--service-account=SERVICE_ACCOUNT]
+        [--storage-bucket=STORAGE_BUCKET] [--support-web-server-plugins]
+        [--tags=[TAG,...]] [--web-server-machine-type=WEB_SERVER_MACHINE_TYPE]
+        [--zone=ZONE]
+        [--airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION]
+        [--cloud-sql-ipv4-cidr=CLOUD_SQL_IPV4_CIDR
+          --composer-network-ipv4-cidr=COMPOSER_NETWORK_IPV4_CIDR
+          --connection-subnetwork=CONNECTION_SUBNETWORK
+          --connection-type=CONNECTION_TYPE --disable-private-environment
+          --enable-private-endpoint --enable-private-environment
+          --enable-privately-used-public-ips
+          --master-ipv4-cidr=MASTER_IPV4_CIDR
+          --web-server-ipv4-cidr=WEB_SERVER_IPV4_CIDR]
+        [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR
+          --cluster-secondary-range-name=CLUSTER_SECONDARY_RANGE_NAME
+          --enable-ip-alias --enable-ip-masq-agent
+          --services-ipv4-cidr=SERVICES_IPV4_CIDR
+          --services-secondary-range-name=SERVICES_SECONDARY_RANGE_NAME]
+        [--dag-processor-count=DAG_PROCESSOR_COUNT
+          --dag-processor-cpu=DAG_PROCESSOR_CPU
+          --dag-processor-memory=DAG_PROCESSOR_MEMORY
+          --dag-processor-storage=DAG_PROCESSOR_STORAGE]
+        [--disable-cloud-data-lineage-integration
+          | --enable-cloud-data-lineage-integration]
+        [--disable-private-builds-only | --enable-private-builds-only]
+        [--enable-master-authorized-networks
+          --master-authorized-networks=[NETWORK,...]]
+        [--enable-scheduled-snapshot-creation
+          --snapshot-creation-schedule=SNAPSHOT_CREATION_SCHEDULE
+          --snapshot-location=SNAPSHOT_LOCATION
+          --snapshot-schedule-timezone=SNAPSHOT_SCHEDULE_TIMEZONE]
+        [--enable-triggerer --triggerer-count=TRIGGERER_COUNT
+          --triggerer-cpu=TRIGGERER_CPU --triggerer-memory=TRIGGERER_MEMORY]
+        [--kms-key=KMS_KEY : --kms-keyring=KMS_KEYRING
+          --kms-location=KMS_LOCATION --kms-project=KMS_PROJECT]
+        [--maintenance-window-end=MAINTENANCE_WINDOW_END
+          --maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE
+          --maintenance-window-start=MAINTENANCE_WINDOW_START]
+        [--max-workers=MAX_WORKERS --min-workers=MIN_WORKERS
+          --scheduler-count=SCHEDULER_COUNT --scheduler-cpu=SCHEDULER_CPU
+          --scheduler-memory=SCHEDULER_MEMORY
+          --scheduler-storage=SCHEDULER_STORAGE --web-server-cpu=WEB_SERVER_CPU
+          --web-server-memory=WEB_SERVER_MEMORY
+          --web-server-storage=WEB_SERVER_STORAGE --worker-cpu=WORKER_CPU
+          --worker-memory=WORKER_MEMORY --worker-storage=WORKER_STORAGE]
+        [--network=NETWORK : --subnetwork=SUBNETWORK]
+        [--web-server-allow-all
+          | --web-server-allow-ip=[description=DESCRIPTION],[ip_range=IP_RANGE]
+          | --web-server-deny-all] [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    If run asynchronously with --async, exits after printing an operation that
+    can be used to poll the status of the creation operation via:
+
+        gcloud composer operations describe
+
+EXAMPLES
+    To create an environment called env-1 with all the default values, run:
+
+        $ gcloud composer environments create env-1 \
+            --project=PROJECT_ID \
+            --location=LOCATION
+
+    To create a new environment named env-1 with the Google Compute Engine
+    machine-type n1-standard-8, and the Google Compute Engine network
+    my-network, run:
+
+        $ gcloud composer environments create env-1 \
+            --machine-type=n1-standard-8 --network=my-network \
+            --project=PROJECT_ID \
+            --location=LOCATION
+
+POSITIONAL ARGUMENTS
+     Environment resource - The environment to create. The arguments in this
+     group can be used to specify the attributes of this resource. (NOTE) Some
+     attributes are not given arguments in this group but can be set in other
+     ways.
+
+     To set the project attribute:
+      * provide the argument environment on the command line with a fully
+        specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       ENVIRONMENT
+          ID of the environment or fully qualified identifier for the
+          environment.
+
+          To set the environment attribute:
+          + provide the argument environment on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --location=LOCATION
+          Region where Composer environment runs or in which to create the
+          environment.
+
+          To set the location attribute:
+          + provide the argument environment on the command line with a fully
+            specified name;
+          + provide the argument --location on the command line;
+          + set the property composer/location.
+
+FLAGS
+     --airflow-configs=[KEY=VALUE,...]
+        A list of Airflow software configuration override KEY=VALUE pairs to
+        set. For information on how to structure KEYs and VALUEs, run $ gcloud
+        help composer environments update.
+
+     --airflow-database-retention-days=AIRFLOW_DATABASE_RETENTION_DAYS
+        The number of days for the Airflow database retention period. If set to
+        0, the Airflow database retention mechanism will be disabled.
+
+     --async
+        Return immediately, without waiting for the operation in progress to
+        complete.
+
+     --cloud-sql-machine-type=CLOUD_SQL_MACHINE_TYPE
+        Cloud SQL machine type used by the Airflow database. The list of
+        available machine types is available here:
+        https://cloud.google.com/composer/pricing#db-machine-types.
+
+     --cloud-sql-preferred-zone=CLOUD_SQL_PREFERRED_ZONE
+        Select cloud sql preferred zone, supported for Composer 2 Environments.
+
+     --composer-internal-ipv4-cidr-block=COMPOSER_INTERNAL_IPV4_CIDR_BLOCK
+        The IP range in CIDR notation to use internally by Cloud Composer. This
+        should have a netmask length of 20. Can be specified for Composer 3 or
+        greater.
+
+     --disable-logs-in-cloud-logging-only
+        Disable logs in cloud logging only, supported for Composer 2
+        Environments.
+
+     --disk-size=DISK_SIZE
+        The disk size for each VM node in the environment. The minimum size is
+        20GB, and the maximum is 64TB. Specified value must be an integer
+        multiple of gigabytes. Cannot be updated after the environment has been
+        created. If units are not provided, defaults to GB.
+
+     --enable-high-resilience
+        Enable high resilience, supported for Composer 2 Environments.
+
+     --enable-logs-in-cloud-logging-only
+        Enable logs in cloud logging only, supported for Composer 2
+        Environments.
+
+     --env-variables=[NAME=VALUE,...]
+        A comma-delimited list of environment variable NAME=VALUE pairs to
+        provide to the Airflow scheduler, worker, and webserver processes. NAME
+        may contain upper and lowercase letters, digits, and underscores, but
+        they may not begin with a digit. To include commas as part of a VALUE,
+        see gcloud topic escaping for information about overriding the
+        delimiter.
+
+     --environment-size=ENVIRONMENT_SIZE
+        Size of the environment. Unspecified means that the default option will
+        be chosen. ENVIRONMENT_SIZE must be one of: extra-large, large, medium,
+        small, unspecified.
+
+     --labels=[KEY=VALUE,...]
+        List of label KEY=VALUE pairs to add.
+
+        Keys must start with a lowercase character and contain only hyphens
+        (-), underscores (_), lowercase characters, and numbers. Values must
+        contain only hyphens (-), underscores (_), lowercase characters, and
+        numbers.
+
+     --machine-type=MACHINE_TYPE
+        The Compute Engine machine type
+        (https://cloud.google.com/compute/docs/machine-types) to use for nodes.
+        For example --machine-type=n1-standard-1.
+
+     --network-attachment=NETWORK_ATTACHMENT
+        Cloud Composer Network Attachment, which provides connectivity with a
+        user's VPC network, supported in Composer 3 environments or greater.
+
+     --node-count=NODE_COUNT
+        The number of nodes to create to run the environment.
+
+     --oauth-scopes=[SCOPE,...]
+        The set of Google API scopes to be made available on all of the node
+        VMs. Defaults to ['https://www.googleapis.com/auth/cloud-platform'].
+        Cannot be updated.
+
+     --python-version=PYTHON_VERSION
+        The Python version to be used within the created environment. Supplied
+        value should represent the desired major Python version. Cannot be
+        updated. PYTHON_VERSION must be one of:
+
+         2
+            Created environment will use Python 2
+         3
+            Created environment will use Python 3
+
+     --service-account=SERVICE_ACCOUNT
+        The Google Cloud Platform service account to be used by the node VMs.
+        You must explicitly specify a service account. Cannot be updated.
+
+     --storage-bucket=STORAGE_BUCKET
+        Name of an exisiting Cloud Storage bucket to be used by the
+        environment. Supported only for Composer 2.4.X and above.
+
+     --support-web-server-plugins
+        Enable the support for web server plugins, supported in Composer 3 or
+        greater.
+
+     --tags=[TAG,...]
+        The set of instance tags applied to all node VMs. Tags are used to
+        identify valid sources or targets for network firewalls. Each tag
+        within the list must comply with RFC 1035. Cannot be updated.
+
+     --web-server-machine-type=WEB_SERVER_MACHINE_TYPE
+        machine type used by the Airflow web server. The list of available
+        machine types is available here:
+        https://cloud.google.com/composer/pricing.
+
+     --zone=ZONE
+        The Compute Engine zone in which the environment will be created. For
+        example --zone=us-central1-a.
+
+     At most one of these can be specified:
+
+       --airflow-version=AIRFLOW_VERSION
+          Version of Apache Airflow to run in the environment.
+
+              Must be of the form `X[.Y[.Z]]`, where `[]` denotes optional fragments.
+              Examples: `2`, `2.3`, `2.3.4`.
+
+              The current Cloud Composer version will be used within the created
+              environment. The Apache Airflow version is a semantic version or an alias
+              in the form of major or major.minor version numbers, resolved to the
+              latest matching Apache Airflow version supported in the current Cloud
+              Composer version. The resolved version is stored in the created
+              environment.
+
+       --image-version=IMAGE_VERSION
+          Version of the image to run in the environment.
+
+              The image version encapsulates the versions of both Cloud Composer
+              and Apache Airflow. Must be of the form
+              `composer-A[.B.C[-D.E]]-airflow-X[.Y[.Z]]`, where `[]` denotes optional
+              fragments.
+
+              Examples: `composer-2-airflow-2`, `composer-2-airflow-2.2`,
+              `composer-2.1.2-airflow-2.3.4`.
+
+              The Cloud Composer portion of the image version is a semantic version or
+              an alias in the form of major version number or `latest`, resolved to the
+              current Cloud Composer version. The Apache Airflow portion of the image
+              version is a semantic version or an alias in the form of major or
+              major.minor version numbers, resolved to the latest matching Apache
+              Airflow version supported in the given Cloud Composer version. The
+              resolved versions are stored in the created environment.
+
+     Private Clusters
+
+     --cloud-sql-ipv4-cidr=CLOUD_SQL_IPV4_CIDR
+        IPv4 CIDR range to use for the Cloud SQL network. This should have a
+        size of the netmask not greater than 24.
+
+        Cannot be specified unless --enable-private-environment is also
+        specified.
+
+     --composer-network-ipv4-cidr=COMPOSER_NETWORK_IPV4_CIDR
+        IPv4 CIDR range to use for the Composer network. This must have a size
+        of the netmask between 24 and 29.
+
+        Can be specified for Composer 2.X or greater. Cannot be specified
+        unless --enable-private-environment is also specified.
+
+     --connection-subnetwork=CONNECTION_SUBNETWORK
+        Subnetwork from which an IP address for internal communications will be
+        reserved. Needs to belong to the Compute network to which the
+        environment is connected. Can be the same subnetwork as the one to
+        which the environment is connected.
+
+        Can be specified for Composer 2.X or greater. Cannot be specified
+        unless --enable-private-environment is also specified.
+
+     --connection-type=CONNECTION_TYPE
+        Mode of internal communication within the Composer environment. Must be
+        one of VPC_PEERING or PRIVATE_SERVICE_CONNECT.
+
+        Can be specified for Composer 2.X or greater. Cannot be specified
+        unless --enable-private-environment is also specified. Cannot be set to
+        VPC_PEERING if --connection-subnetwork is also specified.
+
+        CONNECTION_TYPE must be one of: connection-type-unspecified,
+        private-service-connect, vpc-peering.
+
+     --disable-private-environment
+        Enables internet connection for Composer components.
+
+        When used with Composer 2, this means the environment cluster is
+        created with public IP addresses on the cluster nodes.
+
+     --enable-private-endpoint
+        Environment cluster is managed using the private IP address of the
+        master API endpoint. Therefore access to the master endpoint must be
+        from internal IP addresses.
+
+        If not specified, the master API endpoint will be accessible by its
+        public IP address.
+
+        Cannot be specified unless --enable-private-environment is also
+        specified.
+
+     --enable-private-environment
+        Disables internet connection from any Composer component.
+
+        When used with Composer 2, the environment cluster is created with no
+        public IP addresses on the cluster nodes. If not specified, cluster
+        nodes will be assigned public IP addresses.
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     --enable-privately-used-public-ips
+        When enabled GKE pods and services may use public(non-RFC1918) IP
+        ranges privately. The ranges are specified by '--cluster-ipv4-cidr' and
+        --services-ipv4-cidr flags.
+
+        Cannot be specified unless --enable-private-environment is also
+        specified.
+
+     --master-ipv4-cidr=MASTER_IPV4_CIDR
+        IPv4 CIDR range to use for the cluster master network. This should have
+        a size of the netmask between 23 and 28.
+
+        Cannot be specified unless --enable-private-environment is also
+        specified.
+
+     --web-server-ipv4-cidr=WEB_SERVER_IPV4_CIDR
+        IPv4 CIDR range to use for the Airflow web server network. This should
+        have a size of the netmask between 24 and 29.
+
+        Cannot be specified unless --enable-private-environment is also
+        specified.
+
+     IP Alias (VPC-native)
+
+     --cluster-ipv4-cidr=CLUSTER_IPV4_CIDR
+        IP address range for the pods in this cluster in CIDR notation (e.g.
+        10.0.0.0/14).
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     --cluster-secondary-range-name=CLUSTER_SECONDARY_RANGE_NAME
+        Secondary range to be used as the source for pod IPs. Alias ranges will
+        be allocated from this secondary range. NAME must be the name of an
+        existing secondary range in the cluster subnetwork.
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     --enable-ip-alias
+        Enable use of alias IPs
+        (https://cloud.google.com/compute/docs/alias-ip) for Pod IPs. This will
+        require at least two secondary ranges in the subnetwork, one for the
+        pod IPs and another to reserve space for the services range.
+
+     --enable-ip-masq-agent
+        When enabled, the IP Masquerade Agent
+        (https://cloud.google.com/composer/docs/enable-ip-masquerade-agent) is
+        deployed to your environment's cluster. It performs many-to-one IP
+        address translations to hide a pod's IP address behind the cluster
+        node's IP address. This is done when sending traffic to destinations
+        outside the cluster's pod CIDR range.
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     --services-ipv4-cidr=SERVICES_IPV4_CIDR
+        IP range for the services IPs.
+
+        Can be specified as a netmask size (e.g. '/20') or as in CIDR notion
+        (e.g. '10.100.0.0/20'). If given as a netmask size, the IP range will
+        be chosen automatically from the available space in the network.
+
+        If unspecified, the services CIDR range will be chosen with a default
+        mask size.
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     --services-secondary-range-name=SERVICES_SECONDARY_RANGE_NAME
+        Secondary range to be used for services (e.g. ClusterIPs). NAME must be
+        the name of an existing secondary range in the cluster subnetwork.
+
+        When used with Composer 1.x, cannot be specified unless
+        --enable-ip-alias is also specified.
+
+     Group of arguments for setting dag processor settings in Composer 3 or
+     greater.
+
+     --dag-processor-count=DAG_PROCESSOR_COUNT
+        Number of dag processors, supported in Composer 3 environments or
+        greater.
+
+     --dag-processor-cpu=DAG_PROCESSOR_CPU
+        CPU allocated to Airflow dag processor, supported in Composer 3
+        environments or greater.
+
+     --dag-processor-memory=DAG_PROCESSOR_MEMORY
+        Memory allocated to Airflow dag processor, ex. 1GB, 3GB, 2. If units
+        are not provided, defaults to GB, supported in Composer 3 environments
+        or greater.
+
+     --dag-processor-storage=DAG_PROCESSOR_STORAGE
+        Storage allocated to Airflow dag processor, ex. 600MB, 3GB, 2. If units
+        are not provided, defaults to GB, supported in Composer 3 environments
+        or greater.
+
+     At most one of these can be specified:
+
+       --disable-cloud-data-lineage-integration
+          Disable Cloud Data Lineage integration, supported for Composer 2
+          Environments.
+
+       --enable-cloud-data-lineage-integration
+          Enable Cloud Data Lineage integration, supported for Composer 2
+          Environments.
+
+     At most one of these can be specified:
+
+       --disable-private-builds-only
+          Builds performed during operations that install Python packages have
+          an access to the internet, supported in Composer 3 or greater.
+
+       --enable-private-builds-only
+          Builds performed during operations that install Python packages have
+          only private connectivity to Google services, supported in Composer 3
+          or greater.
+
+     Master Authorized Networks configuration
+
+     --enable-master-authorized-networks
+        Enable Master Authorized Networks feature
+        (https://cloud.google.com/kubernetes-engine/docs/how-to/authorized-networks)
+        in the Composer Environment's GKE cluster.
+
+     --master-authorized-networks=[NETWORK,...]
+        Comma separated Master Authorized Networks specified in CIDR notation.
+
+        Cannot be specified unless --enable-master-authorized-networks is also
+        specified.
+
+     Group of arguments for setting scheduled snapshots settings in Composer
+     2.0.32 or greater.
+
+     --enable-scheduled-snapshot-creation
+        When specified, snapshots of the environment will be created according
+        to a schedule. Can be specified for Composer 2.0.32 or greater.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --snapshot-creation-schedule=SNAPSHOT_CREATION_SCHEDULE
+        Cron expression specifying when snapshots of the environment should be
+        created. Can be specified for Composer 2.0.32 or greater.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --snapshot-location=SNAPSHOT_LOCATION
+        The Cloud Storage location for storing automatically created snapshots.
+        Can be specified for Composer 2.0.32 or greater.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --snapshot-schedule-timezone=SNAPSHOT_SCHEDULE_TIMEZONE
+        Timezone that sets the context to interpret snapshot_creation_schedule.
+        Can be specified for Composer 2.0.32 or greater.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     Group of arguments for setting triggerer settings in Composer 2.0.31 or
+     greater.
+
+     --enable-triggerer
+        (DEPRECATED) Enable use of a triggerer, supported in the Environments
+        with Composer 2.0.31 and Airflow 2.2.5 and greater.
+
+        This flag is deprecated. Use --triggerer-count instead.
+
+     --triggerer-count=TRIGGERER_COUNT
+        Number of triggerers, supported in the Environments with Composer
+        2.0.31 and Airflow 2.2.5 and greater.
+
+     --triggerer-cpu=TRIGGERER_CPU
+        CPU allocated to Airflow triggerer. Supported in the Environments with
+        Composer 2.0.31 and Airflow 2.2.5 and greater.
+
+     --triggerer-memory=TRIGGERER_MEMORY
+        Memory allocated to Airflow triggerer, ex. 512MB, 3GB, 2. If units are
+        not provided, defaults to GB. Supported in the Environments with
+        Composer 2.0.31 and Airflow 2.2.5 and greater.
+
+     Key resource - The Cloud KMS (Key Management Service) cryptokey that will
+     be used to protect the environment. The 'Cloud Composer Service Agent'
+     service account must hold permission 'Cloud KMS CryptoKey
+     Encrypter/Decrypter'. The arguments in this group can be used to specify
+     the attributes of this resource.
+
+     --kms-key=KMS_KEY
+        ID of the key or fully qualified identifier for the key.
+
+        To set the kms-key attribute:
+        * provide the argument --kms-key on the command line.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --kms-keyring=KMS_KEYRING
+        The KMS keyring of the key.
+
+        To set the kms-keyring attribute:
+        * provide the argument --kms-key on the command line with a fully
+          specified name;
+        * provide the argument --kms-keyring on the command line.
+
+     --kms-location=KMS_LOCATION
+        The Google Cloud location for the key.
+
+        To set the kms-location attribute:
+        * provide the argument --kms-key on the command line with a fully
+          specified name;
+        * provide the argument --kms-location on the command line.
+
+     --kms-project=KMS_PROJECT
+        The Google Cloud project for the key.
+
+        To set the kms-project attribute:
+        * provide the argument --kms-key on the command line with a fully
+          specified name;
+        * provide the argument --kms-project on the command line;
+        * set the property core/project.
+
+     Group of arguments for setting the maintenance window value.
+
+     --maintenance-window-end=MAINTENANCE_WINDOW_END
+        End time of the mantenance window in the form of the full date. Only
+        the time of the day is used as a reference for an ending time of the
+        window with a provided recurrence. Specified date must take place after
+        the one specified as a start date, the difference between will be used
+        as a length of a single maintenance window. See $ gcloud topic
+        datetimes for information on time formats.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE
+        An RFC 5545 RRULE, specifying how the maintenance window will recur.
+        The minimum requirement for the length of the maintenance window is 12
+        hours a week. Only FREQ=DAILY and FREQ=WEEKLY rules are supported.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --maintenance-window-start=MAINTENANCE_WINDOW_START
+        Start time of the mantenance window in the form of the full date. Only
+        the time of the day is used as a reference for a starting time of the
+        window with a provided recurrence. See $ gcloud topic datetimes for
+        information on time formats.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     Group of arguments for setting workloads configuration in Composer 2.X or
+     greater (--scheduler-count flag is available for Composer 1.X as well).
+
+     --max-workers=MAX_WORKERS
+        Maximum number of workers in the Environment.
+
+     --min-workers=MIN_WORKERS
+        Minimum number of workers in the Environment.
+
+     --scheduler-count=SCHEDULER_COUNT
+        Number of schedulers, supported in the Environments with Airflow 2.0.1
+        and later.
+
+     --scheduler-cpu=SCHEDULER_CPU
+        CPU allocated to Airflow scheduler.
+
+     --scheduler-memory=SCHEDULER_MEMORY
+        Memory allocated to Airflow scheduler, ex. 600MB, 3GB, 2. If units are
+        not provided, defaults to GB.
+
+     --scheduler-storage=SCHEDULER_STORAGE
+        Storage allocated to Airflow scheduler, ex. 600MB, 3GB, 2. If units are
+        not provided, defaults to GB.
+
+     --web-server-cpu=WEB_SERVER_CPU
+        CPU allocated to each Airflow web server
+
+     --web-server-memory=WEB_SERVER_MEMORY
+        Memory allocated to Airflow web server, ex. 600MB, 3GB, 2. If units are
+        not provided, defaults to GB.
+
+     --web-server-storage=WEB_SERVER_STORAGE
+        Storage allocated to Airflow web server, ex. 600MB, 3GB, 2. If units
+        are not provided, defaults to GB.
+
+     --worker-cpu=WORKER_CPU
+        CPU allocated to each Airflow worker
+
+     --worker-memory=WORKER_MEMORY
+        Memory allocated to Airflow worker, ex. 600MB, 3GB, 2. If units are not
+        provided, defaults to GB.
+
+     --worker-storage=WORKER_STORAGE
+        Storage allocated to Airflow worker, ex. 600MB, 3GB, 2. If units are
+        not provided, defaults to GB.
+
+     Virtual Private Cloud networking
+
+     --network=NETWORK
+        The Compute Engine Network to which the environment will be connected.
+        If a 'Custom Subnet Network' is provided, --subnetwork must be
+        specified as well.
+
+        This flag argument must be specified if any of the other arguments in
+        this group are specified.
+
+     --subnetwork=SUBNETWORK
+        The Compute Engine Subnetwork
+        (https://cloud.google.com/compute/docs/subnetworks) to which the
+        environment will be connected.
+
+     At most one of these can be specified:
+
+       --web-server-allow-all
+          Allows all IP addresses to access the Airflow web server.
+
+       --web-server-allow-ip=[description=DESCRIPTION],[ip_range=IP_RANGE]
+          Specifies a list of IPv4 or IPv6 ranges that will be allowed to
+          access the Airflow web server. By default, all IPs are allowed to
+          access the web server.
+
+          This is a repeated argument that can be specified multiple times to
+          specify multiple IP ranges. (e.g.
+          --web-server-allow-ip=ip_range=130.211.160.0/28,description="office
+          network"
+          --web-server-allow-ip=ip_range=130.211.114.0/28,description="legacy
+          network")
+
+           ip_range
+              IPv4 or IPv6 range of addresses allowed to access the Airflow web
+              server.
+
+           description
+              An optional description of the IP range.
+
+       --web-server-deny-all
+          Denies all incoming traffic to the Airflow web server.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+NOTES
+    These variants are also available:
+
+        $ gcloud alpha composer environments create
+
+        $ gcloud beta composer environments create
+```
+
+### gcloud beta composer environments create
+
+```text
+NAME
+    gcloud beta composer environments create - create and initialize a Cloud
+        Composer environment
+
+SYNOPSIS
+    gcloud beta composer environments create
+        (ENVIRONMENT : --location=LOCATION) [--airflow-configs=[KEY=VALUE,...]]
+        [--airflow-database-retention-days=AIRFLOW_DATABASE_RETENTION_DAYS]
+        [--async] [--cloud-run-functions-routing=CLOUD_RUN_FUNCTIONS_ROUTING]
+        [--cloud-sql-machine-type=CLOUD_SQL_MACHINE_TYPE]
+        [--cloud-sql-preferred-zone=CLOUD_SQL_PREFERRED_ZONE]
+        [--composer-internal-ipv4-cidr-block=COMPOSER_INTERNAL_IPV4_CIDR_BLOCK]
+        [--disable-logs-in-cloud-logging-only] [--disk-size=DISK_SIZE]
+        [--enable-development-mode] [--enable-high-resilience]
+        [--enable-logs-in-cloud-logging-only]
+        [--env-variables=[NAME=VALUE,...]]
+        [--environment-size=ENVIRONMENT_SIZE] [--labels=[KEY=VALUE,...]]
+        [--machine-type=MACHINE_TYPE] [--network-attachment=NETWORK_ATTACHMENT]
+        [--node-count=NODE_COUNT] [--oauth-scopes=[SCOPE,...]]
+        [--python-version=PYTHON_VERSION] [--service-account=SERVICE_ACCOUNT]
+        [--storage-bucket=STORAGE_BUCKET] [--support-web-server-plugins]
+        [--tags=[TAG,...]] [--web-server-machine-type=WEB_SERVER_MACHINE_TYPE]
+        [--zone=ZONE]
+        [--airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION]
+        [--cloud-sql-ipv4-cidr=CLOUD_SQL_IPV4_CIDR
+          --composer-network-ipv4-cidr=COMPOSER_NETWORK_IPV4_CIDR
+          --connection-subnetwork=CONNECTION_SUBNETWORK
+          --connection-type=CONNECTION_TYPE --disable-private-environment
+          --enable-private-endpoint --enable-private-environment
+          --enable-privately-used-public-ips
+          --master-ipv4-cidr=MASTER_IPV4_CIDR
+          --web-server-ipv4-cidr=WEB_SERVER_IPV4_CIDR]
+        [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR
+          --cluster-secondary-range-name=CLUSTER_SECONDARY_RANGE_NAME
+          --enable-ip-alias --enable-ip-masq-agent
+          --max-pods-per-node=MAX_PODS_PER_NODE
+          --services-ipv4-cidr=SERVICES_IPV4_CIDR
+          --services-secondary-range-name=SERVICES_SECONDARY_RANGE_NAME]
+        [--dag-processor-count=DAG_PROCESSOR_COUNT
+          --dag-processor-cpu=DAG_PROCESSOR_CPU
+          --dag-processor-memory=DAG_PROCESSOR_MEMORY
+          --dag-processor-storage=DAG_PROCESSOR_STORAGE]
+        [--disable-cloud-data-lineage-integration
+          | --enable-cloud-data-lineage-integration]
+        [--disable-private-builds-only | --enable-private-builds-only]
+        [--enable-master-authorized-networks
+          --master-authorized-networks=[NETWORK,...]]
+        [--enable-scheduled-snapshot-creation
+          --snapshot-creation-schedule=SNAPSHOT_CREATION_SCHEDULE
+          --snapshot-location=SNAPSHOT_LOCATION
+          --snapshot-schedule-timezone=SNAPSHOT_SCHEDULE_TIMEZONE]
+        [--enable-triggerer --triggerer-count=TRIGGERER_COUNT
+          --triggerer-cpu=TRIGGERER_CPU --triggerer-memory=TRIGGERER_MEMORY]
+        [--kms-key=KMS_KEY : --kms-keyring=KMS_KEYRING
+          --kms-location=KMS_LOCATION --kms-project=KMS_PROJECT]
+        [--maintenance-window-end=MAINTENANCE_WINDOW_END
+          --maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE
+          --maintenance-window-start=MAINTENANCE_WINDOW_START]
+        [--max-workers=MAX_WORKERS --min-workers=MIN_WORKERS
+          --scheduler-count=SCHEDULER_COUNT --scheduler-cpu=SCHEDULER_CPU
+          --scheduler-memory=SCHEDULER_MEMORY
+          --scheduler-storage=SCHEDULER_STORAGE --web-server-cpu=WEB_SERVER_CPU
+          --web-server-memory=WEB_SERVER_MEMORY
+          --web-server-storage=WEB_SERVER_STORAGE --worker-cpu=WORKER_CPU
+          --worker-memory=WORKER_MEMORY --worker-storage=WORKER_STORAGE]
+        [--network=NETWORK : --subnetwork=SUBNETWORK]
+        [--web-server-allow-all
+          | --web-server-allow-ip=[description=DESCRIPTION],[ip_range=IP_RANGE]
+          | --web-server-deny-all] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud alpha composer environments create
+
+```text
+NAME
+    gcloud alpha composer environments create - create and initialize a Cloud
+        Composer environment
+
+SYNOPSIS
+    gcloud alpha composer environments create
+        (ENVIRONMENT : --location=LOCATION) [--airflow-configs=[KEY=VALUE,...]]
+        [--airflow-database-retention-days=AIRFLOW_DATABASE_RETENTION_DAYS]
+        [--async] [--cloud-run-functions-routing=CLOUD_RUN_FUNCTIONS_ROUTING]
+        [--cloud-sql-machine-type=CLOUD_SQL_MACHINE_TYPE]
+        [--cloud-sql-preferred-zone=CLOUD_SQL_PREFERRED_ZONE]
+        [--composer-internal-ipv4-cidr-block=COMPOSER_INTERNAL_IPV4_CIDR_BLOCK]
+        [--disable-logs-in-cloud-logging-only] [--disk-size=DISK_SIZE]
+        [--enable-development-mode] [--enable-high-resilience]
+        [--enable-logs-in-cloud-logging-only]
+        [--env-variables=[NAME=VALUE,...]]
+        [--environment-size=ENVIRONMENT_SIZE] [--labels=[KEY=VALUE,...]]
+        [--machine-type=MACHINE_TYPE] [--network-attachment=NETWORK_ATTACHMENT]
+        [--node-count=NODE_COUNT] [--oauth-scopes=[SCOPE,...]]
+        [--python-version=PYTHON_VERSION] [--service-account=SERVICE_ACCOUNT]
+        [--storage-bucket=STORAGE_BUCKET] [--support-web-server-plugins]
+        [--tags=[TAG,...]] [--web-server-machine-type=WEB_SERVER_MACHINE_TYPE]
+        [--zone=ZONE]
+        [--airflow-version=AIRFLOW_VERSION | --image-version=IMAGE_VERSION]
+        [--cloud-sql-ipv4-cidr=CLOUD_SQL_IPV4_CIDR
+          --composer-network-ipv4-cidr=COMPOSER_NETWORK_IPV4_CIDR
+          --connection-subnetwork=CONNECTION_SUBNETWORK
+          --connection-type=CONNECTION_TYPE --disable-private-environment
+          --enable-private-endpoint --enable-private-environment
+          --enable-privately-used-public-ips
+          --master-ipv4-cidr=MASTER_IPV4_CIDR
+          --web-server-ipv4-cidr=WEB_SERVER_IPV4_CIDR]
+        [--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR
+          --cluster-secondary-range-name=CLUSTER_SECONDARY_RANGE_NAME
+          --enable-ip-alias --enable-ip-masq-agent
+          --max-pods-per-node=MAX_PODS_PER_NODE
+          --services-ipv4-cidr=SERVICES_IPV4_CIDR
+          --services-secondary-range-name=SERVICES_SECONDARY_RANGE_NAME]
+        [--dag-processor-count=DAG_PROCESSOR_COUNT
+          --dag-processor-cpu=DAG_PROCESSOR_CPU
+          --dag-processor-memory=DAG_PROCESSOR_MEMORY
+          --dag-processor-storage=DAG_PROCESSOR_STORAGE]
+        [--disable-cloud-data-lineage-integration
+          | --enable-cloud-data-lineage-integration]
+        [--disable-private-builds-only | --enable-private-builds-only]
+        [--enable-master-authorized-networks
+          --master-authorized-networks=[NETWORK,...]]
+        [--enable-scheduled-snapshot-creation
+          --snapshot-creation-schedule=SNAPSHOT_CREATION_SCHEDULE
+          --snapshot-location=SNAPSHOT_LOCATION
+          --snapshot-schedule-timezone=SNAPSHOT_SCHEDULE_TIMEZONE]
+        [--enable-triggerer --triggerer-count=TRIGGERER_COUNT
+          --triggerer-cpu=TRIGGERER_CPU --triggerer-memory=TRIGGERER_MEMORY]
+        [--kms-key=KMS_KEY : --kms-keyring=KMS_KEYRING
+          --kms-location=KMS_LOCATION --kms-project=KMS_PROJECT]
+        [--maintenance-window-end=MAINTENANCE_WINDOW_END
+          --maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE
+          --maintenance-window-start=MAINTENANCE_WINDOW_START]
+        [--max-workers=MAX_WORKERS --min-workers=MIN_WORKERS
+          --scheduler-count=SCHEDULER_COUNT --scheduler-cpu=SCHEDULER_CPU
+          --scheduler-memory=SCHEDULER_MEMORY
+          --scheduler-storage=SCHEDULER_STORAGE --web-server-cpu=WEB_SERVER_CPU
+          --web-server-memory=WEB_SERVER_MEMORY
+          --web-server-storage=WEB_SERVER_STORAGE --worker-cpu=WORKER_CPU
+          --worker-memory=WORKER_MEMORY --worker-storage=WORKER_STORAGE]
+        [--network=NETWORK : --subnetwork=SUBNETWORK]
+        [--web-server-allow-all
+          | --web-server-allow-ip=[description=DESCRIPTION],[ip_range=IP_RANGE]
+          | --web-server-deny-all] [GCLOUD_WIDE_FLAG ...]
+```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud composer environments create` | `ENVIRONMENT` | POSITIONAL ARGUMENTS | ID of the environment or fully qualified identifier for the environment. |
+| `gcloud composer environments create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Region where Composer environment runs or in which to create the environment. |
+| `gcloud composer environments create` | `--airflow-configs=[KEY=VALUE,...]` | FLAGS | A list of Airflow software configuration override KEY=VALUE pairs to set. |
+| `gcloud composer environments create` | `--airflow-database-retention-days=AIRFLOW_DATABASE_RETENTION_DAYS` | FLAGS | The number of days for the Airflow database retention period. |
+| `gcloud composer environments create` | `--async` | FLAGS | Return immediately, without waiting for the operation in progress to complete. |
+| `gcloud composer environments create` | `--cloud-sql-machine-type=CLOUD_SQL_MACHINE_TYPE` | FLAGS | Cloud SQL machine type used by the Airflow database. |
+| `gcloud composer environments create` | `--cloud-sql-preferred-zone=CLOUD_SQL_PREFERRED_ZONE` | FLAGS | Select cloud sql preferred zone, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--composer-internal-ipv4-cidr-block=COMPOSER_INTERNAL_IPV4_CIDR_BLOCK` | FLAGS | The IP range in CIDR notation to use internally by Cloud Composer. |
+| `gcloud composer environments create` | `--disable-logs-in-cloud-logging-only` | FLAGS | Disable logs in cloud logging only, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--disk-size=DISK_SIZE` | FLAGS | The disk size for each VM node in the environment. |
+| `gcloud composer environments create` | `--enable-high-resilience` | FLAGS | Enable high resilience, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--enable-logs-in-cloud-logging-only` | FLAGS | Enable logs in cloud logging only, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--env-variables=[NAME=VALUE,...]` | FLAGS | A comma-delimited list of environment variable NAME=VALUE pairs to provide to the Airflow scheduler, worker, and webserver processes. |
+| `gcloud composer environments create` | `--environment-size=ENVIRONMENT_SIZE` | FLAGS | Size of the environment. |
+| `gcloud composer environments create` | `--labels=[KEY=VALUE,...]` | FLAGS | List of label KEY=VALUE pairs to add. |
+| `gcloud composer environments create` | `--machine-type=MACHINE_TYPE` | FLAGS | The Compute Engine machine type (https://cloud.google.com/compute/docs/machine-types) to use for nodes. |
+| `gcloud composer environments create` | `--network-attachment=NETWORK_ATTACHMENT` | FLAGS | Cloud Composer Network Attachment, which provides connectivity with a user's VPC network, supported in Composer 3 environments or greater. |
+| `gcloud composer environments create` | `--node-count=NODE_COUNT` | FLAGS | The number of nodes to create to run the environment. |
+| `gcloud composer environments create` | `--oauth-scopes=[SCOPE,...]` | FLAGS | The set of Google API scopes to be made available on all of the node VMs. |
+| `gcloud composer environments create` | `--python-version=PYTHON_VERSION` | FLAGS | The Python version to be used within the created environment. |
+| `gcloud composer environments create` | `--service-account=SERVICE_ACCOUNT` | FLAGS | The Google Cloud Platform service account to be used by the node VMs. |
+| `gcloud composer environments create` | `--storage-bucket=STORAGE_BUCKET` | FLAGS | Name of an exisiting Cloud Storage bucket to be used by the environment. |
+| `gcloud composer environments create` | `--support-web-server-plugins` | FLAGS | Enable the support for web server plugins, supported in Composer 3 or greater. |
+| `gcloud composer environments create` | `--tags=[TAG,...]` | FLAGS | The set of instance tags applied to all node VMs. |
+| `gcloud composer environments create` | `--web-server-machine-type=WEB_SERVER_MACHINE_TYPE` | FLAGS | machine type used by the Airflow web server. |
+| `gcloud composer environments create` | `--zone=ZONE` | FLAGS | The Compute Engine zone in which the environment will be created. |
+| `gcloud composer environments create` | `--airflow-version=AIRFLOW_VERSION` | FLAGS | Version of Apache Airflow to run in the environment. |
+| `gcloud composer environments create` | `--image-version=IMAGE_VERSION` | FLAGS | Version of the image to run in the environment. |
+| `gcloud composer environments create` | `--cloud-sql-ipv4-cidr=CLOUD_SQL_IPV4_CIDR` | FLAGS | IPv4 CIDR range to use for the Cloud SQL network. |
+| `gcloud composer environments create` | `--composer-network-ipv4-cidr=COMPOSER_NETWORK_IPV4_CIDR` | FLAGS | IPv4 CIDR range to use for the Composer network. |
+| `gcloud composer environments create` | `--connection-subnetwork=CONNECTION_SUBNETWORK` | FLAGS | Subnetwork from which an IP address for internal communications will be reserved. |
+| `gcloud composer environments create` | `--connection-type=CONNECTION_TYPE` | FLAGS | Mode of internal communication within the Composer environment. |
+| `gcloud composer environments create` | `--disable-private-environment` | FLAGS | Enables internet connection for Composer components. |
+| `gcloud composer environments create` | `--enable-private-endpoint` | FLAGS | Environment cluster is managed using the private IP address of the master API endpoint. |
+| `gcloud composer environments create` | `--enable-private-environment` | FLAGS | Disables internet connection from any Composer component. |
+| `gcloud composer environments create` | `--enable-privately-used-public-ips` | FLAGS | When enabled GKE pods and services may use public(non-RFC1918) IP ranges privately. |
+| `gcloud composer environments create` | `--master-ipv4-cidr=MASTER_IPV4_CIDR` | FLAGS | IPv4 CIDR range to use for the cluster master network. |
+| `gcloud composer environments create` | `--web-server-ipv4-cidr=WEB_SERVER_IPV4_CIDR` | FLAGS | IPv4 CIDR range to use for the Airflow web server network. |
+| `gcloud composer environments create` | `--cluster-ipv4-cidr=CLUSTER_IPV4_CIDR` | FLAGS | IP address range for the pods in this cluster in CIDR notation (e.g. 10.0.0.0/14). |
+| `gcloud composer environments create` | `--cluster-secondary-range-name=CLUSTER_SECONDARY_RANGE_NAME` | FLAGS | Secondary range to be used as the source for pod IPs. |
+| `gcloud composer environments create` | `--enable-ip-alias` | FLAGS | Enable use of alias IPs (https://cloud.google.com/compute/docs/alias-ip) for Pod IPs. |
+| `gcloud composer environments create` | `--enable-ip-masq-agent` | FLAGS | When enabled, the IP Masquerade Agent (https://cloud.google.com/composer/docs/enable-ip-masquerade-agent) is deployed to your environment's cluster. |
+| `gcloud composer environments create` | `--services-ipv4-cidr=SERVICES_IPV4_CIDR` | FLAGS | IP range for the services IPs. |
+| `gcloud composer environments create` | `--services-secondary-range-name=SERVICES_SECONDARY_RANGE_NAME` | FLAGS | Secondary range to be used for services (e.g. ClusterIPs). |
+| `gcloud composer environments create` | `--dag-processor-count=DAG_PROCESSOR_COUNT` | FLAGS | Number of dag processors, supported in Composer 3 environments or greater. |
+| `gcloud composer environments create` | `--dag-processor-cpu=DAG_PROCESSOR_CPU` | FLAGS | CPU allocated to Airflow dag processor, supported in Composer 3 environments or greater. |
+| `gcloud composer environments create` | `--dag-processor-memory=DAG_PROCESSOR_MEMORY` | FLAGS | Memory allocated to Airflow dag processor, ex. 1GB, 3GB, 2. |
+| `gcloud composer environments create` | `--dag-processor-storage=DAG_PROCESSOR_STORAGE` | FLAGS | Storage allocated to Airflow dag processor, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--disable-cloud-data-lineage-integration` | FLAGS | Disable Cloud Data Lineage integration, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--enable-cloud-data-lineage-integration` | FLAGS | Enable Cloud Data Lineage integration, supported for Composer 2 Environments. |
+| `gcloud composer environments create` | `--disable-private-builds-only` | FLAGS | Builds performed during operations that install Python packages have an access to the internet, supported in Composer 3 or greater. |
+| `gcloud composer environments create` | `--enable-private-builds-only` | FLAGS | Builds performed during operations that install Python packages have only private connectivity to Google services, supported in Composer 3 or greater. |
+| `gcloud composer environments create` | `--enable-master-authorized-networks` | FLAGS | Enable Master Authorized Networks feature (https://cloud.google.com/kubernetes-engine/docs/how-to/authorized-networks) in the Composer Environment's GKE cluster. |
+| `gcloud composer environments create` | `--master-authorized-networks=[NETWORK,...]` | FLAGS | Comma separated Master Authorized Networks specified in CIDR notation. |
+| `gcloud composer environments create` | `--enable-scheduled-snapshot-creation` | FLAGS | When specified, snapshots of the environment will be created according to a schedule. |
+| `gcloud composer environments create` | `--snapshot-creation-schedule=SNAPSHOT_CREATION_SCHEDULE` | FLAGS | Cron expression specifying when snapshots of the environment should be created. |
+| `gcloud composer environments create` | `--snapshot-location=SNAPSHOT_LOCATION` | FLAGS | The Cloud Storage location for storing automatically created snapshots. |
+| `gcloud composer environments create` | `--snapshot-schedule-timezone=SNAPSHOT_SCHEDULE_TIMEZONE` | FLAGS | Timezone that sets the context to interpret snapshot\_creation\_schedule. |
+| `gcloud composer environments create` | `--enable-triggerer` | FLAGS | (DEPRECATED) Enable use of a triggerer, supported in the Environments with Composer 2.0.31 and Airflow 2.2.5 and greater. |
+| `gcloud composer environments create` | `--triggerer-count=TRIGGERER_COUNT` | FLAGS | Number of triggerers, supported in the Environments with Composer 2.0.31 and Airflow 2.2.5 and greater. |
+| `gcloud composer environments create` | `--triggerer-cpu=TRIGGERER_CPU` | FLAGS | CPU allocated to Airflow triggerer. |
+| `gcloud composer environments create` | `--triggerer-memory=TRIGGERER_MEMORY` | FLAGS | Memory allocated to Airflow triggerer, ex. 512MB, 3GB, 2. |
+| `gcloud composer environments create` | `--kms-key=KMS_KEY` | FLAGS | ID of the key or fully qualified identifier for the key. |
+| `gcloud composer environments create` | `--kms-keyring=KMS_KEYRING` | FLAGS | The KMS keyring of the key. |
+| `gcloud composer environments create` | `--kms-location=KMS_LOCATION` | FLAGS | The Google Cloud location for the key. |
+| `gcloud composer environments create` | `--kms-project=KMS_PROJECT` | FLAGS | The Google Cloud project for the key. |
+| `gcloud composer environments create` | `--maintenance-window-end=MAINTENANCE_WINDOW_END` | FLAGS | End time of the mantenance window in the form of the full date. |
+| `gcloud composer environments create` | `--maintenance-window-recurrence=MAINTENANCE_WINDOW_RECURRENCE` | FLAGS | An RFC 5545 RRULE, specifying how the maintenance window will recur. |
+| `gcloud composer environments create` | `--maintenance-window-start=MAINTENANCE_WINDOW_START` | FLAGS | Start time of the mantenance window in the form of the full date. |
+| `gcloud composer environments create` | `--max-workers=MAX_WORKERS` | FLAGS | Maximum number of workers in the Environment. |
+| `gcloud composer environments create` | `--min-workers=MIN_WORKERS` | FLAGS | Minimum number of workers in the Environment. |
+| `gcloud composer environments create` | `--scheduler-count=SCHEDULER_COUNT` | FLAGS | Number of schedulers, supported in the Environments with Airflow 2.0.1 and later. |
+| `gcloud composer environments create` | `--scheduler-cpu=SCHEDULER_CPU` | FLAGS | CPU allocated to Airflow scheduler. |
+| `gcloud composer environments create` | `--scheduler-memory=SCHEDULER_MEMORY` | FLAGS | Memory allocated to Airflow scheduler, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--scheduler-storage=SCHEDULER_STORAGE` | FLAGS | Storage allocated to Airflow scheduler, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--web-server-cpu=WEB_SERVER_CPU` | FLAGS | CPU allocated to each Airflow web server |
+| `gcloud composer environments create` | `--web-server-memory=WEB_SERVER_MEMORY` | FLAGS | Memory allocated to Airflow web server, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--web-server-storage=WEB_SERVER_STORAGE` | FLAGS | Storage allocated to Airflow web server, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--worker-cpu=WORKER_CPU` | FLAGS | CPU allocated to each Airflow worker |
+| `gcloud composer environments create` | `--worker-memory=WORKER_MEMORY` | FLAGS | Memory allocated to Airflow worker, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--worker-storage=WORKER_STORAGE` | FLAGS | Storage allocated to Airflow worker, ex. 600MB, 3GB, 2. |
+| `gcloud composer environments create` | `--network=NETWORK` | FLAGS | The Compute Engine Network to which the environment will be connected. |
+| `gcloud composer environments create` | `--subnetwork=SUBNETWORK` | FLAGS | The Compute Engine Subnetwork (https://cloud.google.com/compute/docs/subnetworks) to which the environment will be connected. |
+| `gcloud composer environments create` | `--web-server-allow-all` | FLAGS | Allows all IP addresses to access the Airflow web server. |
+| `gcloud composer environments create` | `--web-server-allow-ip=[description=DESCRIPTION],[ip_range=IP_RANGE]` | FLAGS | Specifies a list of IPv4 or IPv6 ranges that will be allowed to access the Airflow web server. |
+| `gcloud composer environments create` | `--web-server-deny-all` | FLAGS | Denies all incoming traffic to the Airflow web server. |
+
+## Notes
+
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud composer environments create --enable-triggerer`: "This flag is deprecated. Use --triggerer-count instead.".
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
+- Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/composer/environments/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
+
+## Related
+
+- [README.md](./README.md)
