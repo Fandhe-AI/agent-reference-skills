@@ -420,7 +420,7 @@ SYNOPSIS
 
 ## Notes
 
-- The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands (including their runnable forms) are on [ai-endpoints-1.md](./ai-endpoints-1.md).
+- The alpha / beta commands on this page have GA versions; the help text and EXAMPLES of the GA commands are on [ai-endpoints-1.md](./ai-endpoints-1.md).
 - So that this split page has a code example, the EXAMPLES of `gcloud beta ai endpoints list` (a read-only command) are verbatim from `gcloud beta ai endpoints list --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26); the other alpha / beta commands on this page show NAME and SYNOPSIS only.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command on this page; the EXAMPLES of `gcloud beta ai endpoints list` come from its `--help` (see the line on the split page above). Release tracks on this page: alpha, beta.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

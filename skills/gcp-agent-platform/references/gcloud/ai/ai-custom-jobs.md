@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai custom-jobs cancel
 
-Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder; the description of the `cancel` example names the project as `PROJECT_ID` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CUSTOM_JOB_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -24,9 +24,9 @@ DESCRIPTION
     If the job is already finished, the command will not perform any operation.
 
 EXAMPLES
-    To cancel a job 123 under project PROJECT_ID in region us-central1, run:
+    To cancel a job CUSTOM_JOB_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai custom-jobs cancel 123 --project=PROJECT_ID \
+        $ gcloud ai custom-jobs cancel CUSTOM_JOB_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -81,7 +81,7 @@ NOTES
 
 ### gcloud ai custom-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the description of the `create` example names the project as `PROJECT_ID` (Notes); the `--python-package-uris` description gives its example with the flag name `--python-package-uris`, not the singular form that gcloud 593.0.0 rejects (Notes); the YAML example in the `--config` description writes `workerPoolSpecs` as a list (`- machineSpec:`), as the API schema defines it (Notes); the example and the flag descriptions use the placeholder `IMAGE_URI` instead of the fixed test image `gcr.io/ucaip-test/ucaip-training-test`; specify an image that you have checked (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the `--python-package-uris` description gives its example with the flag name `--python-package-uris`, not the singular form that gcloud 593.0.0 rejects (Notes); the YAML example in the `--config` description writes `workerPoolSpecs` as a list (`- machineSpec:`), as the API schema defines it (Notes); the example and the flag descriptions use the placeholder `IMAGE_URI` instead of the fixed test image `gcr.io/ucaip-test/ucaip-training-test`; specify an image that you have checked (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -108,8 +108,7 @@ EXAMPLES
 
         $ gcloud ai custom-jobs create --region=us-central1 \
             --project=PROJECT_ID \
-            --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',\
-        container-image-uri='IMAGE_URI' \
+            --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',container-image-uri='IMAGE_URI' \
             --display-name=test
 
 REQUIRED FLAGS
@@ -377,17 +376,9 @@ NOTES
         $ gcloud beta ai custom-jobs create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
-
-```bash
-gcloud ai custom-jobs create \
-    --region=us-central1 \
-    --project=PROJECT_ID \
-    --worker-pool-spec=replica-count=1,machine-type='n1-highmem-2',container-image-uri='IMAGE_URI' \
-    --display-name=test
-```
-
 ### gcloud ai custom-jobs describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CUSTOM_JOB_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -399,9 +390,9 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To get a job 123 under project example in region us-central1, run:
+    To get a job CUSTOM_JOB_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai custom-jobs describe 123 --project=example \
+        $ gcloud ai custom-jobs describe CUSTOM_JOB_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -722,15 +713,6 @@ NOTES
         $ gcloud beta ai custom-jobs local-run
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud ai custom-jobs local-run \
-    --python-module=my_training.task \
-    --executor-image-uri=IMAGE_URI \
-    --requirements='pandas,scipy>=1.3.0'
-```
-
 ### gcloud ai custom-jobs stream-logs
 
 ```text
@@ -1026,22 +1008,22 @@ SYNOPSIS
 | `gcloud ai custom-jobs stream-logs` | `CUSTOM_JOB` | POSITIONAL ARGUMENTS | ID of the custom job or fully qualified identifier for the custom job. |
 | `gcloud ai custom-jobs stream-logs` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the custom job. |
 | `gcloud ai custom-jobs stream-logs` | `--allow-multiline-logs` | FLAGS | Output multiline log messages as single records. |
-| `gcloud ai custom-jobs stream-logs` | `--polling-interval=POLLING_INTERVAL; default=60` | FLAGS | Number of seconds to wait between efforts to fetch the latest log messages. |
+| `gcloud ai custom-jobs stream-logs` | `--polling-interval=POLLING_INTERVAL` | FLAGS | Number of seconds to wait between efforts to fetch the latest log messages. Default: 60. |
 | `gcloud ai custom-jobs stream-logs` | `--task-name=TASK_NAME` | FLAGS | If set, display only the logs for this particular task. |
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
-- Corrected from the official docs: the descriptions of the `cancel` and `create` examples say "under project example", while the examples here use `--project=PROJECT_ID` (see the line on examples of commands other than read-only ones); this page writes "under project PROJECT_ID" in those descriptions (Adapted).
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`CUSTOM_JOB_ID`), also in their descriptions.
 - Corrected from the official docs: the `--python-package-uris` description of `gcloud ai custom-jobs create` gives the example "--python-package-uri=path1,path2", but the flag is `--python-package-uris` (SYNOPSIS); gcloud 593.0.0 rejects the singular form ("unrecognized arguments: --python-package-uri=path1,path2 (did you mean '--python-package-uris'?)"). This page writes `--python-package-uris=path1,path2` there (Adapted).
 - Corrected from the official docs: the YAML example in the `--config` description of `gcloud ai custom-jobs create` writes `workerPoolSpecs` as a single mapping, while the API schema defines it as a list (`CustomJobSpec.workerPoolSpecs`: `array<GoogleCloudAiplatformV1WorkerPoolSpec>` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14), so this page writes it as a list item (`- machineSpec:`) (Adapted). Google Cloud CLI 593.0.0 reads either form as the same one-element list: it loads `--config` with `api_encoding.PyValueToMessage`, and the bundled apitools (`protorpclite/protojson.py`) wraps a non-list value of a repeated field in a list.
-- Corrected from the official docs: the `create` example and the `--config` and `--worker-pool-spec` descriptions of `gcloud ai custom-jobs create` use the container image `gcr.io/ucaip-test/ucaip-training-test`, a fixed test image named in the help text, not an image you have checked, and the `local-run` examples use `gcr.io/my/image` and `gcr.io/my/custom-training-image` (in `local-run`, the image that the local Docker pulls and runs); this page writes the placeholder `IMAGE_URI` (the metavar of `--executor-image-uri` on this page) in those examples, those descriptions and the runnable forms (Adapted). Specify a container image that you have checked yourself, such as a pre-built training container from https://cloud.google.com/vertex-ai/docs/training/pre-built-containers (the list that the `--executor-image-uri` description points to) or your own image.
-- Corrected from the official docs: the `local-run` example passes `--requirements=pandas,scipy>=1.3.0` unquoted; the shell reads `>=1.3.0` as an output redirection, so gcloud receives only `--requirements=pandas,scipy` and the output goes to a file named `=1.3.0`; this page single-quotes the value (`--requirements='pandas,scipy>=1.3.0'`) in the example and in its runnable form (Adapted).
+- Corrected from the official docs: the `create` example and the `--config` and `--worker-pool-spec` descriptions of `gcloud ai custom-jobs create` use the container image `gcr.io/ucaip-test/ucaip-training-test`, a fixed test image named in the help text, not an image you have checked, and the `local-run` examples use `gcr.io/my/image` and `gcr.io/my/custom-training-image` (in `local-run`, the image that the local Docker pulls and runs); this page writes the placeholder `IMAGE_URI` (the metavar of `--executor-image-uri` on this page) in those examples and those descriptions (Adapted). Specify a container image that you have checked yourself, such as a pre-built training container from https://cloud.google.com/vertex-ai/docs/training/pre-built-containers (the list that the `--executor-image-uri` description points to) or your own image.
+- Corrected from the official docs: the `local-run` example passes `--requirements=pandas,scipy>=1.3.0` unquoted; the shell reads `>=1.3.0` as an output redirection, so gcloud receives only `--requirements=pandas,scipy` and the output goes to a file named `=1.3.0`; this page single-quotes the value (`--requirements='pandas,scipy>=1.3.0'`) in the example (Adapted).
 - Corrected from the official docs: the DESCRIPTION of `gcloud ai custom-jobs local-run` says "specify the 'work-dir' flag to point to it" and "a relative path to the work-dir", but the command has no `--work-dir` flag; the flag that sets the directory is `--local-package-path` (SYNOPSIS and OPTIONAL FLAGS: "local path of the directory where the python-module or script exists."). In Google Cloud CLI 593.0.0, `--work-dir` is only a suggestion alias of `--local-package-path` (gcloud 593.0.0: "unrecognized arguments: --work-dir=... (did you mean '--local-package-path'?)"), so this page writes 'local-package-path' in both places of that paragraph (Adapted). The flag descriptions below write the same directory as `work_dir` (left verbatim).
 - Corrected from the official docs: the example in the `[-- ARGS ...]` description of `gcloud ai custom-jobs local-run` passes `--base-image=gcr.io/my/image`, which is not in the SYNOPSIS, and omits the required `--executor-image-uri`; gcloud 593.0.0 rejects it ("unrecognized arguments: --base-image=gcr.io/my/image (did you mean '--executor-image-uri'?)"; `--base-image` is only a suggestion alias of `--executor-image-uri`). This page writes `--executor-image-uri=IMAGE_URI` there (Adapted; for `IMAGE_URI`, see the image line above).
 - Not in the official docs: in the directory tree of the `local-run` DESCRIPTION, `bar.whl` is directly under `my_project` (at the same level as `dep`), and only `foo.tar.gz` is inside `dep`; so the example "--extra-packages=dep/foo.tar.gz,bar.whl" for the 'my_project' package matches the tree (the tree and the example are verbatim).
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
