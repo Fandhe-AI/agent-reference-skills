@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beta ai tensorboard-experiments create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENSORBOARD_ID`), and adds `--region=REGION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENSORBOARD_ID`), and adds `--region=REGION`, which the SYNOPSIS requires, also in its description; the example that repeats `--labels` passes the values in one flag, in the form of the SYNOPSIS (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -38,8 +38,7 @@ EXAMPLES
 
         $ gcloud beta ai tensorboard-experiments create TENSORBOARD_ID \
           --tensorboard-experiment-id=my-tensorboard-experiment \
-          --description="my description" --labels="label1=value1" \
-          --labels="label2=value2" \
+          --description="my description" --labels="label1=value1,label2=value2" \
           --project=PROJECT_ID \
           --region=REGION
 
@@ -279,6 +278,7 @@ SYNOPSIS
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--region` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=us-central1`.
 - Adapted from the official docs: a `--region` / `--location` that this page adds where the SYNOPSIS requires it takes the value of the full resource name in the example before an "Or with flags" example, or the region or location that the description of the example names; the `REGION` / `LOCATION` placeholder is used only when neither gives one.
 - Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--region`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--region=REGION` and leave the project as the help gives it.
+- Adapted from the official docs: examples in `gcloud help` repeat `--labels` with one `KEY=VALUE` each (such as `--labels="label1=value1" --labels="label2=value2"`). gcloud 593.0.0 merges the repeated flag (the flag uses `arg_parsers.UpdateAction`; parsing `--labels=label1=value1 --labels=label2=value2` without running the command gives `{'label1': 'value1', 'label2': 'value2'}`), so the result is the same, but this page passes the values in one flag in the form of the SYNOPSIS (`--labels=[KEY=VALUE,...]`), such as `--labels="label1=value1,label2=value2"`.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-26), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha, beta.

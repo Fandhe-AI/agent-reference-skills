@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai tensorboards create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` examples add `--region=REGION`, and the ones with `--description` and `--labels` also `--display-name=DISPLAY_NAME`, which the SYNOPSIS requires (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example that repeats `--labels` passes the values in one flag, in the form of the SYNOPSIS (Notes); the `create` examples add `--region=REGION`, and the ones with `--description` and `--labels` also `--display-name=DISPLAY_NAME`, which the SYNOPSIS requires (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -42,10 +42,9 @@ EXAMPLES
 
     You may also provide labels:
 
-        $ gcloud ai tensorboards create --display-name=DISPLAY_NAME --labels="label1=value1" \
-          --labels="label2=value2" \
-          --project=PROJECT_ID \
-          --region=REGION
+        $ gcloud ai tensorboards create --display-name=DISPLAY_NAME --labels="label1=value1,label2=value2" \
+            --project=PROJECT_ID \
+            --region=REGION
 
 REQUIRED FLAGS
      --display-name=DISPLAY_NAME
@@ -669,6 +668,7 @@ SYNOPSIS
 - Corrected from the official docs: the `create` examples with `--description` and with `--labels` ("You may also provide a description" / "labels") omit `--display-name`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --display-name: Must be specified."), and the `create` and `list` examples give no `--region`; without `--region` or the `ai/region` property, gcloud 593.0.0 fails with "Error parsing [region]". This page adds `--display-name=DISPLAY_NAME` and `--region=REGION` to those examples (Adapted); the read-only `list` example keeps relying on the `core/project` property as before.
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--region` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=us-central1`.
 - Adapted from the official docs: a `--region` / `--location` that this page adds where the SYNOPSIS requires it takes the value of the full resource name in the example before an "Or with flags" example, or the region or location that the description of the example names; the `REGION` / `LOCATION` placeholder is used only when neither gives one.
+- Adapted from the official docs: examples in `gcloud help` repeat `--labels` with one `KEY=VALUE` each (such as `--labels="label1=value1" --labels="label2=value2"`). gcloud 593.0.0 merges the repeated flag (the flag uses `arg_parsers.UpdateAction`; parsing `--labels=label1=value1 --labels=label2=value2` without running the command gives `{'label1': 'value1', 'label2': 'value2'}`), so the result is the same, but this page passes the values in one flag in the form of the SYNOPSIS (`--labels=[KEY=VALUE,...]`), such as `--labels="label1=value1,label2=value2"`.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
