@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration migration-jobs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs create - create a Database
@@ -63,27 +65,31 @@ EXAMPLES
 
         $ gcloud database-migration migration-jobs create my-migration-job \
           --region=us-central1 --type=CONTINUOUS --source=cp1 \
-          --destination=cp2
+          --destination=cp2 \
+          --project=PROJECT_ID
 
     To create a continuous migration job with VPC peering connectivity:
 
         $ gcloud database-migration migration-jobs create my-migration-job \
           --region=us-central1 --type=CONTINUOUS --source=cp1 \
           --destination=cp2 \
-          --peer-vpc=projects/my-project/global/networks/my-network
+          --peer-vpc=projects/PROJECT_ID/global/networks/NETWORK_ID \
+          --project=PROJECT_ID
 
     To create a one-time migration job with reverse-SSH tunnel connectivity:
 
         $ gcloud database-migration migration-jobs create my-migration-job \
           --region=us-central1 --type=ONE_TIME --source=cp1 \
           --destination=cp2 --vm=vm1 --vm-ip=1.1.1.1 --vm-port=1111 \
-          --vpc=projects/my-project/global/networks/my-network
+          --vpc=projects/PROJECT_ID/global/networks/NETWORK_ID \
+          --project=PROJECT_ID
 
     To create a heterogeneous continuous migration job:
 
         $ gcloud database-migration migration-jobs create my-migration-job \
           --region=us-central1 --type=CONTINUOUS --source=cp1 \
-          --destination=cp2 --conversion-workspace=cw
+          --destination=cp2 --conversion-workspace=cw \
+          --project=PROJECT_ID
 
     To create a continuous SQL Server to SQL Server homogeneous migration job
     with differential backup enabled:        $ gcloud database-migration migration-jobs create my-migration-job \
@@ -568,6 +574,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs delete - delete a Database
@@ -585,7 +593,8 @@ EXAMPLES
     To delete a migration job:
 
         $ gcloud database-migration migration-jobs delete MIGRATION_JOB \
-          --region=us-central1
+          --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Database Migration
@@ -669,6 +678,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs demote-destination
 
+Adapted (not in the official docs): in this help text, the `demote-destination` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs demote-destination - demote a
@@ -686,7 +697,8 @@ EXAMPLES
     To Demote a migration job destination:
 
         $ gcloud database-migration migration-jobs demote-destination \
-          MIGRATION_JOB --region=us-central1
+          MIGRATION_JOB --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Cloud Database Migration
@@ -761,6 +773,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration migration-jobs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MIGRATION_JOB_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs describe - show details about a
@@ -778,7 +792,8 @@ EXAMPLES
     To show details about a migration job, run:
 
         $ gcloud database-migration migration-jobs describe \
-            my-migration-job --region=us-central1
+            MIGRATION_JOB_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - The migration job you want to get the details of.
@@ -938,7 +953,17 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
+Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`.
+
+```bash
+gcloud database-migration migration-jobs fetch-source-objects MIGRATION_JOB_ID \
+    --region=REGION \
+    --project=PROJECT_ID
+```
+
 ### gcloud database-migration migration-jobs generate-ssh-script
+
+Adapted (not in the official docs): in this help text, the `generate-ssh-script` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MIGRATION_JOB_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -974,15 +999,17 @@ EXAMPLES
     To generate an SSH script with bastion VM instance creation:
 
         $ gcloud database-migration migration-jobs generate-ssh-script \
-            my-migration-job --vm=vm1 --vm-port=1111 \
+            MIGRATION_JOB_ID --vm=vm1 --vm-port=1111 \
             --vm-machine-type=n1-standard-1 --vm-zone-create=us-central1-a \
-            --subnet=sample-subnet --region=us-central1
+            --subnet=sample-subnet --region=us-central1 \
+            --project=PROJECT_ID
 
     To generate an SSH script with an existing bastion VM instance:
 
         $ gcloud database-migration migration-jobs generate-ssh-script \
-            my-migration-job --vm=vm1 --vm-port=1111 \
-            --vm-zone=us-central1-a --region=us-central1
+            MIGRATION_JOB_ID --vm=vm1 --vm-port=1111 \
+            --vm-zone=us-central1-a --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - The migration job to generate the SSH script for.
@@ -1206,6 +1233,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs promote
 
+Adapted (not in the official docs): in this help text, the `promote` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs promote - promote a Database
@@ -1224,7 +1253,8 @@ EXAMPLES
     To promote a migration job:
 
         $ gcloud database-migration migration-jobs promote MIGRATION_JOB \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - The migration job to promote. The arguments in
@@ -1310,6 +1340,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs restart
 
+Adapted (not in the official docs): in this help text, the `restart` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs restart - restart a Database
@@ -1328,13 +1360,15 @@ EXAMPLES
     To restart a migration job:
 
         $ gcloud database-migration migration-jobs restart MIGRATION_JOB \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
     To restart a migration job without running prior configuration
     verification:
 
         $ gcloud database-migration migration-jobs restart MIGRATION_JOB \
-            --region=us-central1 --skip-validation
+            --region=us-central1 --skip-validation \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - The migration job to restart. The arguments in
@@ -1427,8 +1461,11 @@ NOTES
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Adapted from the official docs: the help of `gcloud database-migration migration-jobs fetch-source-objects` has no EXAMPLES in any release track on this page; this page adds a minimal example after its help text, built from the SYNOPSIS: the required positional arguments and flags only, with placeholders (`*_ID` for resource arguments, the metavar for flags, and the first value for flags that take one of a list of values), and `--project=PROJECT_ID`; optional arguments are left out.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `demote-destination` / `generate-ssh-script` / `promote` / `restart` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MIGRATION_JOB_ID`, `NETWORK_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS. The minimal examples after the help text of commands without EXAMPLES are not from `gcloud help` (see the Adapted from line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/migration-jobs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
