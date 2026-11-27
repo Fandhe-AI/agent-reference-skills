@@ -5,3 +5,5 @@
 | Agent Platform API (aiplatform) part 1 | 151 schemas, `CloudAiLargeModelsVisionExperimentsResponse` … `GenaiUrlContextCallStepUrlContextCallStepArguments` | [aiplatform-1.md](./aiplatform-1.md) |
 | Agent Platform API (aiplatform) part 10 | 160 schemas, `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` … `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` | [aiplatform-10.md](./aiplatform-10.md) |
 | Agent Platform API (aiplatform) part 11 | 144 schemas, `GoogleCloudAiplatformV1SavedQuery` … `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs` | [aiplatform-11.md](./aiplatform-11.md) |
+| Agent Platform API (aiplatform) part 12 | 151 schemas, `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` … `GoogleCloudAiplatformV1TensorboardTensor` | [aiplatform-12.md](./aiplatform-12.md) |
+| Agent Platform API (aiplatform) part 13 | 163 schemas, `GoogleCloudAiplatformV1TensorboardTimeSeries` … `GoogleCloudAiplatformV1beta1A2aTaskStatus` | [aiplatform-13.md](./aiplatform-13.md) |
