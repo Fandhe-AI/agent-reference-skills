@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.featureOnlineStores.featureViews.searchNearestEntities`
 
@@ -16,7 +16,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+featureView}:searchNearestEntities`
 - Search the nearest entities under a FeatureView. Search only works for indexable feature view; if a feature view isn't indexable, returns Invalid argument response.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SearchNearestEntitiesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1searchnearestentitiesrequest), [`GoogleCloudAiplatformV1beta1SearchNearestEntitiesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1searchnearestentitiesrequest); Response: [`GoogleCloudAiplatformV1SearchNearestEntitiesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1searchnearestentitiesresponse), [`GoogleCloudAiplatformV1beta1SearchNearestEntitiesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1searchnearestentitiesresponse)
+- Request: `GoogleCloudAiplatformV1SearchNearestEntitiesRequest` (v1), `GoogleCloudAiplatformV1beta1SearchNearestEntitiesRequest` (v1beta1); Response: `GoogleCloudAiplatformV1SearchNearestEntitiesResponse` (v1), `GoogleCloudAiplatformV1beta1SearchNearestEntitiesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featureOnlineStores.featureViews.setIamPolicy`
 
@@ -40,7 +40,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+featureView}:sync`
 - Triggers on-demand sync for the FeatureView.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1SyncFeatureViewRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1syncfeatureviewrequest), [`GoogleCloudAiplatformV1beta1SyncFeatureViewRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1syncfeatureviewrequest); Response: [`GoogleCloudAiplatformV1SyncFeatureViewResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1syncfeatureviewresponse), [`GoogleCloudAiplatformV1beta1SyncFeatureViewResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1syncfeatureviewresponse)
+- Request: `GoogleCloudAiplatformV1SyncFeatureViewRequest` (v1), `GoogleCloudAiplatformV1beta1SyncFeatureViewRequest` (v1beta1); Response: `GoogleCloudAiplatformV1SyncFeatureViewResponse` (v1), `GoogleCloudAiplatformV1beta1SyncFeatureViewResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featureOnlineStores.featureViews.testIamPermissions`
 
@@ -56,7 +56,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of a single FeatureOnlineStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1FeatureOnlineStore` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1featureonlinestore), [`GoogleCloudAiplatformV1beta1FeatureOnlineStore` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1featureonlinestore)
+- Request: —; Response: `GoogleCloudAiplatformV1FeatureOnlineStore` (v1), `GoogleCloudAiplatformV1beta1FeatureOnlineStore` (v1beta1)
 
 ### `aiplatform.projects.locations.featureOnlineStores.getIamPolicy`
 
@@ -72,7 +72,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/featureOnlineStores`
 - Lists FeatureOnlineStores in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeatureonlinestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeatureOnlineStoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeatureonlinestoresresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListFeatureOnlineStoresResponse` (v1), `GoogleCloudAiplatformV1beta1ListFeatureOnlineStoresResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featureOnlineStores.operations.delete`
 
@@ -120,7 +120,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates the parameters of a single FeatureOnlineStore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1FeatureOnlineStore` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1featureonlinestore), [`GoogleCloudAiplatformV1beta1FeatureOnlineStore` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1featureonlinestore); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1FeatureOnlineStore` (v1), `GoogleCloudAiplatformV1beta1FeatureOnlineStore` (v1beta1); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `embeddingManagement` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.featureOnlineStores.setIamPolicy`
@@ -145,7 +145,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+featurestore}:batchReadFeatureValues`
 - Batch reads Feature values from a Featurestore. This API enables batch reading Feature values, where each read instance in the batch may read Feature values of entities from one or more EntityTypes. Point-in-time correctness is guaranteed for Feature values of each read instance as of each instance's read timestamp.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1BatchReadFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1batchreadfeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1BatchReadFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1batchreadfeaturevaluesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1BatchReadFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1BatchReadFeatureValuesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.create`
 
@@ -153,7 +153,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/featurestores`
 - Creates a new Featurestore in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Featurestore` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1featurestore), [`GoogleCloudAiplatformV1beta1Featurestore` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1featurestore); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Featurestore` (v1), `GoogleCloudAiplatformV1beta1Featurestore` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.delete`
 
@@ -169,7 +169,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/entityTypes`
 - Creates a new EntityType in a given Featurestore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1EntityType` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1entitytype), [`GoogleCloudAiplatformV1beta1EntityType` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1entitytype); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1EntityType` (v1), `GoogleCloudAiplatformV1beta1EntityType` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.delete`
 
@@ -185,7 +185,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:deleteFeatureValues`
 - Delete Feature values from Featurestore. The progress of the deletion is tracked by the returned operation. The deleted feature values are guaranteed to be invisible to subsequent read operations after the operation is marked as successfully done. If a delete feature values operation fails, the feature values returned from reads and exports may be inconsistent. If consistency is required, the caller must retry the same delete request again and wait till the new operation returned is marked as successfully done.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1DeleteFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1deletefeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1DeleteFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1deletefeaturevaluesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1DeleteFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1DeleteFeatureValuesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.exportFeatureValues`
 
@@ -193,7 +193,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:exportFeatureValues`
 - Exports Feature values from all the entities of a target EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1ExportFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1exportfeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1ExportFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1exportfeaturevaluesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1ExportFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1ExportFeatureValuesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.batchCreate`
 
@@ -201,7 +201,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/features:batchCreate`
 - Creates a batch of Features in a given EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1BatchCreateFeaturesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1batchcreatefeaturesrequest), [`GoogleCloudAiplatformV1beta1BatchCreateFeaturesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1batchcreatefeaturesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1BatchCreateFeaturesRequest` (v1), `GoogleCloudAiplatformV1beta1BatchCreateFeaturesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.create`
 
@@ -209,7 +209,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/features`
 - Creates a new Feature in a given EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Feature` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1feature), [`GoogleCloudAiplatformV1beta1Feature` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1feature); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Feature` (v1), `GoogleCloudAiplatformV1beta1Feature` (v1beta1); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `featureStatsAndAnomaly`, `monitoringConfig`, `monitoringStats` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.delete`
@@ -226,7 +226,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of a single Feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1Feature` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1feature), [`GoogleCloudAiplatformV1beta1Feature` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1feature)
+- Request: —; Response: `GoogleCloudAiplatformV1Feature` (v1), `GoogleCloudAiplatformV1beta1Feature` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.list`
 
@@ -234,7 +234,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/features`
 - Lists Features in a given EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeaturesresponse), [`GoogleCloudAiplatformV1beta1ListFeaturesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturesresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListFeaturesResponse` (v1), `GoogleCloudAiplatformV1beta1ListFeaturesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.features.operations.cancel`
 
@@ -282,7 +282,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates the parameters of a single Feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Feature` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1feature), [`GoogleCloudAiplatformV1beta1Feature` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1feature); Response: [`GoogleCloudAiplatformV1Feature` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1feature), [`GoogleCloudAiplatformV1beta1Feature` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1feature)
+- Request: `GoogleCloudAiplatformV1Feature` (v1), `GoogleCloudAiplatformV1beta1Feature` (v1beta1); Response: `GoogleCloudAiplatformV1Feature` (v1), `GoogleCloudAiplatformV1beta1Feature` (v1beta1)
 - Request body fields that not every version has (Discovery documents): `featureStatsAndAnomaly`, `monitoringConfig`, `monitoringStats` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.get`
@@ -291,7 +291,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of a single EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1EntityType` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1entitytype), [`GoogleCloudAiplatformV1beta1EntityType` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1entitytype)
+- Request: —; Response: `GoogleCloudAiplatformV1EntityType` (v1), `GoogleCloudAiplatformV1beta1EntityType` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.getIamPolicy`
 
@@ -307,7 +307,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:importFeatureValues`
 - Imports Feature values into the Featurestore from a source storage. The progress of the import is tracked by the returned operation. The imported features are guaranteed to be visible to subsequent read operations after the operation is marked as successfully done. If an import operation fails, the Feature values returned from reads and exports may be inconsistent. If consistency is required, the caller must retry the same import request again and wait till the new operation returned is marked as successfully done. There are also scenarios where the caller can cause inconsistency. - Source data for import contains multiple distinct Feature values for the same entity ID and timestamp. - Source is modified during an import. This includes adding, updating, or removing source data and/or metadata. Examples of updating metadata include but are not limited to changing storage location, storage class, or retention policy. - Online serving cluster is under-provisioned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1ImportFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1importfeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1ImportFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1importfeaturevaluesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1ImportFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1ImportFeatureValuesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.list`
 
@@ -315,7 +315,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/entityTypes`
 - Lists EntityTypes in a given Featurestore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListEntityTypesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listentitytypesresponse), [`GoogleCloudAiplatformV1beta1ListEntityTypesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1listentitytypesresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListEntityTypesResponse` (v1), `GoogleCloudAiplatformV1beta1ListEntityTypesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.operations.cancel`
 
@@ -363,7 +363,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates the parameters of a single EntityType.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1EntityType` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1entitytype), [`GoogleCloudAiplatformV1beta1EntityType` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1entitytype); Response: [`GoogleCloudAiplatformV1EntityType` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1entitytype), [`GoogleCloudAiplatformV1beta1EntityType` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1entitytype)
+- Request: `GoogleCloudAiplatformV1EntityType` (v1), `GoogleCloudAiplatformV1beta1EntityType` (v1beta1); Response: `GoogleCloudAiplatformV1EntityType` (v1), `GoogleCloudAiplatformV1beta1EntityType` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.readFeatureValues`
 
@@ -371,7 +371,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:readFeatureValues`
 - Reads Feature values of a specific entity of an EntityType. For reading feature values of multiple entities of an EntityType, please use StreamingReadFeatureValues.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1ReadFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1readfeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1ReadFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1readfeaturevaluesrequest); Response: [`GoogleCloudAiplatformV1ReadFeatureValuesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1readfeaturevaluesresponse), [`GoogleCloudAiplatformV1beta1ReadFeatureValuesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1readfeaturevaluesresponse)
+- Request: `GoogleCloudAiplatformV1ReadFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1ReadFeatureValuesRequest` (v1beta1); Response: `GoogleCloudAiplatformV1ReadFeatureValuesResponse` (v1), `GoogleCloudAiplatformV1beta1ReadFeatureValuesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.setIamPolicy`
 
@@ -387,7 +387,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:streamingReadFeatureValues`
 - Reads Feature values for multiple entities. Depending on their size, data for different entities may be broken up across multiple responses.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1StreamingReadFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1streamingreadfeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1StreamingReadFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1streamingreadfeaturevaluesrequest); Response: [`GoogleCloudAiplatformV1ReadFeatureValuesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1readfeaturevaluesresponse), [`GoogleCloudAiplatformV1beta1ReadFeatureValuesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1readfeaturevaluesresponse)
+- Request: `GoogleCloudAiplatformV1StreamingReadFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1StreamingReadFeatureValuesRequest` (v1beta1); Response: `GoogleCloudAiplatformV1ReadFeatureValuesResponse` (v1), `GoogleCloudAiplatformV1beta1ReadFeatureValuesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.entityTypes.testIamPermissions`
 
@@ -403,7 +403,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+entityType}:writeFeatureValues`
 - Writes Feature values of one or more entities of an EntityType. The Feature values are merged into existing entities if any. The Feature values to be written must have timestamp within the online storage retention.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1WriteFeatureValuesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1writefeaturevaluesrequest), [`GoogleCloudAiplatformV1beta1WriteFeatureValuesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1writefeaturevaluesrequest); Response: [`GoogleCloudAiplatformV1WriteFeatureValuesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1writefeaturevaluesresponse), [`GoogleCloudAiplatformV1beta1WriteFeatureValuesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1writefeaturevaluesresponse)
+- Request: `GoogleCloudAiplatformV1WriteFeatureValuesRequest` (v1), `GoogleCloudAiplatformV1beta1WriteFeatureValuesRequest` (v1beta1); Response: `GoogleCloudAiplatformV1WriteFeatureValuesResponse` (v1), `GoogleCloudAiplatformV1beta1WriteFeatureValuesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.get`
 
@@ -411,7 +411,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets details of a single Featurestore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1Featurestore` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1featurestore), [`GoogleCloudAiplatformV1beta1Featurestore` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1featurestore)
+- Request: —; Response: `GoogleCloudAiplatformV1Featurestore` (v1), `GoogleCloudAiplatformV1beta1Featurestore` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.getIamPolicy`
 
@@ -419,7 +419,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+resource}:getIamPolicy`
 - Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: — (v1), [`GoogleIamV1GetIamPolicyRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googleiamv1getiampolicyrequest); Response: `GoogleIamV1Policy`
+- Request: — (v1), `GoogleIamV1GetIamPolicyRequest` (v1beta1); Response: `GoogleIamV1Policy`
 
 ### `aiplatform.projects.locations.featurestores.list`
 
@@ -427,7 +427,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/featurestores`
 - Lists Featurestores in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListFeaturestoresResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listfeaturestoresresponse), [`GoogleCloudAiplatformV1beta1ListFeaturestoresResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listfeaturestoresresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListFeaturestoresResponse` (v1), `GoogleCloudAiplatformV1beta1ListFeaturestoresResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.operations.cancel`
 
@@ -475,7 +475,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates the parameters of a single Featurestore.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Featurestore` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1featurestore), [`GoogleCloudAiplatformV1beta1Featurestore` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1featurestore); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Featurestore` (v1), `GoogleCloudAiplatformV1beta1Featurestore` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.featurestores.searchFeatures`
 
@@ -483,7 +483,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+location}/featurestores:searchFeatures`
 - Searches Features matching a query in a given project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SearchFeaturesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1searchfeaturesresponse), [`GoogleCloudAiplatformV1beta1SearchFeaturesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1searchfeaturesresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1SearchFeaturesResponse` (v1), `GoogleCloudAiplatformV1beta1SearchFeaturesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.featurestores.setIamPolicy`
 
@@ -499,7 +499,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+resource}:testIamPermissions`
 - Returns permissions that a caller has on the specified resource. If the resource does not exist, this will return an empty set of permissions, not a `NOT_FOUND` error. Note: This operation is designed to be used for building permission-aware UIs and command-line tools, not for authorization checking. This operation may "fail open" without warning.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: — (v1), [`GoogleIamV1TestIamPermissionsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googleiamv1testiampermissionsrequest); Response: `GoogleIamV1TestIamPermissionsResponse`
+- Request: — (v1), `GoogleIamV1TestIamPermissionsRequest` (v1beta1); Response: `GoogleIamV1TestIamPermissionsResponse`
 
 ### `aiplatform.projects.locations.generateInstanceRubrics`
 
@@ -507,7 +507,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+location}:generateInstanceRubrics`
 - Generates rubrics for a given prompt. A rubric represents a single testable criterion for evaluation. One input prompt could have multiple rubrics This RPC allows users to get suggested rubrics based on provided prompt, which can then be reviewed and used for subsequent evaluations.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1GenerateInstanceRubricsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generateinstancerubricsrequest), [`GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generateinstancerubricsrequest); Response: [`GoogleCloudAiplatformV1GenerateInstanceRubricsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generateinstancerubricsresponse), [`GoogleCloudAiplatformV1beta1GenerateInstanceRubricsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generateinstancerubricsresponse)
+- Request: `GoogleCloudAiplatformV1GenerateInstanceRubricsRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` (v1beta1); Response: `GoogleCloudAiplatformV1GenerateInstanceRubricsResponse` (v1), `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.generateLossClusters`
 
@@ -515,7 +515,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+location}:generateLossClusters`
 - Generates loss clusters from evaluation results. This is a statelss API method that would not modify the EvaluationSet resource.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1GenerateLossClustersRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatelossclustersrequest), [`GoogleCloudAiplatformV1beta1GenerateLossClustersRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatelossclustersrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1GenerateLossClustersRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateLossClustersRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.generateSyntheticData`
 
@@ -523,7 +523,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+location}:generateSyntheticData`
 - Generates synthetic (artificial) data based on a description
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1GenerateSyntheticDataRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatesyntheticdatarequest), [`GoogleCloudAiplatformV1beta1GenerateSyntheticDataRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatesyntheticdatarequest); Response: [`GoogleCloudAiplatformV1GenerateSyntheticDataResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatesyntheticdataresponse), [`GoogleCloudAiplatformV1beta1GenerateSyntheticDataResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatesyntheticdataresponse)
+- Request: `GoogleCloudAiplatformV1GenerateSyntheticDataRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateSyntheticDataRequest` (v1beta1); Response: `GoogleCloudAiplatformV1GenerateSyntheticDataResponse` (v1), `GoogleCloudAiplatformV1beta1GenerateSyntheticDataResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.generateUserScenarios`
 
@@ -531,7 +531,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+location}:generateUserScenarios`
 - Generates user scenarios for agent evaluation.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1GenerateUserScenariosRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generateuserscenariosrequest), [`GoogleCloudAiplatformV1beta1GenerateUserScenariosRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generateuserscenariosrequest); Response: [`GoogleCloudAiplatformV1GenerateUserScenariosResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generateuserscenariosresponse), [`GoogleCloudAiplatformV1beta1GenerateUserScenariosResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generateuserscenariosresponse)
+- Request: `GoogleCloudAiplatformV1GenerateUserScenariosRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateUserScenariosRequest` (v1beta1); Response: `GoogleCloudAiplatformV1GenerateUserScenariosResponse` (v1), `GoogleCloudAiplatformV1beta1GenerateUserScenariosResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.get`
 
@@ -547,7 +547,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a RagEngineConfig.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1RagEngineConfig` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1ragengineconfig), [`GoogleCloudAiplatformV1beta1RagEngineConfig` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1ragengineconfig)
+- Request: —; Response: `GoogleCloudAiplatformV1RagEngineConfig` (v1), `GoogleCloudAiplatformV1beta1RagEngineConfig` (v1beta1)
 
 ### `aiplatform.projects.locations.getSemanticGovernancePolicyEngine`
 
@@ -555,7 +555,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a SemanticGovernancePolicyEngine. A SemanticGovernancePolicyEngine is a singleton resource that is created when its parent is created, and deleted when its parent is deleted. This method retrieves the current state of the Semantic Governance Policy Engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1SemanticGovernancePolicyEngine` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1semanticgovernancepolicyengine), [`GoogleCloudAiplatformV1beta1SemanticGovernancePolicyEngine` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1semanticgovernancepolicyengine)
+- Request: —; Response: `GoogleCloudAiplatformV1SemanticGovernancePolicyEngine` (v1), `GoogleCloudAiplatformV1beta1SemanticGovernancePolicyEngine` (v1beta1)
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.cancel`
 
@@ -563,7 +563,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels a HyperparameterTuningJob. Starts asynchronous cancellation on the HyperparameterTuningJob. The server makes a best effort to cancel the job, but success is not guaranteed. Clients can use JobService.GetHyperparameterTuningJob or other methods to check whether the cancellation succeeded or whether the job completed despite cancellation. On successful cancellation, the HyperparameterTuningJob is not deleted; instead it becomes a job with a HyperparameterTuningJob.error value with a google.rpc.Status.code of 1, corresponding to `Code.CANCELLED`, and HyperparameterTuningJob.state is set to `CANCELLED`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1CancelHyperparameterTuningJobRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelhyperparametertuningjobrequest), [`GoogleCloudAiplatformV1beta1CancelHyperparameterTuningJobRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelhyperparametertuningjobrequest); Response: `GoogleProtobufEmpty`
+- Request: `GoogleCloudAiplatformV1CancelHyperparameterTuningJobRequest` (v1), `GoogleCloudAiplatformV1beta1CancelHyperparameterTuningJobRequest` (v1beta1); Response: `GoogleProtobufEmpty`
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.create`
 
@@ -571,7 +571,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/hyperparameterTuningJobs`
 - Creates a HyperparameterTuningJob
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1HyperparameterTuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1hyperparametertuningjob), [`GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1hyperparametertuningjob); Response: [`GoogleCloudAiplatformV1HyperparameterTuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1hyperparametertuningjob), [`GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1hyperparametertuningjob)
+- Request: `GoogleCloudAiplatformV1HyperparameterTuningJob` (v1), `GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1); Response: `GoogleCloudAiplatformV1HyperparameterTuningJob` (v1), `GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1)
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.delete`
 
@@ -587,7 +587,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a HyperparameterTuningJob
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1HyperparameterTuningJob` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1hyperparametertuningjob), [`GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1hyperparametertuningjob)
+- Request: —; Response: `GoogleCloudAiplatformV1HyperparameterTuningJob` (v1), `GoogleCloudAiplatformV1beta1HyperparameterTuningJob` (v1beta1)
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.list`
 
@@ -595,7 +595,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/hyperparameterTuningJobs`
 - Lists HyperparameterTuningJobs in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listhyperparametertuningjobsresponse), [`GoogleCloudAiplatformV1beta1ListHyperparameterTuningJobsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listhyperparametertuningjobsresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListHyperparameterTuningJobsResponse` (v1), `GoogleCloudAiplatformV1beta1ListHyperparameterTuningJobsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.hyperparameterTuningJobs.operations.cancel`
 
@@ -643,7 +643,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/indexEndpoints`
 - Creates an IndexEndpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1IndexEndpoint` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1indexendpoint), [`GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1indexendpoint); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1IndexEndpoint` (v1), `GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexEndpoints.delete`
 
@@ -659,7 +659,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:deployIndex`
 - Deploys an Index into this IndexEndpoint, creating a DeployedIndex within it.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1DeployIndexRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1deployindexrequest), [`GoogleCloudAiplatformV1beta1DeployIndexRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1deployindexrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1DeployIndexRequest` (v1), `GoogleCloudAiplatformV1beta1DeployIndexRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexEndpoints.findNeighbors`
 
@@ -667,7 +667,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:findNeighbors`
 - Finds the nearest neighbors of each vector within the request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1FindNeighborsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1findneighborsrequest), [`GoogleCloudAiplatformV1beta1FindNeighborsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1findneighborsrequest); Response: [`GoogleCloudAiplatformV1FindNeighborsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1findneighborsresponse), [`GoogleCloudAiplatformV1beta1FindNeighborsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1findneighborsresponse)
+- Request: `GoogleCloudAiplatformV1FindNeighborsRequest` (v1), `GoogleCloudAiplatformV1beta1FindNeighborsRequest` (v1beta1); Response: `GoogleCloudAiplatformV1FindNeighborsResponse` (v1), `GoogleCloudAiplatformV1beta1FindNeighborsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.indexEndpoints.get`
 
@@ -675,7 +675,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets an IndexEndpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1IndexEndpoint` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1indexendpoint), [`GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1indexendpoint)
+- Request: —; Response: `GoogleCloudAiplatformV1IndexEndpoint` (v1), `GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)
 
 ### `aiplatform.projects.locations.indexEndpoints.list`
 
@@ -683,7 +683,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/indexEndpoints`
 - Lists IndexEndpoints in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListIndexEndpointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1listindexendpointsresponse), [`GoogleCloudAiplatformV1beta1ListIndexEndpointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listindexendpointsresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListIndexEndpointsResponse` (v1), `GoogleCloudAiplatformV1beta1ListIndexEndpointsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.indexEndpoints.mutateDeployedIndex`
 
@@ -691,7 +691,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:mutateDeployedIndex`
 - Update an existing DeployedIndex under an IndexEndpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1DeployedIndex` (v1)](../../rest-schemas/aiplatform/aiplatform-5.md#googlecloudaiplatformv1deployedindex), [`GoogleCloudAiplatformV1beta1DeployedIndex` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-15.md#googlecloudaiplatformv1beta1deployedindex); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1DeployedIndex` (v1), `GoogleCloudAiplatformV1beta1DeployedIndex` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexEndpoints.operations.cancel`
 
@@ -739,7 +739,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates an IndexEndpoint.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1IndexEndpoint` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1indexendpoint), [`GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1indexendpoint); Response: [`GoogleCloudAiplatformV1IndexEndpoint` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1indexendpoint), [`GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1indexendpoint)
+- Request: `GoogleCloudAiplatformV1IndexEndpoint` (v1), `GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1); Response: `GoogleCloudAiplatformV1IndexEndpoint` (v1), `GoogleCloudAiplatformV1beta1IndexEndpoint` (v1beta1)
 
 ### `aiplatform.projects.locations.indexEndpoints.readIndexDatapoints`
 
@@ -747,7 +747,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:readIndexDatapoints`
 - Reads the datapoints/vectors of the given IDs. A maximum of 1000 datapoints can be retrieved in a batch.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1ReadIndexDatapointsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1readindexdatapointsrequest), [`GoogleCloudAiplatformV1beta1ReadIndexDatapointsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1readindexdatapointsrequest); Response: [`GoogleCloudAiplatformV1ReadIndexDatapointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1readindexdatapointsresponse), [`GoogleCloudAiplatformV1beta1ReadIndexDatapointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1readindexdatapointsresponse)
+- Request: `GoogleCloudAiplatformV1ReadIndexDatapointsRequest` (v1), `GoogleCloudAiplatformV1beta1ReadIndexDatapointsRequest` (v1beta1); Response: `GoogleCloudAiplatformV1ReadIndexDatapointsResponse` (v1), `GoogleCloudAiplatformV1beta1ReadIndexDatapointsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.indexEndpoints.undeployIndex`
 
@@ -755,7 +755,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+indexEndpoint}:undeployIndex`
 - Undeploys an Index from an IndexEndpoint, removing a DeployedIndex from it, and freeing all resources it's using.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1UndeployIndexRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1undeployindexrequest), [`GoogleCloudAiplatformV1beta1UndeployIndexRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-25.md#googlecloudaiplatformv1beta1undeployindexrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1UndeployIndexRequest` (v1), `GoogleCloudAiplatformV1beta1UndeployIndexRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexes.create`
 
@@ -763,7 +763,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/indexes`
 - Creates an Index.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Index` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1index), [`GoogleCloudAiplatformV1beta1Index` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1index); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Index` (v1), `GoogleCloudAiplatformV1beta1Index` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexes.delete`
 
@@ -779,7 +779,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets an Index.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1Index` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1index), [`GoogleCloudAiplatformV1beta1Index` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1index)
+- Request: —; Response: `GoogleCloudAiplatformV1Index` (v1), `GoogleCloudAiplatformV1beta1Index` (v1beta1)
 
 ### `aiplatform.projects.locations.indexes.import`
 
@@ -795,7 +795,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/indexes`
 - Lists Indexes in a Location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListIndexesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listindexesresponse), [`GoogleCloudAiplatformV1beta1ListIndexesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listindexesresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListIndexesResponse` (v1), `GoogleCloudAiplatformV1beta1ListIndexesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.indexes.operations.cancel`
 
@@ -843,7 +843,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates an Index.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Index` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1index), [`GoogleCloudAiplatformV1beta1Index` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1index); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Index` (v1), `GoogleCloudAiplatformV1beta1Index` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.indexes.removeDatapoints`
 
@@ -851,7 +851,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+index}:removeDatapoints`
 - Remove Datapoints from an Index.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1RemoveDatapointsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1removedatapointsrequest), [`GoogleCloudAiplatformV1beta1RemoveDatapointsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1removedatapointsrequest); Response: [`GoogleCloudAiplatformV1RemoveDatapointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1removedatapointsresponse), [`GoogleCloudAiplatformV1beta1RemoveDatapointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1removedatapointsresponse)
+- Request: `GoogleCloudAiplatformV1RemoveDatapointsRequest` (v1), `GoogleCloudAiplatformV1beta1RemoveDatapointsRequest` (v1beta1); Response: `GoogleCloudAiplatformV1RemoveDatapointsResponse` (v1), `GoogleCloudAiplatformV1beta1RemoveDatapointsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.indexes.upsertDatapoints`
 
@@ -859,7 +859,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+index}:upsertDatapoints`
 - Add/update Datapoints into an Index.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1UpsertDatapointsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1upsertdatapointsrequest), [`GoogleCloudAiplatformV1beta1UpsertDatapointsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1upsertdatapointsrequest); Response: [`GoogleCloudAiplatformV1UpsertDatapointsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-13.md#googlecloudaiplatformv1upsertdatapointsresponse), [`GoogleCloudAiplatformV1beta1UpsertDatapointsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-26.md#googlecloudaiplatformv1beta1upsertdatapointsresponse)
+- Request: `GoogleCloudAiplatformV1UpsertDatapointsRequest` (v1), `GoogleCloudAiplatformV1beta1UpsertDatapointsRequest` (v1beta1); Response: `GoogleCloudAiplatformV1UpsertDatapointsResponse` (v1), `GoogleCloudAiplatformV1beta1UpsertDatapointsResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.interactions.create`
 
@@ -867,7 +867,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/interactions:create`
 - Creates an interaction.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GenaiVertexV1CreateInteractionRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1createinteractionrequest), [`GenaiVertexV1beta1CreateInteractionRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1createinteractionrequest); Response: [`GenaiVertexV1Interaction` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1interaction), [`GenaiVertexV1beta1Interaction` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1interaction)
+- Request: `GenaiVertexV1CreateInteractionRequest` (v1), `GenaiVertexV1beta1CreateInteractionRequest` (v1beta1); Response: `GenaiVertexV1Interaction` (v1), `GenaiVertexV1beta1Interaction` (v1beta1)
 
 ### `aiplatform.projects.locations.interactions.createStream`
 
@@ -875,7 +875,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/projects/{projectsId}/locations/{locationsId}/interactions:createStream`
 - Creates an interaction and streams the response.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GenaiVertexV1CreateInteractionRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1createinteractionrequest), [`GenaiVertexV1beta1CreateInteractionRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1createinteractionrequest); Response: [`GenaiVertexV1InteractionStreamingEvent` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1interactionstreamingevent), [`GenaiVertexV1beta1InteractionStreamingEvent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1interactionstreamingevent)
+- Request: `GenaiVertexV1CreateInteractionRequest` (v1), `GenaiVertexV1beta1CreateInteractionRequest` (v1beta1); Response: `GenaiVertexV1InteractionStreamingEvent` (v1), `GenaiVertexV1beta1InteractionStreamingEvent` (v1beta1)
 
 ### `aiplatform.projects.locations.interactions.delete`
 
@@ -884,7 +884,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - Deletes an interaction.
 - Deprecated: `deprecated: true` in the Discovery document
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GenaiVertexV1DeleteInteractionResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1deleteinteractionresponse), [`GenaiVertexV1beta1DeleteInteractionResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1deleteinteractionresponse)
+- Request: —; Response: `GenaiVertexV1DeleteInteractionResponse` (v1), `GenaiVertexV1beta1DeleteInteractionResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.interactionsHttp.cancel`
 
@@ -900,7 +900,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/interactionsHttp`
 - Creates a new interaction.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GenaiVertexV1CreateInteractionHttpRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1createinteractionhttprequest), [`GenaiVertexV1beta1CreateInteractionHttpRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1createinteractionhttprequest); Response: `GoogleApiHttpBody`
+- Request: `GenaiVertexV1CreateInteractionHttpRequest` (v1), `GenaiVertexV1beta1CreateInteractionHttpRequest` (v1beta1); Response: `GoogleApiHttpBody`
 
 ### `aiplatform.projects.locations.interactionsHttp.get`
 
@@ -965,7 +965,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}:ingestEvents`
 - Ingests events for a Memory Bank.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1IngestEventsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1ingesteventsrequest), [`GoogleCloudAiplatformV1beta1IngestEventsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1ingesteventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1IngestEventsRequest` (v1), `GoogleCloudAiplatformV1beta1IngestEventsRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.memoryBanks.memories.create`
 
@@ -973,7 +973,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories`
 - Create a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1Memory` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memory), [`GoogleCloudAiplatformV1beta1Memory` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memory); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1Memory` (v1), `GoogleCloudAiplatformV1beta1Memory` (v1beta1); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `memoryType`, `structuredContent` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.memoryBanks.memories.delete`
@@ -990,7 +990,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories:generate`
 - Generate memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudAiplatformV1GenerateMemoriesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatememoriesrequest), [`GoogleCloudAiplatformV1beta1GenerateMemoriesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatememoriesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudAiplatformV1GenerateMemoriesRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateMemoriesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.memoryBanks.memories.get`
 
@@ -998,7 +998,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Get a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1Memory` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memory), [`GoogleCloudAiplatformV1beta1Memory` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memory)
+- Request: —; Response: `GoogleCloudAiplatformV1Memory` (v1), `GoogleCloudAiplatformV1beta1Memory` (v1beta1)
 
 ### `aiplatform.projects.locations.memoryBanks.memories.list`
 
@@ -1006,7 +1006,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/memories`
 - List Memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudAiplatformV1ListMemoriesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listmemoriesresponse), [`GoogleCloudAiplatformV1beta1ListMemoriesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listmemoriesresponse)
+- Request: —; Response: `GoogleCloudAiplatformV1ListMemoriesResponse` (v1), `GoogleCloudAiplatformV1beta1ListMemoriesResponse` (v1beta1)
 
 ### `aiplatform.projects.locations.memoryBanks.memories.operations.cancel`
 
@@ -1893,7 +1893,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `aiplatform.projects.locations.interactions.delete`. Avoid them in new code.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `aiplatform.projects.locations.featurestores.patch`, `name` in `aiplatform.projects.locations.indexEndpoints.patch`, `name` in `aiplatform.projects.locations.indexes.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
 - Corrected from the Discovery document: the description of `parent` in `aiplatform.projects.locations.memoryBanks.ingestEvents` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/memoryBanks/[^/]+$`; a value must match the pattern to reach the route.
