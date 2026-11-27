@@ -19,3 +19,5 @@
 | Agent Platform API (aiplatform) part 22 | 160 schemas, `GoogleCloudAiplatformV1beta1RaySpec` … `GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplateWarmPoolConfig` | [aiplatform-22.md](./aiplatform-22.md) |
 | Agent Platform API (aiplatform) part 23 | 143 schemas, `GoogleCloudAiplatformV1beta1SavedQuery` … `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation` | [aiplatform-23.md](./aiplatform-23.md) |
 | Agent Platform API (aiplatform) part 24 | 154 schemas, `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata` … `GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInput` | [aiplatform-24.md](./aiplatform-24.md) |
+| Agent Platform API (aiplatform) part 25 | 154 schemas, `GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInstance` … `GoogleCloudAiplatformV1beta1UndeployIndexResponse` | [aiplatform-25.md](./aiplatform-25.md) |
+| Agent Platform API (aiplatform) part 26 | 99 schemas, `GoogleCloudAiplatformV1beta1UndeployModelOperationMetadata` … `GoogleTypeMoney` | [aiplatform-26.md](./aiplatform-26.md) |
