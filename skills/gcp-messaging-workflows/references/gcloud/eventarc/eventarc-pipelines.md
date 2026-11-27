@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud eventarc pipelines create
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud eventarc pipelines create - create an Eventarc pipeline
@@ -85,7 +87,7 @@ EXAMPLES
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
-    example-service-account@example-project.gserviceaccount.iam.com for OIDC
+    example-service-account@example.com for OIDC
     authentication, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
@@ -96,7 +98,7 @@ EXAMPLES
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
-    example-service-account@example-project.gserviceaccount.iam.com for OIDC
+    example-service-account@example.com for OIDC
     authentication with audience https://example.com, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
@@ -108,7 +110,7 @@ EXAMPLES
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
-    example-service-account@example-project.gserviceaccount.iam.com for OAuth
+    example-service-account@example.com for OAuth
     token authentication, run:
 
         $ gcloud eventarc pipelines create my-pipeline \
@@ -119,7 +121,7 @@ EXAMPLES
 
     To create a new pipeline my-pipeline in location us-central1 with an HTTP
     endpoint URI destination https://example-endpoint.com and a service account
-    example-service-account@example-project.gserviceaccount.iam.com for OAuth
+    example-service-account@example.com for OAuth
     token authentication with scope
     https://www.googleapis.com/auth/cloud-platform, run:
 
@@ -913,6 +915,8 @@ NOTES
 
 ### gcloud eventarc pipelines update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`PIPELINE --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud eventarc pipelines update - update an Eventarc pipeline
@@ -1335,11 +1339,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud eventarc pipelines update --clear-labels
+              $ gcloud eventarc pipelines update PIPELINE --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud eventarc pipelines update --clear-labels \
+              $ gcloud eventarc pipelines update PIPELINE --location=LOCATION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1501,13 +1505,15 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc pipelines update` (added: `PIPELINE --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `example-service-account@example-project.gserviceaccount.iam.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `example-service-account@example.com` for `example-service-account@example-project.gserviceaccount.iam.com`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example service account `example-service-account@example-project.gserviceaccount.iam.com` uses the domain `gserviceaccount.iam.com`; service account emails end in `iam.gserviceaccount.com` (`SA_NAME@PROJECT_ID.iam.gserviceaccount.com`), so the runnable form uses `example-service-account@example-project.iam.gserviceaccount.com`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the logging example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--logging_config=INFO` without a space, so the setting becomes part of the `--destinations` value, and the flag in the SYNOPSIS is `--logging-config` (gcloud 593.0.0 rejects `--logging_config`: "did you mean '--logging-config'?"); the runnable form passes `--logging-config=INFO` as its own flag.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the mediation example joins `--destinations=http_endpoint_uri='https://example-endpoint.com'` and `--mediations=...` without a space, so `--mediations` becomes part of the `--destinations` value; the runnable form passes `--mediations` as its own flag.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the mediation example reads `data.credit_card_number` and `data.ssn` but sets no input payload format; the `--destinations` description says that when none of `input_payload_format_json`, `input_payload_format_avro_schema_definition` or `input_payload_format_protobuf_schema_definition` is set, the message data is treated as opaque binary and "Any mediations on the pipeline that involve access to the data field will fail as persistent errors"; the runnable form adds `--input-payload-format-json=`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/eventarc/pipelines (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

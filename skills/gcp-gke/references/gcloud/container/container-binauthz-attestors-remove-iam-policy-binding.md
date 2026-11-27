@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container binauthz attestors remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container binauthz attestors remove-iam-policy-binding - remove IAM
@@ -28,19 +30,19 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of
-    roles/binaryauthorization.attestorsEditor for the user test-user@gmail.com
+    roles/binaryauthorization.attestorsEditor for the user PRINCIPAL_EMAIL
     on attestor my_attestor, run:
 
         $ gcloud container binauthz attestors remove-iam-policy-binding \
-            my_attestor --member='user:test-user@gmail.com' \
+            my_attestor --member='user:PRINCIPAL_EMAIL' \
             --role='roles/binaryauthorization.attestorsEditor'
 
     To remove an IAM policy binding which expires at the end of the year 2018
     for the role of roles/binaryauthorization.attestorsEditor and the user
-    test-user@gmail.com on attestor my_attestor, run:
+    PRINCIPAL_EMAIL on attestor my_attestor, run:
 
         $ gcloud container binauthz attestors remove-iam-policy-binding \
-            my_attestor --member='user:test-user@gmail.com' \
+            my_attestor --member='user:PRINCIPAL_EMAIL' \
             --role='roles/binaryauthorization.attestorsEditor' \
             --condition='expression=request.time <
          timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
@@ -74,13 +76,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -155,11 +157,11 @@ NOTES
         $ gcloud beta container binauthz attestors remove-iam-policy-binding
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
 gcloud container binauthz attestors remove-iam-policy-binding my_attestor \
-    --member='user:test-user@gmail.com' \
+    --member='user:PRINCIPAL_EMAIL' \
     --role='roles/binaryauthorization.attestorsEditor' \
     --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
 ```
@@ -194,9 +196,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/binauthz/attestors/remove-iam-policy-binding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -380,6 +380,8 @@ NOTES
 
 ### gcloud container hub scopes rbacrolebindings update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`NAME --location=LOCATION --scope=SCOPE`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container hub scopes rbacrolebindings update - update a fleet scope
@@ -476,7 +478,7 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud container hub scopes rbacrolebindings update --clear-labels
+              $ gcloud container hub scopes rbacrolebindings update NAME --location=LOCATION --scope=SCOPE --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
@@ -665,11 +667,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud container hub scopes rbacrolebindings update` (added: `NAME --location=LOCATION --scope=SCOPE`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud container hub scopes rbacrolebindings update`) are left verbatim and also omit them; add the same arguments when you run one.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the custom-role example passes both `--role=admin` and `--custom-role=custom-role`, but the SYNOPSIS takes exactly one of `--custom-role` and `--role` (gcloud 593.0.0: "Exactly one of (--custom-role | --role) must be specified"); the runnable form drops `--role=admin`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the viewer example passes `--role=viewer`, but `--role` must be one of `admin`, `edit` and `view` (gcloud 593.0.0: "Invalid choice: 'viewer'. Did you mean 'view'?"); the runnable form uses `--role=view`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/hub/scopes/rbacrolebindings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
