@@ -380,6 +380,8 @@ NOTES
 
 ### gcloud eventarc enrollments update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ENROLLMENT --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud eventarc enrollments update - update an Eventarc enrollment
@@ -469,11 +471,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud eventarc enrollments update --clear-labels
+              $ gcloud eventarc enrollments update ENROLLMENT --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud eventarc enrollments update --clear-labels \
+              $ gcloud eventarc enrollments update ENROLLMENT --location=LOCATION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -558,9 +560,10 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud eventarc enrollments update` (added: `ENROLLMENT --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Corrected from the official docs (the help text above is verbatim): the `create` and `update` examples match `message.type == 'google.cloud.pubsub.topic.v1.messagePublished'`, but Eventarc Advanced does not support direct events from Cloud Pub/Sub (https://docs.cloud.google.com/eventarc/docs/event-types, retrieved 2026-11-18), so an enrollment with this expression matches no Google-sourced Pub/Sub events; use an event type that Eventarc Advanced supports, for example `google.cloud.dataflow.job.v1beta3.statusChanged` (the example of https://docs.cloud.google.com/eventarc/advanced/docs/receive-events/create-enrollment), or a type that your own publisher sends to the bus.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/eventarc/enrollments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

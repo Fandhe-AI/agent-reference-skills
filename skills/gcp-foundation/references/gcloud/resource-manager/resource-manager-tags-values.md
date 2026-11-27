@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud resource-manager tags values add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager tags values add-iam-policy-binding - adds a policy
@@ -29,19 +31,19 @@ DESCRIPTION
     TagValue's ID in the form: tagValues/{numeric_id}.
 
 EXAMPLES
-    To add an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the Tag Value 'tagValues/111', run:
+    To add an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the Tag Value 'tagValues/111', run:
 
         $ gcloud resource-manager tags values add-iam-policy-binding \
-            tagValues/111 --member='user:test-user@gmail.com' \
-            --role='roles/editor'
+            tagValues/111 --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID'
 
     To add an IAM policy binding for a Tag Value with the name 'dev' under
     'organization/456/env' for the role of 'roles/resourcemanager.tagUser' for
-    the user 'test-user@gmail.com', run:
+    the user 'PRINCIPAL_EMAIL', run:
 
         $ gcloud resource-manager tags values add-iam-policy-binding \
-            456/env/dev --member='user:test-user@gmail.com' \
+            456/env/dev --member='user:PRINCIPAL_EMAIL' \
             --role='roles/resourcemanager.tagUser'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -60,9 +62,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -430,6 +432,8 @@ NOTES
 
 ### gcloud resource-manager tags values remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager tags values remove-iam-policy-binding - removes a
@@ -449,19 +453,19 @@ DESCRIPTION
     TagValue's ID in the form: tagValues/{numeric_id}.
 
 EXAMPLES
-    To remove an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the tagValue 'tagValues/111', run:
+    To remove an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the tagValue 'tagValues/111', run:
 
         $ gcloud resource-manager tags values remove-iam-policy-binding \
-            tagValues/111 --member='user:test-user@gmail.com' \
-            --role='roles/editor'
+            tagValues/111 --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID'
 
     To remove an IAM policy binding for a TagValue with the name 'dev' under
     'organization/456/env' for the role of 'roles/resourcemanager.tagUser' for
-    the user 'test-user@gmail.com', run:
+    the user 'PRINCIPAL_EMAIL', run:
 
         $ gcloud resource-manager tags values remove-iam-policy-binding \
-            456/env/dev --member='user:test-user@gmail.com' \
+            456/env/dev --member='user:PRINCIPAL_EMAIL' \
             --role='roles/resourcemanager.tagUser'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -480,13 +484,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -558,6 +562,8 @@ NOTES
 
 ### gcloud resource-manager tags values set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud resource-manager tags values set-iam-policy - sets IAM policy for a
@@ -571,20 +577,6 @@ DESCRIPTION
     Sets the IAM policy for a TagValue resource given the TagValue's short name
     name and parent or the TagValue's numeric id and a file encoded in JSON or
     YAML that contains the IAM policy.
-
-EXAMPLES
-    To set the IAM policy for a TagValue with id '111' and IAM policy defined
-    in a YAML file '/path/to/my_policy.yaml', run:
-
-        $ gcloud resource-manager tags values set-iam-policy tagValues/111 \
-            /path/to/my_policy.yaml
-
-    To set the IAM policy for a tagValue with the short_name 'dev' under
-    'organization/456' and tag key short name 'env' and IAM policy defined in a
-    JSON file '/path/to/my_policy.json', run:
-
-        $ gcloud resource-manager tags values set-iam-policy 456/env/dev \
-            /path/to/my_policy.json
 
 POSITIONAL ARGUMENTS
      RESOURCE_NAME
@@ -914,10 +906,14 @@ SYNOPSIS
 
 ## Notes
 
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the update example says organization `456` but passes `465/env/dev`; the runnable form uses `456/env/dev`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/resource-manager/tags/values (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
