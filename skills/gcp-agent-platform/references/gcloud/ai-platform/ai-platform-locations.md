@@ -25,7 +25,7 @@ SYNOPSIS
 Adapted (not in the official docs): minimal example built from the SYNOPSIS (the help has no EXAMPLES); it passes only the arguments and flags that the SYNOPSIS requires, with placeholders, and `--project=PROJECT_ID`; syntax reference only: `ml.googleapis.com` is no longer available on Google Cloud after January 31, 2025 (Caution above and Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
 
 ```bash
-gcloud alpha ai-platform locations describe LOCATION_ID \
+gcloud alpha ai-platform locations describe LOCATION \
     --project=PROJECT_ID
 ```
 
