@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud biglake iceberg catalogs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CRYPTO_KEY_ID`, `KEY_RING_ID`, `NAMESPACE_ID`, `SERVICE_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg catalogs create - create a BigLake Iceberg REST
@@ -49,43 +51,46 @@ EXAMPLES
     To add a catalog using a Cloud Storage bucket my-catalog-bucket, run:
 
         $ gcloud biglake iceberg catalogs create my-catalog-bucket \
-            --catalog-type=gcs-bucket
+            --catalog-type=gcs-bucket \
+            --project=PROJECT_ID
 
     To create a catalog using a Cloud Storage bucket my-catalog-bucket with
     vended credentials, run:
 
         $ gcloud biglake iceberg catalogs create my-catalog-bucket \
-            --catalog-type=gcs-bucket --credential-mode=vended-credentials
+            --catalog-type=gcs-bucket --credential-mode=vended-credentials \
+            --project=PROJECT_ID
 
     To create a catalog my-lakehouse-catalog with catalog type lakehouse, run:
 
         $ gcloud biglake iceberg catalogs create my-lakehouse-catalog \
-            --catalog-type=lakehouse --default-location=gs://my-bucket
+            --catalog-type=lakehouse --default-location=gs://my-bucket \
+            --project=PROJECT_ID
 
     To create a catalog my-lakehouse-catalog with cross-cloud cache enabled,
     run:
 
         $ gcloud biglake iceberg catalogs create my-lakehouse-catalog \
             --catalog-type=lakehouse --default-location=gs://my-bucket \
-            --cross-cloud-cache=enabled
+            --cross-cloud-cache=enabled \
+            --project=PROJECT_ID
 
     To create a catalog my-lakehouse-catalog with CMEK encryption, run:
 
         $ gcloud biglake iceberg catalogs create my-lakehouse-catalog \
             --catalog-type=lakehouse --default-location=gs://my-bucket \
-            --kms-key=projects/my-project/locations/us-central1/keyRings/\
-        my-ring/cryptoKeys/my-key
+            --kms-key=projects/PROJECT_ID/locations/us-central1/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID \
+            --project=PROJECT_ID
 
     To create a unity federated catalog my-federated-catalog, run:
 
         $ gcloud biglake iceberg catalogs create my-federated-catalog \
             --catalog-type=federated --federated-catalog-type=unity \
-            --service-directory-name=projects/my-project/locations/us/\
-        namespaces/my-namespace/services/my-service \
+            --service-directory-name=projects/PROJECT_ID/locations/us/namespaces/NAMESPACE_ID/services/SERVICE_ID \
             --unity-catalog-name=my-catalog \
             --unity-instance-name=instance.cloud.databricks.com \
-            --unity-service-principal-application-id=xxxxxxxx-xxxx-xxxx-xxxx\
-        -xxxxxxxxxxxx --primary-location=us
+            --unity-service-principal-application-id=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx --primary-location=us \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Catalog resource - The Iceberg Catalog to create. This represents a Cloud
@@ -299,24 +304,6 @@ NOTES
         $ gcloud beta biglake iceberg catalogs create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud biglake iceberg catalogs create my-lakehouse-catalog \
-    --catalog-type=lakehouse \
-    --default-location=gs://my-bucket \
-    --kms-key=projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-key
-
-gcloud biglake iceberg catalogs create my-federated-catalog \
-    --catalog-type=federated \
-    --federated-catalog-type=unity \
-    --service-directory-name=projects/my-project/locations/us/namespaces/my-namespace/services/my-service \
-    --unity-catalog-name=my-catalog \
-    --unity-instance-name=instance.cloud.databricks.com \
-    --unity-service-principal-application-id=xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx \
-    --primary-location=us
-```
-
 ### gcloud biglake iceberg catalogs delete
 
 ```text
@@ -483,6 +470,8 @@ NOTES
 
 ### gcloud biglake iceberg catalogs get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg catalogs get-iam-policy - get the IAM policy for a
@@ -497,9 +486,10 @@ DESCRIPTION
     Gets the IAM policy for a BigLake Iceberg REST catalog.
 
 EXAMPLES
-    To get the IAM policy for the catalog my-catalog run:
+    To get the IAM policy for the catalog CATALOG_ID run:
 
-        $ gcloud biglake iceberg catalogs get-iam-policy my-catalog
+        $ gcloud biglake iceberg catalogs get-iam-policy CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Catalog resource - The Iceberg Catalog to get the IAM policy for. This
@@ -626,6 +616,8 @@ NOTES
 
 ### gcloud biglake iceberg catalogs set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg catalogs set-iam-policy - set the IAM policy for a
@@ -637,13 +629,6 @@ SYNOPSIS
 
 DESCRIPTION
     Sets the IAM policy for a BigLake Iceberg REST catalog.
-
-EXAMPLES
-    To set the IAM policy for the catalog my-catalog with the policy in
-    policy.json run:
-
-        $ gcloud biglake iceberg catalogs set-iam-policy my-catalog \
-            policy.json
 
 POSITIONAL ARGUMENTS
      Catalog resource - The Iceberg Catalog to set the IAM policy for. This
@@ -687,7 +672,16 @@ NOTES
         $ gcloud beta biglake iceberg catalogs set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud biglake iceberg catalogs get-iam-policy CATALOG_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud biglake iceberg catalogs update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `CRYPTO_KEY_ID`, `KEY_RING_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -716,34 +710,38 @@ DESCRIPTION
     Update a BigLake Iceberg REST catalog.
 
 EXAMPLES
-    To update the description of a catalog my-catalog, run:
+    To update the description of a catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg catalogs update my-catalog \
-            --description="updated description"
+        $ gcloud biglake iceberg catalogs update CATALOG_ID \
+            --description="updated description" \
+            --project=PROJECT_ID
 
-    To update a catalog my-lakehouse-catalog to catalog type lakehouse with
+    To update a catalog CATALOG_ID to catalog type lakehouse with
     restricted locations, run:
 
-        $ gcloud biglake iceberg catalogs update my-lakehouse-catalog \
+        $ gcloud biglake iceberg catalogs update CATALOG_ID \
             --catalog-type=lakehouse \
-            --restricted-locations=gs://my-bucket1,gs://my-bucket2
+            --restricted-locations=gs://my-bucket1,gs://my-bucket2 \
+            --project=PROJECT_ID
 
-    To update a catalog my-lakehouse-catalog to enable cross-cloud cache, run:
+    To update a catalog CATALOG_ID to enable cross-cloud cache, run:
 
-        $ gcloud biglake iceberg catalogs update my-lakehouse-catalog \
-            --cross-cloud-cache=enabled
+        $ gcloud biglake iceberg catalogs update CATALOG_ID \
+            --cross-cloud-cache=enabled \
+            --project=PROJECT_ID
 
-    To update the Cloud KMS key of a catalog my-catalog, run:
+    To update the Cloud KMS key of a catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg catalogs update my-catalog \
-            --kms-key=projects/my-project/locations/us-central1/keyRings/\
-        my-ring/cryptoKeys/my-new-key
+        $ gcloud biglake iceberg catalogs update CATALOG_ID \
+            --kms-key=projects/PROJECT_ID/locations/us-central1/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID \
+            --project=PROJECT_ID
 
     To update the refresh interval and namespace filters for a federated
-    catalog my-federated-catalog, run:
+    catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg catalogs update my-federated-catalog \
-            --refresh-interval=1h --namespace-filters=db1,db2
+        $ gcloud biglake iceberg catalogs update CATALOG_ID \
+            --refresh-interval=1h --namespace-filters=db1,db2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Catalog resource - The Iceberg Catalog to update. This represents a Cloud
@@ -921,13 +919,6 @@ NOTES
         $ gcloud alpha biglake iceberg catalogs update
 
         $ gcloud beta biglake iceberg catalogs update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud biglake iceberg catalogs update my-catalog \
-    --kms-key=projects/my-project/locations/us-central1/keyRings/my-ring/cryptoKeys/my-new-key
 ```
 
 ### gcloud beta biglake iceberg catalogs create
@@ -1214,9 +1205,13 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`, `CRYPTO_KEY_ID`, `KEY_RING_ID`, `NAMESPACE_ID`, `SERVICE_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/biglake/iceberg/catalogs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

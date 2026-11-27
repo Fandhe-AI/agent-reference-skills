@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bms volumes describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VOLUME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes describe - describe a Bare Metal Solution volume
@@ -22,10 +24,10 @@ DESCRIPTION
     Describe a Bare Metal Solution volume.
 
 EXAMPLES
-    To get a description of an volume called my-volume in project my-project
+    To get a description of an volume called VOLUME_ID in project PROJECT_ID
     and region us-central1, run:
 
-        $ gcloud bms volumes describe my-volume --project=my-project \
+        $ gcloud bms volumes describe VOLUME_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -290,6 +292,8 @@ NOTES
 
 ### gcloud bms volumes rename
 
+Adapted (not in the official docs): in this help text, the `rename` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VOLUME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes rename - rename a Bare Metal Solution volume
@@ -302,12 +306,12 @@ DESCRIPTION
     Rename a Bare Metal Solution volume.
 
 EXAMPLES
-    To rename a volume my-volume to my-new-volume-name in region us-central1,
+    To rename a volume VOLUME_ID to my-new-volume-name in region us-central1,
     run:
 
-        $ gcloud bms volumes rename my-volume \
+        $ gcloud bms volumes rename VOLUME_ID \
             --new-name=my-new-volume-name --region=us-central1 \
-            --project=bms-example-project
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Volume resource - volume. The arguments in this group can be used to
@@ -359,6 +363,8 @@ NOTES
 
 ### gcloud bms volumes restore
 
+Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VOLUME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes restore - restore a Bare Metal Solution boot volume from
@@ -372,11 +378,12 @@ DESCRIPTION
     Restore a Bare Metal Solution boot volume from an existing snapshot.
 
 EXAMPLES
-    To restore a boot volume named my-boot-volume in region us-central1 from
+    To restore a boot volume named VOLUME_ID in region us-central1 from
     snapshot named my-snapshot, run:
 
-        $ gcloud bms volumes restore my-boot-volume --region=us-central1 \
-            --snapshot=my-snapshot
+        $ gcloud bms volumes restore VOLUME_ID --region=us-central1 \
+            --snapshot=my-snapshot \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Volume resource - volume. The arguments in this group can be used to
@@ -433,6 +440,8 @@ NOTES
 
 ### gcloud bms volumes snapshot
 
+Adapted (not in the official docs): in this help text, the `snapshot` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VOLUME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes snapshot - create a snapshot of a Bare Metal Solution
@@ -447,11 +456,12 @@ DESCRIPTION
     Create a snapshot of a Bare Metal Solution boot volume.
 
 EXAMPLES
-    To create a snapshot of a boot volume named my-boot-volume in region
+    To create a snapshot of a boot volume named VOLUME_ID in region
     us-central1 with the name my-snapshot and description my-description, run:
 
-        $ gcloud bms volumes snapshot my-boot-volume --region=us-central1 \
-            --snapshot-name=my-snapshot --description=my-description
+        $ gcloud bms volumes snapshot VOLUME_ID --region=us-central1 \
+            --snapshot-name=my-snapshot --description=my-description \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Volume resource - volume. The arguments in this group can be used to
@@ -506,6 +516,8 @@ NOTES
 
 ### gcloud bms volumes snapshots delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SNAPSHOT_ID`, `VOLUME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes snapshots delete - delete a Bare Metal Solution boot
@@ -519,11 +531,12 @@ DESCRIPTION
     Delete a Bare Metal Solution boot volume snapshot.
 
 EXAMPLES
-    To delete a snapshot called my-snapshot on boot volume my-boot-volume in
+    To delete a snapshot called SNAPSHOT_ID on boot volume VOLUME_ID in
     region us-central1, run:
 
-        $ gcloud bms volumes snapshots delete my-snapshot \
-            --region=us-central1 --volume=my-boot-volume
+        $ gcloud bms volumes snapshots delete SNAPSHOT_ID \
+            --region=us-central1 --volume=VOLUME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Snapshot resource - snapshot. The arguments in this group can be used to
@@ -579,6 +592,8 @@ NOTES
 
 ### gcloud bms volumes snapshots describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SNAPSHOT_ID`, `VOLUME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes snapshots describe - describe a Bare Metal Solution boot
@@ -592,11 +607,12 @@ DESCRIPTION
     Describe a Bare Metal Solution boot volume snapshot.
 
 EXAMPLES
-    To get a description of a snapshot called my-snapshot on boot volume
+    To get a description of a snapshot called SNAPSHOT_ID on boot volume
     my-boot-volume in region us-central1, run:
 
-        $ gcloud bms volumes snapshots describe my-snapshot \
-            --region=us-central1 --volume=my-boot-volume
+        $ gcloud bms volumes snapshots describe SNAPSHOT_ID \
+            --region=us-central1 --volume=VOLUME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Snapshot resource - snapshot. The arguments in this group can be used to
@@ -730,6 +746,8 @@ NOTES
 
 ### gcloud bms volumes update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`VOLUME_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`VOLUME_ID`), and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms volumes update - update a Bare Metal Solution volume
@@ -749,11 +767,15 @@ DESCRIPTION
 EXAMPLES
     To add the label 'key1=value1' to a policy, run:
 
-        $ gcloud bms volumes update my-volume --update-labels=key1=value1
+        $ gcloud bms volumes update VOLUME_ID --update-labels=key1=value1 \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To clear all labels, run:
 
-        $ gcloud bms volumes update my-volume --clear-labels
+        $ gcloud bms volumes update VOLUME_ID --clear-labels \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Volume resource - volume. The arguments in this group can be used to
@@ -807,11 +829,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud bms volumes update --clear-labels
+              $ gcloud bms volumes update VOLUME_ID --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud bms volumes update --clear-labels \
+              $ gcloud bms volumes update VOLUME_ID --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -965,8 +987,11 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `rename` / `restore` / `snapshot` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SNAPSHOT_ID`, `VOLUME_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud bms volumes update` (added: `VOLUME_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/volumes (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

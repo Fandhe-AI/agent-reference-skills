@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud biglake iceberg namespaces create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg namespaces create - create a BigLake Iceberg REST
@@ -23,16 +25,18 @@ DESCRIPTION
     Create a BigLake Iceberg REST namespace.
 
 EXAMPLES
-    To create a namespace in parent catalog my-catalog, run:
+    To create a namespace in parent catalog CATALOG_ID, run:
 
         $ gcloud biglake iceberg namespaces create my-namespace \
-            --catalog=my-catalog
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
-    To create a namespace in parent catalog my-catalog, with properties
+    To create a namespace in parent catalog CATALOG_ID, with properties
     key1=value1,key2=value2, run:
 
         $ gcloud biglake iceberg namespaces create my-namespace \
-            --catalog=my-catalog --properties=key1=value1,key2=value2
+            --catalog=CATALOG_ID --properties=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to create. The arguments in
@@ -87,6 +91,8 @@ NOTES
 
 ### gcloud biglake iceberg namespaces delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg namespaces delete - delete a BigLake Iceberg REST
@@ -100,10 +106,11 @@ DESCRIPTION
     Delete a BigLake Iceberg REST namespace.
 
 EXAMPLES
-    To delete a namespace in parent catalog my-catalog, run:
+    To delete a namespace in parent catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg namespaces delete my-namespace \
-            --catalog=my-catalog
+        $ gcloud biglake iceberg namespaces delete NAMESPACE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to delete. The arguments in
@@ -154,6 +161,8 @@ NOTES
 
 ### gcloud biglake iceberg namespaces describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg namespaces describe - describe a BigLake Iceberg
@@ -167,10 +176,11 @@ DESCRIPTION
     Describe a BigLake Iceberg REST namespace.
 
 EXAMPLES
-    To describe a namespace in parent catalog my-catalog, run:
+    To describe a namespace in parent catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg namespaces describe my-namespace \
-            --catalog=my-catalog
+        $ gcloud biglake iceberg namespaces describe NAMESPACE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to describe. The arguments in
@@ -221,6 +231,8 @@ NOTES
 
 ### gcloud biglake iceberg namespaces get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg namespaces get-iam-policy - get the IAM policy for a
@@ -235,11 +247,12 @@ DESCRIPTION
     Gets the IAM policy for a BigLake Iceberg REST catalog namespace.
 
 EXAMPLES
-    To get the IAM policy for the catalog my-catalog and namespace my-namespace
+    To get the IAM policy for the catalog CATALOG_ID and namespace NAMESPACE_ID
     run:
 
-        $ gcloud biglake iceberg namespaces get-iam-policy my-namespace \
-            --catalog=my-catalog
+        $ gcloud biglake iceberg namespaces get-iam-policy NAMESPACE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to get the IAM policy for. The
@@ -401,6 +414,8 @@ NOTES
 
 ### gcloud biglake iceberg namespaces set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg namespaces set-iam-policy - set the IAM policy for a
@@ -412,13 +427,6 @@ SYNOPSIS
 
 DESCRIPTION
     Sets the IAM policy for a BigLake Iceberg REST catalog namespace.
-
-EXAMPLES
-    To set the IAM policy for the catalog my-catalog and namespace my-namespace
-    with the policy in policy.json run:
-
-        $ gcloud biglake iceberg namespaces set-iam-policy my-namespace \
-            policy.json --catalog=my-catalog
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to set the IAM policy for. The
@@ -474,7 +482,17 @@ NOTES
         $ gcloud beta biglake iceberg namespaces set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud biglake iceberg namespaces get-iam-policy NAMESPACE_ID \
+    --catalog=CATALOG_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud biglake iceberg namespaces update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -490,22 +508,25 @@ DESCRIPTION
     Update a BigLake Iceberg REST namespace.
 
 EXAMPLES
-    To clear all properties from a namespace in parent catalog my-catalog, run:
+    To clear all properties from a namespace in parent catalog CATALOG_ID, run:
 
-        $ gcloud biglake iceberg namespaces update my-namespace \
-            --catalog=my-catalog --clear-properties
+        $ gcloud biglake iceberg namespaces update NAMESPACE_ID \
+            --catalog=CATALOG_ID --clear-properties \
+            --project=PROJECT_ID
 
-    To add or update properties in a namespace in parent catalog my-catalog,
+    To add or update properties in a namespace in parent catalog CATALOG_ID,
     with properties key1=value1,key2=value2, run:
 
-        $ gcloud biglake iceberg namespaces update my-namespace \
-            --catalog=my-catalog --update-properties=key1=value1,key2=value2
+        $ gcloud biglake iceberg namespaces update NAMESPACE_ID \
+            --catalog=CATALOG_ID --update-properties=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     To remove properties key1,key2 from a namespace in parent catalog
-    my-catalog, run:
+    CATALOG_ID, run:
 
-        $ gcloud biglake iceberg namespaces update my-namespace \
-            --catalog=my-catalog --remove-properties=key1,key2
+        $ gcloud biglake iceberg namespaces update NAMESPACE_ID \
+            --catalog=CATALOG_ID --remove-properties=key1,key2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Namespace resource - The Iceberg Namespace to update. The arguments in
@@ -744,8 +765,12 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`, `NAMESPACE_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/biglake/iceberg/namespaces (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

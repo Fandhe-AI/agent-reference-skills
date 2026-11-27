@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bms ssh-keys add
 
+Adapted (not in the official docs): in this help text, the `add` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SSH_KEY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms ssh-keys add - add a public SSH key to the project in Bare Metal
@@ -23,16 +25,16 @@ DESCRIPTION
     Add a public SSH key to the project in Bare Metal Solution.
 
 EXAMPLES
-    To add an SSH key called my-ssh-key in project my-project with a public key
+    To add an SSH key called SSH_KEY_ID in project PROJECT_ID with a public key
     ABC6695
 
-        $ gcloud bms ssh-keys add my-ssh-key --project=my-project \
+        $ gcloud bms ssh-keys add SSH_KEY_ID --project=PROJECT_ID \
             --key=ABC6695
 
-    To add an SSH key called my-ssh-key in project my-project with a public key
+    To add an SSH key called SSH_KEY_ID in project PROJECT_ID with a public key
     stored in /home/user/.ssh/id_rsa.pub
 
-        $ gcloud bms ssh-keys add my-ssh-key --project=my-project \
+        $ gcloud bms ssh-keys add SSH_KEY_ID --project=PROJECT_ID \
             --key-file=/home/user/.ssh/id_rsa.pub
 
 POSITIONAL ARGUMENTS
@@ -130,6 +132,8 @@ NOTES
 
 ### gcloud bms ssh-keys remove
 
+Adapted (not in the official docs): in this help text, the `remove` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SSH_KEY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms ssh-keys remove - remove an SSH key in Bare Metal Solution given
@@ -142,9 +146,10 @@ DESCRIPTION
     Remove an SSH key in Bare Metal Solution given its name.
 
 EXAMPLES
-    To remove an SSH key called my-ssh-key run:
+    To remove an SSH key called SSH_KEY_ID run:
 
-        $ gcloud bms ssh-keys remove my-ssh-key
+        $ gcloud bms ssh-keys remove SSH_KEY_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SSH key resource - ssh_key. This represents a Cloud resource. (NOTE) Some
@@ -221,8 +226,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add` / `remove` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SSH_KEY_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/ssh-keys (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
