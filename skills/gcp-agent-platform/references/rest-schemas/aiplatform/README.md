@@ -7,3 +7,5 @@
 | Agent Platform API (aiplatform) part 11 | 144 schemas, `GoogleCloudAiplatformV1SavedQuery` … `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs` | [aiplatform-11.md](./aiplatform-11.md) |
 | Agent Platform API (aiplatform) part 12 | 151 schemas, `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` … `GoogleCloudAiplatformV1TensorboardTensor` | [aiplatform-12.md](./aiplatform-12.md) |
 | Agent Platform API (aiplatform) part 13 | 163 schemas, `GoogleCloudAiplatformV1TensorboardTimeSeries` … `GoogleCloudAiplatformV1beta1A2aTaskStatus` | [aiplatform-13.md](./aiplatform-13.md) |
+| Agent Platform API (aiplatform) part 14 | 160 schemas, `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate` … `GoogleCloudAiplatformV1beta1CandidateResponse` | [aiplatform-14.md](./aiplatform-14.md) |
+| Agent Platform API (aiplatform) part 15 | 152 schemas, `GoogleCloudAiplatformV1beta1CandidateResult` … `GoogleCloudAiplatformV1beta1DeployedIndexRef` | [aiplatform-15.md](./aiplatform-15.md) |
