@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud spanner operations cancel
 
+Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner operations cancel - cancel a Cloud Spanner operation
@@ -27,22 +29,26 @@ EXAMPLES
     To cancel an instance operation with ID auto_12345, run:
 
         $ gcloud spanner operations cancel _auto_12345 \
-            --instance=my-instance-id
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
     To cancel a database operation with ID auto_12345, run:
 
         $ gcloud spanner operations cancel _auto_12345 \
-            --instance=my-instance-id --database=my-database-id
+            --instance=INSTANCE_ID --database=my-database-id \
+            --project=PROJECT_ID
 
     To cancel a backup operation with ID auto_12345, run:
 
         $ gcloud spanner operations cancel _auto_12345 \
-            --instance=my-instance-id --backup=my-backup-id
+            --instance=INSTANCE_ID --backup=my-backup-id \
+            --project=PROJECT_ID
 
     To cancel an instance partition operation with ID auto_12345, run:
 
         $ gcloud spanner operations cancel auto_12345 \
-            --instance=my-instance-id --instance-partition=my-partition-id
+            --instance=INSTANCE_ID --instance-partition=my-partition-id \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OPERATION-ID
@@ -88,6 +94,8 @@ NOTES
 
 ### gcloud spanner operations describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner operations describe - describe a Cloud Spanner operation
@@ -105,22 +113,26 @@ EXAMPLES
     To describe a Cloud Spanner instance operation, run:
 
         $ gcloud spanner operations describe _auto_12345 \
-            --instance=my-instance-id
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
     To describe a Cloud Spanner database operation, run:
 
         $ gcloud spanner operations describe _auto_12345 \
-            --instance=my-instance-id --database=my-database-id
+            --instance=INSTANCE_ID --database=my-database-id \
+            --project=PROJECT_ID
 
     To describe a Cloud Spanner backup operation, run:
 
         $ gcloud spanner operations describe _auto_12345 \
-            --instance=my-instance-id --backup=my-backup-id
+            --instance=INSTANCE_ID --backup=my-backup-id \
+            --project=PROJECT_ID
 
     To describe an instance partition operation, run:
 
         $ gcloud spanner operations describe _auto_12345 \
-            --instance=my-instance-id --instance-partition=my-partition-id
+            --instance=INSTANCE_ID --instance-partition=my-partition-id \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OPERATION-ID
@@ -425,8 +437,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/spanner/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

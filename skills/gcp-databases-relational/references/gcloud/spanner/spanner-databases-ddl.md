@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud spanner databases ddl describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_ID`, `INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner databases ddl describe - describe the DDL for a Cloud
@@ -27,8 +29,9 @@ DESCRIPTION
 EXAMPLES
     To describe the DDL for a given Cloud Spanner database, run:
 
-        $ gcloud spanner databases ddl describe my-database-id \
-            --instance=my-instance-id
+        $ gcloud spanner databases ddl describe DATABASE_ID \
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Database resource - The Cloud Spanner database of which the ddl to
@@ -117,6 +120,8 @@ NOTES
 
 ### gcloud spanner databases ddl update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner databases ddl update - update the DDL for a Cloud Spanner
@@ -134,9 +139,10 @@ DESCRIPTION
 EXAMPLES
     To add a column to a table in the given Cloud Spanner database, run:
 
-        $ gcloud spanner databases ddl update my-database-id \
-            --instance=my-instance-id \
-            --ddl='ALTER TABLE test_table ADD COLUMN a INT64'
+        $ gcloud spanner databases ddl update DATABASE_ID \
+            --instance=INSTANCE_ID \
+            --ddl='ALTER TABLE test_table ADD COLUMN a INT64' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Database resource - The Cloud Spanner database of which the ddl to update.
@@ -266,8 +272,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DATABASE_ID`, `INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/spanner/databases/ddl (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

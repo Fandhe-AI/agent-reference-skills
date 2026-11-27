@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration conversion-workspaces apply
 
+Adapted (not in the official docs): in this help text, the `apply` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces apply - apply a Database
@@ -30,9 +32,9 @@ EXAMPLES
     To apply a conversion workspace:
 
         $ gcloud database-migration conversion-workspaces apply \
-          my-conversion-workspace --region=us-central1 \
-          --destination-connection-profile=projects/1234/locations/\
-        us-central1/connectionProfiles/destination-connection-profile-name
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --destination-connection-profile=projects/1234/locations/us-central1/connectionProfiles/destination-connection-profile-name \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to apply. The
@@ -139,15 +141,9 @@ REGIONAL ENDPOINTS
     regional/endpoint_mode regional-preferred.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud database-migration conversion-workspaces apply my-conversion-workspace \
-    --region=us-central1 \
-    --destination-connection-profile=projects/1234/locations/us-central1/connectionProfiles/destination-connection-profile-name
-```
-
 ### gcloud database-migration conversion-workspaces commit
+
+Adapted (not in the official docs): in this help text, the `commit` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -164,11 +160,12 @@ DESCRIPTION
     Commit a Database Migration Service conversion workspace.
 
 EXAMPLES
-    To commit a version of conversion workspace called my-conversion-workspace:
+    To commit a version of conversion workspace called CONVERSION_WORKSPACE_ID:
 
         $ gcloud database-migration conversion-workspaces commit \
-          my-conversion-workspace --region=us-central1 \
-          --commit-name=my-commit
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --commit-name=my-commit \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to commit. The
@@ -246,6 +243,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces convert
 
+Adapted (not in the official docs): in this help text, the `convert` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces convert - convert a
@@ -264,7 +263,8 @@ EXAMPLES
     To convert a conversion workspace:
 
         $ gcloud database-migration conversion-workspaces convert \
-          my-conversion-workspace --region=us-central1
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to convert. The
@@ -347,6 +347,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces create - create a Database
@@ -382,7 +384,8 @@ EXAMPLES
           --display-name=cw1 --source-database-engine=ORACLE \
           --source-database-version=11 \
           --destination-database-engine=POSTGRESQL \
-          --destination-database-version=15
+          --destination-database-version=15 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to create. The
@@ -527,6 +530,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces delete - delete a Database
@@ -541,10 +546,11 @@ DESCRIPTION
     Delete a Database Migration conversion workspace.
 
 EXAMPLES
-    To delete a conversion workspace called 'my-conversion-workspace', run:
+    To delete a conversion workspace called 'CONVERSION_WORKSPACE_ID', run:
 
         $ gcloud database-migration conversion-workspaces delete \
-          my-conversion-workspace --region=us-central1
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to delete. The
@@ -617,6 +623,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces describe - show details
@@ -634,7 +642,8 @@ EXAMPLES
     To show details about a conversion workspace, run:
 
         $ gcloud database-migration conversion-workspaces describe \
-            my-conversion-workspace --region=us-central1
+            CONVERSION_WORKSPACE_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace you want to get
@@ -708,6 +717,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces describe-ddls
 
+Adapted (not in the official docs): in this help text, the `describe-ddls` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces describe-ddls - describe
@@ -726,17 +737,19 @@ DESCRIPTION
     Describe DDLs in a Database Migration Service conversion workspace.
 
 EXAMPLES
-    To describe the DDLs of the draft tree in my-conversion-workspace in a
+    To describe the DDLs of the draft tree in CONVERSION_WORKSPACE_ID in a
     project and location us-central1, run:
 
         $ gcloud database-migration conversion-workspaces describe-ddls \
-          my-conversion-workspace --region=us-central1
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --project=PROJECT_ID
 
     To describe the DDLs of the source tree in a conversion workspace in a
     project and location us-central1, run:
 
         $ gcloud database-migration conversion-workspaces describe-ddls \
-          my-conversion-workspace --region=us-central1 --tree-type=SOURCE
+          CONVERSION_WORKSPACE_ID --region=us-central1 --tree-type=SOURCE \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to describe DDLs.
@@ -850,6 +863,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces describe-entities
 
+Adapted (not in the official docs): in this help text, the `describe-entities` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces describe-entities -
@@ -871,8 +886,9 @@ EXAMPLES
     workspace in a project and location us-central1, run:
 
         $ gcloud database-migration conversion-workspaces \
-          describe-entities my-conversion-workspace --region=us-central1 \
-          --tree-type=SOURCE
+          describe-entities CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --tree-type=SOURCE \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace describe
@@ -987,6 +1003,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces describe-issues
 
+Adapted (not in the official docs): in this help text, the `describe-issues` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces describe-issues - describe
@@ -1008,7 +1026,8 @@ EXAMPLES
     project and location us-central1, run:
 
         $ gcloud database-migration conversion-workspaces describe-issues \
-          my-conversion-workspace --region=us-central1
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to describe
@@ -1118,6 +1137,8 @@ REGIONAL ENDPOINTS
 
 ### gcloud database-migration conversion-workspaces import-rules
 
+Adapted (not in the official docs): in this help text, the `import-rules` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONVERSION_WORKSPACE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration conversion-workspaces import-rules - import
@@ -1139,9 +1160,10 @@ EXAMPLES
     To import rules in a conversion workspace:
 
         $ gcloud database-migration conversion-workspaces import-rules \
-          my-conversion-workspace --region=us-central1 \
+          CONVERSION_WORKSPACE_ID --region=us-central1 \
           --file-format=ORA2PG \
-          --config-files=PATH1/config1.conf,PATH2/config2.conf
+          --config-files=PATH1/config1.conf,PATH2/config2.conf \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Conversion workspace resource - The conversion workspace to import rules.
@@ -1439,9 +1461,11 @@ REGIONAL ENDPOINTS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `apply` / `commit` / `convert` / `create` / `delete` / `import-rules` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONVERSION_WORKSPACE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `describe-ddls` / `describe-entities` / `describe-issues` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/conversion-workspaces (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

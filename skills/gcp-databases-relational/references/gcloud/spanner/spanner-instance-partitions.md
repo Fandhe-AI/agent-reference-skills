@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud spanner instance-partitions create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-partitions create - create a Spanner instance
@@ -31,9 +33,10 @@ EXAMPLES
     To create a Spanner instance partition, run:
 
         $ gcloud spanner instance-partitions create \
-            my-instance-partition-id --instance=my-instance-id \
+            my-instance-partition-id --instance=INSTANCE_ID \
             --config=regional-us-east1 \
-            --description=my-instance-display-name --nodes=3
+            --description=my-instance-display-name --nodes=3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance partition resource - The Spanner instance partition to create.
@@ -163,6 +166,8 @@ NOTES
 
 ### gcloud spanner instance-partitions delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `INSTANCE_PARTITION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-partitions delete - delete a Spanner instance
@@ -181,7 +186,8 @@ EXAMPLES
     To delete a Spanner instance partition, run:
 
         $ gcloud spanner instance-partitions delete \
-            my-instance-partition-id --instance=my-instance-id
+            INSTANCE_PARTITION_ID --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance partition resource - The Spanner instance partition to delete.
@@ -234,6 +240,8 @@ NOTES
 
 ### gcloud spanner instance-partitions describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `INSTANCE_PARTITION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-partitions describe - describe a Spanner instance
@@ -250,7 +258,8 @@ EXAMPLES
     To describe a Spanner instance partition, run:
 
         $ gcloud spanner instance-partitions describe \
-            my-instance-partition-id --instance=my-instance-id
+            INSTANCE_PARTITION_ID --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance partition resource - The Spanner instance partition to describe.
@@ -383,6 +392,8 @@ NOTES
 
 ### gcloud spanner instance-partitions update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `INSTANCE_PARTITION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-partitions update - update a Spanner instance
@@ -406,13 +417,15 @@ EXAMPLES
     To update the display name of a Spanner instance partition, run:
 
         $ gcloud spanner instance-partitions update \
-            my-instance-partition-id --instance=my-instance-id \
-            --description=my-new-display-name
+            INSTANCE_PARTITION_ID --instance=INSTANCE_ID \
+            --description=my-new-display-name \
+            --project=PROJECT_ID
 
     To update the node count of a Spanner instance partition, run:
 
         $ gcloud spanner instance-partitions update \
-            my-instance-partition-id --instance=my-instance-id --nodes=1
+            INSTANCE_PARTITION_ID --instance=INSTANCE_ID --nodes=1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance partition resource - The Spanner instance partition to update.
@@ -665,8 +678,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`, `INSTANCE_PARTITION_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/spanner/instance-partitions (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

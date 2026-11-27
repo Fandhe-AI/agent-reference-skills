@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration migration-jobs resume
 
+Adapted (not in the official docs): in this help text, the `resume` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs resume - resume a Database
@@ -27,7 +29,8 @@ EXAMPLES
     To resume a migration job:
 
         $ gcloud database-migration migration-jobs resume MIGRATION_JOB \
-          --region=us-central1
+          --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Cloud Database Migration
@@ -110,6 +113,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs start
 
+Adapted (not in the official docs): in this help text, the `start` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs start - start a Database Migration
@@ -127,7 +132,8 @@ EXAMPLES
     To start a migration job:
 
         $ gcloud database-migration migration-jobs start MIGRATION_JOB \
-          --region=us-central1
+          --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Cloud Database Migration
@@ -210,6 +216,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs stop - stop a Database Migration
@@ -227,7 +235,8 @@ EXAMPLES
     To stop a migration job:
 
         $ gcloud database-migration migration-jobs stop MIGRATION_JOB \
-          --region=us-central1
+          --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Cloud Database Migration
@@ -306,6 +315,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`MIGRATION_JOB_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MIGRATION_JOB_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs update - update a Database
@@ -348,13 +359,15 @@ EXAMPLES
     To update the source and destination connection profiles of a draft
     migration job:
 
-        $ gcloud database-migration migration-jobs update my-migration-job \
-          --region=us-central1 --source=new-src --destination=new-dest
+        $ gcloud database-migration migration-jobs update MIGRATION_JOB_ID \
+          --region=us-central1 --source=new-src --destination=new-dest \
+          --project=PROJECT_ID
 
     To update the display name of a running migration job:
 
-        $ gcloud database-migration migration-jobs update my-migration-job \
-          --region=us-central1 --display-name=new-name
+        $ gcloud database-migration migration-jobs update MIGRATION_JOB_ID \
+          --region=us-central1 --display-name=new-name \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - The migration job to update. The arguments in
@@ -578,11 +591,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud database-migration migration-jobs update --clear-labels
+              $ gcloud database-migration migration-jobs update MIGRATION_JOB_ID --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud database-migration migration-jobs update --clear-labels \
+              $ gcloud database-migration migration-jobs update MIGRATION_JOB_ID --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -723,6 +736,8 @@ NOTES
 
 ### gcloud database-migration migration-jobs verify
 
+Adapted (not in the official docs): in this help text, the `verify` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud database-migration migration-jobs verify - verify a Database
@@ -740,7 +755,8 @@ EXAMPLES
     To verify a migration job:
 
         $ gcloud database-migration migration-jobs verify MIGRATION_JOB \
-          --region=us-central1
+          --region=us-central1 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Migration job resource - Migration job resource - Cloud Database Migration
@@ -990,8 +1006,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `resume` / `start` / `stop` / `update` / `verify` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`MIGRATION_JOB_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud database-migration migration-jobs update` (added: `MIGRATION_JOB_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/migration-jobs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

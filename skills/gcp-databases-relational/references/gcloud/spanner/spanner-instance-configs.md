@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud spanner instance-configs create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-configs create - create a Cloud Spanner instance
@@ -34,7 +36,8 @@ EXAMPLES
 
         $ gcloud spanner instance-configs create custom-instance-config \
             --clone-config=nam3 \
-            --add-replicas=location=us-east4,type=READ_ONLY
+            --add-replicas=location=us-east4,type=READ_ONLY \
+            --project=PROJECT_ID
 
     To create a custom Cloud Spanner instance configuration based on another
     custom configuration (custom-instance-config) by adding a READ_ONLY type
@@ -44,7 +47,8 @@ EXAMPLES
         $ gcloud spanner instance-configs create custom-instance-config1 \
             --clone-config=custom-instance-config \
             --add-replicas=location=us-east1,type=READ_ONLY \
-            --skip-replicas=location=us-east4,type=READ_ONLY
+            --skip-replicas=location=us-east4,type=READ_ONLY \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_CONFIG
@@ -179,6 +183,8 @@ NOTES
 
 ### gcloud spanner instance-configs delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-configs delete - delete a Cloud Spanner instance
@@ -194,7 +200,8 @@ DESCRIPTION
 EXAMPLES
     To delete a custom Cloud Spanner instance configuration, run:
 
-        $ gcloud spanner instance-configs delete custom-instance-config
+        $ gcloud spanner instance-configs delete custom-instance-config \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_CONFIG
@@ -227,6 +234,8 @@ NOTES
 
 ### gcloud spanner instance-configs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-configs describe - describe a Cloud Spanner
@@ -242,11 +251,13 @@ DESCRIPTION
 EXAMPLES
     To describe an instance config named regional-us-central1, run:
 
-        $ gcloud spanner instance-configs describe regional-us-central1
+        $ gcloud spanner instance-configs describe regional-us-central1 \
+            --project=PROJECT_ID
 
     To describe an instance config named nam-eur-asia1, run:
 
-        $ gcloud spanner instance-configs describe nam-eur-asia1
+        $ gcloud spanner instance-configs describe nam-eur-asia1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_CONFIG
@@ -339,6 +350,8 @@ NOTES
 
 ### gcloud spanner instance-configs update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INSTANCE_CONFIG --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud spanner instance-configs update - update a Cloud Spanner instance
@@ -358,26 +371,30 @@ EXAMPLES
     'custom-instance-config', run:
 
         $ gcloud spanner instance-configs update custom-instance-config \
-            --display-name=nam3-RO-us-central1
+            --display-name=nam3-RO-us-central1 \
+            --project=PROJECT_ID
 
     To modify the instance config 'custom-instance-config' by adding label
     'k0', with value 'value1' and label 'k1' with value 'value2' and removing
     labels with key 'k3', run:
 
         $ gcloud spanner instance-configs update custom-instance-config \
-             --update-labels=k0=value1,k1=value2 --remove-labels=k3
+             --update-labels=k0=value1,k1=value2 --remove-labels=k3 \
+             --project=PROJECT_ID
 
     To clear all labels of a custom Cloud Spanner instance configuration
     'custom-instance-config', run:
 
         $ gcloud spanner instance-configs update custom-instance-config \
-            --clear-labels
+            --clear-labels \
+            --project=PROJECT_ID
 
     To remove an existing label of a custom Cloud Spanner instance
     configuration 'custom-instance-config', run:
 
         $ gcloud spanner instance-configs update custom-instance-config \
-            --remove-labels=KEY1,KEY2
+            --remove-labels=KEY1,KEY2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_CONFIG
@@ -416,11 +433,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud spanner instance-configs update --clear-labels
+              $ gcloud spanner instance-configs update INSTANCE_CONFIG --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud spanner instance-configs update --clear-labels \
+              $ gcloud spanner instance-configs update INSTANCE_CONFIG --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -582,8 +599,11 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud spanner instance-configs update` (added: `INSTANCE_CONFIG --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/spanner/instance-configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
