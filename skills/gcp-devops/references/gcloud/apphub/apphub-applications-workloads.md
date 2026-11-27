@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud apphub applications workloads create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `DISCOVERED_WORKLOAD_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud apphub applications workloads create - create an Apphub application
@@ -31,11 +33,12 @@ DESCRIPTION
 
 EXAMPLES
     To create the Workload my-workload with discovered workload
-    my-discovered-workload in the Application my-app in location us-east1, run:
+    DISCOVERED_WORKLOAD_ID in the Application APPLICATION_ID in location us-east1, run:
 
         $ gcloud apphub applications workloads create my-workload \
-            --application=my-app --location=us-east1 \
-            --discovered-workload=my-discovered-workload
+            --application=APPLICATION_ID --location=us-east1 \
+            --discovered-workload=DISCOVERED_WORKLOAD_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload resource - The Workload resource. The arguments in this group can
@@ -164,6 +167,8 @@ NOTES
 
 ### gcloud apphub applications workloads delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `WORKLOAD_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud apphub applications workloads delete - delete an Apphub application
@@ -178,11 +183,12 @@ DESCRIPTION
     Delete an Apphub application workload.
 
 EXAMPLES
-    To delete the Workload my-workload from the Application my-app in location
+    To delete the Workload WORKLOAD_ID from the Application APPLICATION_ID in location
     us-east1, run:
 
-        $ gcloud apphub applications workloads delete my-workload \
-            --application=my-app --location=us-east1
+        $ gcloud apphub applications workloads delete WORKLOAD_ID \
+            --application=APPLICATION_ID --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload resource - The Workload ID. The arguments in this group can be
@@ -243,6 +249,8 @@ NOTES
 
 ### gcloud apphub applications workloads describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `WORKLOAD_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud apphub applications workloads describe - describe an Apphub
@@ -257,11 +265,12 @@ DESCRIPTION
     Describe an Apphub application workload.
 
 EXAMPLES
-    To describe the Workload my-workload in the Application my-app in location
+    To describe the Workload WORKLOAD_ID in the Application APPLICATION_ID in location
     us-east1, run:
 
-        $ gcloud apphub applications workloads describe my-workload \
-            --application=my-app --location=us-east1
+        $ gcloud apphub applications workloads describe WORKLOAD_ID \
+            --application=APPLICATION_ID --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload resource - The Workload ID. The arguments in this group can be
@@ -416,6 +425,8 @@ NOTES
 
 ### gcloud apphub applications workloads update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `WORKLOAD_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud apphub applications workloads update - update an Apphub application
@@ -435,11 +446,12 @@ DESCRIPTION
     Update an Apphub application workload.
 
 EXAMPLES
-    To update the Workload my-workload with a new environment prod in the
-    Application my-app in location us-east1, run:
+    To update the Workload WORKLOAD_ID with a new environment prod in the
+    Application APPLICATION_ID in location us-east1, run:
 
-        $ gcloud apphub applications workloads update my-workload \
-            --environment-type=TEST --application=my-app --location=us-east1
+        $ gcloud apphub applications workloads update WORKLOAD_ID \
+            --environment-type=TEST --application=APPLICATION_ID --location=us-east1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Workload resource - The Workload ID. The arguments in this group can be
@@ -624,8 +636,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APPLICATION_ID`, `DISCOVERED_WORKLOAD_ID`, `WORKLOAD_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/apphub/applications/workloads (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

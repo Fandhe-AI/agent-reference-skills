@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager rollouts create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RELEASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollouts create - create a rollout
@@ -32,28 +34,31 @@ DESCRIPTION
 
 EXAMPLES
     To create a rollout named my-rollout in location us-central1 that rolls out
-    the release my-release according to the rollout kind my-rollout-kind, run:
+    the release RELEASE_ID according to the rollout kind my-rollout-kind, run:
 
         $ gcloud app-lifecycle-manager rollouts create my-rollout \
-            --location=us-central1 --release=my-release \
-            --rollout-kind=my-rollout-kind
+            --location=us-central1 --release=RELEASE_ID \
+            --rollout-kind=my-rollout-kind \
+            --project=PROJECT_ID
 
-    To create a rollout named my-rollout that rolls out the release my-release
+    To create a rollout named my-rollout that rolls out the release RELEASE_ID
     only to units that have the label env=prod, run:
 
         $ gcloud app-lifecycle-manager rollouts create my-rollout \
-            --location=us-central1 --release=my-release \
+            --location=us-central1 --release=RELEASE_ID \
             --rollout-kind=my-rollout-kind \
-            --unit-filter="unit.labels['env'] == 'prod'"
+            --unit-filter="unit.labels['env'] == 'prod'" \
+            --project=PROJECT_ID
 
     To create a rollout named my-rollout that rolls out to all locations at
     once and has the label env=prod, run:
 
         $ gcloud app-lifecycle-manager rollouts create my-rollout \
-            --location=us-central1 --release=my-release \
+            --location=us-central1 --release=RELEASE_ID \
             --rollout-kind=my-rollout-kind \
             --rollout-orchestration-strategy=Google.Cloud.Simple.AllAtOnce \
-            --labels=env=prod
+            --labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutId resource - Rollout to create. This represents a Cloud resource.
@@ -209,6 +214,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager rollouts delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollouts delete - delete a rollout
@@ -223,16 +230,18 @@ DESCRIPTION
     The command prompts for confirmation before the rollout is deleted.
 
 EXAMPLES
-    To delete the rollout named my-rollout in location us-central1, run:
+    To delete the rollout named ROLLOUT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager rollouts delete my-rollout \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager rollouts delete ROLLOUT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the rollout named my-rollout in location us-central1 without a
+    To delete the rollout named ROLLOUT_ID in location us-central1 without a
     confirmation prompt, run:
 
-        $ gcloud app-lifecycle-manager rollouts delete my-rollout \
-            --location=us-central1 --quiet
+        $ gcloud app-lifecycle-manager rollouts delete ROLLOUT_ID \
+            --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutId resource - Rollout to delete. The arguments in this group can be
@@ -285,6 +294,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager rollouts describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollouts describe - describe a rollout
@@ -297,16 +308,18 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager rollout.
 
 EXAMPLES
-    To describe the rollout named my-rollout in location us-central1, run:
+    To describe the rollout named ROLLOUT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager rollouts describe my-rollout \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager rollouts describe ROLLOUT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To display only the release and state of the rollout named my-rollout in
+    To display only the release and state of the rollout named ROLLOUT_ID in
     location us-central1, run:
 
-        $ gcloud app-lifecycle-manager rollouts describe my-rollout \
-            --location=us-central1 --format="yaml(release,state)"
+        $ gcloud app-lifecycle-manager rollouts describe ROLLOUT_ID \
+            --location=us-central1 --format="yaml(release,state)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutId resource - Rollout to describe. The arguments in this group can
@@ -457,6 +470,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager rollouts update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollouts update - update a rollout
@@ -478,22 +493,25 @@ DESCRIPTION
     Use --control-action to pause, resume, or cancel a rollout.
 
 EXAMPLES
-    To pause the rollout named my-rollout in location us-central1, run:
+    To pause the rollout named ROLLOUT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager rollouts update my-rollout \
-            --location=us-central1 --control-action=pause
+        $ gcloud app-lifecycle-manager rollouts update ROLLOUT_ID \
+            --location=us-central1 --control-action=pause \
+            --project=PROJECT_ID
 
-    To resume the paused rollout named my-rollout without retrying its failed
+    To resume the paused rollout named ROLLOUT_ID without retrying its failed
     operations, run:
 
-        $ gcloud app-lifecycle-manager rollouts update my-rollout \
+        $ gcloud app-lifecycle-manager rollouts update ROLLOUT_ID \
             --location=us-central1 --control-action=run \
-            --no-retry-failed-operations
+            --no-retry-failed-operations \
+            --project=PROJECT_ID
 
-    To cancel the rollout named my-rollout permanently, run:
+    To cancel the rollout named ROLLOUT_ID permanently, run:
 
-        $ gcloud app-lifecycle-manager rollouts update my-rollout \
-            --location=us-central1 --control-action=cancel
+        $ gcloud app-lifecycle-manager rollouts update ROLLOUT_ID \
+            --location=us-central1 --control-action=cancel \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutId resource - Rollout to update. The arguments in this group can be
@@ -742,8 +760,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`RELEASE_ID`, `ROLLOUT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/rollouts (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

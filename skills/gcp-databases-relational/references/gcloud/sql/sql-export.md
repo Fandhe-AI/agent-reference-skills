@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql export bak
 
+Adapted (not in the official docs): in this help text, the `bak` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql export bak - export data from a Cloud SQL instance to a BAK file
@@ -27,10 +29,11 @@ DESCRIPTION
 
 EXAMPLES
     To export data from the database my-database in the Cloud SQL instance
-    my-instance to a BAK file my-bucket/my-export.bak, run:
+    INSTANCE_ID to a BAK file my-bucket/my-export.bak, run:
 
-        $ gcloud sql export bak my-instance gs://my-bucket/my-export.bak \
-            --database=my-database
+        $ gcloud sql export bak INSTANCE_ID gs://my-bucket/my-export.bak \
+            --database=my-database \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -280,6 +283,8 @@ NOTES
 
 ### gcloud sql export tde
 
+Adapted (not in the official docs): in this help text, the `tde` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql export tde - export a TDE certificate from a Cloud SQL for SQL
@@ -297,21 +302,23 @@ DESCRIPTION
 
 EXAMPLES
     To export a TDE certificate with the name foo and private key password
-    my-pvk-password in the Cloud SQL instance my-instance to certificate path
+    my-pvk-password in the Cloud SQL instance INSTANCE_ID to certificate path
     my-bucket/my-cert.cert and private key path my-bucket/my-key.pvk, run:
 
-        $ gcloud sql export tde my-instance --certificate=foo \
+        $ gcloud sql export tde INSTANCE_ID --certificate=foo \
             --cert-path=gs://my-bucket/my-cert.cert \
             --pvk-path=gs://my-bucket/my-key.pvk \
-            --pvk-password=my-pvk-password
+            --pvk-password=my-pvk-password \
+            --project=PROJECT_ID
 
     To export a TDE certificate with the name foo and private key password
-    my-pvk-password in the Cloud SQL instance my-instance and prompting for the
+    my-pvk-password in the Cloud SQL instance INSTANCE_ID and prompting for the
     private key password, run:
 
-        $ gcloud sql export tde my-instance --certificate=foo \
+        $ gcloud sql export tde INSTANCE_ID --certificate=foo \
             --cert-path=gs://my-bucket/my-cert.cert \
-            --pvk-path=gs://my-bucket/my-key.pvk --prompt-for-pvk-password
+            --pvk-path=gs://my-bucket/my-key.pvk --prompt-for-pvk-password \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -495,8 +502,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bak` / `tde` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/export (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager units create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENANT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager units create - create a unit
@@ -34,14 +36,16 @@ EXAMPLES
     us-central1, run:
 
         $ gcloud app-lifecycle-manager units create my-unit \
-            --location=us-central1 --unit-kind=my-unit-kind
+            --location=us-central1 --unit-kind=my-unit-kind \
+            --project=PROJECT_ID
 
-    To create a unit named my-unit that belongs to the tenant my-tenant, is
+    To create a unit named my-unit that belongs to the tenant TENANT_ID, is
     managed by the user, and has the label env=prod, run:
 
         $ gcloud app-lifecycle-manager units create my-unit \
             --location=us-central1 --unit-kind=my-unit-kind \
-            --tenant=my-tenant --management-mode=user --labels=env=prod
+            --tenant=TENANT_ID --management-mode=user --labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Unit resource - Unit to create. This represents a Cloud resource. (NOTE)
@@ -190,6 +194,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager units delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`UNIT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager units delete - delete a unit
@@ -204,16 +210,18 @@ DESCRIPTION
     The command prompts for confirmation before the unit is deleted.
 
 EXAMPLES
-    To delete the unit named my-unit in location us-central1, run:
+    To delete the unit named UNIT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager units delete my-unit \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager units delete UNIT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the unit named my-unit in location us-central1 without a
+    To delete the unit named UNIT_ID in location us-central1 without a
     confirmation prompt, run:
 
-        $ gcloud app-lifecycle-manager units delete my-unit \
-            --location=us-central1 --quiet
+        $ gcloud app-lifecycle-manager units delete UNIT_ID \
+            --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Unit resource - Unit to delete. The arguments in this group can be used to
@@ -266,6 +274,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager units describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`UNIT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager units describe - describe a unit
@@ -278,16 +288,18 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager unit.
 
 EXAMPLES
-    To describe the unit named my-unit in location us-central1, run:
+    To describe the unit named UNIT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager units describe my-unit \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager units describe UNIT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To display only the state and current release of the unit named my-unit in
+    To display only the state and current release of the unit named UNIT_ID in
     location us-central1, run:
 
-        $ gcloud app-lifecycle-manager units describe my-unit \
-            --location=us-central1 --format="yaml(state,release)"
+        $ gcloud app-lifecycle-manager units describe UNIT_ID \
+            --location=us-central1 --format="yaml(state,release)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Unit resource - Unit to describe. The arguments in this group can be used
@@ -438,6 +450,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager units update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`UNIT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager units update - update a unit
@@ -456,18 +470,20 @@ DESCRIPTION
     Update an App Lifecycle Manager unit.
 
 EXAMPLES
-    To add or update the label env=prod on the unit named my-unit in location
+    To add or update the label env=prod on the unit named UNIT_ID in location
     us-central1, run:
 
-        $ gcloud app-lifecycle-manager units update my-unit \
-            --location=us-central1 --update-labels=env=prod
+        $ gcloud app-lifecycle-manager units update UNIT_ID \
+            --location=us-central1 --update-labels=env=prod \
+            --project=PROJECT_ID
 
-    To pin the current release of the unit named my-unit until the end of 2099,
+    To pin the current release of the unit named UNIT_ID until the end of 2099,
     run:
 
-        $ gcloud app-lifecycle-manager units update my-unit \
+        $ gcloud app-lifecycle-manager units update UNIT_ID \
             --location=us-central1 \
-            --maintenance-pinned-until-time=2099-12-31T23:59:59Z
+            --maintenance-pinned-until-time=2099-12-31T23:59:59Z \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Unit resource - Unit to update. This represents a Cloud resource. (NOTE)
@@ -749,8 +765,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TENANT_ID`, `UNIT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/units (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

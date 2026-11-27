@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager saas create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager saas create - create a SaaS offering
@@ -33,14 +35,16 @@ EXAMPLES
     available in us-central1, run:
 
         $ gcloud app-lifecycle-manager saas create my-saas \
-            --location=us-central1 --locations=name=us-central1
+            --location=us-central1 --locations=name=us-central1 \
+            --project=PROJECT_ID
 
     To create a SaaS offering named my-saas that is available in us-central1
     and europe-west1 and has the label env=prod, run:
 
         $ gcloud app-lifecycle-manager saas create my-saas \
             --location=us-central1 --locations=name=us-central1 \
-            --locations=name=europe-west1 --labels=env=prod
+            --locations=name=europe-west1 --labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Saas resource - SaaS offering to create. The arguments in this group can
@@ -156,6 +160,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager saas delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SAAS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager saas delete - delete a SaaS offering
@@ -170,16 +176,18 @@ DESCRIPTION
     The command prompts for confirmation before the SaaS offering is deleted.
 
 EXAMPLES
-    To delete the SaaS offering named my-saas in location us-central1, run:
+    To delete the SaaS offering named SAAS_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager saas delete my-saas \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager saas delete SAAS_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the SaaS offering named my-saas in location us-central1 without a
+    To delete the SaaS offering named SAAS_ID in location us-central1 without a
     confirmation prompt, run:
 
-        $ gcloud app-lifecycle-manager saas delete my-saas \
-            --location=us-central1 --quiet
+        $ gcloud app-lifecycle-manager saas delete SAAS_ID \
+            --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Saas resource - SaaS offering to delete. The arguments in this group can
@@ -232,6 +240,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager saas describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SAAS_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager saas describe - describe a SaaS offering
@@ -244,16 +254,18 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager SaaS offering.
 
 EXAMPLES
-    To describe the SaaS offering named my-saas in location us-central1, run:
+    To describe the SaaS offering named SAAS_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager saas describe my-saas \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager saas describe SAAS_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
     To display only the name, labels, and last update time of the SaaS offering
-    named my-saas in location us-central1, run:
+    named SAAS_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager saas describe my-saas \
-            --location=us-central1 --format="yaml(name,labels,updateTime)"
+        $ gcloud app-lifecycle-manager saas describe SAAS_ID \
+            --location=us-central1 --format="yaml(name,labels,updateTime)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Saas resource - SaaS offering to describe. The arguments in this group can
@@ -404,6 +416,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager saas update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SAAS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager saas update - update a SaaS offering
@@ -424,18 +438,20 @@ DESCRIPTION
     Update an App Lifecycle Manager SaaS offering.
 
 EXAMPLES
-    To add or update the label env=prod on the SaaS offering named my-saas in
+    To add or update the label env=prod on the SaaS offering named SAAS_ID in
     location us-central1, run:
 
-        $ gcloud app-lifecycle-manager saas update my-saas \
-            --location=us-central1 --update-labels=env=prod
+        $ gcloud app-lifecycle-manager saas update SAAS_ID \
+            --location=us-central1 --update-labels=env=prod \
+            --project=PROJECT_ID
 
-    To make the SaaS offering named my-saas also available in europe-west1 and
+    To make the SaaS offering named SAAS_ID also available in europe-west1 and
     remove the label env, run:
 
-        $ gcloud app-lifecycle-manager saas update my-saas \
+        $ gcloud app-lifecycle-manager saas update SAAS_ID \
             --location=us-central1 --add-locations=name=europe-west1 \
-            --remove-labels=env
+            --remove-labels=env \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Saas resource - SaaS offering to update. The arguments in this group can
@@ -720,8 +736,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SAAS_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/saas (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql instances point-in-time-restore
 
+Adapted (not in the official docs): in this help text, the `point-in-time-restore` example names the target project with the `PROJECT_ID` placeholder; the example in the `--network` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql instances point-in-time-restore - performs a point in time
@@ -87,13 +89,15 @@ EXAMPLES
     To perform a point in time restore from an earlier point in time:
 
         $ gcloud sql instances point-in-time-restore datasource \
-            target-instance '2012-11-15T16:19:00.094Z'
+            target-instance '2012-11-15T16:19:00.094Z' \
+            --project=PROJECT_ID
 
     To perform a point in time restore from an earlier point in time to a
     target region, specify the --region flag:
 
         $ gcloud sql instances point-in-time-restore datasource \
-            target-instance '2012-11-15T16:19:00.094Z' --region=us-central1
+            target-instance '2012-11-15T16:19:00.094Z' --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DATASOURCE
@@ -354,7 +358,7 @@ FLAGS
         specify using a network with a shared VPC, use the full URL of the
         network. For an example host project, 'testproject', and shared
         network, 'testsharednetwork', this would use the form:
-        --network=projects/testproject/global/networks/testsharednetwork
+        --network=projects/PROJECT_ID/global/networks/testsharednetwork
 
      --preferred-secondary-zone=PREFERRED_SECONDARY_ZONE
         The preferred secondary zone for the cloned regional instance. If you
@@ -695,9 +699,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `point-in-time-restore` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the value examples in the `--network` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud sql instances point-in-time-restore --gce-zone`: "Flag --gce-zone is deprecated and will be removed by release 255.0.0. Use --zone instead."; the removal release named in the help is older than 593.0.0, but it is still in the 593.0.0 help.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/point-in-time-restore (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

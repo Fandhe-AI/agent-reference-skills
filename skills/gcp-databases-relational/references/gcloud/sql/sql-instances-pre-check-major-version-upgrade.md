@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql instances pre-check-major-version-upgrade
 
+Adapted (not in the official docs): in this help text, the `pre-check-major-version-upgrade` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql instances pre-check-major-version-upgrade - performs pre-checks
@@ -29,13 +31,15 @@ EXAMPLES
     version (supported in both GA and Beta):
 
         $ gcloud sql instances pre-check-major-version-upgrade \
-            test-instance --target-database-version=POSTGRES_15
+            test-instance --target-database-version=POSTGRES_15 \
+            --project=PROJECT_ID
 
     To perform pre-checks before upgrading a MySQL instance to a target version
     (supported in Beta only):
 
         $ gcloud sql instances pre-check-major-version-upgrade \
-            test-instance --target-database-version=MYSQL_8_0
+            test-instance --target-database-version=MYSQL_8_0 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE
@@ -73,7 +77,8 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud beta sql instances pre-check-major-version-upgrade test-instance \
-    --target-database-version=MYSQL_8_0
+    --target-database-version=MYSQL_8_0 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta sql instances pre-check-major-version-upgrade
@@ -91,10 +96,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `pre-check-major-version-upgrade` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the help says the MySQL pre-check is "supported in Beta only", but its example runs the GA command `gcloud sql instances pre-check-major-version-upgrade`; the runnable form runs `gcloud beta sql instances pre-check-major-version-upgrade` (the beta command exists in 593.0.0). The PostgreSQL example is supported in both GA and Beta and needs no change.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/pre-check-major-version-upgrade (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

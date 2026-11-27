@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager tenants create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SAAS_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager tenants create - create a tenant
@@ -27,16 +29,18 @@ DESCRIPTION
     one-to-one to a resource given out to a service consumer.
 
 EXAMPLES
-    To create a tenant named my-tenant for the SaaS offering my-saas in
+    To create a tenant named my-tenant for the SaaS offering SAAS_ID in
     location us-central1, run:
 
         $ gcloud app-lifecycle-manager tenants create my-tenant \
-            --location=us-central1 --saas=my-saas
+            --location=us-central1 --saas=SAAS_ID \
+            --project=PROJECT_ID
 
     To create a tenant named my-tenant that has the label env=prod, run:
 
         $ gcloud app-lifecycle-manager tenants create my-tenant \
-            --location=us-central1 --saas=my-saas --labels=env=prod
+            --location=us-central1 --saas=SAAS_ID --labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tenant resource - Tenant to create. This represents a Cloud resource.
@@ -143,6 +147,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager tenants delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENANT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager tenants delete - delete a tenant
@@ -157,16 +163,18 @@ DESCRIPTION
     The command prompts for confirmation before the tenant is deleted.
 
 EXAMPLES
-    To delete the tenant named my-tenant in location us-central1, run:
+    To delete the tenant named TENANT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager tenants delete my-tenant \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager tenants delete TENANT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the tenant named my-tenant in location us-central1 without a
+    To delete the tenant named TENANT_ID in location us-central1 without a
     confirmation prompt, run:
 
-        $ gcloud app-lifecycle-manager tenants delete my-tenant \
-            --location=us-central1 --quiet
+        $ gcloud app-lifecycle-manager tenants delete TENANT_ID \
+            --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tenant resource - Tenant to delete. The arguments in this group can be
@@ -219,6 +227,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager tenants describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENANT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager tenants describe - describe a tenant
@@ -231,16 +241,18 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager tenant.
 
 EXAMPLES
-    To describe the tenant named my-tenant in location us-central1, run:
+    To describe the tenant named TENANT_ID in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager tenants describe my-tenant \
-            --location=us-central1
+        $ gcloud app-lifecycle-manager tenants describe TENANT_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
     To display only the SaaS offering and consumer resource of the tenant named
     my-tenant in location us-central1, run:
 
-        $ gcloud app-lifecycle-manager tenants describe my-tenant \
-            --location=us-central1 --format="yaml(saas,consumerResource)"
+        $ gcloud app-lifecycle-manager tenants describe TENANT_ID \
+            --location=us-central1 --format="yaml(saas,consumerResource)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tenant resource - Tenant to describe. The arguments in this group can be
@@ -391,6 +403,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager tenants update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TENANT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager tenants update - update a tenant
@@ -405,17 +419,19 @@ DESCRIPTION
     Update an App Lifecycle Manager tenant.
 
 EXAMPLES
-    To add or update the label env=prod on the tenant named my-tenant in
+    To add or update the label env=prod on the tenant named TENANT_ID in
     location us-central1, run:
 
-        $ gcloud app-lifecycle-manager tenants update my-tenant \
-            --location=us-central1 --update-labels=env=prod
+        $ gcloud app-lifecycle-manager tenants update TENANT_ID \
+            --location=us-central1 --update-labels=env=prod \
+            --project=PROJECT_ID
 
-    To remove all labels from the tenant named my-tenant in location
+    To remove all labels from the tenant named TENANT_ID in location
     us-central1, run:
 
-        $ gcloud app-lifecycle-manager tenants update my-tenant \
-            --location=us-central1 --clear-labels
+        $ gcloud app-lifecycle-manager tenants update TENANT_ID \
+            --location=us-central1 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tenant resource - Tenant to update. The arguments in this group can be
@@ -605,8 +621,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SAAS_ID`, `TENANT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/tenants (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud sql users assign-roles
 
+Adapted (not in the official docs): in this help text, the `assign-roles` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`USERNAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql users assign-roles - updates a user's database roles in a given
@@ -25,18 +27,20 @@ DESCRIPTION
     username and host.
 
 EXAMPLES
-    To grant database roles role1 and role2 for my-user in instance
+    To grant database roles role1 and role2 for USERNAME_ID in instance
     prod-instance, run:
 
-        $ gcloud sql users assign-roles my-user --instance=prod-instance \
-            --database-roles=role1,role2 --type=BUILT_IN
+        $ gcloud sql users assign-roles USERNAME_ID --instance=prod-instance \
+            --database-roles=role1,role2 --type=BUILT_IN \
+            --project=PROJECT_ID
 
     To revoke existing database roles and grant new database roles role3 and
-    role4 for my-user in instance prod-instance, run:
+    role4 for USERNAME_ID in instance prod-instance, run:
 
-        $ gcloud sql users assign-roles my-user --instance=prod-instance \
+        $ gcloud sql users assign-roles USERNAME_ID --instance=prod-instance \
             --revoke-existing-roles --database-roles=role3,role4 \
-            --type=BUILT_IN
+            --type=BUILT_IN \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USERNAME
@@ -237,6 +241,8 @@ NOTES
 
 ### gcloud sql users describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`USERNAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql users describe - retrieves information about a Cloud SQL user in
@@ -250,10 +256,11 @@ DESCRIPTION
     Retrieves information about a Cloud SQL user in a given instance.
 
 EXAMPLES
-    To fetch a user with name 'my-user' and optional host '%' in instance
+    To fetch a user with name 'USERNAME_ID' and optional host '%' in instance
     'my-instance', run:
 
-        $ gcloud sql users describe my-user --host=% --instance=my-instance
+        $ gcloud sql users describe USERNAME_ID --host=% --instance=my-instance \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USERNAME
@@ -432,6 +439,8 @@ NOTES
 
 ### gcloud sql users set-password-policy
 
+Adapted (not in the official docs): in this help text, the `set-password-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`USERNAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud sql users set-password-policy - replaces a user's password policy in
@@ -452,17 +461,19 @@ DESCRIPTION
 
 EXAMPLES
     To replace the password policy with 2 minutes password expiration time for
-    my-user in instance prod-instance, run:
+    USERNAME_ID in instance prod-instance, run:
 
-        $ gcloud sql users set-password-policy my-user \
+        $ gcloud sql users set-password-policy USERNAME_ID \
             --instance=prod-instance \
-            --password-policy-password-expiration-duration=2m
+            --password-policy-password-expiration-duration=2m \
+            --project=PROJECT_ID
 
-    To clear the existing password policy of my-user in instance prod-instance,
+    To clear the existing password policy of USERNAME_ID in instance prod-instance,
     run:
 
-        $ gcloud sql users set-password-policy my-user \
-            --instance=prod-instance --clear-password-policy
+        $ gcloud sql users set-password-policy USERNAME_ID \
+            --instance=prod-instance --clear-password-policy \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USERNAME
@@ -718,8 +729,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `assign-roles` / `set-password-policy` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`USERNAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/sql/users (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

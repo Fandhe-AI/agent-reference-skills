@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud app-lifecycle-manager rollout-kinds create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`UNIT_KIND_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollout-kinds create - create a rollout kind
@@ -32,10 +34,11 @@ DESCRIPTION
 
 EXAMPLES
     To create a rollout kind named my-rollout-kind for the unit kind
-    my-unit-kind in location us-central1, run:
+    UNIT_KIND_ID in location us-central1, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds create \
-            my-rollout-kind --location=us-central1 --unit-kind=my-unit-kind
+            my-rollout-kind --location=us-central1 --unit-kind=UNIT_KIND_ID \
+            --project=PROJECT_ID
 
     To create a rollout kind named my-rollout-kind that rolls out to one
     location at a time, never updates the unit kind, and has the label
@@ -43,16 +46,17 @@ EXAMPLES
 
         $ gcloud app-lifecycle-manager rollout-kinds create \
             my-rollout-kind --location=us-central1 \
-            --unit-kind=my-unit-kind \
-            --rollout-orchestration-strategy=Google.Cloud.Simple.OneLocation\
-        AtATime --update-unit-kind-strategy=never --labels=env=prod
+            --unit-kind=UNIT_KIND_ID \
+            --rollout-orchestration-strategy=Google.Cloud.Simple.OneLocationAtATime --update-unit-kind-strategy=never --labels=env=prod \
+            --project=PROJECT_ID
 
     To create a rollout kind named my-rollout-kind that pauses rollouts when
     more than 2 units fail in a location, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds create \
             my-rollout-kind --location=us-central1 \
-            --unit-kind=my-unit-kind --error-budget-allowed-count=2
+            --unit-kind=UNIT_KIND_ID --error-budget-allowed-count=2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutKindId resource - Rollout kind to create. This represents a Cloud
@@ -192,18 +196,9 @@ NOTES
         $ gcloud beta app-lifecycle-manager rollout-kinds create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud app-lifecycle-manager rollout-kinds create my-rollout-kind \
-    --location=us-central1 \
-    --unit-kind=my-unit-kind \
-    --rollout-orchestration-strategy=Google.Cloud.Simple.OneLocationAtATime \
-    --update-unit-kind-strategy=never \
-    --labels=env=prod
-```
-
 ### gcloud app-lifecycle-manager rollout-kinds delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_KIND_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -219,17 +214,19 @@ DESCRIPTION
     The command prompts for confirmation before the rollout kind is deleted.
 
 EXAMPLES
-    To delete the rollout kind named my-rollout-kind in location us-central1,
+    To delete the rollout kind named ROLLOUT_KIND_ID in location us-central1,
     run:
 
         $ gcloud app-lifecycle-manager rollout-kinds delete \
-            my-rollout-kind --location=us-central1
+            ROLLOUT_KIND_ID --location=us-central1 \
+            --project=PROJECT_ID
 
-    To delete the rollout kind named my-rollout-kind in location us-central1
+    To delete the rollout kind named ROLLOUT_KIND_ID in location us-central1
     without a confirmation prompt, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds delete \
-            my-rollout-kind --location=us-central1 --quiet
+            ROLLOUT_KIND_ID --location=us-central1 --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutKindId resource - Rollout kind to delete. The arguments in this
@@ -284,6 +281,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager rollout-kinds describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_KIND_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollout-kinds describe - describe a rollout
@@ -297,18 +296,20 @@ DESCRIPTION
     Display the details of an App Lifecycle Manager rollout kind.
 
 EXAMPLES
-    To describe the rollout kind named my-rollout-kind in location us-central1,
+    To describe the rollout kind named ROLLOUT_KIND_ID in location us-central1,
     run:
 
         $ gcloud app-lifecycle-manager rollout-kinds describe \
-            my-rollout-kind --location=us-central1
+            ROLLOUT_KIND_ID --location=us-central1 \
+            --project=PROJECT_ID
 
     To display only the unit kind and orchestration strategy of the rollout
-    kind named my-rollout-kind in location us-central1, run:
+    kind named ROLLOUT_KIND_ID in location us-central1, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds describe \
-            my-rollout-kind --location=us-central1 \
-            --format="yaml(unitKind,rolloutOrchestrationStrategy)"
+            ROLLOUT_KIND_ID --location=us-central1 \
+            --format="yaml(unitKind,rolloutOrchestrationStrategy)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutKindId resource - Rollout kind to describe. The arguments in this
@@ -462,6 +463,8 @@ NOTES
 
 ### gcloud app-lifecycle-manager rollout-kinds update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_KIND_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud app-lifecycle-manager rollout-kinds update - update a rollout kind
@@ -484,19 +487,21 @@ DESCRIPTION
 
 EXAMPLES
     To change the orchestration strategy of the rollout kind named
-    my-rollout-kind in location us-central1 to roll out to all locations at
+    ROLLOUT_KIND_ID in location us-central1 to roll out to all locations at
     once, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds update \
-            my-rollout-kind --location=us-central1 \
-            --rollout-orchestration-strategy=Google.Cloud.Simple.AllAtOnce
+            ROLLOUT_KIND_ID --location=us-central1 \
+            --rollout-orchestration-strategy=Google.Cloud.Simple.AllAtOnce \
+            --project=PROJECT_ID
 
     To allow up to 10% of units to fail in a location and add or update the
-    label env=prod on the rollout kind named my-rollout-kind, run:
+    label env=prod on the rollout kind named ROLLOUT_KIND_ID, run:
 
         $ gcloud app-lifecycle-manager rollout-kinds update \
-            my-rollout-kind --location=us-central1 \
-            --error-budget-allowed-percentage=10 --update-labels=env=prod
+            ROLLOUT_KIND_ID --location=us-central1 \
+            --error-budget-allowed-percentage=10 --update-labels=env=prod \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RolloutKindId resource - Rollout kind to update. The arguments in this
@@ -744,9 +749,11 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ROLLOUT_KIND_ID`, `UNIT_KIND_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/app-lifecycle-manager/rollout-kinds (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
