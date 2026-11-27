@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai-platform jobs describe
 
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
+
 ```text
 NAME
     gcloud ai-platform jobs describe - describe an AI Platform job
@@ -69,6 +71,8 @@ NOTES
 
 ### gcloud beta ai-platform jobs describe
 
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
+
 ```text
 NAME
     gcloud beta ai-platform jobs describe - describe an AI Platform job
@@ -79,6 +83,8 @@ SYNOPSIS
 ```
 
 ### gcloud alpha ai-platform jobs describe
+
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
 
 ```text
 NAME

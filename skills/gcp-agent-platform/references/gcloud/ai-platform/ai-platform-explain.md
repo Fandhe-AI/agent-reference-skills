@@ -12,6 +12,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 Adapted (not in the official docs): in this help text, the `explain` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL`, `VERSION`), also in its description; the example passes the command name once (Notes); the rest of the help text is verbatim (see Notes).
 
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
+
 ```text
 NAME
     gcloud beta ai-platform explain - run AI Platform explanation
@@ -32,6 +34,8 @@ EXAMPLES
 ```
 
 ### gcloud alpha ai-platform explain
+
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
 
 ```text
 NAME

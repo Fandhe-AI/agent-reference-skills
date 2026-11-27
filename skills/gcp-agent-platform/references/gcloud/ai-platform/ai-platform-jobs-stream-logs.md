@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud ai-platform jobs stream-logs
 
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
+
 ```text
 NAME
     gcloud ai-platform jobs stream-logs - show logs from a running AI Platform
@@ -62,6 +64,8 @@ NOTES
 
 ### gcloud beta ai-platform jobs stream-logs
 
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
+
 ```text
 NAME
     gcloud beta ai-platform jobs stream-logs - show logs from a running AI
@@ -74,6 +78,8 @@ SYNOPSIS
 ```
 
 ### gcloud alpha ai-platform jobs stream-logs
+
+Caution (not in the official docs): this is the command syntax of the legacy AI Platform Training & Prediction (`ml.googleapis.com`), which is no longer available on Google Cloud after January 31, 2025 (see Notes); for the current service, use `gcloud ai` (the `gcloud/ai/` pages of this skill).
 
 ```text
 NAME
