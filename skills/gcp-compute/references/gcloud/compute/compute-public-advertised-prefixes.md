@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute public-advertised-prefixes create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute public-advertised-prefixes create - creates a Compute Engine
@@ -25,14 +27,16 @@ EXAMPLES
     To create a public advertised prefix:
 
         $ gcloud compute public-advertised-prefixes create \
-            my-public-advertised-prefix --range=120.120.10.0/24 \
-            --dns-verification-ip=120.120.10.15
+            NAME_ID --range=120.120.10.0/24 \
+            --dns-verification-ip=120.120.10.15 \
+            --project=PROJECT_ID
 
     To create a v2 public advertised prefix:
 
         $ gcloud compute public-advertised-prefixes create \
-            my-v2-public-advertised-prefix --range=120.120.10.0/24 \
-            --dns-verification-ip=120.120.10.15 --pdp-scope=REGIONAL
+            NAME_ID --range=120.120.10.0/24 \
+            --dns-verification-ip=120.120.10.15 --pdp-scope=REGIONAL \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -76,6 +80,8 @@ NOTES
 
 ### gcloud compute public-advertised-prefixes delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute public-advertised-prefixes delete - deletes a Compute Engine
@@ -89,7 +95,8 @@ EXAMPLES
     To delete a public advertised prefix:
 
         $ gcloud compute public-advertised-prefixes delete \
-            my-public-advertised-prefix
+            NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -113,6 +120,8 @@ NOTES
 
 ### gcloud compute public-advertised-prefixes describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute public-advertised-prefixes describe - describes a Compute
@@ -125,7 +134,8 @@ SYNOPSIS
 EXAMPLES
     To describe a public advertised prefix:
 
-        $ gcloud compute public-advertised-prefixes describe my-pap
+        $ gcloud compute public-advertised-prefixes describe NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -222,6 +232,8 @@ NOTES
 
 ### gcloud compute public-advertised-prefixes update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute public-advertised-prefixes update - updates a Compute Engine
@@ -235,18 +247,21 @@ SYNOPSIS
 EXAMPLES
     To update a public advertised prefix:
 
-        $ gcloud compute public-advertised-prefixes update my-pap \
-            --status=ptr-configured
+        $ gcloud compute public-advertised-prefixes update NAME_ID \
+            --status=ptr-configured \
+            --project=PROJECT_ID
 
     To announce a public advertised prefix:
 
-        $ gcloud compute public-advertised-prefixes update my-pap \
-            --announce-prefix
+        $ gcloud compute public-advertised-prefixes update NAME_ID \
+            --announce-prefix \
+            --project=PROJECT_ID
 
     To withdraw a public advertised prefix:
 
-        $ gcloud compute public-advertised-prefixes update my-pap \
-            --withdraw-prefix
+        $ gcloud compute public-advertised-prefixes update NAME_ID \
+            --withdraw-prefix \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -411,8 +426,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/public-advertised-prefixes (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

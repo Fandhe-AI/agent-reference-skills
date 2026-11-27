@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute reservations update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations update - update Compute Engine reservations
@@ -34,23 +36,26 @@ EXAMPLES
     shared with a Compute Engine reservation, my-reservation in zone:
     us-central1-a, run:
 
-        $ gcloud compute reservations update my-reservation \
+        $ gcloud compute reservations update RESERVATION_ID \
           --add-share-with=project-1,project-2,project-3 \
-          --zone=us-central1-a
+          --zone=us-central1-a \
+          --project=PROJECT_ID
 
     To remove project-1,project-2,project-3 from the list of projects that are
     shared with a Compute Engine reservation, my-reservation in zone:
     us-central1-a, run:
 
-        $ gcloud compute reservations update my-reservation \
+        $ gcloud compute reservations update RESERVATION_ID \
           --remove-share-with=project-1,project-2,project-3 \
-          --zone=us-central1-a
+          --zone=us-central1-a \
+          --project=PROJECT_ID
 
     To update the number of reserved VM instances to 500 for a Compute Engine
     reservation, my-reservation in zone: us-central1-a, run:
 
-        $ gcloud compute reservations update my-reservation \
-          --zone=us-central1-a --vm-count=500
+        $ gcloud compute reservations update RESERVATION_ID \
+          --zone=us-central1-a --vm-count=500 \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -226,9 +231,10 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`RESERVATION_ID`), also in their descriptions.
 - Corrected from the official docs (the help text above is verbatim): the `--share-setting` value `projects` says "you must also include the --share-with flag in the command", but `update` has no `--share-with` flag (its SYNOPSIS has `--add-share-with`, `--add-share-with-project` and `--remove-share-with`); use `--add-share-with` to list the projects to share the reservation with.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/reservations/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

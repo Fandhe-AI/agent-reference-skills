@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute network-firewall-policies associations create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-firewall-policies associations create - create a new
@@ -30,20 +32,22 @@ DESCRIPTION
     set of rules that controls access to various resources.
 
 EXAMPLES
-    To associate a global network firewall policy with name my-policy to
+    To associate a global network firewall policy with name FIREWALL_POLICY_ID to
     network my-network with an association named my-association, run:
 
         $ gcloud compute network-firewall-policies associations create \
-            --firewall-policy=my-policy --network=my-network \
-            --name=my-association --global-firewall-policy
+            --firewall-policy=FIREWALL_POLICY_ID --network=my-network \
+            --name=my-association --global-firewall-policy \
+            --project=PROJECT_ID
 
     To associate a network firewall policy with name my-region-policy in region
     region-a to network my-network with an association named my-association,
     run:
 
         $ gcloud compute network-firewall-policies associations create \
-            --firewall-policy=my-policy --network=my-network \
-            --name=my-association --firewall-policy-region=region-a
+            --firewall-policy=FIREWALL_POLICY_ID --network=my-network \
+            --name=my-association --firewall-policy-region=region-a \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --firewall-policy=FIREWALL_POLICY
@@ -97,6 +101,8 @@ NOTES
 
 ### gcloud compute network-firewall-policies associations delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-firewall-policies associations delete - delete a new
@@ -118,15 +124,17 @@ EXAMPLES
     my-policy and association name my-association, run:
 
         $ gcloud compute network-firewall-policies associations delete \
-            --firewall-policy=my-policy --name=my-association \
-            --global-firewall-policy
+            --firewall-policy=FIREWALL_POLICY_ID --name=my-association \
+            --global-firewall-policy \
+            --project=PROJECT_ID
 
     To delete an association from a regional network firewall policy with NAME
     my-policy in region region-a and association name my-association, run:
 
         $ gcloud compute network-firewall-policies associations delete \
-            --firewall-policy=my-policy --name=my-association \
-            --firewall-policy-region=region-a
+            --firewall-policy=FIREWALL_POLICY_ID --name=my-association \
+            --firewall-policy-region=region-a \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --firewall-policy=FIREWALL_POLICY
@@ -163,6 +171,8 @@ NOTES
 
 ### gcloud compute network-firewall-policies associations update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-firewall-policies associations update - update
@@ -181,11 +191,12 @@ DESCRIPTION
 
 EXAMPLES
     To update priority of association named my-association on network firewall
-    policy with name my-policy in region region-a, run:
+    policy with name FIREWALL_POLICY_ID in region region-a, run:
 
         $ gcloud compute network-firewall-policies associations update \
-            --firewall-policy=my-policy --name=my-association \
-            --firewall-policy-region=region-a --priority=new-priority
+            --firewall-policy=FIREWALL_POLICY_ID --name=my-association \
+            --firewall-policy-region=region-a --priority=new-priority \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --firewall-policy=FIREWALL_POLICY
@@ -317,8 +328,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FIREWALL_POLICY_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/network-firewall-policies/associations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

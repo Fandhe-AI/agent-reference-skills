@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute packet-mirrorings create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute packet-mirrorings create - create a Compute Engine packet
@@ -31,18 +33,20 @@ EXAMPLES
     us-central1, and send the mirrored traffic to the collector-fr Forwarding
     Rule.
 
-        $ gcloud compute packet-mirrorings create my-pm \
+        $ gcloud compute packet-mirrorings create NAME_ID \
             --network my-network --region us-central1 \
             --mirrored-subnets my-subnet --collector-ilb collector-fr \
-            --filter-protocols tcp
+            --filter-protocols tcp \
+            --project=PROJECT_ID
 
     Mirror all traffic between instances with tag t1 and external server with
     IP 11.22.33.44 in us-central1, and send the mirrored traffic to the
     collector-fr Forwarding Rule.
 
-        $ gcloud compute packet-mirrorings create my-pm \
+        $ gcloud compute packet-mirrorings create NAME_ID \
             --network my-network --region us-central1 --mirrored-tags t1 \
-            --collector-ilb collector-fr --filter-cidr-ranges 11.22.33.44/32
+            --collector-ilb collector-fr --filter-cidr-ranges 11.22.33.44/32 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -154,6 +158,8 @@ NOTES
 
 ### gcloud compute packet-mirrorings delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute packet-mirrorings delete - delete a Compute Engine packet
@@ -169,7 +175,8 @@ DESCRIPTION
 EXAMPLES
     Delete the Packet Mirroring policy pm-1 in region us-central1.
 
-        $ gcloud compute packet-mirrorings delete pm-1 --region us-central1
+        $ gcloud compute packet-mirrorings delete pm-1 --region us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -198,6 +205,8 @@ NOTES
 
 ### gcloud compute packet-mirrorings describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute packet-mirrorings describe - describe a Compute Engine
@@ -213,7 +222,8 @@ DESCRIPTION
 EXAMPLES
     Describe the Packet Mirroring policy pm-1 in region us-central1.
 
-        $ gcloud compute packet-mirrorings describe pm-1 --region us-central1
+        $ gcloud compute packet-mirrorings describe pm-1 --region us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -345,6 +355,8 @@ NOTES
 
 ### gcloud compute packet-mirrorings test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute packet-mirrorings test-iam-permissions - test IAM
@@ -367,7 +379,8 @@ EXAMPLES
     packet mirroring policy my-pm in region us-central1, run:
 
         $ gcloud compute packet-mirrorings test-iam-permissions my-pm \
-            --region=us-central1 --permissions=compute.packetMirrorings.get
+            --region=us-central1 --permissions=compute.packetMirrorings.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -400,6 +413,8 @@ NOTES
 
 ### gcloud compute packet-mirrorings update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute packet-mirrorings update - update a Compute Engine packet
@@ -431,24 +446,28 @@ DESCRIPTION
 EXAMPLES
     Stop mirroring by tags, add subnet-1 as a mirrored subnet.
 
-        $ gcloud compute packet-mirrorings update my-pm \
+        $ gcloud compute packet-mirrorings update NAME_ID \
             --region us-central1 --clear-mirrored-tags \
-            --add-mirrored-subnets subnet-1
+            --add-mirrored-subnets subnet-1 \
+            --project=PROJECT_ID
 
     Change the load-balancer to send mirrored traffic to.
 
-        $ gcloud compute packet-mirrorings update my-pm \
-            --region us-central1 --collector-ilb new-forwarding-rule
+        $ gcloud compute packet-mirrorings update NAME_ID \
+            --region us-central1 --collector-ilb new-forwarding-rule \
+            --project=PROJECT_ID
 
     Disable a Packet Mirroring policy.
 
-        $ gcloud compute packet-mirrorings update my-pm \
-            --region us-central1 --no-enable
+        $ gcloud compute packet-mirrorings update NAME_ID \
+            --region us-central1 --no-enable \
+            --project=PROJECT_ID
 
     Re-enable a disabled Packet Mirroring policy.
 
-        $ gcloud compute packet-mirrorings update my-pm \
-            --region us-central1 --enable
+        $ gcloud compute packet-mirrorings update NAME_ID \
+            --region us-central1 --enable \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -789,9 +808,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute packet-mirrorings list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute packet-mirrorings list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/packet-mirrorings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

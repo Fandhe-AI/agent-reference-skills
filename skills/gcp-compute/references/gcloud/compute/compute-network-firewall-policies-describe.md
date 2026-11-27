@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute network-firewall-policies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FIREWALL_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-firewall-policies describe - describe a Compute
@@ -25,16 +27,18 @@ DESCRIPTION
     controls access to various resources.
 
 EXAMPLES
-    To describe a global network firewall policy with name my-policy, run:
+    To describe a global network firewall policy with name FIREWALL_POLICY_ID, run:
 
-        $ gcloud compute network-firewall-policies describe my-policy \
-            --global
+        $ gcloud compute network-firewall-policies describe FIREWALL_POLICY_ID \
+            --global \
+            --project=PROJECT_ID
 
-    To describe a regional network firewall policy with name my-policy, in
+    To describe a regional network firewall policy with name FIREWALL_POLICY_ID, in
     region my-region, run:
 
-        $ gcloud compute network-firewall-policies describe my-policy \
-            --region=my-region
+        $ gcloud compute network-firewall-policies describe FIREWALL_POLICY_ID \
+            --region=my-region \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FIREWALL_POLICY
@@ -92,8 +96,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/network-firewall-policies/describe (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

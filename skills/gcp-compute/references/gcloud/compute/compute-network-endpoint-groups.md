@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute network-endpoint-groups create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-endpoint-groups create - create a Compute Engine
@@ -36,8 +38,9 @@ DESCRIPTION
 EXAMPLES
     To create a network endpoint group:
 
-        $ gcloud compute network-endpoint-groups create my-neg \
-            --zone=us-central1-a --network=my-network --subnet=my-subnetwork
+        $ gcloud compute network-endpoint-groups create NAME_ID \
+            --zone=us-central1-a --network=my-network --subnet=my-subnetwork \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -287,6 +290,8 @@ NOTES
 
 ### gcloud compute network-endpoint-groups delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-endpoint-groups delete - delete a Compute Engine
@@ -300,10 +305,11 @@ DESCRIPTION
     Delete a Compute Engine network endpoint group.
 
 EXAMPLES
-    To delete a network endpoint group named my-neg:
+    To delete a network endpoint group named NAME_ID:
 
-        $ gcloud compute network-endpoint-groups delete my-neg \
-            --zone=us-central1-a
+        $ gcloud compute network-endpoint-groups delete NAME_ID \
+            --zone=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -374,6 +380,8 @@ NOTES
 
 ### gcloud compute network-endpoint-groups describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-endpoint-groups describe - describe a Compute Engine
@@ -389,8 +397,9 @@ DESCRIPTION
 EXAMPLES
     To describe a network endpoint group:
 
-        $ gcloud compute network-endpoint-groups describe my-neg \
-            --zone=us-central1-a
+        $ gcloud compute network-endpoint-groups describe NAME_ID \
+            --zone=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -702,6 +711,8 @@ NOTES
 
 ### gcloud compute network-endpoint-groups update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE`, `NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute network-endpoint-groups update - update a Compute Engine
@@ -721,17 +732,19 @@ DESCRIPTION
 EXAMPLES
     To add two endpoints to a network endpoint group:
 
-        $ gcloud compute network-endpoint-groups update my-neg \
+        $ gcloud compute network-endpoint-groups update NAME_ID \
             --zone=us-central1-a \
-            --add-endpoint=instance=my-instance1,ip=127.0.0.1,port=1234 \
-            --add-endpoint=instance=my-instance2
+            --add-endpoint=instance=INSTANCE,ip=127.0.0.1,port=1234 \
+            --add-endpoint=instance=INSTANCE \
+            --project=PROJECT_ID
 
     To remove two endpoints from a network endpoint group:
 
-        $ gcloud compute network-endpoint-groups update my-neg \
+        $ gcloud compute network-endpoint-groups update NAME_ID \
             --zone=us-central1-a \
-            --remove-endpoint=instance=my-instance1,ip=127.0.0.1,port=1234 \
-            --remove-endpoint=instance=my-instance2
+            --remove-endpoint=instance=INSTANCE,ip=127.0.0.1,port=1234 \
+            --remove-endpoint=instance=INSTANCE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1129,9 +1142,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--add-endpoint=key=value,...` / `--remove-endpoint=key=value,...` are written as placeholders (`INSTANCE`, `NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute network-endpoint-groups list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute network-endpoint-groups list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/network-endpoint-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

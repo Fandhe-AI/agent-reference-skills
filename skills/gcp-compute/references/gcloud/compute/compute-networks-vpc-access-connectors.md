@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute networks vpc-access connectors create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute networks vpc-access connectors create - create a VPC Access
@@ -39,7 +41,8 @@ EXAMPLES
 
         $ gcloud compute networks vpc-access connectors create \
             my-vpc-connector --region=us-central1 --network=my-network \
-            --range=10.132.0.0/28
+            --range=10.132.0.0/28 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connector resource - Arguments and flags that specify the VPC Access
@@ -171,6 +174,8 @@ NOTES
 
 ### gcloud compute networks vpc-access connectors delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTOR_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute networks vpc-access connectors delete - delete a VPC Access
@@ -189,10 +194,11 @@ DESCRIPTION
 
 EXAMPLES
     The following command deletes a VPC Access connector with name
-    my-vpc-connector in region us-central1:
+    CONNECTOR_ID in region us-central1:
 
         $ gcloud compute networks vpc-access connectors delete \
-            my-vpc-connector --region=us-central1
+            CONNECTOR_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connector resource - Arguments and flags that specify the VPC Access
@@ -251,6 +257,8 @@ NOTES
 
 ### gcloud compute networks vpc-access connectors describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTOR_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute networks vpc-access connectors describe - show metadata for
@@ -274,7 +282,8 @@ EXAMPLES
     my-vpcaccesss-connector in region us-central1:
 
         $ gcloud compute networks vpc-access connectors describe \
-            my-vpcaccess-connector --region=us-central
+            CONNECTOR_ID --region=us-central \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connector resource - The connector to describe. The arguments in this
@@ -329,8 +338,9 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud compute networks vpc-access connectors describe my-vpcaccess-connector \
-    --region=us-central1
+gcloud compute networks vpc-access connectors describe CONNECTOR_ID \
+    --region=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute networks vpc-access connectors list
@@ -429,6 +439,8 @@ NOTES
 
 ### gcloud compute networks vpc-access connectors update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTOR_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute networks vpc-access connectors update - update a VPC Access
@@ -449,11 +461,12 @@ DESCRIPTION
 
 EXAMPLES
     The following command updates a VPC Access connector with name
-    my-vpc-connector in region us-central1:
+    CONNECTOR_ID in region us-central1:
 
         $ gcloud compute networks vpc-access connectors update \
-            my-vpc-connector --region=us-central1 --min-instances=3 \
-            --max-instances=5
+            CONNECTOR_ID --region=us-central1 --min-instances=3 \
+            --max-instances=5 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connector resource - Arguments and flags that specify the VPC Access
@@ -599,10 +612,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTOR_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example says the resource is "in region us-central1" but passes `--region=us-central`, which is not a region; the runnable form uses `--region=us-central1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/networks/vpc-access/connectors (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

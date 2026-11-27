@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute os-login describe-profile
 
+Adapted (not in the official docs): in this help text, the `describe-profile` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-login describe-profile - describe the OS Login profile
@@ -27,12 +29,14 @@ EXAMPLES
     To show all of the information about your OS Login profile, including POSIX
     account information and stored SSH public keys, run:
 
-        $ gcloud compute os-login describe-profile
+        $ gcloud compute os-login describe-profile \
+            --project=PROJECT_ID
 
     To show all of the information in a different format, such as JSON, use the
     --format flag:
 
-        $ gcloud compute os-login describe-profile --format=json
+        $ gcloud compute os-login describe-profile --format=json \
+            --project=PROJECT_ID
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -52,6 +56,8 @@ NOTES
 
 ### gcloud compute os-login remove-profile
 
+Adapted (not in the official docs): in this help text, the `remove-profile` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-login remove-profile - remove the posix account
@@ -70,12 +76,13 @@ EXAMPLES
     To remove all POSIX accounts associated with the current user and project,
     run:
 
-        $ gcloud compute os-login remove-profile
+        $ gcloud compute os-login remove-profile \
+            --project=PROJECT_ID
 
     To remove all POSIX accounts associated with the current user in the
     project named example-project, run:
 
-        $ gcloud compute os-login remove-profile --project=example-project
+        $ gcloud compute os-login remove-profile --project=PROJECT_ID
 
 GCLOUD WIDE FLAGS
     These flags are available to all commands: --access-token-file, --account,
@@ -95,6 +102,8 @@ NOTES
 
 ### gcloud compute os-login ssh-keys add
 
+Adapted (not in the official docs): in this help text, the `add` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-login ssh-keys add - add an SSH public key to an OS Login
@@ -113,18 +122,21 @@ EXAMPLES
     To add the key in /home/user/.ssh/id_rsa.pub to your OS Login profile, run:
 
         $ gcloud compute os-login ssh-keys add \
-            --key-file=/home/user/.ssh/id_rsa.pub
+            --key-file=/home/user/.ssh/id_rsa.pub \
+            --project=PROJECT_ID
 
     To add the same key, but with a one year expiration time, run:
 
         $ gcloud compute os-login ssh-keys add \
-            --key-file=/home/user/.ssh/id_rsa.pub --ttl=1y
+            --key-file=/home/user/.ssh/id_rsa.pub --ttl=1y \
+            --project=PROJECT_ID
 
     To add a key not stored in a file, run:
 
         $ gcloud compute os-login ssh-keys add \
             --key='ssh-rsa AAAAB3NzaC1yc2EAAA...MTg+InRG47+/O4/uWEOy6gIQEF
-         user@example.com'
+         user@example.com' \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -159,14 +171,9 @@ NOTES
         $ gcloud beta compute os-login ssh-keys add
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-login ssh-keys add \
-    --key='ssh-rsa AAAAB3NzaC1yc2EAAA...MTg+InRG47+/O4/uWEOy6gIQEF user@example.com'
-```
-
 ### gcloud compute os-login ssh-keys describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -188,14 +195,15 @@ EXAMPLES
     that matches the key in /home/user/.ssh/id_rsa.pub, run:
 
         $ gcloud compute os-login ssh-keys describe \
-            --key-file=/home/user/.ssh/id_rsa.pub
+            --key-file=/home/user/.ssh/id_rsa.pub \
+            --project=PROJECT_ID
 
     To show all of the information about the key with a fingerprint of
     'e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52', run:
 
         $ gcloud compute os-login ssh-keys describe \
-            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47\
-        126bc52'
+            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52' \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -223,13 +231,6 @@ NOTES
         $ gcloud alpha compute os-login ssh-keys describe
 
         $ gcloud beta compute os-login ssh-keys describe
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-login ssh-keys describe \
-    --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52'
 ```
 
 ### gcloud compute os-login ssh-keys list
@@ -302,6 +303,8 @@ NOTES
 
 ### gcloud compute os-login ssh-keys remove
 
+Adapted (not in the official docs): in this help text, the `remove` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-login ssh-keys remove - remove an SSH public key from an
@@ -321,22 +324,23 @@ EXAMPLES
     To remove the key that is stored in /home/user/.ssh/id_rsa.pub, run:
 
         $ gcloud compute os-login ssh-keys remove \
-            --key-file=/home/user/.ssh/id_rsa.pub
+            --key-file=/home/user/.ssh/id_rsa.pub \
+            --project=PROJECT_ID
 
     To remove the key with fingerprint
     'e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52', run:
 
         $ gcloud compute os-login ssh-keys remove \
-            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47\
-        126bc52'
+            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52' \
+            --project=PROJECT_ID
 
     To remove the SSH public key
     'AAAAB3NzaC1yc2EAAAADAQABAAAB...ZrPg+DZJIwPab2wPlveLh+ut1Lxs5QTR/9QfEa7',
     run:
 
         $ gcloud compute os-login ssh-keys remove \
-            --key='AAAAB3NzaC1yc2EAAAADAQABAAAB...ZrPg+DZJIwPab2wPlveLh+ut1L\
-        xs5QTR/9QfEa7'
+            --key='AAAAB3NzaC1yc2EAAAADAQABAAAB...ZrPg+DZJIwPab2wPlveLh+ut1Lxs5QTR/9QfEa7' \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -366,17 +370,9 @@ NOTES
         $ gcloud beta compute os-login ssh-keys remove
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-login ssh-keys remove \
-    --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52'
-
-gcloud compute os-login ssh-keys remove \
-    --key='AAAAB3NzaC1yc2EAAAADAQABAAAB...ZrPg+DZJIwPab2wPlveLh+ut1Lxs5QTR/9QfEa7'
-```
-
 ### gcloud compute os-login ssh-keys update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -398,15 +394,16 @@ EXAMPLES
     expiration time of one week from now, run:
 
         $ gcloud compute os-login ssh-keys update --ttl=7d \
-            --key-file=/home/user/.ssh/id_rsa.pub
+            --key-file=/home/user/.ssh/id_rsa.pub \
+            --project=PROJECT_ID
 
     To update the SSH public key with a fingerprint of
     'e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52' and an
     expiration time of five years from now, run:
 
         $ gcloud compute os-login ssh-keys update --ttl=5y \
-            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47\
-        126bc52'
+            --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52' \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --ttl=TTL
@@ -440,14 +437,6 @@ NOTES
         $ gcloud alpha compute os-login ssh-keys update
 
         $ gcloud beta compute os-login ssh-keys update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-login ssh-keys update \
-    --ttl=5y \
-    --key='e0d96d6fad35a61a0577f467940509b5aa08b6dea8d99456ec19a6e47126bc52'
 ```
 
 ### gcloud beta compute os-login describe-profile
@@ -620,9 +609,11 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add` / `remove` / `remove-profile` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `describe-profile` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/os-login (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
