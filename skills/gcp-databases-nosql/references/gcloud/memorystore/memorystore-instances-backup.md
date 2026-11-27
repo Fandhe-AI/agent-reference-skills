@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore instances backup
 
+Adapted (not in the official docs): in this help text, the `gcloud memorystore instances backup` example adds the arguments that the SYNOPSIS requires (`INSTANCE --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore instances backup - backup instances
@@ -24,7 +26,7 @@ DESCRIPTION
 EXAMPLES
     To backup all instances, run:
 
-        $ gcloud memorystore instances backup
+        $ gcloud memorystore instances backup INSTANCE --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - Instance resource name using the form:
@@ -95,8 +97,9 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore instances backup my-instance \
-    --location=us-central1
+gcloud memorystore instances backup INSTANCE_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta memorystore instances backup
@@ -123,10 +126,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `backup` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud memorystore instances backup` (added: `INSTANCE --location=LOCATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the command, without the instance and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memorystore/instances/backup (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

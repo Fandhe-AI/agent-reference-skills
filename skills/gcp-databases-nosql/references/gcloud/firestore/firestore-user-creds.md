@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud firestore user-creds create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds create - creates a Cloud Firestore user creds
@@ -22,7 +24,8 @@ EXAMPLES
     To create a user creds called test-user-creds-id under database testdb.
 
         $ gcloud firestore user-creds create test-user-creds-id \
-          --database=testdb
+          --database=testdb \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -58,6 +61,8 @@ NOTES
 
 ### gcloud firestore user-creds delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds delete - deletes a Cloud Firestore user creds
@@ -70,7 +75,8 @@ EXAMPLES
     To delete user creds 'test-user-creds-id' under database testdb.
 
         $ gcloud firestore user-creds delete test-user-creds-id \
-          --database='testdb'
+          --database='testdb' \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -106,6 +112,8 @@ NOTES
 
 ### gcloud firestore user-creds describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds describe - describes a Cloud Firestore user
@@ -119,7 +127,8 @@ EXAMPLES
     To describe user creds 'test-user-creds-id' under database testdb.
 
         $ gcloud firestore user-creds describe test-user-creds-id \
-          --database='testdb'
+          --database='testdb' \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -155,6 +164,8 @@ NOTES
 
 ### gcloud firestore user-creds disable
 
+Adapted (not in the official docs): in this help text, the `disable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds disable - disables a Cloud Firestore user creds
@@ -167,7 +178,8 @@ EXAMPLES
     To disable user creds 'test-user-creds-id' under database testdb.
 
         $ gcloud firestore user-creds disable test-user-creds-id \
-          --database='testdb'
+          --database='testdb' \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -203,6 +215,8 @@ NOTES
 
 ### gcloud firestore user-creds enable
 
+Adapted (not in the official docs): in this help text, the `enable` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds enable - enables a Cloud Firestore user creds
@@ -215,7 +229,8 @@ EXAMPLES
     To enable user creds 'test-user-creds-id' under database testdb.
 
         $ gcloud firestore user-creds enable test-user-creds-id \
-          --database='testdb'
+          --database='testdb' \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -324,6 +339,8 @@ NOTES
 
 ### gcloud firestore user-creds reset-password
 
+Adapted (not in the official docs): in this help text, the `reset-password` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore user-creds reset-password - resets a Cloud Firestore user
@@ -338,7 +355,8 @@ EXAMPLES
     testdb.
 
         $ gcloud firestore user-creds reset-password test-user-creds-id \
-          --database='testdb'
+          --database='testdb' \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      USER_CREDS
@@ -544,8 +562,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `disable` / `enable` / `reset-password` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/firestore/user-creds (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

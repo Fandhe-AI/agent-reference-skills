@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud memorystore instances update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud memorystore instances update - update the configuration of a
@@ -59,17 +61,17 @@ DESCRIPTION
     Update the configuration of a Memorystore instance.
 
 EXAMPLES
-    To update Memorystore instance my-instance in project my-project and
+    To update Memorystore instance my-instance in project PROJECT_ID and
     location us-central1 to six shards, run:
 
         $ gcloud memorystore instances update `my-instance` \
-            --project=my-project --location=us-central1 --shard-count=6
+            --project=PROJECT_ID --location=us-central1 --shard-count=6
 
-    To update Memorystore instance my-instance in project my-project and
+    To update Memorystore instance my-instance in project PROJECT_ID and
     location us-central1 to use a maxmemory-policy of allkeys-lru, run:
 
         $ gcloud memorystore instances update `my-instance` \
-            --project=my-project --location=us-central1 \
+            --project=PROJECT_ID --location=us-central1 \
             --update-engine-configs=maxmemory-policy=allkeys-lru
 
 POSITIONAL ARGUMENTS
@@ -1009,13 +1011,13 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud memorystore instances update my-instance \
-    --project=my-project \
+gcloud memorystore instances update INSTANCE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --shard-count=6
 
-gcloud memorystore instances update my-instance \
-    --project=my-project \
+gcloud memorystore instances update INSTANCE_ID \
+    --project=PROJECT_ID \
     --location=us-central1 \
     --update-engine-configs=maxmemory-policy=allkeys-lru
 ```
@@ -1118,11 +1120,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud memorystore instances update --mode standalone`: "Deprecated: Use CLUSTER_DISABLED instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples wrap the instance name in backticks (`` `my-instance` ``), which the shell runs as a command substitution, so the INSTANCE argument is not passed; the runnable form passes `my-instance` without backticks.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/memorystore/instances/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

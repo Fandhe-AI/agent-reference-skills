@@ -119,6 +119,8 @@ NOTES
 
 ### gcloud firestore fields ttls update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud firestore fields ttls update - update the TTL configuration of the
@@ -143,19 +145,22 @@ EXAMPLES
     (kind) to be the TTL field:
 
         $ gcloud firestore fields ttls update expiry \
-            --collection-group=Events --enable-ttl
+            --collection-group=Events --enable-ttl \
+            --project=PROJECT_ID
 
     The following command disables the expiry field so it is no longer the TTL
     for the Events collection group (kind):
 
         $ gcloud firestore fields ttls update expiry \
-            --collection-group=Events --disable-ttl
+            --collection-group=Events --disable-ttl \
+            --project=PROJECT_ID
 
     The following command sets the expiry field of the Events collection group
     (kind) to be the TTL field, with an expiration offset of one week:
 
         $ gcloud firestore fields ttls update expiry \
-            --collection-group=Events --enable-ttl --expiration-offset=7d
+            --collection-group=Events --enable-ttl --expiration-offset=7d \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Field resource - Field to update. The arguments in this group can be used
@@ -300,8 +305,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/firestore/fields (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud redis acl-policies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis acl-policies create - create a Redis ACL Policy
@@ -28,7 +30,8 @@ EXAMPLES
 
         $ gcloud redis acl-policies create my-acl-policy --region=us-east1 \
             --rules="username=user1,rule='on ~keys:* +get'" \
-            --rules="username=user2,rule='off ~* -@all'"
+            --rules="username=user2,rule='off ~* -@all'" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Acl policy resource - The ACL Policy to create. The arguments in this
@@ -193,6 +196,8 @@ NOTES
 
 ### gcloud redis acl-policies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ACL_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis acl-policies describe - show metadata for a Memorystore for
@@ -214,11 +219,12 @@ DESCRIPTION
         policy.
 
 EXAMPLES
-    To display the metadata for a ACL policy named my-acl-policy,in us-central1
+    To display the metadata for a ACL policy named ACL_POLICY_ID,in us-central1
     region, run:
 
-        $ gcloud redis acl-policies describe my-acl-policy \
-            --region=us-central1
+        $ gcloud redis acl-policies describe ACL_POLICY_ID \
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Acl policy resource - Arguments and flags that specify the ACL policy you
@@ -567,6 +573,8 @@ NOTES
 
 ### gcloud redis acl-policies update
 
+Adapted (not in the official docs): in this help text, the `gcloud redis acl-policies update` example adds the arguments that the SYNOPSIS requires (`ACL_POLICY --region=REGION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud redis acl-policies update - update aclPolicies
@@ -585,7 +593,7 @@ DESCRIPTION
 EXAMPLES
     To update the aclPolicy, run:
 
-        $ gcloud redis acl-policies update
+        $ gcloud redis acl-policies update ACL_POLICY --region=REGION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Acl policy resource - Identifier. Full resource path of the ACL policy.
@@ -738,9 +746,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud redis acl-policies update my-acl-policy \
+gcloud redis acl-policies update ACL_POLICY_ID \
     --region=us-central1 \
-    --add-rules=rule=RULE,username=USERNAME
+    --add-rules=rule=RULE,username=USERNAME \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta redis acl-policies create
@@ -923,10 +932,14 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`ACL_POLICY_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the example of `gcloud redis acl-policies update` (added: `ACL_POLICY --region=REGION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Incomplete example: the `gcloud redis acl-policies update` example names no field to change, and its SYNOPSIS has no update flag that takes a single value to use as a placeholder; add the update flags for the fields to change (see the flags on this page).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples give only the command, without the ACL policy and `--region` that the SYNOPSIS requires (gcloud 593.0.0: "Must be specified"); the runnable form adds sample values and adds a rule with `--add-rules`, since an update without a change flag has nothing to apply. Replace `RULE` with a Redis ACL rule and quote it when it contains spaces, and `USERNAME` with the IAM user or service account.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/redis/acl-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
