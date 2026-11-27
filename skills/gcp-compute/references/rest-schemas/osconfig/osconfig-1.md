@@ -1661,7 +1661,8 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v2, v1, v2beta, v1beta, v1alpha of `osconfig` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
+- Deprecated: `MessageSet` (v2, v1, v2beta, v1beta, v1alpha) (the schema; its Discovery description). Replacement or status stated in the description: "DEPRECATED: DO NOT USE FOR NEW FIELDS." "If you are using editions or proto2, please make your own extendable messages for your use case." "If you are using proto3, please use `Any` instead."
 - Source: https://osconfig.googleapis.com/$discovery/rest?version=v2, https://osconfig.googleapis.com/$discovery/rest?version=v1, https://osconfig.googleapis.com/$discovery/rest?version=v2beta, https://osconfig.googleapis.com/$discovery/rest?version=v1beta, https://osconfig.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
