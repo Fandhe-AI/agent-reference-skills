@@ -10,24 +10,28 @@ Spark stored procedures in BigQuery run Python, Java and Scala Spark workloads i
 
 ### Create a procedure (Python)
 
+Adapted (not in the official docs): `main_file_uri` is a `STRING` option, so it is written as a string instead of a one-element array, and the `;` before `LANGUAGE` is removed because `LANGUAGE` is part of the same `CREATE PROCEDURE` statement (see Notes).
+
 ```text
 CREATE OR REPLACE PROCEDURE `PROJECT_ID`.DATASET.PROCEDURE_NAME(PROCEDURE_ARGUMENT)
  WITH CONNECTION `CONNECTION_PROJECT_ID.CONNECTION_REGION.CONNECTION_ID`
  OPTIONS (
      engine="SPARK", runtime_version="RUNTIME_VERSION",
-     main_file_uri=["MAIN_PYTHON_FILE_URI"]);
+     main_file_uri="MAIN_PYTHON_FILE_URI")
  LANGUAGE PYTHON [AS PYSPARK_CODE]
 ```
 
 ### Create a procedure (Java or Scala, main_class and jar_uris)
+
+Adapted (not in the official docs): `main_class` is a `STRING` option, so it is written as a string instead of a one-element array (`jar_uris` stays an `ARRAY<STRING>`), and the `;` before `LANGUAGE` is removed because `LANGUAGE` is part of the same `CREATE PROCEDURE` statement (see Notes).
 
 ```text
 CREATE [OR REPLACE] PROCEDURE `PROJECT_ID`.DATASET.PROCEDURE_NAME(PROCEDURE_ARGUMENT)
  WITH CONNECTION `CONNECTION_PROJECT_ID.CONNECTION_REGION.CONNECTION_ID`
  OPTIONS (
      engine="SPARK", runtime_version="RUNTIME_VERSION",
-     main_class=["CLASS_NAME"],
-     jar_uris=["URI"]);
+     main_class="CLASS_NAME",
+     jar_uris=["URI"])
  LANGUAGE JAVA|SCALA
 ```
 
@@ -133,14 +137,16 @@ spark_proc_param_context.js = {"name": "Alice", "age": 30}
 
 Create the procedure with `EXTERNAL SECURITY INVOKER`, then set the service account when you invoke it.
 
+Adapted (not in the official docs): `main_file_uri` is a `STRING` option, so it is written as a string instead of a one-element array, and the `;` that ends the `CREATE PROCEDURE` statement is moved from before `LANGUAGE` to after the `LANGUAGE` clause, because `LANGUAGE` is part of the statement and the `SET` statement follows (see Notes).
+
 ```text
 CREATE OR REPLACE PROCEDURE `PROJECT_ID`.DATASET.PROCEDURE_NAME(PROCEDURE_ARGUMENT)
   EXTERNAL SECURITY INVOKER
   WITH CONNECTION `CONNECTION_PROJECT_ID.CONNECTION_REGION.CONNECTION_ID`
   OPTIONS (
       engine="SPARK", runtime_version="RUNTIME_VERSION",
-      main_file_uri=["MAIN_PYTHON_FILE_URI"]);
-  LANGUAGE PYTHON [AS PYSPARK_CODE]
+      main_file_uri="MAIN_PYTHON_FILE_URI")
+  LANGUAGE PYTHON [AS PYSPARK_CODE];
 
 SET @@spark_proc_properties.service_account='CUSTOM_SERVICE_ACCOUNT';
 CALL PROJECT_ID.DATASET_ID.PROCEDURE_NAME();
@@ -249,6 +255,7 @@ resource.labels.location=sparkStatistics.sparkJobLocation
 - Omitted: Console and PySpark editor steps, the custom container `CREATE` variant, the Java / Scala `main_file_uri` template and the Java / Scala `main_file_uri` and `main_class` examples, the built-in library input parameter example, the Hive Metastore example, `bq show` sample output, and the Scala / Java parameter snippets.
 - Managed Service for Apache Spark was formerly named Dataproc.
 - Source: https://docs.cloud.google.com/bigquery/docs/spark-procedures (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the procedure templates write `main_file_uri=["MAIN_PYTHON_FILE_URI"]);` and `main_class=["CLASS_NAME"],` ... `jar_uris=["URI"]);`, followed by `LANGUAGE ...`. The `procedure_option_list` table of the BigQuery DDL reference types `main_file_uri` and `main_class` as `STRING` and `py_file_uris`, `jar_uris`, `file_uris` and `archive_uris` as `ARRAY<STRING>`, and its Spark syntax is `[OPTIONS(procedure_option_list)]` followed by `LANGUAGE language [AS pyspark_code]` (https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/data-definition-language, retrieved 2026-11-19; covered by the gcp-bigquery skill). The source's own examples on this page write `main_file_uri="gs://my-bucket/my-pyspark-main.py"` and `main_class="com.example.wordcount", jar_uris=["gs://my-bucket/wordcount.jar"]`. The templates use strings for the two `STRING` options and keep `jar_uris` as an array.
 - Adapted from the official docs: the source writes `bq ls -j --parent_job_id=$parent_job_id` and `bq show --format=prettyjson --job $child_job_id` without quotes; the variables are quoted as `"${VAR}"` (in a Dockerfile `RUN` line the shell expands them the same way).
 - Quotas and limits for stored procedures for Spark: https://docs.cloud.google.com/bigquery/quotas#spark-procedure (linked from the source page; that page is not among the retrieved twins).
 - The VPC Service Controls list names the Container Registry API as the source writes it. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). Use Artifact Registry for custom container images, as the source recommends.

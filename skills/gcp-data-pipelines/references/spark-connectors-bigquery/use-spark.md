@@ -140,8 +140,12 @@ Download the notebook as `.py` (File > Download > Download.py), then generate an
 pip install pipreqs
 ```
 
+Adapted (not in the official docs): `pipreqs` takes a directory, not a file, so the downloaded file is copied into a directory of its own (`NOTEBOOK_DIR`) and `requirements.txt` is written to the current directory with `--savepath` (see Notes).
+
 ```bash
-pipreqs filename.py
+mkdir NOTEBOOK_DIR
+cp filename.py NOTEBOOK_DIR/
+pipreqs --savepath requirements.txt NOTEBOOK_DIR
 ```
 
 ```bash
@@ -176,11 +180,13 @@ gcloud dataproc batches submit pyspark FILENAME.py \
 - Managed Service for Apache Spark extends `addArtifacts` to add `PyPI` packages (`version-scheme` format, like `pip install`) on all cluster nodes for UDFs.
 - Iceberg example: Private Google Access (PGA) is enabled on the specified subnet; the default `BigQuery_metastore_config.location` and `spark.sql.catalog.{catalog}.gcp_location` is `US`, but any supported BigQuery location works; the warehouse directory is a Cloud Storage bucket and folder. The example runs `DROP TABLE IF EXISTS` on `sample_iceberg_table`; try it in a disposable project first.
 - Gemini Code Assist PySpark generation is Preview ("Pre-GA Offerings Terms"; Pre-GA features are available "as is" and might have limited support). Include `spark` or `pyspark` in the prompt; turn on Data Catalog sync for Dataproc Metastore instances and grant the role the source writes as `DataCatalog.Viewer` (role ID `roles/datacatalog.viewer`).
-- Batch workload runs: remove shell commands and the session-configuration code from the downloaded file; point `--deps-bucket` at the bucket holding `requirements.txt`; `--version=3.0` selects Spark runtime version 3.0. Schedule it with Managed Service for Apache Airflow (formerly Cloud Composer). Notebook code can also be scheduled from the Console (notebook pricing applies; batch workloads use Managed Service for Apache Spark pricing).
+- Batch workload runs: remove shell commands and the session-configuration code from the downloaded file; the source says to include `--deps-bucket` "to point to the Cloud Storage bucket that contains your `requirements.txt` file" (see the Source inconsistency line); `--version=3.0` selects Spark runtime version 3.0. Schedule it with Managed Service for Apache Airflow (formerly Cloud Composer). Notebook code can also be scheduled from the Console (notebook pricing applies; batch workloads use Managed Service for Apache Spark pricing).
 - Managed Service for Apache Spark was formerly named Dataproc; the gcloud group is still `dataproc`.
 - Omitted: Console click-paths, screenshots, sample output, other DataFrame examples, the `--subnet` batch fragment (it has no main file argument) and the before-simplification session code.
 - The notebook cell that uses the IPython / Jupyter `%pip` magic is tagged `text`, because it is not plain Python; the cell content is as in the source.
 - Source: https://docs.cloud.google.com/managed-spark/docs/use-spark (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source runs `pipreqs filename.py`. The pipreqs usage is `pipreqs [options] [<path>]`, where `<path>` is "The path to the directory containing the application files for which a requirements file should be generated (defaults to the current working directory)", and without `--savepath` it writes `requirements.txt` into that path (https://raw.githubusercontent.com/bndr/pipreqs/v0.5.0/pipreqs/pipreqs.py, retrieved 2026-11-28), so a file path does not work. The example copies `filename.py` into its own directory `NOTEBOOK_DIR` (a placeholder for a new, empty directory), scans that directory and saves `requirements.txt` in the current directory for the `gcloud storage cp` step.
+- Source inconsistency: the source says to include `--deps-bucket` to point to the bucket that contains `requirements.txt`, while the gcloud 593.0.0 help for `gcloud dataproc batches submit pyspark` describes `--deps-bucket=DEPS_BUCKET` only as "A Cloud Storage bucket to upload workload dependencies" (a staging location for local files). Neither the source nor the help says that a `requirements.txt` in that bucket is installed. The help's options for Python dependencies are `--py-files` ("Comma-separated list of Python scripts to be passed to the PySpark framework. Supported file types: .py, .egg and .zip.") and `--container-image` ("Optional custom container image to use for the batch/session runtime environment").
 
 ## Related
 
