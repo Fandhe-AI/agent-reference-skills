@@ -64,7 +64,7 @@ skills/gcp-agent-platform/
       aiplatform/ agentregistry/ deepreview/ ml/ datalabeling/
     rest-schemas/                    # 機械生成: メッセージスキーマ（5 API）（分割投入中: 収録済みは agentregistry / aiplatform）
       README.md
-      aiplatform/ agentregistry/  # 分割投入中（15 / 26 ページ。収録済みは README 掲載分のみ）
+      aiplatform/ agentregistry/  # 分割投入中（17 / 26 ページ。収録済みは README 掲載分のみ）
     iam/                             # 機械生成: IAM roles-permissions（19 ファイル）
       README.md
       aiplatform-1.md ... aiplatform-6.md
@@ -114,7 +114,7 @@ skills/gcp-agent-platform/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
-分割投入中のカテゴリ（`rest-schemas/aiplatform`: 15 / 26 ページ）は、その README に載っているページだけが収録済み。
+分割投入中のカテゴリ（`rest-schemas/aiplatform`: 17 / 26 ページ）は、その README に載っているページだけが収録済み。
 
 分割投入中: `references/rest-schemas/` は `agentregistry` / `aiplatform` のみ収録済みで、`datalabeling` / `deepreview` / `ml` は後続 PR で投入する。
 
@@ -150,7 +150,7 @@ skills/gcp-agent-platform/
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/datalabeling` / `rest-schemas/deepreview` / `rest-schemas/ml`。一部だけ収録済み: `rest-schemas/aiplatform`（15 / 26 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/datalabeling` / `rest-schemas/deepreview` / `rest-schemas/ml`。一部だけ収録済み: `rest-schemas/aiplatform`（17 / 26 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
