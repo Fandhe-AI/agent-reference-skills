@@ -9,4 +9,4 @@
 | gcloud developer-knowledge | 9 commands across release tracks | [developer-knowledge/README.md](./developer-knowledge/README.md) |
 | gcloud gemini | 96 commands across release tracks | [gemini/README.md](./gemini/README.md) |
 | gcloud mldiagnostics | 13 commands across release tracks | [mldiagnostics/README.md](./mldiagnostics/README.md) |
-| gcloud vector-search | 32 of 54 commands across release tracks (partially added: 7 / 11 pages so far; for pages not listed, see the [official reference](https://docs.cloud.google.com/sdk/gcloud/reference/vector-search)) | [vector-search/README.md](./vector-search/README.md) |
+| gcloud vector-search | 54 commands across release tracks | [vector-search/README.md](./vector-search/README.md) |
