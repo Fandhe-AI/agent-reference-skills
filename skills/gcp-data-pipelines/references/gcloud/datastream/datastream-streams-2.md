@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud datastream streams update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`STREAM_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE`); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`STREAM_ID --location=LOCATION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE`); the JSON examples with `"merge": {}` in the `--bigquery-destination-config` description add the comma after it (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -447,7 +447,7 @@ FLAGS
                     "kmsKeyName": "projects/{project}/locations/{location}/keyRings/{key_ring}/cryptoKeys/{cryptoKey}"
                   }
                 },
-                "merge": {}
+                "merge": {},
                 "dataFreshness": "3600s"
               }
 
@@ -469,7 +469,7 @@ FLAGS
                 "singleTargetDataset": {
                   "datasetId": "projectId:my_dataset"
                 },
-                "merge": {}
+                "merge": {},
                 "dataFreshness": "3600s"
               }
 
@@ -968,6 +968,7 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`source`) are written as placeholders (`SOURCE`), also in their descriptions.
 - Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud datastream streams update` (added: `STREAM_ID --location=LOCATION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: the two JSON examples with merge mode in the `--bigquery-destination-config` description ("BigQuery configuration with source hierarchy datasets and merge mode" and "BigQuery configuration with single target dataset and merge mode") write `"merge": {}` and `"dataFreshness": "3600s"` on consecutive lines without a comma between them, so neither `json.loads` nor `googlecloudsdk.core.yaml.load` (which `api_lib/datastream/util.py` of Google Cloud CLI 593.0.0 uses to read the file) can parse them ("Expecting ',' delimiter"); this page writes `"merge": {},` there, as the append-only examples write `"appendOnly": {},` (Adapted).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: beta, ga.
 - Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta datastream streams create`: "Datastream beta version is deprecated. Please use\`gcloud datastream streams create command instead."; `gcloud beta datastream streams delete`: "This command has been deprecated. Use gcloud datastream streams delete instead."; `gcloud beta datastream streams describe`: "This command has been deprecated. Use gcloud datastream streams describe instead."; `gcloud beta datastream streams list`: "This command has been deprecated. Use gcloud datastream streams list instead."; `gcloud beta datastream streams update`: "Datastream beta version is deprecated. Please use\`gcloud datastream streams update command instead.". Do not start new work with them; use the command that the quote names, where it names one.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
