@@ -1228,7 +1228,7 @@ API REFERENCE
 | `gcloud gemini gemini-gcp-enablement-settings create` | `GEMINI_GCP_ENABLEMENT_SETTING` | POSITIONAL ARGUMENTS | ID of the geminiGcpEnablementSetting or fully qualified identifier for the geminiGcpEnablementSetting. |
 | `gcloud gemini gemini-gcp-enablement-settings create` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the geminiGcpEnablementSetting resource. |
 | `gcloud gemini gemini-gcp-enablement-settings create` | `--custom-instructions=CUSTOM_INSTRUCTIONS` | FLAGS | Contains custom instructions to be applied to the GCA agent. |
-| `gcloud gemini gemini-gcp-enablement-settings create` | `--disable-web-grounding` | FLAGS | Whether web grounding should be disabled. |
+| `gcloud gemini gemini-gcp-enablement-settings create` | `--disable-web-grounding` | FLAGS | Whether web grounding should be disabled. (Deprecated in the help: "DEPRECATED: Use web\_grounding\_type instead."; web\_grounding\_type is the --web-grounding-type flag; see the Deprecated line in Notes.) |
 | `gcloud gemini gemini-gcp-enablement-settings create` | `--enable-customer-data-sharing` | FLAGS | Not implemented. |
 | `gcloud gemini gemini-gcp-enablement-settings create` | `--gemini-enterprise-project=GEMINI_ENTERPRISE_PROJECT` | FLAGS | The Gemini enterprise project for this setting. |
 | `gcloud gemini gemini-gcp-enablement-settings create` | `--labels=[LABELS,...]` | FLAGS | Labels as key value pairs. |
@@ -1285,7 +1285,7 @@ API REFERENCE
 | `gcloud gemini gemini-gcp-enablement-settings update` | `GEMINI_GCP_ENABLEMENT_SETTING` | POSITIONAL ARGUMENTS | ID of the geminiGcpEnablementSetting or fully qualified identifier for the geminiGcpEnablementSetting. |
 | `gcloud gemini gemini-gcp-enablement-settings update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The location id of the geminiGcpEnablementSetting resource. |
 | `gcloud gemini gemini-gcp-enablement-settings update` | `--custom-instructions=CUSTOM_INSTRUCTIONS` | FLAGS | Contains custom instructions to be applied to the GCA agent. |
-| `gcloud gemini gemini-gcp-enablement-settings update` | `--[no-]disable-web-grounding` | FLAGS | Whether web grounding should be disabled. |
+| `gcloud gemini gemini-gcp-enablement-settings update` | `--[no-]disable-web-grounding` | FLAGS | Whether web grounding should be disabled. (Deprecated in the help: "DEPRECATED: Use web\_grounding\_type instead."; web\_grounding\_type is the --web-grounding-type flag; see the Deprecated line in Notes.) |
 | `gcloud gemini gemini-gcp-enablement-settings update` | `--[no-]enable-customer-data-sharing` | FLAGS | Not implemented. |
 | `gcloud gemini gemini-gcp-enablement-settings update` | `--gemini-enterprise-project=GEMINI_ENTERPRISE_PROJECT` | FLAGS | The Gemini enterprise project for this setting. |
 | `gcloud gemini gemini-gcp-enablement-settings update` | `--[no-]mutations-enabled` | FLAGS | Indicates whether resource mutations are enabled. |
@@ -1306,6 +1306,7 @@ API REFERENCE
 - Corrected from the official docs (example description): the description of the `gcloud gemini gemini-gcp-enablement-settings setting-bindings update` example in `gcloud help` ("To update the settingBinding, run:") does not match the arguments that the example now passes; this page writes "To update the target of the settingBinding, run:" (Adapted).
 - Corrected from the official docs (update example): the `gcloud gemini gemini-gcp-enablement-settings update` example names no field to change; the example here adds `--custom-instructions=CUSTOM_INSTRUCTIONS`, the first update flag in the SYNOPSIS that takes a single value, and its description says which field it changes. Use the update flags on this page for other fields.
 - Corrected from the official docs (example description): the description of the `gcloud gemini gemini-gcp-enablement-settings update` example in `gcloud help` ("To update the geminiGcpEnablementSetting, run:") does not match the arguments that the example now passes; this page writes "To update the custom instructions of the geminiGcpEnablementSetting, run:" (Adapted).
+- Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud gemini gemini-gcp-enablement-settings create --disable-web-grounding`: "DEPRECATED: Use web_grounding_type instead."; `gcloud gemini gemini-gcp-enablement-settings update --disable-web-grounding`: "DEPRECATED: Use web_grounding_type instead.".
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
