@@ -255,7 +255,7 @@ skills/gcp-bigquery/
 - `gcp-client-libraries` — Node.js / Python / Rust のクライアントライブラリ共通パターン。Storage Read / Write API のライブラリ利用は本スキルのガイド
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 - `gcp-data-pipelines`（予定）— Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Service for Apache Airflow（旧 Cloud Composer）・Datastream。BigQuery から使う Spark（Spark プロシージャ）のガイドは本スキルに収録していない
-- `gcp-agent-platform`（予定）— Agent Platform（旧 Vertex AI）。BigQuery ML のリモートモデルの接続先エンドポイント・Model Registry
+- `gcp-agent-platform` — Agent Platform（旧 Vertex AI）。BigQuery ML のリモートモデルの接続先エンドポイント・Model Registry
 - `gcp-ai-apis`（予定）— AI 系 API（Sensitive Data Protection 等）
 - `google-gemini-api` — Gemini Developer API・Google GenAI SDK。BigQuery の `AI.GENERATE` / `ML.GENERATE_TEXT` は BigQuery 経由でモデルを呼ぶ別の機能で、本スキル
 - `drizzle` / `mssql` — 別の SQL ダイアレクトと ORM / クライアント。本スキルは GoogleSQL

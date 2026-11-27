@@ -1996,7 +1996,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1RagManagedDbConfig.unprovisioned` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use `mode` instead to set the tier under Spanner."
 - Deprecated: `GoogleCloudAiplatformV1beta1RagQuery.ranking` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `GoogleCloudAiplatformV1beta1RagQuery.similarityTopK` (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
-- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal links in the Discovery descriptions (short links `go/`, `b/`, `cs/`, `google3/` and `yaqs/`, their `http://` forms such as `http://go/...`, and links to Google-internal hosts such as `*.corp.google.com` and `*.googleplex.com`, with or without a scheme) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
