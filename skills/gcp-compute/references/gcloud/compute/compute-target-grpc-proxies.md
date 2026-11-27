@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute target-grpc-proxies create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute target-grpc-proxies create - create a target gRPC proxy
@@ -32,12 +34,14 @@ EXAMPLES
     global target gRPC proxy pointing to this map by running:
 
         $ gcloud compute target-grpc-proxies create PROXY_NAME \
-            --url-map=URL_MAP
+            --url-map=URL_MAP \
+            --project=PROJECT_ID
 
     To create a proxy with a textual description, run:
 
         $ gcloud compute target-grpc-proxies create PROXY_NAME \
-            --url-map=URL_MAP --description="default proxy"
+            --url-map=URL_MAP --description="default proxy" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -90,6 +94,8 @@ NOTES
 
 ### gcloud compute target-grpc-proxies delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute target-grpc-proxies delete - delete one or more target gRPC
@@ -106,7 +112,8 @@ DESCRIPTION
 EXAMPLES
     Delete a global target gRPC proxy by running:
 
-        $ gcloud compute target-grpc-proxies delete PROXY_NAME
+        $ gcloud compute target-grpc-proxies delete PROXY_NAME \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -130,6 +137,8 @@ NOTES
 
 ### gcloud compute target-grpc-proxies describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute target-grpc-proxies describe - display detailed information
@@ -145,7 +154,8 @@ DESCRIPTION
 EXAMPLES
     To describe a global target gRPC proxy, run:
 
-        $ gcloud compute target-grpc-proxies describe PROXY_NAME
+        $ gcloud compute target-grpc-proxies describe PROXY_NAME \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -412,9 +422,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute target-grpc-proxies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-grpc-proxies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/target-grpc-proxies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

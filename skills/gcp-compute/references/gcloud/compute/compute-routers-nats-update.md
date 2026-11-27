@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute routers nats update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers nats update - update a NAT on a Compute Engine
@@ -51,27 +53,30 @@ EXAMPLES
 
         $ gcloud compute routers nats update nat1 --router=my-router \
             --nat-external-ip-pool=ip-address2,ip-address3 \
-            --nat-custom-subnet-ip-ranges=subnet-2,\
-        subnet-3:secondary-range-2
+            --nat-custom-subnet-ip-ranges=subnet-2,subnet-3:secondary-range-2 \
+            --project=PROJECT_ID
 
     Change minimum default ports allocated per VM associated with NAT:
 
         $ gcloud compute routers nats update nat1 --router=my-router \
-            --min-ports-per-vm=128
+            --min-ports-per-vm=128 \
+            --project=PROJECT_ID
 
     Change connection timeouts associated with NAT:
 
         $ gcloud compute routers nats update nat1 --router=my-router \
             --udp-idle-timeout=60s --icmp-idle-timeout=60s \
             --tcp-established-idle-timeout=60s \
-            --tcp-transitory-idle-timeout=60s
+            --tcp-transitory-idle-timeout=60s \
+            --project=PROJECT_ID
 
     Reset connection timeouts associated NAT to default values:
 
         $ gcloud compute routers nats update nat1 --router=my-router \
             --clear-udp-idle-timeout --clear-icmp-idle-timeout \
             --clear-tcp-established-idle-timeout \
-            --clear-tcp-transitory-idle-timeout
+            --clear-tcp-transitory-idle-timeout \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -329,15 +334,6 @@ NOTES
         $ gcloud beta compute routers nats update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute routers nats update nat1 \
-    --router=my-router \
-    --nat-external-ip-pool=ip-address2,ip-address3 \
-    --nat-custom-subnet-ip-ranges=subnet-2,subnet-3:secondary-range-2
-```
-
 ### gcloud beta compute routers nats update
 
 ```text
@@ -410,9 +406,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

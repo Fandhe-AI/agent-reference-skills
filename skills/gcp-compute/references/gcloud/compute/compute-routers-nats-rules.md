@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute routers nats rules create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers nats rules create - add a Rule to a Compute Engine
@@ -33,7 +35,8 @@ EXAMPLES
         $ gcloud compute routers nats rules create 1 --nat=my-nat \
             --router=my-router --region=us-central1 \
             --match='inIpRange(destination.ip, "203.0.113.0/24")' \
-            --source-nat-active-ips=a1
+            --source-nat-active-ips=a1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RULE_NUMBER
@@ -123,6 +126,8 @@ NOTES
 
 ### gcloud compute routers nats rules delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_NUMBER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers nats rules delete - delete a Rule in a Compute
@@ -137,10 +142,11 @@ DESCRIPTION
     Compute Engine NAT.
 
 EXAMPLES
-    To delete Rule 1 in NAT 'n1' in router 'r1', run:
+    To delete Rule RULE_NUMBER_ID in NAT 'n1' in router 'r1', run:
 
-        $ gcloud compute routers nats rules delete 1 --nat=n1 --router=r1 \
-            --region=us-central1
+        $ gcloud compute routers nats rules delete RULE_NUMBER_ID --nat=n1 --router=r1 \
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RULE_NUMBER [RULE_NUMBER ...]
@@ -192,6 +198,8 @@ NOTES
 
 ### gcloud compute routers nats rules describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_NUMBER_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers nats rules describe - describe a Rule in a Compute
@@ -206,10 +214,11 @@ DESCRIPTION
     Compute Engine NAT.
 
 EXAMPLES
-    To describe Rule 1 in NAT 'n1' in router 'r1', run:
+    To describe Rule RULE_NUMBER_ID in NAT 'n1' in router 'r1', run:
 
-        $ gcloud compute routers nats rules describe 1 --nat=n1 \
-            --router=r1 --region=us-central1
+        $ gcloud compute routers nats rules describe RULE_NUMBER_ID --nat=n1 \
+            --router=r1 --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RULE_NUMBER
@@ -335,6 +344,8 @@ gcloud compute routers nats rules list \
 
 ### gcloud compute routers nats rules update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_NUMBER_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute routers nats rules update - update a Rule in a Compute
@@ -357,12 +368,13 @@ DESCRIPTION
 
 EXAMPLES
     To drain connections established using address-1 and use address-2 for all
-    new connections matching Rule 1 in NAT nat-1, run:
+    new connections matching Rule RULE_NUMBER_ID in NAT nat-1, run:
 
-        $ gcloud compute routers nats rules update 1 --nat=nat1 \
+        $ gcloud compute routers nats rules update RULE_NUMBER_ID --nat=nat1 \
             --router=my-router --region=us-central1 \
             --source-nat-drain-ips=address-1 \
-            --source-nat-active-ips=address-2
+            --source-nat-active-ips=address-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      RULE_NUMBER
@@ -615,10 +627,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`RULE_NUMBER_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example ends with the sentence period attached to the region (`--region=us-central1.`), which gcloud would pass as the region; the runnable form drops the period.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/routers/nats/rules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

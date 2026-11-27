@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute rollout-plans create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute rollout-plans create - create a Google Compute Engine
@@ -25,12 +27,13 @@ DESCRIPTION
     Create a Google Compute Engine rollout plan.
 
 EXAMPLES
-    To create a rollout plan named my-rollout-plan from a wave definition file
+    To create a rollout plan named NAME_ID from a wave definition file
     named waves.json, run:
 
-        $ gcloud compute rollout-plans create my-rollout-plan \
+        $ gcloud compute rollout-plans create NAME_ID \
             --description="rollout plan description" \
-            --location-scope=ZONAL --waves-from-file=waves.json
+            --location-scope=ZONAL --waves-from-file=waves.json \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Rollout plan resource - Name of the rollout plan to create. This
@@ -83,6 +86,8 @@ NOTES
 
 ### gcloud compute rollout-plans delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute rollout-plans delete - delete a Google Compute Engine
@@ -95,9 +100,10 @@ DESCRIPTION
     Delete a Google Compute Engine rollout plan.
 
 EXAMPLES
-    To delete a rollout plan named 'my-rollout-plan', run:
+    To delete a rollout plan named 'NAME_ID', run:
 
-        $ gcloud compute rollout-plans delete my-rollout-plan
+        $ gcloud compute rollout-plans delete NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Rollout plan resource - Name of the rollout plan to delete. This
@@ -137,6 +143,8 @@ NOTES
 
 ### gcloud compute rollout-plans describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ROLLOUT_PLAN_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute rollout-plans describe - describe a rollout plan
@@ -151,7 +159,8 @@ EXAMPLES
     To retrieve a single rollout plan and print its properties, run the
     following command:
 
-        $ gcloud compute rollout-plans describe my-rollout-plan
+        $ gcloud compute rollout-plans describe ROLLOUT_PLAN_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Rollout Plan resource - Name of the rollout plan you want to inspect. This
@@ -365,8 +374,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/rollout-plans (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
