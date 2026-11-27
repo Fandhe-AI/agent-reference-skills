@@ -1968,6 +1968,9 @@ Generated from the field types (not in the official docs): a JSON value that mat
 - Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageAuto` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfig.languageHints` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
 - Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints.languageCodes` (`deprecated: true` in the Discovery document and its description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead." REST JSON field name: `languageCodes` (`language_codes` in the description).
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageAuto` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1AudioTranscriptionConfigLanguageHints` (the schema; its Discovery description). Replacement or status stated in the description: "Deprecated: Use top-level `language_codes` instead."
+- Deprecated: `GoogleCloudAiplatformV1beta1ApiAuth` (the schema; its Discovery description). Replacement or status stated in the description: "Please use AuthConfig (google/cloud/aiplatform/master/auth.proto) instead." REST schema name: `GoogleCloudAiplatformV1beta1AuthConfig`.
 - Source: https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 
 ## Related
