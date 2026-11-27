@@ -112,7 +112,7 @@ gcloud storage cp OBJECT_LOCATION gs://bucketName
 
 ### DAG (`composer-dataflow-dag.py`)
 
-Set the Airflow variables `project_id`, `gce_zone` and `bucket_path` first (see Options / Props), then upload the DAG to the `/dags` folder of the environment's bucket.
+Set the Airflow variables `project_id`, `gce_zone` and `bucket_path` first (see Options / Props), then upload the DAG to the `/dags` folder of the environment's bucket. This is an Airflow 2 example: it uses `schedule_interval` and `airflow.utils.dates.days_ago`, which Airflow 3 removed (see Notes). The source's prerequisites say any Managed Airflow version works with this guide, but the DAG itself needs Airflow 2.
 
 ```python
 """Example Airflow DAG that creates a Cloud Dataflow workflow which takes a
@@ -222,6 +222,8 @@ SELECT * FROM projectId.average_weather.average_weather
 
 ## Notes
 
+- Airflow 2 only: the DAG passes `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. The DAG is kept verbatim. Source inconsistency: the prerequisites say "You can use any version of Managed Airflow with this guide", while the DAG uses these Airflow 2 APIs.
+- Airflow 2 only: the DAG imports `days_ago` from `airflow.utils.dates`. In Airflow 2.10.5 the function warns "Function `days_ago` is deprecated and will be removed in Airflow 3.0. You can achieve equivalent behavior with `pendulum.today('UTC').add(days=-N, ...)`" (https://raw.githubusercontent.com/apache/airflow/2.10.5/airflow/utils/dates.py, retrieved 2026-11-28), and `airflow.utils.dates` in Airflow 3.0.0 no longer defines it (https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/src/airflow/utils/dates.py, retrieved 2026-11-28), so the import fails in an environment with Airflow 3.
 - Prerequisites: an existing Managed Airflow environment (any Managed Airflow version works with this guide); the Managed Service for Apache Airflow, Dataflow, Cloud Storage and BigQuery APIs enabled; roles to manage the environment bucket and run DAGs, to create a bucket and objects, to create a BigQuery dataset and table, and to view Dataflow jobs; and an environment service account that can create Dataflow jobs, access the bucket, and read and update the BigQuery table.
 - The bucket and the BigQuery resources must be in the same Compute Engine region. The source's `gcloud storage buckets create gs://bucketName/` example sets no location; its Console steps select **Region** as the location type.
 - Make sure there are no blank lines at the end of `inputFile.txt` to avoid a Dataflow error.

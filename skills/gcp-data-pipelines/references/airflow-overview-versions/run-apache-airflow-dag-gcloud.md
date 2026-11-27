@@ -27,6 +27,8 @@ gcloud composer environments create example-environment \
 
 ### Create a DAG file (`quickstart.py`)
 
+This is an Airflow 2 example: it uses `schedule_interval`, which Airflow 3 removed (see Notes). The environment created above uses `composer-3-airflow-2.11.1-build.27` (Airflow 2).
+
 ```python
 import datetime
 
@@ -119,6 +121,7 @@ labels.workflow=composer_quickstart \
 ## Notes
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/run-apache-airflow-dag-gcloud (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Airflow 2 only: the DAG passes `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. The DAG is kept verbatim.
 - The approximate time to create an environment is 25 minutes. Airflow schedules only DAGs located in the `/dags` folder of the environment's bucket; it can take a few minutes for a new DAG to become available. The `airflow_monitoring` DAG is used by Managed Airflow to monitor the health of the environment.
 - The environment service account is not a user account; the environment uses it for most operations. Grant it the Composer Worker role (the predefined role ID is `roles/composer.worker`; the source writes `composer.worker`).
 - The DAG has `start_date` set to yesterday, so Airflow immediately runs a DAG run to catch up with the schedule. The `tasks states-for-dag-run` Airflow CLI command returns the status of individual tasks. The Airflow CLI has no command to view task logs; use the DAG UI, the Airflow UI, or Cloud Logging.

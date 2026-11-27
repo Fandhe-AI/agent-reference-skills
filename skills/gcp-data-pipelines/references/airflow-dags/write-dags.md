@@ -10,7 +10,7 @@ How to write an Apache Airflow DAG that runs in a Managed Service for Apache Air
 
 ### Full DAG workflow example in Python
 
-A complete working DAG template with two tasks, `hello_python` and `goodbye_bash`.
+A complete working DAG template with two tasks, `hello_python` and `goodbye_bash`. This is an Airflow 2 example: it uses `schedule_interval`, which Airflow 3 removed (see Notes).
 
 ```python
 import datetime
@@ -82,7 +82,7 @@ from airflow.providers.google.cloud.transfers import bigquery_to_gcs
 
 ### Notifications on operator failure
 
-Set `email_on_failure` to `True` to send an email notification when an operator in the DAG fails. To send email notifications from a Managed Airflow environment, configure the environment to use SendGrid. Fragment (`yesterday` and `project_id` are defined elsewhere in the source sample):
+Set `email_on_failure` to `True` to send an email notification when an operator in the DAG fails. To send email notifications from a Managed Airflow environment, configure the environment to use SendGrid. Fragment (`yesterday` and `project_id` are defined elsewhere in the source sample). It also uses `schedule_interval` (Airflow 2 only, see Notes):
 
 ```text
 from airflow import models
@@ -257,7 +257,7 @@ If an operator is listed as removed, it already became unavailable in one of the
 - Managed Service for Apache Airflow was formerly named Cloud Composer; this page is the Managed Airflow (Gen 3) version. The source also links the Gen 2 and Legacy Gen 1 versions of the page.
 - The source also shows the DAG definition, operators and task-relationship snippets separately (not valid Python on their own), a `BashOperator` snippet and an `EmailOperator` snippet; they are left out here because the full example covers them.
 - The BigQuery and failure-notification fragments are shown as `text` because they are partial snippets that depend on variables defined elsewhere in the source sample.
-- The sample uses `schedule_interval`, as written in the source; the verification sources in this skill do not settle whether it is accepted by every Airflow build, so it is kept verbatim.
+- Airflow 2 only: the full DAG and the failure-notification fragment pass `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. Both are kept verbatim.
 - Changes to the DAG implementation influence DAG scheduling and execution performance; the source points to the Scheduler troubleshooting and DAG troubleshooting pages.
 - The source table rows are kept as written, including oddities such as the replacement of `AutoMLDeleteDatasetOperator` being `vertex_ai.dataset.ListDatasetsOperator`, a `DeleteExperimentRunOperator` row whose replacement has the same name, and the spelling `GCSObjectsWtihPrefixExistenceSensor`.
 

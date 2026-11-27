@@ -173,6 +173,7 @@ kubernetes_template_ex = KubernetesPodOperator(
 - Source inconsistency: the Troubleshooting section says "The default timeout for KubernetesPodOperator is 120 seconds, which can result in timeouts occurring before larger images download. You can increase the timeout by altering the `startup_timeout_seconds` parameter", while the additional-configuration example comment says "Timeout to start up the Pod, default is 600."
 - The `ex-kube-templates` task fails until the Airflow variable `my_value` exists. The source also shows the Airflow UI steps for creating it, Console log navigation and a Pod-timeout log excerpt.
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/use-kubernetes-pod-operator (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- The DAG comments mention private `gcr.io` images and "the Google Container Registry" (kept verbatim). Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). The example image `marketplace.gcr.io/google/ubuntu2204` is a Google-owned image; push your own images to Artifact Registry.
 
 ## Related
 

@@ -18,7 +18,7 @@ Save any pyspark script as `spark-job.py` (the source suggests a sample `pyspark
 
 ### DAG with create, list, get and delete operators
 
-Set the Airflow variables listed in Options / Props first, and create a Persistent History Server cluster for `phs_cluster`.
+Set the Airflow variables listed in Options / Props first, and create a Persistent History Server cluster for `phs_cluster`. This is an Airflow 2 example: it uses `schedule_interval` and `airflow.utils.dates.days_ago`, which Airflow 3 removed (see Notes).
 
 ```python
 """
@@ -110,7 +110,7 @@ with models.DAG(
 
 ### Custom container image
 
-Create a custom container image, upload it, and put `image:tag` into the `image_name` Airflow variable. Then pass it in `runtime_config`:
+Create a custom container image, upload it, and put `image:tag` into the `image_name` Airflow variable. Container Registry is shut down, so push new images to Artifact Registry; the `us.gcr.io/...` path in the DAG works only with a `us.gcr.io` repository in Artifact Registry in the same project (see Notes). Then pass it in `runtime_config`:
 
 ```text
 create_batch_with_custom_container = DataprocCreateBatchOperator(
@@ -203,13 +203,15 @@ create_batch_with_metastore >> get_batch_metastore >> delete_batch_metastore
 
 ## Notes
 
+- Airflow 2 only: the DAG passes `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. The DAG is kept verbatim.
+- Airflow 2 only: the DAG imports `days_ago` from `airflow.utils.dates`. In Airflow 2.10.5 the function warns "Function `days_ago` is deprecated and will be removed in Airflow 3.0. You can achieve equivalent behavior with `pendulum.today('UTC').add(days=-N, ...)`" (https://raw.githubusercontent.com/apache/airflow/2.10.5/airflow/utils/dates.py, retrieved 2026-11-28), and `airflow.utils.dates` in Airflow 3.0.0 no longer defines it (https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/src/airflow/utils/dates.py, retrieved 2026-11-28), so the import fails in an environment with Airflow 3.
 - Names: the source uses Managed Service for Apache Spark, while the DAG docstring still says Dataproc Serverless. The release notes announce on April 03, 2026 that "**Dataproc** and **Google Cloud Serverless for Apache Spark** are now unified in the Google Cloud console under the **Managed Service for Apache Spark** brand" (https://docs.cloud.google.com/managed-spark/docs/release-notes, retrieved 2026-11-28). The API stays `dataproc.googleapis.com` and the operator names stay `Dataproc*`.
 - The custom container and Dataproc Metastore snippets are excerpts of a DAG file without their imports or variable definitions, as the source shows them, so they are tagged `text` here; the imports of `DataprocCreateBatchOperator` and the other operators are in the full DAG above.
 - Custom containers: "To execute DAGs that run Managed Service for Apache Spark runs with custom Docker containers, your Managed Airflow environment must use Managed Airflow 2.0.6 and Airflow 2.2.3, or later versions."
 - Source inconsistency: this is the Managed Airflow (Gen 3) page, but the introduction reads "This page describes how to use Managed Airflow (Gen 2) to run ...", and the page header shows Managed Airflow (Legacy Gen 1) without a link. Copied as written.
 - Corrected from the official docs: the source describes `bucket_name` as the "URI of a bucket where the main python file of the workload (spark-job.py) is located", but `PYTHON_FILE_LOCATION = "gs://{{var.value.bucket_name }}/spark-job.py"` adds `gs://` in front of it, so a value such as `gs://example-bucket` would produce `gs://gs://example-bucket/spark-job.py`. The table here asks for the bucket name without `gs://`. The variable list in the summary and the comment `for e.g.  "gs//my-bucket/spark-job.py"` in the DAG are kept verbatim.
 - The DAG block sets `project_id` and `region` in `default_args`. The source shows the custom-container and metastore snippets without the DAG context; they reuse `PYTHON_FILE_LOCATION`, `SPARK_BIGQUERY_JAR_FILE`, `PHS_CLUSTER_PATH`, `CUSTOM_CONTAINER` and `METASTORE_SERVICE_LOCATION` defined in the DAG block.
-- The custom-image example uses a `us.gcr.io` image path, and the source's step reads "Create a custom container image and upload it to Container Registry"; both are as written in the source. The twins used for this page do not state the current status of Container Registry.
+- The custom-image example uses a `us.gcr.io` image path, and the source's step reads "Create a custom container image and upload it to Container Registry"; both are kept as written in the source. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). Store new images in Artifact Registry. Artifact Registry serves a Container Registry hostname such as `us.gcr.io` only from the `gcr.io` repository of that name (`us.gcr.io`, location `us`) in the same project; a host can't be mapped to a repository in a different project (https://docs.cloud.google.com/artifact-registry/docs/transition/gcr-repositories, retrieved 2026-11-19, gcp-devops skill). Without such a repository, use an Artifact Registry path of the form `LOCATION-docker.pkg.dev/PROJECT/REPOSITORY/IMAGE` in `CUSTOM_CONTAINER`.
 - Create and delete operations act on real batch workloads; run them in a disposable project first.
 - The source also shows Console steps for enabling the API and setting Airflow variables, the Persistent History Server setup link, standalone `DataprocDeleteBatchOperator` / `DataprocListBatchesOperator` / `DataprocGetBatchOperator` snippets (the same tasks appear in the full DAG).
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/run-dataproc-workloads (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
