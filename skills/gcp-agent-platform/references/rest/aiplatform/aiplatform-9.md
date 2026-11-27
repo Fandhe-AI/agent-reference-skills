@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.projects.locations.publishers.models.setPublisherModelConfig`
 
@@ -24,7 +24,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+model}:streamGenerateContent`
 - Generate content with multimodal inputs with streaming support.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: `GoogleCloudAiplatformV1GenerateContentRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateContentRequest` (v1beta1); Response: `GoogleCloudAiplatformV1GenerateContentResponse` (v1), `GoogleCloudAiplatformV1beta1GenerateContentResponse` (v1beta1)
+- Request: [`GoogleCloudAiplatformV1GenerateContentRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentrequest), [`GoogleCloudAiplatformV1beta1GenerateContentRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1generatecontentrequest); Response: [`GoogleCloudAiplatformV1GenerateContentResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatecontentresponse), [`GoogleCloudAiplatformV1beta1GenerateContentResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-17.md#googlecloudaiplatformv1beta1generatecontentresponse)
 
 ### `aiplatform.projects.locations.publishers.models.streamRawPredict`
 
@@ -32,7 +32,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+endpoint}:streamRawPredict`
 - Perform a streaming online prediction with an arbitrary HTTP payload.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-platform.read-only`
-- Request: `GoogleCloudAiplatformV1StreamRawPredictRequest` (v1), `GoogleCloudAiplatformV1beta1StreamRawPredictRequest` (v1beta1); Response: `GoogleApiHttpBody`
+- Request: [`GoogleCloudAiplatformV1StreamRawPredictRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-12.md#googlecloudaiplatformv1streamrawpredictrequest), [`GoogleCloudAiplatformV1beta1StreamRawPredictRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-24.md#googlecloudaiplatformv1beta1streamrawpredictrequest); Response: `GoogleApiHttpBody`
 
 ### `aiplatform.projects.locations.publishers.v1.responses`
 
@@ -72,7 +72,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/ragCorpora`
 - Creates a RagCorpus.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1RagCorpus` (v1), `GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1RagCorpus` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1ragcorpus), [`GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1ragcorpus); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `corpusTypeConfig`, `ragEmbeddingModelConfig`, `ragFilesCount`, `ragVectorDbConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.ragCorpora.delete`
@@ -89,7 +89,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a RagCorpus.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1RagCorpus` (v1), `GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1RagCorpus` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1ragcorpus), [`GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1ragcorpus)
 
 ### `aiplatform.projects.locations.ragCorpora.list`
 
@@ -97,7 +97,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/ragCorpora`
 - Lists RagCorpora in a Location.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ListRagCorporaResponse` (v1), `GoogleCloudAiplatformV1beta1ListRagCorporaResponse` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListRagCorporaResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listragcorporaresponse), [`GoogleCloudAiplatformV1beta1ListRagCorporaResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listragcorporaresponse)
 
 ### `aiplatform.projects.locations.ragCorpora.operations.cancel`
 
@@ -145,7 +145,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a RagCorpus.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1RagCorpus` (v1), `GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1RagCorpus` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1ragcorpus), [`GoogleCloudAiplatformV1beta1RagCorpus` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1ragcorpus); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `corpusTypeConfig`, `ragEmbeddingModelConfig`, `ragFilesCount`, `ragVectorDbConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.ragCorpora.ragDataSchemas.batchCreate`
@@ -210,7 +210,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a RagFile.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1RagFile` (v1), `GoogleCloudAiplatformV1beta1RagFile` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1RagFile` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1ragfile), [`GoogleCloudAiplatformV1beta1RagFile` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1ragfile)
 
 ### `aiplatform.projects.locations.ragCorpora.ragFiles.import`
 
@@ -218,7 +218,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/ragFiles:import`
 - Import files from Google Cloud Storage or Google Drive into a RagCorpus.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1ImportRagFilesRequest` (v1), `GoogleCloudAiplatformV1beta1ImportRagFilesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1ImportRagFilesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1importragfilesrequest), [`GoogleCloudAiplatformV1beta1ImportRagFilesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1importragfilesrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.ragCorpora.ragFiles.list`
 
@@ -226,7 +226,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/ragFiles`
 - Lists RagFiles in a RagCorpus.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ListRagFilesResponse` (v1), `GoogleCloudAiplatformV1beta1ListRagFilesResponse` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListRagFilesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listragfilesresponse), [`GoogleCloudAiplatformV1beta1ListRagFilesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listragfilesresponse)
 
 ### `aiplatform.projects.locations.ragCorpora.ragFiles.operations.cancel`
 
@@ -578,7 +578,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:asyncQuery`
 - Async query using a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1AsyncQueryReasoningEngineRequest` (v1), `GoogleCloudAiplatformV1beta1AsyncQueryReasoningEngineRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1AsyncQueryReasoningEngineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1asyncqueryreasoningenginerequest), [`GoogleCloudAiplatformV1beta1AsyncQueryReasoningEngineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1asyncqueryreasoningenginerequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.cancelAsyncQuery`
 
@@ -586,7 +586,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancelAsyncQuery`
 - Cancels an AsyncQueryReasoningEngine operation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineRequest` (v1), `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest` (v1beta1); Response: `GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineResponse` (v1), `GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineResponse` (v1beta1)
+- Request: [`GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelasyncqueryreasoningenginerequest), [`GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelasyncqueryreasoningenginerequest); Response: [`GoogleCloudAiplatformV1CancelAsyncQueryReasoningEngineResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-4.md#googlecloudaiplatformv1cancelasyncqueryreasoningengineresponse), [`GoogleCloudAiplatformV1beta1CancelAsyncQueryReasoningEngineResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-14.md#googlecloudaiplatformv1beta1cancelasyncqueryreasoningengineresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.create`
 
@@ -594,7 +594,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/reasoningEngines`
 - Creates a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1ReasoningEngine` (v1), `GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1ReasoningEngine` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1reasoningengine), [`GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1reasoningengine); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `revisionGarbageCollectionStrategy`, `trafficConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.delete`
@@ -643,7 +643,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:executeCode`
 - Executes code statelessly.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1ExecuteCodeRequest` (v1), `GoogleCloudAiplatformV1beta1ExecuteCodeRequest` (v1beta1); Response: `GoogleCloudAiplatformV1ExecuteCodeResponse` (v1), `GoogleCloudAiplatformV1beta1ExecuteCodeResponse` (v1beta1)
+- Request: [`GoogleCloudAiplatformV1ExecuteCodeRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1executecoderequest), [`GoogleCloudAiplatformV1beta1ExecuteCodeRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1executecoderequest); Response: [`GoogleCloudAiplatformV1ExecuteCodeResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-6.md#googlecloudaiplatformv1executecoderesponse), [`GoogleCloudAiplatformV1beta1ExecuteCodeResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-16.md#googlecloudaiplatformv1beta1executecoderesponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.feedbackEntries.create`
 
@@ -747,7 +747,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Gets a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ReasoningEngine` (v1), `GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ReasoningEngine` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1reasoningengine), [`GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1reasoningengine)
 
 ### `aiplatform.projects.locations.reasoningEngines.getIamPolicy`
 
@@ -763,7 +763,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/reasoningEngines`
 - Lists reasoning engines in a location.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ListReasoningEnginesResponse` (v1), `GoogleCloudAiplatformV1beta1ListReasoningEnginesResponse` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListReasoningEnginesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listreasoningenginesresponse), [`GoogleCloudAiplatformV1beta1ListReasoningEnginesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listreasoningenginesresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.create`
 
@@ -771,7 +771,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories`
 - Create a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1Memory` (v1), `GoogleCloudAiplatformV1beta1Memory` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1Memory` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memory), [`GoogleCloudAiplatformV1beta1Memory` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memory); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `memoryType`, `structuredContent` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.delete`
@@ -788,7 +788,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories:generate`
 - Generate memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1GenerateMemoriesRequest` (v1), `GoogleCloudAiplatformV1beta1GenerateMemoriesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1GenerateMemoriesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1generatememoriesrequest), [`GoogleCloudAiplatformV1beta1GenerateMemoriesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1generatememoriesrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.get`
 
@@ -796,7 +796,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Get a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1Memory` (v1), `GoogleCloudAiplatformV1beta1Memory` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1Memory` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memory), [`GoogleCloudAiplatformV1beta1Memory` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memory)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.ingestEvents`
 
@@ -804,7 +804,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories:ingestEvents`
 - Ingests events for a Memory Bank.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1IngestEventsRequest` (v1), `GoogleCloudAiplatformV1beta1IngestEventsRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1IngestEventsRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-7.md#googlecloudaiplatformv1ingesteventsrequest), [`GoogleCloudAiplatformV1beta1IngestEventsRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-18.md#googlecloudaiplatformv1beta1ingesteventsrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.list`
 
@@ -812,7 +812,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/memories`
 - List Memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ListMemoriesResponse` (v1), `GoogleCloudAiplatformV1beta1ListMemoriesResponse` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListMemoriesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listmemoriesresponse), [`GoogleCloudAiplatformV1beta1ListMemoriesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listmemoriesresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.operations.cancel`
 
@@ -860,7 +860,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Update a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1Memory` (v1), `GoogleCloudAiplatformV1beta1Memory` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1Memory` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memory), [`GoogleCloudAiplatformV1beta1Memory` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memory); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `memoryType`, `structuredContent` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.purge`
@@ -869,7 +869,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories:purge`
 - Purge memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1PurgeMemoriesRequest` (v1), `GoogleCloudAiplatformV1beta1PurgeMemoriesRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1PurgeMemoriesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1purgememoriesrequest), [`GoogleCloudAiplatformV1beta1PurgeMemoriesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1purgememoriesrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.retrieve`
 
@@ -877,7 +877,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+parent}/memories:retrieve`
 - Retrieve memories.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1RetrieveMemoriesRequest` (v1), `GoogleCloudAiplatformV1beta1RetrieveMemoriesRequest` (v1beta1); Response: `GoogleCloudAiplatformV1RetrieveMemoriesResponse` (v1), `GoogleCloudAiplatformV1beta1RetrieveMemoriesResponse` (v1beta1)
+- Request: [`GoogleCloudAiplatformV1RetrieveMemoriesRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1retrievememoriesrequest), [`GoogleCloudAiplatformV1beta1RetrieveMemoriesRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1retrievememoriesrequest); Response: [`GoogleCloudAiplatformV1RetrieveMemoriesResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1retrievememoriesresponse), [`GoogleCloudAiplatformV1beta1RetrieveMemoriesResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1retrievememoriesresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.retrieveProfiles`
 
@@ -893,7 +893,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}`
 - Get a Memory Revision.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1MemoryRevision` (v1), `GoogleCloudAiplatformV1beta1MemoryRevision` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1MemoryRevision` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1memoryrevision), [`GoogleCloudAiplatformV1beta1MemoryRevision` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1memoryrevision)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.revisions.list`
 
@@ -901,7 +901,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+parent}/revisions`
 - List Memory Revisions for a Memory.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudAiplatformV1ListMemoryRevisionsResponse` (v1), `GoogleCloudAiplatformV1beta1ListMemoryRevisionsResponse` (v1beta1)
+- Request: —; Response: [`GoogleCloudAiplatformV1ListMemoryRevisionsResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-8.md#googlecloudaiplatformv1listmemoryrevisionsresponse), [`GoogleCloudAiplatformV1beta1ListMemoryRevisionsResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-19.md#googlecloudaiplatformv1beta1listmemoryrevisionsresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.memories.rollback`
 
@@ -909,7 +909,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:rollback`
 - Rollback Memory to a specific revision.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1RollbackMemoryRequest` (v1), `GoogleCloudAiplatformV1beta1RollbackMemoryRequest` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1RollbackMemoryRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1rollbackmemoryrequest), [`GoogleCloudAiplatformV1beta1RollbackMemoryRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1rollbackmemoryrequest); Response: `GoogleLongrunningOperation`
 
 ### `aiplatform.projects.locations.reasoningEngines.operations.cancel`
 
@@ -957,7 +957,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://aiplatform.googleapis.com/v1/{+name}`
 - Updates a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/aiplatform`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1ReasoningEngine` (v1), `GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudAiplatformV1ReasoningEngine` (v1)](../../rest-schemas/aiplatform/aiplatform-10.md#googlecloudaiplatformv1reasoningengine), [`GoogleCloudAiplatformV1beta1ReasoningEngine` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-22.md#googlecloudaiplatformv1beta1reasoningengine); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `revisionGarbageCollectionStrategy`, `trafficConfig` (v1beta1 only). Send only the fields of the version you call.
 
 ### `aiplatform.projects.locations.reasoningEngines.query`
@@ -966,7 +966,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:query`
 - Queries using a reasoning engine.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudAiplatformV1QueryReasoningEngineRequest` (v1), `GoogleCloudAiplatformV1beta1QueryReasoningEngineRequest` (v1beta1); Response: `GoogleCloudAiplatformV1QueryReasoningEngineResponse` (v1), `GoogleCloudAiplatformV1beta1QueryReasoningEngineResponse` (v1beta1)
+- Request: [`GoogleCloudAiplatformV1QueryReasoningEngineRequest` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1queryreasoningenginerequest), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineRequest` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningenginerequest); Response: [`GoogleCloudAiplatformV1QueryReasoningEngineResponse` (v1)](../../rest-schemas/aiplatform/aiplatform-9.md#googlecloudaiplatformv1queryreasoningengineresponse), [`GoogleCloudAiplatformV1beta1QueryReasoningEngineResponse` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-21.md#googlecloudaiplatformv1beta1queryreasoningengineresponse)
 
 ### `aiplatform.projects.locations.reasoningEngines.runtimeRevisions.a2a.card`
 
@@ -1900,7 +1900,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `aiplatform.projects.locations.ragCorpora.patch`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.v1.responses` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `endpoint` in `aiplatform.projects.locations.publishers.v1.responses.compact` gives the resource name format `projects/{project}/locations/{location}/endpoints/{endpoint}`, but the path pattern of `endpoint` is `^projects/[^/]+/locations/[^/]+/publishers/[^/]+$`; a value must match the pattern to reach the route.
