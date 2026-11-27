@@ -123,13 +123,6 @@ NOTES
         $ gcloud beta compute networks get-effective-firewalls
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute networks get-effective-firewalls example-network \
-    --format="table( type, firewall_policy_name, rule_type, priority, action, direction, ip_ranges.list():label=IP_RANGES, target_svc_acct, enableLogging, description, name, disabled, target_tags, src_svc_acct, src_tags, ruleTupleCount, targetResources:label=TARGET_RESOURCES)"
-```
-
 ### gcloud beta compute networks get-effective-firewalls
 
 ```text
@@ -161,7 +154,6 @@ SYNOPSIS
 ## Notes
 
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute networks get-effective-firewalls [NAME ...]`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead." (this applies only to the additional `[NAME ...]` arguments; the first `NAME` in the SYNOPSIS is still required); `gcloud compute networks get-effective-firewalls --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.

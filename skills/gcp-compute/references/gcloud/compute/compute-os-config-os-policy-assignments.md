@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute os-config os-policy-assignments create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config os-policy-assignments create - create an OS policy
@@ -28,7 +30,7 @@ EXAMPLES
     us-central1-a with config file /path/to/file/config.yaml, run:
 
         $ gcloud compute os-config os-policy-assignments create \
-            my-assignment --project=my-project --location=us-central1-a \
+            my-assignment --project=PROJECT_ID --location=us-central1-a \
             --file=/path/to/file/config.yaml
 
 POSITIONAL ARGUMENTS
@@ -123,6 +125,8 @@ NOTES
 
 ### gcloud compute os-config os-policy-assignments delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config os-policy-assignments delete - delete an OS policy
@@ -137,10 +141,11 @@ DESCRIPTION
     Delete an OS policy assignment
 
 EXAMPLES
-    To delete an OS policy my-assignment in location us-central1-a:
+    To delete an OS policy OS_POLICY_ASSIGNMENT_ID in location us-central1-a:
 
         $ gcloud compute os-config os-policy-assignments delete \
-            my-assignment --location=us-central1-a
+            OS_POLICY_ASSIGNMENT_ID --location=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OS policy assignment resource - OS policy assignment to delete. The
@@ -224,6 +229,8 @@ NOTES
 
 ### gcloud compute os-config os-policy-assignments describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config os-policy-assignments describe - describe an OS
@@ -238,10 +245,11 @@ DESCRIPTION
     Describe an OS policy assignment
 
 EXAMPLES
-    To describe an OS policy my-assignment in location us-central1-a:
+    To describe an OS policy OS_POLICY_ASSIGNMENT_ID in location us-central1-a:
 
         $ gcloud compute os-config os-policy-assignments describe \
-            my-assignment --location=us-central1-a
+            OS_POLICY_ASSIGNMENT_ID --location=us-central1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OS policy assignment resource - OS policy assignment to describe. The
@@ -569,6 +577,8 @@ NOTES
 
 ### gcloud compute os-config os-policy-assignments operations cancel
 
+Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute os-config os-policy-assignments operations cancel - cancel
@@ -585,17 +595,17 @@ DESCRIPTION
 
 EXAMPLES
     To cancel a long-running operation operation-id for OS policy assignment
-    my-assignment in location us-central1-a:
+    OS_POLICY_ASSIGNMENT_ID in location us-central1-a:
 
         $ gcloud compute os-config os-policy-assignments operations cancel \
             operation-id --location=us-central1-a \
-            --os-policy-assignment=my-assignment
+            --os-policy-assignment=OS_POLICY_ASSIGNMENT_ID \
+            --project=PROJECT_ID
 
     Or pass the full operation name:
 
         $ gcloud compute os-config os-policy-assignments operations cancel \
-            projects/my-project/locations/us-central1-a/\
-        osPolicyAssignments/my-assignment/operations/operation-id
+            projects/PROJECT_ID/locations/us-central1-a/osPolicyAssignments/OS_POLICY_ASSIGNMENT_ID/operations/operation-id
 
 POSITIONAL ARGUMENTS
      OS policy assignment operation resource - OS policy assignment data to
@@ -682,13 +692,9 @@ NOTES
             cancel
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-config os-policy-assignments operations cancel projects/my-project/locations/us-central1-a/osPolicyAssignments/my-assignment/operations/operation-id
-```
-
 ### gcloud compute os-config os-policy-assignments operations describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -710,14 +716,14 @@ EXAMPLES
 
         $ gcloud compute os-config os-policy-assignments operations \
             describe operation-id --location=us-central1-a \
-            --os-policy-assignment=my-assignment
+            --os-policy-assignment=OS_POLICY_ASSIGNMENT_ID \
+            --project=PROJECT_ID
 
     You can also describe an operation by passing the full operation name:
 
         $ gcloud compute os-config os-policy-assignments operations \
             describe \
-            projects/my-project/locations/us-central1-a/\
-        osPolicyAssignments/my-assignment/operations/operation-id
+            projects/PROJECT_ID/locations/us-central1-a/osPolicyAssignments/OS_POLICY_ASSIGNMENT_ID/operations/operation-id
 
 POSITIONAL ARGUMENTS
      OS policy assignment operation resource - OS policy assignment data to
@@ -804,13 +810,9 @@ NOTES
             describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute os-config os-policy-assignments operations describe projects/my-project/locations/us-central1-a/osPolicyAssignments/my-assignment/operations/operation-id
-```
-
 ### gcloud compute os-config os-policy-assignments update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -827,12 +829,13 @@ DESCRIPTION
     Update an OS policy assignment
 
 EXAMPLES
-    To update an OS policy assignment my-assignment in location us-central1-a
+    To update an OS policy assignment OS_POLICY_ASSIGNMENT_ID in location us-central1-a
     with config file /path/to/file/config.yaml, run:
 
         $ gcloud compute os-config os-policy-assignments update \
-            my-assignment --location=us-central1-a \
-            --file=/path/to/file/config.yaml
+            OS_POLICY_ASSIGNMENT_ID --location=us-central1-a \
+            --file=/path/to/file/config.yaml \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OS policy assignment resource - OS policy assignment to update. The
@@ -1040,9 +1043,11 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`OS_POLICY_ASSIGNMENT_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/os-config/os-policy-assignments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
