@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces applications update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_ID`, `APPLICATION_TEMPLATE_ID`, `COMPONENT_ID`, `SPACE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces applications update - update an application
@@ -86,58 +88,52 @@ DESCRIPTION
 
 EXAMPLES
     To update the display name to My New Application Name for the application
-    my-application in space my-space, project my-project and location
+    APPLICATION_ID in space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
-        $ gcloud design-center spaces applications update my-application \
-            --space=my-space --project=my-project --location=us-central1 \
+        $ gcloud design-center spaces applications update APPLICATION_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --display-name="My New Application Name"
 
     Or run:
 
         $ gcloud design-center spaces applications update \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        applications/my-application --display-name="My New Application Name"
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applications/APPLICATION_ID --display-name="My New Application Name"
 
     To update the source application template revision to
     projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/revisions/rev2
-    for the application my-application in space my-space, project my-project
+    for the application APPLICATION_ID in space SPACE_ID, project PROJECT_ID
     and location us-central1, run:
 
-        $ gcloud design-center spaces applications update my-application \
-            --space=my-space --project=my-project --location=us-central1 \
-            --source-application-template-revision=projects/my-project/\
-        locations/us-central1/spaces/my-space/applicationTemplates/\
-        my-app-template/revisions/rev2
+        $ gcloud design-center spaces applications update APPLICATION_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --source-application-template-revision=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/revisions/rev2
 
     To update the component parameters with new key-value pairs of
     project_id:new-project and service_name:new-service for the component
     projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component
-    in application my-application, space my-space, project my-project and
+    in application APPLICATION_ID, space SPACE_ID, project PROJECT_ID and
     location us-central1, run the following shorthand example:
 
-        $ gcloud design-center spaces applications update my-application \
-            --space=my-space --project=my-project --location=us-central1 \
-            --component-parameters=component=projects/my-project/locations/\
-        us-central1/spaces/my-space/applicationTemplates/my-app-template/\
-        components/my-component,parameters='[{"key": "project_id", "value":
+        $ gcloud design-center spaces applications update APPLICATION_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
+            --component-parameters=component=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/COMPONENT_ID,parameters='[{"key": "project_id", "value":
          "new-project"}, {"key": "service_name", "value": "new-service"}]'
 
     Or run the following JSON example:
 
-        $ gcloud design-center spaces applications update my-application \
-            --space=my-space --project=my-project --location=us-central1 \
+        $ gcloud design-center spaces applications update APPLICATION_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --component-parameters='[{"component":
-         "projects/my-project/locations/us-central1/spaces/my-space/applicat\
-        ionTemplates/my-app-template/components/my-component",
+         "projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/components/COMPONENT_ID",
          "parameters": [{"key": "project_id", "value": "new-project"},
          {"key": "service_name", "value": "new-service"}]}]'
 
     Or create a YAML or JSON file with the parameters and run the following
     file example:
 
-        $ gcloud design-center spaces applications update my-application \
-            --space=my-space --project=my-project --location=us-central1 \
+        $ gcloud design-center spaces applications update APPLICATION_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1 \
             --component-parameters=component-parameters.json
 
 POSITIONAL ARGUMENTS
@@ -1326,31 +1322,6 @@ NOTES
         $ gcloud alpha design-center spaces applications update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces applications update projects/my-project/locations/us-central1/spaces/my-space/applications/my-application \
-    --display-name="My New Application Name"
-
-gcloud design-center spaces applications update my-application \
-    --space=my-space \
-    --project=my-project \
-    --location=us-central1 \
-    --source-application-template-revision=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/revisions/rev2
-
-gcloud design-center spaces applications update my-application \
-    --space=my-space \
-    --project=my-project \
-    --location=us-central1 \
-    --component-parameters=component=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component,parameters='[{"key": "project_id", "value": "new-project"}, {"key": "service_name", "value": "new-service"}]'
-
-gcloud design-center spaces applications update my-application \
-    --space=my-space \
-    --project=my-project \
-    --location=us-central1 \
-    --component-parameters='[{"component": "projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/components/my-component", "parameters": [{"key": "project_id", "value": "new-project"}, {"key": "service_name", "value": "new-service"}]}]'
-```
-
 ### gcloud alpha design-center spaces applications update
 
 ```text
@@ -1428,10 +1399,11 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APPLICATION_ID`, `APPLICATION_TEMPLATE_ID`, `COMPONENT_ID`, `SPACE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated flags: the help text marks `--criticality-level`, `--criticality-mission-critical` (`--[no-]criticality-mission-critical` in `update`) and `--environment` as deprecated ("Deprecated: Please refer to type instead."); use `--criticality-type` (`high`, `low`, `medium` or `mission-critical`) and `--environment-type` instead. In `--component-parameters` (and its `--add-` / `--remove-` forms), the nested `applicationInfo.attributes.criticality.level`, `criticality.missionCritical` and `environment.environment` are deprecated the same way; use `criticality.type` and `environment.type`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/applications/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces catalogs templates describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `SPACE_ID`, `TEMPLATE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces catalogs templates describe - describe a
@@ -24,18 +26,17 @@ DESCRIPTION
     Describe a catalog template.
 
 EXAMPLES
-    To describe the catalog template my-template in catalog my-catalog, space
-    my-space, project my-project and location us-central1, run:
+    To describe the catalog template TEMPLATE_ID in catalog CATALOG_ID, space
+    my-space, project PROJECT_ID and location us-central1, run:
 
         $ gcloud design-center spaces catalogs templates describe \
-            my-template --catalog=my-catalog --space=my-space \
-            --project=my-project --location=us-central1
+            TEMPLATE_ID --catalog=CATALOG_ID --space=SPACE_ID \
+            --project=PROJECT_ID --location=us-central1
 
     Or run:
 
         $ gcloud design-center spaces catalogs templates describe \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        catalogs/my-catalog/templates/my-template
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/templates/TEMPLATE_ID
 
 POSITIONAL ARGUMENTS
      Template resource - The catalog template name in the following format:
@@ -103,12 +104,6 @@ NOTES
         $ gcloud alpha design-center spaces catalogs templates describe
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces catalogs templates describe projects/my-project/locations/us-central1/spaces/my-space/catalogs/my-catalog/templates/my-template
-```
-
 ### gcloud alpha design-center spaces catalogs templates describe
 
 ```text
@@ -124,9 +119,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/catalogs/templates/describe (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces catalogs templates update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces catalogs templates update - update a catalog
@@ -27,12 +29,12 @@ DESCRIPTION
 
 EXAMPLES
     To update the display name to My New Template Name for the catalog template
-    my-template in catalog my-catalog, space my-space, project my-project and
+    TEMPLATE_ID in catalog CATALOG_ID, space SPACE_ID, project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud design-center spaces catalogs templates update \
-            my-template --catalog=my-catalog --space=my-space \
-            --project=my-project --location=us-central1 \
+            TEMPLATE_ID --catalog=CATALOG_ID --space=SPACE_ID \
+            --project=PROJECT_ID --location=us-central1 \
             --display-name="My New Template Name"
 
 POSITIONAL ARGUMENTS
@@ -167,8 +169,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/catalogs/templates/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

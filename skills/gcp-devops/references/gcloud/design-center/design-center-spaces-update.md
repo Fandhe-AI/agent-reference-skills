@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces update - update a space
@@ -24,28 +26,28 @@ DESCRIPTION
     Update a space.
 
 EXAMPLES
-    To update the display name to My New Space Name in the space my-space in
-    project my-project and location us-central1, run:
+    To update the display name to My New Space Name in the space SPACE_ID in
+    project PROJECT_ID and location us-central1, run:
 
-        $ gcloud design-center spaces update my-space --project=my-project \
+        $ gcloud design-center spaces update SPACE_ID --project=PROJECT_ID \
             --location=us-central1 --display-name="My New Space Name"
 
     Or run:
 
         $ gcloud design-center spaces update \
-            projects/my-project/locations/us-central1/spaces/my-space \
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID \
             --display-name="My New Space Name"
 
-    To disable google templates in the space my-space in project my-project and
+    To disable google templates in the space SPACE_ID in project PROJECT_ID and
     location us-central1 , run:
 
-        $ gcloud design-center spaces update my-space --project=my-project \
+        $ gcloud design-center spaces update SPACE_ID --project=PROJECT_ID \
             --location=us-central1 --no-enable-gcp-shared-templates
 
     To update the display name, description, and enable google templates in the
-    space my-space in project my-project and location us-central1, run:
+    space SPACE_ID in project PROJECT_ID and location us-central1, run:
 
-        $ gcloud design-center spaces update my-space --project=my-project \
+        $ gcloud design-center spaces update SPACE_ID --project=PROJECT_ID \
             --location=us-central1 --display-name="My Updated Space" \
             --description="Updated description" \
             --enable-gcp-shared-templates
@@ -139,8 +141,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SPACE_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

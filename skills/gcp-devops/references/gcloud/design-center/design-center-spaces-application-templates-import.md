@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces application-templates import
 
+Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SHARED_TEMPLATE_ID`, `SPACE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces application-templates import - import to an
@@ -29,26 +31,22 @@ DESCRIPTION
 
 EXAMPLES
     To import from a shared template revision to the application template
-    my-app-template in space my-space, project my-project and location
+    my-app-template in space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates import \
             --application-template=my-app-template --space=my-space \
-            --project=my-project --location=us-central1 \
-            --shared-template-revision-uri=projects/my-project/locations/\
-        us-central1/spaces/my-space/sharedTemplates/my-shared-template/\
-        revisions/rev1
+            --project=PROJECT_ID --location=us-central1 \
+            --shared-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/sharedTemplates/SHARED_TEMPLATE_ID/revisions/rev1
 
     To import from an application template revision to the application template
-    my-app-template in space my-space, project my-project and location
+    my-app-template in space SPACE_ID, project PROJECT_ID and location
     us-central1, run:
 
         $ gcloud design-center spaces application-templates import \
             --application-template=my-app-template --space=my-space \
-            --project=my-project --location=us-central1 \
-            --application-template-revision-uri=projects/my-project/\
-        locations/us-central1/spaces/my-space/applicationTemplates/\
-        another-app-template/revisions/rev2
+            --project=PROJECT_ID --location=us-central1 \
+            --application-template-revision-uri=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/another-app-template/revisions/rev2
 
 FLAGS
      --application-template=APPLICATION_TEMPLATE
@@ -158,24 +156,6 @@ NOTES
         $ gcloud alpha design-center spaces application-templates import
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces application-templates import \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
-    --location=us-central1 \
-    --shared-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/sharedTemplates/my-shared-template/revisions/rev1
-
-gcloud design-center spaces application-templates import \
-    --application-template=my-app-template \
-    --space=my-space \
-    --project=my-project \
-    --location=us-central1 \
-    --application-template-revision-uri=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/another-app-template/revisions/rev2
-```
-
 ### gcloud alpha design-center spaces application-templates import
 
 ```text
@@ -194,9 +174,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SHARED_TEMPLATE_ID`, `SPACE_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/application-templates/import (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

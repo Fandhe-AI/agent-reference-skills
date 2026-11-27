@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center operations cancel
 
+Adapted (not in the official docs): in this help text, the `gcloud design-center operations cancel` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center operations cancel - cancel operations
@@ -24,7 +26,7 @@ DESCRIPTION
 EXAMPLES
     To cancel the operation, run:
 
-        $ gcloud design-center operations cancel
+        $ gcloud design-center operations cancel OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be cancelled.
@@ -78,11 +80,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud design-center operations cancel my-operation \
-    --location=us-central1
+gcloud design-center operations cancel OPERATION_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud design-center operations delete
+
+Adapted (not in the official docs): in this help text, the `gcloud design-center operations delete` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -98,7 +103,7 @@ DESCRIPTION
 EXAMPLES
     To delete the operation, run:
 
-        $ gcloud design-center operations delete
+        $ gcloud design-center operations delete OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be deleted. The
@@ -152,11 +157,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud design-center operations delete my-operation \
-    --location=us-central1
+gcloud design-center operations delete OPERATION_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud design-center operations describe
+
+Adapted (not in the official docs): in this help text, the `gcloud design-center operations describe` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -172,7 +180,7 @@ DESCRIPTION
 EXAMPLES
     To describe the operation, run:
 
-        $ gcloud design-center operations describe
+        $ gcloud design-center operations describe OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource. The arguments in
@@ -226,11 +234,14 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud design-center operations describe my-operation \
-    --location=us-central1
+gcloud design-center operations describe OPERATION_ID \
+    --location=us-central1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud design-center operations list
+
+Adapted (not in the official docs): in this help text, the `gcloud design-center operations list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -247,7 +258,7 @@ DESCRIPTION
 EXAMPLES
     To list all operations, run:
 
-        $ gcloud design-center operations list
+        $ gcloud design-center operations list --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - The name of the operation's parent resource. This
@@ -453,11 +464,14 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`OPERATION_ID`), also in their descriptions.
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud design-center operations cancel` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations delete` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations describe` (added: `OPERATION --location=LOCATION`); `gcloud design-center operations list` (added: `--location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the command, without the `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument --location: Must be specified"); the runnable form adds sample values.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives only the command, without the operation name and `--location` that the SYNOPSIS requires (gcloud 593.0.0: "argument (OPERATION : --location=LOCATION): Must be specified"); the runnable form adds sample values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

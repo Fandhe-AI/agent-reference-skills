@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud design-center spaces catalogs templates revisions create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APPLICATION_TEMPLATE_ID`, `CATALOG_ID`, `CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud design-center spaces catalogs templates revisions create - create a
@@ -28,37 +30,33 @@ DESCRIPTION
 
 EXAMPLES
     To create a new catalog template revision named my-revision for the
-    template my-template, within the catalog my-catalog and space my-space, in
-    location us-central1 and project my-project, using a Developer Connect
+    template TEMPLATE_ID, within the catalog CATALOG_ID and space SPACE_ID, in
+    location us-central1 and project PROJECT_ID, using a Developer Connect
     repository as the source, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-             my-revision --project=my-project --location=us-central1 \
-             --space=my-space --catalog=my-catalog --template=my-template \
+             my-revision --project=PROJECT_ID --location=us-central1 \
+             --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
              --description="My test revision description" \
-             --developer-connect-repo=projects/my-project/locations/\
-         us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
+             --developer-connect-repo=projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID \
              --developer-connect-repo-ref=refs/tags/v1.0.0 \
              --developer-connect-repo-dir=modules/my-product
 
         Or run using the full resource name:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           projects/my-project/locations/us-central1/spaces/my-space/\
-        catalogs/my-catalog/templates/my-template/revisions/my-revision \
+           projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/templates/TEMPLATE_ID/revisions/my-revision \
             --description="My test revision description" \
-            --developer-connect-repo=projects/my-project/locations/\
-        us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
+            --developer-connect-repo=projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID \
             --developer-connect-repo-ref=refs/tags/v1.0.0 \
             --developer-connect-repo-dir=modules/my-product
 
         To create a revision using a metadata file from a local path, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
-           --developer-connect-repo=projects/my-project/locations/\
-        us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
+           --developer-connect-repo=projects/PROJECT_ID/locations/us-central1/connections/CONNECTION_ID/gitRepositoryLinks/GIT_REPOSITORY_LINK_ID \
             --developer-connect-repo-ref=refs/tags/v1.0.0 \
             --developer-connect-repo-dir=modules/my-product \
             --metadata=/path/to/metadata.yaml
@@ -66,43 +64,38 @@ EXAMPLES
         To create a revision using a Git repository as the source, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
-           --git-source-repo=GoogleCloudPlatform/\
-        terraform-google-cloud-run --git-source-ref-tag=v1.0.0 \
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
+           --git-source-repo=GoogleCloudPlatform/terraform-google-cloud-run --git-source-ref-tag=v1.0.0 \
             --git-source-dir=modules/my-product
 
         To create a revision using a Google Cloud Storage URI as the source, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
            --gcs-source-uri=gs://my-bucket/my-template
 
         To create a revision using an OCI repository as the source, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
-           --oci-repo-uri=oci://us-west1-docker.pkg.dev/my-project/\
-        my-repo/my-chart --oci-repo-version=1.0.0
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
+           --oci-repo-uri=oci://us-west1-docker.pkg.dev/my-project/my-repo/my-chart --oci-repo-version=1.0.0
 
         To create a revision using an Application Template Revision as the source, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
-           --application-template-revision-source=projects/my-project/\
-        locations/us-central1/spaces/my-space/applicationTemplates/\
-        my-app-template/revisions/a1
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
+           --application-template-revision-source=projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/applicationTemplates/APPLICATION_TEMPLATE_ID/revisions/a1
 
         To create a revision using Git source and a metadata file from a local path, run:
 
         $ gcloud design-center spaces catalogs templates revisions create \
-           my-revision --project=my-project --location=us-central1 \
-           --space=my-space --catalog=my-catalog --template=my-template \
-           --git-source-repo=GoogleCloudPlatform/\
-        terraform-google-cloud-run --git-source-ref-tag=v1.0.0 \
+           my-revision --project=PROJECT_ID --location=us-central1 \
+           --space=SPACE_ID --catalog=CATALOG_ID --template=TEMPLATE_ID \
+           --git-source-repo=GoogleCloudPlatform/terraform-google-cloud-run --git-source-ref-tag=v1.0.0 \
             --git-source-dir=modules/my-product \
             --metadata=/path/to/metadata.yaml
 
@@ -266,77 +259,9 @@ NOTES
             create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --description="My test revision description" \
-    --developer-connect-repo=projects/my-project/locations/us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
-    --developer-connect-repo-ref=refs/tags/v1.0.0 \
-    --developer-connect-repo-dir=modules/my-product
-
-gcloud design-center spaces catalogs templates revisions create projects/my-project/locations/us-central1/spaces/my-space/catalogs/my-catalog/templates/my-template/revisions/my-revision \
-    --description="My test revision description" \
-    --developer-connect-repo=projects/my-project/locations/us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
-    --developer-connect-repo-ref=refs/tags/v1.0.0 \
-    --developer-connect-repo-dir=modules/my-product
-
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --developer-connect-repo=projects/my-project/locations/us-central1/connections/my-connection/gitRepositoryLinks/my-repo \
-    --developer-connect-repo-ref=refs/tags/v1.0.0 \
-    --developer-connect-repo-dir=modules/my-product \
-    --metadata=/path/to/metadata.yaml
-
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --git-source-repo=GoogleCloudPlatform/terraform-google-cloud-run \
-    --git-source-ref-tag=v1.0.0 \
-    --git-source-dir=modules/my-product
-
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --oci-repo-uri=oci://us-west1-docker.pkg.dev/my-project/my-repo/my-chart \
-    --oci-repo-version=1.0.0
-
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --application-template-revision-source=projects/my-project/locations/us-central1/spaces/my-space/applicationTemplates/my-app-template/revisions/a1
-
-gcloud design-center spaces catalogs templates revisions create my-revision \
-    --project=my-project \
-    --location=us-central1 \
-    --space=my-space \
-    --catalog=my-catalog \
-    --template=my-template \
-    --git-source-repo=GoogleCloudPlatform/terraform-google-cloud-run \
-    --git-source-ref-tag=v1.0.0 \
-    --git-source-dir=modules/my-product \
-    --metadata=/path/to/metadata.yaml
-```
-
 ### gcloud design-center spaces catalogs templates revisions delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `REVISION_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -353,27 +278,27 @@ DESCRIPTION
     Delete a catalog template revision.
 
 EXAMPLES
-    To delete the catalog template revision my-revision in template
-    my-template, catalog my-catalog, space my-space, project my-project and
+    To delete the catalog template revision REVISION_ID in template
+    TEMPLATE_ID, catalog CATALOG_ID, space SPACE_ID, project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud design-center spaces catalogs templates revisions delete \
-            my-revision --template=my-template --catalog=my-catalog \
-            --space=my-space --project=my-project --location=us-central1
+            REVISION_ID --template=TEMPLATE_ID --catalog=CATALOG_ID \
+            --space=SPACE_ID --project=PROJECT_ID --location=us-central1
 
     Or run:
 
         $ gcloud design-center spaces catalogs templates revisions delete \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        catalogs/my-catalog/templates/my-template/revisions/my-revision
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/templates/TEMPLATE_ID/revisions/REVISION_ID
 
-    To delete the catalog template revision my-revision in template
-    my-template, catalog my-catalog, space my-space, project my-project and
+    To delete the catalog template revision REVISION_ID in template
+    TEMPLATE_ID, catalog CATALOG_ID, space SPACE_ID, project my-project and
     location us-central1 asynchronously, run:
 
         $ gcloud design-center spaces catalogs templates revisions delete \
-            my-revision --template=my-template --catalog=my-catalog \
-            --space=my-space --location=us-central1 --async
+            REVISION_ID --template=TEMPLATE_ID --catalog=CATALOG_ID \
+            --space=SPACE_ID --location=us-central1 --async \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Revision resource - The template revision name. The arguments in this
@@ -454,13 +379,9 @@ NOTES
             delete
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces catalogs templates revisions delete projects/my-project/locations/us-central1/spaces/my-space/catalogs/my-catalog/templates/my-template/revisions/my-revision
-```
-
 ### gcloud design-center spaces catalogs templates revisions describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `REVISION_ID`, `SPACE_ID`, `TEMPLATE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -477,21 +398,20 @@ DESCRIPTION
     Describe a catalog template revision.
 
 EXAMPLES
-    To describe the catalog template revision my-revision in template
-    my-template, catalog my-catalog, space my-space, project my-project and
+    To describe the catalog template revision REVISION_ID in template
+    my-template, catalog CATALOG_ID, space SPACE_ID, project PROJECT_ID and
     location us-central1, run:
 
         $ gcloud design-center spaces catalogs templates revisions \
-            describe my-revision --template=my-template \
-            --catalog=my-catalog --space=my-space --project=my-project \
+            describe REVISION_ID --template=TEMPLATE_ID \
+            --catalog=CATALOG_ID --space=SPACE_ID --project=PROJECT_ID \
             --location=us-central1
 
     Or run:
 
         $ gcloud design-center spaces catalogs templates revisions \
             describe \
-            projects/my-project/locations/us-central1/spaces/my-space/\
-        catalogs/my-catalog/templates/my-template/revisions/my-revision
+            projects/PROJECT_ID/locations/us-central1/spaces/SPACE_ID/catalogs/CATALOG_ID/templates/TEMPLATE_ID/revisions/REVISION_ID
 
 POSITIONAL ARGUMENTS
      Revision resource - The catalog template revisions name. The arguments in
@@ -565,12 +485,6 @@ NOTES
 
         $ gcloud alpha design-center spaces catalogs templates revisions \
             describe
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud design-center spaces catalogs templates revisions describe projects/my-project/locations/us-central1/spaces/my-space/catalogs/my-catalog/templates/my-template/revisions/my-revision
 ```
 
 ### gcloud design-center spaces catalogs templates revisions list
@@ -781,9 +695,11 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APPLICATION_TEMPLATE_ID`, `CATALOG_ID`, `CONNECTION_ID`, `GIT_REPOSITORY_LINK_ID`, `REVISION_ID`, `SPACE_ID`, `TEMPLATE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/design-center/spaces/catalogs/templates/revisions (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
