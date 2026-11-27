@@ -537,7 +537,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud ai tuning-jobs cancel` | `TUNING_JOB` | POSITIONAL ARGUMENTS | ID of the tuning job or fully qualified identifier for the tuning job. |
 | `gcloud ai tuning-jobs cancel` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the tuning job. |
-| `gcloud ai tuning-jobs create` | `--source-model=SOURCE_MODEL` | REQUIRED FLAGS | The base model to tune, e.g. |
+| `gcloud ai tuning-jobs create` | `--source-model=SOURCE_MODEL` | REQUIRED FLAGS | The base model to tune, e.g. \`\`gemini-1.0-pro-002\`\` or \`\`meta/llama3\_1@llama-3.1-8b\`\`. |
 | `gcloud ai tuning-jobs create` | `--training-dataset-uri=TRAINING_DATASET_URI` | REQUIRED FLAGS | Cloud Storage URI of the training dataset. |
 | `gcloud ai tuning-jobs create` | `--adapter-size=ADAPTER_SIZE` | OPTIONAL FLAGS | Adapter size for parameter-efficient fine-tuning. |
 | `gcloud ai tuning-jobs create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the tuning job. |
