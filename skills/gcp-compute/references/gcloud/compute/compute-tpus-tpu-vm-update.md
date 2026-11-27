@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute tpus tpu-vm update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`TPU_ID --zone=ZONE --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TPU_ID`), also in its description; the example in the `--detach-disk` description names the project and the existing resources with placeholders (`PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute tpus tpu-vm update - update a Cloud TPU VM node
@@ -29,30 +31,34 @@ DESCRIPTION
     Update a Cloud TPU VM node.
 
 EXAMPLES
-    To modify a TPU VM node with ID my-tpu in the default user project and
+    To modify a TPU VM node with ID TPU_ID in the default user project and
     compute/zone by updating the description to "A new description", run:
 
-        $ gcloud compute tpus tpu-vm update my-tpu \
-            --description="A new description"
+        $ gcloud compute tpus tpu-vm update TPU_ID \
+            --description="A new description" \
+            --project=PROJECT_ID
 
-    To modify a TPU VM node with ID my-tpu in the default user project, network
+    To modify a TPU VM node with ID TPU_ID in the default user project, network
     and compute/zone (with other defaults supplied by API) by adding labels k0,
     with value value0 and label k1 with value value1 and removing labels with
     key k2, run:
 
-        $ gcloud compute tpus tpu-vm update my-tpu \
-            --update-labels=k0=value0,k1=value1 --remove-labels=k2
+        $ gcloud compute tpus tpu-vm update TPU_ID \
+            --update-labels=k0=value0,k1=value1 --remove-labels=k2 \
+            --project=PROJECT_ID
 
     Labels can be used to identify the TPU VM node. To list TPU VM nodes with
     the k1:value1 label, run:
 
-        $ gcloud compute tpus tpu-vm list --filter='labels.k1=value1'
+        $ gcloud compute tpus tpu-vm list --filter='labels.k1=value1' \
+            --project=PROJECT_ID
 
     To list only the labels when describing a resource, use --format to filter
     the result:
 
         $ gcloud compute tpus tpu-vm describe my-tpu \
-            --format="default(labels)"
+            --format="default(labels)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Tpu resource - Name of the Cloud TPU VM node to update. The arguments in
@@ -145,7 +151,7 @@ FLAGS
           example:
 
               $ gcloud compute tpus tpu-vm update example-tpu \
-                  --detach-disk=projects/my-project/zones/us-central1-c/disks/\
+                  --detach-disk=projects/PROJECT_ID/zones/us-central1-c/disks/\
               my-disk --zone=us-central1-c
 
           detaches the disk named
@@ -160,12 +166,12 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud compute tpus tpu-vm update --clear-labels
+              $ gcloud compute tpus tpu-vm update TPU_ID --zone=ZONE --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, 'foo' and
           'baz':
 
-              $ gcloud compute tpus tpu-vm update --clear-labels \
+              $ gcloud compute tpus tpu-vm update TPU_ID --zone=ZONE --project=PROJECT_ID --clear-labels \
                   --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -265,8 +271,11 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`TPU_ID`), also in their descriptions.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute tpus tpu-vm update` (added: `TPU_ID --zone=ZONE --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: the value examples in the `--detach-disk` flag descriptions name a fixed project (such as `fake-project`) and fixed numeric IDs in full resource names; this page writes the placeholders `PROJECT_ID` there (Adapted). Replace them with your values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/tpus/tpu-vm/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

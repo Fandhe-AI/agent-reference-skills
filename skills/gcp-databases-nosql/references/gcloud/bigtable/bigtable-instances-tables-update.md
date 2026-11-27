@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable instances tables update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`, `TABLE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable instances tables update - update an existing Cloud Bigtable
@@ -36,53 +38,62 @@ DESCRIPTION
 EXAMPLES
     To enable deletion protection, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --deletion-protection
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --deletion-protection \
+            --project=PROJECT_ID
 
     To disable deletion protection, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --no-deletion-protection
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --no-deletion-protection \
+            --project=PROJECT_ID
 
     To enable a change stream with a retention period of 1 day, or to update
     your table's change stream retention period to 1 day, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --change-stream-retention-period=1d
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --change-stream-retention-period=1d \
+            --project=PROJECT_ID
 
     To disable a change stream, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --clear-change-stream-retention-period
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --clear-change-stream-retention-period \
+            --project=PROJECT_ID
 
     To enable the default automated backup policy on a table, or update a table
     to use the default policy (retention_period=7d, frequency=1d), run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --enable-automated-backup
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --enable-automated-backup \
+            --project=PROJECT_ID
 
     To disable automated backup: run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --disable-automated-backup
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --disable-automated-backup \
+            --project=PROJECT_ID
 
     To enable or update a custom automated backup policy and configure it to
     retain backups for 30 days, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --automated-backup-retention-period=30d
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --automated-backup-retention-period=30d \
+            --project=PROJECT_ID
 
     To enable or update a custom automated backup policy and configure it to
     take backups in only us-central1-b and us-east1-c, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance \
-            --automated-backup-locations=us-central1-b,us-east1-c
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID \
+            --automated-backup-locations=us-central1-b,us-east1-c \
+            --project=PROJECT_ID
 
     To empty the automated backup locations list, run:
 
-        $ gcloud bigtable instances tables update my-table \
-            --instance=my-instance --clear-automated-backup-locations
+        $ gcloud bigtable instances tables update TABLE_ID \
+            --instance=INSTANCE_ID --clear-automated-backup-locations \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - Cloud Bigtable table to update. The arguments in this
@@ -249,9 +260,10 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud bigtable instances tables update my-table \
-    --instance=my-instance \
-    --automated-backup-locations=projects/my-project/locations/us-central1-b,projects/my-project/locations/us-east1-c
+gcloud bigtable instances tables update TABLE_ID \
+    --instance=INSTANCE_ID \
+    --automated-backup-locations=projects/PROJECT_ID/locations/us-central1-b,projects/PROJECT_ID/locations/us-east1-c \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta bigtable instances tables update
@@ -304,10 +316,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`, `TABLE_ID`), also in their descriptions.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the flag description says "Locations are in the format projects/{project}/locations/{zone}" and gcloud 593.0.0 passes the values to the API unchanged (`api_lib/bigtable/tables.py`), but the example passes bare zone IDs (`us-central1-b,us-east1-c`); the runnable form uses full location names with the placeholder project `my-project`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/tables/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

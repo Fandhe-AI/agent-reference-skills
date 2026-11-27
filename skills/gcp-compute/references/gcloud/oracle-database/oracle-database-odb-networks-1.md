@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database odb-networks create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_ATTACHMENT_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks create - create a new OdbNetwork
@@ -31,7 +33,8 @@ EXAMPLES
 
         $ gcloud oracle-database odb-networks create my-odbnetwork \
             --location=us-east4 \
-            --network=projects/my-project/locations/global/networks/default
+            --network=projects/PROJECT_ID/locations/global/networks/default \
+            --project=PROJECT_ID
 
     To create an OdbNetwork with id my-odbnetwork with network
     projects/my-project/locations/global/networks/default and network
@@ -41,10 +44,9 @@ EXAMPLES
 
         $ gcloud oracle-database odb-networks create my-odbnetwork \
             --location=us-east4 \
-            --network=projects/my-project/locations/global/networks/\
-        default \
-            --psc-interface-config-network-attachment=projects/my-project/\
-        regions/us-east4/networkAttachments/my-network-attachment
+            --network=projects/PROJECT_ID/locations/global/networks/default \
+            --psc-interface-config-network-attachment=projects/PROJECT_ID/regions/us-east4/networkAttachments/NETWORK_ATTACHMENT_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbNetwork resource - Identifier. The name of the OdbNetwork resource in
@@ -179,15 +181,19 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud oracle-database odb-networks create my-odbnetwork \
     --location=us-east4 \
-    --network=projects/my-project/global/networks/default
+    --network=projects/PROJECT_ID/global/networks/default \
+    --project=PROJECT_ID
 
 gcloud oracle-database odb-networks create my-odbnetwork \
     --location=us-east4 \
-    --network=projects/my-project/global/networks/default \
-    --psc-interface-config-network-attachment=projects/my-project/regions/us-east4/networkAttachments/my-network-attachment
+    --network=projects/PROJECT_ID/global/networks/default \
+    --psc-interface-config-network-attachment=projects/PROJECT_ID/regions/us-east4/networkAttachments/NETWORK_ATTACHMENT_ID \
+    --project=PROJECT_ID
 ```
 
 ### gcloud oracle-database odb-networks delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -202,11 +208,12 @@ DESCRIPTION
     Delete an OdbNetwork.
 
 EXAMPLES
-    To delete an OdbNetwork with id my-odbnetwork in the location us-east4,
+    To delete an OdbNetwork with id ODB_NETWORK_ID in the location us-east4,
     run:
 
-        $ gcloud oracle-database odb-networks delete my-odbnetwork \
-            --location=us-east4
+        $ gcloud oracle-database odb-networks delete ODB_NETWORK_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbNetwork resource - The name of the resource in the following format:
@@ -271,6 +278,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks describe - get details of an OdbNetwork
@@ -283,10 +292,11 @@ DESCRIPTION
     Get details of an OdbNetwork.
 
 EXAMPLES
-    To get an OdbNetwork with id my-odbnetwork in the location us-east4, run:
+    To get an OdbNetwork with id ODB_NETWORK_ID in the location us-east4, run:
 
-        $ gcloud oracle-database odb-networks describe my-odbnetwork \
-            --location=us-east4
+        $ gcloud oracle-database odb-networks describe ODB_NETWORK_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbNetwork resource - The name of the OdbNetwork in the following format:
@@ -420,6 +430,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-dns-zones create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-dns-zones create - create a new
@@ -436,11 +448,12 @@ DESCRIPTION
 
 EXAMPLES
     To create OdbDnsZone with id my-odb-dns-zone with domain abc.example.com.
-    in the location us-east4 for a given OdbNetwork with id my-odbnetwork, run:
+    in the location us-east4 for a given OdbNetwork with id ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database odb-networks odb-dns-zones create \
-            my-odb-dns-zone --odb-network=my-odbnetwork \
-            --domain=abc.example.com. --location=us-east4
+            my-odb-dns-zone --odb-network=ODB_NETWORK_ID \
+            --domain=abc.example.com. --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbDnsZone resource - Identifier. The name of the OdbDnsZone resource in
@@ -541,6 +554,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-dns-zones delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_DNS_ZONE_ID`, `ODB_NETWORK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-dns-zones delete - delete an
@@ -555,11 +570,12 @@ DESCRIPTION
     Delete an OdbDnsZone.
 
 EXAMPLES
-    To delete an OdbDnsZone with id my-odb-dns-zone in the location us-east4
-    for a given OdbNetwork with id my-odbnetwork, run:
+    To delete an OdbDnsZone with id ODB_DNS_ZONE_ID in the location us-east4
+    for a given OdbNetwork with id ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database odb-networks odb-dns-zones delete \
-            my-odb-dns-zone --odb-network=my-odbnetwork --location=us-east4
+            ODB_DNS_ZONE_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbDnsZone resource - The name of the resource in the following format:
@@ -632,6 +648,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-dns-zones describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_DNS_ZONE_ID`, `ODB_NETWORK_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-dns-zones describe - get details of
@@ -646,11 +664,12 @@ DESCRIPTION
     Get details of an OdbDnsZone.
 
 EXAMPLES
-    To get an OdbDnsZone with id my-odb-dns-zone in the location us-east4 for a
-    given OdbNetwork with id my-odbnetwork, run:
+    To get an OdbDnsZone with id ODB_DNS_ZONE_ID in the location us-east4 for a
+    given OdbNetwork with id ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database odb-networks odb-dns-zones describe \
-            my-odb-dns-zone --odb-network=my-odbnetwork --location=us-east4
+            ODB_DNS_ZONE_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbDnsZone resource - The name of the OdbDnsZone in the following format:
@@ -809,6 +828,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-subnets create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-subnets create - create a new
@@ -827,12 +848,13 @@ DESCRIPTION
 EXAMPLES
     To create OdbSubnet with id my-odbsubnet with cidr-range 10.0.10.0/24 and
     the purpose of subnet is for client connections CLIENT_SUBNET in the
-    location us-east4 for a given OdbNetwork with id my-odbnetwork. run:
+    location us-east4 for a given OdbNetwork with id ODB_NETWORK_ID. run:
 
         $ gcloud oracle-database odb-networks odb-subnets create \
-            my-odbsubnet --odb-network=my-odbnetwork \
+            my-odbsubnet --odb-network=ODB_NETWORK_ID \
             --cidr-range=10.0.10.0/24 --purpose=CLIENT_SUBNET \
-            --location=us-east4
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbSubnet resource - Identifier. The name of the OdbSubnet resource in the
@@ -942,13 +964,16 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud oracle-database odb-networks odb-subnets create my-odbsubnet \
-    --odb-network=my-odbnetwork \
+    --odb-network=ODB_NETWORK_ID \
     --cidr-range=10.0.10.0/24 \
     --purpose=client-subnet \
-    --location=us-east4
+    --location=us-east4 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud oracle-database odb-networks odb-subnets delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -964,11 +989,12 @@ DESCRIPTION
     Delete an OdbSubnet.
 
 EXAMPLES
-    To delete an OdbSubnet with id my-odbsubnet in the location us-east4 for a
-    given OdbNetwork with id my-odbnetwork, run:
+    To delete an OdbSubnet with id ODB_SUBNET_ID in the location us-east4 for a
+    given OdbNetwork with id ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database odb-networks odb-subnets delete \
-            my-odbsubnet --odb-network=my-odbnetwork --location=us-east4
+            ODB_SUBNET_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbSubnet resource - The name of the resource in the following format:
@@ -1040,6 +1066,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-subnets describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-subnets describe - get details of
@@ -1054,11 +1082,12 @@ DESCRIPTION
     Get details of an OdbSubnet.
 
 EXAMPLES
-    To get an OdbSubnet with id my-odbsubnet in the location us-east4 for a
-    given OdbNetwork with id my-odbnetwork, run:
+    To get an OdbSubnet with id ODB_SUBNET_ID in the location us-east4 for a
+    given OdbNetwork with id ODB_NETWORK_ID, run:
 
         $ gcloud oracle-database odb-networks odb-subnets describe \
-            my-odbsubnet --odb-network=my-odbnetwork --location=us-east4
+            ODB_SUBNET_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbSubnet resource - The name of the OdbSubnet in the following format:
@@ -1215,6 +1244,8 @@ API REFERENCE
 
 ### gcloud oracle-database odb-networks odb-subnets update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database odb-networks odb-subnets update - update labels of
@@ -1233,24 +1264,27 @@ DESCRIPTION
     use --update-labels, --remove-labels or --clear-labels to manage them.
 
 EXAMPLES
-    To add or update labels on an OdbSubnet with id my-odbsubnet in the
+    To add or update labels on an OdbSubnet with id ODB_SUBNET_ID in the
     location us-east4, run:
 
         $ gcloud oracle-database odb-networks odb-subnets update \
-            my-odbsubnet --odb-network=my-odbnetwork --location=us-east4 \
-            --update-labels=env=prod,team=oasis
+            ODB_SUBNET_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the OdbSubnet, run:
 
         $ gcloud oracle-database odb-networks odb-subnets update \
-            my-odbsubnet --odb-network=my-odbnetwork --location=us-east4 \
-            --remove-labels=team
+            ODB_SUBNET_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the OdbSubnet, run:
 
         $ gcloud oracle-database odb-networks odb-subnets update \
-            my-odbsubnet --odb-network=my-odbnetwork --location=us-east4 \
-            --clear-labels
+            ODB_SUBNET_ID --odb-network=ODB_NETWORK_ID --location=us-east4 \
+            --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      OdbSubnet resource - Identifier. The name of the OdbSubnet resource in the
@@ -1397,11 +1431,14 @@ API REFERENCE
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NETWORK_ATTACHMENT_ID`, `ODB_DNS_ZONE_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example gives the VPC network as `projects/my-project/locations/global/networks/default`, but the `--network` resource format in the same help is `projects/{project}/global/networks/{network}`; the runnable form uses `projects/my-project/global/networks/default`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes enum choices as uppercase API names (for example `LICENSE_INCLUDED`, `MONDAY`, `CLIENT_SUBNET`), while the flag descriptions list the choices in lowercase with hyphens (`license-included`, `monday`, `client-subnet`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names). Flags whose description gives no fixed list of choices (such as `--properties-deployment-type` and `--properties-environment-type`) keep the official values.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/odb-networks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -19,9 +19,9 @@
 | gcloud compute backend-buckets set-iam-policy | 3 commands (alpha, beta, ga); compute backend-buckets set-iam-policy … | [compute-backend-buckets-set-iam-policy.md](./compute-backend-buckets-set-iam-policy.md) |
 | gcloud compute backend-buckets test-iam-permissions | 3 commands (alpha, beta, ga); compute backend-buckets test-iam-permissions … | [compute-backend-buckets-test-iam-permissions.md](./compute-backend-buckets-test-iam-permissions.md) |
 | gcloud compute backend-buckets update | 3 commands (alpha, beta, ga); compute backend-buckets update … | [compute-backend-buckets-update.md](./compute-backend-buckets-update.md) |
-| gcloud compute backend-services (part 1) | 4 commands (alpha, beta, ga); compute backend-services add-backend … | [compute-backend-services-1.md](./compute-backend-services-1.md) |
-| gcloud compute backend-services (part 2) | 6 commands (alpha, beta, ga); compute backend-services create … | [compute-backend-services-2.md](./compute-backend-services-2.md) |
-| gcloud compute backend-services (part 3) | 10 commands (alpha, beta, ga); compute backend-services get-health … | [compute-backend-services-3.md](./compute-backend-services-3.md) |
+| gcloud compute backend-services (part 1) | 4 commands (ga); compute backend-services add-backend … | [compute-backend-services-1.md](./compute-backend-services-1.md) |
+| gcloud compute backend-services (part 2) | 6 commands (ga); compute backend-services create … | [compute-backend-services-2.md](./compute-backend-services-2.md) |
+| gcloud compute backend-services (part 3) | 10 commands (ga); compute backend-services get-health … | [compute-backend-services-3.md](./compute-backend-services-3.md) |
 | gcloud compute backend-services (part 4) | compute backend-services update | [compute-backend-services-4.md](./compute-backend-services-4.md) |
 | gcloud compute backend-services (part 5) | 48 commands (alpha, beta, ga); compute backend-services update-backend … | [compute-backend-services-5.md](./compute-backend-services-5.md) |
 | gcloud compute commitments | 19 commands (alpha, beta, ga); compute commitments create … | [compute-commitments.md](./compute-commitments.md) |
@@ -184,7 +184,7 @@
 | gcloud compute instance-groups unmanaged set-named-ports | 3 commands (alpha, beta, ga); compute instance-groups unmanaged set-named-ports … | [compute-instance-groups-unmanaged-set-named-ports.md](./compute-instance-groups-unmanaged-set-named-ports.md) |
 | gcloud compute instance-templates (part 1) | compute instance-templates add-iam-policy-binding | [compute-instance-templates-1.md](./compute-instance-templates-1.md) |
 | gcloud compute instance-templates (part 2) | compute instance-templates create | [compute-instance-templates-2.md](./compute-instance-templates-2.md) |
-| gcloud compute instance-templates (part 3) | 7 commands (alpha, beta, ga); compute instance-templates create-with-container … | [compute-instance-templates-3.md](./compute-instance-templates-3.md) |
+| gcloud compute instance-templates (part 3) | 7 commands (ga); compute instance-templates create-with-container … | [compute-instance-templates-3.md](./compute-instance-templates-3.md) |
 | gcloud compute instance-templates (part 4) | 27 commands (alpha, beta, ga); compute instance-templates remove-iam-policy-binding … | [compute-instance-templates-4.md](./compute-instance-templates-4.md) |
 | gcloud compute instances add-access-config | 3 commands (alpha, beta, ga); compute instances add-access-config … | [compute-instances-add-access-config.md](./compute-instances-add-access-config.md) |
 | gcloud compute instances add-iam-policy-binding | 3 commands (alpha, beta, ga); compute instances add-iam-policy-binding … | [compute-instances-add-iam-policy-binding.md](./compute-instances-add-iam-policy-binding.md) |
@@ -197,7 +197,7 @@
 | gcloud compute instances bulk create | 3 commands (alpha, beta, ga); compute instances bulk create … | [compute-instances-bulk-create.md](./compute-instances-bulk-create.md) |
 | gcloud compute instances config export | alpha compute instances config export | [compute-instances-config-export.md](./compute-instances-config-export.md) |
 | gcloud compute instances create (part 1) | compute instances create | [compute-instances-create-1.md](./compute-instances-create-1.md) |
-| gcloud compute instances create (part 2) | 2 commands (alpha, beta, ga); beta compute instances create … | [compute-instances-create-2.md](./compute-instances-create-2.md) |
+| gcloud compute instances create (part 2) | 2 commands (alpha, beta); beta compute instances create … | [compute-instances-create-2.md](./compute-instances-create-2.md) |
 | gcloud compute instances create-with-container | 3 commands (alpha, beta, ga); compute instances create-with-container … | [compute-instances-create-with-container.md](./compute-instances-create-with-container.md) |
 | gcloud compute instances delete | 3 commands (alpha, beta, ga); compute instances delete … | [compute-instances-delete.md](./compute-instances-delete.md) |
 | gcloud compute instances delete-access-config | 3 commands (alpha, beta, ga); compute instances delete-access-config … | [compute-instances-delete-access-config.md](./compute-instances-delete-access-config.md) |
@@ -498,7 +498,7 @@
 | gcloud compute snapshot-recycle-bin-policy | 4 commands (alpha, beta); beta compute snapshot-recycle-bin-policy describe … | [compute-snapshot-recycle-bin-policy.md](./compute-snapshot-recycle-bin-policy.md) |
 | gcloud compute snapshot-settings | 6 commands (alpha, beta, ga); compute snapshot-settings describe … | [compute-snapshot-settings.md](./compute-snapshot-settings.md) |
 | gcloud compute snapshots (part 1) | 35 commands (alpha, beta, ga); compute snapshots add-iam-policy-binding … | [compute-snapshots-1.md](./compute-snapshots-1.md) |
-| gcloud compute snapshots (part 2) | 6 commands (alpha, beta, ga); alpha compute snapshots remove-iam-policy-binding … | [compute-snapshots-2.md](./compute-snapshots-2.md) |
+| gcloud compute snapshots (part 2) | 6 commands (alpha); alpha compute snapshots remove-iam-policy-binding … | [compute-snapshots-2.md](./compute-snapshots-2.md) |
 | gcloud compute sole-tenancy node-groups | 39 commands (alpha, beta, ga); compute sole-tenancy node-groups add-iam-policy-binding … | [compute-sole-tenancy-node-groups.md](./compute-sole-tenancy-node-groups.md) |
 | gcloud compute sole-tenancy node-templates | 27 commands (alpha, beta, ga); compute sole-tenancy node-templates add-iam-policy-binding … | [compute-sole-tenancy-node-templates.md](./compute-sole-tenancy-node-templates.md) |
 | gcloud compute sole-tenancy node-types | 6 commands (alpha, beta, ga); compute sole-tenancy node-types describe … | [compute-sole-tenancy-node-types.md](./compute-sole-tenancy-node-types.md) |

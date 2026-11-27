@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable clusters create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable clusters create - create a bigtable cluster
@@ -32,16 +34,18 @@ DESCRIPTION
     Create a bigtable cluster.
 
 EXAMPLES
-    To add a cluster in zone us-east1-c to the instance with id my-instance-id,
+    To add a cluster in zone us-east1-c to the instance with id INSTANCE_ID,
     run:
 
         $ gcloud bigtable clusters create my-cluster-id \
-            --instance=my-instance-id --zone=us-east1-c
+            --instance=INSTANCE_ID --zone=us-east1-c \
+            --project=PROJECT_ID
 
     To add a cluster with 10 nodes, run:
 
         $ gcloud bigtable clusters create my-cluster-id \
-            --instance=my-instance-id --zone=us-east1-c --num-nodes=10
+            --instance=INSTANCE_ID --zone=us-east1-c --num-nodes=10 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - The cluster to describe. The arguments in this group
@@ -176,6 +180,8 @@ NOTES
 
 ### gcloud bigtable clusters delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable clusters delete - delete a bigtable cluster
@@ -190,8 +196,9 @@ DESCRIPTION
 EXAMPLES
     To delete a cluster, run:
 
-        $ gcloud bigtable clusters delete my-cluster-id \
-            --instance=my-instance-id
+        $ gcloud bigtable clusters delete CLUSTER_ID \
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - The cluster to delete. The arguments in this group can
@@ -241,6 +248,8 @@ NOTES
 
 ### gcloud bigtable clusters describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable clusters describe - describe an existing Bigtable cluster
@@ -255,8 +264,9 @@ DESCRIPTION
 EXAMPLES
     To view a cluster's description, run:
 
-        $ gcloud bigtable clusters describe my-cluster-id \
-            --instance=my-instance-id
+        $ gcloud bigtable clusters describe CLUSTER_ID \
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - The cluster to describe. The arguments in this group
@@ -396,6 +406,8 @@ NOTES
 
 ### gcloud bigtable clusters update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLUSTER_ID`, `INSTANCE_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable clusters update - update a Bigtable cluster's number of
@@ -416,8 +428,9 @@ DESCRIPTION
 EXAMPLES
     To update a cluster to 10 nodes, run:
 
-        $ gcloud bigtable clusters update my-cluster-id \
-            --instance=my-instance-id --num-nodes=10
+        $ gcloud bigtable clusters update CLUSTER_ID \
+            --instance=INSTANCE_ID --num-nodes=10 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Cluster resource - The cluster to update. The arguments in this group can
@@ -650,8 +663,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLUSTER_ID`, `INSTANCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/clusters (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

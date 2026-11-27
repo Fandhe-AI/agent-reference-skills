@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database cloud-exadata-infrastructures configure-exascale
 
+Adapted (not in the official docs): in this help text, the `configure-exascale` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-exadata-infrastructures configure-exascale -
@@ -29,11 +31,12 @@ DESCRIPTION
 
 EXAMPLES
     To configure Exascale for a Cloud Exadata Infrastructure with id
-    my-instance in the location us-east4 with 1000 GB of total storage, run:
+    CLOUD_EXADATA_INFRASTRUCTURE_ID in the location us-east4 with 1000 GB of total storage, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures \
-            configure-exascale my-instance --location=us-east4 \
-            --total-storage-size-gb=1000
+            configure-exascale CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 \
+            --total-storage-size-gb=1000 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudExadataInfrastructure resource - The name of the Cloud Exadata
@@ -100,6 +103,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-exadata-infrastructures create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-exadata-infrastructures create - create a new
@@ -141,7 +146,8 @@ EXAMPLES
         $ gcloud oracle-database cloud-exadata-infrastructures create \
             my-instance --location=us-east4 --display-name="my instance" \
             --properties-shape=Exadata.FOO --properties-compute-count=2 \
-            --properties-storage-count=3
+            --properties-storage-count=3 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudExadataInfrastructure resource - Identifier. The name of the Exadata
@@ -487,6 +493,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-exadata-infrastructures delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-exadata-infrastructures delete - delete an
@@ -501,11 +509,12 @@ DESCRIPTION
     Delete an ExadataInfrastructure.
 
 EXAMPLES
-    To delete a ExadataInfrastructure with id my-instance in the location
+    To delete a ExadataInfrastructure with id CLOUD_EXADATA_INFRASTRUCTURE_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures delete \
-            my-instance --location=us-east4
+            CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudExadataInfrastructure resource - The name of the Cloud Exadata
@@ -577,6 +586,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-exadata-infrastructures describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-exadata-infrastructures describe - get details
@@ -591,11 +602,12 @@ DESCRIPTION
     Get details of a ExadataInfrastructure.
 
 EXAMPLES
-    To get a ExadataInfrastructure with id my-instance in the location
+    To get a ExadataInfrastructure with id CLOUD_EXADATA_INFRASTRUCTURE_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures describe \
-            my-instance --location=us-east4
+            CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudExadataInfrastructure resource - The name of the Cloud Exadata
@@ -734,6 +746,8 @@ API REFERENCE
 
 ### gcloud oracle-database cloud-exadata-infrastructures update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database cloud-exadata-infrastructures update - update labels
@@ -753,22 +767,25 @@ DESCRIPTION
     manage them.
 
 EXAMPLES
-    To add or update labels on an ExadataInfrastructure with id my-instance in
+    To add or update labels on an ExadataInfrastructure with id CLOUD_EXADATA_INFRASTRUCTURE_ID in
     the location us-east4, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures update \
-            my-instance --location=us-east4 \
-            --update-labels=env=prod,team=oasis
+            CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 \
+            --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the ExadataInfrastructure, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures update \
-            my-instance --location=us-east4 --remove-labels=team
+            CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the ExadataInfrastructure, run:
 
         $ gcloud oracle-database cloud-exadata-infrastructures update \
-            my-instance --location=us-east4 --clear-labels
+            CLOUD_EXADATA_INFRASTRUCTURE_ID --location=us-east4 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      CloudExadataInfrastructure resource - Identifier. The name of the Exadata
@@ -909,8 +926,10 @@ API REFERENCE
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `configure-exascale` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CLOUD_EXADATA_INFRASTRUCTURE_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/cloud-exadata-infrastructures (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
