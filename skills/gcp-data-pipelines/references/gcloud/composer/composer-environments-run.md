@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud composer environments run
 
+Adapted (not in the official docs): in this help text, the examples, and the example in the `[-- CMD_ARGS ...]` description, add `--project=PROJECT_ID` and `--location=LOCATION` (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud composer environments run - run an Airflow sub-command remotely in a
@@ -31,7 +33,7 @@ DESCRIPTION
 EXAMPLES
     The following command in environments with Airflow 2:
 
-        gcloud composer environments run myenv dags trigger -- some_dag --run_id=foo
+        gcloud composer environments run myenv dags trigger --project=PROJECT_ID --location=LOCATION -- some_dag --run_id=foo
 
     is equivalent to running the following command from a shell inside the
     my-environment environment:
@@ -40,7 +42,7 @@ EXAMPLES
 
     The same command, but for environments with Airflow 1.10.14+:
 
-        gcloud composer environments run myenv trigger_dag -- some_dag --run_id=foo
+        gcloud composer environments run myenv trigger_dag --project=PROJECT_ID --location=LOCATION -- some_dag --run_id=foo
 
     is equivalent to running the following command from a shell inside the
     my-environment environment:
@@ -49,7 +51,7 @@ EXAMPLES
 
     The following command (for environments with Airflow 1.10.14+):
 
-        gcloud composer environments run myenv dags list
+        gcloud composer environments run myenv dags list --project=PROJECT_ID --location=LOCATION
 
     is equivalent to running the following command from a shell inside the
     my-environment environment:
@@ -121,7 +123,7 @@ POSITIONAL ARGUMENTS
         The '--' argument must be specified between gcloud specific args on the
         left and CMD_ARGS on the right. Example:
 
-        gcloud composer environments run myenv trigger_dag -- some_dag
+        gcloud composer environments run myenv trigger_dag --project=PROJECT_ID --location=LOCATION -- some_dag
         --run_id=foo
 
 GCLOUD WIDE FLAGS
@@ -177,9 +179,11 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `run` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs: the examples of `gcloud composer environments run` (the three in EXAMPLES and the one in the `[-- CMD_ARGS ...]` description) are lines without `$ `, which name the environment by the short ID `myenv` and pass neither `--location` nor the project; the SYNOPSIS is `(ENVIRONMENT : --location=LOCATION)`, and the help lists for the location attribute only a fully specified name, `--location` or the property `composer/location`. This page adds `--project=PROJECT_ID` and `--location=LOCATION` before `--` (or at the end), as for the other examples that change resources (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
 - Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/composer/environments/run (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
