@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute backend-buckets remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`BACKEND_BUCKET_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute backend-buckets remove-iam-policy-binding - remove an IAM
@@ -25,25 +27,28 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of
-    'roles/compute.loadBalancerServiceUser' for the user 'test-user@gmail.com'
-    with backend bucket 'my-backend-bucket' and region 'REGION', run:
+    'roles/compute.loadBalancerServiceUser' for the user 'PRINCIPAL_EMAIL'
+    with backend bucket 'BACKEND_BUCKET_ID' and region 'REGION', run:
 
         $ gcloud compute backend-buckets remove-iam-policy-binding \
-          my-backend-bucket --region=REGION \
-          --member='user:test-user@gmail.com' \
-          --role='roles/compute.loadBalancerServiceUser'
+          BACKEND_BUCKET_ID --region=REGION \
+          --member='user:PRINCIPAL_EMAIL' \
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
     To remove an IAM policy binding for the role of
-    'roles/compute.loadBalancerServiceUser' for the user 'test-user@gmail.com'
-    with globalbackend bucket 'my-backend-bucket', run either of the following:
+    'roles/compute.loadBalancerServiceUser' for the user 'PRINCIPAL_EMAIL'
+    with globalbackend bucket 'BACKEND_BUCKET_ID', run either of the following:
 
         $ gcloud compute backend-buckets remove-iam-policy-binding \
-          my-backend-bucket --global --member='user:test-user@gmail.com' \
-          --role='roles/compute.loadBalancerServiceUser'
+          BACKEND_BUCKET_ID --global --member='user:PRINCIPAL_EMAIL' \
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
         $ gcloud compute backend-buckets remove-iam-policy-binding \
-          my-backend-bucket --member='user:test-user@gmail.com' \
-          --role='roles/compute.loadBalancerServiceUser'
+          BACKEND_BUCKET_ID --member='user:PRINCIPAL_EMAIL' \
+          --role='roles/compute.loadBalancerServiceUser' \
+          --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -61,13 +66,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -136,8 +141,11 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (IAM policy examples): the `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`BACKEND_BUCKET_ID`), also in their descriptions.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/backend-buckets/remove-iam-policy-binding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

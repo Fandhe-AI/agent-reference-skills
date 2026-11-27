@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute composite-health-checks create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute composite-health-checks create - create a composite health
@@ -30,7 +32,8 @@ EXAMPLES
 
         $ gcloud compute composite-health-checks create \
             <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
-            --health-sources=my-hs --health-destination=my-fr
+            --health-sources=my-hs --health-destination=my-fr \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Composite health check resource - The name of the composite health check
@@ -109,6 +112,8 @@ NOTES
 
 ### gcloud compute composite-health-checks delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute composite-health-checks delete - delete a composite health
@@ -126,7 +131,8 @@ EXAMPLES
     To delete a single composite health check, run the following command:
 
         $ gcloud compute composite-health-checks delete \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION>
+            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Composite health check resource - Name of the composite health check you
@@ -188,6 +194,8 @@ NOTES
 
 ### gcloud compute composite-health-checks describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute composite-health-checks describe - describe a composite
@@ -205,7 +213,8 @@ EXAMPLES
     the following command:
 
         $ gcloud compute composite-health-checks describe \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION>
+            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Composite health check resource - Name of the composite health check you
@@ -389,6 +398,8 @@ NOTES
 
 ### gcloud compute composite-health-checks test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute composite-health-checks test-iam-permissions - test IAM
@@ -410,7 +421,8 @@ EXAMPLES
 
         $ gcloud compute composite-health-checks test-iam-permissions \
             my-composite-health-check --region=us-central1 \
-            --permissions=compute.regionCompositeHealthChecks.get
+            --permissions=compute.regionCompositeHealthChecks.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Composite health check resource - The composite health check for which to
@@ -471,6 +483,8 @@ NOTES
 
 ### gcloud compute composite-health-checks update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute composite-health-checks update - update a composite health
@@ -491,7 +505,8 @@ EXAMPLES
 
         $ gcloud compute composite-health-checks update \
             <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
-            --health-destination=my-new-fr
+            --health-destination=my-new-fr \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Composite health check resource - The name of the composite health check
@@ -760,9 +775,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute composite-health-checks list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute composite-health-checks list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/composite-health-checks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

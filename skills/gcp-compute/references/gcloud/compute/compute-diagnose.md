@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute diagnose export-logs
 
+Adapted (not in the official docs): in this help text, the `export-logs` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute diagnose export-logs - triggers instance to gather logs and
@@ -27,7 +29,8 @@ EXAMPLES
     To export logs and upload them to a Cloud Storage Bucket, run:
 
         $ gcloud compute diagnose export-logs example-instance \
-            --zone=us-central1
+            --zone=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_NAME
@@ -85,10 +88,13 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud compute diagnose export-logs example-instance \
-    --zone=us-central1-a
+    --zone=us-central1-a \
+    --project=PROJECT_ID
 ```
 
 ### gcloud compute diagnose routes
+
+Adapted (not in the official docs): in this help text, the `routes` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -120,7 +126,8 @@ DESCRIPTION
 EXAMPLES
     To route to/from Compute Engine virtual machine instances, run:
 
-        $ gcloud compute diagnose routes
+        $ gcloud compute diagnose routes \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      [NAME ...]
@@ -311,10 +318,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `export-logs` / `routes` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `export-logs` example passes `--zone=us-central1`, which is a region, not a zone (`--zone=ZONE` is the zone of the instance); the runnable form uses `--zone=us-central1-a` (use the zone of your VM).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/diagnose (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

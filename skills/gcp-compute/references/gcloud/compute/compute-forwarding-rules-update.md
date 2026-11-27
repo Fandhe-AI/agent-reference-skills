@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute forwarding-rules update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`NAME --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute forwarding-rules update - update a Compute Engine forwarding
@@ -37,22 +39,26 @@ EXAMPLES
     To update the forwarding rule to allow global access, run:
 
         $ gcloud compute forwarding-rules update example-fr \
-            --allow-global-access --region=us-central1
+            --allow-global-access --region=us-central1 \
+            --project=PROJECT_ID
 
     To add/update labels k0 and k1 and remove labels with key k3, run:
 
         $ gcloud compute forwarding-rules update example-fr \
             --region=us-central1 --update-labels=k0=value1,k1=value2 \
-            --remove-labels=k3
+            --remove-labels=k3 \
+            --project=PROJECT_ID
 
     Labels can be used to identify the forwarding rule and to filter them as in
 
-        $ gcloud compute forwarding-rules list --filter='labels.k1:value2'
+        $ gcloud compute forwarding-rules list --filter='labels.k1:value2' \
+            --project=PROJECT_ID
 
     To list existing labels, run:
 
         $ gcloud compute forwarding-rules describe example-fr \
-            --format="default(labels)"
+            --format="default(labels)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -142,11 +148,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud compute forwarding-rules update --clear-labels
+              $ gcloud compute forwarding-rules update NAME --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud compute forwarding-rules update --clear-labels \
+              $ gcloud compute forwarding-rules update NAME --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -242,8 +248,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute forwarding-rules update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/forwarding-rules/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

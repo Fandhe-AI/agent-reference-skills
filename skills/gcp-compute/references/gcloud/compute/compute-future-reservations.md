@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute future-reservations cancel
 
+Adapted (not in the official docs): in this help text, the `cancel` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute future-reservations cancel - cancel a Compute Engine future
@@ -25,8 +27,9 @@ DESCRIPTION
 EXAMPLES
     To cancel a given Compute Engine future reservation, run:
 
-        $ gcloud compute future-reservations cancel my-reservation \
-            --zone=ZONE
+        $ gcloud compute future-reservations cancel FUTURE_RESERVATION_ID \
+            --zone=ZONE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Future reservation resource - The name of the future reservation to
@@ -425,6 +428,8 @@ NOTES
 
 ### gcloud compute future-reservations delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute future-reservations delete - delete a Compute Engine future
@@ -440,8 +445,9 @@ DESCRIPTION
 EXAMPLES
     To delete a given Compute Engine future reservation, run:
 
-        $ gcloud compute future-reservations delete my-reservation \
-            --zone=ZONE
+        $ gcloud compute future-reservations delete FUTURE_RESERVATION_ID \
+            --zone=ZONE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Future reservation resource - The name of the future reservation to
@@ -503,6 +509,8 @@ NOTES
 
 ### gcloud compute future-reservations describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute future-reservations describe - show details about a Compute
@@ -518,8 +526,9 @@ DESCRIPTION
 EXAMPLES
     To describe a given Compute Engine future reservation, run:
 
-        $ gcloud compute future-reservations describe my-reservation \
-            --zone=ZONE
+        $ gcloud compute future-reservations describe FUTURE_RESERVATION_ID \
+            --zone=ZONE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Future reservation resource - The name of the future reservation to
@@ -650,6 +659,8 @@ gcloud compute future-reservations list
 
 ### gcloud compute future-reservations update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`FUTURE_RESERVATION_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute future-reservations update - update Compute Engine future
@@ -685,9 +696,10 @@ EXAMPLES
     To update total count, start and end time of a Compute Engine future
     reservation in us-central1-a, run:
 
-        $ gcloud compute future-reservations update my-future-reservation \
+        $ gcloud compute future-reservations update FUTURE_RESERVATION_ID \
           --total-count=1000 --start-time=2021-11-10T07:00:00Z \
-          --end-time=2021-12-10T07:00:00Z --zone=us-central1-a
+          --end-time=2021-12-10T07:00:00Z --zone=us-central1-a \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      FUTURE_RESERVATION
@@ -1185,10 +1197,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`FUTURE_RESERVATION_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example ("To list all Compute Engine future reservations") passes the positional argument `my-future-reservation`, but the `list` SYNOPSIS takes no positional arguments; the runnable form drops it (use `--filter` to narrow the list).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/future-reservations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

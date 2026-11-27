@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute images create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute images create - create Compute Engine images
@@ -56,34 +58,39 @@ EXAMPLES
     run:
 
         $ gcloud compute images create my-image --source-disk=my-disk \
-          --source-disk-zone=us-east1-a
+          --source-disk-zone=us-east1-a \
+          --project=PROJECT_ID
 
     To create an image 'my-image' from a disk 'my-disk' in zone 'us-east1-a'
-    with source disk project 'source-disk-project' run:
+    with source disk project 'SOURCE_DISK_PROJECT' run:
 
         $ gcloud compute images create my-image --source-disk=my-disk \
           --source-disk-zone=us-east1-a \
-          --source-disk-project=source-disk-project
+          --source-disk-project=SOURCE_DISK_PROJECT \
+          --project=PROJECT_ID
 
-    To create an image 'my-image' from another image 'source-image' with source
-    image project 'source-image-project', run:
+    To create an image 'my-image' from another image 'SOURCE_IMAGE' with source
+    image project 'SOURCE_IMAGE_PROJECT', run:
 
         $ gcloud compute images create my-image \
-          --source-image=source-image \
-          --source-image-project=source-image-project
+          --source-image=SOURCE_IMAGE \
+          --source-image-project=SOURCE_IMAGE_PROJECT \
+          --project=PROJECT_ID
 
     To create an image 'my-image' from the latest non-deprecated image in the
-    family 'source-image-family' with source image project
-    'source-image-project', run:
+    family 'SOURCE_IMAGE_FAMILY' with source image project
+    'SOURCE_IMAGE_PROJECT', run:
 
         $ gcloud compute images create my-image \
-          --source-image-family=source-image-family \
-          --source-image-project=source-image-project
+          --source-image-family=SOURCE_IMAGE_FAMILY \
+          --source-image-project=SOURCE_IMAGE_PROJECT \
+          --project=PROJECT_ID
 
-    To create an image 'my-image' from a snapshot 'source-snapshot', run:
+    To create an image 'my-image' from a snapshot 'SOURCE_SNAPSHOT', run:
 
         $ gcloud compute images create my-image \
-          --source-snapshot=source-snapshot
+          --source-snapshot=SOURCE_SNAPSHOT \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      IMAGE_NAME
@@ -369,9 +376,10 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`source-disk-project`, `source-image`, `source-image-family`, `source-image-project`, `source-snapshot`) are written as placeholders (`SOURCE_DISK_PROJECT`, `SOURCE_IMAGE`, `SOURCE_IMAGE_FAMILY`, `SOURCE_IMAGE_PROJECT`, `SOURCE_SNAPSHOT`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute images create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute images create --require-csek-key-create`: "The --require-csek-key-create flag is deprecated. Enabled by default, use --no-require-csek-key-create to disable.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/images/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
