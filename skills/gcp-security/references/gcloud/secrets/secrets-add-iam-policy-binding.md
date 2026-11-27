@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud secrets add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud secrets add-iam-policy-binding - add IAM policy binding to a secret
@@ -26,11 +28,11 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of
-    'roles/secretmanager.secretAccessor' for the user 'test-user@gmail.com' on
+    'roles/secretmanager.secretAccessor' for the user 'PRINCIPAL_EMAIL' on
     my-secret, run:
 
         $ gcloud secrets add-iam-policy-binding my-secret \
-            --member='user:test-user@gmail.com' \
+            --member='user:PRINCIPAL_EMAIL' \
             --role='roles/secretmanager.secretAccessor'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
@@ -60,9 +62,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -161,8 +163,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/secrets/add-iam-policy-binding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

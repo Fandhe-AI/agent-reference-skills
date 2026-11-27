@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud storage buckets update
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage buckets update - update bucket settings
@@ -190,7 +192,7 @@ FLAGS
      --add-acl-grant=[ACL_GRANT,...]
         Key-value pairs mirroring the JSON accepted by your cloud provider. For
         example, for Cloud
-        Storage,--add-acl-grant=entity=user-tim@gmail.com,role=OWNER
+        Storage,--add-acl-grant=entity=user-tim@example.com,role=OWNER
 
      --canned-acl=PREDEFINED_ACL, --predefined-acl=PREDEFINED_ACL, -a PREDEFINED_ACL
         Applies predefined, or "canned," ACLs to a resource. See docs for a
@@ -200,7 +202,7 @@ FLAGS
      --remove-acl-grant=REMOVE_ACL_GRANT
         Key-value pairs mirroring the JSON accepted by your cloud provider. For
         example, for Cloud Storage, --remove-acl-grant=ENTITY, where ENTITY has
-        a valid ACL entity format, such as user-tim@gmail.com, group-admins,
+        a valid ACL entity format, such as user-tim@example.com, group-admins,
         allUsers, etc.
 
      --add-default-object-acl-grant=[DEFAULT_OBJECT_ACL_GRANT,...]
@@ -478,10 +480,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `user-tim@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `user-tim@example.com` for `user-tim@gmail.com`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `--ip-filter-file` JSON example ends the `vpcNetworkSources` array with a trailing comma after the last element, which is not valid JSON; the runnable form writes the file without it. It also replaces the allow-all range `0.0.0.0/0` with example ranges (`203.0.113.0/24`, a documentation range, and `10.0.0.0/24`); list the ranges that must reach the bucket, since an enabled IP filter blocks requests from every other address.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/buckets/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

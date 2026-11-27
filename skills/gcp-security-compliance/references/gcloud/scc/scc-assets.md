@@ -430,6 +430,8 @@ gcloud scc assets group 123456 \
 
 ### gcloud scc assets list
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud scc assets list - list Cloud Security Command Center assets
@@ -494,14 +496,14 @@ EXAMPLES
         \"//cloudresourcemanager.googleapis.com/projects/5678\" OR \
             security_center_properties.resource_parent = "\78910\""
 
-    List all projects that are owned by a user:someone@domain.com. Notice the
+    List all projects that are owned by a user:someone@example.com. Notice the
     usage of : which enforces partial matching.
 
         $ gcloud scc assets list 123456 \
             --filter="security_center_properties.resource_type = \
         \"google.cloud.resourcemanager.Project\" AND \
             security_center_properties.resource_owners : \
-            \"user:someone@domain.com\""
+            \"user:someone@example.com\""
 
     List assets and add a state_change property that indicates if the asset was
     added, removed, or remained present during the past 24 hours period:
@@ -1113,13 +1115,14 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `someone@domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `someone@example.com` for `someone@domain.com`.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud scc assets describe`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets get-parent`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets get-project`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets group`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets list`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets list-marks`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page)."; `gcloud scc assets run-discovery`: "Security Command Center Asset APIs are deprecated and will be removed on or after June 26, 2024. Use Cloud Asset Inventory instead (gcloud asset) (https://cloud.google.com/sdk/gcloud/reference/asset). For more information, see the deprecation notice at Assets Page (https://cloud.google.com/security-command-center/docs/how-to-use-security-command-center#assets_page).".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `list` example for "projects: 5678 OR 78910" writes the second value as `"\78910\""`, which leaves a quotation open, so the shell keeps reading; the runnable form writes it like the first value of the same filter: `\"//cloudresourcemanager.googleapis.com/projects/78910\"`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the project and folder `describe` examples pass `projects/example-project/assets/5678` and `folders/456/assets/5678` without `--asset` or `--resource-name`; gcloud 593.0.0 fails with "Exactly one of (--asset | --resource-name) must be specified." (SYNOPSIS: `[PARENT] (--asset=ASSET | --resource-name=RESOURCE_NAME)`), so the runnable form passes the parent and the asset ID 5678 as `--asset=5678`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the project and folder `list-marks` examples pass both a full asset name and `--organization=123456`; gcloud 593.0.0 rejects the combination ("Only provide a full resouce name (organizations/123/assets/456) or an --organization flag, not both."), so the runnable form drops `--organization`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/scc/assets (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

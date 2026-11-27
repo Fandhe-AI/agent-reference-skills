@@ -369,6 +369,8 @@ NOTES
 
 ### gcloud storage objects update
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud storage objects update - update Cloud Storage objects
@@ -498,7 +500,7 @@ FLAGS
      --add-acl-grant=[ACL_GRANT,...]
         Key-value pairs mirroring the JSON accepted by your cloud provider. For
         example, for Cloud
-        Storage,--add-acl-grant=entity=user-tim@gmail.com,role=OWNER
+        Storage,--add-acl-grant=entity=user-tim@example.com,role=OWNER
 
      --canned-acl=PREDEFINED_ACL, --predefined-acl=PREDEFINED_ACL, -a PREDEFINED_ACL
         Applies predefined, or "canned," ACLs to a resource. See docs for a
@@ -516,7 +518,7 @@ FLAGS
      --remove-acl-grant=REMOVE_ACL_GRANT
         Key-value pairs mirroring the JSON accepted by your cloud provider. For
         example, for Cloud Storage, --remove-acl-grant=ENTITY, where ENTITY has
-        a valid ACL entity format, such as user-tim@gmail.com, group-admins,
+        a valid ACL entity format, such as user-tim@example.com, group-admins,
         allUsers, etc.
 
 ENCRYPTION FLAGS
@@ -795,8 +797,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `user-tim@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `user-tim@example.com` for `user-tim@gmail.com`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/storage/objects (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
