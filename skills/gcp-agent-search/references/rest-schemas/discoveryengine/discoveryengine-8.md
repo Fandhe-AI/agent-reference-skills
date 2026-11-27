@@ -765,7 +765,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 ### Example `GoogleCloudDiscoveryengineV1alphaSearchRequest` value
 
-Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED`. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `BYOE`; replace it with your value.
+Generated from the field types (not in the official docs): a JSON value that matches the table, with empty strings, `0` (`1` where the description allows only positive values), `false`, empty arrays and objects, and for an enum its first value other than `*_UNSPECIFIED` and deprecated values. int64 values are JSON strings, as in the Discovery `format`. It shows the JSON shape only; it is not a request to send as is (fill in the values the method needs, and omit output-only fields in requests). A required string field (`Required.` in its description) takes a placeholder in capitals named after the field, for example `RANK_BY_EMBEDDING`; replace it with your value.
 
 ```json
 {
@@ -797,7 +797,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
   "query": "",
   "queryExpansionSpec": {},
   "rankingExpression": "",
-  "rankingExpressionBackend": "BYOE",
+  "rankingExpressionBackend": "RANK_BY_EMBEDDING",
   "regionCode": "",
   "relevanceFilterSpec": {},
   "relevanceScoreSpec": {},
