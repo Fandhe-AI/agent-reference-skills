@@ -203,7 +203,6 @@ gcloud dataproc jobs submit pig --cluster="${CLUSTER}" --region="${REGION}" \
 - Do not copy custom "fat JARs" or bundle JARs (for example Apache Iceberg runtime or Google Cloud bundles) into cluster system directories such as `/usr/lib/spark/jars/`. They pollute the classpath of the Managed Service for Apache Spark agent with conflicting transitive dependencies (for example Guava or Hadoop libraries), which can cause `ClassNotFoundException` / `NoClassDefFoundError` when canceling a job, crash the agent and leave YARN applications orphaned.
 - `file:///` paths refer to a local file on the cluster's primary node and are typically used only for pre-installed files provided on the cluster.
 - To add more arguments in the console, each argument goes in a separate text box.
-- Suspected issue left verbatim: the Pig examples put `${BUCKET}` inside single quotes, so the local shell does not expand it; check how the value reaches the Pig job before reuse.
 - Formerly called Dataproc / Google Cloud Serverless for Apache Spark (Dataproc Serverless); the gcloud group stays `dataproc` and the API host stays `dataproc.googleapis.com`.
 - The source also shows Console, Java, Go and Node.js forms, a PowerShell request and a sample JSON response; they are omitted here.
 - Source: https://docs.cloud.google.com/managed-spark/docs/guides/submit-job (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
