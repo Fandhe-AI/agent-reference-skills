@@ -9,3 +9,5 @@
 | Agent Platform API (aiplatform) part 13 | 163 schemas, `GoogleCloudAiplatformV1TensorboardTimeSeries` … `GoogleCloudAiplatformV1beta1A2aTaskStatus` | [aiplatform-13.md](./aiplatform-13.md) |
 | Agent Platform API (aiplatform) part 14 | 160 schemas, `GoogleCloudAiplatformV1beta1A2aTaskStatusUpdate` … `GoogleCloudAiplatformV1beta1CandidateResponse` | [aiplatform-14.md](./aiplatform-14.md) |
 | Agent Platform API (aiplatform) part 15 | 152 schemas, `GoogleCloudAiplatformV1beta1CandidateResult` … `GoogleCloudAiplatformV1beta1DeployedIndexRef` | [aiplatform-15.md](./aiplatform-15.md) |
+| Agent Platform API (aiplatform) part 16 | 134 schemas, `GoogleCloudAiplatformV1beta1DeployedModel` … `GoogleCloudAiplatformV1beta1ExplanationSpec` | [aiplatform-16.md](./aiplatform-16.md) |
+| Agent Platform API (aiplatform) part 17 | 150 schemas, `GoogleCloudAiplatformV1beta1ExplanationSpecOverride` … `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse` | [aiplatform-17.md](./aiplatform-17.md) |
