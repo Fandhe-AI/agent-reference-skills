@@ -392,8 +392,6 @@ NOTES
 
 ### gcloud ai models list-version
 
-Adapted (not in the official docs): in this help text, the `list-version` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`MODEL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud ai models list-version - list the model versions of the given region
@@ -405,10 +403,10 @@ SYNOPSIS
         [--sort-by=[FIELD,...]] [--uri] [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    List the model version of a model MODEL_ID of project PROJECT_ID in region
+    List the model version of a model 123 of project example in region
     us-central1, run:
 
-        $ gcloud ai models list-version MODEL_ID --project=PROJECT_ID \
+        $ gcloud ai models list-version 123 --project=example \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -1003,8 +1001,8 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `copy` / `delete` / `delete-version` / `list-version` / `upload` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `copy` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`MODEL_ID`, `VERSION_ID`), also in their descriptions.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `copy` / `delete` / `delete-version` / `upload` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID` (the `copy` example names the project only inside the full resource names of its arguments, so `PROJECT_ID` replaces the project in each of those names, `projects/PROJECT_ID/...`, instead). Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`MODEL_ID`, `VERSION_ID`), also in their descriptions.
 - Corrected from the official docs: the `--container-args` description says "If not specified and no --command is provided", but the command has no `--command` flag; the flag that sets the entrypoint is `--container-command` (SYNOPSIS; Google Cloud CLI 593.0.0: "unrecognized arguments: --command=... (did you mean '--container-command'?)"), so this page writes `--container-command` there (Adapted).
 - Corrected from the official docs: the `--container-health-probe-exec` and `--container-startup-probe-exec` descriptions say "An example of this argument would be ["cat", "/tmp/healthy"].", but both flags are comma-separated lists (`[HEALTH_PROBE_EXEC,...]` / `[STARTUP_PROBE_EXEC,...]` in the SYNOPSIS; `type=arg_parsers.ArgList()` in `command_lib/ai/flags.py` of Google Cloud CLI 593.0.0): `ArgList()` turns `cat,/tmp/healthy` into the two-element list `cat`, `/tmp/healthy`, while it turns the JSON-style value into the elements `["cat"` and ` "/tmp/healthy"]`. This page writes `cat,/tmp/healthy` there (Adapted).
 - Corrected from the official docs: the `upload` example passes a fixed container image (`--container-image-uri="gcr.io/example/my-image"`) and a fixed Cloud Storage path (`--artifact-uri='gs://bucket/path'`, in a bucket named `bucket`); this page writes the placeholders of the SYNOPSIS, `CONTAINER_IMAGE_URI` and `ARTIFACT_URI`, there (Adapted). Specify an image and a path that you have checked.
