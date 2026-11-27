@@ -77,13 +77,13 @@ gcloud dataproc jobs submit JOB_TYPE \
     other args ...
 ```
 
-`PROPERTIES_FILE` is a set of line-delimited `key`=`value` pairs (`java.util.Properties` format):
+`PROPERTIES_FILE` is a set of line-delimited `key`=`value` pairs (`java.util.Properties` format). Job properties are written without file prefixes, as in the `--properties=spark.executor.memory=4g` example above; prefixed keys such as `dataproc:conda.env.config.uri` and `capacity-scheduler:yarn.scheduler.capacity.root.adhoc.capacity` are cluster properties, set with `--properties` when you create the cluster (see [Set a property at cluster creation](#set-a-property-at-cluster-creation)). Example job properties file:
+
+Adapted (not in the official docs): a job properties file uses keys without file prefixes, so the two `spark:` keys are written without the `spark:` prefix and the cluster-only `dataproc:conda.env.config.uri` and `capacity-scheduler:...` lines are left out (see Notes).
 
 ```text
- dataproc:conda.env.config.uri=gs://some-bucket/environment.yaml
- spark:spark.history.fs.logDirectory=gs://some-bucket
- spark:spark.eventLog.dir=gs://some-bucket
- capacity-scheduler:yarn.scheduler.capacity.root.adhoc.capacity=5
+ spark.history.fs.logDirectory=gs://some-bucket
+ spark.eventLog.dir=gs://some-bucket
 ```
 
 ## Options / Props
@@ -212,6 +212,7 @@ gcloud dataproc jobs submit JOB_TYPE \
 - The source's `dataproc.hudi.version` row is written `dataproc:hudi.version` in the property column; `dataproc.alpha.worker.nvdimm.size.gb` and several rows use `dataproc:` as the prefix. Copied as written.
 - Naming: Managed Service for Apache Spark was previously Dataproc; prefixes and property names keep `dataproc`.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/cluster-properties (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's example of "a properties file that can be passed to the `--properties-file` flag when submitting a Managed Service for Apache Spark job" lists `dataproc:conda.env.config.uri=gs://some-bucket/environment.yaml`, `spark:spark.history.fs.logDirectory=gs://some-bucket`, `spark:spark.eventLog.dir=gs://some-bucket` and `capacity-scheduler:yarn.scheduler.capacity.root.adhoc.capacity=5`, while the same page says job properties omit the `spark:` prefix. The gcloud 593.0.0 help for `gcloud dataproc jobs submit spark --properties-file` describes "configuration properties for the job" in the form `key1=value1`, and the file prefixes are documented only for `gcloud dataproc clusters create --properties=[PREFIX:PROPERTY=VALUE,...]` (which has no `--properties-file` flag). The example keeps the two Spark keys without the prefix.
 - The `yarn.docker.image` example uses a `gcr.io/project-id/...` image path, as the source writes it. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). Push new images to Artifact Registry; a project `gcr.io` path needs a `gcr.io` repository in Artifact Registry in the same project (https://docs.cloud.google.com/artifact-registry/docs/transition/gcr-repositories, retrieved 2026-11-19, gcp-devops skill).
 
 ## Related

@@ -58,8 +58,10 @@ gcloud dataproc jobs wait job-id \
 
 Set when creating the cluster (shown in the source as a flag fragment):
 
+Adapted (not in the official docs): the list starts with `^#^`, so that gcloud uses `#` instead of `,` to separate properties and keeps the comma inside the `spark.jars` value (see Notes).
+
 ```text
---properties="spark:spark.jars=gs://YOUR_BUCKET/jar-1.jar,gs://YOUR_BUCKET/jar-2.jar"
+--properties="^#^spark:spark.jars=gs://YOUR_BUCKET/jar-1.jar,gs://YOUR_BUCKET/jar-2.jar"
 ```
 
 ### REST: jobs.submit
@@ -205,6 +207,7 @@ gcloud dataproc jobs submit pig --cluster="${CLUSTER}" --region="${REGION}" \
 - Formerly called Dataproc / Google Cloud Serverless for Apache Spark (Dataproc Serverless); the gcloud group stays `dataproc` and the API host stays `dataproc.googleapis.com`.
 - The source also shows Console, Java, Go and Node.js forms, a PowerShell request and a sample JSON response; they are omitted here.
 - Source: https://docs.cloud.google.com/managed-spark/docs/guides/submit-job (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the cluster-wide fragment is `--properties="spark:spark.jars=gs://YOUR_BUCKET/jar-1.jar,gs://YOUR_BUCKET/jar-2.jar"`. gcloud splits a `--properties` list at commas, so `gs://YOUR_BUCKET/jar-2.jar` would be read as a second property without `=`. The gcloud `topic escaping` help says "In order to include commas in your arguments, specify an alternate delimiter" with `^DELIM^` (for example `--dict-flag=^:^a=b,c:d=f,g # => {'a': 'b,c', 'd': 'f,g'}`; https://docs.cloud.google.com/sdk/gcloud/reference/topic/escaping, covered by the gcp-cli skill), and the cluster properties page shows `--properties ^#^file_prefix1:property1=part1,part2#file_prefix2:property2=value2`. The fragment uses `^#^`; `#` does not occur in the value.
 - Adapted from the official docs: the source writes `gs://${BUCKET}/hello.sh`, `--cluster=${CLUSTER} --region=${REGION}` and `--jars=gs://${BUCKET}/hello.sh` without quotes; the variables are quoted. The first Pig job's script is `-e='fs -cp -f gs://${BUCKET}/hello.sh file:///tmp/hello.sh; sh chmod 750 /tmp/hello.sh; sh /tmp/hello.sh'` in the source: inside single quotes the shell does not expand `${BUCKET}`, so Pig would receive the literal `${BUCKET}`; the script is in double quotes here. The `${PWD}` in the `--jars` examples stays in single quotes because it is meant to be expanded by `sh` on the cluster, in the job's working directory.
 
 ## Related

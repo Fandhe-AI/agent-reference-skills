@@ -74,6 +74,8 @@ parameters:
 
 Three parameters: CLUSTER, NUM_ROWS and OUTPUT_DIR.
 
+Adapted (not in the official docs): added `mainJarFileUri: file:///usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar`, the jar of the managed-cluster teragen job on this page, because a Hadoop job needs a main jar or a main class (see Notes).
+
 ```yaml
 placement:
   clusterSelector:
@@ -86,6 +88,7 @@ jobs:
       - 'teragen'
       - 'tbd number of rows'
       - 'tbd output directory'
+      mainJarFileUri: file:///usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar
 parameters:
 - name: CLUSTER
   fields:
@@ -153,6 +156,7 @@ gcloud dataproc workflow-templates instantiate TEMPLATE_ID \
 - The import template block is pseudo-code (`template-ID or template-name`). The source also shows the same template before parameterization and a `workflowTemplates.create` request body with the four parameters (omitted).
 - Formerly called Dataproc; the gcloud group stays `dataproc`.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/workflows/workflow-parameters (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the cluster-selector template's `teragen` step has a `hadoopJob` with only `args`. A Hadoop job needs its driver: the gcloud 593.0.0 help for `gcloud dataproc jobs submit hadoop` requires "Exactly one of" `--class=MAIN_CLASS` or `--jar=MAIN_JAR`, and the `dataproc` v1 Discovery document's `HadoopJob` has `mainJarFileUri` ("The HCFS URI of the jar file containing the main class") and `mainClass`. The template adds the `mainJarFileUri` of the managed-cluster template's `teragen` step, `file:///usr/lib/hadoop-mapreduce/hadoop-mapreduce-examples.jar`.
 
 ## Related
 
