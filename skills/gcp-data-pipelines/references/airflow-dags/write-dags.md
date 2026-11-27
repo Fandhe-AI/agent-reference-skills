@@ -254,6 +254,7 @@ If an operator is listed as removed, it already became unavailable in one of the
 ## Notes
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/write-dags (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Airflow 3: the operators table is kept as the source writes it. The "Airflow 3.0.0 (2025-04-22)" section of the Apache Airflow release notes (https://raw.githubusercontent.com/apache/airflow/3.0.2/RELEASE_NOTES.rst, retrieved 2026-11-28) says "**SubDag support has been removed** entirely, including the ``SubDagOperator``, related CLI and API interfaces. TaskGroups are now the recommended alternative for nested DAG structures." and list "Core ``EmailOperator``" with the replacement "Use ``EmailOperator`` from the ``smtp`` provider".
 - Managed Service for Apache Airflow was formerly named Cloud Composer; this page is the Managed Airflow (Gen 3) version. The source also links the Gen 2 and Legacy Gen 1 versions of the page.
 - The source also shows the DAG definition, operators and task-relationship snippets separately (not valid Python on their own), a `BashOperator` snippet and an `EmailOperator` snippet; they are left out here because the full example covers them.
 - The BigQuery and failure-notification fragments are shown as `text` because they are partial snippets that depend on variables defined elsewhere in the source sample.

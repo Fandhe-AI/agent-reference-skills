@@ -81,6 +81,8 @@ dags list
 
 ### List DAG runs
 
+Airflow 2 command: in Airflow 3, `dag_id` of `dags list-runs` is a positional argument instead of `--dag-id` (see Notes). The environment created above uses Airflow 2.
+
 ```bash
 gcloud composer environments run example-environment \
 --location us-central1 \
@@ -121,6 +123,7 @@ labels.workflow=composer_quickstart \
 ## Notes
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/run-apache-airflow-dag-gcloud (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Airflow 2 only: `dags list-runs -- --dag-id composer_quickstart`. The "Airflow 3.0.0 (2025-04-22)" section of the Apache Airflow release notes (https://raw.githubusercontent.com/apache/airflow/3.0.2/RELEASE_NOTES.rst, retrieved 2026-11-28) lists under "Removed CLI Flags and Commands": "Changing ``dag_id`` from flag (``-d``, ``--dag-id``) to a positional argument in the ``dags list-runs`` CLI command." The command is kept verbatim.
 - Airflow 2 only: the DAG passes `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. The DAG is kept verbatim.
 - The approximate time to create an environment is 25 minutes. Airflow schedules only DAGs located in the `/dags` folder of the environment's bucket; it can take a few minutes for a new DAG to become available. The `airflow_monitoring` DAG is used by Managed Airflow to monitor the health of the environment.
 - The environment service account is not a user account; the environment uses it for most operations. Grant it the Composer Worker role (the predefined role ID is `roles/composer.worker`; the source writes `composer.worker`).

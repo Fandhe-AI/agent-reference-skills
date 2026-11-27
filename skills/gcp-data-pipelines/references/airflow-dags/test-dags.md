@@ -19,6 +19,8 @@ gcloud storage cp gs://us-central1-example-environment-a12bc345-bucket/dags \
 
 ### Check for syntax errors
 
+Airflow 2 procedure: `--subdir` is not available in Airflow 3 (see Notes).
+
 ```bash
 gcloud composer environments run \
   ENVIRONMENT_NAME \
@@ -27,6 +29,8 @@ gcloud composer environments run \
 ```
 
 ### Check for task errors
+
+Airflow 2 procedure: `--subdir` is not available in Airflow 3 (see Notes).
 
 ```bash
 gcloud composer environments run \
@@ -81,10 +85,11 @@ gcloud composer environments run test-environment-name \
 ## Notes
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/test-dags (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Airflow 2 only: the `dags list` and `tasks test` commands load DAGs from `data/test` with `--subdir`. The Apache Airflow 3 upgrade guide lists, among "capabilities which were deprecated in Airflow 2.x" that "are not available in Airflow 3": "**Subdir**: Used as an argument on many CLI commands, ``--subdir`` or ``-S`` has been superseded by DAG bundles" (https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/docs/installation/upgrading_to_airflow3.rst, retrieved 2026-11-28); the Airflow 3.0.0 CLI definition has no `--subdir` argument (https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/src/airflow/cli/cli_config.py, retrieved 2026-11-28). The twins for this skill show no Airflow 3 procedure for testing DAGs from `data/test`; Managed Airflow lists "DAG bundles (other than LocalDagBundle)" as "Not yet supported in Airflow 3" (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28).
 - Managed Service for Apache Airflow was formerly named Cloud Composer. The source banner says: "This page is not yet revised for Managed Airflow (Gen 3) and displays content for Managed Airflow (Gen 2)." The Composer Local Development CLI tool section in the source is described for Managed Airflow (Gen 2).
 - Running a single task instance locally lets you view the log output and check for syntax and task errors. Testing locally does not check dependencies or communicate status to the database.
 - Because Airflow does not provide strong DAG isolation, the source recommends separate production and test environments. For integration tests from different GitHub branches, use unique task names (for example prefix task IDs with the branch name); one way to signal DAG run success is to write into a file in a Cloud Storage folder and check it in your own integration tests.
-- DAGs added to the `data/` folder are not picked up automatically by the Airflow scheduler or web server. Each contributor can have a subdirectory in `data/` for development and run `gcloud composer environments run` with the `tasks test` sub-command and the `--subdir` flag (for example `/home/airflow/gcs/data/alice_dev`); that source example is not repeated here because it duplicates the block above.
+- DAGs added to the `data/` folder are not picked up automatically by the Airflow scheduler or web server. Each contributor can have a subdirectory in `data/` for development and run `gcloud composer environments run` with the `tasks test` sub-command and the `--subdir` flag (for example `/home/airflow/gcs/data/alice_dev`; Airflow 2 only, see above); that source example is not repeated here because it duplicates the block above.
 - For authentication the source recommends service accounts, and for access control IAM and Managed Airflow roles and permissions.
 - Example with the `gs://` prefix is used for `gcloud storage cp` because the generic source block writes `BUCKET_NAME/dags` without it. `gcloud storage` is not covered by the gcloud help available for verification.
 - Adapted from the official docs: the source example is `gcloud composer environments run test-environment-name \` followed by `variables set -- DATA_ENDPOINT_KEY DATA_ENDPOINT_VALUE`, without `--location`; `--location LOCATION` was added. The help for `gcloud composer environments run` takes the location from `--location`, a fully specified environment name, or the `composer/location` property.
