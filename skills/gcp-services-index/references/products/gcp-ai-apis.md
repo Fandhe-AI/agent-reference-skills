@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 
 ## Signature / Usage
 
-Owner skill: `gcp-ai-apis` (status: 未収録（予定）). gcloud groups: `dialogflow`, `dlp`, `media`, `recaptcha`, `transcoder`.
+Owner skill: `gcp-ai-apis` (status: 未収録（予定）). gcloud groups: `dialogflow`, `dlp`, `media`, `ml`, `recaptcha`, `transcoder`.
 
 | Product | REST service (Discovery) | Overview | gcloud group | IAM role prefix | Roles | Former name | Lifecycle | Docs | Status |
 |---|---|---|---|---|---|---|---|---|---|
@@ -36,10 +36,10 @@ Owner skill: `gcp-ai-apis` (status: 未収録（予定）). gcloud groups: `dial
 
 ```bash
 gcloud --help
-gcloud recaptcha --help
+gcloud ml --help
 ```
 
-The first command shows the top-level help, which lists the GA command groups; the second lists the commands of one group (replace `recaptcha` with another group in the list above; a group without GA commands needs `gcloud alpha` or `gcloud beta` before its name). Every top-level group, including the alpha- and beta-only groups, is listed with its owner skill in `../gcloud-groups/assignment.md` (from `gcloud meta list-commands`).
+The first command shows the top-level help, which lists the GA command groups; the second lists the commands of one group (replace `ml` with another group in the list above; a group without GA commands needs `gcloud alpha` or `gcloud beta` before its name). Every top-level group, including the alpha- and beta-only groups, is listed with its owner skill in `../gcloud-groups/assignment.md` (from `gcloud meta list-commands`).
 
 ## Notes
 

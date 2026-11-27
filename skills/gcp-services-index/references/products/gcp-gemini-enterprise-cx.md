@@ -6,13 +6,13 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 
 ## Signature / Usage
 
-Owner skill: `gcp-gemini-enterprise-cx` (status: 未収録（予定）). gcloud groups: —.
+Owner skill: `gcp-gemini-enterprise-cx` (status: 収録済み). gcloud groups: —.
 
 | Product | REST service (Discovery) | Overview | gcloud group | IAM role prefix | Roles | Former name | Lifecycle | Docs | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| Customer Experience Insights | `contactcenterinsights.googleapis.com` (v1) | — | — | `contactcenterinsights.` | 6 | — | — | https://cloud.google.com/contact-center/insights/docs | 未収録（予定） |
-| Gemini Enterprise for Customer Experience | `ces.googleapis.com` (v1, v1beta) | — | — | `ces.` | 11 | — | — | https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps | 未収録（予定） |
-| Google Cloud Contact Center as a Service | `contactcenteraiplatform.googleapis.com` (v1alpha1) | — | — | `contactcenteraiplatform.` | 3 | — | — | https://cloud.google.com/solutions/contact-center-ai-platform | 未収録（予定） |
+| Customer Experience Insights | `contactcenterinsights.googleapis.com` (v1) | — | — | `contactcenterinsights.` | 6 | — | — | https://cloud.google.com/contact-center/insights/docs | 収録済み |
+| Gemini Enterprise for Customer Experience | `ces.googleapis.com` (v1, v1beta) | — | — | `ces.` | 11 | — | — | https://docs.cloud.google.com/customer-engagement-ai/conversational-agents/ps | 収録済み |
+| Google Cloud Contact Center as a Service | `contactcenteraiplatform.googleapis.com` (v1alpha1) | — | — | `contactcenteraiplatform.` | 3 | — | — | https://cloud.google.com/solutions/contact-center-ai-platform | 収録済み |
 
 ```bash
 gcloud --help

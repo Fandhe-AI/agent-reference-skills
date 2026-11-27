@@ -64,7 +64,8 @@ The bucket holds earnings report PDFs from the Alphabet investor site. Select **
 ## Notes
 
 - Data store location for the tutorial: **global (Global)**.
-- Clean up: delete the project, or delete the app (see the "Delete an app" page) and turn off Agent Search; this avoids charges. Delete only resources you created for the tutorial, ideally in a disposable project.
+- Clean up: delete the project if you created it only for the tutorial. In an existing project, delete only the app you created (see the "Delete an app" page) and leave Agent Search on; turn it off only in a project dedicated to the tutorial that you keep.
+- Adapted from the official docs: the source ends its cleanup with "Follow the steps in Turn off Agent Search" for every case, including an existing project whose other apps may still use it.
 - The source is Console-only; the `text` fences above are the values the tutorial asks you to type.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/try-enterprise-search (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 

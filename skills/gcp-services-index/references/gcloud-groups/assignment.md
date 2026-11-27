@@ -115,7 +115,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `memorystore` | `gcp-databases-nosql` | 48 | 48 | 48 |
 | `metastore` | `gcp-data-pipelines` | 53 | 70 | 70 |
 | `migration` | `gcp-hybrid-migration` | 14 | 23 | 0 |
-| `ml` | `gcp-agent-platform` | 34 | 76 | 67 |
+| `ml` | `gcp-ai-apis` | 34 | 76 | 67 |
 | `mldiagnostics` | `gcp-agent-platform` | 0 | 18 | 0 |
 | `model-armor` | `gcp-security-compliance` | 12 | 12 | 12 |
 | `monitoring` | `gcp-observability` | 35 | 53 | 49 |

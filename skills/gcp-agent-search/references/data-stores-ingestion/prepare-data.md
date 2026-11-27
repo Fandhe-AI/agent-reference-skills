@@ -27,11 +27,13 @@ allow: /
 
 Each row points to a document with `content.uri`. The first two lines use `jsonData`, the second two use `structData`:
 
+Adapted (not in the official docs): the `content.uri` of `doc-2` and `doc-3` is `test_doc_2.pdf` and `test_doc_3.pdf`, matching the title and metadata URI on the same line (see Notes).
+
 ```text
 {"id":"doc-0","jsonData":"{\"title\":\"test_doc_0\",\"uri\":\"https://test_doc_0.html\",\"description\":\"This document uses a blue color theme\",\"color_theme\":\"blue\"}","content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_0.pdf"}}
 {"id":"doc-1","jsonData":"{\"title\":\"test_doc_1\",\"uri\":\"https://test_doc_1.html\",\"description\":\"This document uses a green color theme\",\"color_theme\":\"green\"}","content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_1.pdf"}}
-{"id":"doc-2","structData":{"title":"test_doc_2","uri":"https://test_doc_2.html", "description":"This document uses a red color theme","color_theme":"red"},"content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_3.pdf"}}
-{"id":"doc-3","structData":{"title":"test_doc_3","uri":"https://test_doc_3.html","description":"This is document uses a yellow color theme","color_theme":"yellow"},"content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_4.pdf"}}
+{"id":"doc-2","structData":{"title":"test_doc_2","uri":"https://test_doc_2.html", "description":"This document uses a red color theme","color_theme":"red"},"content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_2.pdf"}}
+{"id":"doc-3","structData":{"title":"test_doc_3","uri":"https://test_doc_3.html","description":"This is document uses a yellow color theme","color_theme":"yellow"},"content":{"mimeType":"application/pdf","uri":"gs://test-bucket-12345678/test_doc_3.pdf"}}
 ```
 
 ### Unstructured data in BigQuery: metadata table schema
@@ -90,6 +92,8 @@ Each row points to a document with `content.uri`. The first two lines use `jsonD
 
 ### Structured data in Cloud Storage: NDJSON file
 
+To import this file with `dataSchema` `custom`, set `AUTO_GENERATE_IDS` to `true` (IDs are then "generated based on the hash of the payload", so the numeric `id` is not the document ID), or give each record a string ID field for `idField` (default `_id`); `ImportDocumentsRequest.idField` (`discoveryengine.v1`) says "The JSON field or the table column must be of string type".
+
 ```text
 {"id": 10001, "title": "Hotel 1", "location": {"address": "1600 Amphitheatre Parkway, Mountain View, CA 94043"}, "available_date": "2024-02-10", "non_smoking": true, "rating": 3.7, "room_types": ["Deluxe", "Single", "Suite"]}
 {"id": 10002, "title": "Hotel 2", "location": {"address": "Manhattan, New York, NY 10001"}, "available_date": "2023-07-10", "non_smoking": false, "rating": 5.0, "room_types": ["Deluxe", "Double", "Suite"]}
@@ -139,6 +143,7 @@ Each row points to a document with `content.uri`. The first two lines use `jsonD
 - For non-searchable PDFs turn on the layout parser at data store creation; for RAG turn on document chunking. A schema for structured BigQuery / JSON imports is auto-detected unless provided via the API.
 - Deprecated: "Agent Search for healthcare is deprecated and won't be available after May 15, 2027." (https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data, retrieved 2026-11-21).
 - The source's file-size limit table for `DocumentReference` files (by file type and parser configuration) is cut off in the retrieved copy and is not reproduced. The source also shows Console steps and Colab notebook links, which are omitted.
+- Corrected from the official docs: the source's `doc-2` line (title `test_doc_2`) has `"uri":"gs://test-bucket-12345678/test_doc_3.pdf"` and its `doc-3` line (title `test_doc_3`) has `"uri":"gs://test-bucket-12345678/test_doc_4.pdf"`.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
