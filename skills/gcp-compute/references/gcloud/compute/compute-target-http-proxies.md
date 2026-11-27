@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute target-http-proxies create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute target-http-proxies create - create a target HTTP proxy
@@ -37,20 +35,17 @@ EXAMPLES
     global target HTTP proxy pointing to this map by running:
 
         $ gcloud compute target-http-proxies create PROXY_NAME \
-            --url-map=URL_MAP \
-            --project=PROJECT_ID
+            --url-map=URL_MAP
 
     Create a regional target HTTP proxy by running:
 
         $ gcloud compute target-http-proxies create PROXY_NAME \
-            --url-map=URL_MAP --region=REGION_NAME \
-            --project=PROJECT_ID
+            --url-map=URL_MAP --region=REGION_NAME
 
     To create a proxy with a textual description, run:
 
         $ gcloud compute target-http-proxies create PROXY_NAME \
-            --url-map=URL_MAP --description="default proxy" \
-            --project=PROJECT_ID
+            --url-map=URL_MAP --description="default proxy"
 
 POSITIONAL ARGUMENTS
      NAME
@@ -126,8 +121,6 @@ NOTES
 
 ### gcloud compute target-http-proxies delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute target-http-proxies delete - delete target HTTP proxies
@@ -143,14 +136,12 @@ DESCRIPTION
 EXAMPLES
     Delete a global target HTTP proxy by running:
 
-        $ gcloud compute target-http-proxies delete PROXY_NAME \
-            --project=PROJECT_ID
+        $ gcloud compute target-http-proxies delete PROXY_NAME
 
     Delete a regional target HTTP proxy by running:
 
         $ gcloud compute target-http-proxies delete PROXY_NAME \
-            --region=REGION_NAME \
-            --project=PROJECT_ID
+            --region=REGION_NAME
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -200,8 +191,6 @@ NOTES
 
 ### gcloud compute target-http-proxies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute target-http-proxies describe - display detailed information
@@ -218,14 +207,12 @@ DESCRIPTION
 EXAMPLES
     To describe a global target HTTP proxy, run:
 
-        $ gcloud compute target-http-proxies describe PROXY_NAME \
-            --project=PROJECT_ID
+        $ gcloud compute target-http-proxies describe PROXY_NAME
 
     To describe a regional target HTTP proxy, run:
 
         $ gcloud compute target-http-proxies describe PROXY_NAME \
-            --region=REGION_NAME \
-            --project=PROJECT_ID
+            --region=REGION_NAME
 
 POSITIONAL ARGUMENTS
      NAME
@@ -275,8 +262,6 @@ NOTES
 
 ### gcloud compute target-http-proxies export
 
-Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute target-http-proxies export - export a target HTTP proxy
@@ -293,8 +278,7 @@ EXAMPLES
     A target HTTP proxy can be exported by running:
 
         $ gcloud compute target-http-proxies export NAME \
-            --destination=<path-to-file> \
-            --project=PROJECT_ID
+            --destination=<path-to-file>
 
 POSITIONAL ARGUMENTS
      NAME
@@ -352,13 +336,10 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud compute target-http-proxies export NAME \
-    --destination=PATH_TO_FILE \
-    --project=PROJECT_ID
+    --destination=PATH_TO_FILE
 ```
 
 ### gcloud compute target-http-proxies import
-
-Adapted (not in the official docs): in this help text, the `import` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -375,8 +356,7 @@ EXAMPLES
     A target HTTP proxy can be imported by running:
 
         $ gcloud compute target-http-proxies import NAME \
-            --source=<path-to-file> \
-            --project=PROJECT_ID
+            --source=<path-to-file>
 
 POSITIONAL ARGUMENTS
      NAME
@@ -436,8 +416,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud compute target-http-proxies import NAME \
-    --source=PATH_TO_FILE \
-    --project=PROJECT_ID
+    --source=PATH_TO_FILE
 ```
 
 ### gcloud compute target-http-proxies list
@@ -555,8 +534,6 @@ NOTES
 
 ### gcloud compute target-http-proxies update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute target-http-proxies update - update a target HTTP proxy
@@ -582,14 +559,12 @@ EXAMPLES
     global target HTTP proxy pointing to this map by running:
 
         $ gcloud compute target-http-proxies update PROXY_NAME \
-            --url-map=URL_MAP \
-            --project=PROJECT_ID
+            --url-map=URL_MAP
 
     Update a regional target HTTP proxy by running:
 
         $ gcloud compute target-http-proxies update PROXY_NAME \
-            --url-map=URL_MAP --region=REGION_NAME \
-            --project=PROJECT_ID
+            --url-map=URL_MAP --region=REGION_NAME
 
 POSITIONAL ARGUMENTS
      NAME
@@ -880,13 +855,11 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `export` / `import` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute target-http-proxies list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute target-http-proxies list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): angle-bracket placeholders such as `<service-name>` are shell redirections when pasted into bash; the runnable form writes them as upper-case placeholders (`SERVICE_NAME`).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/target-http-proxies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
