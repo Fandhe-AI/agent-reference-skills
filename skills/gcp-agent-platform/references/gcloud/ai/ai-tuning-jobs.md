@@ -81,7 +81,7 @@ NOTES
 
 ### gcloud ai tuning-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` examples name the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the `create` examples use the base model `gemini-2.5-flash` instead of the retired `gemini-1.0-pro-002`, also in the description (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` examples name the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the `--source-model` and `--learning-rate-multiplier` descriptions mark `--custom-base-model` and `--learning-rate` as beta / alpha only (Notes); the `create` examples and the `--source-model` description use the base model `gemini-2.5-flash` instead of the retired `gemini-1.0-pro-002`, also in the description of the first example (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -128,10 +128,10 @@ EXAMPLES
 
 REQUIRED FLAGS
      --source-model=SOURCE_MODEL
-        The base model to tune, e.g. ``gemini-1.0-pro-002`` or
+        The base model to tune, e.g. ``gemini-2.5-flash`` or
         ``meta/llama3_1@llama-3.1-8b``. To start tuning from a custom
         checkpoint or a previously tuned open model, also pass
-        ``--custom-base-model``.
+        ``--custom-base-model`` (beta / alpha only).
 
      --training-dataset-uri=TRAINING_DATASET_URI
         Cloud Storage URI of the training dataset. The dataset must be
@@ -165,9 +165,9 @@ OPTIONAL FLAGS
 
      --learning-rate-multiplier=LEARNING_RATE_MULTIPLIER
         Multiplier for adjusting the default learning rate. Only applicable to
-        Gemini models. Mutually exclusive with --learning-rate. If neither flag
-        is set, a default value will be calculated based on the training
-        dataset size.
+        Gemini models. Mutually exclusive with --learning-rate (beta / alpha
+        only). If neither flag is set, a default value will be calculated based
+        on the training dataset size.
 
      Region resource - Cloud region to create a tuning job. This represents a
      Cloud resource. (NOTE) Some attributes are not given arguments in this
@@ -537,7 +537,7 @@ SYNOPSIS
 | --- | --- | --- | --- |
 | `gcloud ai tuning-jobs cancel` | `TUNING_JOB` | POSITIONAL ARGUMENTS | ID of the tuning job or fully qualified identifier for the tuning job. |
 | `gcloud ai tuning-jobs cancel` | `--region=REGION` | POSITIONAL ARGUMENTS | Cloud region for the tuning job. |
-| `gcloud ai tuning-jobs create` | `--source-model=SOURCE_MODEL` | REQUIRED FLAGS | The base model to tune, e.g. \`\`gemini-1.0-pro-002\`\` or \`\`meta/llama3\_1@llama-3.1-8b\`\`. |
+| `gcloud ai tuning-jobs create` | `--source-model=SOURCE_MODEL` | REQUIRED FLAGS | The base model to tune, e.g. \`\`gemini-2.5-flash\`\` or \`\`meta/llama3\_1@llama-3.1-8b\`\`. |
 | `gcloud ai tuning-jobs create` | `--training-dataset-uri=TRAINING_DATASET_URI` | REQUIRED FLAGS | Cloud Storage URI of the training dataset. |
 | `gcloud ai tuning-jobs create` | `--adapter-size=ADAPTER_SIZE` | OPTIONAL FLAGS | Adapter size for parameter-efficient fine-tuning. |
 | `gcloud ai tuning-jobs create` | `--description=DESCRIPTION` | OPTIONAL FLAGS | Description of the tuning job. |
@@ -567,9 +567,9 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`TUNING_JOB_ID`), also in their descriptions.
 - Corrected from the official docs: the `create` examples (`--training-dataset-uri` and `--validation-dataset-uri`) name Cloud Storage buckets with fixed names (`gs://my-bucket/training.jsonl`, `gs://my-bucket/validation.jsonl`). Bucket names are global, so a copied command or file could read or write a same-named bucket that someone else owns; this page writes the placeholder `BUCKET_NAME` for the bucket and keeps the rest of the path (Adapted).
-- Caution: the `--source-model` description (and the `## Options / Props` table) gives `gemini-1.0-pro-002`, a retired model: the model versions page lists "`gemini-1.0-pro-002` | April 9, 2024 | April 21, 2025 | `gemini-2.0-flash`" (release date, retirement date, recommended upgrade; https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions, retrieved 2026-11-27). The two `create` examples here use `gemini-2.5-flash`, the base model in the examples of the supervised tuning guide (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-use-supervised-tuning, retrieved 2026-11-27) (Adapted).
-- Corrected from the official docs (the help text above is verbatim): the GA `gcloud ai tuning-jobs create` help mentions `--custom-base-model` (the `--source-model` description: "also pass ``--custom-base-model``") and `--learning-rate` (the `--learning-rate-multiplier` description: "Mutually exclusive with --learning-rate"), but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --custom-base-model=... (did you mean '--source-model'?)" and "--learning-rate=... (did you mean '--learning-rate-multiplier'?)"). `surface/ai/tuning_jobs/create.py` says "Open-model-only flags (`--learning-rate`, `--custom-base-model`, `--output-uri`, `--tuning-mode`, `--batch-size`) are restricted to v1beta1 in the proto, so they are only exposed in BETA/ALPHA tracks."; use `gcloud beta ai tuning-jobs create` or `gcloud alpha ai tuning-jobs create` for them (their SYNOPSIS is on this page).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Corrected from the official docs: the GA `gcloud ai tuning-jobs create` help mentions `--custom-base-model` (the `--source-model` description: "also pass ``--custom-base-model``.") and `--learning-rate` (the `--learning-rate-multiplier` description: "Mutually exclusive with --learning-rate."), but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --custom-base-model=..." and "--learning-rate=..."; the beta and alpha commands accept both). `surface/ai/tuning_jobs/create.py` says "Open-model-only flags (`--learning-rate`, `--custom-base-model`, `--output-uri`, `--tuning-mode`, `--batch-size`) are restricted to v1beta1 in the proto, so they are only exposed in BETA/ALPHA tracks." This page adds "(beta / alpha only)" after each of the two flags there (Adapted).
+- Caution: the `create` examples and the `--source-model` description of the help give `gemini-1.0-pro-002`, a retired model: the model versions page lists "`gemini-1.0-pro-002` | April 9, 2024 | April 21, 2025 | `gemini-2.0-flash`" (release date, retirement date, recommended upgrade; https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions, retrieved 2026-11-27). This page uses `gemini-2.5-flash` there instead, the base model in the examples of the supervised tuning guide (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-use-supervised-tuning, retrieved 2026-11-27) (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/ai/tuning-jobs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
