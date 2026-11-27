@@ -147,6 +147,7 @@ To import this file with `dataSchema` `custom`, set `AUTO_GENERATE_IDS` to `true
 - The source's file-size limit table for `DocumentReference` files (by file type and parser configuration) is cut off in the retrieved copy and is not reproduced. The source also shows Console steps and Colab notebook links, which are omitted.
 - Corrected from the official docs: the source's `doc-2` line (title `test_doc_2`) has `"uri":"gs://test-bucket-12345678/test_doc_3.pdf"` and its `doc-3` line (title `test_doc_3`) has `"uri":"gs://test-bucket-12345678/test_doc_4.pdf"`.
 - Source: https://docs.cloud.google.com/generative-ai-app-builder/docs/prepare-data (retrieved 2026-11-21; CC BY 4.0, code samples Apache 2.0)
+- Source: https://discoveryengine.googleapis.com/$discovery/rest?version=v1, https://discoveryengine.googleapis.com/$discovery/rest?version=v1beta, https://discoveryengine.googleapis.com/$discovery/rest?version=v1alpha (revision 20261106; retrieved 2026-11-14; `GcsSource.dataSchema` and `GcsSource.inputUris`, quoted in the two Source inconsistency lines above)
 
 ## Related
 
