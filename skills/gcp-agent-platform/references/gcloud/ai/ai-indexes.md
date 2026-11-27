@@ -331,6 +331,8 @@ NOTES
 
 Adapted (not in the official docs): in this help text, the `remove-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the `remove-datapoints` example names the datapoints to remove with placeholders (`DATAPOINT_ID_1,DATAPOINT_ID_2`), and its description names the index as `INDEX_ID`, as the command does (Notes); the `--datapoints-from-file` description says that the file lists the IDs of the datapoints to remove, as the command reads it (Notes); the `remove-datapoints` example names its file `datapoint-ids.json` (Notes); the rest of the help text is verbatim (see Notes).
 
+Caution (not in the official docs): this example is for an index created with `--index-update-method=stream-update`; for the setting at creation, see `--index-update-method` of `gcloud ai indexes create` (see Notes).
+
 ```text
 NAME
     gcloud ai indexes remove-datapoints - remove data points from the specified
@@ -536,6 +538,8 @@ gcloud ai indexes update INDEX_ID \
 ### gcloud ai indexes upsert-datapoints
 
 Adapted (not in the official docs): in this help text, the `upsert-datapoints` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INDEX_ID`); the description of the `upsert-datapoints` example names the index as `INDEX_ID`, as the command does (Notes); the `INDEX` resource is described as the index that the data points are upserted into (Notes); the `upsert-datapoints` example names its file `datapoints.json` (Notes); the rest of the help text is verbatim (see Notes).
+
+Caution (not in the official docs): this example is for an index created with `--index-update-method=stream-update`; for the setting at creation, see `--index-update-method` of `gcloud ai indexes create` (see Notes).
 
 ```text
 NAME
@@ -850,6 +854,7 @@ SYNOPSIS
 - Corrected from the official docs: the `remove-datapoints` and `upsert-datapoints` examples both pass `--datapoints-from-file=example.json`, although the two files hold different contents (the IDs of the datapoints to remove, and the datapoints to upsert); this page names them `datapoint-ids.json` and `datapoints.json` (Adapted).
 - Corrected from the official docs: the `update` example ("To update index 123 under project example in region us-central1") omits the `INDEX` positional argument, which the SYNOPSIS requires (`(INDEX : --region=REGION)`; gcloud 593.0.0: "argument --region: INDEX must be specified."). This page writes `gcloud ai indexes update INDEX_ID ...` in the example and its runnable form, and "index INDEX_ID under project PROJECT_ID" in its description (Adapted).
 - Corrected from the official docs: the `INDEX` resource of `gcloud ai indexes upsert-datapoints` is described as "Index to upsert data points from." (`flags.AddIndexResourceArg(parser, 'to upsert data points from')` in `surface/ai/indexes/upsert_datapoints.py` of Google Cloud CLI 593.0.0), but `INDEX` is the index that the data points are upserted into (the NAME line: "upsert data points into the specified index"); they come from the file that `--datapoints-from-file` names. This page writes "Index to upsert data points into." (Adapted). The `remove-datapoints` text ("Index to remove data points from.") is correct and left as it is.
+- Caution (`remove-datapoints` and `upsert-datapoints`): the `create` example omits `--index-update-method`, whose description says "If not set, batch update will be used by default."; the choices say that `batch-update` "can update index with gcloud ai indexes update using datapoints files on Cloud Storage." and `stream-update` "can update datapoints with upsert-datapoints and remove-datapoints and will be applied nearly real-time." (as corrected on this page). The `remove-datapoints` and `upsert-datapoints` examples are for an index created with `--index-update-method=stream-update`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
