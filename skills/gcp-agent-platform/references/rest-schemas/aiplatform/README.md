@@ -11,3 +11,5 @@
 | Agent Platform API (aiplatform) part 15 | 152 schemas, `GoogleCloudAiplatformV1beta1CandidateResult` … `GoogleCloudAiplatformV1beta1DeployedIndexRef` | [aiplatform-15.md](./aiplatform-15.md) |
 | Agent Platform API (aiplatform) part 16 | 134 schemas, `GoogleCloudAiplatformV1beta1DeployedModel` … `GoogleCloudAiplatformV1beta1ExplanationSpec` | [aiplatform-16.md](./aiplatform-16.md) |
 | Agent Platform API (aiplatform) part 17 | 150 schemas, `GoogleCloudAiplatformV1beta1ExplanationSpecOverride` … `GoogleCloudAiplatformV1beta1GenerateFetchAccessTokenResponse` | [aiplatform-17.md](./aiplatform-17.md) |
+| Agent Platform API (aiplatform) part 18 | 146 schemas, `GoogleCloudAiplatformV1beta1GenerateInstanceRubricsRequest` … `GoogleCloudAiplatformV1beta1ListExecutionsResponse` | [aiplatform-18.md](./aiplatform-18.md) |
+| Agent Platform API (aiplatform) part 19 | 150 schemas, `GoogleCloudAiplatformV1beta1ListExtensionsResponse` … `GoogleCloudAiplatformV1beta1ModelExportFormat` | [aiplatform-19.md](./aiplatform-19.md) |
