@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform
 
 ## Signature / Usage
 
-Predefined roles of `aiplatform` (role ID, description, included permissions). The index of permissions and the roles that contain them is on [aiplatform-3.md](./aiplatform-3.md), [aiplatform-4.md](./aiplatform-4.md), [aiplatform-5.md](./aiplatform-5.md), [aiplatform-6.md](./aiplatform-6.md). The permissions table covers only the permissions the official page lists for this service (the `aiplatform.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/aiplatform.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
+Predefined roles of `aiplatform` (role ID, description, included permissions). The index of permissions and the roles that contain them is on [aiplatform-3.md](./aiplatform-3.md), `aiplatform-4.md`, `aiplatform-5.md`, `aiplatform-6.md` (added in a later part of this skill; until then, see the official page https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform). The permissions table covers only the permissions the official page lists for this service (the `aiplatform.*` namespace). Roles can also include permissions of other services (for example `resourcemanager.projects.get` in `roles/aiplatform.admin`); those appear only in the per-role Permissions lists, so a permission missing from the table is not evidence that no role grants it.
 
 ### Roles
 
