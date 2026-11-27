@@ -26,7 +26,7 @@ gcloud dataflow flex-template run JOB_ID \
 
 The source shows this example request body for including pipeline options, experiments and additional options with the `projects.locations.flexTemplates.launch` method; it gives no request line for this body.
 
-Adapted (not in the official docs): wrapped the body in the required `launchParameter` object (`LaunchFlexTemplateRequest.launchParameter`), as the update example on the same page does.
+Adapted (not in the official docs): wrapped the body in the required `launchParameter` object (`LaunchFlexTemplateRequest.launchParameter`), as the update example on the same page does, and sent `additionalPipelineOptions` as an array of `NAME=VALUE` strings instead of an object (see Notes).
 
 ```json
 {
@@ -39,9 +39,9 @@ Adapted (not in the official docs): wrapped the body in the required `launchPara
       "additionalExperiments": [
         "use_runner_v2"
       ],
-      "additionalPipelineOptions": {
-        "common_pipeline_option": "value"
-      }
+      "additionalPipelineOptions": [
+        "common_pipeline_option=value"
+      ]
     }
   }
 }
@@ -110,6 +110,7 @@ curl -X POST -d "@FILE_PATH" -H "Content-Type: application/json" -H "Authorizati
 - Corrected from the official docs: the source's first REST example body placed `jobName`, `parameters` and `environment` at the top level; the Discovery document for `dataflow.v1b3` defines them inside `launchParameter` of `LaunchFlexTemplateRequest`.
 - Corrected from the official docs: the source ended the `gcloud dataflow flex-template run` example with `--additional-user-labels LABELS \` (trailing backslash).
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/templates/run-flex-templates (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's body sends `"additionalPipelineOptions": { "common_pipeline_option": "value" }`. In the `dataflow` v1b3 Discovery document, `FlexTemplateRuntimeEnvironment.additionalPipelineOptions` is `"type": "array"` with string items ("Optional. Additional pipeline option flags for the job."), and the gcloud 593.0.0 help for `gcloud dataflow flex-template run --additional-pipeline-options` gives the form `option1=value1,option2=value2`; the body sends `["common_pipeline_option=value"]`.
 
 ## Related
 

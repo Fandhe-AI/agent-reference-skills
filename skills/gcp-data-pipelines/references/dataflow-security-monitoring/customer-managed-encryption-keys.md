@@ -113,11 +113,12 @@ Use a regional key in the same region as the Dataflow job.
   - `KMS_PROJECT_ID`: Project ID of the project running Cloud KMS
   - `KMS_KEY`: The Cloud KMS key (full key path, or a key provisioned with Autokey)
 - Sources and sinks:
-  - BigQuery, Java: `with_kms_key()` on the return values of `BigQueryIO.readTableRows()`, `BigQueryIO.read()`, `BigQueryIO.writeTableRows()`, `BigQueryIO.write()`
-  - BigQuery, Python: `kms_key` argument in `BigQuerySource` and `BigQuerySink`
+  - BigQuery, Java: `withKmsKey(String kmsKey)` on the return values of `BigQueryIO.readTableRows()`, `BigQueryIO.read()`, `BigQueryIO.writeTableRows()`, `BigQueryIO.write()`
+  - BigQuery, Python: `kms_key` argument in `BigQuerySource` and `BigQuerySink` (see Notes for their current names)
   - BigQuery, Go: BigQuery IOs don't support using the kms key in Go
   - Pub/Sub: Dataflow uses your topic CMEK configuration
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/customer-managed-encryption-keys (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source names the Java method `with_kms_key()` (the Python spelling). In Apache Beam 2.60.0, `BigQueryIO.TypedRead` and `BigQueryIO.Write` define `withKmsKey(String kmsKey)` (https://raw.githubusercontent.com/apache/beam/v2.60.0/sdks/java/io/google-cloud-platform/src/main/java/org/apache/beam/sdk/io/gcp/bigquery/BigQueryIO.java, retrieved 2026-11-28); `readTableRows()` / `read()` return `TypedRead` and `writeTableRows()` / `write()` return `Write`. For Python the source's `kms_key` argument is right, but in the same Beam version `BigQuerySource` is marked `@deprecated(since='2.25.0', current="ReadFromBigQuery")` and `BigQuerySink` is "A deprecated alias for WriteToBigQuery" (`@deprecated(since='2.11.0', current="WriteToBigQuery")`); `WriteToBigQuery` takes `kms_key` (https://raw.githubusercontent.com/apache/beam/v2.60.0/sdks/python/apache_beam/io/gcp/bigquery.py, retrieved 2026-11-28).
 - Corrected from the official docs: the Java example ended `--dataflowKmsKey=KMS_KEY"` followed by a line `-Pdataflow-runner` with no line continuation; a `\` was added after the closing quote.
 - Job metadata is not encrypted with Cloud KMS keys (job names, parameter values, pipeline graph, job IDs, worker IP addresses).
 - Irreversible: disabling or destroying the key cancels the jobs using it, and the operation is permanent. If you use Cloud EKM, disable or destroy the key in the external key manager. With Streaming Engine, take a snapshot of the job before disabling the key. Try this in a disposable project first.

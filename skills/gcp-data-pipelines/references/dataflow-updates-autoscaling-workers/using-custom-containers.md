@@ -10,11 +10,13 @@ Supply a custom container image to customize the runtime environment of user cod
 
 The source page is an overview without code. The block below, from the Flex Template build page, runs a Flex Template job whose workers use a custom SDK container image (`sdk_container_image`) with the `use_runner_v2` experiment:
 
+Adapted (not in the official docs): the variables are quoted (`"${VAR}"`) so that a value with spaces or glob characters stays one argument (see Notes).
+
 ```bash
-gcloud dataflow flex-template run $JOB_NAME \
-   --region=$REGION \
-   --template-file-gcs-location=$TEMPLATE_PATH \
-   --parameters=sdk_container_image=$CUSTOM_CONTAINER_IMAGE \
+gcloud dataflow flex-template run "${JOB_NAME}" \
+   --region="${REGION}" \
+   --template-file-gcs-location="${TEMPLATE_PATH}" \
+   --parameters=sdk_container_image="${CUSTOM_CONTAINER_IMAGE}" \
    --additional-experiments=use_runner_v2
 ```
 
@@ -31,6 +33,7 @@ gcloud dataflow flex-template run $JOB_NAME \
 - See the Apache Beam custom container guide (https://beam.apache.org/documentation/runtime/environments/) and the Python samples (https://github.com/GoogleCloudPlatform/python-docs-samples/tree/main/dataflow/custom-containers).
 - Next steps in the docs: build custom container images, build multi-architecture container images, run a Dataflow job in a custom container, troubleshoot custom containers.
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/using-custom-containers (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source writes `gcloud dataflow flex-template run $JOB_NAME --region=$REGION --template-file-gcs-location=$TEMPLATE_PATH --parameters=sdk_container_image=$CUSTOM_CONTAINER_IMAGE` without quotes; the variables are quoted as `"${VAR}"` (in a Dockerfile `RUN` line the shell expands them the same way).
 
 ## Related
 

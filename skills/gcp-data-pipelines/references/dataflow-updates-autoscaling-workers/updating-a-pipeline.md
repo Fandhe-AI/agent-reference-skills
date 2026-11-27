@@ -133,7 +133,7 @@ Transform names are hierarchical (`CountWidgets/Parse`); if a composite transfor
   - `runtime_updatable_params.worker_utilization_hint`
 - Replacement job options by SDK:
   - Java: `--update`; `--jobName` equal to the job being updated; `--region` equal to the job's region; `--transformNameMapping` if transform names changed; `--updateCompatibilityVersion` set to the Apache Beam SDK version of the original job when the replacement uses a later SDK version. Validation adds `--dataflowServiceOptions=graph_validate_only`.
-  - Python: `--update`; `--job_name`; `--region`; `--transform_name_mapping`; `--updateCompatibilityVersion` (same rule as Java). Validation adds `--dataflow_service_options=graph_validate_only`.
+  - Python: `--update`; `--job_name`; `--region`; `--transform_name_mapping`; `--update_compatibility_version` (same rule as Java; the source writes `--updateCompatibilityVersion`, see Notes). Validation adds `--dataflow_service_options=graph_validate_only`.
   - Go: `--update`; `--job_name`; `--region`; `--transform_name_mapping`. Validation adds `--dataflow_service_options=graph_validate_only`.
   - gcloud (Flex Template only): `--update`; `JOB_NAME` equal to the job being updated; `--region`; `--transform-name-mappings`. Validation adds `--additional-experiments=graph_validate_only`. Updating other jobs with gcloud isn't supported.
   - REST: `replaceJobId` set to the job ID being replaced; `transformNameMapping`. Validation: `additionalExperiments` containing `graph_validate_only` in `FlexTemplateRuntimeEnvironment` or `RuntimeEnvironment`.
@@ -160,6 +160,7 @@ Transform names are hierarchical (`CountWidgets/Parse`); if a composite transfor
 - The REST replacement request body (`"transformNameMapping": { string: string, ... }`) and the `additionalExperiments : ["graph_validate_only"] ...` fragment in the source are not valid JSON and were left out. The source also shows Java and Go code fragments for transform naming, and Console steps, which are omitted.
 - Updating classic template jobs and Flex Template jobs through REST is described in the Dataflow template pages (running-templates `#update`, configuring-flex-templates `#update`).
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/updating-a-pipeline (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source writes `--updateCompatibilityVersion` for Python too. In Apache Beam 2.60.0 the Python option is defined as `'--update_compatibility_version'` (https://raw.githubusercontent.com/apache/beam/v2.60.0/sdks/python/apache_beam/options/pipeline_options.py, retrieved 2026-11-28); the Java option is `updateCompatibilityVersion`.
 
 ## Related
 

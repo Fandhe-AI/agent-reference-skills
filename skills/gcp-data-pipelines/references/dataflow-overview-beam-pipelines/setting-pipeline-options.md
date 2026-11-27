@@ -38,8 +38,12 @@ python -m apache_beam.examples.wordcount \
 
 The `experiments` option enables experimental or pre-GA Dataflow features (Java, Python and Go SDKs). This example sets the boot disk size to 80 GB.
 
+Adapted (not in the official docs): `setExperiments` takes a `List<String>`, so the value is passed as `Arrays.asList("streaming_boot_disk_size_gb=80")`, and the `import java.util.Arrays;` line it needs is added (two changes in this fragment; see Notes).
+
 ```java
-options.setExperiments("streaming_boot_disk_size_gb=80")
+import java.util.Arrays;
+
+options.setExperiments(Arrays.asList("streaming_boot_disk_size_gb=80"));
 ```
 
 ```python
@@ -219,6 +223,7 @@ class MyOptions(PipelineOptions):
 - Omitted: the Go code blocks (the source also shows Go command-line, flag and `go func()` examples), Java local example, and Java-only `fromArgs` prose.
 - Omitted: the Python "launch locally" example (`args = beam_options.view_as(MyOptions)` followed by `beam.io.ReadFromText(args.input)`), because `MyOptions` is not defined in that block; the source defines it only in the separate custom options example shown above.
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/setting-pipeline-options (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the Java example is `options.setExperiments("streaming_boot_disk_size_gb=80")`. In Apache Beam 2.60.0, `ExperimentalOptions` declares `List<String> getExperiments();` and `void setExperiments(@Nullable List<String> value);` (https://raw.githubusercontent.com/apache/beam/v2.60.0/sdks/java/core/src/main/java/org/apache/beam/sdk/options/ExperimentalOptions.java, retrieved 2026-11-28), so a `String` argument does not compile. The fragment passes `Arrays.asList(...)` and adds `import java.util.Arrays;`; it also ends the statement with `;`.
 - Adapted from the official docs: Java `MyOptions options = PipelineOptionsFactory.fromArgs(args).withValidation();` assigned a builder to `MyOptions`; the later registration example in the same page uses `.as(MyOptions.class)`.
 - Adapted from the official docs: the gcloud template commands `gcloud dataflow jobs run JOB_NAME --additional-experiments=EXPERIMENT[,...]` and `gcloud dataflow flex-template run JOB_NAME --additional-experiments=EXPERIMENT[,...]` lacked the required `--gcs-location` / `--template-file-gcs-location` flags (gcloud 593.0.0 help SYNOPSIS); `--region=REGION` was added (the help default is `us-central1`), and the `EXPERIMENT[,...]` list notation was replaced with a single `EXPERIMENT` (separate several experiments with commas).
 

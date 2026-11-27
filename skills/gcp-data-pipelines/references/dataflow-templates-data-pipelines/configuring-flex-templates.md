@@ -131,12 +131,16 @@ COPY requirements.txt /template/
 ENV FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE="/template/requirements.txt"
 ```
 
-```dockerfile
-RUN pip install --no-cache-dir -r $FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE
-```
+Adapted (not in the official docs): the variables are quoted (`"${VAR}"`) so that a value with spaces or glob characters stays one argument (see Notes).
 
 ```dockerfile
-RUN pip download --no-cache-dir --dest /tmp/dataflow-requirements-cache -r $FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE
+RUN pip install --no-cache-dir -r "${FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE}"
+```
+
+Adapted (not in the official docs): the variables are quoted (`"${VAR}"`) so that a value with spaces or glob characters stays one argument (see Notes).
+
+```dockerfile
+RUN pip download --no-cache-dir --dest /tmp/dataflow-requirements-cache -r "${FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE}"
 ```
 
 ### Preinstall dependencies in a custom container (no runtime install)
@@ -159,11 +163,13 @@ options = PipelineOptions(beam_args, save_main_session=True, streaming=True, sdk
 
 Set `sdk_container_image` when running the template:
 
+Adapted (not in the official docs): the variables are quoted (`"${VAR}"`) so that a value with spaces or glob characters stays one argument (see Notes).
+
 ```bash
-gcloud dataflow flex-template run $JOB_NAME \
-   --region=$REGION \
-   --template-file-gcs-location=$TEMPLATE_PATH \
-   --parameters=sdk_container_image=$CUSTOM_CONTAINER_IMAGE \
+gcloud dataflow flex-template run "${JOB_NAME}" \
+   --region="${REGION}" \
+   --template-file-gcs-location="${TEMPLATE_PATH}" \
+   --parameters=sdk_container_image="${CUSTOM_CONTAINER_IMAGE}" \
    --additional-experiments=use_runner_v2
 ```
 
@@ -254,6 +260,7 @@ gcloud dataflow flex-template build gs://example-bucket/custom-pipeline-private-
 - Corrected from the official docs: the private-registry example was shown without `\` line continuations (`gcloud dataflow flex-template build gs://example-bucket/custom-pipeline-private-repo.json` followed by separate `--sdk-language=JAVA` lines), which a shell would run as separate commands.
 - Source omitted: the source also shows the Go build commands and Go custom-image build, a pyproject.toml / setup.py package layout example, a full requirements-file Dockerfile sample, and Console details. The Dockerfile sample is in a `text` fence because it contains a `[...]` elision.
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/templates/configuring-flex-templates (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source writes `-r $FLEX_TEMPLATE_PYTHON_REQUIREMENTS_FILE` (both `RUN` lines) and `gcloud dataflow flex-template run $JOB_NAME --region=$REGION --template-file-gcs-location=$TEMPLATE_PATH --parameters=sdk_container_image=$CUSTOM_CONTAINER_IMAGE` without quotes; the variables are quoted as `"${VAR}"` (in a Dockerfile `RUN` line the shell expands them the same way).
 - The base images `gcr.io/dataflow-templates-base/...` are Google-owned `gcr.io` images. Container Registry is shut down: "Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr, retrieved 2026-11-19, as recorded in the gcp-devops skill, which covers Artifact Registry and the transition). The Flex Template image itself goes to Artifact Registry, as in the build commands above.
 
 ## Related

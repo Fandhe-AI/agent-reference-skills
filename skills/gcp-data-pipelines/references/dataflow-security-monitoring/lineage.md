@@ -32,20 +32,26 @@ Use with `gcloud dataflow jobs run`, or with `gcloud dataflow flex-template run`
 
 Java:
 
+Adapted (not in the official docs): the value is quoted because it contains `;`, which ends a shell command (see Notes).
+
 ```text
---dataflowServiceOptions=enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME
+--dataflowServiceOptions="enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME"
 ```
 
 Python and Go:
 
+Adapted (not in the official docs): the value is quoted because it contains `;`, which ends a shell command (see Notes).
+
 ```text
---dataflow_service_options=enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME
+--dataflow_service_options="enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME"
 ```
 
 gcloud:
 
+Adapted (not in the official docs): the value is quoted because it contains `;`, which ends a shell command (see Notes).
+
 ```text
---additional-experiments=enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME
+--additional-experiments="enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME"
 ```
 
 ## Notes
@@ -66,6 +72,7 @@ gcloud:
   - Pub/Sub
   - Spanner: Change Stream is not supported
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/lineage (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source writes `--dataflowServiceOptions=enable_lineage=process_id=PROCESS_ID;process_name=DISPLAY_NAME` (and the same value for `--dataflow_service_options` and `--additional-experiments`) without quotes. On a shell command line the unquoted `;` ends the command, so `process_name=DISPLAY_NAME` would not reach the job; the whole value is quoted.
 - Knowledge Catalog was formerly Dataplex Universal Catalog; browsing lineage and the Data Lineage API are covered by the `gcp-knowledge-catalog` skill.
 - Supported in Apache Beam SDK versions 2.63.0 and later. Lineage must be enabled on a per-job basis; it can take a few minutes for lineage data to appear in Knowledge Catalog. Dataflow templates that use the supported sources and sinks capture and publish lineage events automatically.
 - Caution from the source: lineage is enabled per project, not per service. After you enable the Data Lineage API, lineage is reported automatically for multiple Google Cloud services in the project, depending on their product-level lineage control. In Dataflow you also need to enable lineage at the job level.
