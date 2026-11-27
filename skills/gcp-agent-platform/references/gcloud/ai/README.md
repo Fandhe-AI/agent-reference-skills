@@ -12,3 +12,11 @@
 | gcloud ai model-monitoring-jobs | 21 commands (alpha, beta, ga); ai model-monitoring-jobs create … | [ai-model-monitoring-jobs.md](./ai-model-monitoring-jobs.md) |
 | gcloud ai models | 21 commands (alpha, beta, ga); ai models copy … | [ai-models.md](./ai-models.md) |
 | gcloud ai operations | 3 commands (alpha, beta, ga); ai operations describe … | [ai-operations.md](./ai-operations.md) |
+| gcloud ai persistent-resources | 15 commands (alpha, beta, ga); ai persistent-resources create … | [ai-persistent-resources.md](./ai-persistent-resources.md) |
+| gcloud ai semantic-governance-policies | 10 commands (beta, ga); ai semantic-governance-policies create … | [ai-semantic-governance-policies.md](./ai-semantic-governance-policies.md) |
+| gcloud ai semantic-governance-policy-engine | 6 commands (beta, ga); ai semantic-governance-policy-engine deprovision … | [ai-semantic-governance-policy-engine.md](./ai-semantic-governance-policy-engine.md) |
+| gcloud ai tensorboard-experiments | 10 commands (alpha, beta); beta ai tensorboard-experiments create … | [ai-tensorboard-experiments.md](./ai-tensorboard-experiments.md) |
+| gcloud ai tensorboard-runs | 10 commands (alpha, beta); beta ai tensorboard-runs create … | [ai-tensorboard-runs.md](./ai-tensorboard-runs.md) |
+| gcloud ai tensorboard-time-series | 12 commands (alpha, beta); beta ai tensorboard-time-series create … | [ai-tensorboard-time-series.md](./ai-tensorboard-time-series.md) |
+| gcloud ai tensorboards | 15 commands (alpha, beta, ga); ai tensorboards create … | [ai-tensorboards.md](./ai-tensorboards.md) |
+| gcloud ai tuning-jobs | 12 commands (alpha, beta, ga); ai tuning-jobs cancel … | [ai-tuning-jobs.md](./ai-tuning-jobs.md) |
