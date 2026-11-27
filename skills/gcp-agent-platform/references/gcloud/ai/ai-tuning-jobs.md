@@ -81,7 +81,7 @@ NOTES
 
 ### gcloud ai tuning-jobs create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` examples name the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` examples name the Cloud Storage bucket with the placeholder `BUCKET_NAME` (Notes); the `create` examples use the base model `gemini-2.5-flash` instead of the retired `gemini-1.0-pro-002`, also in the description (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -107,11 +107,11 @@ DESCRIPTION
     training dataset to produce a customized tuned model.
 
 EXAMPLES
-    To create a tuning job that fine-tunes gemini-1.0-pro-002 in region
+    To create a tuning job that fine-tunes gemini-2.5-flash in region
     us-central1, run:
 
         $ gcloud ai tuning-jobs create --region=us-central1 \
-            --source-model=gemini-1.0-pro-002 \
+            --source-model=gemini-2.5-flash \
             --training-dataset-uri=gs://BUCKET_NAME/training.jsonl \
             --tuned-model-display-name=my-tuned-model \
             --project=PROJECT_ID
@@ -119,7 +119,7 @@ EXAMPLES
     To create a tuning job with labels and hyperparameters:
 
         $ gcloud ai tuning-jobs create --region=us-central1 \
-            --source-model=gemini-1.0-pro-002 \
+            --source-model=gemini-2.5-flash \
             --training-dataset-uri=gs://BUCKET_NAME/training.jsonl \
             --validation-dataset-uri=gs://BUCKET_NAME/validation.jsonl \
             --epoch-count=3 --learning-rate-multiplier=1.0 \
@@ -567,6 +567,7 @@ SYNOPSIS
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`TUNING_JOB_ID`), also in their descriptions.
 - Corrected from the official docs: the `create` examples (`--training-dataset-uri` and `--validation-dataset-uri`) name Cloud Storage buckets with fixed names (`gs://my-bucket/training.jsonl`, `gs://my-bucket/validation.jsonl`). Bucket names are global, so a copied command or file could read or write a same-named bucket that someone else owns; this page writes the placeholder `BUCKET_NAME` for the bucket and keeps the rest of the path (Adapted).
+- Caution: the `--source-model` description (and the `## Options / Props` table) gives `gemini-1.0-pro-002`, a retired model: the model versions page lists "`gemini-1.0-pro-002` | April 9, 2024 | April 21, 2025 | `gemini-2.0-flash`" (release date, retirement date, recommended upgrade; https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions, retrieved 2026-11-27). The two `create` examples here use `gemini-2.5-flash`, the base model in the examples of the supervised tuning guide (https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini-use-supervised-tuning, retrieved 2026-11-27) (Adapted).
 - Corrected from the official docs (the help text above is verbatim): the GA `gcloud ai tuning-jobs create` help mentions `--custom-base-model` (the `--source-model` description: "also pass ``--custom-base-model``") and `--learning-rate` (the `--learning-rate-multiplier` description: "Mutually exclusive with --learning-rate"), but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --custom-base-model=... (did you mean '--source-model'?)" and "--learning-rate=... (did you mean '--learning-rate-multiplier'?)"). `surface/ai/tuning_jobs/create.py` says "Open-model-only flags (`--learning-rate`, `--custom-base-model`, `--output-uri`, `--tuning-mode`, `--batch-size`) are restricted to v1beta1 in the proto, so they are only exposed in BETA/ALPHA tracks."; use `gcloud beta ai tuning-jobs create` or `gcloud alpha ai tuning-jobs create` for them (their SYNOPSIS is on this page).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
