@@ -4,6 +4,8 @@
 |---|---|---|
 | Agent Platform API (aiplatform) part 1 | 151 schemas, `CloudAiLargeModelsVisionExperimentsResponse` … `GenaiUrlContextCallStepUrlContextCallStepArguments` | [aiplatform-1.md](./aiplatform-1.md) |
 | Agent Platform API (aiplatform) part 2 | 160 schemas, `GenaiUrlContextResultContentUrlContextResult` … `GenaiVertexV1beta1AudioData` | [aiplatform-2.md](./aiplatform-2.md) |
+| Agent Platform API (aiplatform) part 3 | 157 schemas, `GenaiVertexV1beta1AudioDelta` … `GenaiVideoContent` | [aiplatform-3.md](./aiplatform-3.md) |
+| Agent Platform API (aiplatform) part 4 | 162 schemas, `GenaiVideoContentMediaProcessing` … `GoogleCloudAiplatformV1ContentMapContents` | [aiplatform-4.md](./aiplatform-4.md) |
 | Agent Platform API (aiplatform) part 10 | 160 schemas, `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` … `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` | [aiplatform-10.md](./aiplatform-10.md) |
 | Agent Platform API (aiplatform) part 11 | 144 schemas, `GoogleCloudAiplatformV1SavedQuery` … `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs` | [aiplatform-11.md](./aiplatform-11.md) |
 | Agent Platform API (aiplatform) part 12 | 151 schemas, `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` … `GoogleCloudAiplatformV1TensorboardTensor` | [aiplatform-12.md](./aiplatform-12.md) |
