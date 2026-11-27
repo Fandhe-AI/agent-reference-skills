@@ -22,7 +22,7 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 ## 非推奨・終了（原文のまま、範囲を限る）
 
 - **Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x**: 2026-09-15 に planned end of life。Legacy Gen 1 の原文は「On **September 15, 2026** , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them.」。取得時点（2026-11-28）のページはまだ未来形で書かれている。製品全体の終了ではなく、Gen 3 は対象外。Gen 2 の 2.1.x 以降も対象外（`airflow-overview-versions/composer-versioning-overview.md`・`airflow-create-environments/create-environments.md`）。本スキルのガイドは Gen 3 が中心で、Gen 2 / Legacy Gen 1 のガイド本文は収録しない
-- **Dataflow の NVIDIA T4 / P4 GPU**: 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md`（後続 PR で投入） の `worker_accelerator`）。**Dataflow SQL** は 2024-07-31 に非推奨、2025-01-31 に終了。この告知は公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）に基づき、references 本文には専用ページがない（Dataflow SQL のガイドは収録しない）
+- **Dataflow の NVIDIA T4 / P4 GPU**: 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md` の `worker_accelerator`）。**Dataflow SQL** は 2024-07-31 に非推奨、2025-01-31 に終了。この告知は公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）に基づき、references 本文には専用ページがない（Dataflow SQL のガイドは収録しない）
 - **Dataproc Metastore の Hive Metastore 1.2.2 / 2.2.0**: 非推奨で、これらの版ではサービスを新規作成できない。既存サービスは動作を続ける（`dataproc-metastore/version-policy.md`（後続 PR で投入） の Notes。同ページの本文の対応表には両版が載っており、release notes との食い違いを Notes に記載）
 - **Datastream の API v1alpha1**: 非推奨で、v1 が GA（機械生成の REST リファレンス `references/rest/`（後続 PR で投入） の Datastream API のページの Notes に公式の原文を引用）。新しいコードは v1 を使う
 
@@ -32,7 +32,19 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 skills/gcp-data-pipelines/
   SKILL.md
   references/
+    dataflow-overview-beam-pipelines/        # Dataflow の概要・Beam プログラミング モデル・パイプラインの作成 / デプロイ / ライフサイクル・pipeline options・service options
+      README.md
+      <page>.md
+    dataflow-templates-data-pipelines/       # Flex / classic template・Google 提供 template・template の UDF・Data Pipelines
+      README.md
+      <page>.md
     dataflow-io-streaming/                   # managed I/O・BigQuery / Pub/Sub / Kafka の読み書き・exactly-once・Streaming Engine
+      README.md
+      <page>.md
+    dataflow-updates-autoscaling-workers/    # 更新・停止・Horizontal Autoscaling・Dataflow Prime・worker VM・custom container・FlexRS
+      README.md
+      <page>.md
+    dataflow-security-monitoring/            # サービス アカウント・アクセス制御・ネットワーク・CMEK・モニタリング・job graph・lineage
       README.md
       <page>.md
     airflow-overview-versions/               # Managed Airflow の概要・アーキテクチャ・版・クイックスタート・更新・アップグレード・スケーリング
@@ -76,7 +88,7 @@ skills/gcp-data-pipelines/
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 2. Dataflow は 5 カテゴリ、Managed Service for Apache Spark は 6、Managed Airflow は 5、Data Fusion は 2、残りは 1 プロダクト 1 カテゴリ（Orchestration Pipelines・Datastream・Dataproc Metastore）。Dataflow は概要・template・I/O・更新とスケーリング・セキュリティのどれか、Spark は Serverless かクラスタか・ジョブか・セキュリティか・コネクタか、Managed Airflow は環境か・DAG か・連携か・運用かで選ぶ
 3. 新旧の名前で引くとき: 旧 Dataproc → `spark-*`（後続 PR で投入）、旧 Cloud Composer → `airflow-*`。ガイド内でも新旧どちらの表記も出る
-4. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（後続 PR で投入）（GPU の End of Life）、`dataproc-metastore/version-policy.md`（後続 PR で投入）（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
+4. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（GPU の End of Life）、`dataproc-metastore/version-policy.md`（後続 PR で投入）（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dataflow.googleapis.com/$discovery/rest?version=v1b3 、https://datastream.googleapis.com/$discovery/rest?version=v1 、https://datastream.googleapis.com/$discovery/rest?version=v1alpha1 、https://datapipelines.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1beta1 、https://datafusion.googleapis.com/$discovery/rest?version=v1 、https://datafusion.googleapis.com/$discovery/rest?version=v1beta1 、https://metastore.googleapis.com/$discovery/rest?version=v1 、https://metastore.googleapis.com/$discovery/rest?version=v1beta 、https://metastore.googleapis.com/$discovery/rest?version=v1alpha 、https://dataproc.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
@@ -84,7 +96,11 @@ skills/gcp-data-pipelines/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Dataflow の概要・Apache Beam のプログラミング モデル・Python パイプラインの作成・デプロイ・パイプラインのライフサイクル（fusion・並列処理）・pipeline options / service options・Beam SDK の版 | dataflow-overview-beam-pipelines | [references/dataflow-overview-beam-pipelines/README.md](references/dataflow-overview-beam-pipelines/README.md) |
+| Flex Template のビルドと実行・classic template の実行・Google 提供 template の一覧・template の UDF（JavaScript / Python）・Dataflow Data Pipelines（定期実行） | dataflow-templates-data-pipelines | [references/dataflow-templates-data-pipelines/README.md](references/dataflow-templates-data-pipelines/README.md) |
 | Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
+| 実行中ジョブの更新・停止（cancel / drain）・Horizontal Autoscaling・Dataflow Prime・worker VM の設定・custom container・FlexRS | dataflow-updates-autoscaling-workers | [references/dataflow-updates-autoscaling-workers/README.md](references/dataflow-updates-autoscaling-workers/README.md) |
+| Dataflow のサービス アカウント・IAM ロール・ネットワーク（Shared VPC）・CMEK・モニタリング画面・job graph・data lineage | dataflow-security-monitoring | [references/dataflow-security-monitoring/README.md](references/dataflow-security-monitoring/README.md) |
 | Managed Airflow（Gen 3）の概要・環境アーキテクチャ・版の比較（Gen 3 / Gen 2 / Legacy Gen 1）・クイックスタート・環境の更新とアップグレード・スケーリング | airflow-overview-versions | [references/airflow-overview-versions/README.md](references/airflow-overview-versions/README.md) |
 | 環境の作成（サービス アカウント・環境サイズ・high resilience・ネットワーク・環境変数・メンテナンス ウィンドウ）・環境の削除 | airflow-create-environments | [references/airflow-create-environments/README.md](references/airflow-create-environments/README.md) |
 | DAG の作成・管理（バケットへの追加と削除）・スケジュールとトリガー・テスト・Python 依存関係のインストール・Airflow connection と Secret Manager | airflow-dags | [references/airflow-dags/README.md](references/airflow-dags/README.md) |
@@ -93,7 +109,7 @@ skills/gcp-data-pipelines/
 | Data Fusion の概要・インスタンス作成（public / private / Private Service Connect）・版と サポート期間・IAM・サービス アカウント・CMEK・アップグレード・セキュリティ | data-fusion-instances-security | [references/data-fusion-instances-security/README.md](references/data-fusion-instances-security/README.md) |
 | Data Fusion のパイプライン作成・Studio / Wrangler・プラグイン・パイプラインの実行とスケジュール・macro・クラスタと compute profile・Transformation Pushdown・Replication（CDC）・トラブルシューティング | data-fusion-pipelines-replication | [references/data-fusion-pipelines-replication/README.md](references/data-fusion-pipelines-replication/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas` / `dataflow-overview-beam-pipelines` / `dataflow-templates-data-pipelines` / `dataflow-updates-autoscaling-workers` / `dataflow-security-monitoring` / `spark-overview-clusters` / `spark-cluster-scaling-compute` / `spark-jobs-workflows` / `spark-serverless` / `spark-security-iam-networking` / `spark-connectors-bigquery` / `orchestration-pipelines` / `datastream` / `dataproc-metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas` / `spark-overview-clusters` / `spark-cluster-scaling-compute` / `spark-jobs-workflows` / `spark-serverless` / `spark-security-iam-networking` / `spark-connectors-bigquery` / `orchestration-pipelines` / `datastream` / `dataproc-metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -136,7 +152,7 @@ skills/gcp-data-pipelines/
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す。gcloud help の例の誤りを直したものは、生成ページの Notes に `Corrected from the official docs:` と記す
 - 非推奨・終了（references で確認したもの）:
   - Managed Airflow の Legacy Gen 1 と Gen 2 の 2.0.x は 2026-09-15 に planned end of life。取得時点のページは未来形のまま（`airflow-overview-versions/composer-versioning-overview.md`）。製品全体の終了ではない
-  - Dataflow の NVIDIA T4 / P4 GPU は 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md`（後続 PR で投入））
+  - Dataflow の NVIDIA T4 / P4 GPU は 2027-08-01 に End of Life（`dataflow-overview-beam-pipelines/service-options.md`）
   - Dataproc Metastore の Hive Metastore 1.2.2 / 2.2.0 は非推奨（`dataproc-metastore/version-policy.md`（後続 PR で投入））
 - 非推奨・終了のうち、Dataflow SQL（2024-07-31 非推奨・2025-01-31 終了）は references 本文に専用ページが無い。必要なときは公式の deprecations ページ（https://docs.cloud.google.com/dataflow/docs/deprecations ）を確認する
 - 新しいフラグ・機能は `gcloud help` と公式 reference で確認する
