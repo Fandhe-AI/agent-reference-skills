@@ -237,7 +237,7 @@ NOTES
 
 ### gcloud deploy deploy-policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -389,7 +389,7 @@ NOTES
 
 ### gcloud deploy deploy-policies get-iam-policy
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOY_POLICY_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DEPLOY_POLICY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -498,7 +498,7 @@ NOTES
 
 ### gcloud deploy deploy-policies remove-iam-policy-binding
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and write the role ID of the `remove-iam-policy-binding` example, also in its description, as `roles/clouddeploy.policyAdmin` (the help writes `roles/` twice; Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`) and use placeholders for principals on real email domains; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -520,13 +520,13 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of
-    roles/clouddeploy.policyAdmin for the user PRINCIPAL_EMAIL on
+    roles/roles/clouddeploy.policyAdmin for the user PRINCIPAL_EMAIL on
     holiday-policy with the region us-central1, run:
 
         $ gcloud deploy deploy-policies remove-iam-policy-binding \
             holiday-policy --region='us-central1' \
             --member='user:PRINCIPAL_EMAIL' \
-            --role='roles/clouddeploy.policyAdmin' \
+            --role='roles/roles/clouddeploy.policyAdmin' \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -933,9 +933,9 @@ SYNOPSIS
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (help text and runnable form): the `remove-iam-policy-binding` example (and its introduction) writes the role as `roles/roles/clouddeploy.policyAdmin`, with `roles/` twice; the role ID is `roles/clouddeploy.policyAdmin`, as in the `add-iam-policy-binding` example on this page and in the IAM roles reference of this skill (`iam/clouddeploy.md`), so this page uses that in the help text and the runnable form.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `remove-iam-policy-binding` example (and its introduction) writes the role as `roles/roles/clouddeploy.policyAdmin`, with `roles/` twice; the role ID is `roles/clouddeploy.policyAdmin`, as in the `add-iam-policy-binding` example on this page, so the runnable form uses that.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
