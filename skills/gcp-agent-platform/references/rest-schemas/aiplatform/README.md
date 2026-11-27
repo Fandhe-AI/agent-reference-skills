@@ -8,6 +8,8 @@
 | Agent Platform API (aiplatform) part 4 | 162 schemas, `GenaiVideoContentMediaProcessing` … `GoogleCloudAiplatformV1ContentMapContents` | [aiplatform-4.md](./aiplatform-4.md) |
 | Agent Platform API (aiplatform) part 5 | 137 schemas, `GoogleCloudAiplatformV1Context` … `GoogleCloudAiplatformV1EvaluationParserConfigCustomCodeParserConfig` | [aiplatform-5.md](./aiplatform-5.md) |
 | Agent Platform API (aiplatform) part 6 | 147 schemas, `GoogleCloudAiplatformV1EvaluationPrompt` … `GoogleCloudAiplatformV1FulfillmentResult` | [aiplatform-6.md](./aiplatform-6.md) |
+| Agent Platform API (aiplatform) part 7 | 145 schemas, `GoogleCloudAiplatformV1FulfillmentSpec` … `GoogleCloudAiplatformV1ListIndexEndpointsResponse` | [aiplatform-7.md](./aiplatform-7.md) |
+| Agent Platform API (aiplatform) part 8 | 147 schemas, `GoogleCloudAiplatformV1ListIndexesResponse` … `GoogleCloudAiplatformV1NasTrialDetail` | [aiplatform-8.md](./aiplatform-8.md) |
 | Agent Platform API (aiplatform) part 10 | 160 schemas, `GoogleCloudAiplatformV1QuestionAnsweringHelpfulnessInstance` … `GoogleCloudAiplatformV1SandboxEnvironmentTemplateResourceRequirements` | [aiplatform-10.md](./aiplatform-10.md) |
 | Agent Platform API (aiplatform) part 11 | 144 schemas, `GoogleCloudAiplatformV1SavedQuery` … `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextExtractionInputs` | [aiplatform-11.md](./aiplatform-11.md) |
 | Agent Platform API (aiplatform) part 12 | 151 schemas, `GoogleCloudAiplatformV1SchemaTrainingjobDefinitionAutoMlTextSentiment` … `GoogleCloudAiplatformV1TensorboardTensor` | [aiplatform-12.md](./aiplatform-12.md) |
