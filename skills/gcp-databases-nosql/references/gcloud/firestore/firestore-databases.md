@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud firestore databases clone
 
-Adapted (not in the official docs): in this help text, the `clone` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore databases clone - clone a Google Cloud Firestore database
@@ -29,18 +27,19 @@ EXAMPLES
     To clone a database from another:
 
         $ gcloud firestore databases clone \
-          --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z \
-            --destination-database=DATABASE_ID \
-            --project=PROJECT_ID
+          --source-database=projects/PROJECT_ID/databases/\
+        SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z \
+            --destination-database=DATABASE_ID
 
     To clone to a CMEK-enabled database:
 
         $ gcloud firestore databases clone \
-          --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z \
+          --source-database=projects/PROJECT_ID/databases/\
+        SOURCE_DATABASE --snapshot-time=2025-05-26T10:20:00.00Z \
             --destination-database=DATABASE_ID \
             --encryption-type=customer-managed-encryption \
-            --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID \
-            --project=PROJECT_ID
+            --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/\
+        keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 
 REQUIRED FLAGS
      --destination-database=DESTINATION_DATABASE
@@ -151,9 +150,23 @@ NOTES
         $ gcloud beta firestore databases clone
 ```
 
-### gcloud firestore databases connection-string
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
-Adapted (not in the official docs): in this help text, the `connection-string` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+```bash
+gcloud firestore databases clone \
+    --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE \
+    --snapshot-time=2025-05-26T10:20:00.00Z \
+    --destination-database=DATABASE_ID
+
+gcloud firestore databases clone \
+    --source-database=projects/PROJECT_ID/databases/SOURCE_DATABASE \
+    --snapshot-time=2025-05-26T10:20:00.00Z \
+    --destination-database=DATABASE_ID \
+    --encryption-type=customer-managed-encryption \
+    --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
+```
+
+### gcloud firestore databases connection-string
 
 ```text
 NAME
@@ -170,15 +183,13 @@ EXAMPLES
     testdb without auth configuration.
 
         $ gcloud firestore databases connection-string --database=testdb \
-          --auth=none \
-          --project=PROJECT_ID
+          --auth=none
 
     To get the connection string for a Firestore database with a databaseId
     testdb with Google Compute Engine VM auth.
 
         $ gcloud firestore databases connection-string --database=testdb \
-          --auth=gce-vm \
-          --project=PROJECT_ID
+          --auth=gce-vm
 
 REQUIRED FLAGS
      --database=DATABASE
@@ -225,8 +236,6 @@ NOTES
 
 ### gcloud firestore databases create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore databases create - create a Google Cloud Firestore
@@ -249,67 +258,58 @@ EXAMPLES
 
         $ gcloud firestore databases create --database=foo \
           --edition=enterprise --location=nam5 \
-          --enable-mongodb-compatible-data-access \
-          --project=PROJECT_ID
+          --enable-mongodb-compatible-data-access
 
     To create a Firestore Enterprise database named foo in nam5 for use with
     Firestore API Data Access Mode enabled and Realtime Updates disabled.
 
         $ gcloud firestore databases create --database=foo \
           --edition=enterprise --location=nam5 \
-          --enable-firestore-data-access \
-          --project=PROJECT_ID
+          --enable-firestore-data-access
 
     To create a Firestore Enterprise database named foo in nam5 for use with
     Firestore API Data Access Mode enabled and Realtime Updates enabled.
 
         $ gcloud firestore databases create --database=foo \
           --edition=enterprise --location=nam5 \
-          --enable-firestore-data-access --enable-realtime-updates \
-          --project=PROJECT_ID
+          --enable-firestore-data-access --enable-realtime-updates
 
     To create a Firestore Native database in nam5.
 
-        $ gcloud firestore databases create --location=nam5 \
-            --project=PROJECT_ID
+        $ gcloud firestore databases create --location=nam5
 
     To create a Firestore Native database in us-central1 with tags.
 
         $ gcloud firestore databases create --location=us-central1 \
-          --tags=key1=value1,key2=value2 \
-          --project=PROJECT_ID
+          --tags=key1=value1,key2=value2
 
     To create a Datastore Mode database in us-east1.
 
         $ gcloud firestore databases create --location=us-east1 \
-          --type=datastore-mode \
-          --project=PROJECT_ID
+          --type=datastore-mode
 
     To create a Datastore Mode database in us-east1 with a databaseId foo.
 
         $ gcloud firestore databases create --database=foo \
-          --location=us-east1 --type=datastore-mode \
-          --project=PROJECT_ID
+          --location=us-east1 --type=datastore-mode
 
     To create a Firestore Native database in nam5 with delete protection
     enabled.
 
         $ gcloud firestore databases create --location=nam5 \
-          --delete-protection \
-          --project=PROJECT_ID
+          --delete-protection
 
     To create a Firestore Native database in nam5 with Point In Time Recovery
     (PITR) enabled.
 
-        $ gcloud firestore databases create --location=nam5 --enable-pitr \
-            --project=PROJECT_ID
+        $ gcloud firestore databases create --location=nam5 --enable-pitr
 
     To create a Firestore Native database in nam5 encrypted by a
     Customer-managed encryption key (CMEK).
 
         $ gcloud firestore databases create --location=nam5 \
-          --kms-key-name=projects/PROJECT_ID/locations/us/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID \
-          --project=PROJECT_ID
+          --kms-key-name=projects/PROJECT_ID/locations/us/keyRings/\
+        KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 
 REQUIRED FLAGS
      --location=LOCATION
@@ -428,9 +428,15 @@ NOTES
         $ gcloud beta firestore databases create
 ```
 
-### gcloud firestore databases delete
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ETAG`); the rest of the help text is verbatim (see Notes).
+```bash
+gcloud firestore databases create \
+    --location=nam5 \
+    --kms-key-name=projects/PROJECT_ID/locations/us/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
+```
+
+### gcloud firestore databases delete
 
 ```text
 NAME
@@ -444,18 +450,15 @@ SYNOPSIS
 EXAMPLES
     To delete a Firestore database test.
 
-        $ gcloud firestore databases delete --database=test \
-            --project=PROJECT_ID
+        $ gcloud firestore databases delete --database=test
 
     To delete the Firestore (default) database.
 
-        $ gcloud firestore databases delete --database=(default) \
-            --project=PROJECT_ID
+        $ gcloud firestore databases delete --database=(default)
 
     To delete a Firestore database test providing etag.
 
-        $ gcloud firestore databases delete --database=test --etag=ETAG \
-            --project=PROJECT_ID
+        $ gcloud firestore databases delete --database=test --etag=etag
 
 REQUIRED FLAGS
      --database=DATABASE
@@ -487,13 +490,10 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud firestore databases delete \
-    --database='(default)' \
-    --project=PROJECT_ID
+    --database='(default)'
 ```
 
 ### gcloud firestore databases describe
-
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -510,14 +510,12 @@ DESCRIPTION
 EXAMPLES
     To describe a Firestore database with a databaseId testdb.
 
-        $ gcloud firestore databases describe --database=testdb \
-            --project=PROJECT_ID
+        $ gcloud firestore databases describe --database=testdb
 
     If databaseId is not specified, the command will describe information about
     the (default) database.
 
-        $ gcloud firestore databases describe \
-            --project=PROJECT_ID
+        $ gcloud firestore databases describe
 
 FLAGS
      --database=DATABASE; default="(default)"
@@ -618,8 +616,6 @@ NOTES
 
 ### gcloud firestore databases ping
 
-Adapted (not in the official docs): in this help text, the `ping` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore databases ping - times the connection and ping time for a
@@ -632,8 +628,7 @@ EXAMPLES
     To time the connection and ping times for a Firestore with MongoDB
     compatibility database testdb:
 
-        $ gcloud firestore databases ping --database=testdb \
-            --project=PROJECT_ID
+        $ gcloud firestore databases ping --database=testdb
 
 REQUIRED FLAGS
      --database=DATABASE
@@ -661,8 +656,6 @@ NOTES
 
 ### gcloud firestore databases restore
 
-Adapted (not in the official docs): in this help text, the `restore` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore databases restore - restores a Cloud Firestore database
@@ -679,23 +672,24 @@ EXAMPLES
     To restore a database from a backup.
 
         $ gcloud firestore databases restore \
-          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID --destination-database=DATABASE_ID \
-          --project=PROJECT_ID
+          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/\
+        backups/BACKUP_ID --destination-database=DATABASE_ID
 
     To restore a database from a backup with tags.
 
         $ gcloud firestore databases restore \
-          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID --destination-database=DATABASE_ID \
-            --tags=key1=value1,key2=value2 \
-            --project=PROJECT_ID
+          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/\
+        backups/BACKUP_ID --destination-database=DATABASE_ID \
+            --tags=key1=value1,key2=value2
 
     To restore to a CMEK-enabled database.
 
         $ gcloud firestore databases restore \
-          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID --destination-database=DATABASE_ID \
+          --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/\
+        backups/BACKUP_ID --destination-database=DATABASE_ID \
             --encryption-type=customer-managed-encryption \
-            --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID \
-            --project=PROJECT_ID
+            --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/\
+        keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
 
 REQUIRED FLAGS
      --destination-database=DESTINATION_DATABASE
@@ -795,9 +789,26 @@ NOTES
         $ gcloud beta firestore databases restore
 ```
 
-### gcloud firestore databases update
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+```bash
+gcloud firestore databases restore \
+    --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID \
+    --destination-database=DATABASE_ID
+
+gcloud firestore databases restore \
+    --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID \
+    --destination-database=DATABASE_ID \
+    --tags=key1=value1,key2=value2
+
+gcloud firestore databases restore \
+    --source-backup=projects/PROJECT_ID/locations/LOCATION_ID/backups/BACKUP_ID \
+    --destination-database=DATABASE_ID \
+    --encryption-type=customer-managed-encryption \
+    --kms-key-name=projects/PROJECT_ID/locations/LOCATION_ID/keyRings/KEY_RING_ID/cryptoKeys/CRYPTO_KEY_ID
+```
+
+### gcloud firestore databases update
 
 ```text
 NAME
@@ -817,8 +828,7 @@ EXAMPLES
     The following command updates the database type of a Cloud Firestore
     database.
 
-        $ gcloud firestore databases update --type=firestore-native \
-            --project=PROJECT_ID
+        $ gcloud firestore databases update --type=firestore-native
 
 FLAGS
      --async
@@ -1137,13 +1147,10 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `clone` / `connection-string` / `create` / `delete` / `ping` / `restore` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or generic names (`etag`) are written as placeholders (`ETAG`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples pass `--database=(default)` unquoted; in bash and sh the parentheses are shell syntax, so the command fails with a syntax error before gcloud runs. The runnable form quotes the value: `--database='(default)'`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/firestore/databases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

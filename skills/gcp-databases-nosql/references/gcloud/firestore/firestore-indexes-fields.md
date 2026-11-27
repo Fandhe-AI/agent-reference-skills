@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud firestore indexes fields describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore indexes fields describe - describe the index configuration
@@ -28,18 +26,15 @@ DESCRIPTION
 EXAMPLES
     The following command describes the database-wide default index settings:
 
-        $ gcloud firestore indexes fields describe \
-            --project=PROJECT_ID
+        $ gcloud firestore indexes fields describe
 
-        $ gcloud firestore indexes fields describe --database=(default) \
-            --project=PROJECT_ID
+        $ gcloud firestore indexes fields describe --database=(default)
 
     The following command describes the index configuration of the timestamp
     field in the Events collection group.
 
         $ gcloud firestore indexes fields describe timestamp \
-            --collection-group=Events \
-            --project=PROJECT_ID
+            --collection-group=Events
 
 POSITIONAL ARGUMENTS
      Field resource - Field to describe.
@@ -107,13 +102,10 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 
 ```bash
 gcloud firestore indexes fields describe \
-    --database='(default)' \
-    --project=PROJECT_ID
+    --database='(default)'
 ```
 
 ### gcloud firestore indexes fields list
-
-Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -147,7 +139,9 @@ EXAMPLES
     settings:
 
         $ gcloud firestore indexes fields list \
-            --format="table[box](name,indexConfig.indexes:format='table[title=INDEXES,box](fields.order.flatten(),fields.arrayConfig.flatten(),queryScope,state)')"
+            --format="table[box](name,indexConfig.indexes:format='table[titl\
+        e=INDEXES,box](fields.order.flatten(),fields.arrayConfig.flatten(),q\
+        ueryScope,state)')"
 
 FLAGS
      Collection group resource - Collection group of the index.
@@ -248,8 +242,6 @@ gcloud firestore indexes fields list \
 
 ### gcloud firestore indexes fields update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud firestore indexes fields update - update the index configuration of
@@ -272,12 +264,10 @@ EXAMPLES
     Events collection group, in which all indexes are disabled:
 
         $ gcloud firestore indexes fields update timestamp \
-            --collection-group=Events --disable-indexes \
-            --project=PROJECT_ID
+            --collection-group=Events --disable-indexes
 
         $ gcloud firestore indexes fields update timestamp \
-            --database=(default) --collection-group=Events --disable-indexes \
-            --project=PROJECT_ID
+            --database=(default) --collection-group=Events --disable-indexes
 
     The following command creates an exemption for the timestamp field in the
     Events collection group, in which the list of indexes is explicitly set to
@@ -285,16 +275,14 @@ EXAMPLES
 
         $ gcloud firestore indexes fields update timestamp \
             --collection-group=Events --index=order=ASCENDING \
-            --index=order=DESCENDING \
-            --project=PROJECT_ID
+            --index=order=DESCENDING
 
     The following command clears the exemption on the timestamp field in the
     Events collection group, so that the field will return to inheriting its
     index settings from its ancestors:
 
         $ gcloud firestore indexes fields update timestamp \
-            --collection-group=Events --clear-exemption \
-            --project=PROJECT_ID
+            --collection-group=Events --clear-exemption
 
 POSITIONAL ARGUMENTS
      Field resource - Field to update. The arguments in this group can be used
@@ -395,8 +383,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 gcloud firestore indexes fields update timestamp \
     --database='(default)' \
     --collection-group=Events \
-    --disable-indexes \
-    --project=PROJECT_ID
+    --disable-indexes
 ```
 
 ### gcloud beta firestore indexes fields describe
@@ -483,13 +470,10 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples pass `--database=(default)` unquoted; in bash and sh the parentheses are shell syntax, so the command fails with a syntax error before gcloud runs. The runnable form quotes the value: `--database='(default)'`.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/firestore/indexes/fields (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
