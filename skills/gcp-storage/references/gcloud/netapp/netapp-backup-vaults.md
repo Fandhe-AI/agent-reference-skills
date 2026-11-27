@@ -504,6 +504,8 @@ NOTES
 
 ### gcloud netapp backup-vaults backups update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the parent resource flag that a short resource ID needs (`BACKUP --location=LOCATION --backup-vault=BACKUP_VAULT`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp backup-vaults backups update - update a Cloud NetApp Backup
@@ -608,11 +610,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp backup-vaults backups update --clear-labels
+              $ gcloud netapp backup-vaults backups update BACKUP --location=LOCATION --backup-vault=BACKUP_VAULT --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp backup-vaults backups update --clear-labels \
+              $ gcloud netapp backup-vaults backups update BACKUP --location=LOCATION --backup-vault=BACKUP_VAULT --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1028,6 +1030,8 @@ NOTES
 
 ### gcloud netapp backup-vaults update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`BACKUP_VAULT --location=LOCATION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud netapp backup-vaults update - update a Cloud NetApp Volumes Backup
@@ -1127,11 +1131,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud netapp backup-vaults update --clear-labels
+              $ gcloud netapp backup-vaults update BACKUP_VAULT --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud netapp backup-vaults update --clear-labels \
+              $ gcloud netapp backup-vaults update BACKUP_VAULT --location=LOCATION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1302,11 +1306,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud netapp backup-vaults backups update` (added: `BACKUP --location=LOCATION --backup-vault=BACKUP_VAULT`); `gcloud netapp backup-vaults update` (added: `BACKUP_VAULT --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values. For `gcloud netapp backup-vaults backups update`, the examples also add `--backup-vault=BACKUP_VAULT`: the SYNOPSIS lists it as optional, but a short resource ID takes its parent from it (POSITIONAL ARGUMENTS).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): in the first `create` example, the sentence that introduces the next example ("The following command creates a Backup Vault named CMEK_BACKUP_VAULT with a KMS config:") starts on the line of `--description="test"` and its lines end with backslashes, so it becomes part of the command; the runnable form ends the command after `--description="test"`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the backups `update` example omits `--backup-vault`; the backup resource takes its backup vault from a fully specified name or `--backup-vault` (POSITIONAL ARGUMENTS), and gcloud 593.0.0 fails with "Error parsing [backup]" without it, so the runnable form adds `--backup-vault=BACKUP_VAULT` as in the other backups examples.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/netapp/backup-vaults (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
