@@ -46,7 +46,7 @@ skills/gcp-agent-platform/
       gemini/
         README.md
         <command>.md
-      vector-search/  # 分割投入中（7 / 11 ページ。収録済みは README 掲載分のみ）
+      vector-search/
         README.md
         <command>.md
       agent-identity/
@@ -61,6 +61,12 @@ skills/gcp-agent-platform/
       mldiagnostics/
         README.md
         <command>.md
+    iam/                             # 機械生成: IAM roles-permissions（19 ファイル）、分割投入中（3 / 19 ページ。収録済みは README 掲載分のみ）
+      README.md
+      aiplatform-1.md ... aiplatform-6.md
+      automl.md automlrecommendations.md cloudaicompanion-1.md cloudaicompanion-2.md
+      datalabeling.md geminicloudassist-1.md ... geminicloudassist-4.md
+      geminicodeassistmanagement.md ml.md seclm.md vectorsearch.md
     overview-setup-sdk/              # 11 ページ
     text-generation-structured-output/  # 3 ページ
     function-calling-thinking/       # 2 ページ
@@ -89,7 +95,7 @@ skills/gcp-agent-platform/
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `ai` 267 / `ai-platform` 91 / `gemini` 96 / `vector-search` 54 / `agent-identity` 99 / `agent-registry` 80 / `developer-knowledge` 9 / `mldiagnostics` 13（このほか `agent-registry` に、配下のコマンドがすべて hidden のコマンドグループの見出しが 1 件。`gcloud alpha agent-registry operations`）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（5）: `aiplatform`（Agent Platform API。スキーマ 3859）/ `agentregistry`（74）/ `deepreview`（28）/ `ml`（旧 AI Platform Training & Prediction。86）/ `datalabeling`（194）。各メソッドの `Versions` 行で v1 / v1beta1 等を確認する
-- `references/iam/`（後続 PR で投入） は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search の事前定義ロールと権限
+- `references/iam/` は Agent Platform（`aiplatform-1` ... `aiplatform-6`）、AutoML、Recommendations、Gemini for Google Cloud API、Gemini Cloud Assist、Gemini Code Assist Management、AI Platform、SecLM、Vector Search の事前定義ロールと権限
 
 ## 探索手順
 
@@ -97,17 +103,19 @@ skills/gcp-agent-platform/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/README.md` でグループを選び、グループの README.md からコマンドを引く。`gcloud ai` は `--region`、`gcloud vector-search` / `gcloud gemini` / `gcloud agent-registry` は `--location` が必須になることが多い。GA と beta / alpha で存在するコマンド・フラグが異なる
-3. 旧名で探されたとき → Vertex AI は Agent Platform、Agent Engine は Agent Runtime、Vector Search 2.0 は Agent Retrieval を引く
+3. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/aiplatform.user`）で `references/iam/` 配下を grep する。`aiplatform` のロールは 6 ファイルに分かれるため全体を grep する
+4. 旧名で探されたとき → Vertex AI は Agent Platform、Agent Engine は Agent Runtime、Vector Search 2.0 は Agent Retrieval を引く
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://deepreview.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 、https://ml.googleapis.com/$discovery/rest?version=v1 、https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1alpha ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://deepreview.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 、https://ml.googleapis.com/$discovery/rest?version=v1 、https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1 、https://agentregistry.googleapis.com/$discovery/rest?version=v1alpha ）を引く。
 
-分割投入中のカテゴリ（`gcloud/vector-search`: 7 / 11 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
+分割投入中のカテゴリ（`iam`: 3 / 19 ページ）は、その README に載っているページだけが収録済み。載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | `gcloud ai` / `ai-platform` / `gemini` / `vector-search` / `agent-identity` / `agent-registry` / `developer-knowledge` / `mldiagnostics` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| ロール ID の権限一覧（`roles/aiplatform.*`・`roles/cloudaicompanion.*` 等）を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | Agent Platform の概要・利用可能なモデル・セットアップ・認証・API キー・Express mode・SDK の一覧 | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | Gemini Developer API（Google AI Studio）から Agent Platform への移行・Gen AI SDK の使い分け | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | チャット・テキスト生成・system instruction・JSON / structured output | text-generation-structured-output | [references/text-generation-structured-output/README.md](references/text-generation-structured-output/README.md) |
@@ -132,7 +140,7 @@ skills/gcp-agent-platform/
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。一部だけ収録済み: `gcloud/vector-search`（7 / 11 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas`。一部だけ収録済み: `iam`（3 / 19 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -175,7 +183,7 @@ skills/gcp-agent-platform/
 - gcloud は 593.0.0 の help、REST は `google-api-python-client` 同梱の Discovery document（commit は未取得）
 - SDK 名の照合に使った版（PyPI wheel）: google-genai 3.6.1、google-cloud-agentplatform 2.10.0、google-cloud-aiplatform 2.10.0、google-adk 2.15.0
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す
 - 変更・終了（references で確認したもの）:
   - Vertex AI SDK の generative AI モジュール: 非推奨日 2025-06-24、削除日 2026-06-24（Google Gen AI SDK へ移行）
