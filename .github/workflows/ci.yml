@@ -97,6 +97,8 @@ jobs:
   # 全件の検査で見つける。PR でも差分を確かめられないとき（判定の失敗・時間切れ、
   # `.markdownlint*` / `.gitattributes` / `.gitmodules` / `.github/` の変更など）は全件に倒れる。
   # editorconfig / yamllint は PR でも常に全件、commitlint は従来どおり PR の commit だけを検査する。
+  # markdownlint の組み込みルールは 1 ファイル内で完結する（custom rules は読ませていない）ため、変えていないファイルの
+  # 結果は設定と道具の版が変わらない限り変わらない。対象が 0 件でも導入と設定の読み込みは全件と同じに行い、同じに失敗する。
   lint-docs:
     uses: Fandhe-AI/actions/.github/workflows/lint-docs.yml@latest
     permissions:
