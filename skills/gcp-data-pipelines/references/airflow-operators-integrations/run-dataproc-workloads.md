@@ -186,7 +186,7 @@ create_batch_with_metastore >> get_batch_metastore >> delete_batch_metastore
 | Variable | Value |
 |---|---|
 | `project_id` | Project ID |
-| `bucket_name` | URI of a bucket where the main python file of the workload (`spark-job.py`) is located |
+| `bucket_name` | Name of the bucket (without `gs://`, for example `example-bucket`) where the main python file of the workload (`spark-job.py`) is located; the DAG builds `gs://BUCKET_NAME/spark-job.py` from it |
 | `phs_cluster` | Persistent History Server cluster name (set when you create a Persistent History Server) |
 | `image_name` | Name and tag of the custom container image (`image:tag`) |
 | `metastore_cluster` | Dataproc Metastore service name |
@@ -207,7 +207,7 @@ create_batch_with_metastore >> get_batch_metastore >> delete_batch_metastore
 - The custom container and Dataproc Metastore snippets are excerpts of a DAG file without their imports or variable definitions, as the source shows them, so they are tagged `text` here; the imports of `DataprocCreateBatchOperator` and the other operators are in the full DAG above.
 - Custom containers: "To execute DAGs that run Managed Service for Apache Spark runs with custom Docker containers, your Managed Airflow environment must use Managed Airflow 2.0.6 and Airflow 2.2.3, or later versions."
 - Source inconsistency: this is the Managed Airflow (Gen 3) page, but the introduction reads "This page describes how to use Managed Airflow (Gen 2) to run ...", and the page header shows Managed Airflow (Legacy Gen 1) without a link. Copied as written.
-- Source inconsistency: `bucket_name` is described as the "URI of a bucket", while `PYTHON_FILE_LOCATION` builds `gs://` plus the variable; the comment `for e.g.  "gs//my-bucket/spark-job.py"` is kept verbatim.
+- Corrected from the official docs: the source describes `bucket_name` as the "URI of a bucket where the main python file of the workload (spark-job.py) is located", but `PYTHON_FILE_LOCATION = "gs://{{var.value.bucket_name }}/spark-job.py"` adds `gs://` in front of it, so a value such as `gs://example-bucket` would produce `gs://gs://example-bucket/spark-job.py`. The table here asks for the bucket name without `gs://`. The variable list in the summary and the comment `for e.g.  "gs//my-bucket/spark-job.py"` in the DAG are kept verbatim.
 - The DAG block sets `project_id` and `region` in `default_args`. The source shows the custom-container and metastore snippets without the DAG context; they reuse `PYTHON_FILE_LOCATION`, `SPARK_BIGQUERY_JAR_FILE`, `PHS_CLUSTER_PATH`, `CUSTOM_CONTAINER` and `METASTORE_SERVICE_LOCATION` defined in the DAG block.
 - The custom-image example uses a `us.gcr.io` image path, and the source's step reads "Create a custom container image and upload it to Container Registry"; both are as written in the source. The twins used for this page do not state the current status of Container Registry.
 - Create and delete operations act on real batch workloads; run them in a disposable project first.

@@ -59,10 +59,20 @@ REST: in the `Environment` resource, set the `mode` field to `DEVELOPMENT`. The 
 // POST https://composer.googleapis.com/v1beta1/{parent=projects/*/locations/*}/environments
 ```
 
+Adapted (not in the official docs): the request body adds the image version and the environment's service account of Step 2 (`config.softwareConfig.imageVersion`, `config.nodeConfig.serviceAccount`) to the source's template, which sends only `name` and `mode` (see Notes).
+
 ```json
 {
-  "name": "projects/example-project/locations/us-central1/environments/example-environment",
-    "mode": "DEVELOPMENT"
+  "name": "projects/PROJECT_ID/locations/LOCATION/environments/ENVIRONMENT_NAME",
+  "mode": "DEVELOPMENT",
+  "config": {
+    "softwareConfig": {
+      "imageVersion": "IMAGE_VERSION"
+    },
+    "nodeConfig": {
+      "serviceAccount": "SERVICE_ACCOUNT"
+    }
+  }
 }
 ```
 
@@ -86,6 +96,7 @@ REST: in the `Environment` resource, set the `mode` field to `DEVELOPMENT`. The 
 | Size and resources | Small environment size and default resource limits of the Small environment preset; the number of Airflow components and resource limits can't be changed |
 
 ## Notes
+- Corrected from the official docs: the development mode request bodies in the source send only `"name"` and `"mode": "DEVELOPMENT"` (the example also with a mis-indented `"mode"` line), while the same page says that an image version is required for Managed Airflow (Gen 3) and that the environment's service account can't be changed later. The body here adds `config.softwareConfig.imageVersion` and `config.nodeConfig.serviceAccount` from the Step 2 template; `mode`, `softwareConfig.imageVersion` and `nodeConfig.serviceAccount` are fields of `Environment` / `EnvironmentConfig` in the `composer` `v1` and `v1beta1` Discovery documents.
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Managed Airflow was formerly Cloud Composer; Managed Airflow (Gen 3) was Cloud Composer 3. This page is for Gen 3. Gen 2 and Legacy Gen 1 have separate pages. "On **September 15, 2026** , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28)
