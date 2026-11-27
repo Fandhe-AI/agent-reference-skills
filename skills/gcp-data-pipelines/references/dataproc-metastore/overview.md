@@ -50,7 +50,7 @@ All use cases, features and integrations below are supported by both generations
 - Managed Service for Apache Spark: serve metadata for OSS big data workloads.
 - BigQuery: query BigQuery datasets in Managed Service for Apache Spark workloads.
 - Knowledge Catalog: query structured and semi-structured data discovered in a Knowledge Catalog lake.
-- Data Catalog: sync Dataproc Metastore with Data Catalog for search and discovery of metadata.
+- Data Catalog: sync Dataproc Metastore with Data Catalog for search and discovery of metadata (Data Catalog metadata search and cataloging were shut down on June 1, 2026; see Notes).
 - Logging and Monitoring: integrate with Cloud Monitoring and Logging.
 - Authentication and IAM: standard OAuth authentication with granular IAM roles for individual resources.
 
@@ -61,6 +61,7 @@ All use cases, features and integrations below are supported by both generations
 - Pricing is not copied; see https://cloud.google.com/dataproc-metastore/pricing.
 - Snippet taken from https://docs.cloud.google.com/dataproc-metastore/docs/attach-dataproc
 - Source: https://docs.cloud.google.com/dataproc-metastore/docs/overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Deprecated: Data Catalog metadata search and cataloging are shut down. The Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says the deprecation "applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates)" while "The Policy Tag Manager service (taxonomies and policy tags) ... isn't deprecated" (https://docs.cloud.google.com/data-catalog/docs/deprecations, as recorded in the gcp-knowledge-catalog skill, retrieved 2026-11-19). The Data Catalog sync of Dataproc Metastore described here is the earlier procedure; metadata search and cataloging now belong to Knowledge Catalog (formerly Dataplex Universal Catalog, see the gcp-knowledge-catalog skill).
 
 ## Related
 

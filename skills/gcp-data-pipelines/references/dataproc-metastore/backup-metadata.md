@@ -27,11 +27,13 @@ Replace `BACKUP` with the ID or fully qualified identifier for the backup, `LOCA
 
 ### Create a service with a scheduled backup
 
+Adapted (not in the official docs): the cron expression is quoted (`--scheduled-backup-cron="SCHEDULED_BACKUP_CRON"`) so that a value such as `0 0 * * *` is passed as one argument (see Notes).
+
 ```bash
 gcloud metastore services create SERVICE \
    --location=LOCATION \
    --enable-scheduled-backup \
-   --scheduled-backup-cron=SCHEDULED_BACKUP_CRON \
+   --scheduled-backup-cron="SCHEDULED_BACKUP_CRON" \
    --scheduled-backup-location=SCHEDULED_BACKUP_LOCATION
 ```
 
@@ -62,7 +64,7 @@ Adapted (not in the official docs): removed the trailing `\` after the last flag
 gcloud metastore services update SERVICE \
    --location=LOCATION \
    --enable-scheduled-backup \
-   --scheduled-backup-cron=SCHEDULED_BACKUP_CRON \
+   --scheduled-backup-cron="SCHEDULED_BACKUP_CRON" \
    --scheduled-backup-location=SCHEDULED_BACKUP_LOCATION
 ```
 
@@ -89,6 +91,7 @@ gcloud storage ls gs://BUCKET_NAME/SERVICE/LOCATION
 ```
 
 ## Notes
+- Corrected from the official docs: the source writes `--scheduled-backup-cron=SCHEDULED_BACKUP_CRON` unquoted in the create and update commands. A cron expression such as `0 0 * * *` contains spaces and `*`, so unquoted the shell splits it into several arguments and expands `*` into file names; the commands here quote the value.
 
 - Source: https://docs.cloud.google.com/dataproc-metastore/docs/backup-metadata (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the update example ended with `--scheduled-backup-location=SCHEDULED_BACKUP_LOCATION \` and the disable-config file was `{"enabled": false,}`. The source's update section links `gcloud metastore services backups create` for what is a `services update` command.

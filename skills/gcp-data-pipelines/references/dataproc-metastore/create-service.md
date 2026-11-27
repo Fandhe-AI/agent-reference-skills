@@ -112,6 +112,7 @@ gcloud projects add-iam-policy-binding NETWORK_PROJECT_ID \
 - Troubleshooting: do not set an org policy constraint restricting VPC peering; an exhausted RFC 1918 allocated IP range also fails creation.
 - Organization Policy itself is covered by the gcp-foundation skill. Try creating services in a disposable project first.
 - The source also shows Console steps and REST via APIs Explorer (create method: https://docs.cloud.google.com/dataproc-metastore/docs/reference/rest/v1/projects.locations.services/create).
+- Deprecated: Data Catalog metadata search and cataloging are shut down. The Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says the deprecation "applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates)" while "The Policy Tag Manager service (taxonomies and policy tags) ... isn't deprecated" (https://docs.cloud.google.com/data-catalog/docs/deprecations, as recorded in the gcp-knowledge-catalog skill, retrieved 2026-11-19). The Data Catalog sync of Dataproc Metastore described here is the earlier procedure; metadata search and cataloging now belong to Knowledge Catalog (formerly Dataplex Universal Catalog, see the gcp-knowledge-catalog skill).
 
 ## Related
 
