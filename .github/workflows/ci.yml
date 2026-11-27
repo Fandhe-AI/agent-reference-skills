@@ -92,6 +92,11 @@ jobs:
   # 参照する（緑のベースライン構成）。イシュー #126 で editorconfig / yamllint /
   # commitlint も有効化した（設定はそれぞれ `.editorconfig` / `.yamllint` /
   # `commitlint.config.mjs` を参照）。structure 等リポジトリ固有ジョブは現状維持。
+  # markdownlint は PR は差分、main の push は全件を検査する（changed-only）。PR では
+  # 変更したファイルだけを検査し、変えていないファイルの元からある違反は main への push の
+  # 全件の検査で見つける。PR でも差分を確かめられないとき（判定の失敗・時間切れ、
+  # `.markdownlint*` / `.gitattributes` / `.gitmodules` / `.github/` の変更など）は全件に倒れる。
+  # editorconfig / yamllint は PR でも常に全件、commitlint は従来どおり PR の commit だけを検査する。
   lint-docs:
     uses: Fandhe-AI/actions/.github/workflows/lint-docs.yml@latest
     permissions:
@@ -102,6 +107,8 @@ jobs:
       markdownlint: true
       editorconfig: true
       yamllint: true
+      # markdownlint は PR は差分、main の push は全件（pull_request 以外は reusable 側も全件を検査する）
+      changed-only: ${{ github.event_name == 'pull_request' }}
       # commitlint は PR の base/head から commit 範囲を取るため pull_request 専用
       # （reusable 側は他イベントを fail-closed で拒否する）。push でも動く本
       # workflow では event で切り替え、main への push では実行しない
