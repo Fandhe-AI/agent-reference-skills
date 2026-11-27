@@ -296,6 +296,8 @@ NOTES
 
 ### gcloud ai persistent-resources describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PERSISTENT_RESOURCE_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ai persistent-resources describe - get detailed information about a
@@ -306,10 +308,10 @@ SYNOPSIS
         (PERSISTENT_RESOURCE : --region=REGION) [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To get the persistent resource with the PersistentResource id 123 under
-    project example in region us-central1, run:
+    To get the persistent resource with the PersistentResource id PERSISTENT_RESOURCE_ID under
+    project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai persistent-resources describe 123 --project=example \
+        $ gcloud ai persistent-resources describe PERSISTENT_RESOURCE_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -685,11 +687,12 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `reboot` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PERSISTENT_RESOURCE_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `reboot` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`PERSISTENT_RESOURCE_ID`), also in their descriptions.
 - Corrected from the official docs: the `--resource-pool-spec` description of `gcloud ai persistent-resources create` ends with "Example: --worker-pool-spec=replica-count=1,machine-type=n1-highmem-2", the flag name of `gcloud ai custom-jobs create`; `persistent-resources create` has no `--worker-pool-spec` flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --worker-pool-spec=... (did you mean '--resource-pool-spec'?)"), so this page writes `--resource-pool-spec=` in that example (Adapted).
 - Corrected from the official docs: the first `create` example omits `--persistent-resource-id`, a required flag (SYNOPSIS and REQUIRED FLAGS: "User-specified ID of the Persistent Resource"; gcloud 593.0.0: "argument --persistent-resource-id: Must be specified."); the help gives no sample ID, so this page adds the SYNOPSIS placeholder `--persistent-resource-id=PERSISTENT_RESOURCE_ID` to the example and its runnable form (Adapted).
 - Corrected from the official docs: the `--config` description says "This file should be a YAML document containing a list of ResourcePool", but the file is read as a `PersistentResource` (see the line on the YAML example), a mapping whose `resourcePools` field holds the list; this page writes "a YAML document containing a PersistentResource whose resourcePools field is a list of ResourcePool" there (Adapted).
 - Corrected from the official docs: the YAML example in the `--config` description of `gcloud ai persistent-resources create` writes `resourcePoolSpecs:` with a single mapping under it, while the description says "This file should be a YAML document containing a list of ResourcePool" and the field of `PersistentResource` is `resourcePools` (`array` of `GoogleCloudAiplatformV1ResourcePool` in the Discovery document of the Agent Platform API, `aiplatform` v1, retrieved 2026-11-14). With Google Cloud CLI 593.0.0, the command reads `--config` with `export_util.Import` into `PersistentResource`, which keeps `resourcePoolSpecs` as an unrecognized field and leaves `resourcePools` empty; the list form under `resourcePools` reads as one `ResourcePool` (measured with the bundled libraries). This page writes `resourcePools:` with a one-item list (`- machineSpec:`) (Adapted).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.

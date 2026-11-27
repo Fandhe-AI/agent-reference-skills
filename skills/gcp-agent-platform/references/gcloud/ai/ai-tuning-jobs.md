@@ -112,7 +112,8 @@ EXAMPLES
     To create a tuning job that fine-tunes gemini-1.0-pro-002 in region
     us-central1 (a historical example: gemini-1.0-pro-002 cannot be used for
     new jobs; for current models use the Gen AI SDK or the REST API, see the
-    Caution above), run:
+    Caution before this help text and in Notes; references/tuning/use.md of
+    this skill), run:
 
         $ gcloud ai tuning-jobs create --region=us-central1 \
             --source-model=gemini-1.0-pro-002 \
@@ -122,7 +123,8 @@ EXAMPLES
 
     To create a tuning job with labels and hyperparameters (a historical
     example: gemini-1.0-pro-002 cannot be used for new jobs; for current models
-    use the Gen AI SDK or the REST API, see the Caution above):
+    use the Gen AI SDK or the REST API, see the Caution before this help text
+    and in Notes; references/tuning/use.md of this skill):
 
         $ gcloud ai tuning-jobs create --region=us-central1 \
             --source-model=gemini-1.0-pro-002 \
@@ -269,6 +271,8 @@ NOTES
 
 ### gcloud ai tuning-jobs describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TUNING_JOB_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud ai tuning-jobs describe - get detail information about the tuning
@@ -279,9 +283,9 @@ SYNOPSIS
         [GCLOUD_WIDE_FLAG ...]
 
 EXAMPLES
-    To get a job 123 under project example in region us-central1, run:
+    To get a job TUNING_JOB_ID under project PROJECT_ID in region us-central1, run:
 
-        $ gcloud ai tuning-jobs describe 123 --project=example \
+        $ gcloud ai tuning-jobs describe TUNING_JOB_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -575,10 +579,11 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`TUNING_JOB_ID`), also in their descriptions.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `cancel` / `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) are written as placeholders (`TUNING_JOB_ID`), also in their descriptions.
 - Corrected from the official docs: the `create` examples (`--training-dataset-uri` and `--validation-dataset-uri`) name Cloud Storage buckets with fixed names (`gs://my-bucket/training.jsonl`, `gs://my-bucket/validation.jsonl`). Bucket names are global, so a copied command or file could read or write a same-named bucket that someone else owns; this page writes the placeholder `BUCKET_NAME` for the bucket and keeps the rest of the path (Adapted).
 - Corrected from the official docs: the GA `gcloud ai tuning-jobs create` help mentions `--custom-base-model` (the `--source-model` description: "also pass ``--custom-base-model``.") and `--learning-rate` (the `--learning-rate-multiplier` description: "Mutually exclusive with --learning-rate."), but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --custom-base-model=..." and "--learning-rate=..."; the beta and alpha commands accept both). `surface/ai/tuning_jobs/create.py` says "Open-model-only flags (`--learning-rate`, `--custom-base-model`, `--output-uri`, `--tuning-mode`, `--batch-size`) are restricted to v1beta1 in the proto, so they are only exposed in BETA/ALPHA tracks." This page adds "(beta / alpha only: gcloud beta ai tuning-jobs create or gcloud alpha ai tuning-jobs create; GA rejects it as an unrecognized argument)" after each of the two flags there (Adapted).
 - Caution (the model in the `create` examples, left as the help gives it): the help gives `gemini-1.0-pro-002` as the base model, which is not among the models that the supervised tuning page lists as supported (`references/tuning/supervised-tuning.md` of this skill; `gemini-2.5-flash` and the other Gemini 2.5 models are listed there with the retirement date October 20, 2026). Current models on the model versions page are `gemini-3.5-flash` (May 19, 2027 or later), `gemini-3.5-flash-lite` (July 21, 2027 or later) and `gemini-3.1-flash-lite` (May 7, 2027 or later) (https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions, retrieved 2026-11-21), and the supervised tuning page gives "`us` and `eu` multi-region endpoints only" for tuning them. `gcloud ai tuning-jobs create` of Google Cloud CLI 593.0.0 checks the region with `ValidateRegion` against `SUPPORTED_TRAINING_REGIONS`, which has neither `us` nor `eu` ("Invalid value for [region]" for `--region=us` and `--region=eu`), so tune the current models with the Gen AI SDK or the REST API (`references/tuning/use.md` of this skill). The descriptions of the two `create` examples say so in a short phrase; the commands are left as the help gives them (Adapted).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
