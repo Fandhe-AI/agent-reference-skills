@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instances set-machine-resources
 
+Adapted (not in the official docs): in this help text, the `set-machine-resources` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instances set-machine-resources - set machine resources for
@@ -26,11 +28,12 @@ DESCRIPTION
 
 EXAMPLES
     To change the number of accelerators and/or type of accelerators for an
-    instance 'my-instance' in zone 'us-central1-a', run:
+    instance 'INSTANCE_NAME_ID' in zone 'us-central1-a', run:
 
-        $ gcloud compute instances set-machine-resources my-instance \
+        $ gcloud compute instances set-machine-resources INSTANCE_NAME_ID \
             --zone=us-central1-a --accelerator-type=nvidia-h100-8gb \
-            --accelerator-count=2
+            --accelerator-count=2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_NAME
@@ -115,8 +118,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `set-machine-resources` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_NAME_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/set-machine-resources (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instances add-labels
 
+Adapted (not in the official docs): in this help text, the `add-labels` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instances add-labels - add labels to Google Compute Engine
@@ -27,17 +29,20 @@ EXAMPLES
     To add key-value pairs k0=v0 and k1=v1 to 'example-instance'
 
         $ gcloud compute instances add-labels example-instance \
-            --labels=k0=v0,k1=v1
+            --labels=k0=v0,k1=v1 \
+            --project=PROJECT_ID
 
     Labels can be used to identify the instance and to filter them. To find a
     instance labeled with key-value pair k1, v2
 
-        $ gcloud compute instances list --filter='labels.k1:v2'
+        $ gcloud compute instances list --filter='labels.k1:v2' \
+            --project=PROJECT_ID
 
     To list only the labels when describing a resource, use --format
 
         $ gcloud compute instances describe example-instance \
-            --format='default(labels)'
+            --format='default(labels)' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_NAME
@@ -116,8 +121,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-labels` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/add-labels (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

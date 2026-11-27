@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instances update-container
 
+Adapted (not in the official docs): in this help text, the `update-container` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instances update-container - updates Compute Engine virtual
@@ -60,13 +62,15 @@ EXAMPLES
 
         $ gcloud compute instances update-container instance-1 \
             --container-image=gcr.io/google-containers/busybox \
-            --container-command='echo "Hello world"'
+            --container-command='echo "Hello world"' \
+            --project=PROJECT_ID
 
     To run the gcr.io/google-containers/busybox image in privileged mode, run:
 
         $ gcloud compute instances update-container instance-1 \
             --container-image=gcr.io/google-containers/busybox \
-            --container-privileged
+            --container-privileged \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      INSTANCE_NAME
@@ -346,10 +350,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update-container` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instances update-container`: "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers.".
 - Corrected from the official docs (the help text above is verbatim): the `--container-arg` description says it "Cannot be used in the same command with --clear-container-arg"; the flag in the SYNOPSIS is `--clear-container-args` (gcloud 593.0.0 rejects `--clear-container-arg`: "did you mean '--clear-container-args'?").
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/update-container (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

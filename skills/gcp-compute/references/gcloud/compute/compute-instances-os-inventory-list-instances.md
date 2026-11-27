@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute instances os-inventory list-instances
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instances os-inventory list-instances - list instances with
@@ -62,8 +64,7 @@ EXAMPLES
     greater than or equal to 235.0.0-0 available through apt, run:
 
         $ gcloud compute instances os-inventory list-instances \
-        --inventory-filter="PackageUpdates.apt[].['google-cloud-sdk'].Ve\
-        rsion>=235.0.0-0"
+        --inventory-filter="PackageUpdates.apt[].['google-cloud-sdk'].Version>=235.0.0-0"
 
     To list all instances missing the Stackdriver monitoring package
     stackdriver-agent, run:
@@ -81,8 +82,7 @@ EXAMPLES
     the word Security, run:
 
         $ gcloud compute instances os-inventory list-instances \
-        --inventory-filter="InstalledPackages.wua[].Description:Security\
-        "
+        --inventory-filter="InstalledPackages.wua[].Description:Security"
 
 FLAGS
      --inventory-filter=INVENTORY_FILTER
@@ -158,16 +158,6 @@ NOTES
         $ gcloud beta compute instances os-inventory list-instances
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute instances os-inventory list-instances \
-    --inventory-filter="PackageUpdates.apt[].['google-cloud-sdk'].Version>=235.0.0-0"
-
-gcloud compute instances os-inventory list-instances \
-    --inventory-filter="InstalledPackages.wua[].Description:Security"
-```
-
 ### gcloud beta compute instances os-inventory list-instances
 
 ```text
@@ -204,9 +194,9 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/os-inventory/list-instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
