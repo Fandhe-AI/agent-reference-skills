@@ -27,10 +27,12 @@ textPayload:"Detected zombie job"
 
 ### Discover environment modifications (worker restarts)
 
+Adapted (not in the official docs): the filter passes the log ID to `log_id()` without URL encoding (`cloudaudit.googleapis.com/activity` instead of `cloudaudit.googleapis.com%2Factivity`), because `log_id()` takes a non-URL-encoded log ID (see Notes).
+
 ```text
 resource.type="cloud_composer_environment"
 resource.labels.environment_name="ENVIRONMENT_NAME"
-log_id("cloudaudit.googleapis.com%2Factivity")
+log_id("cloudaudit.googleapis.com/activity")
 ```
 
 ### Discover Airflow heartbeat timeouts
@@ -84,6 +86,7 @@ textPayload:"Heartbeat time limit exceeded"
 | DAG execution does not end | Tasks stuck in queued or running | Set `dagrun_timeout` and a default task execution timeout |
 
 ## Notes
+- Corrected from the official docs: the source's filter for environment modifications uses `log_id("cloudaudit.googleapis.com%2Factivity")`. The Logging query language reference describes `log_id` as taking one non-URL-encoded log ID and gives `log_id("cloudaudit.googleapis.com%2Factivity")` as an example that matches nothing (https://docs.cloud.google.com/logging/docs/view/logging-query-language, as recorded in the gcp-observability skill), so the filter here uses `log_id("cloudaudit.googleapis.com/activity")`.
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/troubleshooting-dags (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source writes the option as `[core]max-active-runs-per-dag` and `max-active-runs-per-dag`. The Airflow configuration reference defines it as `max_active_runs_per_dag` in the `[core]` section, with underscores, in both Airflow 2.10.5 and 3.0.0 (https://raw.githubusercontent.com/apache/airflow/2.10.5/airflow/config_templates/config.yml and https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/src/airflow/config_templates/config.yml, retrieved 2026-11-28). As a `gcloud composer environments update --update-airflow-configs` key it is `core-max_active_runs_per_dag` (the `SECTION-KEY` form used on the environment creation pages).
