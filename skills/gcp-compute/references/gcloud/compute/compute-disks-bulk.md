@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute disks bulk create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute disks bulk create - create multiple Compute Engine disks or
@@ -35,9 +37,9 @@ EXAMPLES
     to target zone 'us-central1-a', run:
 
         $ gcloud compute disks bulk create \
-            --source-consistency-group-policy=projects/example-project/\
-        regions/us-central1/resourcePolicies/example-group-policy \
-            --zone=us-central1-a
+            --source-consistency-group-policy=projects/PROJECT_ID/regions/us-central1/resourcePolicies/example-group-policy \
+            --zone=us-central1-a \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -123,15 +125,9 @@ NOTES
         $ gcloud beta compute disks bulk create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute disks bulk create \
-    --source-consistency-group-policy=projects/example-project/regions/us-central1/resourcePolicies/example-group-policy \
-    --zone=us-central1-a
-```
-
 ### gcloud compute disks bulk set-labels
+
+Adapted (not in the official docs): in this help text, the `set-labels` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -162,13 +158,15 @@ EXAMPLES
     us-central1-a, run:
 
         $ gcloud compute disks bulk set-labels --zone=us-central1-a \
-            --disks=disk-1,disk-2 --labels=env=production,team=sre
+            --disks=disk-1,disk-2 --labels=env=production,team=sre \
+            --project=PROJECT_ID
 
     To clear all labels on disk-3 and disk-4 in zone europe-west1-b provide an
     empty value to --labels, run:
 
         $ gcloud compute disks bulk set-labels --zone=europe-west1-b \
-            --disks=disk-3,disk-4 --labels=''
+            --disks=disk-3,disk-4 --labels='' \
+            --project=PROJECT_ID
 
     If a disk has multiple labels and you want to remove particular labels,
     specify all the labels that you want to keep and omit the labels that you
@@ -179,7 +177,8 @@ EXAMPLES
     remove the env label, include the team=sre label in the --labels argument:
 
         $ gcloud compute disks bulk set-labels --zone=us-central1-a \
-            --disks=disk-5 --labels=team=sre
+            --disks=disk-5 --labels=team=sre \
+            --project=PROJECT_ID
 
     To set labels based on a JSON file named disk_labels.json, run:
 
@@ -196,7 +195,8 @@ EXAMPLES
         ]
 
         $ gcloud compute disks bulk set-labels --zone=us-central1-a \
-            --source=disk_labels.json
+            --source=disk_labels.json \
+            --project=PROJECT_ID
 
     To clear all labels on disk-3 and disk-4 in zone europe-west1-b provide an
     empty labels value in the JSON file, run:
@@ -213,7 +213,8 @@ EXAMPLES
         ]
 
         $ gcloud compute disks bulk set-labels --zone=europe-west1-b \
-            --source=disk_labels.json
+            --source=disk_labels.json \
+            --project=PROJECT_ID
 
     To remove the env label from disk-5 using a JSON file, omit the env label
     and include all the labels that you want to keep.
@@ -226,7 +227,8 @@ EXAMPLES
         ]
 
         $ gcloud compute disks bulk set-labels --zone=us-central1-a \
-            --source=disk_labels.json
+            --source=disk_labels.json \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      Exactly one of these must be specified:
@@ -348,9 +350,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `set-labels` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/disks/bulk (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

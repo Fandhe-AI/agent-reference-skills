@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute disks start-async-replication
 
+Adapted (not in the official docs): in this help text, the `start-async-replication` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DISK_NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute disks start-async-replication - start asynchronous
@@ -29,12 +31,13 @@ DESCRIPTION
     disk and --secondary-disk must be provided.
 
 EXAMPLES
-    Start replication from the primary disk 'my-disk-1' in zone us-east1-a to
+    Start replication from the primary disk 'DISK_NAME_ID' in zone us-east1-a to
     the secondary disk 'my-disk-2' in zone us-west1-a:
 
-        $ gcloud compute disks start-async-replication my-disk-1 \
+        $ gcloud compute disks start-async-replication DISK_NAME_ID \
             --zone=us-east1-a --secondary-disk=my-disk-2 \
-            --secondary-disk-zone=us-west1-a
+            --secondary-disk-zone=us-west1-a \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DISK_NAME
@@ -153,8 +156,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `start-async-replication` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DISK_NAME_ID`), also in their descriptions.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/disks/start-async-replication (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

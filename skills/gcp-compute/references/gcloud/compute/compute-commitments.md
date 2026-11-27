@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute commitments create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute commitments create - create Compute Engine commitments
@@ -41,7 +43,8 @@ EXAMPLES
     a 12-month plan, 9GB of memory and 4 vcpu cores, run:
 
         $ gcloud compute commitments create commitment-1 --plan=12-month \
-            --resources=memory=9GB,vcpu=4 --region=us-central1
+            --resources=memory=9GB,vcpu=4 --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      COMMITMENT
@@ -292,6 +295,8 @@ NOTES
 
 ### gcloud compute commitments create-license
 
+Adapted (not in the official docs): in this help text, the `create-license` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute commitments create-license - create Compute Engine
@@ -311,9 +316,9 @@ EXAMPLES
 
         $ gcloud compute commitments create-license commitment-1 \
             --plan=36-month \
-            --license=https://www.googleapis.com/compute/v1/projects/\
-        suse-sap-cloud/global/licenses/sles-sap-12 --region=us-central1 \
-            --amount=1 --cores-per-license=1-2
+            --license=https://www.googleapis.com/compute/v1/projects/suse-sap-cloud/global/licenses/sles-sap-12 --region=us-central1 \
+            --amount=1 --cores-per-license=1-2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      COMMITMENT
@@ -371,18 +376,9 @@ NOTES
         $ gcloud beta compute commitments create-license
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute commitments create-license commitment-1 \
-    --plan=36-month \
-    --license=https://www.googleapis.com/compute/v1/projects/suse-sap-cloud/global/licenses/sles-sap-12 \
-    --region=us-central1 \
-    --amount=1 \
-    --cores-per-license=1-2
-```
-
 ### gcloud compute commitments describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -415,7 +411,8 @@ EXAMPLES
     run:
 
         $ gcloud compute commitments describe commitment-1 \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      COMMITMENT
@@ -547,6 +544,8 @@ NOTES
 
 ### gcloud compute commitments update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute commitments update - update Compute Engine commitments
@@ -564,19 +563,22 @@ EXAMPLES
     us-central1 region, run:
 
         $ gcloud compute commitments update commitment-1 --auto-renew \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
     To disable auto renewal on a commitment called commitment-1 in the
     us-central1 region, run:
 
         $ gcloud compute commitments update commitment-1 --no-auto-renew \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
     To upgrade the term of a commitment called commitment-1 from 12-month to
     36-month, in the us-central1 region, run:
 
         $ gcloud compute commitments update commitment-1 --plan=36-month \
-            --region=us-central1
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      COMMITMENT
@@ -879,10 +881,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `create-license` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute commitments list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute commitments list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/commitments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
