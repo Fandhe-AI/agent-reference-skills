@@ -47,7 +47,19 @@ skills/gcp-data-pipelines/
     dataflow-security-monitoring/            # サービス アカウント・アクセス制御・ネットワーク・CMEK・モニタリング・job graph・lineage
       README.md
       <page>.md
+    spark-overview-clusters/                 # Spark のデプロイ モデル・クラスタの作成 / 管理・プロパティ・版・init action・コンポーネント・HA
+      README.md
+      <page>.md
     spark-cluster-scaling-compute/           # autoscaling・手動スケーリング・secondary worker・EFM・マシンタイプ・ブート ディスク
+      README.md
+      <page>.md
+    spark-jobs-workflows/                    # ジョブの送信・ライフサイクル・再起動・workflow template・スケジュール・lineage
+      README.md
+      <page>.md
+    spark-serverless/                        # Serverless for Apache Spark の batch / session・tier・プロパティ・ネットワーク・サービス アカウント
+      README.md
+      <page>.md
+    spark-security-iam-networking/           # Spark の IAM・principal・サービス アカウント・ネットワーク・CMEK・個人認証
       README.md
       <page>.md
     spark-connectors-bigquery/               # Cloud Storage / BigQuery コネクタ・Spark stored procedure・BigQuery の Spark 接続
@@ -116,7 +128,11 @@ skills/gcp-data-pipelines/
 | Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
 | 実行中ジョブの更新・停止（cancel / drain）・Horizontal Autoscaling・Dataflow Prime・worker VM の設定・custom container・FlexRS | dataflow-updates-autoscaling-workers | [references/dataflow-updates-autoscaling-workers/README.md](references/dataflow-updates-autoscaling-workers/README.md) |
 | Dataflow のサービス アカウント・IAM ロール・ネットワーク（Shared VPC）・CMEK・モニタリング画面・job graph・data lineage | dataflow-security-monitoring | [references/dataflow-security-monitoring/README.md](references/dataflow-security-monitoring/README.md) |
+| Spark のデプロイ モデル（Serverless / クラスタ / GKE）・クラスタの作成と更新・クラスタ プロパティ・イメージの版・init action・コンポーネント・Component Gateway・HA クラスタ・スケジュール削除 | spark-overview-clusters | [references/spark-overview-clusters/README.md](references/spark-overview-clusters/README.md) |
 | autoscaling policy・手動スケーリング・secondary worker（Spot / preemptible）・Enhanced Flexibility Mode・マシンタイプ・ブート ディスク | spark-cluster-scaling-compute | [references/spark-cluster-scaling-compute/README.md](references/spark-cluster-scaling-compute/README.md) |
+| Spark / PySpark ジョブの送信・ジョブの状態・再起動・workflow template（パラメータ化・スケジュール・Managed Airflow からの実行）・ジョブのトラブルシューティング・Spark lineage | spark-jobs-workflows | [references/spark-jobs-workflows/README.md](references/spark-jobs-workflows/README.md) |
+| Serverless for Apache Spark の batch ワークロード・interactive session・tier（Lightning Engine）・Spark プロパティ・autoscaling・VPC 要件・サービス アカウント・Spark Connect クライアント | spark-serverless | [references/spark-serverless/README.md](references/spark-serverless/README.md) |
+| Spark の IAM ロール・principal（Service Agent と VM サービス アカウント）・ネットワーク・CMEK・個人認証・セキュリティのベスト プラクティス | spark-security-iam-networking | [references/spark-security-iam-networking/README.md](references/spark-security-iam-networking/README.md) |
 | Cloud Storage コネクタ・BigQuery コネクタ（spark-bigquery-connector）・BigQuery の Spark stored procedure・Spark 接続・BigQuery notebook の PySpark | spark-connectors-bigquery | [references/spark-connectors-bigquery/README.md](references/spark-connectors-bigquery/README.md) |
 | Managed Airflow（Gen 3）の概要・環境アーキテクチャ・版の比較（Gen 3 / Gen 2 / Legacy Gen 1）・クイックスタート・環境の更新とアップグレード・スケーリング | airflow-overview-versions | [references/airflow-overview-versions/README.md](references/airflow-overview-versions/README.md) |
 | 環境の作成（サービス アカウント・環境サイズ・high resilience・ネットワーク・環境変数・メンテナンス ウィンドウ）・環境の削除 | airflow-create-environments | [references/airflow-create-environments/README.md](references/airflow-create-environments/README.md) |
@@ -129,7 +145,7 @@ skills/gcp-data-pipelines/
 | Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
 | Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas` / `spark-overview-clusters` / `spark-jobs-workflows` / `spark-serverless` / `spark-security-iam-networking`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -139,7 +155,7 @@ skills/gcp-data-pipelines/
 - `gcp-databases-relational` — Datastream のソースとなる Cloud SQL / AlloyDB / Spanner 本体。本スキルは Datastream 側のソース設定（`datastream`）
 - `gcp-databases-nosql` — Bigtable・Firestore・Memorystore 本体
 - `gcp-storage` — Cloud Storage のバケット・Storage Transfer Service。本スキルは Cloud Storage コネクタ（`spark-connectors-bigquery`）と Managed Airflow の環境バケットの扱い（`airflow-dags`）
-- `gcp-gke` — GKE クラスタ。Managed Airflow の環境は GKE 上で動くが、本スキルは KubernetesPodOperator と環境の設定（`airflow-operators-integrations`）。GKE 上の Spark は `spark-overview-clusters/key-concepts.md`（後続 PR で投入） の概要のみ
+- `gcp-gke` — GKE クラスタ。Managed Airflow の環境は GKE 上で動くが、本スキルは KubernetesPodOperator と環境の設定（`airflow-operators-integrations`）。GKE 上の Spark は `spark-overview-clusters/key-concepts.md` の概要のみ
 - `gcp-compute` — Compute Engine VM・Batch。本スキルは worker VM・クラスタのマシンタイプの設定（`dataflow-updates-autoscaling-workers`・`spark-cluster-scaling-compute`）
 - `gcp-networking` — VPC・Shared VPC・Private Service Connect・VPC ピアリング・Cloud NAT・firewall のネットワーク側。本スキルは各プロダクトのネットワーク要件（`dataflow-security-monitoring`・`spark-serverless`・`data-fusion-instances-security`・`airflow-create-environments`）
 - `gcp-security` — Cloud KMS の鍵（CMEK）・Secret Manager・VPC Service Controls の境界。本スキルは各プロダクト側の CMEK・VPC Service Controls の設定ページ
