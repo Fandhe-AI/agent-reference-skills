@@ -1,0 +1,221 @@
+---
+source: https://docs.cloud.google.com/composer/docs/composer-3/run-dataproc-workloads
+---
+
+# Run Managed Service for Apache Spark workloads from Managed Airflow
+
+Shows how to create, delete, list and get Managed Service for Apache Spark (formerly Dataproc Serverless) batch workloads from Airflow DAGs with `DataprocCreateBatchOperator`, `DataprocDeleteBatchOperator`, `DataprocListBatchesOperator` and `DataprocGetBatchOperator`. It also covers custom container images, Dataproc Metastore and a Persistent History Server for these DAGs.
+
+## Signature / Usage
+
+### Enable the API and choose a location for the workload file
+
+```bash
+gcloud services enable dataproc.googleapis.com
+```
+
+Save any pyspark script as `spark-job.py` (the source suggests a sample `pyspark_sort.py`) and upload it to a Cloud Storage bucket: a new bucket, your environment's bucket (use a subfolder outside `/dags` and `/data`, for example `/batches`), or an existing bucket.
+
+### DAG with create, list, get and delete operators
+
+Set the Airflow variables listed in Options / Props first, and create a Persistent History Server cluster for `phs_cluster`.
+
+```python
+"""
+Examples below show how to use operators for managing Dataproc Serverless batch workloads.
+ You use these operators in DAGs that create, delete, list, and get a Dataproc Serverless Spark batch workload.
+https://airflow.apache.org/docs/apache-airflow/stable/concepts/variables.html
+* project_id is the Google Cloud Project ID to use for the Cloud Dataproc Serverless.
+* bucket_name is the URI of a bucket where the main python file of the workload (spark-job.py) is located.
+* phs_cluster is the Persistent History Server cluster name.
+* image_name is the name and tag of the custom container image (image:tag).
+* metastore_cluster is the Dataproc Metastore service name.
+* region_name is the region where the Dataproc Metastore service is located.
+"""
+
+import datetime
+
+from airflow import models
+from airflow.providers.google.cloud.operators.dataproc import (
+    DataprocCreateBatchOperator,
+    DataprocDeleteBatchOperator,
+    DataprocGetBatchOperator,
+    DataprocListBatchesOperator,
+)
+from airflow.utils.dates import days_ago
+
+PROJECT_ID = "{{ var.value.project_id }}"
+REGION = "{{ var.value.region_name}}"
+BUCKET = "{{ var.value.bucket_name }}"
+PHS_CLUSTER = "{{ var.value.phs_cluster }}"
+METASTORE_CLUSTER = "{{var.value.metastore_cluster}}"
+DOCKER_IMAGE = "{{var.value.image_name}}"
+
+PYTHON_FILE_LOCATION = "gs://{{var.value.bucket_name }}/spark-job.py"
+# for e.g.  "gs//my-bucket/spark-job.py"
+# Start a single node Dataproc Cluster for viewing Persistent History of Spark jobs
+PHS_CLUSTER_PATH = "projects/{{ var.value.project_id }}/regions/{{ var.value.region_name}}/clusters/{{ var.value.phs_cluster }}"
+# for e.g. projects/my-project/regions/my-region/clusters/my-cluster"
+SPARK_BIGQUERY_JAR_FILE = "gs://spark-lib/bigquery/spark-bigquery-latest_2.12.jar"
+# use this for those pyspark jobs that need a spark-bigquery connector
+# https://cloud.google.com/dataproc/docs/tutorials/bigquery-connector-spark-example
+# Start a Dataproc MetaStore Cluster
+METASTORE_SERVICE_LOCATION = "projects/{{var.value.project_id}}/locations/{{var.value.region_name}}/services/{{var.value.metastore_cluster }}"
+# for e.g. projects/my-project/locations/my-region/services/my-cluster
+CUSTOM_CONTAINER = "us.gcr.io/{{var.value.project_id}}/{{ var.value.image_name}}"
+# for e.g. "us.gcr.io/my-project/quickstart-image",
+
+default_args = {
+    # Tell airflow to start one day ago, so that it runs as soon as you upload it
+    "start_date": days_ago(1),
+    "project_id": PROJECT_ID,
+    "region": REGION,
+}
+with models.DAG(
+    "dataproc_batch_operators",  # The id you will see in the DAG airflow page
+    default_args=default_args,  # The interval with which to schedule the DAG
+    schedule_interval=datetime.timedelta(days=1),  # Override to match your needs
+) as dag:
+    create_batch = DataprocCreateBatchOperator(
+        task_id="batch_create",
+        batch={
+            "pyspark_batch": {
+                "main_python_file_uri": PYTHON_FILE_LOCATION,
+                "jar_file_uris": [SPARK_BIGQUERY_JAR_FILE],
+            },
+            "environment_config": {
+                "peripherals_config": {
+                    "spark_history_server_config": {
+                        "dataproc_cluster": PHS_CLUSTER_PATH,
+                    },
+                },
+            },
+        },
+        batch_id="batch-create-phs",
+    )
+    list_batches = DataprocListBatchesOperator(
+        task_id="list-all-batches",
+    )
+
+    get_batch = DataprocGetBatchOperator(
+        task_id="get_batch",
+        batch_id="batch-create-phs",
+    )
+    delete_batch = DataprocDeleteBatchOperator(
+        task_id="delete_batch",
+        batch_id="batch-create-phs",
+    )
+    create_batch >> list_batches >> get_batch >> delete_batch
+```
+
+### Custom container image
+
+Create a custom container image, upload it, and put `image:tag` into the `image_name` Airflow variable. Then pass it in `runtime_config`:
+
+```text
+create_batch_with_custom_container = DataprocCreateBatchOperator(
+    task_id="dataproc_custom_container",
+    batch={
+        "pyspark_batch": {
+            "main_python_file_uri": PYTHON_FILE_LOCATION,
+            "jar_file_uris": [SPARK_BIGQUERY_JAR_FILE],
+        },
+        "environment_config": {
+            "peripherals_config": {
+                "spark_history_server_config": {
+                    "dataproc_cluster": PHS_CLUSTER_PATH,
+                },
+            },
+        },
+        "runtime_config": {
+            "container_image": CUSTOM_CONTAINER,
+        },
+    },
+    batch_id="batch-custom-container",
+)
+get_batch_custom = DataprocGetBatchOperator(
+    task_id="get_batch_custom",
+    batch_id="batch-custom-container",
+)
+delete_batch_custom = DataprocDeleteBatchOperator(
+    task_id="delete_batch_custom",
+    batch_id="batch-custom-container",
+)
+create_batch_with_custom_container >> get_batch_custom >> delete_batch_custom
+```
+
+### Dataproc Metastore service
+
+Make sure the metastore service is already started, then set `metastore_cluster` (service name) and `region_name` (its region):
+
+```text
+create_batch_with_metastore = DataprocCreateBatchOperator(
+    task_id="dataproc_metastore",
+    batch={
+        "pyspark_batch": {
+            "main_python_file_uri": PYTHON_FILE_LOCATION,
+            "jar_file_uris": [SPARK_BIGQUERY_JAR_FILE],
+        },
+        "environment_config": {
+            "peripherals_config": {
+                "metastore_service": METASTORE_SERVICE_LOCATION,
+                "spark_history_server_config": {
+                    "dataproc_cluster": PHS_CLUSTER_PATH,
+                },
+            },
+        },
+    },
+    batch_id="dataproc-metastore",
+)
+get_batch_metastore = DataprocGetBatchOperator(
+    task_id="get_batch_metatstore",
+    batch_id="dataproc-metastore",
+)
+delete_batch_metastore = DataprocDeleteBatchOperator(
+    task_id="delete_batch_metastore",
+    batch_id="dataproc-metastore",
+)
+
+create_batch_with_metastore >> get_batch_metastore >> delete_batch_metastore
+```
+
+## Options / Props
+
+### Airflow variables
+
+| Variable | Value |
+|---|---|
+| `project_id` | Project ID |
+| `bucket_name` | URI of a bucket where the main python file of the workload (`spark-job.py`) is located |
+| `phs_cluster` | Persistent History Server cluster name (set when you create a Persistent History Server) |
+| `image_name` | Name and tag of the custom container image (`image:tag`) |
+| `metastore_cluster` | Dataproc Metastore service name |
+| `region_name` | Region where the Dataproc Metastore service is located |
+
+### Operators
+
+| Operator | Purpose |
+|---|---|
+| `DataprocCreateBatchOperator` | Starts a batch workload; the `batch` parameter takes the attributes of the `Batch` class |
+| `DataprocDeleteBatchOperator` | Deletes a batch based on the batch id of the workload |
+| `DataprocListBatchesOperator` | Lists batches that exist within a given `project_id` and region |
+| `DataprocGetBatchOperator` | Fetches one particular batch workload |
+
+## Notes
+
+- Names: the source uses Managed Service for Apache Spark, while the DAG docstring still says Dataproc Serverless. The release notes announce on April 03, 2026 that "**Dataproc** and **Google Cloud Serverless for Apache Spark** are now unified in the Google Cloud console under the **Managed Service for Apache Spark** brand" (https://docs.cloud.google.com/managed-spark/docs/release-notes, retrieved 2026-11-28). The API stays `dataproc.googleapis.com` and the operator names stay `Dataproc*`.
+- The custom container and Dataproc Metastore snippets are excerpts of a DAG file without their imports or variable definitions, as the source shows them, so they are tagged `text` here; the imports of `DataprocCreateBatchOperator` and the other operators are in the full DAG above.
+- Custom containers: "To execute DAGs that run Managed Service for Apache Spark runs with custom Docker containers, your Managed Airflow environment must use Managed Airflow 2.0.6 and Airflow 2.2.3, or later versions."
+- Source inconsistency: this is the Managed Airflow (Gen 3) page, but the introduction reads "This page describes how to use Managed Airflow (Gen 2) to run ...", and the page header shows Managed Airflow (Legacy Gen 1) without a link. Copied as written.
+- Source inconsistency: `bucket_name` is described as the "URI of a bucket", while `PYTHON_FILE_LOCATION` builds `gs://` plus the variable; the comment `for e.g.  "gs//my-bucket/spark-job.py"` is kept verbatim.
+- The DAG block sets `project_id` and `region` in `default_args`. The source shows the custom-container and metastore snippets without the DAG context; they reuse `PYTHON_FILE_LOCATION`, `SPARK_BIGQUERY_JAR_FILE`, `PHS_CLUSTER_PATH`, `CUSTOM_CONTAINER` and `METASTORE_SERVICE_LOCATION` defined in the DAG block.
+- The custom-image example uses a `us.gcr.io` image path, and the source's step reads "Create a custom container image and upload it to Container Registry"; both are as written in the source. The twins used for this page do not state the current status of Container Registry.
+- Create and delete operations act on real batch workloads; run them in a disposable project first.
+- The source also shows Console steps for enabling the API and setting Airflow variables, the Persistent History Server setup link, standalone `DataprocDeleteBatchOperator` / `DataprocListBatchesOperator` / `DataprocGetBatchOperator` snippets (the same tasks appear in the full DAG).
+- Source: https://docs.cloud.google.com/composer/docs/composer-3/run-dataproc-workloads (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [launch-dataflow-pipelines.md](./launch-dataflow-pipelines.md)
+- [use-kubernetes-pod-operator.md](./use-kubernetes-pod-operator.md)
+- [orchestrate-dags.md](./orchestrate-dags.md)
