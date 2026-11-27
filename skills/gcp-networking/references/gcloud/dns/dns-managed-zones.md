@@ -419,6 +419,8 @@ NOTES
 
 ### gcloud dns managed-zones set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud dns managed-zones set-iam-policy - set the IAM policy for a Cloud
@@ -430,12 +432,6 @@ SYNOPSIS
 
 DESCRIPTION
     This command sets the IAM policy of the specified managed-zone.
-
-EXAMPLES
-    To set the IAM policy of your managed-zone , run:
-
-        $ gcloud dns managed-zones set-iam-policy my-zone \
-            --policy-file=policy.json
 
 POSITIONAL ARGUMENTS
      Zone resource - The name of the managed-zone to set the IAM policy for.
@@ -477,6 +473,8 @@ NOTES
 ```
 
 ### gcloud dns managed-zones update
+
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ZONE`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -618,11 +616,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud dns managed-zones update --clear-labels
+              $ gcloud dns managed-zones update ZONE --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud dns managed-zones update --clear-labels \
+              $ gcloud dns managed-zones update ZONE --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -883,8 +881,10 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud dns managed-zones update` (added: `ZONE`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/dns/managed-zones (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

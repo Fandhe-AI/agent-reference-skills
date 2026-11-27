@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms ekm-connections add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms ekm-connections add-iam-policy-binding - add IAM policy binding
@@ -26,21 +28,21 @@ DESCRIPTION
     consists of at least one member, a role, and an optional condition.
 
 EXAMPLES
-    To add an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the ekm connection laplace with location global,
+    To add an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the ekm connection laplace with location global,
     run:
 
         $ gcloud kms ekm-connections add-iam-policy-binding laplace \
-            --location='global' --member='user:test-user@gmail.com' \
-            --role='roles/editor'
+            --location='global' --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID'
 
     To add an IAM policy binding which expires at the end of the year 2022 for
-    the role of 'roles/editor' and the user 'test-user@gmail.com' on the
+    the role of 'ROLE_ID' and the user 'PRINCIPAL_EMAIL' on the
     laplace fellowship and location global, run:
 
         $ gcloud kms ekm-connections add-iam-policy-binding laplace \
-            --location='global' --member='user:test-user@gmail.com' \
-            --role='roles/editor' \
+            --location='global' --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID' \
             --condition='expression=request.time <
          timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,descrip\
         tion=Expires at midnight on 2022-12-31'
@@ -85,9 +87,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -165,7 +167,7 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud kms ekm-connections add-iam-policy-binding laplace \
     --location='global' \
-    --member='user:test-user@gmail.com' \
+    --member='user:PRINCIPAL_EMAIL' \
     --role='roles/cloudkms.ekmConnectionsAdmin' \
     --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31'
 ```
@@ -545,6 +547,8 @@ NOTES
 
 ### gcloud kms ekm-connections remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms ekm-connections remove-iam-policy-binding - remove IAM policy
@@ -561,35 +565,35 @@ DESCRIPTION
     binding consists of at least one member, a role, and an optional condition.
 
 EXAMPLES
-    To remove an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the ekm connection laplace with location global,
+    To remove an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the ekm connection laplace with location global,
     run:
 
         $ gcloud kms ekm-connections remove-iam-policy-binding laplace \
-            --location='global' --member='user:test-user@gmail.com' \
-            --role='roles/editor'
+            --location='global' --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID'
 
     To remove an IAM policy binding with a condition of
     expression='request.time < timestamp("2023-01-01T00:00:00Z")',
     title='expires_end_of_2022', and description='Expires at midnight on
-    2022-12-31' for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the ekm connection laplace with location global,
+    2022-12-31' for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the ekm connection laplace with location global,
     run:
 
         $ gcloud kms ekm-connections remove-iam-policy-binding laplace \
-            --location='global' --member='user:test-user@gmail.com' \
-            --role='roles/editor' \
+            --location='global' --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID' \
             --condition='expression=request.time <
          timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,descrip\
         tion=Expires at midnight on 2022-12-31'
 
     To remove all IAM policy bindings regardless of the condition for the role
-    of 'roles/editor' and for the user 'test-user@gmail.com' on the ekm
+    of 'ROLE_ID' and for the user 'PRINCIPAL_EMAIL' on the ekm
     connection laplace with location global, run:
 
         $ gcloud kms ekm-connections remove-iam-policy-binding laplace \
-            --location='global' --member='user:test-user@gmail.com' \
-            --role='roles/editor' --all
+            --location='global' --member='user:PRINCIPAL_EMAIL' \
+            --role='ROLE_ID' --all
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -631,13 +635,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -716,12 +720,14 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud kms ekm-connections remove-iam-policy-binding laplace \
     --location='global' \
-    --member='user:test-user@gmail.com' \
+    --member='user:PRINCIPAL_EMAIL' \
     --role='roles/cloudkms.ekmConnectionsAdmin' \
     --condition='expression=request.time < timestamp("2023-01-01T00:00:00Z"),title=expires_end_of_2022,description=Expires at midnight on 2022-12-31'
 ```
 
 ### gcloud kms ekm-connections set-iam-policy
+
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -741,13 +747,6 @@ DESCRIPTION
     policy file format and contents.
 
 EXAMPLES
-    The following command will read an IAM policy defined in a JSON file
-    'policy.json' and set it for the ekm connection 'laplace' with the location
-    'global':
-
-        $ gcloud kms ekm-connections set-iam-policy laplace policy.json \
-            --location=global
-
     See https://cloud.google.com/iam/docs/managing-policies for details of the
     policy file format and contents.
 
@@ -1155,11 +1154,15 @@ SYNOPSIS
 
 ## Notes
 
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Example error: the `add-iam-policy-binding` example with `--condition` uses `--role='roles/editor'`; gcloud 593.0.0 rejects it ("Binding with a condition and a basic role is not allowed. Basic roles are `roles/editor`, `roles/owner`, and `roles/viewer`."), and the `--condition` description says "When the condition is specified and is not None, --role cannot be a basic role". Use a role that is not a basic role.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the conditional binding examples grant `roles/editor`, but the `--condition` description on this page says that with a condition `--role cannot be a basic role` (`roles/editor`, `roles/owner`, `roles/viewer`), and gcloud 593.0.0 rejects the `add-iam-policy-binding` example ("Binding with a condition and a basic role is not allowed"); the runnable forms of `add-iam-policy-binding` and the matching `remove-iam-policy-binding` use `roles/cloudkms.ekmConnectionsAdmin` (Cloud KMS EkmConnections Admin, which includes `cloudkms.ekmConfigs.get`, `cloudkms.ekmConfigs.update` and the `cloudkms.ekmConnections.*` permissions; see `iam/cloudkms.md`).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/ekm-connections (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
