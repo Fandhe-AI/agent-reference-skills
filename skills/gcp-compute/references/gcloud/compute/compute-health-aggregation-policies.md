@@ -399,7 +399,7 @@ EXAMPLES
 
         $ gcloud compute health-aggregation-policies update \
             <HEALTH_AGGREGATION_POLICY_NAME> --region=<REGION> \
-            --healthy-percent-threshold 60 --min-healthy-threshold 2 \ \
+            --healthy-percent-threshold 60 --min-healthy-threshold 2 \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS

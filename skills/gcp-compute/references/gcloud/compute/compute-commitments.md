@@ -316,7 +316,7 @@ EXAMPLES
 
         $ gcloud compute commitments create-license commitment-1 \
             --plan=36-month \
-            --license=https://www.googleapis.com/compute/v1/projects/PROJECT_ID/global/licenses/sles-sap-12 --region=us-central1 \
+            --license=https://www.googleapis.com/compute/v1/projects/suse-sap-cloud/global/licenses/sles-sap-12 --region=us-central1 \
             --amount=1 --cores-per-license=1-2 \
             --project=PROJECT_ID
 
