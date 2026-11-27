@@ -12,6 +12,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the example in the `--resource-pool-spec` description uses the flag name `--resource-pool-spec` instead of `--worker-pool-spec`, which is not a flag of this command (Notes); the first `create` example adds `--persistent-resource-id=PERSISTENT_RESOURCE_ID`, which the SYNOPSIS requires (Notes); the `--config` description says that the file is a `PersistentResource` whose `resourcePools` field is the list (Notes); the YAML example in the `--config` description writes the `resourcePools` field of `PersistentResource` as a list (`- machineSpec:`) (Notes); the rest of the help text is verbatim (see Notes).
 
+Note (not in the official docs): in the SYNOPSIS, `(--config=CONFIG --resource-pool-spec=[RESOURCE_POOL_SPEC,...])` is a group of which at least one must be specified, as the help text below says ("resource pool specification." and "At least one of these must be specified:"); the examples pass only `--resource-pool-spec`.
+
 ```text
 NAME
     gcloud ai persistent-resources create - create a new persistent resource
@@ -523,6 +525,8 @@ NOTES
 
 ### gcloud beta ai persistent-resources create
 
+Note (not in the official docs): in the SYNOPSIS, `(--config=CONFIG --resource-pool-spec=[RESOURCE_POOL_SPEC,...])` is a group of which at least one must be specified, as `gcloud beta ai persistent-resources create --help` of Google Cloud CLI 593.0.0 says ("resource pool specification." and "At least one of these must be specified:"), the same as the GA command; the examples of the GA command on this page pass only `--resource-pool-spec`.
+
 ```text
 NAME
     gcloud beta ai persistent-resources create - create a new persistent
@@ -589,6 +593,8 @@ SYNOPSIS
 ```
 
 ### gcloud alpha ai persistent-resources create
+
+Note (not in the official docs): in the SYNOPSIS, `(--config=CONFIG --resource-pool-spec=[RESOURCE_POOL_SPEC,...])` is a group of which at least one must be specified, as `gcloud alpha ai persistent-resources create --help` of Google Cloud CLI 593.0.0 says ("resource pool specification." and "At least one of these must be specified:"), the same as the GA command; the examples of the GA command on this page pass only `--resource-pool-spec`.
 
 ```text
 NAME
