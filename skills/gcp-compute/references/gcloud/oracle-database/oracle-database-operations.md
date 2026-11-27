@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database operations cancel
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database operations cancel` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database operations cancel - cancel operations
@@ -24,7 +26,7 @@ DESCRIPTION
 EXAMPLES
     To cancel the operation, run:
 
-        $ gcloud oracle-database operations cancel
+        $ gcloud oracle-database operations cancel OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be cancelled.
@@ -72,6 +74,8 @@ API REFERENCE
 
 ### gcloud oracle-database operations delete
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database operations delete` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database operations delete - delete operations
@@ -86,7 +90,7 @@ DESCRIPTION
 EXAMPLES
     To delete the operation, run:
 
-        $ gcloud oracle-database operations delete
+        $ gcloud oracle-database operations delete OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to be deleted. The
@@ -134,6 +138,8 @@ API REFERENCE
 
 ### gcloud oracle-database operations describe
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database operations describe` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database operations describe - describe operations
@@ -148,7 +154,7 @@ DESCRIPTION
 EXAMPLES
     To describe the operation, run:
 
-        $ gcloud oracle-database operations describe
+        $ gcloud oracle-database operations describe OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource. The arguments in
@@ -196,6 +202,8 @@ API REFERENCE
 
 ### gcloud oracle-database operations list
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database operations list` example adds the arguments that the SYNOPSIS requires (`--location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database operations list - list operations
@@ -211,7 +219,7 @@ DESCRIPTION
 EXAMPLES
     To list all operations, run:
 
-        $ gcloud oracle-database operations list
+        $ gcloud oracle-database operations list --location=LOCATION --project=PROJECT_ID
 
 REQUIRED FLAGS
      Location resource - The name of the operation's parent resource. This
@@ -279,6 +287,8 @@ API REFERENCE
 
 ### gcloud oracle-database operations wait
 
+Adapted (not in the official docs): in this help text, the `gcloud oracle-database operations wait` example adds the arguments that the SYNOPSIS requires (`OPERATION --location=LOCATION`) and the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database operations wait - wait operations
@@ -293,7 +303,7 @@ DESCRIPTION
 EXAMPLES
     To wait the operation, run:
 
-        $ gcloud oracle-database operations wait
+        $ gcloud oracle-database operations wait OPERATION --location=LOCATION --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Operation resource - The name of the operation resource to wait on. The
@@ -341,9 +351,10 @@ API REFERENCE
 
 ## Notes
 
+- Corrected from the official docs (examples that give only the command): the examples of `gcloud oracle-database operations cancel` (added: `OPERATION --location=LOCATION`); `gcloud oracle-database operations delete` (added: `OPERATION --location=LOCATION`); `gcloud oracle-database operations describe` (added: `OPERATION --location=LOCATION`); `gcloud oracle-database operations list` (added: `--location=LOCATION`); `gcloud oracle-database operations wait` (added: `OPERATION --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Incomplete example: the `gcloud oracle-database operations list` example omits `--location`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --location: Must be specified."). Add the required flag (see FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

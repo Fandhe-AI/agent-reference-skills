@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database goldengate-deployments create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `ODB_SUBNET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database goldengate-deployments create - create a new
@@ -46,10 +48,8 @@ EXAMPLES
             my-deployment --location=us-east4 \
             --display-name="my deployment" \
             --gcp-oracle-zone="us-east4-b-r1" \
-            --odb-network=projects/my-project/locations/us-east4/\
-        odbNetworks/my-network \
-            --odb-subnet=projects/my-project/locations/us-east4/\
-        odbNetworks/my-network/odbSubnets/my-subnet \
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
             --properties-license-model="LICENSE_INCLUDED" \
             --properties-environment-type="PRODUCTION" \
             --properties-deployment-type="DATABASE_ORACLE" \
@@ -62,7 +62,8 @@ EXAMPLES
             --maintenance-config-interim-release-upgrade-period-days=0 \
             --maintenance-config-bundle-release-upgrade-period-days=1 \
             --maintenance-config-major-release-upgrade-period-days=2 \
-            --maintenance-config-security-patch-upgrade-period-days=1
+            --maintenance-config-security-patch-upgrade-period-days=1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - Identifier. The name of the
@@ -357,8 +358,8 @@ gcloud oracle-database goldengate-deployments create my-deployment \
     --location=us-east4 \
     --display-name="my deployment" \
     --gcp-oracle-zone="us-east4-b-r1" \
-    --odb-network=projects/my-project/locations/us-east4/odbNetworks/my-network \
-    --odb-subnet=projects/my-project/locations/us-east4/odbNetworks/my-network/odbSubnets/my-subnet \
+    --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+    --odb-subnet=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID/odbSubnets/ODB_SUBNET_ID \
     --properties-license-model="license-included" \
     --properties-environment-type="PRODUCTION" \
     --properties-deployment-type="DATABASE_ORACLE" \
@@ -371,10 +372,13 @@ gcloud oracle-database goldengate-deployments create my-deployment \
     --maintenance-config-interim-release-upgrade-period-days=0 \
     --maintenance-config-bundle-release-upgrade-period-days=1 \
     --maintenance-config-major-release-upgrade-period-days=2 \
-    --maintenance-config-security-patch-upgrade-period-days=1
+    --maintenance-config-security-patch-upgrade-period-days=1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud oracle-database goldengate-deployments delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`GOLDENGATE_DEPLOYMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -391,11 +395,12 @@ DESCRIPTION
     Assignments.
 
 EXAMPLES
-    To delete a GoldengateDeployment with id my-deployment in the location
+    To delete a GoldengateDeployment with id GOLDENGATE_DEPLOYMENT_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database goldengate-deployments delete \
-            my-deployment --location=us-east4
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - The name of the GoldengateDeployment in
@@ -461,6 +466,8 @@ API REFERENCE
 
 ### gcloud oracle-database goldengate-deployments describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`GOLDENGATE_DEPLOYMENT_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database goldengate-deployments describe - get details of a
@@ -474,11 +481,12 @@ DESCRIPTION
     Get details of a GoldengateDeployment.
 
 EXAMPLES
-    To get a GoldengateDeployment with id my-deployment in the location
+    To get a GoldengateDeployment with id GOLDENGATE_DEPLOYMENT_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database goldengate-deployments describe \
-            my-deployment --location=us-east4
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - The name of the GoldengateDeployment in
@@ -615,6 +623,8 @@ API REFERENCE
 
 ### gcloud oracle-database goldengate-deployments start
 
+Adapted (not in the official docs): in this help text, the `start` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`GOLDENGATE_DEPLOYMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database goldengate-deployments start - start a
@@ -629,11 +639,12 @@ DESCRIPTION
     Starts a GoldengateDeployment that is currently in a Stopped state.
 
 EXAMPLES
-    To start a GoldengateDeployment with id my-deployment in the location
+    To start a GoldengateDeployment with id GOLDENGATE_DEPLOYMENT_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database goldengate-deployments start \
-            my-deployment --location=us-east4
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - The name of the Goldengate Deployment in
@@ -689,6 +700,8 @@ API REFERENCE
 
 ### gcloud oracle-database goldengate-deployments stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`GOLDENGATE_DEPLOYMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database goldengate-deployments stop - stop a
@@ -703,11 +716,12 @@ DESCRIPTION
     Stops a GoldengateDeployment that is currently in an Active state.
 
 EXAMPLES
-    To stop a GoldengateDeployment with id my-deployment in the location
+    To stop a GoldengateDeployment with id GOLDENGATE_DEPLOYMENT_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database goldengate-deployments stop my-deployment \
-            --location=us-east4
+        $ gcloud oracle-database goldengate-deployments stop GOLDENGATE_DEPLOYMENT_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - The name of the Goldengate Deployment in
@@ -763,6 +777,8 @@ API REFERENCE
 
 ### gcloud oracle-database goldengate-deployments update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`GOLDENGATE_DEPLOYMENT_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database goldengate-deployments update - update labels of a
@@ -782,22 +798,25 @@ DESCRIPTION
     them.
 
 EXAMPLES
-    To add or update labels on a GoldengateDeployment with id my-deployment in
+    To add or update labels on a GoldengateDeployment with id GOLDENGATE_DEPLOYMENT_ID in
     the location us-east4, run:
 
         $ gcloud oracle-database goldengate-deployments update \
-            my-deployment --location=us-east4 \
-            --update-labels=env=prod,team=oasis
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 \
+            --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the GoldengateDeployment, run:
 
         $ gcloud oracle-database goldengate-deployments update \
-            my-deployment --location=us-east4 --remove-labels=team
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the GoldengateDeployment, run:
 
         $ gcloud oracle-database goldengate-deployments update \
-            my-deployment --location=us-east4 --clear-labels
+            GOLDENGATE_DEPLOYMENT_ID --location=us-east4 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      GoldengateDeployment resource - Identifier. The name of the
@@ -938,11 +957,14 @@ API REFERENCE
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `start` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`GOLDENGATE_DEPLOYMENT_ID`, `ODB_NETWORK_ID`, `ODB_SUBNET_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example passes enum choices as uppercase API names (for example `LICENSE_INCLUDED`, `MONDAY`, `CLIENT_SUBNET`), while the flag descriptions list the choices in lowercase with hyphens (`license-included`, `monday`, `client-subnet`); the runnable form uses the documented lowercase choices (gcloud 593.0.0 also accepts the uppercase names). Flags whose description gives no fixed list of choices (such as `--properties-deployment-type` and `--properties-environment-type`) keep the official values.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example sets `--ogg-data-deployment="my-ogg-deployment"`, but the flag description says the name "must contain only alphanumeric characters and must start with a letter"; the runnable form uses `myOggDeployment`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/goldengate-deployments (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

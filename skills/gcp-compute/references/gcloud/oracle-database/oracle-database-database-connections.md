@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud oracle-database database-connections create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ODB_NETWORK_ID`, `SECRET_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database database-connections create - create a new
@@ -39,10 +41,9 @@ EXAMPLES
             --location=us-east4 --display-name="my connection" \
             --connection-string="my-db-host.example.com:1521/my-service" \
             --username="admin" \
-            --password-secret-version=projects/my-project/secrets/\
-        my-secret/versions/1 \
-            --odb-network=projects/my-project/locations/us-east4/\
-        odbNetworks/my-odbnetwork
+            --password-secret-version=projects/PROJECT_ID/secrets/SECRET_ID/versions/1 \
+            --odb-network=projects/PROJECT_ID/locations/us-east4/odbNetworks/ODB_NETWORK_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - Identifier. The resource name of the
@@ -223,19 +224,9 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud oracle-database database-connections create my-connection \
-    --location=us-east4 \
-    --display-name="my connection" \
-    --connection-string="my-db-host.example.com:1521/my-service" \
-    --username="admin" \
-    --password-secret-version=projects/my-project/secrets/my-secret/versions/1 \
-    --odb-network=projects/my-project/locations/us-east4/odbNetworks/my-odbnetwork
-```
-
 ### gcloud oracle-database database-connections delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -251,11 +242,12 @@ DESCRIPTION
     Delete a DatabaseConnection.
 
 EXAMPLES
-    To delete a DatabaseConnection with id my-connection in the location
+    To delete a DatabaseConnection with id DATABASE_CONNECTION_ID in the location
     us-east4, run:
 
-        $ gcloud oracle-database database-connections delete my-connection \
-            --location=us-east4
+        $ gcloud oracle-database database-connections delete DATABASE_CONNECTION_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - The name of the resource in the following
@@ -321,6 +313,8 @@ API REFERENCE
 
 ### gcloud oracle-database database-connections describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database database-connections describe - get details of a
@@ -334,11 +328,12 @@ DESCRIPTION
     Get details of a DatabaseConnection.
 
 EXAMPLES
-    To get a DatabaseConnection with id my-connection in the location us-east4,
+    To get a DatabaseConnection with id DATABASE_CONNECTION_ID in the location us-east4,
     run:
 
         $ gcloud oracle-database database-connections describe \
-            my-connection --location=us-east4
+            DATABASE_CONNECTION_ID --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - The name of the DatabaseConnection in the
@@ -389,6 +384,8 @@ API REFERENCE
 
 ### gcloud oracle-database database-connections execute-sql
 
+Adapted (not in the official docs): in this help text, the `execute-sql` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database database-connections execute-sql - execute a SQL
@@ -406,22 +403,24 @@ DESCRIPTION
     as well as DML and DDL statements, which are autocommitted.
 
 EXAMPLES
-    To execute a SQL statement on a DatabaseConnection with id my-connection in
+    To execute a SQL statement on a DatabaseConnection with id DATABASE_CONNECTION_ID in
     the location us-east4, run:
 
         $ gcloud oracle-database database-connections execute-sql \
-            my-connection --location=us-east4 \
-            --sql-statement="SELECT 1 FROM DUAL"
+            DATABASE_CONNECTION_ID --location=us-east4 \
+            --sql-statement="SELECT 1 FROM DUAL" \
+            --project=PROJECT_ID
 
     To execute a parameterized SQL statement with bind variables (where value
-    takes JSON) on a DatabaseConnection with id my-connection in the location
+    takes JSON) on a DatabaseConnection with id DATABASE_CONNECTION_ID in the location
     us-east4, run:
 
         $ gcloud oracle-database database-connections execute-sql \
-            my-connection --location=us-east4 \
+            DATABASE_CONNECTION_ID --location=us-east4 \
             --sql-statement="SELECT * FROM employees WHERE department_id = \
         :dept_id AND status = :status" --params='name=dept_id,value=10' \
-            --params='name=status,value="ACTIVE"'
+            --params='name=status,value="ACTIVE"' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - The name of the DatabaseConnection in the
@@ -594,6 +593,8 @@ API REFERENCE
 
 ### gcloud oracle-database database-connections test
 
+Adapted (not in the official docs): in this help text, the `test` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database database-connections test - test connectivity of a
@@ -607,11 +608,12 @@ DESCRIPTION
     Tests connectivity of a DatabaseConnection.
 
 EXAMPLES
-    To test connectivity of a DatabaseConnection with id my-connection in the
+    To test connectivity of a DatabaseConnection with id DATABASE_CONNECTION_ID in the
     location us-east4, run:
 
-        $ gcloud oracle-database database-connections test my-connection \
-            --location=us-east4
+        $ gcloud oracle-database database-connections test DATABASE_CONNECTION_ID \
+            --location=us-east4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - The name of the DatabaseConnection to test.
@@ -662,6 +664,8 @@ API REFERENCE
 
 ### gcloud oracle-database database-connections update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DATABASE_CONNECTION_ID`, `SECRET_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud oracle-database database-connections update - update a
@@ -683,28 +687,31 @@ DESCRIPTION
 
 EXAMPLES
     To update the password secret version of a DatabaseConnection with id
-    my-connection in the location us-east4, run:
+    DATABASE_CONNECTION_ID in the location us-east4, run:
 
-        $ gcloud oracle-database database-connections update my-connection \
+        $ gcloud oracle-database database-connections update DATABASE_CONNECTION_ID \
             --location=us-east4 \
-            --password-secret-version=projects/my-project/secrets/\
-        my-secret/versions/2
+            --password-secret-version=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
+            --project=PROJECT_ID
 
-    To add or update labels on a DatabaseConnection with id my-connection in
+    To add or update labels on a DatabaseConnection with id DATABASE_CONNECTION_ID in
     the location us-east4, run:
 
-        $ gcloud oracle-database database-connections update my-connection \
-            --location=us-east4 --update-labels=env=prod,team=oasis
+        $ gcloud oracle-database database-connections update DATABASE_CONNECTION_ID \
+            --location=us-east4 --update-labels=env=prod,team=oasis \
+            --project=PROJECT_ID
 
     To remove the label team from the DatabaseConnection, run:
 
-        $ gcloud oracle-database database-connections update my-connection \
-            --location=us-east4 --remove-labels=team
+        $ gcloud oracle-database database-connections update DATABASE_CONNECTION_ID \
+            --location=us-east4 --remove-labels=team \
+            --project=PROJECT_ID
 
     To clear all labels from the DatabaseConnection, run:
 
-        $ gcloud oracle-database database-connections update my-connection \
-            --location=us-east4 --clear-labels
+        $ gcloud oracle-database database-connections update DATABASE_CONNECTION_ID \
+            --location=us-east4 --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      DatabaseConnection resource - Identifier. The resource name of the
@@ -913,19 +920,13 @@ API REFERENCE
     this API can be found at: https://cloud.google.com/oracle/database/docs
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud oracle-database database-connections update my-connection \
-    --location=us-east4 \
-    --password-secret-version=projects/my-project/secrets/my-secret/versions/2
-```
-
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `execute-sql` / `test` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DATABASE_CONNECTION_ID`, `ODB_NETWORK_ID`, `SECRET_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/oracle-database/database-connections (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
