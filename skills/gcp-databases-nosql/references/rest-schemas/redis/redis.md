@@ -963,11 +963,11 @@ Message types referenced by the methods listed under `references/rest/redis/`.
 | Field | Type | Description |
 |---|---|---|
 | `baselineSlots` | string (int64) | Optional. Baseline slots for BigQuery Reservations. Baseline slots are in increments of 50. |
-| `cpuCount` | integer (int32) | The number of CPUs. Deprecated. Use vcpu_count instead. TODO(b/342344482) add proto validations again after bug fix. |
+| `cpuCount` | integer (int32) | The number of CPUs. Deprecated. Use vcpu_count instead. TODO((internal link)) add proto validations again after bug fix. |
 | `maxReservationSlots` | string (int64) | Optional. Max slots for BigQuery Reservations. Max slots are in increments of 50. |
-| `memorySizeInBytes` | string (int64) | Memory size in bytes. TODO(b/342344482) add proto validations again after bug fix. |
+| `memorySizeInBytes` | string (int64) | Memory size in bytes. TODO((internal link)) add proto validations again after bug fix. |
 | `shardCount` | integer (int32) | Optional. Number of shards (if applicable). |
-| `vcpuCount` | number (double) | Optional. The number of vCPUs. TODO(b/342344482) add proto validations again after bug fix. |
+| `vcpuCount` | number (double) | Optional. The number of vCPUs. TODO((internal link)) add proto validations again after bug fix. |
 
 ### `MaintenancePolicy`
 
@@ -1468,7 +1468,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `redis` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Descriptions are verbatim from Discovery, which drops angle-bracket placeholders of the source comments: a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
 - Source: https://redis.googleapis.com/$discovery/rest?version=v1, https://redis.googleapis.com/$discovery/rest?version=v1beta1 (https://developers.google.com/discovery)
 

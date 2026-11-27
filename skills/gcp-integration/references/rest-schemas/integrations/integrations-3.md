@@ -939,7 +939,7 @@ Message types referenced by the methods listed under `references/rest/integratio
 | `testMode` | boolean | Optional. Sets test mode in {@link enterprise/crm/eventbus/event_message.proto}. |
 | `triggerId` | string | Matched against all {@link TriggerConfig}s across all workflows. i.e. TriggerConfig.trigger_id.equals(trigger_id) Required. |
 | `userGeneratedExecutionId` | string | This is a unique id provided by the method caller. If provided this will be used as the execution_id when a new execution info is created. This is a string representation of a UUID. Must have no more than 36 characters and contain only alphanumeric characters and hyphens. |
-| `workflowId` | string | Optional. Pins the enqueue to this exact version. Requires client_id, and only an ACTIVE version is accepted: the drain re-resolves by trigger id, so nothing else could run. Unset by every caller today; draft support is b/570602030. See integrationplatform/api/executionsservice/README.md. |
+| `workflowId` | string | Optional. Pins the enqueue to this exact version. Requires client_id, and only an ACTIVE version is accepted: the drain re-resolves by trigger id, so nothing else could run. Unset by every caller today; draft support is (internal link). See integrationplatform/api/executionsservice/README.md. |
 | `workflowName` | string | Optional. If provided, the workflow_name is used to filter all the matched workflows having same trigger_id+client_id. A combination of trigger_id, client_id and workflow_name identifies a unique workflow. |
 
 ### `GoogleProtobufEmpty`
@@ -960,6 +960,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 ## Notes
 
 - Generated from the Discovery document(s) v2, v1 of `integrations` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://integrations.googleapis.com/$discovery/rest?version=v2, https://integrations.googleapis.com/$discovery/rest?version=v1 (https://developers.google.com/discovery)
 
 ## Related

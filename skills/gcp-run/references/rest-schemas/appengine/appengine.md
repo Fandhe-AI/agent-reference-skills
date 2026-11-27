@@ -771,7 +771,7 @@ Message types referenced by the methods listed under `references/rest/appengine/
 | `consumerProjectNumber` | string (int64) | The consumer project number. |
 | `consumerProjectState` | string enum | The CCFE state of the consumer project. It is the same state that is communicated to the CLH during project events. Notice that this field is not set in the DB, it is only set in this proto when communicated to CLH in the side channel. Values: `UNKNOWN_STATE`, `ON`, `OFF`, `DELETED`. |
 | `gceTag` | array<GceTag> | The GCE tags associated with the consumer project and those inherited due to their ancestry, if any. Not supported by CCFE. |
-| `isGceProjectDeprovisioning` | boolean | DEPRECATED: Indicates whether the GCE project is in the DEPROVISIONING state. This field is a temporary workaround (see b/475310865) to allow GCE extensions to bypass certain checks during deprovisioning. It will be replaced by a permanent solution in the future. |
+| `isGceProjectDeprovisioning` | boolean | DEPRECATED: Indicates whether the GCE project is in the DEPROVISIONING state. This field is a temporary workaround (see (internal link)) to allow GCE extensions to bypass certain checks during deprovisioning. It will be replaced by a permanent solution in the future. |
 | `p4ServiceAccount` | string | The service account authorized to operate on the consumer project. Note: CCFE only propagates P4SA with default tag to CLH. |
 | `producerProjectId` | string | The producer project id. |
 | `producerProjectNumber` | string (int64) | The producer project number. |
@@ -1114,6 +1114,7 @@ Generated from the Discovery schema (not in the official docs); values show each
 
 - Generated from the Discovery document(s) v1, v1beta, v1alpha of `appengine` (retrieved 2026-11-14); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
 - Descriptions are verbatim from Discovery, which drops angle-bracket placeholders of the source comments: a format such as `projects//locations/global` stands for `projects/{project}/locations/global` (likewise `"@.iam.gserviceaccount.com"` lost the account ID before `@`, and a name format ending in a collection such as `projects/*/locations/*/registrations/` lost its last ID), and an expression such as `... && in labels` lost its left operand (for example `'label_value' in labels`). Check the method or field in the product's REST reference before relying on such a format.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Source: https://appengine.googleapis.com/$discovery/rest?version=v1, https://appengine.googleapis.com/$discovery/rest?version=v1beta, https://appengine.googleapis.com/$discovery/rest?version=v1alpha (https://developers.google.com/discovery)
 
 ## Related
