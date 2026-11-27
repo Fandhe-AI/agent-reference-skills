@@ -12,3 +12,12 @@
 | Recommendations | 5 roles, permission index: 28 rows | [automlrecommendations.md](./automlrecommendations.md) |
 | Gemini for Google Cloud API part 1 | 15 roles, permission index: 63 rows | [cloudaicompanion-1.md](./cloudaicompanion-1.md) |
 | Gemini for Google Cloud API part 2 | permission index: 48 rows | [cloudaicompanion-2.md](./cloudaicompanion-2.md) |
+| AI Platform Data Labeling Service | 4 roles, permission index: 25 rows | [datalabeling.md](./datalabeling.md) |
+| Gemini Cloud Assist part 1 | 5 roles | [geminicloudassist-1.md](./geminicloudassist-1.md) |
+| Gemini Cloud Assist part 2 | 2 roles | [geminicloudassist-2.md](./geminicloudassist-2.md) |
+| Gemini Cloud Assist part 3 | 2 roles | [geminicloudassist-3.md](./geminicloudassist-3.md) |
+| Gemini Cloud Assist part 4 | 1 role, permission index: 20 rows | [geminicloudassist-4.md](./geminicloudassist-4.md) |
+| Gemini Code Assist Management | 1 role | [geminicodeassistmanagement.md](./geminicodeassistmanagement.md) |
+| AI Platform | 9 roles, permission index: 38 rows | [ml.md](./ml.md) |
+| SecLM | 1 role | [seclm.md](./seclm.md) |
+| Vector Search | 6 roles, permission index: 24 rows | [vectorsearch.md](./vectorsearch.md) |
