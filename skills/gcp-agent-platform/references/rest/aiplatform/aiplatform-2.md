@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `aiplatform.featureGroups.features.operations.wait`
 
@@ -384,7 +384,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://aiplatform.googleapis.com/v1/{+name}:cancel`
 - Cancels an interaction.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GenaiVertexV1Interaction` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1interaction), [`GenaiVertexV1beta1Interaction` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1interaction)
+- Request: —; Response: `GenaiVertexV1Interaction` (v1), `GenaiVertexV1beta1Interaction` (v1beta1)
 
 ### `aiplatform.interactions.getPoll`
 
@@ -392,7 +392,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}:poll`
 - Fully typed proto, unary version of GetInteraction that returns Interaction proto.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GenaiVertexV1Interaction` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1interaction), [`GenaiVertexV1beta1Interaction` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1interaction)
+- Request: —; Response: `GenaiVertexV1Interaction` (v1), `GenaiVertexV1beta1Interaction` (v1beta1)
 
 ### `aiplatform.interactions.getStream`
 
@@ -400,7 +400,7 @@ Base URL: `https://aiplatform.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://aiplatform.googleapis.com/v1/{+name}:stream`
 - Fully typed proto, streaming version of GetInteraction that returns Interaction proto.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GenaiVertexV1InteractionStreamingEvent` (v1)](../../rest-schemas/aiplatform/aiplatform-2.md#genaivertexv1interactionstreamingevent), [`GenaiVertexV1beta1InteractionStreamingEvent` (v1beta1)](../../rest-schemas/aiplatform/aiplatform-3.md#genaivertexv1beta1interactionstreamingevent)
+- Request: —; Response: `GenaiVertexV1InteractionStreamingEvent` (v1), `GenaiVertexV1beta1InteractionStreamingEvent` (v1beta1)
 
 ### `aiplatform.learningSets.operations.cancel`
 
@@ -1897,7 +1897,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json). Resources on this page: featureGroups, featureOnlineStores, featurestores, hyperparameterTuningJobs, indexEndpoints, indexes, interactions, learningSets, media, memoryBanks, metadataStores, migratableResources, modelDeploymentMonitoringJobs, modelMonitors, models.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/aiplatform/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `parent` in `aiplatform.memoryBanks.ingestEvents` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}`, but the path pattern of `parent` is `^memoryBanks/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `aiplatform.memoryBanks.memories.create` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}`, but the path pattern of `parent` is `^memoryBanks/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `name` in `aiplatform.memoryBanks.memories.delete` gives the resource name format `projects/{project}/locations/{location}/reasoningEngines/{reasoning_engine}/memories/{memory}`, but the path pattern of `name` is `^memoryBanks/[^/]+/memories/[^/]+$`; a value must match the pattern to reach the route.
