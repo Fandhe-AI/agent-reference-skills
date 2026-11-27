@@ -201,7 +201,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GdataCompositeMedia`
 
-- A sequence of media data references representing composite data. Introduced to support Bigstore composite objects. For details, visit http://go/bigstore-composites.
+- A sequence of media data references representing composite data. Introduced to support Bigstore composite objects. For details, visit (internal link).
 - Version: v1beta1
 
 ### `GdataContentTypeInfo`
@@ -211,27 +211,27 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GdataDiffChecksumsResponse`
 
-- Backend response for a Diff get checksums response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol.
+- Backend response for a Diff get checksums response. For details on the Scotty Diff protocol, visit (internal link).
 - Version: v1beta1
 
 ### `GdataDiffDownloadResponse`
 
-- Backend response for a Diff download response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol.
+- Backend response for a Diff download response. For details on the Scotty Diff protocol, visit (internal link).
 - Version: v1beta1
 
 ### `GdataDiffUploadRequest`
 
-- A Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol.
+- A Diff upload request. For details on the Scotty Diff protocol, visit (internal link).
 - Version: v1beta1
 
 ### `GdataDiffUploadResponse`
 
-- Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol.
+- Backend response for a Diff upload request. For details on the Scotty Diff protocol, visit (internal link).
 - Version: v1beta1
 
 ### `GdataDiffVersionResponse`
 
-- Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit http://go/scotty-diff-protocol.
+- Backend response for a Diff get version response. For details on the Scotty Diff protocol, visit (internal link).
 - Version: v1beta1
 
 ### `GdataDownloadParameters`
@@ -246,7 +246,7 @@ Message types referenced by the methods listed under `references/rest/aiplatform
 
 ### `GdataObjectId`
 
-- This is a copy of the tech.blob.ObjectId proto, which could not be used directly here due to transitive closure issues with JavaScript support; see http://b/8801763.
+- This is a copy of the tech.blob.ObjectId proto, which could not be used directly here due to transitive closure issues with JavaScript support; see (internal link).
 - Version: v1beta1
 
 ### `GenaiArgumentsDelta`
@@ -1136,7 +1136,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `checksumsLocation` | GdataCompositeMedia | Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see http://go/scotty-diff-protocol. |
+| `checksumsLocation` | GdataCompositeMedia | Exactly one of these fields must be populated. If checksums_location is filled, the server will return the corresponding contents to the user. If object_location is filled, the server will calculate the checksums based on the content there and return that to the user. For details on the format of the checksums, see (internal link). |
 | `chunkSizeBytes` | string (int64) | The chunk size of checksums. Must be a multiple of 256KB. |
 | `objectLocation` | GdataCompositeMedia | If set, calculate the checksums based on the contents and return them to the caller. |
 | `objectSizeBytes` | string (int64) | The total size of the server object. |
@@ -1152,7 +1152,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 
 | Field | Type | Description |
 |---|---|---|
-| `checksumsInfo` | GdataCompositeMedia | The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see http://go/scotty-diff-protocol. |
+| `checksumsInfo` | GdataCompositeMedia | The location of the checksums for the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. For details on the format of the checksums, see (internal link). |
 | `objectInfo` | GdataCompositeMedia | The location of the new object. Agents must clone the object located here, as the upload server will delete the contents once a response is received. |
 | `objectVersion` | string | The object version of the object that is the base version the incoming diff script will be applied to. This field will always be filled in. |
 
@@ -1197,7 +1197,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `diffVersionResponse` | GdataDiffVersionResponse | Set if reference_type is DIFF_VERSION_RESPONSE. |
 | `downloadParameters` | GdataDownloadParameters | Parameters for a media download. |
 | `filename` | string | Original file name |
-| `hash` | string | Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: http://cs/#google3/blobstore2/api/scotty/service/proto/upload_listener.proto&q=class:Hash Hex encoded hash value of the uploaded media. |
+| `hash` | string | Deprecated, use one of explicit hash type fields instead. These two hash related fields will only be populated on Scotty based media uploads and will contain the content of the hash group in the NotificationRequest: (internal link) Hex encoded hash value of the uploaded media. |
 | `hashVerified` | boolean | For Scotty uploads only. If a user sends a hash code and the backend has requested that Scotty verify the upload against the client hash, Scotty will perform the check on behalf of the backend and will reject it if the hashes don't match. This is set to true if Scotty performed this verification. |
 | `inline` | string (byte) | Media data, set if reference_type is INLINE |
 | `isPotentialRetry` | boolean | \|is_potential_retry\| is set false only when Scotty is certain that it has not sent the request before. When a client resumes an upload, this field must be set true in agent calls, because Scotty cannot be certain that it has never sent the request before due to potential failure in the session state persistence. |
@@ -1218,7 +1218,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `bucketName` | string | The name of the bucket to which this object belongs. |
-| `generation` | string (int64) | Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See http://go/bigstore-versions |
+| `generation` | string (int64) | Generation of the object. Generations are monotonically increasing across writes, allowing them to be be compared to determine which generation is newer. If this is omitted in a request, then you are requesting the live object. See (internal link) |
 | `objectName` | string | The name of the object. |
 
 ### `GenaiArgumentsDelta` fields
@@ -1968,7 +1968,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 ## Notes
 
 - Generated from the Discovery document(s) v1, v1beta1 of `aiplatform` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/aiplatform.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/aiplatform.v1beta1.json); a type with the same fields in several versions shows the preferred version; a type whose fields differ between versions is listed once per version (heading suffix `(version)`), and each type's `Version` line names the document it was taken from. A `$ref` resolves to the definition of the same version.
-- Google-internal `go/` short links in the Discovery descriptions are replaced with `(internal link)`; they are not reachable outside Google.
+- Google-internal short links in the Discovery descriptions (`go/`, `b/`, `cs/`, `google3/`, `yaqs/` and `http://` forms such as `http://go/...`) are replaced with `(internal link)`; they are not reachable outside Google.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoExperiments.videoTransformMaskGcsUri` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoExperiments.videoTransformStrength` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
 - Deprecated: `CloudAiLargeModelsVisionGenerateVideoResponseVideo.experimentsMetadata` (v1, v1beta1) (`deprecated: true` in the Discovery document). The Discovery document states no replacement.
