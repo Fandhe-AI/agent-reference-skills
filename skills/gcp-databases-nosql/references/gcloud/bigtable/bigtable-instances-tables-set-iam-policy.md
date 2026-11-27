@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable instances tables set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bigtable instances tables set-iam-policy - set an IAM policy on a
@@ -23,12 +25,6 @@ DESCRIPTION
     Set an IAM policy on a Cloud Bigtable table.
 
 EXAMPLES
-    To set the IAM policy from file my-policy on the table my-table in instance
-    my-instance, run:
-
-        $ gcloud bigtable instances tables set-iam-policy my-table \
-            --instance=`my-instance` my-policy
-
     See https://cloud.google.com/iam/docs/managing-policies for more
     information.
 
@@ -90,13 +86,6 @@ NOTES
         $ gcloud beta bigtable instances tables set-iam-policy
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud bigtable instances tables set-iam-policy my-table \
-    --instance='my-instance' my-policy
-```
-
 ### gcloud beta bigtable instances tables set-iam-policy
 
 ```text
@@ -123,10 +112,9 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/tables/set-iam-policy (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

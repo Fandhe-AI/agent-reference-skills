@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud source-manager instances add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager instances add-iam-policy-binding - add an IAM policy
@@ -24,13 +26,13 @@ DESCRIPTION
     Add an IAM policy binding to a Secure Source Manager instance.
 
 EXAMPLES
-    To add an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' with instance named 'my-instance' and location
+    To add an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' with instance named 'my-instance' and location
     'us-central1', run:
 
         $ gcloud source-manager instances add-iam-policy-binding \
             my-instance --region='us-central1' \
-            --member='user:test-user@gmail.com' --role='roles/editor'
+            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -71,9 +73,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -741,6 +743,8 @@ NOTES
 
 ### gcloud source-manager instances remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager instances remove-iam-policy-binding - remove an IAM
@@ -755,13 +759,13 @@ DESCRIPTION
     Remove an IAM policy binding to a Secure Source Manager instance.
 
 EXAMPLES
-    To remove an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' with instance named 'my-instance' and location
+    To remove an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' with instance named 'my-instance' and location
     'us-central1', run:
 
         $ gcloud source-manager instances remove-iam-policy-binding \
             my-instance --region='us-central1' \
-            --member='user:test-user@gmail.com' --role='roles/editor'
+            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -802,13 +806,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -867,6 +871,8 @@ NOTES
 
 ### gcloud source-manager instances set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager instances set-iam-policy - set the IAM policy for a
@@ -878,13 +884,6 @@ SYNOPSIS
 
 DESCRIPTION
     Set the IAM policy for a Secure Source Manager instance.
-
-EXAMPLES
-    To set the IAM policy for an instance named 'my-instance' in location
-    'us-central' to content of policy.json , run:
-
-        $ gcloud source-manager instances set-iam-policy my-instance \
-            --region=us-central1 policy.json
 
 POSITIONAL ARGUMENTS
      Instance resource - The Secure Source Manager instance for which to set
@@ -1194,8 +1193,12 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/source-manager/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

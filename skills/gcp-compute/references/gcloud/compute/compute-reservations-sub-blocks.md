@@ -450,6 +450,8 @@ NOTES
 
 ### gcloud compute reservations sub-blocks set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute reservations sub-blocks set-iam-policy - set the IAM policy
@@ -463,15 +465,6 @@ SYNOPSIS
 DESCRIPTION
     Sets the IAM policy for the given reservation sub-block as defined in a
     JSON or YAML file.
-
-EXAMPLES
-    To set the IAM policy on a reservation sub-block in reservation
-    my-reservation in zone us-central1-a with block name my-block and sub-block
-    name my-sub-block using a policy file policy.json, run:
-
-        $ gcloud compute reservations sub-blocks set-iam-policy \
-            my-reservation policy.json --zone=us-central1-a \
-            --block-name=my-block --sub-block-name=my-sub-block
 
 POSITIONAL ARGUMENTS
      RESERVATION
@@ -783,9 +776,10 @@ SYNOPSIS
 
 ## Notes
 
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/reservations/sub-blocks (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

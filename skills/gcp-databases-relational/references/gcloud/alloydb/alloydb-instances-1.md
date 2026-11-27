@@ -1035,6 +1035,8 @@ NOTES
 
 ### gcloud alloydb instances update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`INSTANCE --cluster=CLUSTER --region=REGION`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alloydb instances update - updates an AlloyDB instance within a
@@ -1402,11 +1404,11 @@ OPTIONAL FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud alloydb instances update --clear-labels
+              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud alloydb instances update --clear-labels \
+              $ gcloud alloydb instances update INSTANCE --cluster=CLUSTER --region=REGION --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1522,10 +1524,11 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud alloydb instances update` (added: `INSTANCE --cluster=CLUSTER --region=REGION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `describe` example passes `--view=BASIC/FULL`, the two alternatives written as one value; `VIEW must be one of: basic, full` and gcloud 593.0.0 rejects the combined value ("Invalid choice"), so the runnable form passes `--view=basic` (use `--view=full` for the full view).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/alloydb/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

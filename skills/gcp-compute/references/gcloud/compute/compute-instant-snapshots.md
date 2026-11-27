@@ -518,6 +518,8 @@ NOTES
 
 ### gcloud compute instant-snapshots set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute instant-snapshots set-iam-policy - set the IAM policy
@@ -532,18 +534,6 @@ DESCRIPTION
     Compute Engine instant snapshot as defined in a JSON or YAML file.
 
 EXAMPLES
-    To set the IAM policy for the zonal instant snapshot 'my-instant-snapshot'
-    in zone 'ZONE' from a file 'policy.json', run:
-
-        $ gcloud compute instant-snapshots set-iam-policy \
-          my-instant-snapshot policy.json --zone=ZONE
-
-    To set the IAM policy for the regional instant snapshot
-    'my-instant-snapshot' in region 'REGION' from a file 'policy.json', run:
-
-        $ gcloud compute instant-snapshots set-iam-policy \
-          my-instant-snapshot policy.json --region=REGION
-
     See https://cloud.google.com/iam/docs/managing-policies for details of the
     policy file format and contents.
 
@@ -805,9 +795,10 @@ SYNOPSIS
 
 ## Notes
 
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute instant-snapshots list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute instant-snapshots list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Removed line above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Removed line above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/instant-snapshots (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud asset search-all-iam-policies
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud asset search-all-iam-policies - searches all IAM policies within the
@@ -33,14 +35,14 @@ DESCRIPTION
     (https://cloud.google.com/iam/help/allow-policies/structure).
 
 EXAMPLES
-    To search all the IAM policies that specify amy@mycompany.com within
+    To search all the IAM policies that specify amy@example.com within
     organizations/123456, ensure the caller has been granted the
     cloudasset.assets.searchAllIamPolicies permission on the organization and
     run:
 
         $ gcloud asset search-all-iam-policies \
             --scope='organizations/123456' \
-            --query='policy:amy@mycompany.com'
+            --query='policy:amy@example.com'
 
 FLAGS
      --asset-types=[ASSET_TYPES,...]
@@ -97,8 +99,8 @@ FLAGS
 
         Examples:
 
-        * policy:amy@gmail.com to find IAM policy bindings that specify user
-          amy@gmail.com.
+        * policy:amy@example.com to find IAM policy bindings that specify user
+          amy@example.com.
         * policy:roles/compute.admin to find IAM policy bindings that specify
           the Compute Admin role.
         * policy:comp* to find IAM policy bindings that contain comp as a
@@ -204,8 +206,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `amy@mycompany.com`, `amy@gmail.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `amy@example.com` for `amy@mycompany.com`, `amy@example.com` for `amy@gmail.com`.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/asset/search-all-iam-policies (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
