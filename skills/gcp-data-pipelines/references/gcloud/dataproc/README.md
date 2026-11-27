@@ -30,3 +30,14 @@
 | gcloud dataproc jobs list | 3 commands (alpha, beta, ga); dataproc jobs list … | [dataproc-jobs-list.md](./dataproc-jobs-list.md) |
 | gcloud dataproc jobs set-iam-policy | 3 commands (alpha, beta, ga); dataproc jobs set-iam-policy … | [dataproc-jobs-set-iam-policy.md](./dataproc-jobs-set-iam-policy.md) |
 | gcloud dataproc jobs submit (part 1) | 9 commands (ga); dataproc jobs submit flink … | [dataproc-jobs-submit-1.md](./dataproc-jobs-submit-1.md) |
+| gcloud dataproc jobs submit (part 2) | 21 commands (alpha, beta, ga); dataproc jobs submit trino … | [dataproc-jobs-submit-2.md](./dataproc-jobs-submit-2.md) |
+| gcloud dataproc jobs update | 3 commands (alpha, beta, ga); dataproc jobs update … | [dataproc-jobs-update.md](./dataproc-jobs-update.md) |
+| gcloud dataproc jobs wait | 3 commands (alpha, beta, ga); dataproc jobs wait … | [dataproc-jobs-wait.md](./dataproc-jobs-wait.md) |
+| gcloud dataproc node-groups | 6 commands (alpha, beta, ga); dataproc node-groups describe … | [dataproc-node-groups.md](./dataproc-node-groups.md) |
+| gcloud dataproc operations | 18 commands (alpha, beta, ga); dataproc operations cancel … | [dataproc-operations.md](./dataproc-operations.md) |
+| gcloud dataproc session-templates | 5 commands (beta); beta dataproc session-templates delete … | [dataproc-session-templates.md](./dataproc-session-templates.md) |
+| gcloud dataproc sessions | 5 commands (beta); beta dataproc sessions create spark … | [dataproc-sessions.md](./dataproc-sessions.md) |
+| gcloud dataproc workflow-templates add-job (part 1) | 23 commands (alpha, beta, ga); dataproc workflow-templates add-job hadoop … | [dataproc-workflow-templates-add-job-1.md](./dataproc-workflow-templates-add-job-1.md) |
+| gcloud dataproc workflow-templates add-job (part 2) | 4 commands (alpha); alpha dataproc workflow-templates add-job spark … | [dataproc-workflow-templates-add-job-2.md](./dataproc-workflow-templates-add-job-2.md) |
+| gcloud dataproc workflow-templates create | 3 commands (alpha, beta, ga); dataproc workflow-templates create … | [dataproc-workflow-templates-create.md](./dataproc-workflow-templates-create.md) |
+| gcloud dataproc workflow-templates delete | 3 commands (alpha, beta, ga); dataproc workflow-templates delete … | [dataproc-workflow-templates-delete.md](./dataproc-workflow-templates-delete.md) |
