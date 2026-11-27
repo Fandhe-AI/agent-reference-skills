@@ -32,6 +32,9 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 skills/gcp-data-pipelines/
   SKILL.md
   references/
+    dataflow-io-streaming/                   # managed I/O・BigQuery / Pub/Sub / Kafka の読み書き・exactly-once・Streaming Engine
+      README.md
+      <page>.md
     airflow-overview-versions/               # Managed Airflow の概要・アーキテクチャ・版・クイックスタート・更新・アップグレード・スケーリング
       README.md
       <page>.md
@@ -42,6 +45,15 @@ skills/gcp-data-pipelines/
       README.md
       <page>.md
     airflow-operators-integrations/          # KubernetesPodOperator・Dataflow / Spark の起動・BigQuery からの DAG スケジュール
+      README.md
+      <page>.md
+    airflow-security-networking-troubleshooting/  # アクセス制御・セキュリティ・VPC Service Controls・lineage・モニタリング・トラブルシューティング
+      README.md
+      <page>.md
+    data-fusion-instances-security/          # Data Fusion の概要・インスタンス・版・ネットワーク・Private Service Connect・IAM・CMEK・アップグレード
+      README.md
+      <page>.md
+    data-fusion-pipelines-replication/       # Studio / Wrangler・プラグイン・パイプラインの実行・macro・クラスタ / compute profile・Pushdown・Replication
       README.md
       <page>.md
 ```
@@ -64,7 +76,7 @@ skills/gcp-data-pipelines/
 1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 2. Dataflow は 5 カテゴリ、Managed Service for Apache Spark は 6、Managed Airflow は 5、Data Fusion は 2、残りは 1 プロダクト 1 カテゴリ（Orchestration Pipelines・Datastream・Dataproc Metastore）。Dataflow は概要・template・I/O・更新とスケーリング・セキュリティのどれか、Spark は Serverless かクラスタか・ジョブか・セキュリティか・コネクタか、Managed Airflow は環境か・DAG か・連携か・運用かで選ぶ
 3. 新旧の名前で引くとき: 旧 Dataproc → `spark-*`（後続 PR で投入）、旧 Cloud Composer → `airflow-*`。ガイド内でも新旧どちらの表記も出る
-4. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（後続 PR で投入）（GPU の End of Life）、`dataproc-metastore/version-policy.md`（後続 PR で投入）（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（後続 PR で投入）（Data Fusion の版）を引く
+4. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（後続 PR で投入）（GPU の End of Life）、`dataproc-metastore/version-policy.md`（後続 PR で投入）（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dataflow.googleapis.com/$discovery/rest?version=v1b3 、https://datastream.googleapis.com/$discovery/rest?version=v1 、https://datastream.googleapis.com/$discovery/rest?version=v1alpha1 、https://datapipelines.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1beta1 、https://datafusion.googleapis.com/$discovery/rest?version=v1 、https://datafusion.googleapis.com/$discovery/rest?version=v1beta1 、https://metastore.googleapis.com/$discovery/rest?version=v1 、https://metastore.googleapis.com/$discovery/rest?version=v1beta 、https://metastore.googleapis.com/$discovery/rest?version=v1alpha 、https://dataproc.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
@@ -72,12 +84,16 @@ skills/gcp-data-pipelines/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
 | Managed Airflow（Gen 3）の概要・環境アーキテクチャ・版の比較（Gen 3 / Gen 2 / Legacy Gen 1）・クイックスタート・環境の更新とアップグレード・スケーリング | airflow-overview-versions | [references/airflow-overview-versions/README.md](references/airflow-overview-versions/README.md) |
 | 環境の作成（サービス アカウント・環境サイズ・high resilience・ネットワーク・環境変数・メンテナンス ウィンドウ）・環境の削除 | airflow-create-environments | [references/airflow-create-environments/README.md](references/airflow-create-environments/README.md) |
 | DAG の作成・管理（バケットへの追加と削除）・スケジュールとトリガー・テスト・Python 依存関係のインストール・Airflow connection と Secret Manager | airflow-dags | [references/airflow-dags/README.md](references/airflow-dags/README.md) |
 | KubernetesPodOperator と Secret / ConfigMap・DAG から Dataflow を起動・DAG から Spark ワークロードを実行・BigQuery のスケジューリング画面からの DAG 操作 | airflow-operators-integrations | [references/airflow-operators-integrations/README.md](references/airflow-operators-integrations/README.md) |
+| Managed Airflow のアクセス制御・セキュリティ機能・VPC Service Controls・data lineage 連携・モニタリング・DAG のトラブルシューティング | airflow-security-networking-troubleshooting | [references/airflow-security-networking-troubleshooting/README.md](references/airflow-security-networking-troubleshooting/README.md) |
+| Data Fusion の概要・インスタンス作成（public / private / Private Service Connect）・版と サポート期間・IAM・サービス アカウント・CMEK・アップグレード・セキュリティ | data-fusion-instances-security | [references/data-fusion-instances-security/README.md](references/data-fusion-instances-security/README.md) |
+| Data Fusion のパイプライン作成・Studio / Wrangler・プラグイン・パイプラインの実行とスケジュール・macro・クラスタと compute profile・Transformation Pushdown・Replication（CDC）・トラブルシューティング | data-fusion-pipelines-replication | [references/data-fusion-pipelines-replication/README.md](references/data-fusion-pipelines-replication/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas` / `dataflow-overview-beam-pipelines` / `dataflow-templates-data-pipelines` / `dataflow-io-streaming` / `dataflow-updates-autoscaling-workers` / `dataflow-security-monitoring` / `spark-overview-clusters` / `spark-cluster-scaling-compute` / `spark-jobs-workflows` / `spark-serverless` / `spark-security-iam-networking` / `spark-connectors-bigquery` / `airflow-security-networking-troubleshooting` / `orchestration-pipelines` / `data-fusion-instances-security` / `data-fusion-pipelines-replication` / `datastream` / `dataproc-metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas` / `dataflow-overview-beam-pipelines` / `dataflow-templates-data-pipelines` / `dataflow-updates-autoscaling-workers` / `dataflow-security-monitoring` / `spark-overview-clusters` / `spark-cluster-scaling-compute` / `spark-jobs-workflows` / `spark-serverless` / `spark-security-iam-networking` / `spark-connectors-bigquery` / `orchestration-pipelines` / `datastream` / `dataproc-metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
