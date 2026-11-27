@@ -115,13 +115,14 @@ fi
 
 Script stored at `gs://my-bucket/download-job-jar.sh`:
 
-Adapted (not in the official docs): destination `home/username` made absolute (`/home/username`) to match the `file:///home/username/...` path used by the later job.
+Adapted (not in the official docs): the script creates `/home/username` and copies the JAR to its full path `/home/username/sessionalize-logs-1.0.jar`, the `file:///home/username/...` path used by the later job (the source copies to the relative `home/username`; see Notes).
 
 ```bash
 #!/bin/bash
 ROLE=$(/usr/share/google/get_metadata_value attributes/dataproc-role)
 if [[ "${ROLE}" == 'Master' ]]; then
-  gcloud storage cp gs://my-bucket/jobs/sessionalize-logs-1.0.jar /home/username
+  mkdir -p /home/username
+  gcloud storage cp gs://my-bucket/jobs/sessionalize-logs-1.0.jar /home/username/sessionalize-logs-1.0.jar
 fi
 ```
 
@@ -160,7 +161,7 @@ gcloud dataproc jobs submit hadoop \
 - Output is logged per instance in `/var/log/dataproc-initialization-script-X.log` (X is the zero-based index of the action).
 - Several blocks contain `...` elisions or non-literal placeholders (`Cloud Storage URI(s) (gs://bucket/...)`), so they are shown as `text`. The REST sample's request line is in a `text` fence and its body in a `json` fence.
 - Corrected from the official docs: the source's node selection used `else if [[ "${ROLE}" == 'Driver' ]]; then` (changed to `elif`).
-- Corrected from the official docs: the stage-binaries script used `gcloud storage cp gs://my-bucket/jobs/sessionalize-logs-1.0.jar home/username` (changed to `/home/username`; the source asks for absolute paths and its job uses `file:///home/username/sessionalize-logs-1.0.jar`).
+- Corrected from the official docs: the stage-binaries script used `gcloud storage cp gs://my-bucket/jobs/sessionalize-logs-1.0.jar home/username`, a path relative to the working directory of the initialization action, while the later job reads `--jar=file:///home/username/sessionalize-logs-1.0.jar`. If `/home/username` does not exist on a new cluster, copying to `/home/username` would create a file with that name instead. The script here runs `mkdir -p /home/username` and copies to the full path `/home/username/sessionalize-logs-1.0.jar`.
 - The source also shows Console steps.
 - Naming: formerly Dataproc.
 - Source: https://docs.cloud.google.com/managed-spark/docs/concepts/configuring-clusters/init-actions (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
