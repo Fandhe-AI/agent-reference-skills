@@ -140,6 +140,7 @@ public class BiqQueryReadTableRows {
 - The performance figures come from simple batch pipelines on the Java SDK, are only for comparing connectors, and are not representative of real-world pipelines or other SDKs.
 - The source also shows a Managed I/O query-result example (Java) and an Avro-record `BigQueryIO` example (Java); both were left out to stay within the size budget. Authentication uses Application Default Credentials.
 - Source: https://docs.cloud.google.com/dataflow/docs/guides/read-from-bigquery (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Not defined in the source: the Java examples register and use `ExamplePipelineOptions`, a custom options interface that the source page neither defines nor links to. To run them, define a `public interface ExamplePipelineOptions extends PipelineOptions` with the getters and setters the examples call (`getProjectId()`, `getDatasetName()`, `getTableName()`; for example `String getProjectId(); void setProjectId(String value);`), as described for custom options on https://docs.cloud.google.com/dataflow/docs/guides/setting-pipeline-options (the `MyOptions` example there). The interface is not part of the Beam SDK.
 
 ## Related
 
