@@ -35,13 +35,13 @@ gcloud composer environments run ENVIRONMENT_NAME \
 
 | Action | Role | Permissions |
 |---|---|---|
-| View Airflow DAGs and their details | Environment and Storage Object Viewer (`roles/composer.environmentAndStorageObjectViewer`) | `composers.dags.list, composer.environments.list` |
-| Trigger and pause Airflow DAGs | Environment and Storage Object User (`roles/composer.environmentAndStorageObjectUser`) | `composers.dags.list, composer.environments.list, composer.dags.execute` |
+| View Airflow DAGs and their details | Environment and Storage Object Viewer (`roles/composer.environmentAndStorageObjectViewer`) | `composer.dags.list, composer.environments.list` |
+| Trigger and pause Airflow DAGs | Environment and Storage Object User (`roles/composer.environmentAndStorageObjectUser`) | `composer.dags.list, composer.environments.list, composer.dags.execute` |
 
 ## Notes
 
 - Prerequisites: the Cloud Composer API enabled (`composer.googleapis.com`), and at least one Managed Airflow 3 environment with at least one uploaded DAG file in the project. The source points to "Run an Apache Airflow DAG in Managed Airflow 3", "Add and update DAGs" and "Create Managed Airflow environments" for these steps.
-- The source lists the permission names as `composers.dags.list, composer.environments.list` (with an `s` in `composers`) in both rows; copied as written. The IAM roles reference has no `composers.*` permission; the permission there is `composer.dags.list` (https://docs.cloud.google.com/iam/docs/roles-permissions/composer).
+- Corrected from the official docs: the source lists the permissions as `composers.dags.list, composer.environments.list` and `composers.dags.list, composer.environments.list, composer.dags.execute` (with an `s` in `composers`). The IAM roles reference has no `composers.*` permission; the permission there is `composer.dags.list`, included in both roles of the table (https://docs.cloud.google.com/iam/docs/roles-permissions/composer, retrieved 2026-11-28). The table uses `composer.dags.list`.
 - The source says custom roles or other predefined roles may also provide these permissions.
 - Troubleshooting DAGs is covered in "Troubleshooting Airflow DAGs" in the Managed Airflow documentation.
 - Snippet taken from https://docs.cloud.google.com/composer/docs/composer-3/schedule-and-trigger-dags (the source page has no code of its own). `ENVIRONMENT_NAME` is the environment name, `LOCATION` its region, `DAG_ID` the name of the DAG. That page says triggering a large number of DAGs through Google Cloud CLI might reach quota limits for Airflow CLI commands and recommends the Airflow REST API instead.

@@ -39,7 +39,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --max-workers WORKERS_MAX
 ```
 
-REST: in `Environment` > `EnvironmentConfig` > `WorkloadsConfig`, plus `config.environmentSize`. The source's example request:
+REST: in `Environment` > `EnvironmentConfig` > `WorkloadsConfig`, plus `config.environmentSize`. The source's example request. The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```text
 // POST https://composer.googleapis.com/v1/{parent=projects/*/locations/*}/environments
@@ -110,7 +110,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --min-workers 2
 ```
 
-REST: in `Environment` > `EnvironmentConfig`, enable the high resilience mode (the source's template body).
+REST: in `Environment` > `EnvironmentConfig`, enable the high resilience mode (the source's template body). The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 Adapted (not in the official docs): the field is written `resilienceMode` (the name in the `composer` v1 Discovery document); the source shows `resilience_mode`.
 
@@ -137,7 +137,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --cloud-sql-preferred-zone SQL_ZONE
 ```
 
-REST: in `Environment` > `DatabaseConfig` (the source's template body).
+REST: in `Environment` > `DatabaseConfig` (the source's template body). The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```json
 {
@@ -199,6 +199,7 @@ Memory and disk values are a whole number followed by `KB`, `MB` or `GB` (defaul
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/create-environments (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Managed Airflow was formerly Cloud Composer; Managed Airflow (Gen 3) was Cloud Composer 3. This page is for Gen 3.
+- The Step 4, 5 and 6 REST bodies are the source's per-step example and templates, which show only the fields of that step; the same source page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." They are kept verbatim (apart from the Adapted fixes) and marked as partial bodies to merge into the Step 2 body in [create-environments.md](./create-environments.md).
 - Scale: more schedulers do not always improve performance; the source recommends starting with two schedulers and monitoring. Resource limits must exceed the minimum requirements because sidecar containers use part of the allocation. Triggerers are needed for deferrable operators (at least one, or two in highly resilient environments); DAG processors run as a separate component in Gen 3. Workers change dynamically between the minimum and maximum depending on the number of tasks in the queue.
 - Source inconsistency: the source says "In Managed Airflow (Gen 3), the Airflow triggerer is enabled by default" and also "The default value for this flag is `0`" for `--triggerer-count`.
 - Production: the source strongly recommends highly resilient environments for production use cases. In high resilience mode you can't pick the database zone; Managed Airflow selects two zones in the region. Enabling high resilience on an existing environment with a preferred Cloud SQL zone removes that setting.

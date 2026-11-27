@@ -34,7 +34,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --tags TAGS
 ```
 
-REST: in `Environment` > `EnvironmentConfig` (the source's template body; `TAG` is a network tag).
+REST: in `Environment` > `EnvironmentConfig` (the source's template body; `TAG` is a network tag). The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```json
 {
@@ -59,7 +59,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --web-server-allow-ip ip_range=WS_IP_RANGE,description=WS_RANGE_DESCRIPTION
 ```
 
-`WS_IP_RANGE` is the IP range, in CIDR notation, that can access the Airflow UI; `WS_RANGE_DESCRIPTION` is its description. REST (the source's template body):
+`WS_IP_RANGE` is the IP range, in CIDR notation, that can access the Airflow UI; `WS_RANGE_DESCRIPTION` is its description. REST (the source's template body). The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```json
 {
@@ -91,7 +91,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --airflow-configs CONFIG_OVERRIDES
 ```
 
-REST: in `Environment` > `EnvironmentConfig` (the source's template body).
+REST: in `Environment` > `EnvironmentConfig` (the source's template body). The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (add it inside the same `softwareConfig`) (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 Adapted (not in the official docs): removed the trailing comma after `"VAR_NAME": "VAR_VALUE"` (not valid JSON).
 
@@ -126,7 +126,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --maintenance-window-recurrence 'MAINTENANCE_RECURRENCE'
 ```
 
-The source's example REST request specifies a 6-hour maintenance window between 01:00 and 07:00 (UTC) on Wednesdays, Saturdays, and Sundays; the 1 January, 2023 date is ignored.
+The source's example REST request specifies a 6-hour maintenance window between 01:00 and 07:00 (UTC) on Wednesdays, Saturdays, and Sundays; the 1 January, 2023 date is ignored. The body is a partial example: merge its fields into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```text
 // POST https://composer.googleapis.com/v1/{parent=projects/*/locations/*}/environments
@@ -172,7 +172,7 @@ gcloud composer environments create ENVIRONMENT_NAME \
     --labels LABELS
 ```
 
-REST: in the `Environment` resource. The source's example request:
+REST: in the `Environment` resource. The source's example request. The body is a partial example: merge its `labels` into the Step 2 request body in [create-environments.md](./create-environments.md), which also sets `config.softwareConfig.imageVersion` and `config.nodeConfig.serviceAccount` (this body has no `config`) (an image version is required for Managed Airflow (Gen 3); by default, the API uses the default image for Managed Airflow (Gen 2)).
 
 ```text
 // POST https://composer.googleapis.com/v1/{parent=projects/*/locations/*}/environments
@@ -244,6 +244,7 @@ Times are in the local time zone of the environment's region, ignoring daylight 
 - Adapted from the official docs: the networking example ended with `--subnetwork SUBNETWORK_ID \`; the trailing backslash was removed.
 - Corrected from the official docs: the environment variables REST template had `"VAR_NAME": "VAR_VALUE",`; the trailing comma (not valid JSON) was removed.
 - `ENV_VARS`, `CONFIG_OVERRIDES`, `DATETIME_START` and `LABELS` are placeholders; gcloud 593.0.0 rejects them until they are replaced with `NAME=VALUE` pairs, a date/time value and `KEY=VALUE` pairs.
+- The Step 8 to 11 and Step 16 REST bodies are the source's per-step templates and examples, which show only the fields of that step; the same source page says "You must specify an image version for Managed Airflow (Gen 3). By default, Cloud Composer API uses the default image for Managed Airflow (Gen 2)." They are kept verbatim (apart from the Adapted fix) and marked as partial bodies to merge into the Step 2 body in [create-environments.md](./create-environments.md).
 - Omitted: the Console and Terraform forms; the filled-in gcloud examples and the Step 8, 9, 10 REST examples (they put the service account value across several lines inside quotes); the Step 11 and Step 16 REST template bodies (the source's examples, which carry the request line, are shown instead). The omitted environment variables example set `SENDGRID_API_KEY` to the sample value `example-key` as an inline environment variable value.
 
 ## Related

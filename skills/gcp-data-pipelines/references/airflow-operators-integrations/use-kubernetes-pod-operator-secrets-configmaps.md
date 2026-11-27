@@ -12,13 +12,15 @@ A Kubernetes Secret holds sensitive data; a ConfigMap holds non-confidential key
 
 Same as in Kubernetes Secrets, define values in Secrets with their base64 representation. Example YAML for a Kubernetes Secret:
 
+Adapted (not in the official docs): the base64 sample value is re-encoded without the trailing space, `-n` and newline that the source's values carry (see Notes).
+
 ```yaml
 apiVersion: v1
 kind: Secret
 metadata:
   name: airflow-secrets
 data:
-  sql_alchemy_conn: cG9zdGdyZXNxbCtwc3ljb3BnMjovL3Jvb3Q6ZXhhbXBsZS1wYXNzd29yZEAxMjcuMC4wLjE6MzMwNi9leGFtcGxlLWRiIC1uCg==
+  sql_alchemy_conn: cG9zdGdyZXNxbCtwc3ljb3BnMjovL3Jvb3Q6ZXhhbXBsZS1wYXNzd29yZEAxMjcuMC4wLjE6MzMwNi9leGFtcGxlLWRi
 ```
 
 Example YAML for a ConfigMap (no base64 needed):
@@ -81,11 +83,13 @@ Create a Secret with [`environments.userWorkloadsSecrets.create`](https://docs.c
 // locations/us-central1/environments/example-environment/userWorkloadsSecrets
 ```
 
+Adapted (not in the official docs): the base64 sample value is re-encoded without the trailing space, `-n` and newline that the source's values carry (see Notes).
+
 ```json
 {
   "name": "projects/example-project/locations/us-central1/environments/example-environment/userWorkloadsSecrets/example-secret",
   "data": {
-    "example": "ZXhhbXBsZV92YWx1ZSAtbgo="
+    "example": "ZXhhbXBsZV92YWx1ZQ=="
   }
 
 }
@@ -98,12 +102,14 @@ Update a Secret with [`environments.userWorkloadsSecrets.update`](https://docs.c
 // locations/us-central1/environments/example-environment/userWorkloadsSecrets/example-secret
 ```
 
+Adapted (not in the official docs): the base64 sample values are re-encoded without the trailing space, `-n` and newline that the source's values carry (see Notes).
+
 ```json
 {
   "name": "projects/example-project/locations/us-central1/environments/example-environment/userWorkloadsSecrets/example-secret",
   "data": {
-    "example": "ZXhhbXBsZV92YWx1ZSAtbgo=",
-    "another-example": "YW5vdGhlcl9leGFtcGxlX3ZhbHVlIC1uCg=="
+    "example": "ZXhhbXBsZV92YWx1ZQ==",
+    "another-example": "YW5vdGhlcl9leGFtcGxlX3ZhbHVl"
   }
 }
 ```
@@ -286,7 +292,7 @@ with models.DAG(
 ## Notes
 
 - Values that are base64 encoded are not encrypted, only obscured; the original value can be restored from its base64 representation.
-- The sample base64 values in the source decode to strings that end in ` -n` and a newline (for example `ZXhhbXBsZV92YWx1ZSAtbgo=` is `example_value -n`): the source's `echo ... | base64` encoding command puts the `-n` option after the quoted string instead of before it, so `echo` prints `-n` as part of the value. Encode your own values without that suffix. The Secret example's connection string uses the placeholder password `example-password`.
+- Corrected from the official docs: the source's base64 sample values `cG9zdGdyZXNxbCtwc3ljb3BnMjovL3Jvb3Q6ZXhhbXBsZS1wYXNzd29yZEAxMjcuMC4wLjE6MzMwNi9leGFtcGxlLWRiIC1uCg==`, `ZXhhbXBsZV92YWx1ZSAtbgo=` and `YW5vdGhlcl9leGFtcGxlX3ZhbHVlIC1uCg==` decode to `postgresql+psycopg2://root:example-password@127.0.0.1:3306/example-db -n`, `example_value -n` and `another_example_value -n`, each followed by a newline. The source's encoding command `echo "postgresql+psycopg2://root:example-password@127.0.0.1:3306/example-db" -n | base64` puts the `-n` option after the quoted string, so `echo` prints `-n` and a newline as part of the value. The values here are the source strings without that suffix, encoded with `printf %s 'VALUE' | base64`: `cG9zdGdyZXNxbCtwc3ljb3BnMjovL3Jvb3Q6ZXhhbXBsZS1wYXNzd29yZEAxMjcuMC4wLjE6MzMwNi9leGFtcGxlLWRi`, `ZXhhbXBsZV92YWx1ZQ==` and `YW5vdGhlcl9leGFtcGxlX3ZhbHVl`. The connection string is the source's sample, with the sample password `example-password`; use a real connection string only in your own Secret file.
 - The Secrets and ConfigMaps REST requests use the Cloud Composer API `v1beta1`; each `// METHOD` request line is shown as the source writes it, wrapped over two lines.
 - Secrets and ConfigMaps in the source are managed with `gcloud beta composer environments user-workloads-secrets` / `user-workloads-config-maps`; gcloud 593.0.0 help also lists these under GA `gcloud composer environments`. Try deletes in a disposable environment first.
 - The source shows the DAG snippets for Secrets as excerpts of a DAG file without their imports, so they are tagged `text` here (they are not runnable on their own); the import of `Secret` is not shown in the source, and the `KubernetesPodOperator` import appears in the source's ConfigMap example.
