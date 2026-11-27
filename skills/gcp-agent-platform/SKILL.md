@@ -61,9 +61,9 @@ skills/gcp-agent-platform/
       mldiagnostics/
         README.md
         <command>.md
-    rest/                            # 機械生成: Discovery 由来のメソッド表（5 API）（分割投入中: 収録済みは agentregistry / aiplatform）
+    rest/                            # 機械生成: Discovery 由来のメソッド表（5 API）
       README.md
-      aiplatform/ agentregistry/  # 分割投入中（12 / 13 ページ。収録済みは README 掲載分のみ）
+      aiplatform/ agentregistry/ deepreview/ ml/ datalabeling/
     iam/                             # 機械生成: IAM roles-permissions（19 ファイル）
       README.md
       aiplatform-1.md ... aiplatform-6.md
@@ -106,14 +106,12 @@ skills/gcp-agent-platform/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/README.md` でグループを選び、グループの README.md からコマンドを引く。`gcloud ai` は `--region`、`gcloud vector-search` / `gcloud gemini` / `gcloud agent-registry` は `--location` が必須になることが多い。GA と beta / alpha で存在するコマンド・フラグが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/README.md` の索引で収録済みの API を確認し、その `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は `aiplatform` / `agentregistry` / `deepreview` / `ml` / `datalabeling`（分割投入中: REST メソッドは `references/rest/README.md` に載っている API（`agentregistry` / `aiplatform`）だけが収録済み。未収録の API は、各 API の公式 REST リファレンスか、この節の末尾にある未投入の API の Discovery document を引く。収録済みの API でページに無い型は、その API の REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、公式 REST リファレンスを引く）。
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は `aiplatform` / `agentregistry` / `deepreview` / `ml` / `datalabeling`
 4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/aiplatform.user`）で `references/iam/` 配下を grep する。`aiplatform` のロールは 6 ファイルに分かれるため全体を grep する
 5. 旧名で探されたとき → Vertex AI は Agent Platform、Agent Engine は Agent Runtime、Vector Search 2.0 は Agent Retrieval を引く
 6. Vector Search 2.0 と Gemini Cloud Assist / Gemini Code Assist の REST は同梱の Discovery に無いため、`references/rest/` に無い。gcloud・IAM・ガイドで確認する
 
-分割投入中のカテゴリ（`rest/aiplatform`: 12 / 13 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://aiplatform.googleapis.com/$discovery/rest?version=v1 、https://aiplatform.googleapis.com/$discovery/rest?version=v1beta1 ）を引く。
-
-分割投入中: `references/rest/` は `agentregistry` / `aiplatform` のみ収録済みで、`datalabeling` / `deepreview` / `ml` は後続 PR で投入する。メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。未投入の API の Discovery document: https://datalabeling.googleapis.com/$discovery/rest?version=v1beta1 、https://deepreview.googleapis.com/$discovery/rest?version=v1 、https://ml.googleapis.com/$discovery/rest?version=v1 。
+分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -146,7 +144,7 @@ skills/gcp-agent-platform/
 | Vector Search 2.0 / Agent Retrieval（collection・query・embeddings の自動生成・1.0 からの移行）、Vector Search 1.0（インデックス・インデックスエンドポイント）の概要 | vector-search-agent-retrieval | [references/vector-search-agent-retrieval/README.md](references/vector-search-agent-retrieval/README.md) |
 | Gemini Cloud Assist（セットアップ・IAM・chat・investigations・MCP・プロジェクトのカスタム指示）・Gemini Code Assist の概要と終了告知 | gemini-cloud-assist-code-assist | [references/gemini-cloud-assist-code-assist/README.md](references/gemini-cloud-assist-code-assist/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas` / `rest/datalabeling` / `rest/deepreview` / `rest/ml`。一部だけ収録済み: `rest/aiplatform`（12 / 13 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
