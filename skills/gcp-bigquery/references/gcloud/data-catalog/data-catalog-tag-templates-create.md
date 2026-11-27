@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud data-catalog tag-templates create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud data-catalog tag-templates create - create a Data Catalog tag
@@ -32,21 +34,26 @@ EXAMPLES
     Create a string tag template with a required string field:
 
         $ gcloud data-catalog tag-templates create TEMPLATE \
-            --field=id=ID,display-name=DISPLAY,type=string,required=TRUE
+            --field=id=ID,display-name=DISPLAY,type=string,required=TRUE \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Create an enum tag template with an optional enum field with values 'A' and
     'B':
 
         $ gcloud data-catalog tag-templates create TEMPLATE \
-            --field=id=ID,display-name=DISPLAY,type='enum(A|B)'
+            --field=id=ID,display-name=DISPLAY,type='enum(A|B)' \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
     Create a tag template with a optional string field and a required enum
     field with values 'A' and 'B':
 
         $ gcloud data-catalog tag-templates create TEMPLATE \
             --field=id=ID1,display-name=DISPLAY1,type=string \
-            --field=id=ID2,display-name=DISPLAY2,type='enum(A|B)',\
-        required=TRUE
+            --field=id=ID2,display-name=DISPLAY2,type='enum(A|B)',required=TRUE \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Tag template resource - Tag template to create. The arguments in this
@@ -130,16 +137,19 @@ Adapted (not in the official docs): runnable form of the example(s) above: lines
 ```bash
 gcloud data-catalog tag-templates create TEMPLATE \
     --location=us-central1 \
-    --field=id=ID,display-name=DISPLAY,type=string,required=TRUE
+    --field=id=ID,display-name=DISPLAY,type=string,required=TRUE \
+    --project=PROJECT_ID
 
 gcloud data-catalog tag-templates create TEMPLATE \
     --location=us-central1 \
-    --field=id=ID,display-name=DISPLAY,type='enum(A|B)'
+    --field=id=ID,display-name=DISPLAY,type='enum(A|B)' \
+    --project=PROJECT_ID
 
 gcloud data-catalog tag-templates create TEMPLATE \
     --location=us-central1 \
     --field=id=ID1,display-name=DISPLAY1,type=string \
-    --field=id=ID2,display-name=DISPLAY2,type='enum(A|B)',required=TRUE
+    --field=id=ID2,display-name=DISPLAY2,type='enum(A|B)',required=TRUE \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta data-catalog tag-templates create
@@ -174,12 +184,14 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud data-catalog tag-templates create`: "This command is deprecated. Please use gcloud dataplex aspect-types instead.".
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Deprecated: the Data Catalog deprecations page lists Data Catalog with deprecated date "February 3, 2025" and shutdown date "June 1, 2026", and says "This deprecation applies to Data Catalog metadata search and cataloging features (such as custom entries, entry groups, and tag templates). The Policy Tag Manager service (taxonomies and policy tags), which is used for column-level access control and dynamic data masking in BigQuery, isn't deprecated and continues to be served under the `datacatalog.googleapis.com` API endpoint. The `datacatalog.googleapis.com` API must remain enabled for projects that use BigQuery policy tags."; for metadata search and cataloging it points to Knowledge Catalog (https://docs.cloud.google.com/dataplex/docs/transition-to-dataplex-catalog) (https://docs.cloud.google.com/data-catalog/docs/deprecations, retrieved 2026-11-19). The commands on this page belong to the deprecated metadata search and cataloging features; they are still in the gcloud 593.0.0 help.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the examples omit the location that the SYNOPSIS requires (`(TAG_TEMPLATE : --location=LOCATION)`); gcloud 593.0.0 rejects them with "Failed to find attribute [location]", so the runnable form adds `--location=us-central1`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/data-catalog/tag-templates/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

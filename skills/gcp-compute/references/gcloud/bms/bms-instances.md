@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bms instances describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances describe - describe a Bare Metal solution instance
@@ -22,10 +24,10 @@ DESCRIPTION
     Describe a Bare Metal Solution instance.
 
 EXAMPLES
-    To get a description of an instance called my-instance in project
-    my-project and region us-central1, run:
+    To get a description of an instance called INSTANCE_ID in project
+    PROJECT_ID and region us-central1, run:
 
-        $ gcloud bms instances describe my-instance --project=my-project \
+        $ gcloud bms instances describe INSTANCE_ID --project=PROJECT_ID \
             --region=us-central1
 
 POSITIONAL ARGUMENTS
@@ -74,6 +76,8 @@ NOTES
 
 ### gcloud bms instances disable-serial-console
 
+Adapted (not in the official docs): in this help text, the `disable-serial-console` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances disable-serial-console - disable interactive serial
@@ -90,7 +94,9 @@ EXAMPLES
     To disable interactive serial console for an instance named test-instance,
     run:
 
-        $ gcloud bms instances disable-serial-console test-instance
+        $ gcloud bms instances disable-serial-console test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Bare Metal
@@ -149,6 +155,8 @@ NOTES
 
 ### gcloud bms instances enable-serial-console
 
+Adapted (not in the official docs): in this help text, the `enable-serial-console` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances enable-serial-console - enable interactive serial
@@ -165,7 +173,9 @@ EXAMPLES
     To enable interactive serial console for an instance named test-instance,
     run:
 
-        $ gcloud bms instances enable-serial-console test-instance
+        $ gcloud bms instances enable-serial-console test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Bare Metal
@@ -292,6 +302,8 @@ NOTES
 
 ### gcloud bms instances rename
 
+Adapted (not in the official docs): in this help text, the `rename` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances rename - rename a Bare Metal Solution instance
@@ -304,12 +316,12 @@ DESCRIPTION
     Rename a Bare Metal Solution instance.
 
 EXAMPLES
-    To rename an instance my-instance to my-new-instance-name in region
+    To rename an instance INSTANCE_ID to my-new-instance-name in region
     us-central1, run:
 
-        $ gcloud bms instances rename my-instance \
+        $ gcloud bms instances rename INSTANCE_ID \
             --new-name=my-new-instance-name --region=us-central1 \
-            --project=bms-example-project
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - instance. The arguments in this group can be used to
@@ -361,6 +373,8 @@ NOTES
 
 ### gcloud bms instances reset
 
+Adapted (not in the official docs): in this help text, the `reset` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances reset - reset a Bare Metal Solution instance
@@ -377,7 +391,9 @@ DESCRIPTION
 EXAMPLES
     To reset an instance named test-instance, run:
 
-        $ gcloud bms instances reset test-instance
+        $ gcloud bms instances reset test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Bare Metal
@@ -435,6 +451,8 @@ NOTES
 
 ### gcloud bms instances start
 
+Adapted (not in the official docs): in this help text, the `start` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances start - start a Bare Metal Solution instance
@@ -449,7 +467,9 @@ DESCRIPTION
 EXAMPLES
     To start an instance named test-instance, run:
 
-        $ gcloud bms instances start test-instance
+        $ gcloud bms instances start test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Bare Metal
@@ -507,6 +527,8 @@ NOTES
 
 ### gcloud bms instances stop
 
+Adapted (not in the official docs): in this help text, the `stop` example names the target project with the `PROJECT_ID` placeholder, and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances stop - stop a Bare Metal Solution instance
@@ -521,7 +543,9 @@ DESCRIPTION
 EXAMPLES
     To stop an instance named test-instance, run:
 
-        $ gcloud bms instances stop test-instance
+        $ gcloud bms instances stop test-instance \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Instance resource - Arguments and flags that specify the Bare Metal
@@ -579,6 +603,8 @@ NOTES
 
 ### gcloud bms instances update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`INSTANCE_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms instances update - update a Bare Metal Solution instance
@@ -597,16 +623,18 @@ DESCRIPTION
     describe command for the instance.
 
 EXAMPLES
-    To update an instance called my-instance in region us-central1 with a new
+    To update an instance called INSTANCE_ID in region us-central1 with a new
     label key1=value1, run:
 
-        $ gcloud bms instances update my-instance --region=us-central1 \
-            --update-labels=key1=value1
+        $ gcloud bms instances update INSTANCE_ID --region=us-central1 \
+            --update-labels=key1=value1 \
+            --project=PROJECT_ID
 
     To clear all labels, run:
 
-        $ gcloud bms instances update my-instance --region=us-central1 \
-            --clear-labels
+        $ gcloud bms instances update INSTANCE_ID --region=us-central1 \
+            --clear-labels \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Instance resource - instance. The arguments in this group can be used to
@@ -671,11 +699,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud bms instances update --clear-labels
+              $ gcloud bms instances update INSTANCE_ID --region=REGION --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud bms instances update --clear-labels \
+              $ gcloud bms instances update INSTANCE_ID --region=REGION --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -855,8 +883,11 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `disable-serial-console` / `enable-serial-console` / `rename` / `reset` / `start` / `stop` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud bms instances update` (added: `INSTANCE_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/instances (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

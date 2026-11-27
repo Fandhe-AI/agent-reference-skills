@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute advice calendar-mode
 
+Adapted (not in the official docs): in this help text, the `calendar-mode` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute advice calendar-mode - recommends the optimal time window
@@ -34,7 +36,8 @@ EXAMPLES
         $ gcloud compute advice calendar-mode --region=fake-region \
             --machine-type=a3-megagpu-8g --vm-count=8 \
             --duration-range=min=7d,max=14d \
-            --start-time-range=from=2025-02-20,to=2025-03-25
+            --start-time-range=from=2025-02-20,to=2025-03-25 \
+            --project=PROJECT_ID
 
     To request advice for a future reservation of 512 v5e TPUs, run:
 
@@ -42,7 +45,8 @@ EXAMPLES
             --location-policy=fake-zone-1=DENY,fake-zone-2=ALLOW \
             --tpu-version=V5E --chip-count=16 --workload-type=BATCH \
             --duration-range=min=30d,max=90d \
-            --start-time-range=from=2025-02-25,to=2025-06-25
+            --start-time-range=from=2025-02-25,to=2025-06-25 \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
         Specify the properties of the resources that you want to view the availability of.
@@ -199,6 +203,8 @@ NOTES
 
 ### gcloud compute advice capacity
 
+Adapted (not in the official docs): in this help text, the `capacity` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_SELECTION_NAME`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute advice capacity - get capacity advice for Compute Engine
@@ -230,7 +236,8 @@ EXAMPLES
         $ gcloud compute advice capacity --region="us-central1" \
             --provisioning-model="SPOT" --size=100 \
             --instance-selection-machine-types="n2-standard-32" \
-            --target-distribution-shape="any-single-zone"
+            --target-distribution-shape="any-single-zone" \
+            --project=PROJECT_ID
 
     To check the availability of 50 Spot VMs, allowing either e2-standard-8 or
     e2-standard-16 machine types, distributed across us-central1-a and
@@ -238,9 +245,9 @@ EXAMPLES
 
         $ gcloud compute advice capacity --region="us-central1" \
             --provisioning-model="SPOT" --size=50 \
-            --instance-selection="name=my-selection,machine-type=e2-standard\
-        -8,machine-type=e2-standard-16" --target-distribution-shape="any" \
-            --zones="us-central1-a,us-central1-b"
+            --instance-selection="name=INSTANCE_SELECTION_NAME,machine-type=e2-standard-8,machine-type=e2-standard-16" --target-distribution-shape="any" \
+            --zones="us-central1-a,us-central1-b" \
+            --project=PROJECT_ID
 
     To check the availability of 10 ct5lp-hightpu-4t Flex-start VMs that will
     run for 1 day in any single zone in the us-central1 region, run the
@@ -251,7 +258,8 @@ EXAMPLES
             --size=10 \
             --instance-selection-machine-types="ct5lp-hightpu-4t" \
             --target-distribution-shape="any-single-zone" \
-            --accelerator-topology="2x2"
+            --accelerator-topology="2x2" \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --provisioning-model=PROVISIONING_MODEL
@@ -372,19 +380,9 @@ NOTES
         $ gcloud beta compute advice capacity
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute advice capacity \
-    --region="us-central1" \
-    --provisioning-model="SPOT" \
-    --size=50 \
-    --instance-selection="name=my-selection,machine-type=e2-standard-8,machine-type=e2-standard-16" \
-    --target-distribution-shape="any" \
-    --zones="us-central1-a,us-central1-b"
-```
-
 ### gcloud compute advice capacity-history
+
+Adapted (not in the official docs): in this help text, the `capacity-history` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -409,14 +407,16 @@ EXAMPLES
     run the following command:
 
         $ gcloud compute advice capacity-history --provisioning-model=SPOT \
-            --machine-type=n2-standard-32 --types=PRICE --region=us-central1
+            --machine-type=n2-standard-32 --types=PRICE --region=us-central1 \
+            --project=PROJECT_ID
 
     To check recent preemption and price history for n2-standard-32 Spot VMs in
     us-central1-a, run the following command:
 
         $ gcloud compute advice capacity-history --provisioning-model=SPOT \
             --machine-type=n2-standard-32 --types=PREEMPTION,PRICE \
-            --zone=us-central1-a
+            --zone=us-central1-a \
+            --project=PROJECT_ID
 
 REQUIRED FLAGS
      --machine-type=MACHINE_TYPE
@@ -592,9 +592,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `calendar-mode` / `capacity` / `capacity-history` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--instance-selection=key=value,...` are written as placeholders (`INSTANCE_SELECTION_NAME`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/advice (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

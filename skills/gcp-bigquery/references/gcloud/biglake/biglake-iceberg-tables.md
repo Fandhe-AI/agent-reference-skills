@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud biglake iceberg tables create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables create - create a BigLake Iceberg table
@@ -22,11 +24,12 @@ DESCRIPTION
     Create a BigLake Iceberg table.
 
 EXAMPLES
-    To create a table my_table in parent catalog my-catalog and namespace
-    my-namespace using a creation request from table_creation.json, run:
+    To create a table my_table in parent catalog CATALOG_ID and namespace
+    NAMESPACE_ID using a creation request from table_creation.json, run:
 
-        $ gcloud biglake iceberg tables create --namespace=my-namespace \
-            --catalog=my-catalog --create-from-file=table_creation.json
+        $ gcloud biglake iceberg tables create --namespace=NAMESPACE_ID \
+            --catalog=CATALOG_ID --create-from-file=table_creation.json \
+            --project=PROJECT_ID
 
     The table name and schema fields are required and must be specified in
     table_creation.json.
@@ -140,6 +143,8 @@ NOTES
 
 ### gcloud biglake iceberg tables delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`, `TABLE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables delete - delete a BigLake Iceberg table
@@ -153,11 +158,12 @@ DESCRIPTION
     Delete a BigLake Iceberg table.
 
 EXAMPLES
-    To delete a table in parent catalog my-catalog and namespace my-namespace,
+    To delete a table in parent catalog CATALOG_ID and namespace NAMESPACE_ID,
     run:
 
-        $ gcloud biglake iceberg tables delete my-table \
-            --namespace=my-namespace --catalog=my-catalog
+        $ gcloud biglake iceberg tables delete TABLE_ID \
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to delete. The arguments in this group
@@ -216,6 +222,8 @@ NOTES
 
 ### gcloud biglake iceberg tables describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`, `TABLE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables describe - describe a BigLake Iceberg table
@@ -229,11 +237,12 @@ DESCRIPTION
     Describe a BigLake Iceberg table.
 
 EXAMPLES
-    To describe table my-table in parent catalog my-catalog and namespace
+    To describe table TABLE_ID in parent catalog CATALOG_ID and namespace
     my-namespace, run:
 
-        $ gcloud biglake iceberg tables describe my-table \
-            --namespace=my-namespace --catalog=my-catalog
+        $ gcloud biglake iceberg tables describe TABLE_ID \
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to describe. The arguments in this
@@ -296,6 +305,8 @@ NOTES
 
 ### gcloud biglake iceberg tables get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`, `TABLE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables get-iam-policy - get the IAM policy for a
@@ -311,11 +322,12 @@ DESCRIPTION
     Gets the IAM policy for a BigLake Iceberg REST catalog table.
 
 EXAMPLES
-    To get the IAM policy for the catalog my-catalog, namespace my-namespace,
-    and table my-table run:
+    To get the IAM policy for the catalog CATALOG_ID, namespace NAMESPACE_ID,
+    and table TABLE_ID run:
 
-        $ gcloud biglake iceberg tables get-iam-policy my-table \
-            --catalog=my-catalog --namespace=my-namespace
+        $ gcloud biglake iceberg tables get-iam-policy TABLE_ID \
+            --catalog=CATALOG_ID --namespace=NAMESPACE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to get the IAM policy for. The
@@ -501,6 +513,8 @@ NOTES
 
 ### gcloud biglake iceberg tables register
 
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables register - register a BigLake Iceberg table
@@ -515,19 +529,21 @@ DESCRIPTION
     Register a BigLake Iceberg table.
 
 EXAMPLES
-    To register table my-table in parent catalog my-catalog and namespace
-    my-namespace, run:
+    To register table my-table in parent catalog CATALOG_ID and namespace
+    NAMESPACE_ID, run:
 
         $ gcloud biglake iceberg tables register my-table \
-            --namespace=my-namespace --catalog=my-catalog \
-            --metadata-location=gs://my-bucket/metadata.json
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --metadata-location=gs://my-bucket/metadata.json \
+            --project=PROJECT_ID
 
-    To overwrite table my-table in parent catalog my-catalog and namespace
-    my-namespace, run:
+    To overwrite table my-table in parent catalog CATALOG_ID and namespace
+    NAMESPACE_ID, run:
 
         $ gcloud biglake iceberg tables register my-table \
-            --namespace=my-namespace --catalog=my-catalog \
-            --metadata-location=gs://my-bucket/metadata.json --overwrite
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --metadata-location=gs://my-bucket/metadata.json --overwrite \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to register. The arguments in this
@@ -594,6 +610,8 @@ NOTES
 
 ### gcloud biglake iceberg tables set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake iceberg tables set-iam-policy - set the IAM policy for a
@@ -606,13 +624,6 @@ SYNOPSIS
 
 DESCRIPTION
     Sets the IAM policy for a BigLake Iceberg REST catalog table.
-
-EXAMPLES
-    To set the IAM policy for the catalog my-catalog, namespace my-namespace,
-    and table my-table with the policy in policy.json run:
-
-        $ gcloud biglake iceberg tables set-iam-policy my-table \
-            policy.json --catalog=my-catalog --namespace=my-namespace
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to set the IAM policy for. The
@@ -676,7 +687,18 @@ NOTES
         $ gcloud beta biglake iceberg tables set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud biglake iceberg tables get-iam-policy TABLE_ID \
+    --catalog=CATALOG_ID \
+    --namespace=NAMESPACE_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud biglake iceberg tables update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `NAMESPACE_ID`, `TABLE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -692,24 +714,27 @@ DESCRIPTION
     Update a BigLake Iceberg table.
 
 EXAMPLES
-    To add or update properties in a table my-table in parent catalog
-    my-catalog and namespace my-namespace, with properties
+    To add or update properties in a table TABLE_ID in parent catalog
+    CATALOG_ID and namespace NAMESPACE_ID, with properties
     key1=value1,key2=value2, run:
 
-        $ gcloud biglake iceberg tables update my-table \
-            --namespace=my-namespace --catalog=my-catalog \
-            --update-properties=key1=value1,key2=value2
+        $ gcloud biglake iceberg tables update TABLE_ID \
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --update-properties=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
     To remove properties key1,key2 from a table, run:
 
-        $ gcloud biglake iceberg tables update my-table \
-            --namespace=my-namespace --catalog=my-catalog \
-            --remove-properties=key1,key2
+        $ gcloud biglake iceberg tables update TABLE_ID \
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID \
+            --remove-properties=key1,key2 \
+            --project=PROJECT_ID
 
     To clear all properties from a table, run:
 
-        $ gcloud biglake iceberg tables update my-table \
-            --namespace=my-namespace --catalog=my-catalog --clear-properties
+        $ gcloud biglake iceberg tables update TABLE_ID \
+            --namespace=NAMESPACE_ID --catalog=CATALOG_ID --clear-properties \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Table resource - The Iceberg Table to update. The arguments in this group
@@ -986,8 +1011,12 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `register` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`, `NAMESPACE_ID`, `TABLE_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/biglake/iceberg/tables (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

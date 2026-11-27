@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bms operations describe
 
+Adapted (not in the official docs): in this help text, the `describe` example adds `--region=REGION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms operations describe - show metadata for a Bare Metal Solution
@@ -26,7 +28,8 @@ DESCRIPTION
 EXAMPLES
     To display the metadata for an operation named my-operation, run:
 
-        $ gcloud bms operations describe my-operation
+        $ gcloud bms operations describe my-operation \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Operation resource - Arguments and flags that specify the Bare Metal
@@ -75,6 +78,8 @@ API REFERENCE
 
 ### gcloud bms operations wait
 
+Adapted (not in the official docs): in this help text, the `wait` example adds `--region=REGION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud bms operations wait - poll a long-running Bare Metal Solution
@@ -93,7 +98,8 @@ EXAMPLES
     To poll a long-running Bare Metal Solution operation named 'my-operation'
     until it completes, run the following:
 
-        $ gcloud bms operations wait my-operation
+        $ gcloud bms operations wait my-operation \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Operation resource - Arguments and flags that specify the Bare Metal
@@ -142,8 +148,9 @@ API REFERENCE
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--region`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--region=REGION` and leave the project as the help gives it.
+- Text taken verbatim (except the IAM policy examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the IAM policy examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bms/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

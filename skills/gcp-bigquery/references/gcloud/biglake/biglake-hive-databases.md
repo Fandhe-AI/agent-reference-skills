@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud biglake hive databases create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake hive databases create - creates a BigLake Hive database
@@ -23,20 +25,22 @@ DESCRIPTION
     Creates a BigLake Hive database.
 
 EXAMPLES
-    To create a BigLake Hive database named my-database in catalog my-catalog,
+    To create a BigLake Hive database named my-database in catalog CATALOG_ID,
     run:
 
         $ gcloud biglake hive databases create my-database \
-            --catalog=my-catalog
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
-    To create a BigLake Hive database named my-database in catalog my-catalog,
+    To create a BigLake Hive database named my-database in catalog CATALOG_ID,
     with bucket gs://my-bucket, parameters key1=value1,key2=value2 and
     description My new database, run:
 
         $ gcloud biglake hive databases create my-database \
-            --catalog=my-catalog --location-uri=gs://my-bucket \
+            --catalog=CATALOG_ID --location-uri=gs://my-bucket \
             --description="My new database" \
-            --parameters=key1=value1,key2=value2
+            --parameters=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Hive database resource - The Hive Database to create. The arguments in
@@ -103,6 +107,8 @@ NOTES
 
 ### gcloud biglake hive databases delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake hive databases delete - deletes a BigLake Hive database
@@ -115,11 +121,12 @@ DESCRIPTION
     Deletes a BigLake Hive database.
 
 EXAMPLES
-    To delete a BigLake Hive database named my-database in catalog my-catalog,
+    To delete a BigLake Hive database named DATABASE_ID in catalog CATALOG_ID,
     run:
 
-        $ gcloud biglake hive databases delete my-database \
-            --catalog=my-catalog
+        $ gcloud biglake hive databases delete DATABASE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Hive database resource - The Hive Database to delete. The arguments in
@@ -175,6 +182,8 @@ NOTES
 
 ### gcloud biglake hive databases describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake hive databases describe - describes a BigLake Hive database
@@ -189,8 +198,9 @@ DESCRIPTION
 EXAMPLES
     To describe a BigLake Hive database, run:
 
-        $ gcloud biglake hive databases describe my-database \
-            --catalog=my-catalog
+        $ gcloud biglake hive databases describe DATABASE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Hive database resource - The Hive Database to describe. The arguments in
@@ -246,6 +256,8 @@ NOTES
 
 ### gcloud biglake hive databases get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake hive databases get-iam-policy - get the IAM policy for a
@@ -260,11 +272,12 @@ DESCRIPTION
     Gets the IAM policy for a BigLake Hive catalog database.
 
 EXAMPLES
-    To get the IAM policy for the catalog my-catalog and database my-database
+    To get the IAM policy for the catalog CATALOG_ID and database DATABASE_ID
     run:
 
-        $ gcloud biglake hive databases get-iam-policy my-database \
-            --catalog=my-catalog
+        $ gcloud biglake hive databases get-iam-policy DATABASE_ID \
+            --catalog=CATALOG_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Database resource - The Hive Database to get the IAM policy for. The
@@ -434,6 +447,8 @@ NOTES
 
 ### gcloud biglake hive databases set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud biglake hive databases set-iam-policy - set the IAM policy for a
@@ -445,13 +460,6 @@ SYNOPSIS
 
 DESCRIPTION
     Sets the IAM policy for a BigLake Hive catalog database.
-
-EXAMPLES
-    To set the IAM policy for the catalog my-catalog and database my-database
-    with the policy in policy.json run:
-
-        $ gcloud biglake hive databases set-iam-policy my-database \
-            policy.json --catalog=my-catalog
 
 POSITIONAL ARGUMENTS
      Database resource - The Hive Database to set the IAM policy for. The
@@ -507,7 +515,17 @@ NOTES
         $ gcloud beta biglake hive databases set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud biglake hive databases get-iam-policy DATABASE_ID \
+    --catalog=CATALOG_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud biglake hive databases update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CATALOG_ID`, `DATABASE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -522,14 +540,15 @@ DESCRIPTION
     Updates a BigLake Hive database.
 
 EXAMPLES
-    To update a BigLake Hive database named my-database in catalog my-catalog
+    To update a BigLake Hive database named DATABASE_ID in catalog CATALOG_ID
     with a new location, description, and parameters, run:
 
-        $ gcloud biglake hive databases update my-database \
-            --catalog=my-catalog \
+        $ gcloud biglake hive databases update DATABASE_ID \
+            --catalog=CATALOG_ID \
             --location-uri=gs://my-bucket/new-location \
             --description="Updated description" \
-            --parameters=key1=value1,key2=value2
+            --parameters=key1=value1,key2=value2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Hive database resource - The Hive Database to update. The arguments in
@@ -769,8 +788,12 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CATALOG_ID`, `DATABASE_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/biglake/hive/databases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
