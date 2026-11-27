@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud domains registrations register
 
+Adapted (not in the official docs): in this help text, the `register` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud domains registrations register - register a new domain
@@ -43,13 +45,15 @@ DESCRIPTION
 EXAMPLES
     To register example.com interactively, run:
 
-        $ gcloud domains registrations register example.com
+        $ gcloud domains registrations register example.com \
+            --project=PROJECT_ID
 
     To register example.com using contact data from a YAML file contacts.yaml,
     run:
 
         $ gcloud domains registrations register example.com \
-            --contact-data-from-file=contacts.yaml
+            --contact-data-from-file=contacts.yaml \
+            --project=PROJECT_ID
 
     To register example.com with interactive prompts disabled, provide
     --contact-data-from-file, --contact-privacy, --yearly-price flags and one
@@ -59,7 +63,8 @@ EXAMPLES
         $ gcloud domains registrations register example.com \
             --contact-data-from-file=contacts.yaml \
             --contact-privacy=private-contact-data \
-            --yearly-price="12.00 USD" --cloud-dns-zone=example-com --quiet
+            --yearly-price="12.00 USD" --cloud-dns-zone=example-com --quiet \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Registration resource - The domain name to register. This represents a
@@ -277,9 +282,10 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `register` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud domains registrations register --use-google-domains-dns`: "Flag --use-google-domains-dns has been removed."; `gcloud domains registrations register --contact-privacy private-contact-data`: "(DEPRECATED) Your contact info won't be available to the public. To help protect your info and prevent spam, a third party provides alternate (proxy) contact info for your domain in the public directory at no extra cost. They will forward received messages to you. The private-contact-data option is deprecated; See https://cloud.google.com/domains/docs/deprecations/feature-deprecations.".
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/domains/registrations/register (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

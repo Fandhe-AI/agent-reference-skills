@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud source-manager repos add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`REPOSITORY_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos add-iam-policy-binding - add an IAM policy
@@ -25,13 +27,14 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the Repository Admin role
-    (roles/securesourcemanager.repoAdmin) for the user test-user@gmail.com in a
-    repository named my-repo and location us-central1, run the following
+    (roles/securesourcemanager.repoAdmin) for the user PRINCIPAL_EMAIL in a
+    repository named REPOSITORY_ID and location us-central1, run the following
     command:
 
-        $ gcloud source-manager repos add-iam-policy-binding my-repo \
-            --region=us-central1 --member=user:test-user@gmail.com \
-            --role=roles/securesourcemanager.repoAdmin
+        $ gcloud source-manager repos add-iam-policy-binding REPOSITORY_ID \
+            --region=us-central1 --member=user:PRINCIPAL_EMAIL \
+            --role=roles/securesourcemanager.repoAdmin \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -73,9 +76,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -137,6 +140,8 @@ NOTES
 
 ### gcloud source-manager repos create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`INSTANCE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos create - create a Secure Source Manager
@@ -156,10 +161,11 @@ DESCRIPTION
 
 EXAMPLES
     To create a repository called 'my-repo' in location 'us-central1' in
-    instance 'my-instance', run the following command:
+    instance 'INSTANCE_ID', run the following command:
 
         $ gcloud source-manager repos create my-repo --region=us-central1 \
-            --instance=my-instance
+            --instance=INSTANCE_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Repository resource - The Secure Source Manager repository to create. The
@@ -263,6 +269,8 @@ NOTES
 
 ### gcloud source-manager repos delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos delete - delete a Secure Source Manager
@@ -277,10 +285,11 @@ DESCRIPTION
     Delete a Secure Source Manager repository.
 
 EXAMPLES
-    To delete a repository called my-repo in location us-central1, run the
+    To delete a repository called REPOSITORY_ID in location us-central1, run the
     following command:
 
-        $ gcloud source-manager repos delete my-repo --region=us-central1
+        $ gcloud source-manager repos delete REPOSITORY_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Repository resource - The Secure Source Manager repository to delete. The
@@ -355,6 +364,8 @@ NOTES
 
 ### gcloud source-manager repos describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos describe - describe a Secure Source Manager
@@ -368,10 +379,11 @@ DESCRIPTION
     Get metadata of a Secure Source Manager repository.
 
 EXAMPLES
-    To describe a repository called my-repo in location us-central1, run the
+    To describe a repository called REPOSITORY_ID in location us-central1, run the
     following command:
 
-        $ gcloud source-manager repos describe my-repo --region=us-central1
+        $ gcloud source-manager repos describe REPOSITORY_ID --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Repository resource - The Secure Source Manager repository to describe.
@@ -453,6 +465,8 @@ NOTES
 
 ### gcloud source-manager repos get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos get-iam-policy - get the IAM policy for a
@@ -467,11 +481,12 @@ DESCRIPTION
     Get the IAM policy for a Secure Source Manager repository.
 
 EXAMPLES
-    To get the IAM policy for an repository named my-repo in location
+    To get the IAM policy for an repository named REPOSITORY_ID in location
     us-central1, run the following command:
 
-        $ gcloud source-manager repos get-iam-policy my-repo \
-            --region=us-central1
+        $ gcloud source-manager repos get-iam-policy REPOSITORY_ID \
+            --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Repository resource - Secure Source Manager repository to get the IAM
@@ -671,6 +686,8 @@ NOTES
 
 ### gcloud source-manager repos remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`REPOSITORY_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos remove-iam-policy-binding - remove an IAM
@@ -687,12 +704,13 @@ DESCRIPTION
 EXAMPLES
     To remove the Repository Admin IAM role
     (roles/securesourcemanager.repoAdmin) binding from the user
-    test-user@gmail.com in a repository named my-repo and location us-central1,
+    PRINCIPAL_EMAIL in a repository named REPOSITORY_ID and location us-central1,
     run the following command:
 
-        $ gcloud source-manager repos remove-iam-policy-binding my-repo \
-            --region=us-central1 --member=user:test-user@gmail.com \
-            --role=roles/securesourcemanager.repoAdmin
+        $ gcloud source-manager repos remove-iam-policy-binding REPOSITORY_ID \
+            --region=us-central1 --member=user:PRINCIPAL_EMAIL \
+            --role=roles/securesourcemanager.repoAdmin \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -734,13 +752,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -799,6 +817,8 @@ NOTES
 
 ### gcloud source-manager repos set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud source-manager repos set-iam-policy - set the IAM policy for a
@@ -810,13 +830,6 @@ SYNOPSIS
 
 DESCRIPTION
     Set the IAM policy for a Secure Source Manager repository.
-
-EXAMPLES
-    To set the IAM policy for a repository named my-repo in location us-central
-    to the content of policy.json , run the following command:
-
-        $ gcloud source-manager repos set-iam-policy my-repo \
-            --region=us-central1 policy.json
 
 POSITIONAL ARGUMENTS
      Repository resource - Secure Source Manager repository to set the IAM
@@ -903,7 +916,17 @@ NOTES
         $ gcloud beta source-manager repos set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud source-manager repos get-iam-policy REPOSITORY_ID \
+    --region=us-central1 \
+    --project=PROJECT_ID
+```
+
 ### gcloud source-manager repos update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`REPOSITORY_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -920,11 +943,12 @@ DESCRIPTION
     Update a Secure Source Manager repository.
 
 EXAMPLES
-    To update the description of a repository called my-repo in location
+    To update the description of a repository called REPOSITORY_ID in location
     us-central1, run the following command:
 
-        $ gcloud source-manager repos update my-repo \
-            --description="new description" --region=us-central1
+        $ gcloud source-manager repos update REPOSITORY_ID \
+            --description="new description" --region=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Repository resource - The Secure Source Manager repository to update. The
@@ -1254,8 +1278,15 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`REPOSITORY_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`INSTANCE_ID`, `REPOSITORY_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/source-manager/repos (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
