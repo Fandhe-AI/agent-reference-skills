@@ -34,7 +34,7 @@ skills/gcp-data-pipelines/
   references/
     gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-28（分割投入中: 収録済みは composer）
       README.md
-      composer/                   # environments・operations、分割投入中（18 / 31 ページ。収録済みは README 掲載分のみ）
+      composer/                   # environments・operations
         README.md
         composer-<group>.md
     dataflow-overview-beam-pipelines/        # Dataflow の概要・Beam プログラミング モデル・パイプラインの作成 / デプロイ / ライフサイクル・pipeline options・service options
@@ -130,8 +130,6 @@ skills/gcp-data-pipelines/
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dataflow.googleapis.com/$discovery/rest?version=v1b3 、https://datastream.googleapis.com/$discovery/rest?version=v1 、https://datastream.googleapis.com/$discovery/rest?version=v1alpha1 、https://datapipelines.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1beta1 、https://datafusion.googleapis.com/$discovery/rest?version=v1 、https://datafusion.googleapis.com/$discovery/rest?version=v1beta1 、https://metastore.googleapis.com/$discovery/rest?version=v1 、https://metastore.googleapis.com/$discovery/rest?version=v1beta 、https://metastore.googleapis.com/$discovery/rest?version=v1alpha 、https://dataproc.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
-分割投入中のカテゴリ（`gcloud/composer`: 18 / 31 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
-
 分割投入中: `references/gcloud/` は `composer` のみ収録済みで、`data-fusion` / `dataflow` / `datapipelines` / `dataproc` / `datastream` / `metastore` / `orchestration-pipelines` は後続 PR で投入する。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
 ## タスク → カテゴリ マッピング
@@ -162,7 +160,7 @@ skills/gcp-data-pipelines/
 | Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
 | Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/dataflow` / `gcloud/dataproc` / `gcloud/metastore` / `gcloud/datastream` / `gcloud/datapipelines` / `gcloud/data-fusion` / `gcloud/orchestration-pipelines` / `iam` / `rest` / `rest-schemas`。一部だけ収録済み: `gcloud/composer`（18 / 31 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/dataflow` / `gcloud/dataproc` / `gcloud/metastore` / `gcloud/datastream` / `gcloud/datapipelines` / `gcloud/data-fusion` / `gcloud/orchestration-pipelines` / `iam` / `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
