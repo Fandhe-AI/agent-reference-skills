@@ -171,6 +171,8 @@ SYNOPSIS
 | `gcloud composer environments run` | `ENVIRONMENT` | POSITIONAL ARGUMENTS | ID of the environment or fully qualified identifier for the environment. |
 | `gcloud composer environments run` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Region where Composer environment runs or in which to create the environment. |
 | `gcloud composer environments run` | `SUBCOMMAND` | POSITIONAL ARGUMENTS | The Airflow CLI subcommand to run. |
+| `gcloud composer environments run` | `[SUBCOMMAND_NESTED]` | POSITIONAL ARGUMENTS | Additional subcommand in case it is nested. |
+| `gcloud composer environments run` | `[-- CMD_ARGS ...]` | POSITIONAL ARGUMENTS | Command line arguments to the subcommand. |
 
 ## Notes
 

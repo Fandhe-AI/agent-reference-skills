@@ -91,6 +91,8 @@ NOTES
 
 ### gcloud composer environments storage dags export
 
+Adapted (not in the official docs): in this help text, the `export` examples name the environment with `--environment=myenv --location=LOCATION` instead of a positional argument (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud composer environments storage dags export - export DAGs from an
@@ -138,7 +140,7 @@ EXAMPLES
 
     The following command:
 
-        gcloud composer environments storage dags export myenv --destination=/foo
+        gcloud composer environments storage dags export --environment=myenv --location=LOCATION --destination=/foo
 
     would result in the following structure in the local '/foo' directory:
 
@@ -160,7 +162,7 @@ EXAMPLES
 
     If instead we had run
 
-        gcloud composer environments storage dags export myenv --source=subdir1/file3.py --destination=/foo
+        gcloud composer environments storage dags export --environment=myenv --location=LOCATION --source=subdir1/file3.py --destination=/foo
 
     the resulting local directory structure would be the following:
 
@@ -240,6 +242,8 @@ NOTES
 
 ### gcloud composer environments storage dags import
 
+Adapted (not in the official docs): in this help text, the `import` examples name the environment with `--environment=myenv --location=LOCATION` instead of a positional argument, and name the target project with the `PROJECT_ID` placeholder (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud composer environments storage dags import - import DAGs from local
@@ -287,7 +291,7 @@ EXAMPLES
 
     The following command:
 
-        gcloud composer environments storage dags import myenv --source=/foo
+        gcloud composer environments storage dags import --environment=myenv --location=LOCATION --source=/foo --project=PROJECT_ID
 
     would result in the following structure in myenv's Cloud Storage bucket:
 
@@ -310,7 +314,7 @@ EXAMPLES
 
     If instead we had run
 
-        gcloud composer environments storage dags import myenv --source=/foo --destination=bar
+        gcloud composer environments storage dags import --environment=myenv --location=LOCATION --source=/foo --destination=bar --project=PROJECT_ID
 
     the resulting bucket structure would be the following:
 
@@ -583,6 +587,7 @@ SYNOPSIS
 
 | Command | Argument | Help section | Description |
 | --- | --- | --- | --- |
+| `gcloud composer environments storage dags delete` | `[TARGET]` | POSITIONAL ARGUMENTS | A relative path to a file or subdirectory to delete within the dags Cloud Storage subdirectory. (When it is omitted, the help says: "If not specified, the entire contents of the dags subdirectory will be deleted.") |
 | `gcloud composer environments storage dags delete` | `--environment=ENVIRONMENT` | REQUIRED FLAGS | ID of the environment or fully qualified identifier for the environment. |
 | `gcloud composer environments storage dags delete` | `--location=LOCATION` | REQUIRED FLAGS | Region where Composer environment runs or in which to create the environment. |
 | `gcloud composer environments storage dags export` | `--destination=DESTINATION` | REQUIRED FLAGS | The path to an existing local directory or a Cloud Storage bucket/directory into which to export files. |
@@ -599,7 +604,8 @@ SYNOPSIS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `import` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the `export` and `import` examples of `gcloud composer environments storage dags` pass the environment as a positional argument (for example `gcloud composer environments storage dags export myenv --destination=/foo` and `gcloud composer environments storage dags import myenv --source=/foo`), but the SYNOPSIS of these commands has no positional argument and takes the environment with `(--environment=ENVIRONMENT : --location=LOCATION)`; gcloud 593.0.0 rejects the examples ("unrecognized arguments: myenv"). This page writes `--environment=myenv --location=LOCATION` in the four examples (Adapted; `LOCATION` is the region of the environment).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
 - Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
