@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud bigtable instances create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud bigtable instances create - create a new Bigtable instance
@@ -40,31 +38,27 @@ EXAMPLES
 
         $ gcloud bigtable instances create my-instance-id \
             --display-name="My Instance" \
-            --cluster-config=id=ID,zone=us-east1-c \
-            --project=PROJECT_ID
+            --cluster-config=id=my-cluster-id,zone=us-east1-c
 
     To create an instance with multiple clusters, run:
 
         $ gcloud bigtable instances create my-instance-id \
             --display-name="My Instance" \
-            --cluster-config=id=ID,zone=us-east1-c \
-            --cluster-config=id=ID,zone=us-west1-c,nodes=3 \
-            --project=PROJECT_ID
+            --cluster-config=id=my-cluster-id-1,zone=us-east1-c \
+            --cluster-config=id=my-cluster-id-2,zone=us-west1-c,nodes=3
 
     To create an instance with HDD storage and 10 nodes, run:
 
         $ gcloud bigtable instances create my-hdd-instance \
             --display-name="HDD Instance" --cluster-storage-type=HDD \
-            --cluster-config=id=ID,zone=us-east1-c,nodes=10 \
-            --project=PROJECT_ID
+            --cluster-config=id=my-cluster-id,zone=us-east1-c,nodes=10
 
     To create an instance with edition ENTERPRISE_PLUS, run:
 
         $ gcloud bigtable instances create my-enterprise-plus-instance \
             --display-name="Enterprise Plus Instance" \
             --edition=ENTERPRISE_PLUS \
-            --cluster-config=id=ID,zone=us-east1-c,nodes=1 \
-            --project=PROJECT_ID
+            --cluster-config=id=my-cluster-id,zone=us-east1-c,nodes=1
 
 POSITIONAL ARGUMENTS
      Instance resource - The instance to create. This represents a Cloud
@@ -236,10 +230,9 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is), including the values of keys such as `name` and `network` in `--cluster-config=key=value,...` are written as placeholders (`ID`), also in their descriptions.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud bigtable instances create --cluster`: "The --cluster argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --cluster-num-nodes`: "The --cluster-num-nodes argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --cluster-zone`: "The --cluster-zone argument is deprecated; use --cluster-config instead."; `gcloud bigtable instances create --instance-type`: "The --instance-type argument is deprecated. DEVELOPMENT instances are no longer offered. All instances are of type PRODUCTION.".
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/bigtable/instances/create (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
