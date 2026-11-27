@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute addresses create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute addresses create - reserve IP addresses
@@ -37,16 +35,14 @@ EXAMPLES
     To reserve three IP addresses in the 'us-central1' region, run:
 
         $ gcloud compute addresses create address-1 address-2 address-3 \
-            --region=us-central1 \
-            --project=PROJECT_ID
+            --region=us-central1
 
     To reserve ephemeral IP addresses '162.222.181.198' and '23.251.146.189'
     which are being used by virtual machine instances in the 'us-central1'
     region, run:
 
         $ gcloud compute addresses create \
-            --addresses=162.222.181.198,23.251.146.189 --region=us-central1 \
-            --project=PROJECT_ID
+            --addresses=162.222.181.198,23.251.146.189 --region=us-central1
 
     In the above invocation, the two addresses will be assigned random names.
 
@@ -54,31 +50,27 @@ EXAMPLES
     in the 'us-central1' region, run:
 
         $ gcloud compute addresses create subnet-address-1 \
-            --region=us-central1 --subnet=default \
-            --project=PROJECT_ID
+            --region=us-central1 --subnet=default
 
     To reserve an IP range '10.110.0.0/16' from the network 'default' for
     'VPC_PEERING', run:
 
         $ gcloud compute addresses create ip-range-1 --global \
             --addresses=10.110.0.0 --prefix-length=16 \
-            --purpose=VPC_PEERING --network=default \
-            --project=PROJECT_ID
+            --purpose=VPC_PEERING --network=default
 
     To reserve any IP range with prefix length '16' from the network 'default'
     for 'VPC_PEERING', run:
 
         $ gcloud compute addresses create ip-range-1 --global \
-            --prefix-length=16 --purpose=VPC_PEERING --network=default \
-            --project=PROJECT_ID
+            --prefix-length=16 --purpose=VPC_PEERING --network=default
 
     To reserve an address from network 'default' for PRIVATE_SERVICE_CONNECT,
     run:
 
         $ gcloud compute addresses create psc-address-1 --global \
             --addresses=10.110.0.10 --purpose=PRIVATE_SERVICE_CONNECT \
-            --network=default \
-            --project=PROJECT_ID
+            --network=default
 
 POSITIONAL ARGUMENTS
      [NAME ...]
@@ -200,8 +192,6 @@ NOTES
 
 ### gcloud compute addresses delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute addresses delete - release reserved IP addresses
@@ -217,14 +207,12 @@ DESCRIPTION
 EXAMPLES
     To release an address with the name 'address-name', run:
 
-        $ gcloud compute addresses delete address-name \
-            --project=PROJECT_ID
+        $ gcloud compute addresses delete address-name
 
     To release two addresses with the names 'address-name1' and
     'address-name2', run:
 
-        $ gcloud compute addresses delete address-name1 address-name2 \
-            --project=PROJECT_ID
+        $ gcloud compute addresses delete address-name1 address-name2
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -258,8 +246,6 @@ NOTES
 
 ### gcloud compute addresses describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute addresses describe - display detailed information about a
@@ -276,14 +262,12 @@ DESCRIPTION
 EXAMPLES
     To get details about a global address, run:
 
-        $ gcloud compute addresses describe NAME_ID --global \
-            --project=PROJECT_ID
+        $ gcloud compute addresses describe my-address-name --global
 
     To get details about a regional address, run:
 
-        $ gcloud compute addresses describe NAME_ID \
-            --region=us-central1 \
-            --project=PROJECT_ID
+        $ gcloud compute addresses describe my-address-name \
+            --region=us-central1
 
 POSITIONAL ARGUMENTS
      NAME
@@ -427,8 +411,6 @@ NOTES
 
 ### gcloud compute addresses move
 
-Adapted (not in the official docs): in this help text, the `move` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute addresses move - move an address to another project
@@ -443,8 +425,7 @@ EXAMPLES
     project test-playground with new address name test-ip1:
 
         $ gcloud compute addresses move external-ip1 --new-name=test-ip1 \
-           --target-project=test-playground --region=us-central1 \
-           --project=PROJECT_ID
+           --target-project=test-playground --region=us-central1
 
 POSITIONAL ARGUMENTS
      NAME
@@ -491,8 +472,6 @@ NOTES
 
 ### gcloud compute addresses update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`NAME --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute addresses update - update an address's labels
@@ -512,19 +491,16 @@ EXAMPLES
 
         $ gcloud compute addresses update example-address \
             --region=us-central1 --update-labels=k0=value1,k1=value2 \
-            --remove-labels=k3 \
-            --project=PROJECT_ID
+            --remove-labels=k3
 
     Labels can be used to identify the address and to filter them as in:
 
-        $ gcloud compute addresses list --filter='labels.k1:value2' \
-            --project=PROJECT_ID
+        $ gcloud compute addresses list --filter='labels.k1:value2'
 
     To list existing labels for address 'example-address', run:
 
         $ gcloud compute addresses describe example-address \
-            --format="default(labels)" \
-            --project=PROJECT_ID
+            --format="default(labels)"
 
 POSITIONAL ARGUMENTS
      NAME
@@ -548,11 +524,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud compute addresses update NAME --project=PROJECT_ID --clear-labels
+              $ gcloud compute addresses update --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud compute addresses update NAME --project=PROJECT_ID --clear-labels \
+              $ gcloud compute addresses update --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -781,12 +757,9 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `move` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute addresses update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute addresses list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute addresses list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/addresses (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

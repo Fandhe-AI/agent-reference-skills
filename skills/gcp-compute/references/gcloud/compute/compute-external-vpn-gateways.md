@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute external-vpn-gateways create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute external-vpn-gateways create - create a new Compute Engine
@@ -36,9 +34,8 @@ DESCRIPTION
 EXAMPLES
     To create an external VPN gateway, run:
 
-        $ gcloud compute external-vpn-gateways create NAME_ID \
-          --interfaces=0=8.9.9.9 \
-          --project=PROJECT_ID
+        $ gcloud compute external-vpn-gateways create my-external-gateway \
+          --interfaces=0=8.9.9.9
 
 POSITIONAL ARGUMENTS
      NAME
@@ -104,8 +101,6 @@ NOTES
 
 ### gcloud compute external-vpn-gateways delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute external-vpn-gateways delete - delete a Compute Engine
@@ -125,8 +120,7 @@ DESCRIPTION
 EXAMPLES
     To delete an external VPN gateway, run:
 
-        $ gcloud compute external-vpn-gateways delete NAME_ID \
-            --project=PROJECT_ID
+        $ gcloud compute external-vpn-gateways delete my-external-gateway
 
 POSITIONAL ARGUMENTS
      NAME [NAME ...]
@@ -150,8 +144,6 @@ NOTES
 
 ### gcloud compute external-vpn-gateways describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute external-vpn-gateways describe - describe a Compute Engine
@@ -170,8 +162,7 @@ DESCRIPTION
 EXAMPLES
     To describe an external VPN gateway, run:
 
-        $ gcloud compute external-vpn-gateways describe NAME_ID \
-            --project=PROJECT_ID
+        $ gcloud compute external-vpn-gateways describe my-external-gateway
 
 POSITIONAL ARGUMENTS
      NAME
@@ -268,8 +259,6 @@ NOTES
 
 ### gcloud compute external-vpn-gateways test-iam-permissions
 
-Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud compute external-vpn-gateways test-iam-permissions - test IAM
@@ -292,8 +281,7 @@ EXAMPLES
 
         $ gcloud compute external-vpn-gateways test-iam-permissions \
           my-external-gateway \
-          --permissions=compute.externalVpnGateways.setLabels \
-          --project=PROJECT_ID
+          --permissions=compute.externalVpnGateways.setLabels
 
 POSITIONAL ARGUMENTS
      NAME
@@ -320,8 +308,6 @@ NOTES
 ```
 
 ### gcloud compute external-vpn-gateways update
-
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`NAME --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -356,9 +342,8 @@ DESCRIPTION
 EXAMPLES
     To update labels for an external VPN gateway, run:
 
-        $ gcloud compute external-vpn-gateways update NAME_ID \
-          --update-labels=k0=value1,k1=value2 \
-          --project=PROJECT_ID
+        $ gcloud compute external-vpn-gateways update my-external-gateway \
+          --update-labels=k0=value1,k1=value2
 
 POSITIONAL ARGUMENTS
      NAME
@@ -382,11 +367,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud compute external-vpn-gateways update NAME --project=PROJECT_ID --clear-labels
+              $ gcloud compute external-vpn-gateways update --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud compute external-vpn-gateways update NAME --project=PROJECT_ID --clear-labels \
+              $ gcloud compute external-vpn-gateways update --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -562,12 +547,8 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
-- Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute external-vpn-gateways update` (added: `NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/external-vpn-gateways (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

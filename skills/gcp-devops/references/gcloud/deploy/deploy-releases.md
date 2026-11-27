@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud deploy releases abandon
 
-Adapted (not in the official docs): in this help text, the `abandon` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud deploy releases abandon - abandons a release
@@ -33,8 +31,7 @@ EXAMPLES
     test-pipeline in region us-central1, run:
 
         $ gcloud deploy releases abandon test-release \
-            --delivery-pipeline=test-pipeline --region=us-central1 \
-            --project=PROJECT_ID
+            --delivery-pipeline=test-pipeline --region=us-central1
 
 POSITIONAL ARGUMENTS
      Release resource - The name of the Release. The arguments in this group
@@ -97,8 +94,6 @@ NOTES
 
 ### gcloud deploy releases create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`DELIVERY_PIPELINE_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud deploy releases create - creates a new release, delivery pipeline
@@ -135,31 +130,27 @@ EXAMPLES
 
         $ gcloud deploy releases create my-release \
            --source=`gs://bucket/object.zip` \
-           --delivery-pipeline=DELIVERY_PIPELINE_ID --region=us-central1 \
-           --project=PROJECT_ID
+           --delivery-pipeline=my-pipeline --region=us-central1
 
     To create a release with source located at current directory and deploy a
     rollout to target prod :
 
         $ gcloud deploy releases create my-release \
-            --delivery-pipeline=DELIVERY_PIPELINE_ID --region=us-central1 \
-            --to-target=prod \
-            --project=PROJECT_ID
+            --delivery-pipeline=my-pipeline --region=us-central1 \
+            --to-target=prod
 
     The following command creates a release without a skaffold.yaml as input,
     and generates one for you:
 
         $ gcloud deploy releases create my-release \
-            --delivery-pipeline=DELIVERY_PIPELINE_ID --region=us-central1 \
-            --from-k8s-manifest=path/to/kubernetes/k8.yaml \
-            --project=PROJECT_ID
+            --delivery-pipeline=my-pipeline --region=us-central1 \
+            --from-k8s-manifest=path/to/kubernetes/k8.yaml
 
     The current UTC date and time on the machine running the gcloud command can
     also be included in the release name by adding $DATE and $TIME parameters:
 
         $ gcloud deploy releases create 'my-release-$DATE-$TIME' \
-            --delivery-pipeline=DELIVERY_PIPELINE_ID --region=us-central1 \
-            --project=PROJECT_ID
+            --delivery-pipeline=my-pipeline --region=us-central1
 
     If the current UTC date and time is set to 2021-12-21 12:02, then the
     created release will have its name set as my-release-20211221-1202.
@@ -418,14 +409,11 @@ Adapted (not in the official docs): runnable form of the example(s) above: the c
 ```bash
 gcloud deploy releases create my-release \
     --source='gs://bucket/object.zip' \
-    --delivery-pipeline=DELIVERY_PIPELINE_ID \
-    --region=us-central1 \
-    --project=PROJECT_ID
+    --delivery-pipeline=my-pipeline \
+    --region=us-central1
 ```
 
 ### gcloud deploy releases describe
-
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -444,8 +432,7 @@ EXAMPLES
     'test-pipeline', in region 'us-central1', run:
 
         $ gcloud deploy releases describe test-release \
-            --delivery-pipeline=test-pipeline --region=us-central1 \
-            --project=PROJECT_ID
+            --delivery-pipeline=test-pipeline --region=us-central1
 
 POSITIONAL ARGUMENTS
      Release resource - The release you want to describe. The arguments in this
@@ -617,8 +604,6 @@ NOTES
 
 ### gcloud deploy releases promote
 
-Adapted (not in the official docs): in this help text, the `promote` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud deploy releases promote - promotes a release from one target
@@ -644,8 +629,7 @@ EXAMPLES
 
         $ gcloud deploy releases promote --release=test-release \
             --delivery-pipeline=test-pipeline --region=us-central1 \
-            --to-target=prod \
-            --project=PROJECT_ID
+            --to-target=prod
 
 REQUIRED FLAGS
      Release resource - The name of the Release. The arguments in this group
@@ -912,12 +896,10 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `abandon` / `create` / `promote` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`DELIVERY_PIPELINE_ID`), also in their descriptions.
-- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example wraps flag values in backticks (for example `` --instance=`my-instance` ``), which the shell runs as command substitutions; the runnable form passes the values in single quotes.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/deploy/releases (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

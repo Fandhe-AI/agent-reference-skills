@@ -10,8 +10,6 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud database-migration connection-profiles update
 
-Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CONNECTION_PROFILE_ID --region=REGION --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_PROFILE_ID`); the rest of the help text is verbatim (see Notes).
-
 ```text
 NAME
     gcloud database-migration connection-profiles update - update a Database
@@ -56,9 +54,8 @@ DESCRIPTION
 EXAMPLES
     To update the username of a connection profile:
 
-        $ gcloud database-migration connection-profiles update CONNECTION_PROFILE_ID \
-          --region=us-central1 --username=new-user \
-          --project=PROJECT_ID
+        $ gcloud database-migration connection-profiles update my-profile \
+          --region=us-central1 --username=new-user
 
 POSITIONAL ARGUMENTS
      Connection profile resource - The connection profile to update. The
@@ -226,7 +223,7 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud database-migration connection-profiles update CONNECTION_PROFILE_ID --region=REGION --project=PROJECT_ID --clear-labels
+              $ gcloud database-migration connection-profiles update --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
@@ -396,11 +393,9 @@ SYNOPSIS
 
 ## Notes
 
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_PROFILE_ID`), also in their descriptions.
-- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud database-migration connection-profiles update` (added: `CONNECTION_PROFILE_ID --region=REGION --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs (the help text above is verbatim): the `--ca-certificate`, `--client-certificate` and `--private-key` descriptions suggest `--ca-certificate=$(</path/to/certificate_file.pem)` (and the same form for the other two) without quotes; an unquoted command substitution is split on the PEM's spaces and newlines into several arguments. Quote it: `--ca-certificate="$(</path/to/certificate_file.pem)"`, `--client-certificate="$(</path/to/certificate_file.pem)"`, `--private-key="$(</path/to/private_key_file.pem)"`; the `--disable-iam-authentication` description repeats the `--enable-iam-authentication` text ("Use IAM database authentication to connect to the database. The username will be overridden by the DMS service agent principal."); `--disable-iam-authentication` turns IAM database authentication off for the profile (the two flags are mutually exclusive in the SYNOPSIS), so use `--enable-iam-authentication` to turn it on.
-- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
-- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/database-migration/connection-profiles/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
