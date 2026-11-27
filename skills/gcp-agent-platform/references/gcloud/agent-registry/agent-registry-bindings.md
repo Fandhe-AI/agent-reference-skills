@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud agent-registry bindings create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the `create` example passes an auth provider (`.../authProviders/my-connector`) to `--auth-provider-binding`, the format that the flag description gives: the resource name of an `AuthProvider`, listed by `gcloud agent-identity auth-providers list --location=LOCATION` (Notes); the `create` example passes the placeholders `SOURCE_AGENT_URN` and `TARGET_AGENT_URN` for the agent identifiers: take each from the `agentId` field that `gcloud agent-registry agents list --location=LOCATION` or `agents describe` prints for the registered agent (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTOR_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the `create` example passes an auth provider (`.../authProviders/AUTH_PROVIDER_ID`) to `--auth-provider-binding`, the format that the flag description gives: the resource name of an `AuthProvider`, listed by `gcloud agent-identity auth-providers list --location=LOCATION` (Notes); the `create` example passes the placeholders `SOURCE_AGENT_URN` and `TARGET_AGENT_URN` for the agent identifiers: take each from the `agentId` field that `gcloud agent-registry agents list --location=LOCATION` or `agents describe` prints for the registered agent (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -38,8 +38,7 @@ EXAMPLES
             --location=us-central1 \
             --source-identifier=SOURCE_AGENT_URN \
             --target-identifier=TARGET_AGENT_URN \
-            --auth-provider-binding=projects/PROJECT_ID/locations/\
-        us-central1/authProviders/my-connector \
+            --auth-provider-binding=projects/PROJECT_ID/locations/us-central1/authProviders/AUTH_PROVIDER_ID \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -162,20 +161,9 @@ NOTES
         $ gcloud alpha agent-registry bindings create
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
-
-```bash
-gcloud agent-registry bindings create my-binding \
-    --location=us-central1 \
-    --source-identifier=SOURCE_AGENT_URN \
-    --target-identifier=TARGET_AGENT_URN \
-    --auth-provider-binding=projects/PROJECT_ID/locations/us-central1/authProviders/my-connector \
-    --project=PROJECT_ID
-```
-
 ### gcloud agent-registry bindings delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BINDING_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -190,9 +178,9 @@ DESCRIPTION
     resource or auth provider.
 
 EXAMPLES
-    To delete binding 'my-binding' in location 'us-central1', run:
+    To delete binding 'BINDING_ID' in location 'us-central1', run:
 
-        $ gcloud agent-registry bindings delete my-binding \
+        $ gcloud agent-registry bindings delete BINDING_ID \
             --location=us-central1 \
             --project=PROJECT_ID
 
@@ -268,6 +256,8 @@ NOTES
 
 ### gcloud agent-registry bindings describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BINDING_ID`), so that it checks a resource before a change with the same project, location and ID as the change (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud agent-registry bindings describe - retrieve binding details
@@ -281,10 +271,11 @@ DESCRIPTION
     source agent and a target resource or auth provider.
 
 EXAMPLES
-    To describe binding 'my-binding' in location 'us-central1', run:
+    To describe binding 'BINDING_ID' in location 'us-central1', run:
 
-        $ gcloud agent-registry bindings describe my-binding \
-            --location=us-central1
+        $ gcloud agent-registry bindings describe BINDING_ID \
+            --location=us-central1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Binding resource - The name of the Binding. Format:
@@ -529,7 +520,7 @@ NOTES
 
 ### gcloud agent-registry bindings update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`BINDING_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -554,10 +545,10 @@ DESCRIPTION
     resource or auth provider.
 
 EXAMPLES
-    To update display name of binding 'my-binding' in location 'us-central1',
+    To update display name of binding 'BINDING_ID' in location 'us-central1',
     run:
 
-        $ gcloud agent-registry bindings update my-binding \
+        $ gcloud agent-registry bindings update BINDING_ID \
             --location=us-central1 --display-name="Updated Binding Name" \
             --project=PROJECT_ID
 
@@ -840,13 +831,14 @@ SYNOPSIS
 
 ## Notes
 
-- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description, verbatim. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
-- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists.
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-14); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-26) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`BINDING_ID`, `CONNECTOR_ID`), also in their descriptions.
 - Corrected from the official docs (examples that give only the command): the example of `gcloud agent-registry bindings fetch-available` (added: `--location=LOCATION`) in `gcloud help` gives only the command, without the arguments that the SYNOPSIS requires; the example here adds them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
-- Corrected from the official docs: the `create` example in `gcloud help` passes `--auth-provider-binding=projects/my-project/locations/us-central1/connectors/my-connector`, but the `--auth-provider-binding` description on this page gives the format `projects/{project}/locations/{location}/authProviders/{auth_provider}`, and so does the `authProvider` field of `AuthProviderBinding` in the Agent Registry API (Discovery document `agentregistry` v1, https://agentregistry.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14; "Required. The resource name of the target AuthProvider."). Auth providers are the `authProviders` resources of the Agent Identity API (`gcloud agent-identity auth-providers`), while the `connectors` of `gcloud alpha agent-identity connectors` belong to a different API collection (`iamconnectors.projects.locations.connectors` in the command definitions of Google Cloud CLI 593.0.0). This page writes `projects/PROJECT_ID/locations/us-central1/authProviders/my-connector` in the example and its runnable form (Adapted); replace it with the resource name of your auth provider. The sentence before the example ("... and an auth provider connector") is left verbatim: what `--auth-provider-binding` takes is the resource name of an `AuthProvider` in the `authProviders` collection, not a connector of `gcloud alpha agent-identity connectors`; to find it, list the auth providers with `gcloud agent-identity auth-providers list --location=LOCATION` (the `name` field; see [agent-identity-auth-providers-list.md](../agent-identity/agent-identity-auth-providers-list.md)). gcloud 593.0.0 passes the value to the API as a string without checking its format, so a parse check does not tell which form the API accepts.
-- Corrected from the official docs: the `create` example in `gcloud help` writes the source and target agent identifiers as `urn:agent:my-agent-1:projects:123:locations:us-central1:aiplatform:reasoningEngines:123` and `urn:agent:my-agent-2:projects:123:locations:us-central1:aiplatform:reasoningEngines:456`. The flag descriptions on this page give only the general form `urn:agent:{publisher}:{namespace}:{name}`; the Agent Registry identifiers page says that "Agent Registry automatically generates agent identifiers during ingestion" and gives the format for Agent Runtime as `urn:agent:projects-PROJECT_NUMBER:projects:PROJECT_NUMBER:locations:REGION:aiplatform:reasoningEngines:AGENT_ID` (https://docs.cloud.google.com/agent-registry/identity-and-identifiers, retrieved 2026-11-26), and the Agent Registry API Discovery document gives the same form in an example of the `searchString` field of `SearchAgentsRequest`, the request of `agents.search` (`urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234`). The identifiers in the example name agents of a fixed project number (`123`) and fixed Reasoning Engine IDs (`123`, `456`), which `--project=PROJECT_ID` does not change (it sets where the binding is created), so this page writes the placeholders `SOURCE_AGENT_URN` and `TARGET_AGENT_URN` in the example and its runnable form (Adapted). Take each value from the `agentId` field ("Output only. A stable, globally unique identifier for agents.", `Agent` in the Discovery document) of a registered agent, as `gcloud agent-registry agents list --location=LOCATION` or `gcloud agent-registry agents describe AGENT --location=LOCATION` prints it (see [agent-registry-agents.md](./agent-registry-agents.md)).
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
+- Corrected from the official docs: the `create` example in `gcloud help` passes `--auth-provider-binding=projects/my-project/locations/us-central1/connectors/my-connector`, but the `--auth-provider-binding` description on this page gives the format `projects/{project}/locations/{location}/authProviders/{auth_provider}`, and so does the `authProvider` field of `AuthProviderBinding` in the Agent Registry API (Discovery document `agentregistry` v1, https://agentregistry.googleapis.com/$discovery/rest?version=v1, retrieved 2026-11-14; "Required. The resource name of the target AuthProvider."). Auth providers are the `authProviders` resources of the Agent Identity API (`gcloud agent-identity auth-providers`), while the `connectors` of `gcloud alpha agent-identity connectors` belong to a different API collection (`iamconnectors.projects.locations.connectors` in the command definitions of Google Cloud CLI 593.0.0). This page writes `projects/PROJECT_ID/locations/us-central1/authProviders/AUTH_PROVIDER_ID` in the example (Adapted); replace it with the resource name of your auth provider. The sentence before the example ("... and an auth provider connector") is left verbatim: what `--auth-provider-binding` takes is the resource name of an `AuthProvider` in the `authProviders` collection, not a connector of `gcloud alpha agent-identity connectors`; to find it, list the auth providers with `gcloud agent-identity auth-providers list --location=LOCATION` (the `name` field; see [agent-identity-auth-providers-list.md](../agent-identity/agent-identity-auth-providers-list.md)). gcloud 593.0.0 passes the value to the API as a string without checking its format, so a parse check does not tell which form the API accepts.
+- Corrected from the official docs: the `create` example in `gcloud help` writes the source and target agent identifiers as `urn:agent:my-agent-1:projects:123:locations:us-central1:aiplatform:reasoningEngines:123` and `urn:agent:my-agent-2:projects:123:locations:us-central1:aiplatform:reasoningEngines:456`. The flag descriptions on this page give only the general form `urn:agent:{publisher}:{namespace}:{name}`; the Agent Registry identifiers page says that "Agent Registry automatically generates agent identifiers during ingestion" and gives the format for Agent Runtime as `urn:agent:projects-PROJECT_NUMBER:projects:PROJECT_NUMBER:locations:REGION:aiplatform:reasoningEngines:AGENT_ID` (https://docs.cloud.google.com/agent-registry/identity-and-identifiers, retrieved 2026-11-26), and the Agent Registry API Discovery document gives the same form in an example of the `searchString` field of `SearchAgentsRequest`, the request of `agents.search` (`urn:agent:projects-123:projects:123:locations:us-central1:aiplatform:reasoningEngines:1234`). The identifiers in the example name agents of a fixed project number (`123`) and fixed Reasoning Engine IDs (`123`, `456`), which `--project=PROJECT_ID` does not change (it sets where the binding is created), so this page writes the placeholders `SOURCE_AGENT_URN` and `TARGET_AGENT_URN` in the example (Adapted). Take each value from the `agentId` field ("Output only. A stable, globally unique identifier for agents.", `Agent` in the Discovery document) of a registered agent, as `gcloud agent-registry agents list --location=LOCATION` or `gcloud agent-registry agents describe AGENT --location=LOCATION` prints it (see [agent-registry-agents.md](./agent-registry-agents.md)).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/agent-registry/bindings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
