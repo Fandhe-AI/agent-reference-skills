@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミング処理・Spark / Hadoop・ワークフロー オーケストレーション・CDC レプリケーション・Hive メタストア）系スキル。Dataflow（Apache Beam パイプライン・pipeline options・Flex Template / classic template・Google 提供 template・Data Pipelines・managed I/O・BigQuery / Pub/Sub / Kafka の読み書き・exactly-once・Streaming Engine・update / drain / cancel・Horizontal Autoscaling・Dataflow Prime・FlexRS・worker VM・custom container・サービス アカウント・CMEK・ネットワーク・モニタリング・lineage）、Managed Service for Apache Spark（旧 Dataproc。クラスタ・autoscaling・secondary worker・Enhanced Flexibility Mode・ジョブ・workflow template・Serverless for Apache Spark の batch / session / premium tier・IAM・ネットワーク・CMEK・Cloud Storage / BigQuery コネクタ・Spark stored procedure・Spark lineage）、Managed Airflow（旧 Cloud Composer。Gen 3 の環境作成・更新・アップグレード・スケーリング・DAG の作成 / テスト / スケジュール・Python 依存関係・Airflow connection・KubernetesPodOperator・Dataflow / Spark 連携・アクセス制御・VPC Service Controls・モニタリング・トラブルシューティング）、Orchestration Pipelines（YAML DSL・Managed Airflow をランナーにしたデプロイ）、Cloud Data Fusion（インスタンス・ネットワーク・セキュリティ・Studio / Wrangler・プラグイン・macro・compute profile・Transformation Pushdown・Replication）、Datastream（MySQL / PostgreSQL のソース・接続プロファイル・stream・BigQuery 宛先）、Dataproc Metastore（Hive metastore・サービス作成・メタデータの import / export / backup・federation）を扱う。加えて gcloud 8 グループ・REST（Discovery）7 API・IAM 14 ファイルを収録する。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
 
@@ -32,6 +32,11 @@ Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミ�
 skills/gcp-data-pipelines/
   SKILL.md
   references/
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-28（分割投入中: 収録済みは composer）
+      README.md
+      composer/                   # environments・operations、分割投入中（18 / 31 ページ。収録済みは README 掲載分のみ）
+        README.md
+        composer-<group>.md
     dataflow-overview-beam-pipelines/        # Dataflow の概要・Beam プログラミング モデル・パイプラインの作成 / デプロイ / ライフサイクル・pipeline options・service options
       README.md
       <page>.md
@@ -96,6 +101,9 @@ skills/gcp-data-pipelines/
       README.md
       <page>.md
 ```
+
+`references/gcloud/` が担当する gcloud グループ（8）: `dataflow` / `dataproc` / `metastore` / `composer` / `datastream` / `datapipelines` / `data-fusion` / `orchestration-pipelines`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは 1 トラック分の `--help` の EXAMPLES、無ければ SYNOPSIS から作った最小の例も載せる。各ページ冒頭に明記）。
+
 - `data-fusion` と `orchestration-pipelines` は beta のみのグループ（`datapipelines` も beta のみ）。ページに載るのは NAME と SYNOPSIS、`gcloud beta <command> --help` の EXAMPLES（help に EXAMPLES が無いコマンドは SYNOPSIS から作った最小の例を Adapted で付ける）と、多くのページでは FLAGS から作った `## Options / Props` の表。フラグの詳細は `gcloud beta <command> --help` で確認する
 - `dataflow` に SQL 用のコマンド グループは無い（Dataflow SQL は終了済み）
 - `gcloud dataproc` は Managed Service for Apache Spark（旧 Dataproc）のグループで、cluster・job・batch・session・workflow-template 等をまとめて持つ。グループ名は改称後も変わらない
@@ -112,17 +120,26 @@ skills/gcp-data-pipelines/
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
-1. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
-2. Dataflow は 5 カテゴリ、Managed Service for Apache Spark は 6、Managed Airflow は 5、Data Fusion は 2、残りは 1 プロダクト 1 カテゴリ（Orchestration Pipelines・Datastream・Dataproc Metastore）。Dataflow は概要・template・I/O・更新とスケーリング・セキュリティのどれか、Spark は Serverless かクラスタか・ジョブか・セキュリティか・コネクタか、Managed Airflow は環境か・DAG か・連携か・運用かで選ぶ
-3. 新旧の名前で引くとき: 旧 Dataproc → `spark-*`、旧 Cloud Composer → `airflow-*`。ガイド内でも新旧どちらの表記も出る
-4. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（GPU の End of Life）、`dataproc-metastore/version-policy.md`（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
+1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/dataflow/README.md`（後続 PR で投入））→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは EXAMPLES か SYNOPSIS から作った最小の例も）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`data-fusion` と `orchestration-pipelines` は beta のみ
+2. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
+3. Dataflow は 5 カテゴリ、Managed Service for Apache Spark は 6、Managed Airflow は 5、Data Fusion は 2、残りは 1 プロダクト 1 カテゴリ（Orchestration Pipelines・Datastream・Dataproc Metastore）。Dataflow は概要・template・I/O・更新とスケーリング・セキュリティのどれか、Spark は Serverless かクラスタか・ジョブか・セキュリティか・コネクタか、Managed Airflow は環境か・DAG か・連携か・運用かで選ぶ
+4. 新旧の名前で引くとき: 旧 Dataproc → `spark-*`、旧 Cloud Composer → `airflow-*`。ガイド内でも新旧どちらの表記も出る
+5. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（GPU の End of Life）、`dataproc-metastore/version-policy.md`（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dataflow.googleapis.com/$discovery/rest?version=v1b3 、https://datastream.googleapis.com/$discovery/rest?version=v1 、https://datastream.googleapis.com/$discovery/rest?version=v1alpha1 、https://datapipelines.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1beta1 、https://datafusion.googleapis.com/$discovery/rest?version=v1 、https://datafusion.googleapis.com/$discovery/rest?version=v1beta1 、https://metastore.googleapis.com/$discovery/rest?version=v1 、https://metastore.googleapis.com/$discovery/rest?version=v1beta 、https://metastore.googleapis.com/$discovery/rest?version=v1alpha 、https://dataproc.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+`samples/` と `scripts/` は本スキルに無い。コマンドは `references/gcloud/` と各ガイドのコードブロックを引く。
+
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dataflow.googleapis.com/$discovery/rest?version=v1b3 、https://datastream.googleapis.com/$discovery/rest?version=v1 、https://datastream.googleapis.com/$discovery/rest?version=v1alpha1 、https://datapipelines.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1 、https://composer.googleapis.com/$discovery/rest?version=v1beta1 、https://datafusion.googleapis.com/$discovery/rest?version=v1 、https://datafusion.googleapis.com/$discovery/rest?version=v1beta1 、https://metastore.googleapis.com/$discovery/rest?version=v1 、https://metastore.googleapis.com/$discovery/rest?version=v1beta 、https://metastore.googleapis.com/$discovery/rest?version=v1alpha 、https://dataproc.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+
+分割投入中のカテゴリ（`gcloud/composer`: 18 / 31 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
+
+分割投入中: `references/gcloud/` は `composer` のみ収録済みで、`data-fusion` / `dataflow` / `datapipelines` / `dataproc` / `datastream` / `metastore` / `orchestration-pipelines` は後続 PR で投入する。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| gcloud のコマンド・フラグを調べたい（8 グループ） | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| `gcloud composer`（Managed Airflow の environments・operations）のフラグを調べたい | gcloud/composer | [references/gcloud/composer/README.md](references/gcloud/composer/README.md) |
 | Dataflow の概要・Apache Beam のプログラミング モデル・Python パイプラインの作成・デプロイ・パイプラインのライフサイクル（fusion・並列処理）・pipeline options / service options・Beam SDK の版 | dataflow-overview-beam-pipelines | [references/dataflow-overview-beam-pipelines/README.md](references/dataflow-overview-beam-pipelines/README.md) |
 | Flex Template のビルドと実行・classic template の実行・Google 提供 template の一覧・template の UDF（JavaScript / Python）・Dataflow Data Pipelines（定期実行） | dataflow-templates-data-pipelines | [references/dataflow-templates-data-pipelines/README.md](references/dataflow-templates-data-pipelines/README.md) |
 | Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
@@ -145,7 +162,7 @@ skills/gcp-data-pipelines/
 | Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
 | Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `iam` / `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/dataflow` / `gcloud/dataproc` / `gcloud/metastore` / `gcloud/datastream` / `gcloud/datapipelines` / `gcloud/data-fusion` / `gcloud/orchestration-pipelines` / `iam` / `rest` / `rest-schemas`。一部だけ収録済み: `gcloud/composer`（18 / 31 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -183,7 +200,7 @@ skills/gcp-data-pipelines/
 
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-28（機械生成の gcloud 593.0.0 の help）、2026-11-14（機械生成の IAM roles-permissions と Discovery document）。REST は `google-api-python-client` v2.202.0 同梱の Discovery document
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/iam/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/iam/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / Discovery document）。他の 21 カテゴリは公式ガイド由来の手書き
 - gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは 1 トラック分の `--help` の EXAMPLES、無ければ SYNOPSIS から作った最小の例も）。`data-fusion` と `orchestration-pipelines` は beta のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す。gcloud help の例の誤りを直したものは、生成ページの Notes に `Corrected from the official docs:` と記す
 - 非推奨・終了（references で確認したもの）:
