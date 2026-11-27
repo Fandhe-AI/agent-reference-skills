@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts rules create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder, and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts rules create - create an Artifact Registry rule
@@ -33,7 +35,9 @@ EXAMPLES
     under the current project, repository, run:
 
         $ gcloud artifacts rules create my-rule --package=my-pkg \
-            --action=deny
+            --action=deny \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Rule resource - The Artifact Registry rule to create. The arguments in
@@ -113,6 +117,8 @@ API REFERENCE
 
 ### gcloud artifacts rules delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts rules delete - delete an Artifact Registry rule
@@ -133,7 +139,9 @@ EXAMPLES
     To delete a rule named my-rule under the current project, repository, and
     location, run:
 
-        $ gcloud artifacts rules delete my-repo
+        $ gcloud artifacts rules delete RULE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Rule resource - The Artifact Registry rule to delete. The arguments in
@@ -197,12 +205,15 @@ API REFERENCE
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud artifacts rules delete my-rule \
-    --repository=my-repo \
-    --location=us
+gcloud artifacts rules delete RULE_ID \
+    --repository=REPOSITORY_ID \
+    --location=us \
+    --project=PROJECT_ID
 ```
 
 ### gcloud artifacts rules describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -221,10 +232,12 @@ DESCRIPTION
       o The active account does not have permission to view rules.
 
 EXAMPLES
-    To describe a rule named my-rule under the current project, repository, and
+    To describe a rule named RULE_ID under the current project, repository, and
     location, run:
 
-        $ gcloud artifacts rules describe my-rule
+        $ gcloud artifacts rules describe RULE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Rule resource - The Artifact Registry rule to describe. The arguments in
@@ -392,6 +405,8 @@ gcloud artifacts rules list \
 
 ### gcloud artifacts rules update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`RULE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts rules update - update an Artifact Registry rule
@@ -412,11 +427,13 @@ DESCRIPTION
       o A rule with given package already exists.
 
 EXAMPLES
-    To create a rule with the name my-rule for package my-pkg with action deny
+    To create a rule with the name RULE_ID for package my-pkg with action deny
     under the current project, repository, run:
 
-        $ gcloud artifacts rules update my-rule --package=my-pkg \
-            --action=deny
+        $ gcloud artifacts rules update RULE_ID --package=my-pkg \
+            --action=deny \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Rule resource - The Artifact Registry rule to update. The arguments in
@@ -494,11 +511,13 @@ API REFERENCE
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`REPOSITORY_ID`, `RULE_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example relies on a repository (and location) that is set already ("under the current project, repository, and location"); without them gcloud 593.0.0 fails ("Error parsing [repository] ... Failed to find attribute [repository]"); the runnable form passes `--repository=my-repo --location=us`, the repository and location of the paths in the examples on this page.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example says it deletes "a rule named my-rule" but passes `my-repo` as the RULE argument, which would delete a rule named `my-repo`; the runnable form passes `my-rule`. It also relies on a repository (and location) that is set already ("under the current project, repository, and location"); without them gcloud 593.0.0 fails ("Failed to find attribute [repository]"), so the runnable form passes `--repository=my-repo --location=us`, the repository and location of the other examples on this page.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/rules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

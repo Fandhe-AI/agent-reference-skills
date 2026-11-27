@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts packages delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts packages delete - delete an Artifact Registry package
@@ -27,10 +29,12 @@ DESCRIPTION
       o The active account does not have permission to delete packages.
 
 EXAMPLES
-    To delete a package named my-pkg under the current project, repository, and
+    To delete a package named PACKAGE_ID under the current project, repository, and
     location, run:
 
-        $ gcloud artifacts packages delete my-pkg
+        $ gcloud artifacts packages delete PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Package resource - The Artifact Registry package to delete. The arguments
@@ -105,6 +109,8 @@ NOTES
 
 ### gcloud artifacts packages describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts packages describe - describe an Artifact Registry package
@@ -122,10 +128,12 @@ DESCRIPTION
       o The active account does not have permission to view packages.
 
 EXAMPLES
-    To describe a package named my-pkg under the current project, repository,
+    To describe a package named PACKAGE_ID under the current project, repository,
     and location, run:
 
-        $ gcloud artifacts packages describe my-pkg
+        $ gcloud artifacts packages describe PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Package resource - The Artifact Registry package to describe. The
@@ -188,6 +196,8 @@ API REFERENCE
 
 ### gcloud artifacts packages list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts packages list - list Artifact Registry packages
@@ -212,19 +222,16 @@ EXAMPLES
     To list packages with name as my-pkg:
 
         $ gcloud artifacts packages list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my-pkg"
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my-pkg"
 
     To list packages with a given partial name, use * to match any character in
     name:
 
         $ gcloud artifacts packages list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/*pkg"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/*pkg"'
 
         $ gcloud artifacts packages list \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my*"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my*"'
 
     To list files that have annotations:
 
@@ -372,6 +379,8 @@ gcloud artifacts packages list \
 
 ### gcloud artifacts packages update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts packages update - update annotations on an Artifact
@@ -392,12 +401,16 @@ EXAMPLES
     CAUTION: This command will overwrite any existing annotations on the
     package.
 
-        $ gcloud artifacts packages update my-pkg \
-          --annotations=key1=value1,key2=value2
+        $ gcloud artifacts packages update PACKAGE_ID \
+          --annotations=key1=value1,key2=value2 \
+          --project=PROJECT_ID \
+          --location=LOCATION
 
     To clear all annotations on the package run the following command:
 
-        $ gcloud artifacts packages update my-pkg --annotations={}
+        $ gcloud artifacts packages update PACKAGE_ID --annotations={} \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Package resource - The Artifact Registry package to update. The arguments
@@ -535,10 +548,13 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PACKAGE_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the first `--filter` example opens `'` before `name="` but never closes it after `my-pkg"`, so the shell keeps waiting for input and swallows the following text; the runnable form closes the quote.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/packages (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

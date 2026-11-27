@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts versions delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts versions delete - delete an Artifact Registry package
@@ -30,10 +32,12 @@ DESCRIPTION
         versions.
 
 EXAMPLES
-    To delete version 1.0.0 of my-pkg under the current project, repository,
+    To delete version 1.0.0 of PACKAGE_ID under the current project, repository,
     and location, run:
 
-        $ gcloud artifacts versions delete 1.0.0 --package=my-pkg
+        $ gcloud artifacts versions delete 1.0.0 --package=PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Version resource - The Artifact Registry package version to delete. The
@@ -119,6 +123,8 @@ NOTES
 
 ### gcloud artifacts versions describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts versions describe - describe an Artifact Registry package
@@ -139,10 +145,12 @@ DESCRIPTION
         versions.
 
 EXAMPLES
-    To describe version 1.0.0 of my-pkg under the current project, repository,
+    To describe version 1.0.0 of PACKAGE_ID under the current project, repository,
     and location, run:
 
-        $ gcloud artifacts versions describe 1.0.0 --package=my-pkg
+        $ gcloud artifacts versions describe 1.0.0 --package=PACKAGE_ID \
+            --project=PROJECT_ID \
+            --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Version resource - The Artifact Registry package version to describe. The
@@ -217,6 +225,8 @@ API REFERENCE
 
 ### gcloud artifacts versions export
 
+Adapted (not in the official docs): in this help text, the `export` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts versions export - export an Artifact Registry package
@@ -233,12 +243,14 @@ DESCRIPTION
     Storage path.
 
 EXAMPLES
-    To export version 1.0.0 of package my-pkg to a Google Cloud Storage path
+    To export version 1.0.0 of package PACKAGE_ID to a Google Cloud Storage path
     gs://my-bucket/sub-folder under the current project, repository, and
     location, run:
 
-        $ gcloud artifacts versions export 1.0.0 --package=my-pkg \
-          --gcs-destination=gs://my-bucket/sub-folder
+        $ gcloud artifacts versions export 1.0.0 --package=PACKAGE_ID \
+          --gcs-destination=gs://my-bucket/sub-folder \
+          --project=PROJECT_ID \
+          --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Version resource - The Artifact Registry version name. The arguments in
@@ -304,6 +316,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud artifacts versions list
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts versions list - list Artifact Registry package versions
@@ -327,19 +341,16 @@ EXAMPLES
     To list versions of package my_pkg with name as 1.0-SNAPSHOT:
 
         $ gcloud artifacts versions list --package=my_pkg \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my_pkg/versions/1.0-SNAPSHOT"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my_pkg/versions/1.0-SNAPSHOT"'
 
     To list versions of package my_pkg with a given partial name, use * to
     match any character in name:
 
         $ gcloud artifacts versions list --package=my_pkg \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my_pkg/versions/1.0*"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my_pkg/versions/1.0*"'
 
         $ gcloud artifacts versions list --package=my_pkg \
-          --filter='name="projects/my-project/locations/us/repositories/my\
-        -repo/packages/my_pkg/versions/*SNAPSHOT"'
+          --filter='name="projects/my-project/locations/us/repositories/my-repo/packages/my_pkg/versions/*SNAPSHOT"'
 
     To list versions of package my_pkg that have annotations:
 
@@ -492,6 +503,8 @@ gcloud artifacts versions list \
 
 ### gcloud artifacts versions update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts versions update - update annotations on an Artifact
@@ -513,13 +526,17 @@ EXAMPLES
     CAUTION: This command will overwrite any existing annotations on the
     version.
 
-        $ gcloud artifacts versions update 1.0.0 --package=my-pkg \
-          --annotations=key1=value1,key2=value2
+        $ gcloud artifacts versions update 1.0.0 --package=PACKAGE_ID \
+          --annotations=key1=value1,key2=value2 \
+          --project=PROJECT_ID \
+          --location=LOCATION
 
     To clear all annotations on the version run the following command:
 
-        $ gcloud artifacts versions update 1.0.0 --package=my-pkg \
-          --annotations={}
+        $ gcloud artifacts versions update 1.0.0 --package=PACKAGE_ID \
+          --annotations={} \
+          --project=PROJECT_ID \
+          --location=LOCATION
 
 POSITIONAL ARGUMENTS
      Version resource - The Artifact Registry package version to update. The
@@ -670,10 +687,13 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `delete` / `export` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PACKAGE_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the example omits `--package`, which the SYNOPSIS requires (gcloud 593.0.0: "argument --package: Must be specified"); the runnable form adds `--package=my_pkg`, the package named by the other examples on this page.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/versions (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

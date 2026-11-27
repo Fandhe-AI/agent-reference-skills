@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds connections update bitbucket-cloud
 
+Adapted (not in the official docs): in this help text, the `bitbucket-cloud` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds connections update bitbucket-cloud - update a Cloud Build
@@ -30,16 +32,17 @@ EXAMPLES
     To update the workspace, provide the connection name and the workspace
     name:
 
-        $ gcloud builds connections update bitbucket-cloud my-bbc-conn \
-            --region=us-west1 --workspace=my-workspace
+        $ gcloud builds connections update bitbucket-cloud CONNECTION_ID \
+            --region=us-west1 --workspace=my-workspace \
+            --project=PROJECT_ID
 
     To update the authorization token, provide the connection name and the new
     authorization token        secret version.
 
-        $ gcloud builds connections update bitbucket-cloud my-bbc-conn \
+        $ gcloud builds connections update bitbucket-cloud CONNECTION_ID \
             --region=us-west1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        admin-pat/versions/1
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to update. The arguments in this group
@@ -115,15 +118,9 @@ NOTES
         $ gcloud beta builds connections update bitbucket-cloud
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections update bitbucket-cloud my-bbc-conn \
-    --region=us-west1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/admin-pat/versions/1
-```
-
 ### gcloud builds connections update bitbucket-data-center
+
+Adapted (not in the official docs): in this help text, the `bitbucket-data-center` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -146,15 +143,16 @@ EXAMPLES
     To update the ssl_ca, provide the connection name and the ssl_ca file:
 
         $ gcloud builds connections update bitbucket-data-center \
-            my-gle-conn --region=us-west1 --ssl-ca-file=mycertificate.crt
+            CONNECTION_ID --region=us-west1 --ssl-ca-file=mycertificate.crt \
+            --project=PROJECT_ID
 
     To update the authorization token, provide the connection name and the new
     authorization token secret version name.
 
         $ gcloud builds connections update bitbucket-data-center \
-            my-gle-conn --region=us-west1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        admin-pat/versions/1
+            CONNECTION_ID --region=us-west1 \
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/admin-pat/versions/1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to update. The arguments in this group
@@ -231,15 +229,9 @@ NOTES
         $ gcloud beta builds connections update bitbucket-data-center
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections update bitbucket-data-center my-gle-conn \
-    --region=us-west1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/admin-pat/versions/1
-```
-
 ### gcloud builds connections update github
+
+Adapted (not in the official docs): in this help text, the `github` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_INSTALLATION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -261,14 +253,15 @@ EXAMPLES
 
         $ gcloud builds connections update github myconn \
             --region=us-central1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        mytoken/versions/1
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/mytoken/versions/1 \
+            --project=PROJECT_ID
 
     To update the installation id, provide the connection name and the
     installation id of the Cloud Build GitHub app.
 
         $ gcloud builds connections update github myconn \
-            --region=us-central1 --app-installation-id=1234
+            --region=us-central1 --app-installation-id=APP_INSTALLATION_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to update. The arguments in this group
@@ -334,15 +327,9 @@ NOTES
         $ gcloud beta builds connections update github
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections update github myconn \
-    --region=us-central1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/mytoken/versions/1
-```
-
 ### gcloud builds connections update github-enterprise
+
+Adapted (not in the official docs): in this help text, the `github-enterprise` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`APP_INSTALLATION_ID`, `CONNECTION_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -366,14 +353,16 @@ DESCRIPTION
 EXAMPLES
     To update the ssl_ca, provide the connection name and the ssl_ca file:
 
-        $ gcloud builds connections update github-enterprise my-ghe-conn \
-            --region=us-west1 --ssl-ca-file=mycertificate.crt
+        $ gcloud builds connections update github-enterprise CONNECTION_ID \
+            --region=us-west1 --ssl-ca-file=mycertificate.crt \
+            --project=PROJECT_ID
 
     To update the installation id, provide the connection name and the
     installation id of the Cloud Build GitHub app.
 
-        $ gcloud builds connections update github-enterprise my-ghe-conn \
-            --region=us-west1 --app-installation-id=1234
+        $ gcloud builds connections update github-enterprise CONNECTION_ID \
+            --region=us-west1 --app-installation-id=APP_INSTALLATION_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to update. The arguments in this group
@@ -465,6 +454,8 @@ NOTES
 
 ### gcloud builds connections update gitlab
 
+Adapted (not in the official docs): in this help text, the `gitlab` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds connections update gitlab - update a Cloud Build Connection
@@ -485,16 +476,17 @@ DESCRIPTION
 EXAMPLES
     To update the ssl_ca, provide the connection name and the ssl_ca file:
 
-        $ gcloud builds connections update gitlab my-gle-conn \
-            --region=us-west1 --ssl-ca-file=mycertificate.crt
+        $ gcloud builds connections update gitlab CONNECTION_ID \
+            --region=us-west1 --ssl-ca-file=mycertificate.crt \
+            --project=PROJECT_ID
 
     To update the authorization token, provide the connection name and the new
     authorization token        secret version.
 
-        $ gcloud builds connections update gitlab my-gle-conn \
+        $ gcloud builds connections update gitlab CONNECTION_ID \
             --region=us-west1 \
-            --authorizer-token-secret-version=projects/myproj/secrets/\
-        api-pat/versions/1
+            --authorizer-token-secret-version=projects/PROJECT_ID/secrets/api-pat/versions/1 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Connection resource - Connection to update. The arguments in this group
@@ -570,14 +562,6 @@ NOTES
         $ gcloud alpha builds connections update gitlab
 
         $ gcloud beta builds connections update gitlab
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud builds connections update gitlab my-gle-conn \
-    --region=us-west1 \
-    --authorizer-token-secret-version=projects/myproj/secrets/api-pat/versions/1
 ```
 
 ### gcloud beta builds connections update bitbucket-cloud
@@ -750,9 +734,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `bitbucket-cloud` / `bitbucket-data-center` / `github` / `github-enterprise` / `gitlab` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`APP_INSTALLATION_ID`, `CONNECTION_ID`), also in their descriptions.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/connections/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

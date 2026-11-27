@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud artifacts image-streaming-cache create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`, `REPOSITORY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud artifacts image-streaming-cache create - initiates the prewarming of
@@ -29,21 +31,22 @@ EXAMPLES
 Prewarm a version by full resource name in a specific stream location
 
         $ gcloud artifacts image-streaming-cache create \
-            projects/my-proj/locations/us-central1/repositories/my-repo/\
-        packages/my-pkg/versions/sha256:abc123 --stream-location=us-east1
+            projects/PROJECT_ID/locations/us-central1/repositories/REPOSITORY_ID/packages/PACKAGE_ID/versions/sha256:abc123 --stream-location=us-east1
 
 Prewarm a tagged artifact in the repository's region, asynchronously
 
-        $ gcloud artifacts image-streaming-cache create --package=my-pkg \
+        $ gcloud artifacts image-streaming-cache create --package=PACKAGE_ID \
             --tag=latest --location=us-central1 --repository=my-repo \
-            --stream-location=us-east1
+            --stream-location=us-east1 \
+            --project=PROJECT_ID
 
 Prewarm with custom retention and force
 
-        $ gcloud artifacts image-streaming-cache create --package=my-pkg \
+        $ gcloud artifacts image-streaming-cache create --package=PACKAGE_ID \
             --version=sha256:abc123 --repository=my-repo \
             --location=us-west1 --stream-location=us-west1 \
-            --retention-days=7 --force
+            --retention-days=7 --force \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Exactly one of these must be specified:
@@ -119,14 +122,9 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts image-streaming-cache create projects/my-proj/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/sha256:abc123 \
-    --stream-location=us-east1
-```
-
 ### gcloud artifacts image-streaming-cache delete
+
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`, `REPOSITORY_ID`); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -146,15 +144,15 @@ DESCRIPTION
 EXAMPLES
 Removes the prewarmed state of a specific artifact using flags
 
-        $ gcloud artifacts image-streaming-cache delete --package=my-pkg \
+        $ gcloud artifacts image-streaming-cache delete --package=PACKAGE_ID \
             --tag=latest --repository=my-repo --location=us-central1 \
-            --stream-location=us-east1
+            --stream-location=us-east1 \
+            --project=PROJECT_ID
 
 Using full resource name
 
         $ gcloud artifacts image-streaming-cache delete \
-            projects/my-proj/locations/us-central1/repositories/my-repo/\
-        packages/my-pkg/versions/sha256:abc123 --stream-location=us-east1
+            projects/PROJECT_ID/locations/us-central1/repositories/REPOSITORY_ID/packages/PACKAGE_ID/versions/sha256:abc123 --stream-location=us-east1
 
 POSITIONAL ARGUMENTS
      Exactly one of these must be specified:
@@ -223,14 +221,9 @@ GCLOUD WIDE FLAGS
     Run $ gcloud help for details.
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts image-streaming-cache delete projects/my-proj/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/sha256:abc123 \
-    --stream-location=us-east1
-```
-
 ### gcloud artifacts image-streaming-cache describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`PACKAGE_ID`, `REPOSITORY_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -249,15 +242,15 @@ DESCRIPTION
 EXAMPLES
 Check if the artifact is prewarmed using flags
 
-        $ gcloud artifacts image-streaming-cache describe --package=my-pkg \
+        $ gcloud artifacts image-streaming-cache describe --package=PACKAGE_ID \
             --tag=latest --repository=my-repo --location=us-central1 \
-            --stream-location=us-east1
+            --stream-location=us-east1 \
+            --project=PROJECT_ID
 
 Using full resource name
 
         $ gcloud artifacts image-streaming-cache describe \
-            projects/my-proj/locations/us-central1/repositories/my-repo/\
-        packages/my-pkg/versions/sha256:abc123 --stream-location=us-east1
+            projects/PROJECT_ID/locations/us-central1/repositories/REPOSITORY_ID/packages/PACKAGE_ID/versions/sha256:abc123 --stream-location=us-east1
 
 POSITIONAL ARGUMENTS
      Exactly one of these must be specified:
@@ -324,13 +317,6 @@ GCLOUD WIDE FLAGS
     --trace-token, --user-output-enabled, --verbosity.
 
     Run $ gcloud help for details.
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud artifacts image-streaming-cache describe projects/my-proj/locations/us-central1/repositories/my-repo/packages/my-pkg/versions/sha256:abc123 \
-    --stream-location=us-east1
 ```
 
 ### gcloud artifacts image-streaming-cache list
@@ -415,9 +401,11 @@ GCLOUD WIDE FLAGS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`PACKAGE_ID`, `REPOSITORY_ID`), also in their descriptions.
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/artifacts/image-streaming-cache (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

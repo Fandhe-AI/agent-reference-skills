@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud builds triggers update gitlab
 
+Adapted (not in the official docs): in this help text, the `gitlab` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`CONNECTION_ID`, `REPOSITORY_ID`, `TRIGGER_ID`), and adds `--region=REGION`, which the SYNOPSIS requires; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds triggers update gitlab - updates GitLab trigger used by Cloud
@@ -35,24 +37,31 @@ DESCRIPTION
 EXAMPLES
     To update the branch pattern of the trigger:
 
-        $ gcloud builds triggers update gitlab my-trigger \
-            --branch-pattern=".*"
+        $ gcloud builds triggers update gitlab TRIGGER_ID \
+            --branch-pattern=".*" \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the build config of the trigger:
 
-        $ gcloud builds triggers update gitlab my-trigger \
-            --build-config="cloudbuild.yaml"
+        $ gcloud builds triggers update gitlab TRIGGER_ID \
+            --build-config="cloudbuild.yaml" \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the substitutions of the trigger:
 
-        $ gcloud builds triggers update gitlab my-trigger \
-            --update-substitutions=_REPO_NAME=my-repo,_BRANCH_NAME=master
+        $ gcloud builds triggers update gitlab TRIGGER_ID \
+            --update-substitutions=_REPO_NAME=my-repo,_BRANCH_NAME=master \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the 2nd-gen repository resource of the trigger:
 
-        $ gcloud builds triggers update gitlab my-trigger \
-            --repository=projects/my-project/locations/us-west1/\
-        connections/my-conn/repositories/my-repo
+        $ gcloud builds triggers update gitlab TRIGGER_ID \
+            --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Trigger resource - Build Trigger. The arguments in this group can be used
@@ -272,12 +281,15 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
-gcloud builds triggers update gitlab my-trigger \
-    --repository=projects/my-project/locations/us-west1/connections/my-conn/repositories/my-repo \
-    --region=us-west1
+gcloud builds triggers update gitlab TRIGGER_ID \
+    --repository=projects/PROJECT_ID/locations/us-west1/connections/CONNECTION_ID/repositories/REPOSITORY_ID \
+    --region=us-west1 \
+    --project=PROJECT_ID
 ```
 
 ### gcloud builds triggers update manual
+
+Adapted (not in the official docs): in this help text, the `manual` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TRIGGER_ID`), and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -304,8 +316,10 @@ DESCRIPTION
 EXAMPLES
     To update the branch from which the trigger clones:
 
-        $ gcloud builds triggers update manual my-trigger \
-            --source-to-build-branch=my-branch
+        $ gcloud builds triggers update manual TRIGGER_ID \
+            --source-to-build-branch=my-branch \
+            --project=PROJECT_ID \
+            --region=REGION
 
 POSITIONAL ARGUMENTS
      Trigger resource - Build Trigger. The arguments in this group can be used
@@ -514,6 +528,8 @@ NOTES
 
 ### gcloud builds triggers update pubsub
 
+Adapted (not in the official docs): in this help text, the `pubsub` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`TOPIC_ID`, `TRIGGER_ID`), and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds triggers update pubsub - update a Pub/Sub trigger used by
@@ -540,13 +556,17 @@ DESCRIPTION
 EXAMPLES
     To update the branch from which the trigger clones:
 
-        $ gcloud builds triggers update pubsub my-trigger \
-            --source-to-build-branch=my-branch
+        $ gcloud builds triggers update pubsub TRIGGER_ID \
+            --source-to-build-branch=my-branch \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the topic:
 
-        $ gcloud builds triggers update pubsub my-trigger \
-            --topic=projects/my-project/topics/my-topic
+        $ gcloud builds triggers update pubsub TRIGGER_ID \
+            --topic=projects/PROJECT_ID/topics/TOPIC_ID \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the substitutions of the trigger:        $ gcloud builds triggers update pubsub my-trigger \
             --update-substitutions=_REPO_NAME=my-repo,_BRANCH_NAME=master
@@ -771,6 +791,8 @@ NOTES
 
 ### gcloud builds triggers update webhook
 
+Adapted (not in the official docs): in this help text, the `webhook` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SECRET_ID`, `TRIGGER_ID`), and adds `--region=REGION`, which the SYNOPSIS requires; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud builds triggers update webhook - update a Webhook trigger used by
@@ -797,13 +819,17 @@ DESCRIPTION
 EXAMPLES
     To update the branch from which the trigger clones:
 
-        $ gcloud builds triggers update webhook my-webhook-trigger \
-            --source-to-build-branch=my-branch
+        $ gcloud builds triggers update webhook TRIGGER_ID \
+            --source-to-build-branch=my-branch \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the webhook secret:
 
-        $ gcloud builds triggers update webhook my-webhook-trigger \
-            --secret=projects/my-project/secrets/my-secret/versions/2
+        $ gcloud builds triggers update webhook TRIGGER_ID \
+            --secret=projects/PROJECT_ID/secrets/SECRET_ID/versions/2 \
+            --project=PROJECT_ID \
+            --region=REGION
 
     To update the substitutions of the trigger:        $ gcloud builds triggers update webhook my-trigger \
             --update-substitutions=_REPO_NAME=my-repo,_BRANCH_NAME=master
@@ -1487,10 +1513,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `gitlab` / `manual` / `pubsub` / `webhook` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`CONNECTION_ID`, `REPOSITORY_ID`, `SECRET_ID`, `TOPIC_ID`, `TRIGGER_ID`), also in their descriptions. Examples that omit the `--region` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--region=REGION`.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the 2nd gen repository examples name a repository in `us-west1` but omit `--region`; without it (and without the `builds/region` property) the trigger is created in, or looked up in, `global`, and the `--region` description of `triggers create` says that a region must be specified for 2nd gen repositories ("global is not supported"); the runnable form adds `--region=us-west1`, the location in the repository name.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/builds/triggers/update (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
