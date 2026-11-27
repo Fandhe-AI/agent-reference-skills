@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute composite-health-checks create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the angle-bracket placeholders in the example (`<COMPOSITE_HEALTH_CHECK_NAME>`, `<REGION>`) are written without the brackets (`COMPOSITE_HEALTH_CHECK_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -31,7 +31,7 @@ EXAMPLES
     The following command creates a new composite health check:
 
         $ gcloud compute composite-health-checks create \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            COMPOSITE_HEALTH_CHECK_NAME --region=REGION \
             --health-sources=my-hs --health-destination=my-fr \
             --project=PROJECT_ID
 
@@ -112,7 +112,7 @@ NOTES
 
 ### gcloud compute composite-health-checks delete
 
-Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the angle-bracket placeholders in the example (`<COMPOSITE_HEALTH_CHECK_NAME>`, `<REGION>`) are written without the brackets (`COMPOSITE_HEALTH_CHECK_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -131,7 +131,7 @@ EXAMPLES
     To delete a single composite health check, run the following command:
 
         $ gcloud compute composite-health-checks delete \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            COMPOSITE_HEALTH_CHECK_NAME --region=REGION \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -194,7 +194,7 @@ NOTES
 
 ### gcloud compute composite-health-checks describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the angle-bracket placeholders in the example (`<COMPOSITE_HEALTH_CHECK_NAME>`, `<REGION>`) are written without the brackets (`COMPOSITE_HEALTH_CHECK_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -213,7 +213,7 @@ EXAMPLES
     the following command:
 
         $ gcloud compute composite-health-checks describe \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            COMPOSITE_HEALTH_CHECK_NAME --region=REGION \
             --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
@@ -483,7 +483,7 @@ NOTES
 
 ### gcloud compute composite-health-checks update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder; the angle-bracket placeholders in the example (`<COMPOSITE_HEALTH_CHECK_NAME>`, `<REGION>`) are written without the brackets (`COMPOSITE_HEALTH_CHECK_NAME`, `REGION`), because a shell reads `<` and `>` as redirections (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -504,7 +504,7 @@ EXAMPLES
     The following command updates an existing composite health check:
 
         $ gcloud compute composite-health-checks update \
-            <COMPOSITE_HEALTH_CHECK_NAME> --region=<REGION> \
+            COMPOSITE_HEALTH_CHECK_NAME --region=REGION \
             --health-destination=my-new-fr \
             --project=PROJECT_ID
 
@@ -779,6 +779,7 @@ SYNOPSIS
 - Corrected from the official docs (IAM policy examples): the `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute composite-health-checks list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute composite-health-checks list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
+- Corrected from the official docs (angle-bracket placeholders): the examples in `gcloud help` write placeholders in angle brackets (`<COMPOSITE_HEALTH_CHECK_NAME>`, `<REGION>`). In a shell, `<` and `>` are redirections, so a pasted example fails with "No such file or directory" (tested with bash and zsh), and if a file of that name exists, the command runs without the value and writes its output to a file named by the word after `>` (such as the next flag, which the command then does not receive). The examples marked Adapted write them without the brackets (`COMPOSITE_HEALTH_CHECK_NAME`, `REGION`). Replace them with your values.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
