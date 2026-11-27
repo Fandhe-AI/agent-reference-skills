@@ -17,3 +17,5 @@
 | Agent Platform API (aiplatform) part 20 | 140 schemas, `GoogleCloudAiplatformV1beta1ModelGardenSource` … `GoogleCloudAiplatformV1beta1PipelineJobDetail` | [aiplatform-20.md](./aiplatform-20.md) |
 | Agent Platform API (aiplatform) part 21 | 153 schemas, `GoogleCloudAiplatformV1beta1PipelineJobRuntimeConfig` … `GoogleCloudAiplatformV1beta1RayMetricSpec` | [aiplatform-21.md](./aiplatform-21.md) |
 | Agent Platform API (aiplatform) part 22 | 160 schemas, `GoogleCloudAiplatformV1beta1RaySpec` … `GoogleCloudAiplatformV1beta1SandboxEnvironmentTemplateWarmPoolConfig` | [aiplatform-22.md](./aiplatform-22.md) |
+| Agent Platform API (aiplatform) part 23 | 143 schemas, `GoogleCloudAiplatformV1beta1SavedQuery` … `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesInputsTransformationTimestampTransformation` | [aiplatform-23.md](./aiplatform-23.md) |
+| Agent Platform API (aiplatform) part 24 | 154 schemas, `GoogleCloudAiplatformV1beta1SchemaTrainingjobDefinitionAutoMlTablesMetadata` … `GoogleCloudAiplatformV1beta1SummarizationHelpfulnessInput` | [aiplatform-24.md](./aiplatform-24.md) |
