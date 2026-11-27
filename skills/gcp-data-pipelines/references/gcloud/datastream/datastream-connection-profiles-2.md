@@ -1,0 +1,876 @@
+---
+source: https://docs.cloud.google.com/sdk/gcloud/reference/datastream/connection-profiles
+---
+
+# gcloud datastream connection-profiles (part 2/2)
+
+## Signature / Usage
+
+GA commands show the full `gcloud help` text; alpha and beta commands show NAME and SYNOPSIS (use `gcloud alpha|beta <command> --help` for the rest).
+
+### gcloud datastream connection-profiles update
+
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`CONNECTION_PROFILE_ID --location=LOCATION --type=TYPE --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the `update` examples ask for the passwords with the prompt flags of the same command instead of passing them on the command line (Notes); the rest of the help text is verbatim (see Notes).
+
+```text
+NAME
+    gcloud datastream connection-profiles update - update a Datastream
+        connection profile
+
+SYNOPSIS
+    gcloud datastream connection-profiles update
+        (CONNECTION_PROFILE : --location=LOCATION) --type=TYPE
+        [--display-name=DISPLAY_NAME] [--endpoint-mode=ENDPOINT_MODE] [--force]
+        [--update-labels=[KEY=VALUE,...]]
+        [--clear-labels | --remove-labels=[KEY,...]]
+        [--private-connection=PRIVATE_CONNECTION | --static-ip-connectivity
+          | --forward-ssh-hostname=FORWARD_SSH_HOSTNAME
+          --forward-ssh-port=FORWARD_SSH_PORT; default=22
+          --forward-ssh-username=FORWARD_SSH_USERNAME
+          --forward-ssh-password=FORWARD_SSH_PASSWORD
+          | --forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY]
+        [--spanner-host=SPANNER_HOST | --bucket=BUCKET --root-path=ROOT_PATH
+          | --database-service=DATABASE_SERVICE
+          --oracle-hostname=ORACLE_HOSTNAME --oracle-port=ORACLE_PORT
+          --oracle-username=ORACLE_USERNAME
+          --oracle-ca-certificate=ORACLE_CA_CERTIFICATE
+          --oracle-server-certificate-distinguished-name=ORACLE_SERVER_CERTIFICATE_DISTINGUISHED_NAME --oracle-password=ORACLE_PASSWORD | --oracle-prompt-for-password | --oracle-secret-manager-stored-password=ORACLE_SECRET_MANAGER_STORED_PASSWORD | --dataverse-environment-url=DATAVERSE_ENVIRONMENT_URL --dataverse-oauth-client-id=DATAVERSE_OAUTH_CLIENT_ID --dataverse-tenant-id=DATAVERSE_TENANT_ID --dataverse-oauth-client-secret=DATAVERSE_OAUTH_CLIENT_SECRET | --dataverse-prompt-for-oauth-client-secret | --dataverse-secret-manager-stored-oauth-client-secret=DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --mongodb-additional-options=[MONGODB_PROFILE_ADDITIONAL_OPTIONS,
+          ...] --mongodb-direct-connection
+          --mongodb-host-addresses=IPv4_ADDRESS_OR_HOSTNAME:PORT,[...]
+          --mongodb-replica-set=MONGODB_REPLICA_SET
+          --mongodb-username=MONGODB_USERNAME
+          --mongodb-ca-certificate=MONGODB_CA_CERTIFICATE
+          --mongodb-tls --mongodb-password=MONGODB_PASSWORD
+          | --mongodb-prompt-for-password
+          | --mongodb-secret-manager-stored-password=MONGODB_SECRET_MANAGER_STORED_PASSWORD --mongodb-srv-connection-format | --mongodb-standard-connection-format | --mysql-hostname=MYSQL_HOSTNAME --mysql-port=MYSQL_PORT --mysql-username=MYSQL_USERNAME --ca-certificate=CA_CERTIFICATE --client-certificate=CLIENT_CERTIFICATE --client-key=CLIENT_KEY --mysql-password=MYSQL_PASSWORD | --mysql-prompt-for-password | --mysql-secret-manager-stored-password=MYSQL_SECRET_MANAGER_STORED_PASSWORD | --postgresql-database=POSTGRESQL_DATABASE --postgresql-hostname=POSTGRESQL_HOSTNAME --postgresql-port=POSTGRESQL_PORT --postgresql-username=POSTGRESQL_USERNAME --postgresql-ca-certificate=POSTGRESQL_CA_CERTIFICATE --postgresql-server-certificate-hostname=POSTGRESQL_SERVER_CERTIFICATE_HOSTNAME --postgresql-client-certificate=POSTGRESQL_CLIENT_CERTIFICATE --postgresql-client-key=POSTGRESQL_CLIENT_KEY --postgresql-password=POSTGRESQL_PASSWORD | --postgresql-prompt-for-password | --postgresql-secret-manager-stored-password=POSTGRESQL_SECRET_MANAGER_STORED_PASSWORD | --salesforce-domain=SALESFORCE_DOMAIN --salesforce-oauth2-client-id=SALESFORCE_OAUTH2_CLIENT_ID --salesforce-oauth2-client-secret=SALESFORCE_OAUTH2_CLIENT_SECRET | --salesforce-prompt-for-oauth2-client-secret | --salesforce-secret-manager-stored-oauth2-client-secret=SALESFORCE_SECRET_MANAGER_STORED_OAUTH2_CLIENT_SECRET | --salesforce-username=SALESFORCE_USERNAME --salesforce-password=SALESFORCE_PASSWORD | --salesforce-prompt-for-password | --salesforce-secret-manager-stored-password=SALESFORCE_SECRET_MANAGER_STORED_PASSWORD --salesforce-prompt-for-security-token | --salesforce-secret-manager-stored-security-token=SALESFORCE_SECRET_MANAGER_STORED_SECURITY_TOKEN | --salesforce-security-token=SALESFORCE_SECURITY_TOKEN | --salesforce-marketing-cloud-oauth-client-id=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID --salesforce-marketing-cloud-subdomain=SALESFORCE_MARKETING_CLOUD_SUBDOMAIN --salesforce-marketing-cloud-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET | --salesforce-marketing-cloud-prompt-for-oauth-client-secret | --salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --servicenow-instance=SERVICENOW_INSTANCE --servicenow-oauth-client-id=SERVICENOW_OAUTH_CLIENT_ID --servicenow-oauth-client-secret=SERVICENOW_OAUTH_CLIENT_SECRET | --servicenow-prompt-for-oauth-client-secret | --servicenow-secret-manager-stored-oauth-client-secret=SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --servicenow-username=SERVICENOW_USERNAME --servicenow-password=SERVICENOW_PASSWORD | --servicenow-prompt-for-password | --servicenow-secret-manager-stored-password=SERVICENOW_SECRET_MANAGER_STORED_PASSWORD | --sqlserver-database=SQLSERVER_DATABASE --sqlserver-hostname=SQLSERVER_HOSTNAME --sqlserver-port=SQLSERVER_PORT --sqlserver-username=SQLSERVER_USERNAME --sqlserver-password=SQLSERVER_PASSWORD | --sqlserver-prompt-for-password | --sqlserver-secret-manager-stored-password=SQLSERVER_SECRET_MANAGER_STORED_PASSWORD]
+        [GCLOUD_WIDE_FLAG ...]
+
+DESCRIPTION
+    Updates a Datastream connection profile
+
+EXAMPLES
+    To update a connection profile for Oracle:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=oracle \
+          --oracle-prompt-for-password --oracle-username=fakeuser \
+          --display-name=my-profile --oracle-hostname=35.188.150.50 \
+          --oracle-port=1521 --database-service=ORCL \
+          --static-ip-connectivity \
+          --project=PROJECT_ID
+
+    To update a connection profile for MySQL:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=mysql \
+          --mysql-prompt-for-password --mysql-username=fakeuser \
+          --display-name=my-profile --mysql-hostname=35.188.150.50 \
+          --mysql-port=3306 --static-ip-connectivity \
+          --project=PROJECT_ID
+
+    To update a connection profile for PostgreSQL:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=postgresql \
+          --postgresql-prompt-for-password \
+          --postgresql-username=fakeuser --display-name=my-profile \
+          --postgresql-hostname=35.188.150.50 --postgresql-port=5432 \
+          --postgresql-database=db --static-ip-connectivity \
+          --project=PROJECT_ID
+
+    To update a connection profile for SQL Server:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=sqlserver \
+          --sqlserver-prompt-for-password \
+          --sqlserver-username=fakeuser --display-name=my-profile \
+          --sqlserver-hostname=35.188.150.50 --sqlserver-port=1433 \
+          --sqlserver-database=db --static-ip-connectivity \
+          --project=PROJECT_ID
+
+    To update a connection profile for Salesforce:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=salesforce \
+          --salesforce-prompt-for-password \
+          --salesforce-username=fakeuser --display-name=my-profile \
+          --salesforce-domain=fakecompany.my.salesforce.com \
+          --static-ip-connectivity \
+          --project=PROJECT_ID
+
+    To update a connection profile for Spanner:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=spanner \
+          --spanner-host=https://spanner.us-central1.rep.googleapis.com \
+          --display-name=my-profile \
+          --project=PROJECT_ID
+
+    To update a connection profile for Google Cloud Storage:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=google-cloud-storage \
+          --bucket=fake-bucket --root-path=/root/path \
+          --display-name=my-profile \
+          --project=PROJECT_ID
+
+    To update a connection profile for BigQuery:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=bigquery --display-name=my-profile \
+          --project=PROJECT_ID
+
+    To update a connection profile for MongoDB:
+
+        $ gcloud datastream connection-profiles update CONNECTION_PROFILE \
+          --location=us-central1 --type=mongodb \
+          --mongodb-prompt-for-password --mongodb-username=fakeuser \
+          --display-name=my-profile \
+          --mongodb-host-addresses=35.188.150.50:27017 \
+          --static-ip-connectivity \
+          --project=PROJECT_ID
+
+POSITIONAL ARGUMENTS
+     Connection profile resource - The connection profile to update. The
+     arguments in this group can be used to specify the attributes of this
+     resource. (NOTE) Some attributes are not given arguments in this group but
+     can be set in other ways.
+
+     To set the project attribute:
+      * provide the argument connection_profile on the command line with a
+        fully specified name;
+      * provide the argument --project on the command line;
+      * set the property core/project.
+
+     This must be specified.
+
+       CONNECTION_PROFILE
+          ID of the connection_profile or fully qualified identifier for the
+          connection_profile.
+
+          To set the connection_profile attribute:
+          + provide the argument connection_profile on the command line.
+
+          This positional argument must be specified if any of the other
+          arguments in this group are specified.
+
+       --location=LOCATION
+          The Cloud location for the connection_profile.
+
+          To set the location attribute:
+          + provide the argument connection_profile on the command line with
+            a fully specified name;
+          + provide the argument --location on the command line.
+
+REQUIRED FLAGS
+     --type=TYPE
+        Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, SPANNER,
+        MONGODB, GOOGLE-CLOUD-STORAGE, BIGQUERY, DATAVERSE,
+        SALESFORCE-MARKETING-CLOUD or SERVICENOW
+
+OPTIONAL FLAGS
+     --display-name=DISPLAY_NAME
+        Friendly name for the connection profile.
+
+     --endpoint-mode=ENDPOINT_MODE
+        Specifies endpoint mode for a given command. Regional endpoints provide
+        enhanced data residency and reliability by ensuring your request is
+        handled entirely within the specified Google Cloud region. This differs
+        from global endpoints, which may process parts of the request outside
+        the target region. Overrides the default regional/endpoint_mode
+        property value for this command invocation. ENDPOINT_MODE must be one
+        of:
+
+         global
+            (Default) Use global rather than regional endpoints.
+         regional
+            Only use regional endpoints. An error will be raised if a regional
+            endpoint is not available for a given command.
+         regional-preferred
+            Use regional endpoints when available, otherwise use global
+            endpoints. Recommended for most users.
+
+     --force
+        Update the connection profile without validating it.
+
+     --update-labels=[KEY=VALUE,...]
+        List of label KEY=VALUE pairs to update. If a label exists, its value
+        is modified. Otherwise, a new label is created.
+
+        Keys must start with a lowercase character and contain only hyphens
+        (-), underscores (_), lowercase characters, and numbers. Values must
+        contain only hyphens (-), underscores (_), lowercase characters, and
+        numbers.
+
+     At most one of these can be specified:
+
+       --clear-labels
+          Remove all labels. If --update-labels is also specified then
+          --clear-labels is applied first.
+
+          For example, to remove all labels:
+
+              $ gcloud datastream connection-profiles update CONNECTION_PROFILE_ID --location=LOCATION --type=TYPE --project=PROJECT_ID --clear-labels
+
+          To remove all existing labels and create two new labels, foo and baz:
+
+              $ gcloud datastream connection-profiles update CONNECTION_PROFILE_ID --location=LOCATION --type=TYPE --project=PROJECT_ID --clear-labels \
+                --update-labels foo=bar,baz=qux
+
+       --remove-labels=[KEY,...]
+          List of label keys to remove. If a label does not exist it is
+          silently ignored. If --update-labels is also specified then
+          --update-labels is applied first.
+
+     At most one of these can be specified:
+
+         Private connection resource - Resource ID of the private connection.
+         This represents a Cloud resource. (NOTE) Some attributes are not given
+         arguments in this group but can be set in other ways.
+
+         To set the project attribute:
+         + provide the argument --private-connection on the command line with
+           a fully specified name;
+         + provide the argument --project on the command line;
+         + set the property core/project.
+
+       To set the location attribute:
+        + provide the argument --private-connection on the command line with
+          a fully specified name;
+        + provide the argument --location on the command line.
+
+         --private-connection=PRIVATE_CONNECTION
+            ID of the private_connection or fully qualified identifier for the
+            private_connection.
+
+            To set the private_connection attribute:
+         + provide the argument --private-connection on the command line.
+
+       --static-ip-connectivity
+          use static ip connectivity
+
+       Or at least one of these can be specified:
+
+         --forward-ssh-hostname=FORWARD_SSH_HOSTNAME
+            Hostname for the SSH tunnel.
+
+         --forward-ssh-port=FORWARD_SSH_PORT; default=22
+            Port for the SSH tunnel, default value is 22.
+
+         --forward-ssh-username=FORWARD_SSH_USERNAME
+            Username for the SSH tunnel.
+
+         At most one of these can be specified:
+
+           --forward-ssh-password=FORWARD_SSH_PASSWORD
+              SSH password.
+
+           --forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY
+              SSH private key.
+
+     At most one of these can be specified:
+
+       --spanner-host=SPANNER_HOST
+          The regional Spanner endpoint. Format:
+          https://spanner.{region}.rep.googleapis.com.
+
+       --bucket=BUCKET
+          The full project and resource path for Cloud Storage bucket including
+          the name.
+
+       --root-path=ROOT_PATH
+          The root path inside the Cloud Storage bucket.
+
+       --database-service=DATABASE_SERVICE
+          Database service for the Oracle connection.
+
+       --oracle-hostname=ORACLE_HOSTNAME
+          IP or hostname of the oracle source database.
+
+       --oracle-port=ORACLE_PORT
+          Network port of the oracle source database.
+
+       --oracle-username=ORACLE_USERNAME
+          Username Datastream will use to connect to the database.
+
+       --oracle-ca-certificate=ORACLE_CA_CERTIFICATE
+          PEM-encoded certificate of the CA that signed the source database
+          server's certificate.
+
+       --oracle-server-certificate-distinguished-name=ORACLE_SERVER_CERTIFICATE_DISTINGUISHED_NAME
+          The distinguished name (DN) mentioned in the server certificate. This
+          corresponds to the SSL_SERVER_CERT_DN sqlnet parameter. If this field
+          is not provided, the DN matching is not enforced.
+
+       At most one of these can be specified:
+
+         --oracle-password=ORACLE_PASSWORD
+            Password for the user that Datastream will be using to connect to
+            the database. This field is not returned on request, and the value
+            is encrypted when stored in Datastream.
+
+         --oracle-prompt-for-password
+            Prompt for the password used to connect to the database.
+
+         --oracle-secret-manager-stored-password=ORACLE_SECRET_MANAGER_STORED_PASSWORD
+            Path to secret manager, storing the password for the user used to
+            connect to the database.
+
+       --dataverse-environment-url=DATAVERSE_ENVIRONMENT_URL
+          Environment URL of the Microsoft Dataverse instance. Example:
+          'myenv.crm.dynamics.com'
+
+       --dataverse-oauth-client-id=DATAVERSE_OAUTH_CLIENT_ID
+          OAuth 2.0 Client ID used to connect to Dataverse.
+
+       --dataverse-tenant-id=DATAVERSE_TENANT_ID
+          Tenant ID of the Microsoft Dataverse instance.
+
+       At most one of these can be specified:
+
+         --dataverse-oauth-client-secret=DATAVERSE_OAUTH_CLIENT_SECRET
+            OAuth 2.0 Client secret used to connect to Dataverse.
+
+         --dataverse-prompt-for-oauth-client-secret
+            Prompt for the OAuth 2.0 Client secret used to connect to
+            Dataverse.
+
+         --dataverse-secret-manager-stored-oauth-client-secret=DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET
+            Path to secret manager, storing the OAuth 2.0 Client secret used to
+            connect to Dataverse.
+
+       --mongodb-additional-options=[MONGODB_PROFILE_ADDITIONAL_OPTIONS,...]
+          Specifies additional options for the MongoDB connection.
+
+       --mongodb-direct-connection
+          Connect to the mongodb hosts directly and do not try to resolve any
+          of the replicas from the replica set.
+
+       --mongodb-host-addresses=IPv4_ADDRESS_OR_HOSTNAME:PORT,[...]
+          IP or hostname and port of the MongoDB source database.
+
+       --mongodb-replica-set=MONGODB_REPLICA_SET
+          Replica set of the MongoDB source database.
+
+       --mongodb-username=MONGODB_USERNAME
+          Username Datastream will use to connect to the database.
+
+       --mongodb-ca-certificate=MONGODB_CA_CERTIFICATE
+          x509 PEM-encoded certificate of the CA that signed the source
+          database server's certificate. The replica will use this certificate
+          to verify it's connecting to the right host.
+
+       --mongodb-tls
+          Enable Transport Layer Security for the monogodb connection.
+
+       At most one of these can be specified:
+
+         --mongodb-password=MONGODB_PASSWORD
+            Password for the user that Datastream will be using to connect to
+            the database. This field is not returned on request, and the value
+            is encrypted when stored in Datastream.
+
+         --mongodb-prompt-for-password
+            Prompt for the password used to connect to the database.
+
+         --mongodb-secret-manager-stored-password=MONGODB_SECRET_MANAGER_STORED_PASSWORD
+            Path to secret manager, storing the password for the user used to
+            connect to the database.
+
+       At most one of these can be specified:
+
+         --mongodb-srv-connection-format
+            SRV Connection format for the MongoDB source database.
+
+         --mongodb-standard-connection-format
+            Standard connection format for the MongoDB source database.
+
+       --mysql-hostname=MYSQL_HOSTNAME
+          IP or hostname of the MySQL source database.
+
+       --mysql-port=MYSQL_PORT
+          Network port of the MySQL source database.
+
+       --mysql-username=MYSQL_USERNAME
+          Username Datastream will use to connect to the database.
+
+       --ca-certificate=CA_CERTIFICATE
+          x509 PEM-encoded certificate of the CA that signed the source
+          database server's certificate. The replica will use this certificate
+          to verify it's connecting to the right host.
+
+       --client-certificate=CLIENT_CERTIFICATE
+          x509 PEM-encoded certificate that will be used by the replica to
+          authenticate against the source database server.
+
+       --client-key=CLIENT_KEY
+          Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with
+          the Client Certificate.
+
+       At most one of these can be specified:
+
+         --mysql-password=MYSQL_PASSWORD
+            Password for the user that Datastream will be using to connect to
+            the database. This field is not returned on request, and the value
+            is encrypted when stored in Datastream.
+
+         --mysql-prompt-for-password
+            Prompt for the password used to connect to the database.
+
+         --mysql-secret-manager-stored-password=MYSQL_SECRET_MANAGER_STORED_PASSWORD
+            Path to secret manager, storing the password for the user used to
+            connect to the database.
+
+       --postgresql-database=POSTGRESQL_DATABASE
+          Database service for the PostgreSQL connection.
+
+       --postgresql-hostname=POSTGRESQL_HOSTNAME
+          IP or hostname of the PostgreSQL source database.
+
+       --postgresql-port=POSTGRESQL_PORT
+          Network port of the PostgreSQL source database.
+
+       --postgresql-username=POSTGRESQL_USERNAME
+          Username Datastream will use to connect to the database.
+
+       --postgresql-ca-certificate=POSTGRESQL_CA_CERTIFICATE
+          x509 PEM-encoded certificate of the CA that signed the source
+          database server's certificate. The replica will use this certificate
+          to verify it's connecting to the right host.
+
+       --postgresql-server-certificate-hostname=POSTGRESQL_SERVER_CERTIFICATE_HOSTNAME
+          The hostname mentioned in the Subject or SAN extension of the server
+          certificate. If this field is not provided, the hostname in the
+          server certificate is not validated.
+
+       --postgresql-client-certificate=POSTGRESQL_CLIENT_CERTIFICATE
+          x509 PEM-encoded certificate that will be used by the replica to
+          authenticate against the source database server.
+
+       --postgresql-client-key=POSTGRESQL_CLIENT_KEY
+          Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with
+          the Client Certificate.
+
+       At most one of these can be specified:
+
+         --postgresql-password=POSTGRESQL_PASSWORD
+            Password for the user that Datastream will be using to connect to
+            the database. This field is not returned on request, and the value
+            is encrypted when stored in Datastream.
+
+         --postgresql-prompt-for-password
+            Prompt for the password used to connect to the database.
+
+         --postgresql-secret-manager-stored-password=POSTGRESQL_SECRET_MANAGER_STORED_PASSWORD
+            Path to secret manager, storing the password for the user used to
+            connect to the database.
+
+       --salesforce-domain=SALESFORCE_DOMAIN
+          Domain of the Salesforce organization. For example,
+          'myorg.my.salesforce.com'
+
+       At most one of these can be specified:
+
+         --salesforce-oauth2-client-id=SALESFORCE_OAUTH2_CLIENT_ID
+            OAuth 2.0 Client ID used to connect to Salesforce.
+
+         At most one of these can be specified:
+
+           --salesforce-oauth2-client-secret=SALESFORCE_OAUTH2_CLIENT_SECRET
+              OAuth 2.0 Client secret used to connect to Salesforce.
+
+           --salesforce-prompt-for-oauth2-client-secret
+              Prompt for the OAuth 2.0 Client secret used to connect to
+              Salesforce.
+
+           --salesforce-secret-manager-stored-oauth2-client-secret=SALESFORCE_SECRET_MANAGER_STORED_OAUTH2_CLIENT_SECRET
+              Path to secret manager, storing the OAuth 2.0 Client secret used
+              to connect to Salesforce.
+
+         --salesforce-username=SALESFORCE_USERNAME
+            Username Datastream will use to connect to the database.
+
+         At most one of these can be specified:
+
+           --salesforce-password=SALESFORCE_PASSWORD
+              Password for the user that Datastream will be using to connect to
+              Salesforce. This field is not returned on request, and the value
+              is encrypted when stored in Datastream.
+
+           --salesforce-prompt-for-password
+              Prompt for the password used to connect to Salesforce.
+
+           --salesforce-secret-manager-stored-password=SALESFORCE_SECRET_MANAGER_STORED_PASSWORD
+              Path to secret manager, storing the password for the user used to
+              connect to Salesforce.
+
+         At most one of these can be specified:
+
+           --salesforce-prompt-for-security-token
+              Prompt for the security token used to connect to Salesforce.
+
+           --salesforce-secret-manager-stored-security-token=SALESFORCE_SECRET_MANAGER_STORED_SECURITY_TOKEN
+              Path to secret manager, storing the security token used to
+              connect to Salesforce.
+
+           --salesforce-security-token=SALESFORCE_SECURITY_TOKEN
+              Security token for the user that Datastream will be using to
+              connect to Salesforce.
+
+       --salesforce-marketing-cloud-oauth-client-id=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID
+          OAuth 2.0 Client ID used to connect to Salesforce Marketing Cloud.
+
+       --salesforce-marketing-cloud-subdomain=SALESFORCE_MARKETING_CLOUD_SUBDOMAIN
+          Subdomain for the Salesforce Marketing Cloud connection.
+
+       At most one of these can be specified:
+
+         --salesforce-marketing-cloud-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET
+            OAuth 2.0 Client secret used to connect to Salesforce Marketing
+            Cloud.
+
+         --salesforce-marketing-cloud-prompt-for-oauth-client-secret
+            Prompt for the OAuth 2.0 Client secret used to connect to
+            Salesforce Marketing Cloud.
+
+         --salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET
+            Path to secret manager, storing the OAuth 2.0 Client secret used to
+            connect to Salesforce Marketing Cloud.
+
+       --servicenow-instance=SERVICENOW_INSTANCE
+          The instance of the ServiceNow account.
+
+       At most one of these can be specified:
+
+         --servicenow-oauth-client-id=SERVICENOW_OAUTH_CLIENT_ID
+            OAuth 2.0 Client ID used to connect to ServiceNow.
+
+         At most one of these can be specified:
+
+           --servicenow-oauth-client-secret=SERVICENOW_OAUTH_CLIENT_SECRET
+              OAuth 2.0 Client secret used to connect to ServiceNow.
+
+           --servicenow-prompt-for-oauth-client-secret
+              Prompt for the OAuth 2.0 Client secret used to connect to
+              ServiceNow.
+
+           --servicenow-secret-manager-stored-oauth-client-secret=SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET
+              Path to secret manager, storing the OAuth 2.0 Client secret used
+              to connect to ServiceNow.
+
+         --servicenow-username=SERVICENOW_USERNAME
+            Username used to connect to ServiceNow.
+
+         At most one of these can be specified:
+
+           --servicenow-password=SERVICENOW_PASSWORD
+              Password used to connect to ServiceNow.
+
+           --servicenow-prompt-for-password
+              Prompt for the password used to connect to ServiceNow.
+
+           --servicenow-secret-manager-stored-password=SERVICENOW_SECRET_MANAGER_STORED_PASSWORD
+              Path to secret manager, storing the password used to connect to
+              ServiceNow.
+
+       --sqlserver-database=SQLSERVER_DATABASE
+          Database service for the SQL Server connection.
+
+       --sqlserver-hostname=SQLSERVER_HOSTNAME
+          IP or hostname of the SQL Server source database.
+
+       --sqlserver-port=SQLSERVER_PORT
+          Network port of the SQL Server source database.
+
+       --sqlserver-username=SQLSERVER_USERNAME
+          Username Datastream will use to connect to the database.
+
+       At most one of these can be specified:
+
+         --sqlserver-password=SQLSERVER_PASSWORD
+            Password for the user that Datastream will be using to connect to
+            the database. This field is not returned on request, and the value
+            is encrypted when stored in Datastream.
+
+         --sqlserver-prompt-for-password
+            Prompt for the password used to connect to the database.
+
+         --sqlserver-secret-manager-stored-password=SQLSERVER_SECRET_MANAGER_STORED_PASSWORD
+            Path to secret manager, storing the password for the user used to
+            connect to the database.
+
+GCLOUD WIDE FLAGS
+    These flags are available to all commands: --access-token-file, --account,
+    --billing-project, --configuration, --flags-file, --flatten, --format,
+    --help, --impersonate-service-account, --log-http, --project, --quiet,
+    --trace-token, --user-output-enabled, --verbosity.
+
+    Run $ gcloud help for details.
+
+REGIONAL ENDPOINTS
+    This command supports regional endpoints. To use regional endpoints for
+    this command, use the --endpoint-mode=regional-preferred flag. To use
+    regional endpoints by default, run $ gcloud config set
+    regional/endpoint_mode regional-preferred.
+
+NOTES
+    This variant is also available:
+
+        $ gcloud beta datastream connection-profiles update
+```
+
+### gcloud beta datastream connection-profiles create
+
+```text
+NAME
+    gcloud beta datastream connection-profiles create - create a Datastream
+        connection profile
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles create
+        (CONNECTION_PROFILE : --location=LOCATION) --display-name=DISPLAY_NAME
+        --type=TYPE [--endpoint-mode=ENDPOINT_MODE] [--labels=[KEY=VALUE,...]]
+        [[--bucket-name=BUCKET_NAME : --root-path=ROOT_PATH]
+          | [--database-service=DATABASE_SERVICE
+          --oracle-hostname=ORACLE_HOSTNAME --oracle-port=ORACLE_PORT
+          --oracle-username=ORACLE_USERNAME (--oracle-password=ORACLE_PASSWORD
+          | --oracle-prompt-for-password
+          | --oracle-secret-manager-stored-password=ORACLE_SECRET_MANAGER_STORED_PASSWORD) : --oracle-ca-certificate=ORACLE_CA_CERTIFICATE --oracle-server-certificate-distinguished-name=ORACLE_SERVER_CERTIFICATE_DISTINGUISHED_NAME] | --dataverse-environment-url=DATAVERSE_ENVIRONMENT_URL --dataverse-oauth-client-id=DATAVERSE_OAUTH_CLIENT_ID --dataverse-tenant-id=DATAVERSE_TENANT_ID (--dataverse-oauth-client-secret=DATAVERSE_OAUTH_CLIENT_SECRET | --dataverse-prompt-for-oauth-client-secret | --dataverse-secret-manager-stored-oauth-client-secret=DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET) | [--mongodb-host-addresses=IPv4_ADDRESS_OR_HOSTNAME:PORT,
+          [...] --mongodb-username=MONGODB_USERNAME
+          (--mongodb-password=MONGODB_PASSWORD | --mongodb-prompt-for-password
+          | --mongodb-secret-manager-stored-password=MONGODB_SECRET_MANAGER_STORED_PASSWORD) (--mongodb-srv-connection-format | --mongodb-standard-connection-format) : --mongodb-additional-options=[MONGODB_PROFILE_ADDITIONAL_OPTIONS,
+          ...] --mongodb-direct-connection
+          --mongodb-replica-set=MONGODB_REPLICA_SET
+          --mongodb-ca-certificate=MONGODB_CA_CERTIFICATE --mongodb-tls]
+          | [--mysql-hostname=MYSQL_HOSTNAME --mysql-port=MYSQL_PORT
+          --mysql-username=MYSQL_USERNAME (--mysql-password=MYSQL_PASSWORD
+          | --mysql-prompt-for-password
+          | --mysql-secret-manager-stored-password=MYSQL_SECRET_MANAGER_STORED_PASSWORD) : --ca-certificate=CA_CERTIFICATE --client-certificate=CLIENT_CERTIFICATE --client-key=CLIENT_KEY] | [--postgresql-database=POSTGRESQL_DATABASE --postgresql-hostname=POSTGRESQL_HOSTNAME --postgresql-port=POSTGRESQL_PORT --postgresql-username=POSTGRESQL_USERNAME (--postgresql-password=POSTGRESQL_PASSWORD | --postgresql-prompt-for-password | --postgresql-secret-manager-stored-password=POSTGRESQL_SECRET_MANAGER_STORED_PASSWORD) : [--postgresql-ca-certificate=POSTGRESQL_CA_CERTIFICATE : --postgresql-server-certificate-hostname=POSTGRESQL_SERVER_CERTIFICATE_HOSTNAME --postgresql-client-certificate=POSTGRESQL_CLIENT_CERTIFICATE --postgresql-client-key=POSTGRESQL_CLIENT_KEY]] | --salesforce-domain=SALESFORCE_DOMAIN (--salesforce-oauth2-client-id=SALESFORCE_OAUTH2_CLIENT_ID (--salesforce-oauth2-client-secret=SALESFORCE_OAUTH2_CLIENT_SECRET | --salesforce-prompt-for-oauth2-client-secret | --salesforce-secret-manager-stored-oauth2-client-secret=SALESFORCE_SECRET_MANAGER_STORED_OAUTH2_CLIENT_SECRET) | --salesforce-username=SALESFORCE_USERNAME (--salesforce-password=SALESFORCE_PASSWORD | --salesforce-prompt-for-password | --salesforce-secret-manager-stored-password=SALESFORCE_SECRET_MANAGER_STORED_PASSWORD) (--salesforce-prompt-for-security-token | --salesforce-secret-manager-stored-security-token=SALESFORCE_SECRET_MANAGER_STORED_SECURITY_TOKEN | --salesforce-security-token=SALESFORCE_SECURITY_TOKEN)) | --salesforce-marketing-cloud-oauth-client-id=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID --salesforce-marketing-cloud-subdomain=SALESFORCE_MARKETING_CLOUD_SUBDOMAIN (--salesforce-marketing-cloud-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET | --salesforce-marketing-cloud-prompt-for-oauth-client-secret | --salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET) | --servicenow-instance=SERVICENOW_INSTANCE (--servicenow-oauth-client-id=SERVICENOW_OAUTH_CLIENT_ID (--servicenow-oauth-client-secret=SERVICENOW_OAUTH_CLIENT_SECRET | --servicenow-prompt-for-oauth-client-secret | --servicenow-secret-manager-stored-oauth-client-secret=SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET) | --servicenow-username=SERVICENOW_USERNAME (--servicenow-password=SERVICENOW_PASSWORD | --servicenow-prompt-for-password | --servicenow-secret-manager-stored-password=SERVICENOW_SECRET_MANAGER_STORED_PASSWORD)) | [--spanner-database=SPANNER_DATABASE : --spanner-host=SPANNER_HOST] | --sqlserver-database=SQLSERVER_DATABASE --sqlserver-hostname=SQLSERVER_HOSTNAME --sqlserver-port=SQLSERVER_PORT --sqlserver-username=SQLSERVER_USERNAME (--sqlserver-password=SQLSERVER_PASSWORD | --sqlserver-prompt-for-password | --sqlserver-secret-manager-stored-password=SQLSERVER_SECRET_MANAGER_STORED_PASSWORD)]
+        [--no-connectivity | --private-connection-name=PRIVATE_CONNECTION_NAME
+          | --static-ip-connectivity
+          | [--forward-ssh-hostname=FORWARD_SSH_HOSTNAME
+          --forward-ssh-username=FORWARD_SSH_USERNAME
+          (--forward-ssh-password=FORWARD_SSH_PASSWORD
+          | --forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY)
+          : --forward-ssh-port=FORWARD_SSH_PORT; default=22]]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta datastream connection-profiles delete
+
+```text
+NAME
+    gcloud beta datastream connection-profiles delete - delete a Datastream
+        connection profile
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles delete
+        (CONNECTION_PROFILE : --location=LOCATION)
+        [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta datastream connection-profiles describe
+
+```text
+NAME
+    gcloud beta datastream connection-profiles describe - show details about a
+        Datastream connection profile
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles describe
+        (CONNECTION_PROFILE : --location=LOCATION)
+        [--endpoint-mode=ENDPOINT_MODE] [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta datastream connection-profiles discover
+
+```text
+NAME
+    gcloud beta datastream connection-profiles discover - discover a Datastream
+        connection profile
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles discover --location=LOCATION
+        (--connection-profile-name=CONNECTION_PROFILE_NAME
+          | --connection-profile-object-file=CONNECTION_PROFILE_OBJECT_FILE)
+        [--endpoint-mode=ENDPOINT_MODE]
+        [--full-hierarchy | --hierarchy-depth=HIERARCHY_DEPTH]
+        [--mysql-rdbms-file=MYSQL_RDBMS_FILE
+          | --oracle-rdbms-file=ORACLE_RDBMS_FILE
+          | --postgresql-rdbms-file=POSTGRESQL_RDBMS_FILE
+          | --sqlserver-rdbms-file=SQLSERVER_RDBMS_FILE]
+        [--recursive | --recursive-depth=RECURSIVE_DEPTH]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta datastream connection-profiles list
+
+```text
+NAME
+    gcloud beta datastream connection-profiles list - list Datastream
+        connection profiles
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles list --location=LOCATION
+        [--endpoint-mode=ENDPOINT_MODE] [--filter=EXPRESSION] [--limit=LIMIT]
+        [--page-size=PAGE_SIZE] [--sort-by=[FIELD,...]] [--uri]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+### gcloud beta datastream connection-profiles update
+
+```text
+NAME
+    gcloud beta datastream connection-profiles update - update a Datastream
+        connection profile
+
+SYNOPSIS
+    gcloud beta datastream connection-profiles update
+        (CONNECTION_PROFILE : --location=LOCATION) --type=TYPE
+        [--display-name=DISPLAY_NAME] [--endpoint-mode=ENDPOINT_MODE]
+        [--update-labels=[KEY=VALUE,...]]
+        [--clear-labels | --remove-labels=[KEY,...]]
+        [--no-connectivity | --private-connection-name=PRIVATE_CONNECTION_NAME
+          | --static-ip-connectivity
+          | --forward-ssh-hostname=FORWARD_SSH_HOSTNAME
+          --forward-ssh-port=FORWARD_SSH_PORT; default=22
+          --forward-ssh-username=FORWARD_SSH_USERNAME
+          --forward-ssh-password=FORWARD_SSH_PASSWORD
+          | --forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY]
+        [--spanner-host=SPANNER_HOST
+          | --bucket-name=BUCKET_NAME --root-path=ROOT_PATH
+          | --database-service=DATABASE_SERVICE
+          --oracle-hostname=ORACLE_HOSTNAME --oracle-port=ORACLE_PORT
+          --oracle-username=ORACLE_USERNAME
+          --oracle-ca-certificate=ORACLE_CA_CERTIFICATE
+          --oracle-server-certificate-distinguished-name=ORACLE_SERVER_CERTIFICATE_DISTINGUISHED_NAME --oracle-password=ORACLE_PASSWORD | --oracle-prompt-for-password | --oracle-secret-manager-stored-password=ORACLE_SECRET_MANAGER_STORED_PASSWORD | --dataverse-environment-url=DATAVERSE_ENVIRONMENT_URL --dataverse-oauth-client-id=DATAVERSE_OAUTH_CLIENT_ID --dataverse-tenant-id=DATAVERSE_TENANT_ID --dataverse-oauth-client-secret=DATAVERSE_OAUTH_CLIENT_SECRET | --dataverse-prompt-for-oauth-client-secret | --dataverse-secret-manager-stored-oauth-client-secret=DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --mongodb-additional-options=[MONGODB_PROFILE_ADDITIONAL_OPTIONS,
+          ...] --mongodb-direct-connection
+          --mongodb-host-addresses=IPv4_ADDRESS_OR_HOSTNAME:PORT,[...]
+          --mongodb-replica-set=MONGODB_REPLICA_SET
+          --mongodb-username=MONGODB_USERNAME
+          --mongodb-ca-certificate=MONGODB_CA_CERTIFICATE
+          --mongodb-tls --mongodb-password=MONGODB_PASSWORD
+          | --mongodb-prompt-for-password
+          | --mongodb-secret-manager-stored-password=MONGODB_SECRET_MANAGER_STORED_PASSWORD --mongodb-srv-connection-format | --mongodb-standard-connection-format | --mysql-hostname=MYSQL_HOSTNAME --mysql-port=MYSQL_PORT --mysql-username=MYSQL_USERNAME --ca-certificate=CA_CERTIFICATE --client-certificate=CLIENT_CERTIFICATE --client-key=CLIENT_KEY --mysql-password=MYSQL_PASSWORD | --mysql-prompt-for-password | --mysql-secret-manager-stored-password=MYSQL_SECRET_MANAGER_STORED_PASSWORD | --postgresql-database=POSTGRESQL_DATABASE --postgresql-hostname=POSTGRESQL_HOSTNAME --postgresql-port=POSTGRESQL_PORT --postgresql-username=POSTGRESQL_USERNAME --postgresql-ca-certificate=POSTGRESQL_CA_CERTIFICATE --postgresql-server-certificate-hostname=POSTGRESQL_SERVER_CERTIFICATE_HOSTNAME --postgresql-client-certificate=POSTGRESQL_CLIENT_CERTIFICATE --postgresql-client-key=POSTGRESQL_CLIENT_KEY --postgresql-password=POSTGRESQL_PASSWORD | --postgresql-prompt-for-password | --postgresql-secret-manager-stored-password=POSTGRESQL_SECRET_MANAGER_STORED_PASSWORD | --salesforce-domain=SALESFORCE_DOMAIN --salesforce-oauth2-client-id=SALESFORCE_OAUTH2_CLIENT_ID --salesforce-oauth2-client-secret=SALESFORCE_OAUTH2_CLIENT_SECRET | --salesforce-prompt-for-oauth2-client-secret | --salesforce-secret-manager-stored-oauth2-client-secret=SALESFORCE_SECRET_MANAGER_STORED_OAUTH2_CLIENT_SECRET | --salesforce-username=SALESFORCE_USERNAME --salesforce-password=SALESFORCE_PASSWORD | --salesforce-prompt-for-password | --salesforce-secret-manager-stored-password=SALESFORCE_SECRET_MANAGER_STORED_PASSWORD --salesforce-prompt-for-security-token | --salesforce-secret-manager-stored-security-token=SALESFORCE_SECRET_MANAGER_STORED_SECURITY_TOKEN | --salesforce-security-token=SALESFORCE_SECURITY_TOKEN | --salesforce-marketing-cloud-oauth-client-id=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID --salesforce-marketing-cloud-subdomain=SALESFORCE_MARKETING_CLOUD_SUBDOMAIN --salesforce-marketing-cloud-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET | --salesforce-marketing-cloud-prompt-for-oauth-client-secret | --salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --servicenow-instance=SERVICENOW_INSTANCE --servicenow-oauth-client-id=SERVICENOW_OAUTH_CLIENT_ID --servicenow-oauth-client-secret=SERVICENOW_OAUTH_CLIENT_SECRET | --servicenow-prompt-for-oauth-client-secret | --servicenow-secret-manager-stored-oauth-client-secret=SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET | --servicenow-username=SERVICENOW_USERNAME --servicenow-password=SERVICENOW_PASSWORD | --servicenow-prompt-for-password | --servicenow-secret-manager-stored-password=SERVICENOW_SECRET_MANAGER_STORED_PASSWORD | --sqlserver-database=SQLSERVER_DATABASE --sqlserver-hostname=SQLSERVER_HOSTNAME --sqlserver-port=SQLSERVER_PORT --sqlserver-username=SQLSERVER_USERNAME --sqlserver-password=SQLSERVER_PASSWORD | --sqlserver-prompt-for-password | --sqlserver-secret-manager-stored-password=SQLSERVER_SECRET_MANAGER_STORED_PASSWORD]
+        [GCLOUD_WIDE_FLAG ...]
+```
+
+## Options / Props
+
+| Command | Argument | Help section | Description |
+| --- | --- | --- | --- |
+| `gcloud datastream connection-profiles update` | `CONNECTION_PROFILE` | POSITIONAL ARGUMENTS | ID of the connection\_profile or fully qualified identifier for the connection\_profile. |
+| `gcloud datastream connection-profiles update` | `--location=LOCATION` | POSITIONAL ARGUMENTS | The Cloud location for the connection\_profile. |
+| `gcloud datastream connection-profiles update` | `--type=TYPE` | REQUIRED FLAGS | Type can be MYSQL, ORACLE, POSTGRESQL, SQLSERVER, SALESFORCE, SPANNER, MONGODB, GOOGLE-CLOUD-STORAGE, BIGQUERY, DATAVERSE, SALESFORCE-MARKETING-CLOUD or SERVICENOW |
+| `gcloud datastream connection-profiles update` | `--display-name=DISPLAY_NAME` | OPTIONAL FLAGS | Friendly name for the connection profile. |
+| `gcloud datastream connection-profiles update` | `--endpoint-mode=ENDPOINT_MODE` | OPTIONAL FLAGS | Specifies endpoint mode for a given command. |
+| `gcloud datastream connection-profiles update` | `--force` | OPTIONAL FLAGS | Update the connection profile without validating it. |
+| `gcloud datastream connection-profiles update` | `--update-labels=[KEY=VALUE,...]` | OPTIONAL FLAGS | List of label KEY=VALUE pairs to update. |
+| `gcloud datastream connection-profiles update` | `--clear-labels` | OPTIONAL FLAGS | Remove all labels. |
+| `gcloud datastream connection-profiles update` | `--remove-labels=[KEY,...]` | OPTIONAL FLAGS | List of label keys to remove. |
+| `gcloud datastream connection-profiles update` | `--private-connection=PRIVATE_CONNECTION` | OPTIONAL FLAGS | ID of the private\_connection or fully qualified identifier for the private\_connection. |
+| `gcloud datastream connection-profiles update` | `--static-ip-connectivity` | OPTIONAL FLAGS | use static ip connectivity |
+| `gcloud datastream connection-profiles update` | `--forward-ssh-hostname=FORWARD_SSH_HOSTNAME` | OPTIONAL FLAGS | Hostname for the SSH tunnel. |
+| `gcloud datastream connection-profiles update` | `--forward-ssh-port=FORWARD_SSH_PORT` | OPTIONAL FLAGS | Port for the SSH tunnel, default value is 22. Default: 22. |
+| `gcloud datastream connection-profiles update` | `--forward-ssh-username=FORWARD_SSH_USERNAME` | OPTIONAL FLAGS | Username for the SSH tunnel. |
+| `gcloud datastream connection-profiles update` | `--forward-ssh-password=FORWARD_SSH_PASSWORD` | OPTIONAL FLAGS | SSH password. |
+| `gcloud datastream connection-profiles update` | `--forward-ssh-private-key=FORWARD_SSH_PRIVATE_KEY` | OPTIONAL FLAGS | SSH private key. |
+| `gcloud datastream connection-profiles update` | `--spanner-host=SPANNER_HOST` | OPTIONAL FLAGS | The regional Spanner endpoint. |
+| `gcloud datastream connection-profiles update` | `--bucket=BUCKET` | OPTIONAL FLAGS | The full project and resource path for Cloud Storage bucket including the name. |
+| `gcloud datastream connection-profiles update` | `--root-path=ROOT_PATH` | OPTIONAL FLAGS | The root path inside the Cloud Storage bucket. |
+| `gcloud datastream connection-profiles update` | `--database-service=DATABASE_SERVICE` | OPTIONAL FLAGS | Database service for the Oracle connection. |
+| `gcloud datastream connection-profiles update` | `--oracle-hostname=ORACLE_HOSTNAME` | OPTIONAL FLAGS | IP or hostname of the oracle source database. |
+| `gcloud datastream connection-profiles update` | `--oracle-port=ORACLE_PORT` | OPTIONAL FLAGS | Network port of the oracle source database. |
+| `gcloud datastream connection-profiles update` | `--oracle-username=ORACLE_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--oracle-ca-certificate=ORACLE_CA_CERTIFICATE` | OPTIONAL FLAGS | PEM-encoded certificate of the CA that signed the source database server's certificate. |
+| `gcloud datastream connection-profiles update` | `--oracle-server-certificate-distinguished-name=ORACLE_SERVER_CERTIFICATE_DISTINGUISHED_NAME` | OPTIONAL FLAGS | The distinguished name (DN) mentioned in the server certificate. |
+| `gcloud datastream connection-profiles update` | `--oracle-password=ORACLE_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--oracle-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--oracle-secret-manager-stored-password=ORACLE_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--dataverse-environment-url=DATAVERSE_ENVIRONMENT_URL` | OPTIONAL FLAGS | Environment URL of the Microsoft Dataverse instance. |
+| `gcloud datastream connection-profiles update` | `--dataverse-oauth-client-id=DATAVERSE_OAUTH_CLIENT_ID` | OPTIONAL FLAGS | OAuth 2.0 Client ID used to connect to Dataverse. |
+| `gcloud datastream connection-profiles update` | `--dataverse-tenant-id=DATAVERSE_TENANT_ID` | OPTIONAL FLAGS | Tenant ID of the Microsoft Dataverse instance. |
+| `gcloud datastream connection-profiles update` | `--dataverse-oauth-client-secret=DATAVERSE_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | OAuth 2.0 Client secret used to connect to Dataverse. |
+| `gcloud datastream connection-profiles update` | `--dataverse-prompt-for-oauth-client-secret` | OPTIONAL FLAGS | Prompt for the OAuth 2.0 Client secret used to connect to Dataverse. |
+| `gcloud datastream connection-profiles update` | `--dataverse-secret-manager-stored-oauth-client-secret=DATAVERSE_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Dataverse. |
+| `gcloud datastream connection-profiles update` | `--mongodb-additional-options=[MONGODB_PROFILE_ADDITIONAL_OPTIONS,...]` | OPTIONAL FLAGS | Specifies additional options for the MongoDB connection. |
+| `gcloud datastream connection-profiles update` | `--mongodb-direct-connection` | OPTIONAL FLAGS | Connect to the mongodb hosts directly and do not try to resolve any of the replicas from the replica set. |
+| `gcloud datastream connection-profiles update` | `--mongodb-host-addresses=IPv4_ADDRESS_OR_HOSTNAME:PORT,[...]` | OPTIONAL FLAGS | IP or hostname and port of the MongoDB source database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-replica-set=MONGODB_REPLICA_SET` | OPTIONAL FLAGS | Replica set of the MongoDB source database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-username=MONGODB_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-ca-certificate=MONGODB_CA_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate of the CA that signed the source database server's certificate. |
+| `gcloud datastream connection-profiles update` | `--mongodb-tls` | OPTIONAL FLAGS | Enable Transport Layer Security for the monogodb connection. |
+| `gcloud datastream connection-profiles update` | `--mongodb-password=MONGODB_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-secret-manager-stored-password=MONGODB_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-srv-connection-format` | OPTIONAL FLAGS | SRV Connection format for the MongoDB source database. |
+| `gcloud datastream connection-profiles update` | `--mongodb-standard-connection-format` | OPTIONAL FLAGS | Standard connection format for the MongoDB source database. |
+| `gcloud datastream connection-profiles update` | `--mysql-hostname=MYSQL_HOSTNAME` | OPTIONAL FLAGS | IP or hostname of the MySQL source database. |
+| `gcloud datastream connection-profiles update` | `--mysql-port=MYSQL_PORT` | OPTIONAL FLAGS | Network port of the MySQL source database. |
+| `gcloud datastream connection-profiles update` | `--mysql-username=MYSQL_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--ca-certificate=CA_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate of the CA that signed the source database server's certificate. |
+| `gcloud datastream connection-profiles update` | `--client-certificate=CLIENT_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate that will be used by the replica to authenticate against the source database server. |
+| `gcloud datastream connection-profiles update` | `--client-key=CLIENT_KEY` | OPTIONAL FLAGS | Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. |
+| `gcloud datastream connection-profiles update` | `--mysql-password=MYSQL_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mysql-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--mysql-secret-manager-stored-password=MYSQL_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-database=POSTGRESQL_DATABASE` | OPTIONAL FLAGS | Database service for the PostgreSQL connection. |
+| `gcloud datastream connection-profiles update` | `--postgresql-hostname=POSTGRESQL_HOSTNAME` | OPTIONAL FLAGS | IP or hostname of the PostgreSQL source database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-port=POSTGRESQL_PORT` | OPTIONAL FLAGS | Network port of the PostgreSQL source database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-username=POSTGRESQL_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-ca-certificate=POSTGRESQL_CA_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate of the CA that signed the source database server's certificate. |
+| `gcloud datastream connection-profiles update` | `--postgresql-server-certificate-hostname=POSTGRESQL_SERVER_CERTIFICATE_HOSTNAME` | OPTIONAL FLAGS | The hostname mentioned in the Subject or SAN extension of the server certificate. |
+| `gcloud datastream connection-profiles update` | `--postgresql-client-certificate=POSTGRESQL_CLIENT_CERTIFICATE` | OPTIONAL FLAGS | x509 PEM-encoded certificate that will be used by the replica to authenticate against the source database server. |
+| `gcloud datastream connection-profiles update` | `--postgresql-client-key=POSTGRESQL_CLIENT_KEY` | OPTIONAL FLAGS | Unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. |
+| `gcloud datastream connection-profiles update` | `--postgresql-password=POSTGRESQL_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--postgresql-secret-manager-stored-password=POSTGRESQL_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--salesforce-domain=SALESFORCE_DOMAIN` | OPTIONAL FLAGS | Domain of the Salesforce organization. |
+| `gcloud datastream connection-profiles update` | `--salesforce-oauth2-client-id=SALESFORCE_OAUTH2_CLIENT_ID` | OPTIONAL FLAGS | OAuth 2.0 Client ID used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-oauth2-client-secret=SALESFORCE_OAUTH2_CLIENT_SECRET` | OPTIONAL FLAGS | OAuth 2.0 Client secret used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-prompt-for-oauth2-client-secret` | OPTIONAL FLAGS | Prompt for the OAuth 2.0 Client secret used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-secret-manager-stored-oauth2-client-secret=SALESFORCE_SECRET_MANAGER_STORED_OAUTH2_CLIENT_SECRET` | OPTIONAL FLAGS | Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-username=SALESFORCE_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--salesforce-password=SALESFORCE_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-secret-manager-stored-password=SALESFORCE_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-prompt-for-security-token` | OPTIONAL FLAGS | Prompt for the security token used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-secret-manager-stored-security-token=SALESFORCE_SECRET_MANAGER_STORED_SECURITY_TOKEN` | OPTIONAL FLAGS | Path to secret manager, storing the security token used to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-security-token=SALESFORCE_SECURITY_TOKEN` | OPTIONAL FLAGS | Security token for the user that Datastream will be using to connect to Salesforce. |
+| `gcloud datastream connection-profiles update` | `--salesforce-marketing-cloud-oauth-client-id=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_ID` | OPTIONAL FLAGS | OAuth 2.0 Client ID used to connect to Salesforce Marketing Cloud. |
+| `gcloud datastream connection-profiles update` | `--salesforce-marketing-cloud-subdomain=SALESFORCE_MARKETING_CLOUD_SUBDOMAIN` | OPTIONAL FLAGS | Subdomain for the Salesforce Marketing Cloud connection. |
+| `gcloud datastream connection-profiles update` | `--salesforce-marketing-cloud-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud. |
+| `gcloud datastream connection-profiles update` | `--salesforce-marketing-cloud-prompt-for-oauth-client-secret` | OPTIONAL FLAGS | Prompt for the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud. |
+| `gcloud datastream connection-profiles update` | `--salesforce-marketing-cloud-secret-manager-stored-oauth-client-secret=SALESFORCE_MARKETING_CLOUD_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | Path to secret manager, storing the OAuth 2.0 Client secret used to connect to Salesforce Marketing Cloud. |
+| `gcloud datastream connection-profiles update` | `--servicenow-instance=SERVICENOW_INSTANCE` | OPTIONAL FLAGS | The instance of the ServiceNow account. |
+| `gcloud datastream connection-profiles update` | `--servicenow-oauth-client-id=SERVICENOW_OAUTH_CLIENT_ID` | OPTIONAL FLAGS | OAuth 2.0 Client ID used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-oauth-client-secret=SERVICENOW_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | OAuth 2.0 Client secret used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-prompt-for-oauth-client-secret` | OPTIONAL FLAGS | Prompt for the OAuth 2.0 Client secret used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-secret-manager-stored-oauth-client-secret=SERVICENOW_SECRET_MANAGER_STORED_OAUTH_CLIENT_SECRET` | OPTIONAL FLAGS | Path to secret manager, storing the OAuth 2.0 Client secret used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-username=SERVICENOW_USERNAME` | OPTIONAL FLAGS | Username used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-password=SERVICENOW_PASSWORD` | OPTIONAL FLAGS | Password used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--servicenow-secret-manager-stored-password=SERVICENOW_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password used to connect to ServiceNow. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-database=SQLSERVER_DATABASE` | OPTIONAL FLAGS | Database service for the SQL Server connection. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-hostname=SQLSERVER_HOSTNAME` | OPTIONAL FLAGS | IP or hostname of the SQL Server source database. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-port=SQLSERVER_PORT` | OPTIONAL FLAGS | Network port of the SQL Server source database. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-username=SQLSERVER_USERNAME` | OPTIONAL FLAGS | Username Datastream will use to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-password=SQLSERVER_PASSWORD` | OPTIONAL FLAGS | Password for the user that Datastream will be using to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-prompt-for-password` | OPTIONAL FLAGS | Prompt for the password used to connect to the database. |
+| `gcloud datastream connection-profiles update` | `--sqlserver-secret-manager-stored-password=SQLSERVER_SECRET_MANAGER_STORED_PASSWORD` | OPTIONAL FLAGS | Path to secret manager, storing the password for the user used to connect to the database. |
+
+## Notes
+
+- The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud datastream connection-profiles update` (added: `CONNECTION_PROFILE_ID --location=LOCATION --type=TYPE --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs: the `update` examples in `gcloud help` pass the passwords on the command line (`--oracle-password`, `--mysql-password`, `--postgresql-password`, `--sqlserver-password`, `--salesforce-password`, `--mongodb-password`, with the sample value `fakepassword`), where a real value stays in the shell history and is visible in the process list; the examples here, and the runnable form where the page has one, use `--oracle-prompt-for-password`, `--mysql-prompt-for-password`, `--postgresql-prompt-for-password`, `--sqlserver-prompt-for-password`, `--salesforce-prompt-for-password`, `--mongodb-prompt-for-password` instead, the alternatives that the SYNOPSIS of the same command lists in the same group (the help describes them as "Prompt for the ..." flags, for example "Prompt for the password used to connect to the database."), so gcloud asks for the value when the command runs. To read the value from Secret Manager instead, use the `--*-secret-manager-stored-*` flag of the same group (see FLAGS).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: beta, ga.
+- Deprecated alpha / beta commands (the 593.0.0 help marks them `(DEPRECATED)` at the start of the DESCRIPTION, which this page leaves out for alpha and beta commands; quoted verbatim): `gcloud beta datastream connection-profiles create`: "Datastream beta version is deprecated. Please use\`gcloud datastream connection-profiles create command instead."; `gcloud beta datastream connection-profiles delete`: "This command has been deprecated. Use gcloud datastream connection\_profiles delete instead."; `gcloud beta datastream connection-profiles describe`: "This command has been deprecated. Use gcloud datastream connection\_profiles describe instead."; `gcloud beta datastream connection-profiles discover`: "Datastream beta version is deprecated. Please use\`gcloud datastream connection-profiles discover command instead."; `gcloud beta datastream connection-profiles list`: "List Datastream connection profiles. Datastream beta version is deprecated. Please use\`gcloud datastream connection-profiles list command instead."; `gcloud beta datastream connection-profiles update`: "Datastream beta version is deprecated. Please use\`gcloud datastream connection-profiles update command instead.". Do not start new work with them; use the command that the quote names, where it names one.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
+- Source: https://docs.cloud.google.com/sdk/gcloud/reference/datastream/connection-profiles (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
+
+## Related
+
+- [README.md](./README.md)
