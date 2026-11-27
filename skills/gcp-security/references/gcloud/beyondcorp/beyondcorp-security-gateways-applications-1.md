@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud beyondcorp security-gateways applications add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications add-iam-policy-binding -
@@ -27,14 +29,14 @@ DESCRIPTION
 
         EXAMPLES
             To add an IAM policy binding for the role of
-            'roles/beyondcorp.sgApplicationUser' for the user 'test-user@gmail.com'
+            'roles/beyondcorp.sgApplicationUser' for the user 'test-user@example.com'
             on a security gateway application 'my-app' under security gateway
             'my-security-gateway':
 
         $ gcloud beyondcorp security-gateways applications \
         add-iam-policy-binding my-app \
         --security-gateway=my-security-gateway \
-        --member='user:test-user@gmail.com' \
+        --member='user:test-user@example.com' \
         --role='roles/beyondcorp.sgApplicationUser' --location=global
 
         To add the same binding with a condition:
@@ -42,7 +44,7 @@ DESCRIPTION
         $ gcloud beyondcorp security-gateways applications \
         add-iam-policy-binding my-app \
         --security-gateway=my-security-gateway \
-        --member='user:test-user@gmail.com' \
+        --member='user:test-user@example.com' \
         --role='roles/beyondcorp.sgApplicationUser' --location=global \
         --condition="expression=request.time < timestamp('2026-01-01T00:00:00Z'),title=expires_2026"
 
@@ -91,9 +93,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -809,6 +811,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications remove-iam-policy-binding
@@ -826,14 +830,14 @@ DESCRIPTION
 
         EXAMPLES
             To remove an IAM policy binding for the role of
-            'roles/beyondcorp.sgApplicationUser' for the user 'test-user@gmail.com'
+            'roles/beyondcorp.sgApplicationUser' for the user 'test-user@example.com'
             on a security gateway application 'my-app' under security gateway
             'my-security-gateway':
 
         $ gcloud beyondcorp security-gateways applications \
         remove-iam-policy-binding my-app \
         --security-gateway=my-security-gateway \
-        --member='user:test-user@gmail.com' \
+        --member='user:test-user@example.com' \
         --role='roles/beyondcorp.sgApplicationUser' --location=global
 
         To remove a binding with a condition:
@@ -841,7 +845,7 @@ DESCRIPTION
         $ gcloud beyondcorp security-gateways applications \
         remove-iam-policy-binding my-app \
         --security-gateway=my-security-gateway \
-        --member='user:test-user@gmail.com' \
+        --member='user:test-user@example.com' \
         --role='roles/beyondcorp.sgApplicationUser' --location=global \
         --condition="expression=request.time < timestamp('2026-01-01T00:00:00Z'),title=expires_2026"
 
@@ -890,13 +894,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -967,6 +971,8 @@ NOTES
 
 ### gcloud beyondcorp security-gateways applications set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud beyondcorp security-gateways applications set-iam-policy - set the
@@ -979,14 +985,6 @@ SYNOPSIS
 
 DESCRIPTION
     Sets the IAM policy for the given security gateway application.
-
-EXAMPLES
-    The following command will read an IAM policy defined in a JSON file
-    'policy.json' and set it for the security gateway application with ID
-    my-security-gateway-application:
-
-        $ gcloud beyondcorp security-gateways applications set-iam-policy \
-            my-security-gateway-application policy.json --location=global
 
 POSITIONAL ARGUMENTS
      Application resource - The security gateway application for which to set
@@ -1055,22 +1053,16 @@ NOTES
             set-iam-policy
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud beyondcorp security-gateways applications set-iam-policy my-security-gateway-application policy.json \
-    --location=global \
-    --security-gateway=my-security-gateway
-```
-
 ## Notes
 
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To see the current policy, use the `get-iam-policy` command of the same group where it exists. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `applications describe` positional argument gives the form `projects/{project_id}/locations/global/securityGateway/{security_gateway_id}/applications/{application_id}`; the collection is plural: `projects/{project_id}/locations/global/securityGateways/{security_gateway_id}/applications/{application_id}` (Discovery document `beyondcorp` v1: `projects/{projectsId}/locations/{locationsId}/securityGateways/{securityGatewaysId}`; the `create`, `delete` and `update` pages of this group also use `securityGateways`).
 - Incomplete example: the `create`, `delete`, `describe` and `list` examples give only the command; gcloud 593.0.0 fails with "argument (APPLICATION : --location=LOCATION --security-gateway=SECURITY_GATEWAY): Must be specified." (`list`: "argument (--security-gateway : --location): Must be specified."). Add the required arguments (see SYNOPSIS and FLAGS on this page).
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the `get-iam-policy` and `set-iam-policy` example omits `--security-gateway`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [security-gateway]" without it, so the runnable form adds `--security-gateway=my-security-gateway`, the security gateway of the `add-iam-policy-binding` and `remove-iam-policy-binding` examples on this page.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (runnable form only; the help text above is verbatim): the `get-iam-policy` example omits `--security-gateway`, which the SYNOPSIS requires for the resource (no property sets it); gcloud 593.0.0 fails with "Failed to find attribute [security-gateway]" without it, so the runnable form adds `--security-gateway=my-security-gateway`, the security gateway of the `add-iam-policy-binding` and `remove-iam-policy-binding` examples on this page.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beyondcorp/security-gateways/applications (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

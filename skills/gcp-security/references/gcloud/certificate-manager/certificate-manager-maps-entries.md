@@ -405,6 +405,8 @@ NOTES
 
 ### gcloud certificate-manager maps entries update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires (`ENTRY --location=LOCATION --map=MAP`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud certificate-manager maps entries update - update a certificate map
@@ -516,11 +518,11 @@ OTHER FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud certificate-manager maps entries update --clear-labels
+              $ gcloud certificate-manager maps entries update ENTRY --location=LOCATION --map=MAP --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud certificate-manager maps entries update --clear-labels \
+              $ gcloud certificate-manager maps entries update ENTRY --location=LOCATION --map=MAP --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -684,9 +686,10 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud certificate-manager maps entries update` (added: `ENTRY --location=LOCATION --map=MAP`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders. Replace them with your values.
 - Incomplete example: the `gcloud certificate-manager maps entries create simple-entry` example omits `--hostname` and `--set-primary`, one of which the SYNOPSIS requires (gcloud 593.0.0: "Exactly one of (--hostname | --set-primary) must be specified."). Add one of them (see FLAGS on this page).
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/certificate-manager/maps/entries (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

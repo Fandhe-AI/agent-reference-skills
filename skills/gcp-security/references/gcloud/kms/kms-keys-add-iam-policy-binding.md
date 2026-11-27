@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud kms keys add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples use placeholders for principals on real email domains and use the `ROLE_ID` placeholder, also in their descriptions, for role IDs that are not in the IAM roles reference (Notes); the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud kms keys add-iam-policy-binding - add IAM policy binding for a kms
@@ -27,21 +29,21 @@ DESCRIPTION
     at least one member, a role, and an optional condition.
 
 EXAMPLES
-    To add an IAM policy binding for the role of 'roles/editor' for the user
-    'test-user@gmail.com' on the key frodo with the keyring fellowship and
+    To add an IAM policy binding for the role of 'ROLE_ID' for the user
+    'PRINCIPAL_EMAIL' on the key frodo with the keyring fellowship and
     location global, run:
 
         $ gcloud kms keys add-iam-policy-binding frodo \
             --keyring='fellowship' --location='global' \
-            --member='user:test-user@gmail.com' --role='roles/editor'
+            --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
     To add an IAM policy binding which expires at the end of the year 2018 for
-    the role of 'roles/cloudkms.signer' and the user 'test-user@gmail.com' on a
+    the role of 'roles/cloudkms.signer' and the user 'PRINCIPAL_EMAIL' on a
     the key frodo with the keyring fellowship and location global, run:
 
         $ gcloud kms keys add-iam-policy-binding frodo \
             --keyring='fellowship' --location='global' \
-            --member='user:test-user@gmail.com' \
+            --member='user:PRINCIPAL_EMAIL' \
             --role='roles/cloudkms.signer' \
             --condition='expression=request.time <
          timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
@@ -94,9 +96,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -169,13 +171,13 @@ NOTES
         $ gcloud beta kms keys add-iam-policy-binding
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
+Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
 
 ```bash
 gcloud kms keys add-iam-policy-binding frodo \
     --keyring='fellowship' \
     --location='global' \
-    --member='user:test-user@gmail.com' \
+    --member='user:PRINCIPAL_EMAIL' \
     --role='roles/cloudkms.signer' \
     --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
 ```
@@ -212,9 +214,12 @@ SYNOPSIS
 
 ## Notes
 
+- Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/kms/keys/add-iam-policy-binding (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

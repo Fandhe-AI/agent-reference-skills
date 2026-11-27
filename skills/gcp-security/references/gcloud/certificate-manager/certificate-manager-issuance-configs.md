@@ -380,6 +380,8 @@ NOTES
 
 ### gcloud certificate-manager issuance-configs update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` example in the flag descriptions that `gcloud help` writes on one line with the command adds the arguments that the SYNOPSIS requires (`CERTIFICATE_ISSUANCE_CONFIG --location=LOCATION`); the other `--clear-labels` example is left verbatim (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud certificate-manager issuance-configs update - update a Certificate
@@ -461,7 +463,7 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud certificate-manager issuance-configs update --clear-labels
+              $ gcloud certificate-manager issuance-configs update CERTIFICATE_ISSUANCE_CONFIG --location=LOCATION --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
@@ -637,8 +639,9 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud certificate-manager issuance-configs update` (added: `CERTIFICATE_ISSUANCE_CONFIG --location=LOCATION`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); this page adds them to the examples that `gcloud help` writes on one line with the command, as the SYNOPSIS placeholders. Replace them with your values. The other `--clear-labels` examples (one in `gcloud certificate-manager issuance-configs update`) are left verbatim and also omit them; add the same arguments when you run one.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/certificate-manager/issuance-configs (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
