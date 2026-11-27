@@ -25,8 +25,10 @@ location:GEOGRAPHY,average_temperature:INTEGER,month:STRING,inches_of_rain:NUMER
 
 ### Create a Cloud Storage bucket
 
+Adapted (not in the official docs): the command adds `--location=LOCATION` so that the bucket is created in the same region as the `average_weather` dataset (see Notes).
+
 ```bash
-gcloud storage buckets create gs://bucketName/
+gcloud storage buckets create gs://bucketName/ --location=LOCATION
 ```
 
 ### Create the JSON schema file (`jsonSchema.json`)
@@ -225,7 +227,7 @@ SELECT * FROM projectId.average_weather.average_weather
 - Airflow 2 only: the DAG passes `schedule_interval`. The Apache Airflow 3.0.0 release notes say "``schedule_interval`` and ``timetable`` are removed; use ``schedule`` exclusively." (https://raw.githubusercontent.com/apache/airflow/3.0.0/RELEASE_NOTES.rst, retrieved 2026-11-28); the argument was deprecated in Airflow 2.4.0 in favor of `schedule`. Managed Airflow (Gen 3) provides environments with Airflow 2 and Airflow 3 (https://docs.cloud.google.com/composer/docs/composer-versioning-overview, retrieved 2026-11-28), so run the example in an environment with Airflow 2, or pass `schedule=` instead of `schedule_interval=` in an environment with Airflow 3. The DAG is kept verbatim. Source inconsistency: the prerequisites say "You can use any version of Managed Airflow with this guide", while the DAG uses these Airflow 2 APIs.
 - Airflow 2 only: the DAG imports `days_ago` from `airflow.utils.dates`. In Airflow 2.10.5 the function warns "Function `days_ago` is deprecated and will be removed in Airflow 3.0. You can achieve equivalent behavior with `pendulum.today('UTC').add(days=-N, ...)`" (https://raw.githubusercontent.com/apache/airflow/2.10.5/airflow/utils/dates.py, retrieved 2026-11-28), and `airflow.utils.dates` in Airflow 3.0.0 no longer defines it (https://raw.githubusercontent.com/apache/airflow/3.0.0/airflow-core/src/airflow/utils/dates.py, retrieved 2026-11-28), so the import fails in an environment with Airflow 3.
 - Prerequisites: an existing Managed Airflow environment (any Managed Airflow version works with this guide); the Managed Service for Apache Airflow, Dataflow, Cloud Storage and BigQuery APIs enabled; roles to manage the environment bucket and run DAGs, to create a bucket and objects, to create a BigQuery dataset and table, and to view Dataflow jobs; and an environment service account that can create Dataflow jobs, access the bucket, and read and update the BigQuery table.
-- The bucket and the BigQuery resources must be in the same Compute Engine region. The source's `gcloud storage buckets create gs://bucketName/` example sets no location; its Console steps select **Region** as the location type.
+- Corrected from the official docs: the source's `gcloud storage buckets create gs://bucketName/` sets no location, while the page requires the bucket and the BigQuery resources to be in the same Compute Engine region and its Console steps select **Region** as the location type. The gcloud 593.0.0 help of `gcloud storage buckets create` says of `--location`: "If not specified, the location used by Cloud Storage is us. A bucket's location cannot be changed after creation." (the command's help is in the `gcp-storage` skill), so the example adds `--location=LOCATION`. Use the same region as the `bq --location=LOCATION mk` dataset.
 - Make sure there are no blank lines at the end of `inputFile.txt` to avoid a Dataflow error.
 - Source inconsistency: the text introduces `DataflowTemplateOperator` (and the section heading "Configure DataflowTemplateOperator"), while the DAG imports and uses `DataflowTemplatedJobStartOperator` from `airflow.providers.google.cloud.operators.dataflow`. The DAG is kept verbatim. The docstring says "four Airflow variables" but lists three.
 - The source writes the `jsonSchema.json` block with a `bash` language tag; the content is unchanged and tagged `json` here. The `inputFile.txt` block has no language tag in the source and is tagged `text`; the UDF keeps the source's `javascript` tag.
