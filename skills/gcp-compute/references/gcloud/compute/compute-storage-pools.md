@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute storage-pools create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute storage-pools create - create a storage pool
@@ -35,7 +37,8 @@ EXAMPLES
 
         $ gcloud compute storage-pools create my-storage-pool \
             --storage-pool-type=hyperdisk-throughput \
-            --provisioned-capacity=10TB --provisioned-throughput=200
+            --provisioned-capacity=10TB --provisioned-throughput=200 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - The name of the storage pool you want to create.
@@ -144,6 +147,8 @@ NOTES
 
 ### gcloud compute storage-pools delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`STORAGE_POOL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute storage-pools delete - delete a storage pool
@@ -156,10 +161,11 @@ DESCRIPTION
     Deleta a storage pool.
 
 EXAMPLES
-    To delete a single storage pool named my-storage-pool, run the following
+    To delete a single storage pool named STORAGE_POOL_ID, run the following
     command:
 
-        $ gcloud compute storage-pools delete my-storage-pool
+        $ gcloud compute storage-pools delete STORAGE_POOL_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - Name of the storage pool you want to delete. The
@@ -221,6 +227,8 @@ NOTES
 
 ### gcloud compute storage-pools describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`STORAGE_POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute storage-pools describe - describe a storage pool
@@ -236,7 +244,8 @@ EXAMPLES
     To retrieve a single storage pool and print its properties, run the
     following command:
 
-        $ gcloud compute storage-pools describe my-storage-pool
+        $ gcloud compute storage-pools describe STORAGE_POOL_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - Name of the storage pool you want to inspect. The
@@ -293,6 +302,8 @@ NOTES
 
 ### gcloud compute storage-pools get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`STORAGE_POOL_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute storage-pools get-iam-policy - get the IAM policy of a
@@ -310,7 +321,8 @@ EXAMPLES
     The following command retrieves the IAM configuration of the specified
     storage pool.
 
-        $ gcloud compute storage-pools get-iam-policy my-storage-pool
+        $ gcloud compute storage-pools get-iam-policy STORAGE_POOL_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - Storage pool you want to get the IAM permissions
@@ -566,6 +578,8 @@ NOTES
 
 ### gcloud compute storage-pools set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute storage-pools set-iam-policy - set the IAM policy of the
@@ -577,13 +591,6 @@ SYNOPSIS
 
 DESCRIPTION
     Set the IAM policy of the given storage pool.
-
-EXAMPLES
-    The following command sets the IAM configuration of the specified storage
-    pool with the specified policy file.
-
-        $ gcloud compute storage-pools set-iam-policy my-storage-pool \
-            policy.json
 
 POSITIONAL ARGUMENTS
      Storage pool resource - Storage pool you want to get the IAM permissions
@@ -645,7 +652,16 @@ NOTES
         $ gcloud beta compute storage-pools set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud compute storage-pools get-iam-policy STORAGE_POOL_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute storage-pools update
+
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`STORAGE_POOL_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -666,11 +682,12 @@ DESCRIPTION
     Update a storage pool.
 
 EXAMPLES
-    To update the size of a storage pool named 'my-storage-pool', run the
+    To update the size of a storage pool named 'STORAGE_POOL_ID', run the
     following command:
 
-        $ gcloud compute storage-pools update my-storage-pool \
-            --provisioned-capacity=20TB
+        $ gcloud compute storage-pools update STORAGE_POOL_ID \
+            --provisioned-capacity=20TB \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Storage pool resource - Storage pool you want to update. The arguments in
@@ -998,8 +1015,12 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`STORAGE_POOL_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/storage-pools (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute snapshots add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`SNAPSHOT_NAME_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots add-iam-policy-binding - add IAM policy binding to
@@ -27,22 +29,23 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of 'roles/compute.securityAdmin'
-    for the user 'test-user@gmail.com' with snapshot 'my-snapshot', run:
+    for the user 'PRINCIPAL_EMAIL' with snapshot 'SNAPSHOT_NAME_ID', run:
 
-        $ gcloud compute snapshots add-iam-policy-binding my-snapshot \
-            --member='user:test-user@gmail.com' \
-            --role='roles/compute.securityAdmin'
+        $ gcloud compute snapshots add-iam-policy-binding SNAPSHOT_NAME_ID \
+            --member='user:PRINCIPAL_EMAIL' \
+            --role='roles/compute.securityAdmin' \
+            --project=PROJECT_ID
 
     To add an IAM policy binding which expires at the end of the year 2018 for
     the role of 'roles/compute.securityAdmin' and the user
-    'test-user@gmail.com' with snapshot 'my-snapshot', run:
+    'PRINCIPAL_EMAIL' with snapshot 'SNAPSHOT_NAME_ID', run:
 
-        $ gcloud compute snapshots add-iam-policy-binding my-snapshot \
-            --member='user:test-user@gmail.com' \
+        $ gcloud compute snapshots add-iam-policy-binding SNAPSHOT_NAME_ID \
+            --member='user:PRINCIPAL_EMAIL' \
             --role='roles/compute.securityAdmin' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
-        tion=Expires at midnight on 2018-12-31'
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -71,9 +74,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
      --role=ROLE
         Role name to assign to the principal. The role name is the complete
@@ -140,16 +143,9 @@ NOTES
         $ gcloud beta compute snapshots add-iam-policy-binding
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute snapshots add-iam-policy-binding my-snapshot \
-    --member='user:test-user@gmail.com' \
-    --role='roles/compute.securityAdmin' \
-    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
-```
-
 ### gcloud compute snapshots add-labels
+
+Adapted (not in the official docs): in this help text, the `add-labels` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -168,17 +164,20 @@ EXAMPLES
     To add key-value pairs k0=v0 and k1=v1 to 'example-snapshot'
 
         $ gcloud compute snapshots add-labels example-snapshot \
-            --labels=k0=v0,k1=v1
+            --labels=k0=v0,k1=v1 \
+            --project=PROJECT_ID
 
     Labels can be used to identify the snapshot and to filter them. To find a
     snapshot labeled with key-value pair k1, v2
 
-        $ gcloud compute snapshots list --filter='labels.k1:v2'
+        $ gcloud compute snapshots list --filter='labels.k1:v2' \
+            --project=PROJECT_ID
 
     To list only the labels when describing a resource, use --format
 
         $ gcloud compute snapshots describe example-snapshot \
-            --format='default(labels)'
+            --format='default(labels)' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -205,6 +204,8 @@ NOTES
 ```
 
 ### gcloud compute snapshots create
+
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -236,11 +237,12 @@ DESCRIPTION
     https://cloud.google.com/compute/docs/disks/create-snapshots.
 
 EXAMPLES
-    To create a snapshot 'my-snap' from a disk 'my-disk' in zone 'us-east1-a',
+    To create a snapshot 'NAME_ID' from a disk 'my-disk' in zone 'us-east1-a',
     run:
 
-        $ gcloud compute snapshots create my-snap --source-disk=my-disk \
-          --source-disk-zone=us-east1-a
+        $ gcloud compute snapshots create NAME_ID --source-disk=my-disk \
+          --source-disk-zone=us-east1-a \
+          --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -432,6 +434,8 @@ NOTES
 
 ### gcloud compute snapshots delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots delete - delete Compute Engine snapshots
@@ -448,13 +452,15 @@ EXAMPLES
     To delete Compute Engine snapshots with the names 'snapshot-1' and
     'snapshot-2', run:
 
-        $ gcloud compute snapshots delete snapshot-1 snapshot-2
+        $ gcloud compute snapshots delete snapshot-1 snapshot-2 \
+            --project=PROJECT_ID
 
     To list all snapshots that were created before a specific date, use the
     --filter flag with the gcloud compute snapshots list command.
 
         $ gcloud compute snapshots list \
-            --filter="creationTimestamp<'2017-01-01'"
+            --filter="creationTimestamp<'2017-01-01'" \
+            --project=PROJECT_ID
 
     For more information on how to use --filter with the list command, run $
     gcloud topic filters.
@@ -480,6 +486,8 @@ NOTES
 ```
 
 ### gcloud compute snapshots describe
+
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -512,13 +520,15 @@ EXAMPLES
     To run gcloud compute snapshots describe, you'll need the name of a
     snapshot. To list existing snapshots by name, run:
 
-        $ gcloud compute snapshots list
+        $ gcloud compute snapshots list \
+            --project=PROJECT_ID
 
     To display specific details of an existing Compute Engine snapshot (like
     its creation time, status, and storage details), run:
 
         $ gcloud compute snapshots describe SNAPSHOT_NAME \
-            --format="table(creationTimestamp, status, storageBytesStatus)"
+            --format="table(creationTimestamp, status, storageBytesStatus)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -542,6 +552,8 @@ NOTES
 
 ### gcloud compute snapshots get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SNAPSHOT_NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots get-iam-policy - get the IAM policy for a Compute
@@ -562,7 +574,8 @@ DESCRIPTION
 EXAMPLES
     To print the IAM policy for a given snapshot, run:
 
-        $ gcloud compute snapshots get-iam-policy my-snapshot
+        $ gcloud compute snapshots get-iam-policy SNAPSHOT_NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Snapshot resource - The snapshot to display the IAM policy for. This
@@ -719,6 +732,8 @@ NOTES
 
 ### gcloud compute snapshots remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`SNAPSHOT_NAME_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots remove-iam-policy-binding - remove IAM policy
@@ -737,23 +752,24 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of
-    'roles/compute.securityAdmin' for the user 'test-user@gmail.com' with
-    snapshot 'my-snapshot', run:
+    'roles/compute.securityAdmin' for the user 'PRINCIPAL_EMAIL' with
+    snapshot 'SNAPSHOT_NAME_ID', run:
 
-        $ gcloud compute snapshots remove-iam-policy-binding my-snapshot \
-            --member='user:test-user@gmail.com' \
-            --role='roles/compute.securityAdmin'
+        $ gcloud compute snapshots remove-iam-policy-binding SNAPSHOT_NAME_ID \
+            --member='user:PRINCIPAL_EMAIL' \
+            --role='roles/compute.securityAdmin' \
+            --project=PROJECT_ID
 
     To remove an IAM policy binding which expires at the end of the year 2018
     for the role of 'roles/compute.securityAdmin' and the user
-    'test-user@gmail.com' with snapshot 'my-snapshot', run:
+    'PRINCIPAL_EMAIL' with snapshot 'SNAPSHOT_NAME_ID', run:
 
-        $ gcloud compute snapshots remove-iam-policy-binding my-snapshot \
-            --member='user:test-user@gmail.com' \
+        $ gcloud compute snapshots remove-iam-policy-binding SNAPSHOT_NAME_ID \
+            --member='user:PRINCIPAL_EMAIL' \
             --role='roles/compute.securityAdmin' \
             --condition='expression=request.time <
-         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,descrip\
-        tion=Expires at midnight on 2018-12-31'
+         timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -782,13 +798,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
      --role=ROLE
         The role to remove the principal from.
@@ -856,16 +872,9 @@ NOTES
         $ gcloud beta compute snapshots remove-iam-policy-binding
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud compute snapshots remove-iam-policy-binding my-snapshot \
-    --member='user:test-user@gmail.com' \
-    --role='roles/compute.securityAdmin' \
-    --condition='expression=request.time < timestamp("2019-01-01T00:00:00Z"),title=expires_end_of_2018,description=Expires at midnight on 2018-12-31'
-```
-
 ### gcloud compute snapshots remove-labels
+
+Adapted (not in the official docs): in this help text, the `remove-labels` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -884,17 +893,20 @@ EXAMPLES
     To remove existing labels with key k0 and k1 from 'example-snapshot'
 
         $ gcloud compute snapshots remove-labels example-snapshot \
-            --labels=k0,k1
+            --labels=k0,k1 \
+            --project=PROJECT_ID
 
     Labels can be used to identify the snapshot and to filter them. To find a
     snapshot labeled with key-value pair k1, v2
 
-        $ gcloud compute snapshots list --filter='labels.k1:v2'
+        $ gcloud compute snapshots list --filter='labels.k1:v2' \
+            --project=PROJECT_ID
 
     To list only the labels when describing a resource, use --format
 
         $ gcloud compute snapshots describe example-snapshot \
-            --format='default(labels)'
+            --format='default(labels)' \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -927,6 +939,8 @@ NOTES
 
 ### gcloud compute snapshots set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots set-iam-policy - set the IAM policy for a Compute
@@ -941,11 +955,6 @@ DESCRIPTION
     file.
 
 EXAMPLES
-    The following command will read am IAM policy defined in a JSON file
-    'policy.json' and set it for the snapshot my-snapshot:
-
-        $ gcloud compute snapshots set-iam-policy my-snapshot policy.json
-
     See https://cloud.google.com/iam/docs/managing-policies for details of the
     policy file format and contents.
 
@@ -995,7 +1004,16 @@ NOTES
         $ gcloud beta compute snapshots set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud compute snapshots get-iam-policy SNAPSHOT_NAME_ID \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute snapshots test-iam-permissions
+
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -1015,7 +1033,8 @@ EXAMPLES
     snapshot my-snapshot, run:
 
         $ gcloud compute snapshots test-iam-permissions my-snapshot \
-            --permissions=compute.snapshots.get
+            --permissions=compute.snapshots.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Snapshot resource - The snapshot for which to test permissions. This
@@ -1062,6 +1081,8 @@ NOTES
 
 ### gcloud compute snapshots update
 
+Adapted (not in the official docs): in this help text, the `--clear-labels` examples in the flag descriptions add the arguments that the SYNOPSIS requires and the target project (`SNAPSHOT_NAME --project=PROJECT_ID`); the `update` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots update - update a Compute Engine snapshot
@@ -1079,18 +1100,21 @@ EXAMPLES
     To update labels k0 and k1 and remove labels with key k3, run:
 
         $ gcloud compute snapshots update example-snapshot \
-            --update-labels=k0=value1,k1=value2 --remove-labels=k3
+            --update-labels=k0=value1,k1=value2 --remove-labels=k3 \
+            --project=PROJECT_ID
 
         `_k0_` and `_k1_` will be added as new labels if not already present.
 
     Labels can be used to identify the snapshot and to filter them like:
 
-        $ gcloud compute snapshots list --filter='labels.k1:value2'
+        $ gcloud compute snapshots list --filter='labels.k1:value2' \
+            --project=PROJECT_ID
 
     To list only the labels when describing a resource, use --format:
 
         $ gcloud compute snapshots describe example-snapshot \
-            --format="default(labels)"
+            --format="default(labels)" \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -1114,11 +1138,11 @@ FLAGS
 
           For example, to remove all labels:
 
-              $ gcloud compute snapshots update --clear-labels
+              $ gcloud compute snapshots update SNAPSHOT_NAME --project=PROJECT_ID --clear-labels
 
           To remove all existing labels and create two new labels, foo and baz:
 
-              $ gcloud compute snapshots update --clear-labels \
+              $ gcloud compute snapshots update SNAPSHOT_NAME --project=PROJECT_ID --clear-labels \
                 --update-labels foo=bar,baz=qux
 
        --remove-labels=[KEY,...]
@@ -1144,6 +1168,8 @@ NOTES
 
 ### gcloud compute snapshots update-kms-key
 
+Adapted (not in the official docs): in this help text, the `update-kms-key` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute snapshots update-kms-key - update the KMS key of a Compute
@@ -1163,7 +1189,8 @@ DESCRIPTION
 EXAMPLES
     To update the KMS key of a snapshot named example-snapshot-1, run:
 
-        $ gcloud compute snapshots update-kms-key example-snapshot-1
+        $ gcloud compute snapshots update-kms-key example-snapshot-1 \
+            --project=PROJECT_ID
 
     To update the KMS key of a snapshot named example-snapshot-2 to a new KMS
     key named example-key in a key ring named example-key-ring in the global
@@ -1171,7 +1198,8 @@ EXAMPLES
 
         $ gcloud compute snapshots update-kms-key example-snapshot-2 \
             --kms-key=example-key --kms-keyring=example-key-ring \
-            --kms-location=global
+            --kms-location=global \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      SNAPSHOT_NAME
@@ -1551,11 +1579,19 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`SNAPSHOT_NAME_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-labels` / `create` / `delete` / `remove-labels` / `update` / `update-kms-key` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`, `SNAPSHOT_NAME_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (labels examples in flag descriptions): the `--clear-labels` examples in the flag descriptions of `gcloud compute snapshots update` (added: `SNAPSHOT_NAME --project=PROJECT_ID`) give only the command and the labels flags, without the resource and the arguments that the SYNOPSIS requires (they are the common labels help of gcloud); the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Deprecated (quoted from the 593.0.0 help; the migration target is the one the help names): `gcloud compute snapshots create --csek-key-file`: "The --csek-key-file flag is deprecated."; `gcloud compute snapshots create --source-disk-key-file`: "The --source-disk-key-file flag is deprecated."; `gcloud compute snapshots create --source-instant-snapshot-key-file`: "The --source-instant-snapshot-key-file flag is deprecated."; `gcloud compute snapshots list NAME`: "Argument NAME is deprecated. Use --filter="name=( 'NAME' ... )" instead."; `gcloud compute snapshots list --regexp`: "Flag --regexp is deprecated. Use --filter="name~'REGEXP'" instead.".
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (the help text above is verbatim): the `--kms-location` description of the GA `snapshots create` lists "provide the argument --region on the command line" as a way to set the kms-location attribute, but `--region` is not in the GA SYNOPSIS (gcloud 593.0.0 rejects it on the GA command); set the location with `--kms-location` or a fully specified `--kms-key`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/snapshots (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

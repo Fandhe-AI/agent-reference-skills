@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute sole-tenancy node-groups add-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`NODE_GROUP_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups add-iam-policy-binding - add IAM
@@ -25,12 +27,13 @@ DESCRIPTION
 
 EXAMPLES
     To add an IAM policy binding for the role of 'roles/compute.admin' for the
-    user 'test-user@gmail.com' with node group 'my-node-group' and zone 'ZONE',
+    user 'PRINCIPAL_EMAIL' with node group 'NODE_GROUP_ID' and zone 'ZONE',
     run:
 
         $ gcloud compute sole-tenancy node-groups add-iam-policy-binding \
-            my-node-group --zone=ZONE --member='user:test-user@gmail.com' \
-            --role='roles/compute.admin'
+            NODE_GROUP_ID --zone=ZONE --member='user:PRINCIPAL_EMAIL' \
+            --role='roles/compute.admin' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -73,9 +76,9 @@ REQUIRED FLAGS
         The principal to add the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -112,6 +115,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups create
 
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups create - create a Compute Engine
@@ -135,8 +140,9 @@ DESCRIPTION
 EXAMPLES
     To create a node group, run:
 
-        $ gcloud compute sole-tenancy node-groups create my-node-group \
-            --node-template=example-template --target-size=4
+        $ gcloud compute sole-tenancy node-groups create NAME_ID \
+            --node-template=example-template --target-size=4 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -264,6 +270,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups delete
 
+Adapted (not in the official docs): in this help text, the `delete` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups delete - delete a Compute Engine
@@ -279,7 +287,8 @@ DESCRIPTION
 EXAMPLES
     To delete a node group, run:
 
-        $ gcloud compute sole-tenancy node-groups delete my-node-group
+        $ gcloud compute sole-tenancy node-groups delete NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -325,6 +334,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups describe
 
+Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups describe - describe a Compute
@@ -340,7 +351,8 @@ DESCRIPTION
 EXAMPLES
     To describe a node group, run:
 
-        $ gcloud compute sole-tenancy node-groups describe my-node-group
+        $ gcloud compute sole-tenancy node-groups describe NAME_ID \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -386,6 +398,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups get-iam-policy
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the `get-iam-policy` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NODE_GROUP_ID`), for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups get-iam-policy - get the IAM policy
@@ -408,7 +422,8 @@ EXAMPLES
     To print the IAM policy for a given node group, run:
 
         $ gcloud compute sole-tenancy node-groups get-iam-policy \
-            my-node-group --zone=ZONE
+            NODE_GROUP_ID --zone=ZONE \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Node group resource - The node group for which to display the IAM policy.
@@ -664,6 +679,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups perform-maintenance
 
+Adapted (not in the official docs): in this help text, the `perform-maintenance` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups perform-maintenance - perform
@@ -681,8 +698,9 @@ EXAMPLES
     To perform maintenance on nodes in a node group, run:
 
         $ gcloud compute sole-tenancy node-groups perform-maintenance \
-            my-node-group --nodes=node-1,node-2 \
-            --start-time=2023-05-01T00:00:00.000-08:00
+            NAME_ID --nodes=node-1,node-2 \
+            --start-time=2023-05-01T00:00:00.000-08:00 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -736,6 +754,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups remove-iam-policy-binding
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`), use placeholders for principals on real email domains and name the existing resources with placeholders (`NODE_GROUP_ID`), also in their descriptions; the other email addresses and domains on real email domains use the reserved `example.com` domain; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups remove-iam-policy-binding - remove
@@ -751,12 +771,13 @@ DESCRIPTION
 
 EXAMPLES
     To remove an IAM policy binding for the role of 'roles/compute.admin' for
-    the user 'test-user@gmail.com' with node group 'my-node-group' and zone
+    the user 'PRINCIPAL_EMAIL' with node group 'NODE_GROUP_ID' and zone
     'ZONE', run:
 
         $ gcloud compute sole-tenancy node-groups \
-            remove-iam-policy-binding my-node-group --zone=ZONE \
-            --member='user:test-user@gmail.com' --role='roles/compute.admin'
+            remove-iam-policy-binding NODE_GROUP_ID --zone=ZONE \
+            --member='user:PRINCIPAL_EMAIL' --role='roles/compute.admin' \
+            --project=PROJECT_ID
 
     See https://cloud.google.com/iam/docs/managing-policies for details of
     policy role and member types.
@@ -799,13 +820,13 @@ REQUIRED FLAGS
         The principal to remove the binding for. Should be of the form
         user|group|serviceAccount:email or domain:domain.
 
-        Examples: user:test-user@gmail.com, group:admins@example.com,
-        serviceAccount:test123@example.domain.com, or
-        domain:example.domain.com.
+        Examples: user:test-user@example.com, group:admins@example.com,
+        serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com, or
+        domain:example.com.
 
         Deleted principals have an additional deleted: prefix and a ?uid=UID
         suffix, where UID is a unique identifier for the principal. Example:
-        deleted:user:test-user@gmail.com?uid=123456789012345678901.
+        deleted:user:test-user@example.com?uid=123456789012345678901.
 
         Some resources also accept the following special values:
         * allUsers - Special identifier that represents anyone who is on the
@@ -840,6 +861,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups set-iam-policy
 
+Adapted (not in the official docs): in this help text, the `set-iam-policy` example is removed because it replaces the whole IAM policy; the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups set-iam-policy - set the IAM policy
@@ -854,12 +877,6 @@ DESCRIPTION
     file.
 
 EXAMPLES
-    The following command will read am IAM policy defined in a JSON file
-    'policy.json' and set it for the node group my-node-group:
-
-        $ gcloud compute sole-tenancy node-groups set-iam-policy \
-            my-node-group --zone=ZONE policy.json
-
     See https://cloud.google.com/iam/docs/managing-policies for details of the
     policy file format and contents.
 
@@ -923,7 +940,17 @@ NOTES
         $ gcloud beta compute sole-tenancy node-groups set-iam-policy
 ```
 
+Adapted (not in the official docs): read-only example in place of the removed `set-iam-policy` example; it shows the current IAM policy of the same resource and changes nothing (see Notes).
+
+```bash
+gcloud compute sole-tenancy node-groups get-iam-policy NODE_GROUP_ID \
+    --zone=ZONE \
+    --project=PROJECT_ID
+```
+
 ### gcloud compute sole-tenancy node-groups simulate-maintenance-event
+
+Adapted (not in the official docs): in this help text, the `simulate-maintenance-event` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -941,7 +968,8 @@ EXAMPLES
     To simulate maintenance of a node group, run:
 
         $ gcloud compute sole-tenancy node-groups \
-            simulate-maintenance-event my-node-group --nodes=example-nodes
+            simulate-maintenance-event NAME_ID --nodes=example-nodes \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -996,6 +1024,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups test-iam-permissions
 
+Adapted (not in the official docs): in this help text, the IAM policy examples name the target project (`--project=PROJECT_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups test-iam-permissions - test IAM
@@ -1014,7 +1044,8 @@ EXAMPLES
     group, run:
 
         $ gcloud compute sole-tenancy node-groups test-iam-permissions \
-            my-node-group --zone=ZONE --permissions=compute.nodeGroups.get
+            my-node-group --zone=ZONE --permissions=compute.nodeGroups.get \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      Node group resource - The ID of the node group to test the IAM permissions
@@ -1075,6 +1106,8 @@ NOTES
 
 ### gcloud compute sole-tenancy node-groups update
 
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NAME_ID`); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute sole-tenancy node-groups update - update a Compute Engine
@@ -1095,8 +1128,9 @@ DESCRIPTION
 EXAMPLES
     To update a node group to have two more nodes, run:
 
-        $ gcloud compute sole-tenancy node-groups update my-node-group \
-            --add-nodes=2
+        $ gcloud compute sole-tenancy node-groups update NAME_ID \
+            --add-nodes=2 \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -1544,8 +1578,15 @@ SYNOPSIS
 
 ## Notes
 
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs (IAM policy examples): the `add-iam-policy-binding` / `remove-iam-policy-binding` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and a same-named resource in another project could get the binding changed; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name). Existing resources that these examples name with fixed names (such as `my-auth-provider`) are written as placeholders (`NODE_GROUP_ID`), also in their descriptions.
+- Removed from the official examples: the `set-iam-policy` example in `gcloud help` replaces the whole IAM policy of the resource with a local file, so running it with a file that lacks the existing bindings revokes them. To grant or revoke one role, use the `add-iam-policy-binding` / `remove-iam-policy-binding` commands of the same group where they exist; to replace a whole policy, follow the official IAM guide (https://cloud.google.com/iam/docs/managing-policies), which covers policy versions, conditions and the `etag`. The read-only `get-iam-policy` example after the help text shows the current policy of the same resource.
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `perform-maintenance` / `simulate-maintenance-event` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`NAME_ID`), also in their descriptions.
+- Corrected from the official docs (IAM policy examples): the `get-iam-policy` / `test-iam-permissions` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
+- Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).
+- Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` / `get-iam-policy` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected and Removed lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected and Removed lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/sole-tenancy/node-groups (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

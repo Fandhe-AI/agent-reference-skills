@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud compute security-policies add-layer7-ddos-defense-threshold-config
 
+Adapted (not in the official docs): in this help text, the `add-layer7-ddos-defense-threshold-config` example names the target project with the `PROJECT_ID` placeholder; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud compute security-policies add-layer7-ddos-defense-threshold-config -
@@ -46,8 +48,8 @@ EXAMPLES
             --auto-deploy-expiration-sec=4800 \
             --detection-load-threshold=0.4 --detection-absolute-qps=1000 \
             --detection-relative-to-baseline-qps=2.0 \
-            --traffic-granularity-configs=type=HTTP_HEADER_HOST,\
-        value=www.my-test-host.com;type=HTTP_PATH,enableEachUniqueValue=true
+            --traffic-granularity-configs=type=HTTP_HEADER_HOST,value=www.my-test-host.com;type=HTTP_PATH,enableEachUniqueValue=true \
+            --project=PROJECT_ID
 
 POSITIONAL ARGUMENTS
      NAME
@@ -117,7 +119,8 @@ gcloud compute security-policies add-layer7-ddos-defense-threshold-config NAME \
     --detection-load-threshold=0.4 \
     --detection-absolute-qps=1000 \
     --detection-relative-to-baseline-qps=2.0 \
-    --traffic-granularity-configs='type=HTTP_HEADER_HOST,value=www.my-test-host.com;type=HTTP_PATH,enableEachUniqueValue=true'
+    --traffic-granularity-configs='type=HTTP_HEADER_HOST,value=www.my-test-host.com;type=HTTP_PATH,enableEachUniqueValue=true' \
+    --project=PROJECT_ID
 ```
 
 ### gcloud beta compute security-policies add-layer7-ddos-defense-threshold-config
@@ -170,10 +173,12 @@ SYNOPSIS
 
 ## Notes
 
+- Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `add-layer7-ddos-defense-threshold-config` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the `--traffic-granularity-configs` value contains an unquoted `;`, which the shell treats as a command separator (gcloud would receive only the `HTTP_HEADER_HOST` config); the runnable form quotes the whole value.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/compute/security-policies/add-layer7-ddos-defense-threshold-config (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
