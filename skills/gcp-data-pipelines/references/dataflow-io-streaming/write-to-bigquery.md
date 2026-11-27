@@ -12,6 +12,8 @@ Write Dataflow pipeline results to BigQuery with Managed I/O (automatic connecto
 
 Sets the write method to `STORAGE_WRITE_API` with a triggering frequency and collects failed rows with `getFailedStorageApiInserts`. Not all streaming pipelines need exactly-once; if duplicates are acceptable, use `STORAGE_API_AT_LEAST_ONCE` instead (generally more efficient, lower latency).
 
+Adapted (not in the official docs): `main` returns `void` and calls `pipeline.run()` instead of returning a `PipelineResult`, so that the class can be launched as a Java entry point (see Notes).
+
 ```java
 import com.google.api.services.bigquery.model.TableRow;
 import org.apache.beam.sdk.Pipeline;
@@ -48,7 +50,7 @@ public class BigQueryStreamExactlyOnce {
         .advanceWatermarkToInfinity();
   }
 
-  public static PipelineResult main(String[] args) {
+  public static void main(String[] args) {
     // Parse the pipeline options passed into the application. Example:
     //   --projectId=$PROJECT_ID --datasetName=$DATASET_NAME --tableName=$TABLE_NAME
     // For more information, see https://beam.apache.org/documentation/programming-guide/#configuring-pipeline-options
@@ -92,7 +94,7 @@ public class BigQueryStreamExactlyOnce {
                   System.out.println("Row: " + x.getRow());
                   return "";
                 }));
-    return pipeline.run();
+    pipeline.run();
   }
 }
 ```
@@ -108,6 +110,7 @@ public class BigQueryStreamExactlyOnce {
 | [Json Load](https://github.com/apache/beam/blob/release-2.50.0/it/google-cloud-platform/src/test/java/org/apache/beam/it/gcp/bigquery/BigQueryIOLT.java#L201) | 54 MBps | 53,000 elements per second |
 
 ## Notes
+- Corrected from the official docs: the source's `BigQueryStreamExactlyOnce` example declares `public static PipelineResult main(String[] args)` and ends with `return pipeline.run();`. The Java launcher only starts a `public static void main(String[] args)` method, so the class could not be run as written; the example here declares `void main` and calls `pipeline.run();`.
 
 - `BigQueryIO` write methods:
   - `STORAGE_WRITE_API`: Direct writes to BigQuery storage using the Storage Write API (gRPC); combines streaming ingestion and batch loading; helps achieve exactly-once semantics
