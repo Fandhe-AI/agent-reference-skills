@@ -194,15 +194,6 @@ NOTES
         $ gcloud beta ai semantic-governance-policy-engine update
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined and the corrections listed in Notes are applied.
-
-```bash
-gcloud ai semantic-governance-policy-engine update \
-    --location=us-central1 \
-    --gateway-config=name=GATEWAY_NAME,network=projects/PROJECT_ID/global/networks/NETWORK,subnetwork=projects/PROJECT_ID/regions/us-central1/subnetworks/SUBNETWORK,dns-zone-name=DNS_ZONE_NAME \
-    --project=PROJECT_ID
-```
-
 ### gcloud beta ai semantic-governance-policy-engine deprovision
 
 ```text
@@ -257,7 +248,6 @@ SYNOPSIS
 - Corrected from the official docs: the `update` example passes `dns-zone-name=my-zone.example.com.` in `--gateway-config`, a DNS name, but the Discovery document of `aiplatform` v1 describes `GoogleCloudAiplatformV1GatewayConfig.dnsZoneName` as "Name of the private Cloud DNS managed zone in which to create the gateway's A-record. This is the managed zone's own name, not its DNS name", so this page writes the placeholder `DNS_ZONE_NAME` for the name of the zone (Adapted). The same schema gives `network` and `subnetwork` as URIs ("Format: projects/{project}/global/networks/{network}" and "Format: projects/{project}/regions/{region}/subnetworks/{subnetwork}"), and `util.py` in `command_lib/ai/semantic_governance_policies` of Google Cloud CLI 593.0.0 passes the values of `--gateway-config` to the API as they are, so this page writes them in that form, with `PROJECT_ID`, the region of the example's `--location` (`us-central1`) and the placeholders `NETWORK` and `SUBNETWORK` (`network=projects/PROJECT_ID/global/networks/NETWORK`, `subnetwork=projects/PROJECT_ID/regions/us-central1/subnetworks/SUBNETWORK`) (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
