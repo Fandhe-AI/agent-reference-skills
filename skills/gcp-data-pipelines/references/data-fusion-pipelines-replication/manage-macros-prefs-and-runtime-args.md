@@ -39,7 +39,7 @@ Set values for macros before you preview data and before you run a pipeline, in 
 
 ### Worked example
 
-A BigQuery sink table name must change dynamically. Use the macro `${output_table}.` in the **Table name** field, set an application preference for `${output_table}` with default value `data_staging`, and provide the runtime argument `output_table=final_analytics_data` when running. At execution the macro is replaced with `final_analytics_data`.
+A BigQuery sink table name must change dynamically. Use the macro `${output_table}` in the **Table name** field, set an application preference with the key `output_table` (the macro `${output_table}`) and the default value `data_staging`, and provide the runtime argument `output_table=final_analytics_data` when running. At execution the macro is replaced with `final_analytics_data`.
 
 A pipeline configuration expression whose macro is resolved from runtime arguments (example from the macros page; with runtime arguments `hostname` = `examplepetstore.com`, `port` = `9991` and `server-address` = `${hostname}:${port}`, it becomes `examplepetstore.com:9991` at runtime):
 
@@ -50,6 +50,7 @@ server-address: ${server-address}
 ## Notes
 
 - Source: https://docs.cloud.google.com/data-fusion/docs/how-to/manage-macros-prefs-and-runtime-args (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the worked example writes the macro as `${output_table}.` (and later as `${output_table},`), with the sentence's period or comma inside the code; the macro is `${output_table}`. The application preference and the runtime argument `output_table=final_analytics_data` use the key `output_table`.
 - Macro names must be unique, so a system preference applies to every pipeline that uses that macro.
 - A preference set at the system level populates namespace preferences, application preferences, and runtime arguments automatically; each level can override inherited values.
 - When a pipeline runs: preferences for the relevant level are applied, runtime arguments override the preference values, and macros are resolved from the runtime arguments (or preferences if no runtime argument is provided).

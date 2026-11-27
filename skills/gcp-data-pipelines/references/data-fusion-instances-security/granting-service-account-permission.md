@@ -10,9 +10,11 @@ Grant the Service Account User role on the Managed Service for Apache Spark serv
 
 Grant the Service Account User role at the service account level (example from the Managed Service for Apache Spark service accounts page):
 
+Adapted (not in the official docs): the principal is the Cloud Data Fusion service agent (`serviceAccount:service-PROJECT_NUMBER@gcp-sa-datafusion.iam.gserviceaccount.com`) instead of `USER_EMAIL` (see Notes).
+
 ```bash
 gcloud iam service-accounts add-iam-policy-binding VM_SERVICE_ACCOUNT_EMAIL \
-    --member=USER_EMAIL \
+    --member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-datafusion.iam.gserviceaccount.com" \
     --role="roles/iam.serviceAccountUser"
 ```
 
@@ -37,7 +39,7 @@ Whether you use a user-managed service account or the default Compute Engine ser
 ## Notes
 
 - Starting in Cloud Data Fusion versions 6.2.3, you can grant these permissions in the UI when you create an instance. To get the permissions to create an instance, ask your administrator for Service Account Admin (`roles/iam.serviceAccountAdmin`) on the Managed Service for Apache Spark service account.
-- In the borrowed block, `VM_SERVICE_ACCOUNT_EMAIL` is the cluster's VM service account and `USER_EMAIL` is the principal that receives the role (the borrowed page grants it to a user, in the format `user:user-name@example.com`); on this page, the principal is the Cloud Data Fusion service account.
+- Adapted from the official docs: the borrowed block grants the role with `--member=USER_EMAIL` (the borrowed page grants it to a user, in the format `user:user-name@example.com`). This page grants it to the Cloud Data Fusion service agent, in the format `service-[project-number]@gcp-sa-datafusion.iam.gserviceaccount.com`, so the block uses `--member="serviceAccount:service-PROJECT_NUMBER@gcp-sa-datafusion.iam.gserviceaccount.com"`. `VM_SERVICE_ACCOUNT_EMAIL` is the cluster's VM service account (the resource) and `PROJECT_NUMBER` the number of the project that contains the instance.
 - `roles/storage.admin` grants full control of objects and buckets (IAM role description); the source presents it as required for versions 6.2.0 and above.
 - Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
 - Source: https://docs.cloud.google.com/data-fusion/docs/how-to/granting-service-account-permission (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

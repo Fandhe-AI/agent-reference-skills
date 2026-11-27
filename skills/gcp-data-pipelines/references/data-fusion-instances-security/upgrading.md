@@ -23,8 +23,10 @@ Optionally add `--enable_stackdriver_logging`, `--enable_stackdriver_monitoring`
 
 Set the CDAP environment variables, then (recommended) back up all pipelines. Print the export URL and open it in a browser to download a zip file (pipelines are organized by namespace), or use Source Control Management (SCM, version 6.9 and later; GitHub integration).
 
+Adapted (not in the official docs): the variable is quoted (see Notes).
+
 ```bash
-echo $CDAP_ENDPOINT/v3/export/apps
+echo "${CDAP_ENDPOINT}/v3/export/apps"
 ```
 
 Save the list of pipelines to upgrade:
@@ -35,14 +37,18 @@ export PIPELINE_LIST=PATH/pipeline_upgrade.json
 
 Replace `PATH` with the path to the file. List all pipelines of an instance and namespace (stored in `$PIPELINE_LIST` in JSON format); replace `NAMESPACE_ID` with the namespace where the upgrade happens:
 
+Adapted (not in the official docs): the URL and the output file are quoted (see Notes).
+
 ```bash
-curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" ${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/apps -o $PIPELINE_LIST
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/apps" -o "${PIPELINE_LIST}"
 ```
 
 Edit the JSON list to remove pipelines that don't need upgrades, then upgrade the pipelines listed in `pipeline_upgrade.json` (the command displays upgraded pipelines with their upgrade status; `NAMESPACE_ID` is the namespace of the pipelines being upgraded):
 
+Adapted (not in the official docs): the URL and the `--data` file reference are quoted (see Notes).
+
 ```bash
-curl -N -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" ${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/upgrade --data @$PIPELINE_LIST
+curl -N -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/upgrade" --data "@${PIPELINE_LIST}"
 ```
 
 ### Upgrade real-time pipelines
@@ -66,6 +72,7 @@ After the upgrade completes, grant the Cloud Data Fusion Runner role (`roles/dat
 - Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc; Managed Service for Apache Airflow was formerly Cloud Composer.
 - The source also shows Console steps.
 - Source: https://docs.cloud.google.com/data-fusion/docs/how-to/upgrading (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source writes `echo $CDAP_ENDPOINT/v3/export/apps`, `${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/apps -o $PIPELINE_LIST` and `${CDAP_ENDPOINT}/v3/namespaces/NAMESPACE_ID/upgrade --data @$PIPELINE_LIST` without quotes; the URLs, `"${PIPELINE_LIST}"` and `"@${PIPELINE_LIST}"` are quoted so that a path with spaces or glob characters stays one argument.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/beta/data-fusion/instances/update (gcloud 593.0.0 help)
 
 ## Related

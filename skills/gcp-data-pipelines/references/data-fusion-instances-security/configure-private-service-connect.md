@@ -22,7 +22,7 @@ Create one or more subnetworks (used by the network attachment):
 gcloud compute networks subnets create subnet-1 --network=network-0 --range=10.10.1.0/24 --region=REGION
 ```
 
-Create the network attachment in the same region as the instance with `connection-preference` set to `ACCEPT_MANUAL`. The output is a network attachment URL of the form `projects/PROJECT/locations/REGION/network-attachments/NETWORK_ATTACHMENT_ID`; note it, because Cloud Data Fusion needs it.
+Create the network attachment in the same region as the instance with `connection-preference` set to `ACCEPT_MANUAL`. The output is a network attachment URL of the form `projects/PROJECT/locations/REGION/network-attachments/NETWORK_ATTACHMENT_ID`; note it, because Cloud Data Fusion needs it. The instance's `networkConfig.privateServiceConnectConfig.networkAttachment` field takes the name in the form `projects/PROJECT_ID/regions/REGION/networkAttachments/NETWORK_ATTACHMENT_ID` (see Notes).
 
 Adapted (not in the official docs): added the missing `\` line continuations so the command runs as one command in a shell.
 
@@ -35,8 +35,9 @@ gcloud compute network-attachments create NAME \
 
 Or with the REST API:
 
+Adapted (not in the official docs): the `authtoken` alias is replaced with `$(gcloud auth print-access-token)` (see Notes).
+
 ```bash
-alias authtoken="gcloud auth print-access-token"
 NETWORK_ATTACHMENT_NAME=NETWORK_ATTACHMENT_NAME
 REGION=REGION
 SUBNET=SUBNET
@@ -53,18 +54,16 @@ read -r -d '' BODY << EOM
 }
 EOM
 
-curl -H "Authorization: Bearer $(authtoken)" \
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -X POST   -d "$BODY" "https://compute.googleapis.com/compute/v1/projects/$PROJECT_ID/regions/$REGION/networkAttachments"
 ```
 
 ### Create the instance with Private Service Connect (REST API)
 
-Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` (the Discovery document types it as a boolean) instead of the string `"true"`, and the `/` before `?instanceId=` is removed (the Discovery path is `v1/{+parent}/instances`).
+Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, `"version"` is the supported `6.11.1` instead of `6.10`, and `networkAttachment` is the full `projects/.../regions/.../networkAttachments/...` name (see Notes).
 
 ```bash
-alias authtoken="gcloud auth print-access-token"
-
 EDITION=EDITION
 PROJECT_ID=PROJECT_ID
 REGION=REGION
@@ -74,34 +73,32 @@ NETWORK_ATTACHMENT_ID=NETWORK_ATTACHMENT_ID
 read -r -d '' BODY << EOM
 {
   "description": "PSC enabled instance",
-  "version": "6.10",
+  "version": "6.11.1",
   "type": "$EDITION",
   "privateInstance": true,
   "networkConfig": {
     "connectionType": "PRIVATE_SERVICE_CONNECT_INTERFACES",
     "privateServiceConnectConfig": {
-      "networkAttachment": "$NETWORK_ATTACHMENT_ID"
+      "networkAttachment": "projects/$PROJECT_ID/regions/$REGION/networkAttachments/$NETWORK_ATTACHMENT_ID"
     }
   }
 }
 EOM
 
-curl -H "Authorization: Bearer $(authtoken)" \
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -X POST   -d "$BODY" "https://datafusion.googleapis.com/v1/projects/$PROJECT_ID/locations/$REGION/instances?instanceId=$CDF_ID"
 ```
 
-Replace `EDITION` with the Cloud Data Fusion edition (`BASIC`, `DEVELOPER` or `ENTERPRISE`), `REGION` with the region (the same as the Cloud Data Fusion instance), `INSTANCE_ID` with the ID of your instance and `NETWORK_ATTACHMENT_ID` with the ID of your network attachment.
+Replace `EDITION` with the Cloud Data Fusion edition (`BASIC`, `DEVELOPER` or `ENTERPRISE`), `REGION` with the region (the same as the Cloud Data Fusion instance), `INSTANCE_ID` with the ID of your instance and `NETWORK_ATTACHMENT_ID` with the ID of your network attachment (the body builds the full `projects/$PROJECT_ID/regions/$REGION/networkAttachments/$NETWORK_ATTACHMENT_ID` name from it).
 
 ### Advanced: control the unreachable range
 
 Specify `unreachableCidrBlock` at creation (the page's block sets `UNREACHABLE_RANGE`, for example `10.0.0.0/25`, and uses the full network attachment path):
 
-Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` (the Discovery document types it as a boolean) instead of the string `"true"`, and the `/` before `?instanceId=` is removed (the Discovery path is `v1/{+parent}/instances`).
+Adapted (not in the official docs): `privateInstance` is sent as the boolean `true` instead of the string `"true"`, the `/` before `?instanceId=` is removed, the `authtoken` alias is replaced with `$(gcloud auth print-access-token)`, and `"version"` is the supported `6.11.1` instead of `6.10` (see Notes).
 
 ```bash
-alias authtoken="gcloud auth print-access-token"
-
 EDITION=EDITION
 PROJECT_ID=PROJECT_ID
 REGION=REGION
@@ -112,7 +109,7 @@ UNREACHABLE_RANGE=UNREACHABLE_RANGE
 read -r -d '' BODY << EOM
 {
   "description": "PSC enabled instance",
-  "version": "6.10",
+  "version": "6.11.1",
   "type": "$EDITION",
   "privateInstance": true,
   "networkConfig": {
@@ -125,7 +122,7 @@ read -r -d '' BODY << EOM
 }
 EOM
 
-curl -H "Authorization: Bearer $(authtoken)" \
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 -X POST -d "$BODY" "https://datafusion.googleapis.com/v1/projects/$PROJECT_ID/locations/$REGION/instances?instanceId=$CDF_ID"
 ```
@@ -145,6 +142,10 @@ curl -H "Authorization: Bearer $(authtoken)" \
 - Instance creation takes up to 30 minutes; try it in a disposable project first.
 - The source also shows Console steps and diagrams. Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
 - Source: https://docs.cloud.google.com/data-fusion/docs/how-to/configure-private-service-connect (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the three REST blocks start with `alias authtoken="gcloud auth print-access-token"` and send `-H "Authorization: Bearer $(authtoken)"`. The `authtoken` alias in the source is not expanded in a non-interactive bash shell (aliases are expanded only in interactive shells unless `expand_aliases` is set), so `$(authtoken)` fails in a script; the commands call `gcloud auth print-access-token` directly.
+- Corrected from the official docs: the first instance-creation block sends `"networkAttachment": "$NETWORK_ATTACHMENT_ID"`, and the page says the network attachment URL has the form `projects/PROJECT/locations/REGION/network-attachments/NETWORK_ATTACHMENT_ID`; the `datafusion` v1 Discovery document describes `PrivateServiceConnectConfig.networkAttachment` as "Required. The reference to the network attachment used to establish private connectivity. It will be of the form projects/{project-id}/regions/{region}/networkAttachments/{network-attachment-id}." The block now sends `projects/$PROJECT_ID/regions/$REGION/networkAttachments/$NETWORK_ATTACHMENT_ID`, as the source's unreachable-range block does.
+- Corrected from the official docs: both instance-creation blocks send `"version": "6.10"`. The version support policy lists 6.10 with the last day of support March 31, 2026 and 6.11.1 with February 28, 2027 (https://docs.cloud.google.com/data-fusion/docs/version-support-policy, retrieved 2026-11-28). The blocks send `"version": "6.11.1"`; Private Service Connect needs 6.10.0 or later.
+- Source inconsistency: the `datafusion` v1 Discovery document describes `Instance.version` as "Optional. Current version of the Data Fusion. Only specifiable in Update.", while the source's create requests and the `gcloud beta data-fusion instances create --version` flag ("The version of Cloud Data Fusion to use when creating the instance") set it at creation.
 
 ## Related
 

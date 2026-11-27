@@ -22,16 +22,18 @@ export LOCATION=REGION
 export DATA_FUSION_API_NAME=datafusion.googleapis.com
 ```
 
-Adapted (not in the official docs): the query parameter is `instanceId` (as in the Discovery document and the Shared VPC example on this page) instead of `instance_id`.
+Adapted (not in the official docs): the query parameter is `instanceId` (as in the Discovery document and the Shared VPC example on this page) instead of `instance_id`, and the URL is quoted (see Notes).
 
 ```bash
-curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" https://$DATA_FUSION_API_NAME/v1/projects/$PROJECT/locations/$LOCATION/instances?instanceId=INSTANCE_ID -X POST -d '{"description": "Private CDF instance created through REST.", "type": "ENTERPRISE", "privateInstance": true, "networkConfig": {"network": "NETWORK_NAME", "ipAllocation": "IP_RANGE"}}'
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "https://$DATA_FUSION_API_NAME/v1/projects/$PROJECT/locations/$LOCATION/instances?instanceId=INSTANCE_ID" -X POST -d '{"description": "Private CDF instance created through REST.", "type": "ENTERPRISE", "privateInstance": true, "networkConfig": {"network": "NETWORK_NAME", "ipAllocation": "IP_RANGE"}}'
 ```
 
 ### Create the instance in a Shared VPC network (cURL only, not the console)
 
+Adapted (not in the official docs): the URL is quoted (see Notes).
+
 ```bash
-curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" https://$DATA_FUSION_API_NAME/v1/projects/$PROJECT/locations/$LOCATION/instances?instanceId=INSTANCE_ID -X POST -d '{"description": "Private CDF instance created through REST.", "type": "ENTERPRISE", "privateInstance": true, "networkConfig": {"network": "projects/SHARED_VPC_HOST_PROJECT_ID/global/networks/NETWORK_NAME", "ipAllocation": "IP_RANGE"}}'
+curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json" "https://$DATA_FUSION_API_NAME/v1/projects/$PROJECT/locations/$LOCATION/instances?instanceId=INSTANCE_ID" -X POST -d '{"description": "Private CDF instance created through REST.", "type": "ENTERPRISE", "privateInstance": true, "networkConfig": {"network": "projects/SHARED_VPC_HOST_PROJECT_ID/global/networks/NETWORK_NAME", "ipAllocation": "IP_RANGE"}}'
 ```
 
 Replace `INSTANCE_ID` with the ID string the new instance gets, `NETWORK_NAME` with the name of the VPC network where the private instance is created, `SHARED_VPC_HOST_PROJECT_ID` with the ID of the project hosting the Shared VPC network, and `IP_RANGE` with the IP range you allocated (VPC network details > **Private service connection** > **Internal IP range**). `IP_RANGE` must be the same range allocated earlier and cannot be a range allocated to another Google Cloud service.
@@ -64,6 +66,7 @@ gcloud compute firewall-rules create FIREWALL_NAME-allow-ssh --allow=tcp:22 --so
 - Managed Service for Apache Spark is the name used in the source for what was formerly called Dataproc.
 - The source also shows Console steps.
 - Source: https://docs.cloud.google.com/data-fusion/docs/how-to/create-private-ip (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: both cURL examples pass the URL `https://$DATA_FUSION_API_NAME/v1/projects/$PROJECT/locations/$LOCATION/instances?instanceId=INSTANCE_ID` without quotes; the `?` is a glob character in the shell (zsh stops with "no matches found"), so the URL is quoted.
 
 ## Related
 
