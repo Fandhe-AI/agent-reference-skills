@@ -38,7 +38,7 @@ curl -q --fail-with-body -X POST \
 --data @- )
 ```
 
-`dataStores.create` returns a long-running operation. Before you import, use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`), adding `-H "X-Goog-User-Project: PROJECT_ID"` to that `curl` request as in the commands on this page (the poll example there sends no quota project header), until the response shows `"done": true`; go on only if that response has no `error` field.
+`dataStores.create` returns a long-running operation. Before you import, use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`), with `PROJECT_ID` in its `X-Goog-User-Project` header replaced by the same project as in the commands on this page, until the response shows `"done": true`; go on only if that response has no `error` field.
 
 ### One-time import: import documents (REST)
 
@@ -83,7 +83,7 @@ curl -q --fail-with-body -X POST \
 --data @- )
 ```
 
-Not in the official docs: `documents:import` returns a long-running operation (`GoogleLongrunningOperation` in the `discoveryengine.v1` Discovery document). Use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`), adding `-H "X-Goog-User-Project: PROJECT_ID"` to that `curl` request as in the commands on this page (the poll example there sends no quota project header), until the response shows `"done": true`. Then check that it has no `error` field, check `metadata.failureCount` ("Count of entries that encountered errors while processing.") and `response.errorSamples` ("A sample of errors encountered while processing the request."), and, if you set `ERROR_DIRECTORY`, read the complete errors there (`response.errorConfig`: "Echoes the destination for the complete errors in the request if set."), before you use the imported documents.
+Not in the official docs: `documents:import` returns a long-running operation (`GoogleLongrunningOperation` in the `discoveryengine.v1` Discovery document). Use the `name` field of that response as `OPERATION_NAME` and poll it as in "Poll an operation (REST)" on the long-running operations page of this skill (`references/agent-search-overview-setup/long-running-operations.md`), with `PROJECT_ID` in its `X-Goog-User-Project` header replaced by the same project as in the commands on this page, until the response shows `"done": true`. Then check that it has no `error` field, check `metadata.failureCount` ("Count of entries that encountered errors while processing.") and `response.errorSamples` ("A sample of errors encountered while processing the request."), and, if you set `ERROR_DIRECTORY`, read the complete errors there (`response.errorConfig`: "Echoes the destination for the complete errors in the request if set."), before you use the imported documents.
 
 ### Before you begin: service agent access to the buckets
 
