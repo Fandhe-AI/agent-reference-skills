@@ -71,22 +71,26 @@ gcloud dns managed-zones create ZONE_NAME \
  --project=PROJECT_ID
 ```
 
+Adapted (not in the official docs): the `transaction start` and `transaction add` commands pass the same `--project=PROJECT_ID` as `managed-zones create` and `transaction execute`, and the `add` commands quote the record name because of the `*` wildcard (see Notes).
+
 ```bash
-gcloud dns record-sets transaction start --zone=ZONE_NAME
+gcloud dns record-sets transaction start --zone=ZONE_NAME --project=PROJECT_ID
 ```
 
 ```bash
-gcloud dns record-sets transaction add --name=*.dataproc.cloud.google.com. \
+gcloud dns record-sets transaction add --name="*.dataproc.cloud.google.com." \
     --type=A 199.36.153.4 199.36.153.5 199.36.153.6 199.36.153.7 \
     --zone=ZONE_NAME \
-    --ttl=300
+    --ttl=300 \
+    --project=PROJECT_ID
 ```
 
 ```bash
-gcloud dns record-sets transaction add --name=dataproc.cloud.google.com. \
+gcloud dns record-sets transaction add --name="dataproc.cloud.google.com." \
     --type=A 199.36.153.4 199.36.153.5 199.36.153.6 199.36.153.7 \
     --zone=ZONE_NAME \
-    --ttl=300
+    --ttl=300 \
+    --project=PROJECT_ID
 ```
 
 ```bash
@@ -137,8 +141,10 @@ On the master node with the `m-0` name suffix (via SSH):
 keytool -list -v -keystore /var/lib/knox/security/keystores/gateway.jks
 ```
 
+Adapted (not in the official docs): the backup directory is created before the move (`mkdir -p /tmp/backup`), and the move must succeed before you restart Knox (see Notes).
+
 ```bash
-mv /var/lib/knox/security/keystores/gateway.jks /tmp/backup/gateway.jks
+mkdir -p /tmp/backup && mv /var/lib/knox/security/keystores/gateway.jks /tmp/backup/gateway.jks
 ```
 
 ```bash
@@ -151,6 +157,8 @@ systemctl status knox
 ```
 
 ## Notes
+- Corrected from the official docs: in the private DNS steps the source passes `--project=PROJECT_ID` only to `gcloud dns managed-zones create` and `gcloud dns record-sets transaction execute`, while `transaction start` and both `transaction add` commands use the default project; if the default project differs from `PROJECT_ID`, they don't find the zone. The commands here pass `--project=PROJECT_ID` to every step. The source also writes `--name=*.dataproc.cloud.google.com.` unquoted, which the shell can expand as a file name pattern; the names are quoted here.
+- Corrected from the official docs: the source moves the keystore with `mv /var/lib/knox/security/keystores/gateway.jks /tmp/backup/gateway.jks` without creating `/tmp/backup`, so the move fails where the directory doesn't exist and the expired certificate stays in place. The command here runs `mkdir -p /tmp/backup` first; restart Knox only after the move succeeded.
 
 - Default Knox Gateway SSL certificate validity: 5 years from cluster creation on clusters created with image versions 2.0.93, 2.1.41, 2.2.7 and later; 13 months from cluster creation on clusters created with earlier image versions.
 - Source inconsistency: the source's Considerations section says "The default Knox Gateway SSL Certificate is valid for 13 months from the cluster creation date", while its Regenerate section gives 5 years for image versions 2.0.93, 2.1.41, 2.2.7 and later.
