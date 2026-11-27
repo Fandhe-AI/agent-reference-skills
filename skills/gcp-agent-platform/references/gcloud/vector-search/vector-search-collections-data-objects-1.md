@@ -68,7 +68,7 @@ NOTES
 
 ### gcloud vector-search collections data-objects batch-create
 
-Adapted (not in the official docs): in this help text, the `batch-create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `batch-create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the line breaks and indentation that `gcloud help` puts inside JSON strings of single-quoted values are written as one space (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -90,10 +90,8 @@ EXAMPLES
 
         $ gcloud vector-search collections data-objects batch-create \
             --collection=COLLECTION_ID --location=us-central1 \
-            --requests='[{"parent":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID","dataObjectId":"my-do-b1","dataObject":{"data":{"title":"Batched Movie
-         1"},"vectors":{"plot_embedding":{"dense":{"values":[0.1,0.8,0.3]}}}}},
-         {"parent":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID","dataObjectId":"my-do-b2","dataObject":{"data":{"title":"Batched Movie
-         2"},"vectors":{"plot_embedding":{"dense":{"values":[0.4,0.5,0.6]}}}}}]' --project=PROJECT_ID
+            --requests='[{"parent":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID","dataObjectId":"my-do-b1","dataObject":{"data":{"title":"Batched Movie 1"},"vectors":{"plot_embedding":{"dense":{"values":[0.1,0.8,0.3]}}}}},
+         {"parent":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID","dataObjectId":"my-do-b2","dataObject":{"data":{"title":"Batched Movie 2"},"vectors":{"plot_embedding":{"dense":{"values":[0.4,0.5,0.6]}}}}}]' --project=PROJECT_ID
 
 REQUIRED FLAGS
      --requests=[dataObject=DATAOBJECT],[dataObjectId=DATAOBJECTID],[parent=PARENT]
@@ -483,7 +481,7 @@ NOTES
 
 ### gcloud vector-search collections data-objects batch-update
 
-Adapted (not in the official docs): in this help text, the `batch-update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`, `DATA_OBJECT_ID_1`, `DATA_OBJECT_ID_2`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `batch-update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`, `DATA_OBJECT_ID_1`, `DATA_OBJECT_ID_2`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the line breaks and indentation that `gcloud help` puts inside JSON strings of single-quoted values are written as one space (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -504,8 +502,7 @@ EXAMPLES
 
         $ gcloud vector-search collections data-objects batch-update \
             --collection=COLLECTION_ID --location=us-central1 \
-            --requests='[{"dataObject":{"name":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID/dataObjects/DATA_OBJECT_ID_1","data":{"genre":"Thriller"}},"updateMask":"data.genre"},{"dataObject":{"name":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID/dataObjects/DATA_OBJECT_ID_2","data":{"director":"Different
-         Director"}},"updateMask":"data.director"}]' --project=PROJECT_ID
+            --requests='[{"dataObject":{"name":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID/dataObjects/DATA_OBJECT_ID_1","data":{"genre":"Thriller"}},"updateMask":"data.genre"},{"dataObject":{"name":"projects/PROJECT_ID/locations/us-central1/collections/COLLECTION_ID/dataObjects/DATA_OBJECT_ID_2","data":{"director":"Different Director"}},"updateMask":"data.director"}]' --project=PROJECT_ID
 
 REQUIRED FLAGS
      --requests=[dataObject=DATAOBJECT],[updateMask=UPDATEMASK]
@@ -625,7 +622,7 @@ NOTES
 
 ### gcloud vector-search collections data-objects create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`COLLECTION_ID`), also in its description; example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the line breaks and indentation that `gcloud help` puts inside JSON strings of single-quoted values are written as one space (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -646,9 +643,7 @@ EXAMPLES
 
         $ gcloud vector-search collections data-objects create my-do-1 \
             --collection=COLLECTION_ID --location=us-central1 \
-            --data='{"director":"Frank
-         Darabont","genre":"Drama","title":"The Shawshank
-         Redemption","year":1994}' \
+            --data='{"director":"Frank Darabont","genre":"Drama","title":"The Shawshank Redemption","year":1994}' \
             --vectors='{"genre_embedding":{"dense":{"values":[0.4,0.5,0.6,0.7]}},"plot_embedding":{"dense":{"values":[0.1,0.2,0.3]}},"sparse_embedding":{"sparse":{"indices":[1,5,10],"values":[0.1,0.5,0.21]}}}' \
             --project=PROJECT_ID
 
@@ -1608,6 +1603,7 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `aggregate` / `batch-create` / `batch-delete` / `batch-update` / `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`COLLECTION_ID`, `DATA_OBJECT_ID`, `DATA_OBJECT_ID_1`, `DATA_OBJECT_ID_2`), also in their descriptions.
 - Corrected from the official docs: the `--dense-scann-target-recall` description of the GA `gcloud vector-search collections data-objects search` says it "Cannot be combined with --dense-scann-search-leaves-pct or --dense-scann-initial-candidate-count.", but the GA command has neither flag (Google Cloud CLI 593.0.0: "unrecognized arguments: --dense-scann-search-leaves-pct=..." and "--dense-scann-initial-candidate-count=..."; `gcloud beta vector-search collections data-objects search` accepts both). `surface/vector_search/collections/data_objects/search.py` adds the two flags (the "Low-level Dense ScaNN Overrides" group) only when the release track is BETA (the beta SYNOPSIS is on `vector-search-collections-data-objects-2.md`). This page adds "(beta only)" after each of the two flags there (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` and the same placeholders for the resources as the examples that change them, so that they check the resource that a change acts on; specify the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
+- Corrected from the official docs: `gcloud help` also wraps example lines inside the JSON strings of single-quoted values (such as `"title":"Batched Movie` and `1"` on the next line). Inside single quotes the shell keeps the line break and the indentation, so the JSON string would contain a raw line break, which JSON does not allow; this page writes the line break and the indentation inside those JSON strings as one space (Adapted). Line breaks between JSON values, outside the strings, are valid JSON whitespace and are kept.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
 - Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
