@@ -42,6 +42,8 @@ gcloud composer environments update example-environment \
 
 ### Automatic lineage from a supported operator
 
+Adapted (not in the official docs): the `destinationTable` keys are `projectId`, `datasetId` and `tableId` (the BigQuery Jobs API field names) instead of `project_id`, `dataset_id` and `table_id` (see Notes).
+
 ```text
 task = BigQueryInsertJobOperator(
     task_id='snapshot_task',
@@ -52,9 +54,9 @@ task = BigQueryInsertJobOperator(
             'query': 'SELECT * FROM dataset.tableA',
             'useLegacySql': False,
             'destinationTable': {
-                'project_id': 'example-project',
-                'dataset_id': 'dataset',
-                'table_id': 'tableB',
+                'projectId': 'example-project',
+                'datasetId': 'dataset',
+                'tableId': 'tableB',
             },
         }
     },
@@ -146,6 +148,7 @@ bash_task >> python_task
 | Events | RPC call when an Airflow task starts or finishes and when a DAG run starts or finishes |
 
 ## Notes
+- Corrected from the official docs: the source's `BigQueryInsertJobOperator` example writes `'destinationTable': {'project_id': ..., 'dataset_id': ..., 'table_id': ...}`. `configuration` is a BigQuery job configuration, and the `TableReference` of `destinationTable` has the fields `projectId`, `datasetId` and `tableId` in the BigQuery `v2` Discovery document, so the example here uses those keys. The `BigQueryTable(project_id=..., dataset_id=..., table=...)` entity in the custom lineage example below is a different object and keeps its arguments as written.
 
 - Source: https://docs.cloud.google.com/composer/docs/composer-3/lineage-integration (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Managed Airflow is the new name of Cloud Composer; this is the Managed Airflow (Gen 3) page (Managed Airflow (Gen 2) has a separate page; Legacy Gen 1 has none). Knowledge Catalog is the product documented by the `gcp-knowledge-catalog` skill (lineage browsing and the Data Lineage API).
