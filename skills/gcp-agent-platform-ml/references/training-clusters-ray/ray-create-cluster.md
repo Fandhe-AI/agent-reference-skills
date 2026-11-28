@@ -10,6 +10,8 @@ Create a Ray cluster on Gemini Enterprise Agent Platform with the Google Cloud c
 
 ### Create a cluster with the SDK
 
+Adapted (not in the official docs): the `custom_image` URIs add the Artifact Registry repository segment (`us-docker.pkg.dev/my-project/my-repo/ray-custom.2-9.py310:latest`).
+
 ```python
 import ray
 import vertex_ray
@@ -25,7 +27,7 @@ worker_node_types = [Resources()]
 head_node_type = Resources(
   machine_type="n1-standard-16",
   node_count=1,
-  custom_image="us-docker.pkg.dev/my-project/ray-custom.2-9.py310:latest",  # Optional. When not specified, a prebuilt image is used.
+  custom_image="us-docker.pkg.dev/my-project/my-repo/ray-custom.2-9.py310:latest",  # Optional. When not specified, a prebuilt image is used.
 )
 
 worker_node_types = [Resources(
@@ -33,7 +35,7 @@ worker_node_types = [Resources(
   node_count=2,  # Must be >= 1
   accelerator_type="NVIDIA_TESLA_T4",
   accelerator_count=1,
-  custom_image="us-docker.pkg.dev/my-project/ray-custom.2-9.py310:latest",  # When not specified, a prebuilt image is used.
+  custom_image="us-docker.pkg.dev/my-project/my-repo/ray-custom.2-9.py310:latest",  # When not specified, a prebuilt image is used.
 )]
 # Optional. Create cluster with Network File System (NFS) setup.
 nfs_mount = NfsMount(
@@ -181,6 +183,7 @@ Adapted (not in the official docs): quote the shell variables (`"$ZONE_NAME"`, `
 - The source also shows Console steps for cluster creation, PSC network attachments and NFS mounts, and a Colab notebook link; these are omitted.
 - VPC peering and Private Service Connect are covered by `gcp-networking`; Filestore by `gcp-storage`; VPC Service Controls by `gcp-security`; Cloud DNS commands by `gcp-networking`.
 - Adapted from the official docs: the source writes the shell variables in the `peered-dns-domains`, DNS managed zone and DNS transaction blocks unquoted (for example `--network=$VPC_NAME`, `gcloud dns managed-zones create $ZONE_NAME`, `--name=*.$DNS_NAME.`); they are double-quoted here.
+- Corrected from the official docs: both `custom_image` values in the SDK sample are `us-docker.pkg.dev/my-project/ray-custom.2-9.py310:latest`, which has no repository segment. Artifact Registry container image names have the form `LOCATION-docker.pkg.dev/PROJECT-ID/REPOSITORY/IMAGE` or `LOCATION-docker.pkg.dev/PROJECT-ID/REPOSITORY/IMAGE:TAG` (https://docs.cloud.google.com/artifact-registry/docs/docker/names, retrieved 2026-11-28); `my-repo` is the repository name used in that page's example `us-west1-docker.pkg.dev/my-project/my-repo`. Replace it with the repository that holds your image.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/create-cluster (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

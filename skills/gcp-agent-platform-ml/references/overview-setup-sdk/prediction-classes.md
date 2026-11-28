@@ -29,6 +29,8 @@ batch_prediction_job = model.batch_predict(
 
 ### Train, deploy to an endpoint and get online predictions
 
+Adapted (not in the official docs): the DataFrame is converted with `df_my_test_data.to_dict(orient="records")`, which sends one instance per row as a JSON object keyed by column name; that shape must match the deployed model's instance schema (use `df_my_test_data.values.tolist()` for one list of values per row instead).
+
 ```python
 # Create your custom training job
 
@@ -51,7 +53,7 @@ model = job.run(
 endpoint = model.deploy(deployed_model_display_name="my_deployed_model")
 
 # Get predictions using test data in a DataFrame named 'df_my_test_data'
-predictions = endpoint.predict(instances=df_my_test_data)
+predictions = endpoint.predict(instances=df_my_test_data.to_dict(orient="records"))
 ```
 
 ## Notes
@@ -75,6 +77,7 @@ predictions = endpoint.predict(instances=df_my_test_data)
 - Private endpoints need VPC network peering; see the official pages for set-up and use.
 - Omitted: the two Vector Search index-creation samples (`aiplatform.Index.create_tree_ah_index` / `create_brute_force_index`) and the index-endpoint sample, because the source calls `aiplatform.Index.*` while describing `MatchingEngineIndex`. Vector Search is covered by the `gcp-agent-platform` skill, as is the online-inference basics side (choosing an endpoint type, deploying through the API).
 - The `model.batch_predict` sample passes `gs://path/to/my/dataset.csv` with `instances_format="jsonl"`; kept verbatim from the source.
+- Corrected from the official docs: the source calls `endpoint.predict(instances=df_my_test_data)` with a DataFrame. In google-cloud-aiplatform v2.10.0, `Endpoint.predict` takes `instances: List` ("Required. The instances that are the input to the prediction call.", https://github.com/googleapis/python-aiplatform/blob/v2.10.0/google/cloud/aiplatform/models.py, retrieved 2026-11-28) and passes it to `PredictionServiceClient.predict`, which runs `request.instances.extend(instances)` (`google/cloud/aiplatform_v1/services/prediction_service/client.py` lines 863-864 at the same tag). Iterating a DataFrame yields its column labels, so with that package installed locally a DataFrame with the columns `age` and `workclass` becomes the instances `["age", "workclass"]` (no error is raised); with `use_raw_predict=True` the SDK's `json.dumps({"instances": instances})` fails with "Object of type DataFrame is not JSON serializable". `to_dict(orient="records")` gives Python `int` / `float` / `str` values, which pass through both paths.
 - The snippets are fragments as in the source: they assume `from google.cloud import aiplatform` (the import shown on the SDK introduction page, https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/use-python-sdk) and names such as `dataset` defined elsewhere.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/prediction-classes (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
