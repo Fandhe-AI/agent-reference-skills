@@ -8,3 +8,4 @@
 | gcloud datapipelines | 8 commands across release tracks | [datapipelines/README.md](./datapipelines/README.md) |
 | gcloud dataproc | 244 commands across release tracks | [dataproc/README.md](./dataproc/README.md) |
 | gcloud datastream | 57 commands across release tracks | [datastream/README.md](./datastream/README.md) |
+| gcloud metastore | 84 of 160 commands across release tracks (partially added: 8 / 23 pages so far; for pages not listed, see the [official reference](https://docs.cloud.google.com/sdk/gcloud/reference/metastore)) | [metastore/README.md](./metastore/README.md) |
