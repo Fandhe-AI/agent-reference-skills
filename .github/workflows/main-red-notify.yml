@@ -1,0 +1,50 @@
+# main の赤の通知。
+#
+# CI（ci.yml）の main への push の最新の run が success 以外で終わったら Issue を 1 件にまとめて起票し、
+# success に戻ったら close する。実装本体は Fandhe-AI/actions の main-red-issue（README の
+# 「セットアップ」の雛形どおり）。判定は起動元の run ではなく、CI の main への push の最新の run で行う。
+#
+# - trigger は workflow_run のため ci.yml には集約できない。PR では動かず、必須チェックでもない
+# - CI の ID（295619300。`gh api repos/Fandhe-AI/agent-reference-skills/actions/workflows/ci.yml --jq '.id, .name, .path'`
+#   で確認）を if と workflow-id の両方に固定で書く。`workflows` は名前で購読するため、同じ名前の別の
+#   workflow の完了でも起動される。起動元の ID を渡すとその run も照合を通るので渡さない
+# - ci.yml のファイル名変更・作り直しで ID が変わったら if と workflow-id を書き換える。name（CI）を変えたら
+#   workflows と workflow-name も合わせる（ID は変わらないが workflows の購読が外れ、通知が黙って起動しなくなる）
+# - concurrency は付けない（cancel-in-progress: false でも、待機枠の置き換えで新しい run の完了通知を取りこぼす）
+# - 監視する ci.yml の on.push は branches で絞り、tags / tags-ignore を足さない（タグの push の run と
+#   区別できなくなる）。ci.yml のジョブがすべて skip される形にもしない（skipped も起票される。
+#   現状は structure が無条件で必ず動く）
+name: main-red-notify
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  notify:
+    if: >-
+      github.event.workflow_run.workflow_id == 295619300 &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    # public リポジトリのため GitHub ホステッド（ci.yml と同じ。gh は導入済み）
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # contents: read が無いと監視するブランチの ref を読めずに失敗する。PAT は使わない
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      # 自組織（Fandhe-AI/actions）の composite action は可変タグ @latest で参照する（第三者の action は SHA 固定）。
+      # 根拠: 組織方針（AGENTS.md「Fandhe-AI/actions の参照方式」と同じ。ai-review.yml・lint-docs も @latest）・
+      #   上流 main-red-issue/README.md の「参照バージョン（`@latest`）」節。
+      #   トークンは actions: read / contents: read / issues: write に限られ、checkout も PR のコードの実行もしない
+      - uses: Fandhe-AI/actions/main-red-issue@latest
+        with:
+          workflow-id: '295619300'
+          workflow-name: CI
