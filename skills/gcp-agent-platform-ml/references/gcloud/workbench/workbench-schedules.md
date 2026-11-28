@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud workbench schedules create
 
-Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example starts on its own line instead of after "command:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `create` example names the target project with the `PROJECT_ID` placeholder; the example starts on its own line instead of after "command:" (Notes); example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the cron expressions in the `--cron-schedule` description have five fields (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -98,8 +98,8 @@ REQUIRED FLAGS
           prefix in the cron tab: "CRON_TZ=${IANA_TIME_ZONE}" or
           "TZ=${IANA_TIME_ZONE}". The ${IANA_TIME_ZONE} may only be a valid
           string from IANA time zone database. For example,
-          "CRON_TZ=America/New_York 1 * * * ", or "TZ=America/New_York 1 * * *
-          ".
+          "CRON_TZ=America/New_York 1 * * * *", or "TZ=America/New_York 1 * * *
+          *".
 
           This flag argument must be specified if any of the other arguments in
           this group are specified.
@@ -688,7 +688,7 @@ NOTES
 
 ### gcloud workbench schedules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SCHEDULE_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`SCHEDULE_ID`), also in its description; the cron expressions in the `--cron-schedule` description have five fields (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -756,8 +756,8 @@ REQUIRED FLAGS
           prefix in the cron tab: "CRON_TZ=${IANA_TIME_ZONE}" or
           "TZ=${IANA_TIME_ZONE}". The ${IANA_TIME_ZONE} may only be a valid
           string from IANA time zone database. For example,
-          "CRON_TZ=America/New_York 1 * * * ", or "TZ=America/New_York 1 * * *
-          ".
+          "CRON_TZ=America/New_York 1 * * * *", or "TZ=America/New_York 1 * * *
+          *".
 
        --display-name=DISPLAY_NAME
           The display name of the schedule.
@@ -966,10 +966,11 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `pause` / `resume` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`SCHEDULE_ID`), also in their descriptions.
+- Corrected from the official docs: the `--cron-schedule` description of `gcloud workbench schedules create` / `update` in `gcloud help` gives the examples as "CRON_TZ=America/New_York 1 * * * " and "TZ=America/New_York 1 * * * " with four fields; the help text in the Google Cloud CLI 593.0.0 source (`googlecloudsdk/command_lib/notebook_executor/flags.py`) writes both as "1 * * * *" with five fields, and one `*` is lost when the help is rendered. A four-field expression is not a valid cron schedule, so this page writes the five-field form of the source (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it.
 - Corrected from the official docs: the help puts the `gcloud workbench schedules create` example on the same line as the sentence before it ("... command:        $ gcloud workbench schedules create ..."); this page starts the example on its own line, so that it is shown and adapted as the other examples are (Adapted).
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: beta, ga.
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/workbench/schedules (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
