@@ -50,15 +50,20 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 skills/gcp-agent-platform-ml/
   SKILL.md
   references/
+    overview-setup-sdk/              # 13 ページ
     custom-training/                 # 7 ページ
+    training-compute/                # 5 ページ
     hyperparameter-tuning-vizier/    # 4 ページ
+    training-clusters-ray/           # 10 ページ
     inference-endpoints-deploy/      # 8 ページ
     inference-containers-batch/      # 5 ページ
     model-registry-evaluation-monitoring/  # 9 ページ
+    pipelines/                       # 9 ページ
     ml-metadata-experiments-tensorboard/   # 15 ページ
     feature-store-setup/             # 9 ページ
     feature-store-serving/           # 5 ページ
     automl-tabular-datasets/         # 6 ページ
+    workbench/                       # 13 ページ
     colab-enterprise/                # 8 ページ
 ```
 
@@ -82,18 +87,23 @@ skills/gcp-agent-platform-ml/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| ML 側のインターフェース・MLOps の概要・Agent Platform SDK for Python のインストールとクラス・SDK 2.0.1 への移行・Terraform | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | custom training の概要・方法の選択・トレーニングコードの要件・prebuilt / custom container・CustomJob の作成 | custom-training | [references/custom-training/README.md](references/custom-training/README.md) |
+| トレーニングのマシンタイプ・GPU / TPU・分散トレーニング・Reduction Server・予約 | training-compute | [references/training-compute/README.md](references/training-compute/README.md) |
 | hyperparameter tuning の設定とジョブ管理・Vizier の概要 | hyperparameter-tuning-vizier | [references/hyperparameter-tuning-vizier/README.md](references/hyperparameter-tuning-vizier/README.md) |
+| Managed Training Clusters の作成・Ray on Agent Platform のクラスタ作成・アプリケーション開発・ログ・削除 | training-clusters-ray | [references/training-clusters-ray/README.md](references/training-clusters-ray/README.md) |
 | 公開 endpoint の作成・推論の計算資源・自動スケーリング・rolling deployment・undeploy | inference-endpoints-deploy | [references/inference-endpoints-deploy/README.md](references/inference-endpoints-deploy/README.md) |
 | モデルアーティファクトの書き出し・推論用 custom container・Optimized TensorFlow runtime・batch inference | inference-containers-batch | [references/inference-containers-batch/README.md](references/inference-containers-batch/README.md) |
 | Model Registry への import・versioning・モデル評価・Explainable AI の概要（非推奨）・Model Monitoring | model-registry-evaluation-monitoring | [references/model-registry-evaluation-monitoring/README.md](references/model-registry-evaluation-monitoring/README.md) |
+| Pipelines の概要・構築・実行・キャッシュ・Google Cloud Pipeline Components・パイプラインテンプレート | pipelines | [references/pipelines/README.md](references/pipelines/README.md) |
 | ML Metadata・Experiments（run・ログ・autolog・比較）・TensorBoard | ml-metadata-experiments-tensorboard | [references/ml-metadata-experiments-tensorboard/README.md](references/ml-metadata-experiments-tensorboard/README.md) |
 | Feature Store の概要・online serving の種類・feature group / feature / online store の作成・データ同期・過去の特徴量値 | feature-store-setup | [references/feature-store-setup/README.md](references/feature-store-setup/README.md) |
 | feature view の作成・特徴量値の提供・直接書き込み | feature-store-serving | [references/feature-store-serving/README.md](references/feature-store-serving/README.md) |
 | データセットの概要・AutoML トレーニング・表形式の分類・回帰（データ準備・データセット作成・モデルのトレーニング） | automl-tabular-datasets | [references/automl-tabular-datasets/README.md](references/automl-tabular-datasets/README.md) |
+| Workbench instances の作成・IAM とアクセス管理・idle shutdown・アップグレード・イメージの版とサポート・シャットダウン・移行 | workbench | [references/workbench/README.md](references/workbench/README.md) |
 | Colab Enterprise の概要・quickstart・ランタイムとテンプレート・接続・IAM・idle shutdown | colab-enterprise | [references/colab-enterprise/README.md](references/colab-enterprise/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `overview-setup-sdk` / `training-compute` / `training-clusters-ray` / `pipelines` / `workbench`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -142,5 +152,5 @@ skills/gcp-agent-platform-ml/
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`project_id = PROJECT_ID` 等）は原文のまま残している
-- SDK: `google-cloud-aiplatform==2.0.0` は入れず、2.0.1 を version 2 の境界として扱う（`overview-setup-sdk/sdk-migration.md`（後続 PR で投入））。`vertexai.Client` は非推奨で `agentplatform.Client` を使う。従来の ML の面（datasets・training・models・prediction・tracking・pipelines）は影響を受けない
+- SDK: `google-cloud-aiplatform==2.0.0` は入れず、2.0.1 を version 2 の境界として扱う（`overview-setup-sdk/sdk-migration.md`）。`vertexai.Client` は非推奨で `agentplatform.Client` を使う。従来の ML の面（datasets・training・models・prediction・tracking・pipelines）は影響を受けない
 - 新しいメソッド・モデル・機能は公式 reference で確認する
