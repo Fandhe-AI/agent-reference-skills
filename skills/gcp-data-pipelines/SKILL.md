@@ -9,8 +9,6 @@ user-invocable: false
 
 Google Cloud (GCP) のデータパイプライン（バッチ / ストリーミング処理・Spark / Hadoop・ワークフロー オーケストレーション・CDC レプリケーション・Hive メタストア）系スキル。Dataflow（Apache Beam パイプライン・pipeline options・Flex Template / classic template・Google 提供 template・Data Pipelines・managed I/O・BigQuery / Pub/Sub / Kafka の読み書き・exactly-once・Streaming Engine・update / drain / cancel・Horizontal Autoscaling・Dataflow Prime・FlexRS・worker VM・custom container・サービス アカウント・CMEK・ネットワーク・モニタリング・lineage）、Managed Service for Apache Spark（旧 Dataproc。クラスタ・autoscaling・secondary worker・Enhanced Flexibility Mode・ジョブ・workflow template・Serverless for Apache Spark の batch / session / premium tier・IAM・ネットワーク・CMEK・Cloud Storage / BigQuery コネクタ・Spark stored procedure・Spark lineage）、Managed Airflow（旧 Cloud Composer。Gen 3 の環境作成・更新・アップグレード・スケーリング・DAG の作成 / テスト / スケジュール・Python 依存関係・Airflow connection・KubernetesPodOperator・Dataflow / Spark 連携・アクセス制御・VPC Service Controls・モニタリング・トラブルシューティング）、Orchestration Pipelines（YAML DSL・Managed Airflow をランナーにしたデプロイ）、Cloud Data Fusion（インスタンス・ネットワーク・セキュリティ・Studio / Wrangler・プラグイン・macro・compute profile・Transformation Pushdown・Replication）、Datastream（MySQL / PostgreSQL のソース・接続プロファイル・stream・BigQuery 宛先）、Dataproc Metastore（Hive metastore・サービス作成・メタデータの import / export / backup・federation）を扱う。加えて gcloud 8 グループ・REST（Discovery）7 API・IAM 14 ファイルを収録する。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
-
 参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
 
 ## 名前の対応（旧名を併記して検索する）
@@ -66,7 +64,7 @@ skills/gcp-data-pipelines/
       <api>/
         README.md                 # composer / dataflow / datafusion / datapipelines / dataproc / datastream / metastore
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは composer / dataflow / datafusion / datapipelines / dataproc）
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ
       README.md
       <api>/
         README.md                 # rest/ と同じ 7 API
@@ -144,7 +142,7 @@ skills/gcp-data-pipelines/
 - `gcloud composer` は Managed Airflow（旧 Cloud Composer）のグループ
 - `gcloud orchestration-pipelines` は `gcloud beta orchestration-pipelines`（init / validate / deploy 等）。ガイドは `orchestration-pipelines/README.md`
 
-`references/rest/` `references/rest-schemas/` の API（7）: `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore`。各 `<api>.md` 冒頭の Versions 行で版を確認する（分割投入中: REST メソッド（`rest/`）は上記の全 API を収録済み、メッセージ型（`rest-schemas/`）は `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` のみ収録済み）。
+`references/rest/` `references/rest-schemas/` の API（7）: `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore`。各 `<api>.md` 冒頭の Versions 行で版を確認する。
 
 - `datafusion`（REST）と `data-fusion`（gcloud グループ）は表記が異なる
 - `managedflink`（BigQuery Engine for Apache Flink）・`dataprocrm`・`dataprocessing` は Discovery document が無く REST ページを持たない。IAM ページだけがある
@@ -159,7 +157,7 @@ skills/gcp-data-pipelines/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/dataflow/README.md`）→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS（GA の無いコマンドは EXAMPLES か SYNOPSIS から作った最小の例も）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`data-fusion` と `orchestration-pipelines` は beta のみ
-2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は上記 7 API。Managed Service for Apache Spark は `dataproc`、Managed Airflow は `composer`、Data Fusion は `datafusion`
+2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は上記 7 API。Managed Service for Apache Spark は `dataproc`、Managed Airflow は `composer`、Data Fusion は `datafusion`
 3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。ロール ID（例: `roles/dataflow.developer`・`roles/dataproc.editor`・`roles/composer.worker`・`roles/datafusion.admin`・`roles/datastream.admin`・`roles/metastore.editor`）で `references/iam/` 配下を grep して該当ファイルを特定する。Managed Airflow と Dataflow は `-1` `-2` `-3` に分かれる。`roles/dataproc.*` は `dataproc.md`
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
 5. Dataflow は 5 カテゴリ、Managed Service for Apache Spark は 6、Managed Airflow は 5、Data Fusion は 2、残りは 1 プロダクト 1 カテゴリ（Orchestration Pipelines・Datastream・Dataproc Metastore）。Dataflow は概要・template・I/O・更新とスケーリング・セキュリティのどれか、Spark は Serverless かクラスタか・ジョブか・セキュリティか・コネクタか、Managed Airflow は環境か・DAG か・連携か・運用かで選ぶ
@@ -167,8 +165,6 @@ skills/gcp-data-pipelines/
 7. 非推奨・終了を確認するときは `airflow-overview-versions/composer-versioning-overview.md`（Managed Airflow の版と終了予定）、`dataflow-overview-beam-pipelines/service-options.md`（GPU の End of Life）、`dataproc-metastore/version-policy.md`（Hive の版）、`data-fusion-instances-security/version-support-policy.md`（Data Fusion の版）を引く
 
 `samples/` と `scripts/` は本スキルに無い。コマンドは `references/gcloud/` と各ガイドのコードブロックを引く。
-
-分割投入中: `references/rest-schemas/` は `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` のみ収録済みで、`datastream` / `metastore` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -187,6 +183,7 @@ skills/gcp-data-pipelines/
 | REST のメソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
 | 各 API のメソッド | rest/composer、rest/dataflow、rest/datafusion、rest/datapipelines、rest/dataproc、rest/datastream、rest/metastore | [references/rest/composer/README.md](references/rest/composer/README.md)、[references/rest/dataflow/README.md](references/rest/dataflow/README.md)、[references/rest/datafusion/README.md](references/rest/datafusion/README.md)、[references/rest/datapipelines/README.md](references/rest/datapipelines/README.md)、[references/rest/dataproc/README.md](references/rest/dataproc/README.md)、[references/rest/datastream/README.md](references/rest/datastream/README.md)、[references/rest/metastore/README.md](references/rest/metastore/README.md) |
 | REST のリクエスト・レスポンスのメッセージ型を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
+| 各 API のメッセージ型 | rest-schemas/`<api>`（rest/ と同じ 7 API） | [references/rest-schemas/composer/README.md](references/rest-schemas/composer/README.md)、[references/rest-schemas/dataflow/README.md](references/rest-schemas/dataflow/README.md)、[references/rest-schemas/datafusion/README.md](references/rest-schemas/datafusion/README.md)、[references/rest-schemas/datapipelines/README.md](references/rest-schemas/datapipelines/README.md)、[references/rest-schemas/dataproc/README.md](references/rest-schemas/dataproc/README.md)、[references/rest-schemas/datastream/README.md](references/rest-schemas/datastream/README.md)、[references/rest-schemas/metastore/README.md](references/rest-schemas/metastore/README.md) |
 | Dataflow の概要・Apache Beam のプログラミング モデル・Python パイプラインの作成・デプロイ・パイプラインのライフサイクル（fusion・並列処理）・pipeline options / service options・Beam SDK の版 | dataflow-overview-beam-pipelines | [references/dataflow-overview-beam-pipelines/README.md](references/dataflow-overview-beam-pipelines/README.md) |
 | Flex Template のビルドと実行・classic template の実行・Google 提供 template の一覧・template の UDF（JavaScript / Python）・Dataflow Data Pipelines（定期実行） | dataflow-templates-data-pipelines | [references/dataflow-templates-data-pipelines/README.md](references/dataflow-templates-data-pipelines/README.md) |
 | Dataflow の managed I/O・BigQuery の読み書き・Pub/Sub の読み取り・Kafka の読み取り・exactly-once 処理・Streaming Engine | dataflow-io-streaming | [references/dataflow-io-streaming/README.md](references/dataflow-io-streaming/README.md) |
@@ -208,8 +205,6 @@ skills/gcp-data-pipelines/
 | Data Fusion のパイプライン作成・Studio / Wrangler・プラグイン・パイプラインの実行とスケジュール・macro・クラスタと compute profile・Transformation Pushdown・Replication（CDC）・トラブルシューティング | data-fusion-pipelines-replication | [references/data-fusion-pipelines-replication/README.md](references/data-fusion-pipelines-replication/README.md) |
 | Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
 | Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/datastream` / `rest-schemas/metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
