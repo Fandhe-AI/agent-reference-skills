@@ -49,7 +49,7 @@ def create_custom_job_with_experiment_autologging_sample(
 
 ### Manual logging: changes to the training script
 
-Adapted (not in the official docs): removed the second, mis-indented copy of `f = open(os.path.join(model_gcs, model_name), 'wb')` / `pickle.dump(model, f)` that follows the first `pickle.dump` line.
+Adapted (not in the official docs): removed the second, mis-indented copy of `f = open(os.path.join(model_gcs, model_name), 'wb')` / `pickle.dump(model, f)` that follows the first `pickle.dump` line, and dropped the `None` values (`n_jobs=None`) from `model.get_params()` before `aiplatform.log_params`, which accepts only `float`, `int` and `str` values.
 
 ```python
 import os
@@ -79,7 +79,7 @@ f = open(os.path.join(model_gcs, model_name), 'wb')
 pickle.dump(model, f)
 
 # Call aiplatform's logging APIs to save data to Vertex AI Experiments.
-params = model.get_params()
+params = {k: v for k, v in model.get_params().items() if v is not None}
 aiplatform.log_params(params)
 metrics = {"training_accuracy": model.score(X,Y)}
 aiplatform.log_metrics(metrics)
@@ -147,6 +147,7 @@ def create_custom_job_with_experiment_sample(
 - Required: a version of the Agent Platform SDK for Python higher than 1.24.1 for `google-cloud-aiplatform`. If you are training with TensorFlow, ensure the protobuf version less than 4.0 is installed to avoid conflicts.
 - Autologging frameworks: Fastai, Gluon, Keras, LightGBM, Pytorch Lightning, Scikit-learn, Spark, Statsmodels, XGBoost.
 - Corrected from the official docs: the training script repeats `f = open(os.path.join(model_gcs, model_name), 'wb')` followed by `    pickle.dump(model, f)` (indented one level deeper) after the first `pickle.dump(model, f)`; the deeper indentation is an `IndentationError` in Python, so the duplicated two lines are removed.
+- Corrected from the official docs: the training script passes `params = model.get_params()` straight to `aiplatform.log_params(params)`. `LinearRegression().get_params()` includes `'n_jobs': None` (scikit-learn 1.9.1: `{'copy_X': True, 'fit_intercept': True, 'n_jobs': None, 'positive': False, 'tol': 1e-06}`), and in google-cloud-aiplatform v2.10.0 `ExperimentRun.log_params` raises `TypeError` for any value that is not a `float`, `int` or `str` (https://github.com/googleapis/python-aiplatform/blob/v2.10.0/google/cloud/aiplatform/metadata/experiment_run_resource.py, retrieved 2026-11-28). When that validation is run offline with a stub metadata node, the source's dictionary fails with "Value for key n_jobs is of type NoneType but must be one of float, int, str", and the filtered dictionary (the `bool` values count as `int`) passes. Use `str(v)` instead of dropping the key if the run should record `n_jobs`.
 - Adapted from the official docs: both job-submission samples use `Optional` and `aiplatform` without importing them (undefined names); the imports are added, with `from google.cloud import aiplatform` as the source's training script writes it.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/run-training-job-experiments (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
