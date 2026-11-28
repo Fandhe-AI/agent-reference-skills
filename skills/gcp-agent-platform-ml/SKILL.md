@@ -61,6 +61,10 @@ skills/gcp-agent-platform-ml/
       notebooks/                     # notebooks-instances-1・2 / notebooks-runtimes / notebooks-environments / notebooks-locations
         README.md
         notebooks-<group>.md
+    iam/                             # 機械生成: IAM roles-permissions（5 ファイル）
+      README.md
+      notebooks-1.md ... notebooks-4.md
+      visualinspection.md
     overview-setup-sdk/              # 13 ページ
     custom-training/                 # 7 ページ
     training-compute/                # 5 ページ
@@ -82,7 +86,7 @@ skills/gcp-agent-platform-ml/
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 76 / `workbench` 60
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `notebooks`（Notebooks API。スキーマ定義 112）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
-- `references/iam/`（後続 PR で投入） は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
+- `references/iam/` は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
 
 ## 探索手順
 
@@ -90,16 +94,18 @@ skills/gcp-agent-platform-ml/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/README.md` でグループを選ぶ。Workbench instances は `workbench`、Colab Enterprise は `colab`。`notebooks` は旧面。location の指定はコマンドごとに異なる（`gcloud workbench instances` は `--location`、`gcloud workbench executions` と `gcloud colab` は `--region`。各ページの Options 表で確認する）。GA と beta / alpha で存在するコマンド・フラグが異なる
-3. 旧名で探されたとき → Vertex AI Training は Managed Training、Ray on Vertex AI は Ray on Agent Platform、Vertex AI Pipelines は Agent Platform Pipelines を引く
-4. Visual Inspection AI は IAM のみ（公式のガイド・Discovery・gcloud グループが無い）
+3. IAM ロール・権限 → `references/iam/README.md` から引く。`roles/notebooks.*` は 4 ファイルに分かれるため全体を grep する。`roles/aiplatform.*` は `gcp-agent-platform`
+4. 旧名で探されたとき → Vertex AI Training は Managed Training、Ray on Vertex AI は Ray on Agent Platform、Vertex AI Pipelines は Agent Platform Pipelines を引く
+5. Visual Inspection AI は IAM のみ（公式のガイド・Discovery・gcloud グループが無い）
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://colaboratory.googleapis.com/$discovery/rest?version=v1 、https://colaboratory.googleapis.com/$discovery/rest?version=v1beta 、https://notebooks.googleapis.com/$discovery/rest?version=v2 、https://notebooks.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://colaboratory.googleapis.com/$discovery/rest?version=v1 、https://colaboratory.googleapis.com/$discovery/rest?version=v1beta 、https://notebooks.googleapis.com/$discovery/rest?version=v2 、https://notebooks.googleapis.com/$discovery/rest?version=v1 ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | `gcloud colab` / `workbench` / `notebooks` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| `roles/notebooks.*`・`roles/visualinspection.*` の権限一覧を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | ML 側のインターフェース・MLOps の概要・Agent Platform SDK for Python のインストールとクラス・SDK 2.0.1 への移行・Terraform | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | custom training の概要・方法の選択・トレーニングコードの要件・prebuilt / custom container・CustomJob の作成 | custom-training | [references/custom-training/README.md](references/custom-training/README.md) |
 | トレーニングのマシンタイプ・GPU / TPU・分散トレーニング・Reduction Server・予約 | training-compute | [references/training-compute/README.md](references/training-compute/README.md) |
@@ -116,7 +122,7 @@ skills/gcp-agent-platform-ml/
 | Workbench instances の作成・IAM とアクセス管理・idle shutdown・アップグレード・イメージの版とサポート・シャットダウン・移行 | workbench | [references/workbench/README.md](references/workbench/README.md) |
 | Colab Enterprise の概要・quickstart・ランタイムとテンプレート・接続・IAM・idle shutdown | colab-enterprise | [references/colab-enterprise/README.md](references/colab-enterprise/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -163,7 +169,7 @@ skills/gcp-agent-platform-ml/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`project_id = PROJECT_ID` 等）は原文のまま残している
 - SDK: `google-cloud-aiplatform==2.0.0` は入れず、2.0.1 を version 2 の境界として扱う（`overview-setup-sdk/sdk-migration.md`）。`vertexai.Client` は非推奨で `agentplatform.Client` を使う。従来の ML の面（datasets・training・models・prediction・tracking・pipelines）は影響を受けない
 - 新しいメソッド・モデル・機能は公式 reference で確認する
