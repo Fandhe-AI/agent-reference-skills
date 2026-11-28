@@ -28,10 +28,12 @@ AD_TAG_URI&macro=123
 
 ### HLS: EXT-X-DATERANGE
 
+Adapted (not in the official docs): quoted the `START-DATE` and `END-DATE` placeholders.
+
 ```text
-#EXT-X-DATERANGE:ID="111",START-DATE=START_DATE,SCTE35-OUT=0xFC302000000000000000FFF00F050000006F7FFF7E002932E0000000000000235EE5EF
+#EXT-X-DATERANGE:ID="111",START-DATE="START_DATE",SCTE35-OUT=0xFC302000000000000000FFF00F050000006F7FFF7E002932E0000000000000235EE5EF
 ...
-#EXT-X-DATERANGE:ID="111",START-DATE=START_DATE,END-DATE=END_DATE,SCTE35-IN=0xFC302000000000000000FFF00F050000006F7F7F7E002932E0000000000000D56C4036
+#EXT-X-DATERANGE:ID="111",START-DATE="START_DATE",END-DATE="END_DATE",SCTE35-IN=0xFC302000000000000000FFF00F050000006F7F7F7E002932E0000000000000D56C4036
 ```
 
 ### HLS: EXT-X-CUE-OUT and EXT-X-CUE-IN
@@ -107,6 +109,7 @@ AD_TAG_URI&macro=123
 
 ## Notes
 
+- Corrected from the official docs (HLS: EXT-X-DATERANGE): the source writes `START-DATE=START_DATE` and `END-DATE=END_DATE` without quotes. In RFC 8216 section 4.3.2.7 (EXT-X-DATERANGE), `START-DATE` is "A quoted-string containing the ISO-8601 date at which the Date Range begins" and `END-DATE` is "A quoted-string containing the ISO-8601 date at which the Date Range ends", and the source's own EABN sample writes `START-DATE="2020-11-08T21:11:28.976Z"`, so the placeholders were quoted (`START-DATE="START_DATE"`, `END-DATE="END_DATE"`). Source: https://www.rfc-editor.org/rfc/rfc8216 (retrieved 2026-11-28)
 - Supported SCTE-35 commands: `splice_insert` and `time_signal`. With `time_signal`, you can provide additional arbitrary metadata for the ad break in the first segmentation unique program identifier (UPID).
 - The API expects `segmentation_upid_type` to be `0x0C` (`MPU()`); the `private_data` in the `MPU()` should be a base64-encoded JSON string.
 - Reserved JSON keys: `%%AD_TAG_ID%%` specifies the ad tag for the ad break (it should be one of the keys in the live session's `adTagMacros`); `%%SLATE_ID%%` specifies the slate for the ad break (it must match a slate already created in the same Google Cloud project). All other key value pairs in the UPID payload are used for ad tag macro replacement.

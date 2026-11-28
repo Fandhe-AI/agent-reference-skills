@@ -12,19 +12,21 @@ The `ManifestOptions` object, configured in the session creation request, custom
 
 The examples below are the HLS examples of the source; they assume this source manifest.
 
+Adapted (not in the official docs): moved `FRAME-RATE` out of the quoted `CODECS` value so it is a separate attribute.
+
 ```text
 #EXTM3U
-#EXT-X-STREAM-INF:BANDWIDTH=440000,RESOLUTION=1920x1080,CODECS="avc1.42e00a,mp4a.40.2,FRAME-RATE=25.000"
+#EXT-X-STREAM-INF:BANDWIDTH=440000,RESOLUTION=1920x1080,CODECS="avc1.42e00a,mp4a.40.2",FRAME-RATE=25.000
 h264/fhd/index.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=150000,RESOLUTION=640x360,CODECS="avc1.42e00a,mp4a.40.2,FRAME-RATE=25.000"
+#EXT-X-STREAM-INF:BANDWIDTH=150000,RESOLUTION=640x360,CODECS="avc1.42e00a,mp4a.40.2",FRAME-RATE=25.000
 h264/sd/index.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=240000,RESOLUTION=1280x720,CODECS="avc1.42e00a,mp4a.40.2,FRAME-RATE=25.000"
+#EXT-X-STREAM-INF:BANDWIDTH=240000,RESOLUTION=1280x720,CODECS="avc1.42e00a,mp4a.40.2",FRAME-RATE=25.000
 h264/hd/index.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=400000,RESOLUTION=1920x1080,CODECS="hvc1.1.4.L126.B0,mp4a.40.2,FRAME-RATE=50.000"
+#EXT-X-STREAM-INF:BANDWIDTH=400000,RESOLUTION=1920x1080,CODECS="hvc1.1.4.L126.B0,mp4a.40.2",FRAME-RATE=50.000
 h265/fhd/index.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=100000,RESOLUTION=640x360,CODECS="hvc1.1.4.L126.B0,mp4a.40.2,FRAME-RATE=50.000"
+#EXT-X-STREAM-INF:BANDWIDTH=100000,RESOLUTION=640x360,CODECS="hvc1.1.4.L126.B0,mp4a.40.2",FRAME-RATE=50.000
 h265/sd/index.m3u8
-#EXT-X-STREAM-INF:BANDWIDTH=200000,RESOLUTION=1280x720,CODECS="hvc1.1.4.L126.B0,mp4a.40.2,FRAME-RATE=50.000"
+#EXT-X-STREAM-INF:BANDWIDTH=200000,RESOLUTION=1280x720,CODECS="hvc1.1.4.L126.B0,mp4a.40.2",FRAME-RATE=50.000
 h265/hd/index.m3u8
 ```
 
@@ -118,6 +120,7 @@ Adapted (not in the official docs): removed trailing commas so the JSON is valid
 
 ## Notes
 
+- Corrected from the official docs (HLS source manifest): the source writes `CODECS="avc1.42e00a,mp4a.40.2,FRAME-RATE=25.000"` (H.264 renditions) and `CODECS="hvc1.1.4.L126.B0,mp4a.40.2,FRAME-RATE=50.000"` (H.265 renditions), which puts the frame rate inside the codec list. In RFC 8216 section 4.3.4.2 (EXT-X-STREAM-INF), `CODECS` is "a quoted-string containing a comma-separated list of formats" and `FRAME-RATE` is a separate attribute whose value "is a decimal-floating-point describing the maximum frame rate", so the lines were changed to `CODECS="avc1.42e00a,mp4a.40.2",FRAME-RATE=25.000` and `CODECS="hvc1.1.4.L126.B0,mp4a.40.2",FRAME-RATE=50.000`. The stitched-manifest outputs in the source (omitted here) have the same form. Source: https://www.rfc-editor.org/rfc/rfc8216 (retrieved 2026-11-28)
 - Corrected from the official docs (Filter by codecs, HLS): the source writes `"codecs": "avc1.42e00a,mp4a.40.2",` then `},` / `],` / `},` with trailing commas; they were removed.
 - Corrected from the official docs (Include only certain video resolutions, HLS): the source writes `"heightPixels": 1080,` / `},` and `"heightPixels": 360,` / `},` / `},` / `],` / `},` with trailing commas; they were removed.
 - Corrected from the official docs (Include only certain frame rates, HLS): the source writes `"frameRate": 25.0` then `},` / `],` / `},` with trailing commas; they were removed.
