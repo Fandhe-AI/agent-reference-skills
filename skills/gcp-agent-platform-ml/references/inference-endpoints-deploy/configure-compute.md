@@ -67,7 +67,7 @@ curl -X POST \
      "https://LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel"
 ```
 
-You should receive a successful status code (2xx) and an empty response.
+The response is a long-running operation (`GoogleLongrunningOperation`), not an empty body, and a 2xx status does not mean that the model is deployed. Get the operation by its `name` with `endpoints.operations.get` (`GET https://LOCATION_ID-aiplatform.googleapis.com/v1beta1/OPERATION_NAME`, where `OPERATION_NAME` is the returned `name`) until `done` is `true`; then `error` is set if the deployment failed, and `response` holds the result if it succeeded.
 
 ### Coschedule replicas: Python
 
@@ -155,6 +155,7 @@ model = aiplatform.Model(model_name=model_name)
 - Corrected from the official docs: the request body has `"acceleratorCount": "ACC_COUNT""` (a stray quote).
 - Adapted from the official docs: the source's curl command is `curl -X POST -H "Content-Type: application/json; charset=utf-8" -d @request.json ...` without an `Authorization` header (its PowerShell variant has an empty `$headers = @{  }`).
 - Corrected from the official docs: the Python sample has `model=<var>MODEL</var>,` (leftover HTML markup); it is `model=MODEL,`.
+- Corrected from the official docs: after the `deployModel` request the source says "You should receive a successful status code (2xx) and an empty response." In the `aiplatform.v1beta1` Discovery document `aiplatform.projects.locations.endpoints.deployModel` returns `GoogleLongrunningOperation`, whose `done` is "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available."; the operation is read with `aiplatform.projects.locations.endpoints.operations.get` (`GET v1beta1/{+name}`).
 - Omitted: the PowerShell variant and the Console steps. The source's links to Compute Engine reservations, Spot VMs and autoscaling for managing cost and availability are separate pages.
 - Compute Engine VMs, GPUs and reservations in general are in `gcp-compute`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/configure-compute (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

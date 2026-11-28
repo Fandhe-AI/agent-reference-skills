@@ -41,7 +41,7 @@ curl -X POST \
      "https://LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION_ID/endpoints/ENDPOINT_ID:deployModel"
 ```
 
-You should receive a successful status code (2xx) and an empty response.
+The response is a long-running operation (`GoogleLongrunningOperation`), not an empty body, and a 2xx status does not mean that the model is deployed. Get the operation by its `name` with `endpoints.operations.get` (`GET https://LOCATION_ID-aiplatform.googleapis.com/v1beta1/OPERATION_NAME`, where `OPERATION_NAME` is the returned `name`) until `done` is `true`; then `error` is set if the deployment failed, and `response` holds the result if it succeeded.
 
 ### Use percentages instead
 
@@ -114,6 +114,7 @@ The response is similar to:
 - `allDeploymentStates` is not listed as a query parameter of `endpoints.get` in the local aiplatform `v1` or `v1beta1` Discovery documents; it is kept as the source writes it.
 - Corrected from the official docs: the source's curl commands for `deployModel` are `curl -X POST -H "Content-Type: application/json; charset=utf-8" -d @request.json ...` without an `Authorization` header.
 - Corrected from the official docs: the percentage example has `"model": "projects/PROJECT/locations/LOCATION_ID/models/MODEL_ID",`.
+- Corrected from the official docs: after the `deployModel` request the source says "You should receive a successful status code (2xx) and an empty response." In the `aiplatform.v1beta1` Discovery document `aiplatform.projects.locations.endpoints.deployModel` returns `GoogleLongrunningOperation`, whose `done` is "If the value is `false`, it means the operation is still in progress. If `true`, the operation is completed, and either `error` or `response` is available."; the operation is read with `aiplatform.projects.locations.endpoints.operations.get` (`GET v1beta1/{+name}`).
 - The source also shows PowerShell requests; these are omitted.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/predictions/rolling-deployment (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

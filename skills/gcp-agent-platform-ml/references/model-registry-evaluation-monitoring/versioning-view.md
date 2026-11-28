@@ -10,17 +10,23 @@ List all versions of a model and view the details of one version. From a version
 
 ### List the versions of a model (REST)
 
-HTTP method and URL:
+HTTP method and URL (`models.listVersions`):
+
+Adapted (not in the official docs): the source's URL ends in `/models/MODEL_ID` (`models.get`, which returns one version); `:listVersions` was appended, the `models.listVersions` path in the `aiplatform.v1` Discovery document.
 
 ```text
-GET https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID
+GET https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID:listVersions
 ```
+
+Adapted (not in the official docs): `:listVersions` was appended to the source's URL, as in the request line above.
 
 ```bash
 curl -X GET \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID"
+     "https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID:listVersions"
 ```
+
+The response is a `ListModelVersionsResponse`: `models` lists the model versions in the page (each `name` includes the version ID), and `nextPageToken` is "A token to retrieve the next page of results." To get the next page, repeat the request with the query parameter `pageToken` set to that value; `pageSize` sets the page size, and `filter` / `orderBy` / `readMask` are also accepted (`aiplatform.v1` Discovery document).
 
 ### List the versions of a model (Python)
 
@@ -87,7 +93,7 @@ def get_model_version_info_sample(
 ## Notes
 
 - `MODEL_ID` is "The ID associated with a specific model"; `LOCATION` is the region where you are using Agent Platform.
-- The source's REST example for listing versions calls `GET .../models/MODEL_ID`, which is `models.get` in the `aiplatform.v1` Discovery document; the Discovery document also has `models.listVersions` (`v1/projects/{projectsId}/locations/{locationsId}/models/{modelsId}:listVersions`), not shown in the source. The source says the request returns "a successful status code (2xx) and an empty response".
+- Corrected from the official docs: the source's REST example for listing versions is `GET https://LOCATION-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/models/MODEL_ID` and says "You should receive a successful status code (2xx) and an empty response." In the `aiplatform.v1` Discovery document that URL is `models.get` ("If no version ID or alias is specified, the "default" version will be returned."), and listing is `aiplatform.projects.locations.models.listVersions` (`GET v1/{+name}:listVersions`, "Lists versions of the specified model."), whose response is `GoogleCloudAiplatformV1ListModelVersionsResponse` (`models`, `nextPageToken`), not an empty body.
 - Console: the version list shows the version ID, the model alias, status, description and labels. From the details page you can evaluate, deploy and test, use batch prediction, and compare model versions with Agent Platform Model Evaluation.
 - The source also shows Console steps and PowerShell, and the Python `create_default_model_sample` (`aiplatform.Model(model_name=model_id)`), which are omitted.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-registry/versioning (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

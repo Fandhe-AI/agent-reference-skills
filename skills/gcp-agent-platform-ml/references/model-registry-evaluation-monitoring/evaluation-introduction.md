@@ -51,7 +51,7 @@ Run model evaluation by creating evaluations through Model Registry in the Googl
   - Recall at 1 / Precision at 1: recall / precision when only considering the label that has the highest inference score and not below the confidence threshold for each example.
   - F1 score: the harmonic mean of precision and recall, useful for a balance between precision and recall with an uneven class distribution. F1 score at 1: the harmonic mean of recall at 1 and precision at 1.
   - True negative / true positive / false negative / false positive count: the number of times a model correctly (true) or mistakenly (false) predicted a negative or positive class.
-  - False positive rate: the fraction of incorrectly predicted results out of all predicted results. False positive rate at 1: the same, considering only the label with the highest inference score and not below the confidence threshold.
+  - False positive rate: the fraction of actual negative examples that the model incorrectly predicted as positive, FP / (FP + TN). False positive rate at 1: the false positive rate when only considering the label that has the highest inference score and not below the confidence threshold for each example.
   - Model feature attributions: how much each feature impacts a model, as a percentage per feature (the higher the percentage, the more impact on model training).
 - Tabular regression metrics:
   - MAE: the average absolute difference between the target and predicted values; zero to infinity, lower is better.
@@ -65,6 +65,7 @@ Run model evaluation by creating evaluations through Model Registry in the Googl
   - RMSPE: RMSE as a percentage of the actual values; lower is better.
   - Quantile: the probability that an observed value will be below the predicted value (at the 0.5 quantile, observed values are expected to be lower than predicted 50% of the time). Observed quantile: the percentage of true values that were less than the predicted value for a given quantile.
   - Scaled pinball loss: the scaled pinball loss at a particular quantile; lower is better.
+- Corrected from the official docs: the source defines "**False positive rate**: The fraction of incorrectly predicted results out of all predicted results." That denominator (all predictions) describes the misclassification rate. The false positive rate is "the proportion of all actual negatives that were classified incorrectly as positives", FP / (FP + TN) (Google Machine Learning Crash Course, https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall, retrieved 2026-11-28). False positive rate at 1 uses the same denominator.
 - "The model evaluation service described on this page is separate from the evaluation metrics that are automatically generated during the AutoML training".
 - Corrected from the official docs: the model classes snippet (`model = aiplatform.Model('projects/my-project/locations/us-central1/models/{model-id}')`) had no import; `from google.cloud import aiplatform` was added.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/python-sdk/model-classes
