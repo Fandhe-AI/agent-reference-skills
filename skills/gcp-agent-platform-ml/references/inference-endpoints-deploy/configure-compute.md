@@ -121,7 +121,6 @@ model = aiplatform.Model(model_name=model_name)
 | `a2-highgpu-2g` | Yes | Yes |
 | `a2-highgpu-4g` | Yes | Yes |
 | `a2-highgpu-8g` | Yes | Yes |
-| `a2-highgpu-16g` | Yes | Yes |
 | `a2-ultragpu-1g` | N/A | Yes |
 | `a2-ultragpu-2g` | Yes | Yes |
 | `a2-ultragpu-4g` | Yes | Yes |
@@ -134,7 +133,6 @@ model = aiplatform.Model(model_name=model_name)
 | `a3-megagpu-8g` | Yes | Yes |
 | `a3-ultragpu-8g` | Yes | Yes |
 | `a4-highgpu-8g` | Yes | Yes |
-| `a4x-highgpu-8g` | Yes | Yes |
 | `g4-standard-48` | N/A | Yes |
 | `g4-standard-96` | Yes | Yes |
 | `g4-standard-192` | Yes | Yes |
@@ -150,7 +148,7 @@ model = aiplatform.Model(model_name=model_name)
 - In the preview, NVIDIA MIG is supported for the Agent Platform API and REST API, but not for the Google Cloud CLI (the gcloud 593.0.0 help for `gcloud ai endpoints deploy-model` nevertheless lists `--gpu-partition-size`). When MIG is enabled you can't use GPU sharing, so `accelerator_count` must be 1 when `gpu_partition_size` is specified.
 - Placeholders: `MIN_REPLICA_COUNT` / `MAX_REPLICA_COUNT` are the minimum and maximum number of nodes; the node count never goes below the minimum or above the maximum, and the gcloud description of the maximum adds "One VM is required for every 2 replicas to be deployed." `MACHINE_TYPE` must be from the accelerator-optimized family; the Python description says "In the preview, only `a3-highgpu-8g` is supported", and the REST description gives the default `n1-standard-2`. `ACC_TYPE` should correspond to `MACHINE_TYPE` (for `a3-highgpu-8g`, `nvidia-h100-80gb`) or, in the REST and Python descriptions, to `GPU_PARTITION_SIZE`. `GPU_PARTITION_SIZE` is for example `"1g.10gb"` (see the GKE Multi-instance GPU partitions list). `ACC_COUNT` is the number of GPUs each replica can use: at least 1 and no more than the GPUs in the machine (1 to 8 for `a3-highgpu-8g`).
 - Billing is based on the number of VMs used, not the number of GPUs; monitor it in Metrics Explorer (Agent Platform Endpoint > Prediction > Machine count). Because replicas share a VM, the deployment can't spread across multiple VMs and zones until the replica count exceeds a single VM; for high availability, Google recommends deploying on at least two nodes (VMs).
-- Source inconsistency: the machine-type tables list `a2-megagpu-16g` and `a4x-highgpu-4g`, while the coscheduling table lists `a2-highgpu-16g`, `a3-megagpu-8g` and `a4x-highgpu-8g`; both are kept as written.
+- Corrected from the official docs: the source's coscheduling table also has the rows `| a2-highgpu-16g | Yes | Yes |` and `| a4x-highgpu-8g | Yes | Yes |`. Neither name is listed as a Compute Engine machine type: the accelerator-optimized machine family page (https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines, retrieved 2026-11-28) lists the A2 Standard machine types `a2-highgpu-1g`, `a2-highgpu-2g`, `a2-highgpu-4g`, `a2-highgpu-8g` and `a2-megagpu-16g` (16 GPUs), and under "A4X machine type (NVIDIA GB200)" the single type `a4x-highgpu-4g` (A4X Max is `a4x-maxgpu-4g-metal`); the machine-type tables in [configure-compute-machine-types.md](./configure-compute-machine-types.md) also use `a2-megagpu-16g` and `a4x-highgpu-4g`. The source doesn't say whether `a2-megagpu-16g` or `a4x-highgpu-4g` supports coscheduling, so both rows are removed rather than renamed.
 - The REST URL uses `PROJECT_ID`, while the source's replacement list names only `PROJECT_NUMBER` (used in the model path); both are kept as the source writes them.
 - Corrected from the official docs: the request body has `"acceleratorCount": "ACC_COUNT""` (a stray quote).
 - Adapted from the official docs: the source's curl command is `curl -X POST -H "Content-Type: application/json; charset=utf-8" -d @request.json ...` without an `Authorization` header (its PowerShell variant has an empty `$headers = @{  }`).
