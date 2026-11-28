@@ -9,3 +9,4 @@
 | gcloud dataproc | 244 commands across release tracks | [dataproc/README.md](./dataproc/README.md) |
 | gcloud datastream | 57 commands across release tracks | [datastream/README.md](./datastream/README.md) |
 | gcloud metastore | 160 commands across release tracks | [metastore/README.md](./metastore/README.md) |
+| gcloud orchestration-pipelines | 14 commands across release tracks | [orchestration-pipelines/README.md](./orchestration-pipelines/README.md) |
