@@ -39,7 +39,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 出典は https://docs.cloud.google.com/vertex-ai/docs/deprecations（取得 2026-11-28）。
 
 - **Workbench の managed notebooks / user-managed notebooks**: 「On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed. Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.」「On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs).」。Workbench instances は継続しており、Workbench 全体が終了したわけではない
-- **Vertex Explainable AI**: 「Vertex Explainable AI is deprecated. Beginning on March 16, 2026, no new features will be added. On March 16, 2027, the capability will be fully sunset and APIs will no longer be available.」。本スキルは概要のみ（`model-registry-evaluation-monitoring/explainable-ai-overview.md`（後続 PR で投入））
+- **Vertex Explainable AI**: 「Vertex Explainable AI is deprecated. Beginning on March 16, 2026, no new features will be added. On March 16, 2027, the capability will be fully sunset and APIs will no longer be available.」。本スキルは概要のみ（`model-registry-evaluation-monitoring/explainable-ai-overview.md`）
 - **Feature Store**: 「Vertex AI Feature Store Optimized online serving is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available.」「Vertex AI Feature Store (Legacy) is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the service will be fully sunset and APIs will no longer be available.」。deprecations の表の列は February 17, 2026 / February 17, 2027 で、本文の May 17, 2026 と併記されている。Bigtable online serving は非推奨ではなく、Feature Store 全体の終了ではない。本スキルは現行の V2 を収録し、Legacy のガイドは収録しない
 - **Legacy AI Platform Pipelines**: 「| Legacy AI Platform Pipelines | July 31, 2023 | January 31, 2025 |」（非推奨日 / 終了日）
 - **Model Monitoring**: 概要の原文は「Model Monitoring v2 is in Preview」「Model Monitoring v1 is Generally Available」。本スキルの設定ページは v2（Preview）を扱う。v1（GA）の手順ページは収録していない
@@ -52,7 +52,10 @@ skills/gcp-agent-platform-ml/
   references/
     custom-training/                 # 7 ページ
     hyperparameter-tuning-vizier/    # 4 ページ
+    inference-endpoints-deploy/      # 8 ページ
     inference-containers-batch/      # 5 ページ
+    model-registry-evaluation-monitoring/  # 9 ページ
+    ml-metadata-experiments-tensorboard/   # 15 ページ
     feature-store-setup/             # 9 ページ
     feature-store-serving/           # 5 ページ
     automl-tabular-datasets/         # 6 ページ
@@ -81,13 +84,16 @@ skills/gcp-agent-platform-ml/
 | --- | --- | --- |
 | custom training の概要・方法の選択・トレーニングコードの要件・prebuilt / custom container・CustomJob の作成 | custom-training | [references/custom-training/README.md](references/custom-training/README.md) |
 | hyperparameter tuning の設定とジョブ管理・Vizier の概要 | hyperparameter-tuning-vizier | [references/hyperparameter-tuning-vizier/README.md](references/hyperparameter-tuning-vizier/README.md) |
+| 公開 endpoint の作成・推論の計算資源・自動スケーリング・rolling deployment・undeploy | inference-endpoints-deploy | [references/inference-endpoints-deploy/README.md](references/inference-endpoints-deploy/README.md) |
 | モデルアーティファクトの書き出し・推論用 custom container・Optimized TensorFlow runtime・batch inference | inference-containers-batch | [references/inference-containers-batch/README.md](references/inference-containers-batch/README.md) |
+| Model Registry への import・versioning・モデル評価・Explainable AI の概要（非推奨）・Model Monitoring | model-registry-evaluation-monitoring | [references/model-registry-evaluation-monitoring/README.md](references/model-registry-evaluation-monitoring/README.md) |
+| ML Metadata・Experiments（run・ログ・autolog・比較）・TensorBoard | ml-metadata-experiments-tensorboard | [references/ml-metadata-experiments-tensorboard/README.md](references/ml-metadata-experiments-tensorboard/README.md) |
 | Feature Store の概要・online serving の種類・feature group / feature / online store の作成・データ同期・過去の特徴量値 | feature-store-setup | [references/feature-store-setup/README.md](references/feature-store-setup/README.md) |
 | feature view の作成・特徴量値の提供・直接書き込み | feature-store-serving | [references/feature-store-serving/README.md](references/feature-store-serving/README.md) |
 | データセットの概要・AutoML トレーニング・表形式の分類・回帰（データ準備・データセット作成・モデルのトレーニング） | automl-tabular-datasets | [references/automl-tabular-datasets/README.md](references/automl-tabular-datasets/README.md) |
 | Colab Enterprise の概要・quickstart・ランタイムとテンプレート・接続・IAM・idle shutdown | colab-enterprise | [references/colab-enterprise/README.md](references/colab-enterprise/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `overview-setup-sdk` / `training-compute` / `training-clusters-ray` / `inference-endpoints-deploy` / `model-registry-evaluation-monitoring` / `pipelines` / `ml-metadata-experiments-tensorboard` / `workbench`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `overview-setup-sdk` / `training-compute` / `training-clusters-ray` / `pipelines` / `workbench`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
