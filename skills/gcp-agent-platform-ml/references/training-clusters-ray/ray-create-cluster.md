@@ -82,55 +82,61 @@ cluster_resource_name = vertex_ray.create_ray_cluster(
 
 Configure `peered-dns-domains`:
 
+Adapted (not in the official docs): quote the shell variables (`"$VPC_NAME"`, `"$REGION.aiplatform-training.cloud.google.com."`).
+
 ```bash
 {
   VPC_NAME=NETWORK_NAME
   REGION=LOCATION
   gcloud services peered-dns-domains create training-cloud \
-  --network=$VPC_NAME \
-  --dns-suffix=$REGION.aiplatform-training.cloud.google.com.
+  --network="$VPC_NAME" \
+  --dns-suffix="$REGION.aiplatform-training.cloud.google.com."
 
   # Verify
-  gcloud beta services peered-dns-domains list --network $VPC_NAME;
+  gcloud beta services peered-dns-domains list --network "$VPC_NAME";
 }
 ```
 
 Configure the DNS managed zone (reuses `$VPC_NAME` from the previous block):
 
+Adapted (not in the official docs): quote the shell variables (`"$ZONE_NAME"`, `"$DNS_NAME"` and the `--networks` URL).
+
 ```bash
 {
   PROJECT_ID=PROJECT_ID
-  ZONE_NAME=$PROJECT_ID-aiplatform-training-cloud-google-com
+  ZONE_NAME="$PROJECT_ID-aiplatform-training-cloud-google-com"
   DNS_NAME=aiplatform-training.cloud.google.com
   DESCRIPTION=aiplatform-training.cloud.google.com
 
-  gcloud dns managed-zones create $ZONE_NAME  \
+  gcloud dns managed-zones create "$ZONE_NAME"  \
   --visibility=private  \
-  --networks=https://www.googleapis.com/compute/v1/projects/$PROJECT_ID/global/networks/$VPC_NAME  \
-  --dns-name=$DNS_NAME  \
+  --networks="https://www.googleapis.com/compute/v1/projects/$PROJECT_ID/global/networks/$VPC_NAME"  \
+  --dns-name="$DNS_NAME"  \
   --description="Training $DESCRIPTION"
 }
 ```
 
 Record the DNS transaction:
 
+Adapted (not in the official docs): quote the shell variables (`"$ZONE_NAME"`, `"$DNS_NAME."`, and `"*.$DNS_NAME."`, whose unquoted `*` is also a file name pattern for the shell).
+
 ```bash
 {
-  gcloud dns record-sets transaction start --zone=$ZONE_NAME
+  gcloud dns record-sets transaction start --zone="$ZONE_NAME"
 
   gcloud dns record-sets transaction add \
-  --name=$DNS_NAME. \
+  --name="$DNS_NAME." \
   --type=A 199.36.153.4 199.36.153.5 199.36.153.6 199.36.153.7 \
-  --zone=$ZONE_NAME \
+  --zone="$ZONE_NAME" \
   --ttl=300
 
   gcloud dns record-sets transaction add \
-  --name=*.$DNS_NAME. \
-  --type=CNAME $DNS_NAME. \
-  --zone=$ZONE_NAME \
+  --name="*.$DNS_NAME." \
+  --type=CNAME "$DNS_NAME." \
+  --zone="$ZONE_NAME" \
   --ttl=300
 
-  gcloud dns record-sets transaction execute --zone=$ZONE_NAME
+  gcloud dns record-sets transaction execute --zone="$ZONE_NAME"
 }
 ```
 
@@ -174,6 +180,7 @@ Record the DNS transaction:
 - Costly / destructive: clusters bill while `RUNNING` and `UPDATING`; delete clusters you no longer need. Try new network and NFS setups in a disposable project first.
 - The source also shows Console steps for cluster creation, PSC network attachments and NFS mounts, and a Colab notebook link; these are omitted.
 - VPC peering and Private Service Connect are covered by `gcp-networking`; Filestore by `gcp-storage`; VPC Service Controls by `gcp-security`; Cloud DNS commands by `gcp-networking`.
+- Adapted from the official docs: the source writes the shell variables in the `peered-dns-domains`, DNS managed zone and DNS transaction blocks unquoted (for example `--network=$VPC_NAME`, `gcloud dns managed-zones create $ZONE_NAME`, `--name=*.$DNS_NAME.`); they are double-quoted here.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/create-cluster (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

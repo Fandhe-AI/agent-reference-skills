@@ -12,27 +12,31 @@ TPU part of the serverless training compute page: a worker pool can use a TPU VM
 
 A TPU VM worker pool must be the only worker pool and must have one replica. TPU v2 / v3:
 
+Adapted (not in the official docs): wrote `workerPoolSpecs` as a list (`- machineSpec:`); `CustomJobSpec.workerPoolSpecs` is an array of `WorkerPoolSpec` in the `aiplatform.v1` Discovery document.
+
 ```yaml
 workerPoolSpecs:
-  machineSpec:
-    machineType: cloud-tpu
-    acceleratorType: TPU_V2
-    acceleratorCount: 8
-  replicaCount: 1
-  containerSpec:
-    imageUri: CUSTOM_CONTAINER_IMAGE_URI
+  - machineSpec:
+      machineType: cloud-tpu
+      acceleratorType: TPU_V2
+      acceleratorCount: 8
+    replicaCount: 1
+    containerSpec:
+      imageUri: CUSTOM_CONTAINER_IMAGE_URI
 ```
 
 TPU v5e:
 
+Adapted (not in the official docs): wrote `workerPoolSpecs` as a list (`- machineSpec:`); `CustomJobSpec.workerPoolSpecs` is an array of `WorkerPoolSpec` in the `aiplatform.v1` Discovery document.
+
 ```yaml
 workerPoolSpecs:
-  machineSpec:
-    machineType: ct5lp-hightpu-4t
-    tpuTopology: 4x4
-  replicaCount: 1
-  containerSpec:
-    imageUri: CUSTOM_CONTAINER_IMAGE_URI
+  - machineSpec:
+      machineType: ct5lp-hightpu-4t
+      tpuTopology: 4x4
+    replicaCount: 1
+    containerSpec:
+      imageUri: CUSTOM_CONTAINER_IMAGE_URI
 ```
 
 Pass the file with `--config`:
@@ -140,6 +144,7 @@ TPU 7x topologies (all use `tpu7x-standard-4t`):
 - GPU and TPU regional availability: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators.
 - TPU machine specifications are documented under Compute Engine and Cloud TPU (`gcp-compute`).
 - Large TPU topologies (TPU Pods, multi-host topologies): try these configurations in a disposable project first.
+- Adapted from the official docs: the source's TPU `config.yaml` examples write `workerPoolSpecs:` as a mapping (`workerPoolSpecs:` followed by `  machineSpec:`). In the `aiplatform.v1` Discovery document `GoogleCloudAiplatformV1CustomJobSpec.workerPoolSpecs` is an array of `GoogleCloudAiplatformV1WorkerPoolSpec`, so the examples here use a one-element list. gcloud 593.0.0 also accepts the mapping form (its `--config` help example uses it, and a local conversion with the bundled `aiplatform` v1 messages turned it into a one-element `workerPoolSpecs` list); the list form matches the REST type and is converted the same way.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -21,17 +21,17 @@ gcloud ai custom-jobs create \
 
 GPUs are specified through a `config.yaml` file passed with `--config`.
 
-Adapted (not in the official docs): restored the YAML indentation of `acceleratorCount`, which the source places at column 0 so that the file does not parse as YAML; it belongs to `machineSpec`.
+Adapted (not in the official docs): restored the YAML indentation of `acceleratorCount`, which the source places at column 0 so that the file does not parse as YAML; it belongs to `machineSpec`, and wrote `workerPoolSpecs` as a list (`- machineSpec:`): `CustomJobSpec.workerPoolSpecs` is an array of `WorkerPoolSpec` in the `aiplatform.v1` Discovery document.
 
 ```yaml
 workerPoolSpecs:
-  machineSpec:
-    machineType: MACHINE_TYPE
-    acceleratorType: ACCELERATOR_TYPE
-    acceleratorCount: ACCELERATOR_COUNT
-  replicaCount: REPLICA_COUNT
-  containerSpec:
-    imageUri: CUSTOM_CONTAINER_IMAGE_URI
+  - machineSpec:
+      machineType: MACHINE_TYPE
+      acceleratorType: ACCELERATOR_TYPE
+      acceleratorCount: ACCELERATOR_COUNT
+    replicaCount: REPLICA_COUNT
+    containerSpec:
+      imageUri: CUSTOM_CONTAINER_IMAGE_URI
 ```
 
 ```bash
@@ -43,18 +43,18 @@ gcloud ai custom-jobs create \
 
 ### Boot disk (config.yaml)
 
-Adapted (not in the official docs): restored the YAML indentation of `bootDiskType` and `bootDiskSizeGb`, which the source places at column 0 so that the file does not parse as YAML; they belong to `diskSpec`.
+Adapted (not in the official docs): restored the YAML indentation of `bootDiskType` and `bootDiskSizeGb`, which the source places at column 0 so that the file does not parse as YAML; they belong to `diskSpec`, and wrote `workerPoolSpecs` as a list (`- machineSpec:`): `CustomJobSpec.workerPoolSpecs` is an array of `WorkerPoolSpec` in the `aiplatform.v1` Discovery document.
 
 ```yaml
 workerPoolSpecs:
-  machineSpec:
-    machineType: MACHINE_TYPE
-  diskSpec:
-    bootDiskType: DISK_TYPE
-    bootDiskSizeGb: DISK_SIZE
-  replicaCount: REPLICA_COUNT
-  containerSpec:
-    imageUri: CUSTOM_CONTAINER_IMAGE_URI
+  - machineSpec:
+      machineType: MACHINE_TYPE
+    diskSpec:
+      bootDiskType: DISK_TYPE
+      bootDiskSizeGb: DISK_SIZE
+    replicaCount: REPLICA_COUNT
+    containerSpec:
+      imageUri: CUSTOM_CONTAINER_IMAGE_URI
 ```
 
 ## Options / Props
@@ -165,6 +165,7 @@ N1 machine types (empty = not supported):
 - GPU and TPU regional availability: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/general/locations#accelerators. For `NCCL_DEBUG=INFO` troubleshooting set it in `containerSpec.env` of all GPU nodes; with RDMA add `source /usr/local/gib/scripts/set_nccl_env.sh` at the beginning of the training command.
 - Machine type specifications are documented under Compute Engine (`gcp-compute`); the generative-AI side of Agent Platform is in `gcp-agent-platform`. The REST reference for `CustomJob` is at https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/rest and the gcloud reference at https://docs.cloud.google.com/sdk/gcloud/reference/ai/custom-jobs/create.
 - Large GPU counts (for example the 8- and 16-GPU machine types above): try these configurations in a disposable project first.
+- Adapted from the official docs: the source's `config.yaml` examples write `workerPoolSpecs:` as a mapping (`workerPoolSpecs:` followed by `  machineSpec:`). In the `aiplatform.v1` Discovery document `GoogleCloudAiplatformV1CustomJobSpec.workerPoolSpecs` is an array of `GoogleCloudAiplatformV1WorkerPoolSpec`, so the examples here use a one-element list. gcloud 593.0.0 also accepts the mapping form (its `--config` help example uses it, and a local conversion with the bundled `aiplatform` v1 messages turned it into a one-element `workerPoolSpecs` list); the list form matches the REST type and is converted the same way.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/training/configure-compute (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
