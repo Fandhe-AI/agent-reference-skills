@@ -50,11 +50,14 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 skills/gcp-agent-platform-ml/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0 の help（3 グループ）（分割投入中: 収録済みは colab）
+    gcloud/                          # 機械生成: gcloud 593.0.0 の help（3 グループ）（分割投入中: 収録済みは colab / notebooks）
       README.md
       colab/                         # colab-runtimes / colab-runtime-templates / colab-executions / colab-schedules
         README.md
         colab-<group>.md
+      notebooks/                     # notebooks-instances-1・2 / notebooks-runtimes / notebooks-environments / notebooks-locations
+        README.md
+        notebooks-<group>.md
     overview-setup-sdk/              # 13 ページ
     custom-training/                 # 7 ページ
     training-compute/                # 5 ページ
@@ -74,7 +77,7 @@ skills/gcp-agent-platform-ml/
 
 手書きの 15 カテゴリが合計 126 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算、全グループ投入後の予定）: `colab` 52 / `notebooks` 76 / `workbench` 60。現時点で収録済みは `colab` の 52 コマンド（`references/gcloud/README.md` の表示）で、ほかのグループは後続 PR で投入する
+- `references/gcloud/` のコマンド数（リリーストラック合算、全グループ投入後の予定）: `colab` 52 / `notebooks` 76 / `workbench` 60。現時点で収録済みは `colab` の 52 コマンド、`notebooks` の 76 コマンド（`references/gcloud/README.md` の表示）で、ほかのグループは後続 PR で投入する
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `notebooks`（Notebooks API。スキーマ定義 112）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
 - `references/iam/`（後続 PR で投入） は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
 
@@ -89,7 +92,7 @@ skills/gcp-agent-platform-ml/
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://colaboratory.googleapis.com/$discovery/rest?version=v1 、https://colaboratory.googleapis.com/$discovery/rest?version=v1beta 、https://notebooks.googleapis.com/$discovery/rest?version=v2 、https://notebooks.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
-分割投入中: `references/gcloud/` は `colab` のみ収録済みで、`notebooks` / `workbench` は後続 PR で投入する。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
+分割投入中: `references/gcloud/` は `colab` / `notebooks` のみ収録済みで、`workbench` は後続 PR で投入する。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -112,7 +115,7 @@ skills/gcp-agent-platform-ml/
 | Workbench instances の作成・IAM とアクセス管理・idle shutdown・アップグレード・イメージの版とサポート・シャットダウン・移行 | workbench | [references/workbench/README.md](references/workbench/README.md) |
 | Colab Enterprise の概要・quickstart・ランタイムとテンプレート・接続・IAM・idle shutdown | colab-enterprise | [references/colab-enterprise/README.md](references/colab-enterprise/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/workbench` / `gcloud/notebooks` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/workbench` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
