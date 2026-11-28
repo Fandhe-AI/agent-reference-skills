@@ -66,7 +66,7 @@ skills/gcp-data-pipelines/
       <api>/
         README.md                 # composer / dataflow / datafusion / datapipelines / dataproc / datastream / metastore
         <api>.md
-    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは composer）
+    rest-schemas/                 # 機械生成: Discovery 由来のメッセージスキーマ（分割投入中: 収録済みは composer / dataflow / datafusion / datapipelines）
       README.md
       <api>/
         README.md                 # rest/ と同じ 7 API
@@ -144,7 +144,7 @@ skills/gcp-data-pipelines/
 - `gcloud composer` は Managed Airflow（旧 Cloud Composer）のグループ
 - `gcloud orchestration-pipelines` は `gcloud beta orchestration-pipelines`（init / validate / deploy 等）。ガイドは `orchestration-pipelines/README.md`
 
-`references/rest/` `references/rest-schemas/` の API（7）: `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore`。各 `<api>.md` 冒頭の Versions 行で版を確認する（分割投入中: REST メソッド（`rest/`）は上記の全 API を収録済み、メッセージ型（`rest-schemas/`）は `composer` のみ収録済み）。
+`references/rest/` `references/rest-schemas/` の API（7）: `composer` / `dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore`。各 `<api>.md` 冒頭の Versions 行で版を確認する（分割投入中: REST メソッド（`rest/`）は上記の全 API を収録済み、メッセージ型（`rest-schemas/`）は `composer` / `dataflow` / `datafusion` / `datapipelines` のみ収録済み）。
 
 - `datafusion`（REST）と `data-fusion`（gcloud グループ）は表記が異なる
 - `managedflink`（BigQuery Engine for Apache Flink）・`dataprocrm`・`dataprocessing` は Discovery document が無く REST ページを持たない。IAM ページだけがある
@@ -168,7 +168,7 @@ skills/gcp-data-pipelines/
 
 `samples/` と `scripts/` は本スキルに無い。コマンドは `references/gcloud/` と各ガイドのコードブロックを引く。
 
-分割投入中: `references/rest-schemas/` は `composer` のみ収録済みで、`dataflow` / `datafusion` / `datapipelines` / `dataproc` / `datastream` / `metastore` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
+分割投入中: `references/rest-schemas/` は `composer` / `dataflow` / `datafusion` / `datapipelines` のみ収録済みで、`dataproc` / `datastream` / `metastore` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -209,7 +209,7 @@ skills/gcp-data-pipelines/
 | Datastream の概要・CDC の動作・MySQL / PostgreSQL ソース・接続プロファイル・stream の作成と実行・BigQuery 宛先 | datastream | [references/datastream/README.md](references/datastream/README.md) |
 | Dataproc Metastore の概要・サービスの作成・エンドポイント プロトコル（Thrift / gRPC）・クラスタへの接続・メタデータの import / export / backup・federation・Hive の版・Lakehouse への移行 | dataproc-metastore | [references/dataproc-metastore/README.md](references/dataproc-metastore/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/dataflow` / `rest-schemas/datafusion` / `rest-schemas/datapipelines` / `rest-schemas/dataproc` / `rest-schemas/datastream` / `rest-schemas/metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/dataproc` / `rest-schemas/datastream` / `rest-schemas/metastore`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
