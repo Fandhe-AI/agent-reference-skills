@@ -64,7 +64,7 @@ gcloud dataproc batches submit pyspark wordcount.py \
 
 ## Notes
 
-- `dataproc.sparkBqConnector.version` (Spark property): updates the installed BigQuery connector version (see Other Spark properties on the Spark properties page).
+- `dataproc.sparkBqConnector.version` (Spark property): updates the installed BigQuery connector version (see Other Spark properties on the Spark properties page). The Spark properties page marks it "Supported in 2.3 and earlier runtimes only" (https://docs.cloud.google.com/managed-spark/docs/concepts/spark-properties-serverless, retrieved 2026-11-28).
 - Billing: by default the project associated with the credentials or service account is billed for API usage; to bill a different project set `spark.conf.set("parentProject", "<BILLED-GCP-PROJECT>")`, or add `.option("parentProject", "<BILLED-GCP-PROJECT>")` to a read or write operation.
 - In `wordcount.py`, `temporaryGcsBucket` is the Cloud Storage bucket used by the connector for temporary BigQuery export data, and `viewsEnabled` / `materializationDataset` enable reading from BigQuery views and materializing query results.
 - The connector is installed in all supported Managed Service for Apache Spark runtime versions. An unsupported runtime that does not install it (`Spark runtime 1.0`) needs the `jars` parameter pointing to a connector jar file (for example `spark-3.5-bigquery-version.jar`; jar files are listed in the GitHub releases of `GoogleCloudDataproc/spark-bigquery-connector`) when you submit a batch workload or run an interactive session. If the connector is not available at runtime, a `ClassNotFoundException` is thrown. Check the Managed Spark runtime releases page for the connector version in your runtime.

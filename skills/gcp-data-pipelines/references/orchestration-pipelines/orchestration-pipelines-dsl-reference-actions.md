@@ -157,6 +157,7 @@ actions:
 ## Notes
 
 - Source: https://docs.cloud.google.com/orchestration-pipelines/reference/orchestration-pipelines-dsl-reference (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- The `dataprocServerless` example sets `dataproc.sparkBqConnector.version: "0.42.3"` and no runtime version. The Managed Service for Apache Spark Spark properties page marks `dataproc.sparkBqConnector.version` "Supported in 2.3 and earlier runtimes only" (https://docs.cloud.google.com/managed-spark/docs/concepts/spark-properties-serverless, retrieved 2026-11-28); the example is kept as the source writes it.
 - Limitations of these actions (only one `requirements.txt` for all `pyspark` and `notebook` actions, no Windows package builds through `uv`, only prebuilt binaries, no `inline` query for `sql`) are listed in [orchestration-pipelines-dsl-reference.md](./orchestration-pipelines-dsl-reference.md).
 - Source inconsistency (suspected key-name mismatches left verbatim, not settled by a verification source): the `notebook` example uses `staging_bucket` while the key list says `stagingBucket`; the engine text says `external_config_path` and `override` while the `notebook` example uses `externalConfigPath` and `overrides`.
 - Source inconsistency: the `sql` key list says the `inline` query definition has limitations, and the limitations list says it "isn't supported", but the BigQuery `sql` example still uses `query: inline:`. Copied as written.

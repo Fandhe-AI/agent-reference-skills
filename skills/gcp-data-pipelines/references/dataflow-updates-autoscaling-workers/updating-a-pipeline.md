@@ -29,27 +29,33 @@ PUT https://dataflow.googleapis.com/v1b3/projects/PROJECT_ID/locations/REGION/jo
 
 Request body (a `text` fence because the numeric placeholders are unquoted):
 
+Adapted (not in the official docs): the body uses the Dataflow v1b3 Discovery field names (`runtimeUpdatableParams`, `minNumWorkers`, `maxNumWorkers`, `workerUtilizationHint`, `latencyTier`) instead of the source's snake_case keys (see Notes).
+
 ```text
 {
-  "runtime_updatable_params": {
-    "min_num_workers": MINIMUM_WORKERS,
-    "max_num_workers": MAXIMUM_WORKERS,
-    "worker_utilization_hint": TARGET_UTILIZATION,
-    "latency_tier": TIER
+  "runtimeUpdatableParams": {
+    "minNumWorkers": MINIMUM_WORKERS,
+    "maxNumWorkers": MAXIMUM_WORKERS,
+    "workerUtilizationHint": TARGET_UTILIZATION,
+    "latencyTier": TIER
   }
 }
 ```
 
-Example updating `min_num_workers`:
+Example updating `minNumWorkers` (the source writes `min_num_workers`):
+
+Adapted (not in the official docs): the `updateMask` path uses the Discovery field names (`runtimeUpdatableParams.minNumWorkers`) (see Notes).
 
 ```text
-PUT https://dataflow.googleapis.com/v1b3/projects/my_project/locations/us-central1/jobs/job1?updateMask=runtime_updatable_params.min_num_workers
+PUT https://dataflow.googleapis.com/v1b3/projects/my_project/locations/us-central1/jobs/job1?updateMask=runtimeUpdatableParams.minNumWorkers
 ```
+
+Adapted (not in the official docs): the body uses the Discovery field names `runtimeUpdatableParams` and `minNumWorkers` (see Notes).
 
 ```json
 {
-  "runtime_updatable_params": {
-    "min_num_workers": 5
+  "runtimeUpdatableParams": {
+    "minNumWorkers": 5
   }
 }
 ```
@@ -127,7 +133,7 @@ Transform names are hierarchical (`CountWidgets/Parse`); if a composite transfor
   - `max-num-workers`: Maximum number of Compute Engine instances.
   - `worker-utilization-hint`: Target CPU utilization, in the range \[0.1, 0.9\].
   - `latency-tier`: Sets the backlog threshold. `low_latency` (default, less than 15 seconds), `medium_latency` (less than 2 minutes), `high_latency` (less than 10 minutes).
-- REST `updateMask` values listed in the source:
+- REST `updateMask` values listed in the source (as Discovery field paths: `runtimeUpdatableParams.maxNumWorkers`, `runtimeUpdatableParams.minNumWorkers`, `runtimeUpdatableParams.workerUtilizationHint`):
   - `runtime_updatable_params.max_num_workers`
   - `runtime_updatable_params.min_num_workers`
   - `runtime_updatable_params.worker_utilization_hint`
@@ -154,7 +160,7 @@ Transform names are hierarchical (`CountWidgets/Parse`); if a composite transfor
 - Give every transform an explicit name; Dataflow warns by default if you don't, and the warning can be raised to an error.
 - To see failed update attempt errors in a console or terminal you must use blocking execution (Java `pipeline.run().waitUntilFinish()`, Python `pipeline.run().wait_until_finish()`; Go: run without `--execute_async` / `--async`), run the replacement with `--update` (REST: `replaceJobId`), wait for the compatibility check to pass, then exit with `Ctrl+C`. If the job started successfully it also passed the compatibility check. If the check fails, the prior job keeps running and the replacement returns an error.
 - Ways to pass additional data into an existing `ParDo`: fields in the `DoFn` subclass, variables referenced by an anonymous `DoFn`, data computed in `DoFn.startBundle()`, or `ParDo.withSideInputs`.
-- Source inconsistency: the request bodies use snake-case keys (`runtime_updatable_params`, `min_num_workers`, `max_num_workers`, `worker_utilization_hint`, `latency_tier`), while the page's own prose says to put the values in the `runtimeUpdatableParams` field and the Dataflow v1b3 Discovery document names the `Job` field `runtimeUpdatableParams` with `minNumWorkers`, `maxNumWorkers`, `workerUtilizationHint` and `latencyTier`. The bodies are kept as the source writes them.
+- Corrected from the official docs: the request bodies use snake-case keys (`runtime_updatable_params`, `min_num_workers`, `max_num_workers`, `worker_utilization_hint`, `latency_tier`) and the example mask `updateMask=runtime_updatable_params.min_num_workers`, while the page's own prose says to put the values in the `runtimeUpdatableParams` field and the Dataflow v1b3 Discovery document names the `Job` field `runtimeUpdatableParams` with `minNumWorkers`, `maxNumWorkers`, `workerUtilizationHint` and `latencyTier` (`updateMask` is a `google-fieldmask`). The bodies and the example mask use the Discovery names; the source's mask list is kept in Options with the Discovery paths next to it.
 - Source inconsistency: the page lists `latency_tier` values with underscores (`low_latency`, `medium_latency`, `high_latency`), while the Dataflow Discovery document describes `latencyTier` values as "low-latency", "medium-latency" or "high-latency"; the page text is kept as written. The `updateMask` list in the source does not include `runtime_updatable_params.latency_tier`.
 - Adapted from the official docs: the source command `gcloud dataflow jobs update-options ... --latency-tier=TIER` is not available in gcloud 593.0.0; the source's `gcloud dataflow flex-template run JOB_NAME --additional-experiments=graph_validate_only` omitted the required `--template-file-gcs-location`.
 - The REST replacement request body (`"transformNameMapping": { string: string, ... }`) and the `additionalExperiments : ["graph_validate_only"] ...` fragment in the source are not valid JSON and were left out. The source also shows Java and Go code fragments for transform naming, and Console steps, which are omitted.
