@@ -151,10 +151,12 @@ def get_job_state(
 
 Make the bucket publicly readable and enable CORS on it. The CORS JSON file:
 
+Adapted (not in the official docs): the CORS origin is written without the source's trailing slash.
+
 ```json
 [
   {
-    "origin": ["https://shaka-player-demo.appspot.com/"],
+    "origin": ["https://shaka-player-demo.appspot.com"],
     "responseHeader": ["Content-Type", "Range"],
     "method": ["GET", "HEAD"],
     "maxAgeSeconds": 3600
@@ -193,7 +195,8 @@ gcloud transcoder jobs delete JOB_ID --location=LOCATION
 - The gcloud commands were checked against gcloud 593.0.0 help (`transcoder jobs create`, `describe`, `delete`; GA track).
 - Jobs are automatically deleted within 30 days of completion by default; change this with the `ttlAfterCompletionDays` field in the `Job` resource.
 - It can take up to 7 minutes for the API service account to deploy. If you try to create a job and receive a permissions error, try again after waiting 7 minutes.
-- Permissive: playing in Shaka Player requires making the Cloud Storage bucket publicly readable, which exposes every object in it to anyone on the internet. The CORS file allows `GET` and `HEAD` from `https://shaka-player-demo.appspot.com/`. Use a disposable bucket. If you want to create a CDN for the media outputs, the source points to the Media CDN quickstart (Media CDN is covered by `gcp-load-balancing`).
+- Permissive: playing in Shaka Player requires making the Cloud Storage bucket publicly readable, which exposes every object in it to anyone on the internet. The CORS file allows `GET` and `HEAD` from `https://shaka-player-demo.appspot.com`. Use a disposable bucket. If you want to create a CDN for the media outputs, the source points to the Media CDN quickstart (Media CDN is covered by `gcp-load-balancing`).
+- Corrected from the official docs: the source's CORS file sets `"origin": ["https://shaka-player-demo.appspot.com/"]`. An origin is a scheme, host and port only (RFC 6454) and the browser's `Origin` header carries no path or trailing slash; the Cloud Storage troubleshooting page says "the scheme, host, and port of the values must match exactly" (https://docs.cloud.google.com/storage/docs/troubleshooting, retrieved 2026-11-28), so the slash is dropped.
 - Destructive: the clean-up steps permanently delete the bucket and its contents (console) and delete the job. Try the quickstart in a disposable project first.
 - Python samples use Application Default Credentials; Cloud Client Library patterns are covered by `gcp-client-libraries`.
 

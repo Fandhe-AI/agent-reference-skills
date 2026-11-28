@@ -46,6 +46,8 @@ The response (not valid JSON as written in the source; `ENDPOINT_URL` is a place
 
 Put the `uri` and `bearerToken` values into this HTML and open it in a browser:
 
+Adapted (not in the official docs): the `Authorization` value is `"Bearer BEARER_TOKEN"` instead of the source's `"BEARER_TOKEN"`, so the header carries the Bearer scheme.
+
 ```html
 <html>
   <head>
@@ -68,7 +70,7 @@ Put the `uri` and `bearerToken` values into this HTML and open it in a browser:
         {
           headers: {
             <!-- Placeholder: Replace BEARER_TOKEN with the actual bearer token -->
-            Authorization: "BEARER_TOKEN",
+            Authorization: "Bearer BEARER_TOKEN",
           },
         }
       );
@@ -129,8 +131,8 @@ curl -X DELETE \
 - The create, start, stop and delete calls return a long-running operation (LRO); see https://docs.cloud.google.com/livestream/docs/how-to/manage-long-running-operations to track it. Check that the operation is done before the next step.
 - The preview format list in the source nests "Protocol: HTTPS" under the Audio item (after Codec and Sampling rate); it is shown as its own row in the table above.
 - The mpegts.js player can only play the first audio track in a stream; `ffplay` switches audio tracks with the 'A' key.
-- Source inconsistency: the mpegts.js HTML sets `Authorization: "BEARER_TOKEN"` while the FFplay command sends `Authorization: Bearer BEARER_TOKEN`. Both are copied as the source writes them.
-- The `bearerToken` is the bearer token required for authentication to the preview endpoint URL.
+- Corrected from the official docs: the source's mpegts.js HTML sets `Authorization: "BEARER_TOKEN"` and says to replace `BEARER_TOKEN` with the bearer token, which sends the token without an authentication scheme. The `projects.locations.inputs.preview` reference says of `bearerToken`: "For HTTP connections, this token should be included as a bearer token inside the Authorization header." (https://docs.cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.inputs/preview, retrieved 2026-11-28), and the source's FFplay command sends `Authorization: Bearer BEARER_TOKEN`, so the HTML uses `"Bearer BEARER_TOKEN"`.
+- The `bearerToken` is the bearer token required for authentication to the preview endpoint URL; the REST reference adds that the token expires after one hour.
 - The mpegts.js HTML loads the player script from the third-party host `xqq.im` (`https://xqq.im/mpegts.js/dist/mpegts.js`), not from a Google Cloud domain; mpegts.js is a library available on GitHub (https://github.com/xqq/mpegts.js). The code is kept as the source writes it.
 - The source's clean-up section is there "To avoid incurring charges to your Google Cloud account for the resources used on this page"; the `?force=true` delete is destructive, so try the flow in a disposable project first. The bucket deletion is a Console click-path (not shown here).
 - If you used `ffmpeg` to send the input stream, the connection is automatically broken after you stop the channel.

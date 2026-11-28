@@ -12,13 +12,13 @@ How to create video on demand (VOD) clips from a live stream with the Live Strea
 
 Create an input endpoint and copy the `uri` field of its details as `INPUT_STREAM_URI` (https://docs.cloud.google.com/livestream/docs/how-to/create-input-endpoints). The sample channel generates an HLS live stream with a single, high-definition (1280x720) rendition: use the HLS request body shown on https://docs.cloud.google.com/livestream/docs/how-to/create-channels, adding the two fragments below, then start the channel (https://docs.cloud.google.com/livestream/docs/how-to/create-channels#start_channel).
 
-To enable the creation of VOD clips, add the `retentionConfig` object to the channel configuration (fragment as written in the source):
+To enable the creation of VOD clips, add the `retentionConfig` object to the channel configuration (fragment from the source):
+
+Adapted (not in the official docs): `retentionWindowDuration` is written as the REST JSON Duration string `"86400s"` instead of the source's `{"seconds": 86400}` object.
 
 ```text
 "retentionConfig": {
-  "retentionWindowDuration": {
-      "seconds": 86400
-    }
+  "retentionWindowDuration": "86400s"
 },
 ```
 
@@ -72,10 +72,12 @@ The full create request (`projects.locations.channels.clips.create`, `POST .../c
 
 Source steps: make the bucket publicly readable, enable CORS with this JSON file, then apply it.
 
+Adapted (not in the official docs): the CORS origin is written without the source's trailing slash.
+
 ```json
 [
   {
-    "origin": ["https://shaka-player-demo.appspot.com/"],
+    "origin": ["https://shaka-player-demo.appspot.com"],
     "responseHeader": ["Content-Type", "Range"],
     "method": ["GET", "HEAD"],
     "maxAgeSeconds": 3600
@@ -116,10 +118,12 @@ gcloud storage buckets update gs://BUCKET_NAME --cors-file=JSON_FILE_NAME.json
 - Input and channel IDs: 1-63 characters, begin and end with `[a-z0-9]`, and can contain dashes (-) between characters.
 - Bucket contents: a top-level manifest named like the channel's `manifests.fileName` (for example `main.m3u8`), a directory per `muxStreams.key` (for example `mux_video_ts`) with a playlist (for example `index-1.m3u8`) and a `YYYYMMDDTHHMMSSZ` directory (for example `20220708T203309Z/`) with `segment-number.ts` files.
 - Ad breaks: VOD clips do not contain ads; ad breakpoints are replaced by the tags `#EXT-X-CUE-OUT: AD_BREAK_DURATION` and `#EXT-X-CUE-IN`. Slates at the start or end of a clip are removed; slates within the stream, surrounded by live stream content, are retained.
-- Permissive: the playback steps make the Cloud Storage bucket publicly readable and allow CORS `GET` / `HEAD` from `https://shaka-player-demo.appspot.com/`; use a disposable bucket for the demo. For a CDN the source points to the Media CDN quickstart (https://docs.cloud.google.com/media-cdn/docs/quickstart); Media CDN is covered by `gcp-load-balancing`, bucket access by `gcp-storage`.
+- Permissive: the playback steps make the Cloud Storage bucket publicly readable and allow CORS `GET` / `HEAD` from `https://shaka-player-demo.appspot.com`; use a disposable bucket for the demo. For a CDN the source points to the Media CDN quickstart (https://docs.cloud.google.com/media-cdn/docs/quickstart); Media CDN is covered by `gcp-load-balancing`, bucket access by `gcp-storage`.
 - The source's walkthrough has no stop or clean-up step; for stopping a channel see https://docs.cloud.google.com/livestream/docs/how-to/create-channels#stop_channel. Try the walkthrough in a disposable project first.
 - The channel create, start and clip create calls return an LRO; see https://docs.cloud.google.com/livestream/docs/how-to/manage-long-running-operations.
 - Omitted: the source's full input endpoint, channel, start, clip create and clip get requests (repeated on the pages linked above), PowerShell variants and the JSON responses of each call.
+- Corrected from the official docs: the source writes `"retentionWindowDuration": { "seconds": 86400 }` (in the fragment and in its full channel request bodies). The REST reference gives `retentionWindowDuration` as `string (google.protobuf.Duration format)`, "A duration in seconds with up to nine fractional digits, ending with 's'" (https://docs.cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.channels#RetentionConfig, retrieved 2026-11-28), and the source's create-channels page writes other Duration fields as strings (`"segmentDuration": "2s"`), so the value is `"86400s"` (24 hours).
+- Corrected from the official docs: the source's CORS file sets `"origin": ["https://shaka-player-demo.appspot.com/"]`. An origin is a scheme, host and port only (RFC 6454) and the browser's `Origin` header carries no path or trailing slash; the Cloud Storage troubleshooting page says "the scheme, host, and port of the values must match exactly" (https://docs.cloud.google.com/storage/docs/troubleshooting, retrieved 2026-11-28), so the slash is dropped.
 - Source: https://docs.cloud.google.com/livestream/docs/how-to/live-to-vod (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
