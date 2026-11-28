@@ -9,6 +9,8 @@ user-invocable: false
 
 Google Cloud (GCP) のメディア処理 API のスキル。収録範囲は次のとおり。
 
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+
 - Transcoder API: 概要・準備・quickstart（動画の transcode）・Pub/Sub 通知・アクセス制御、stream mapping・設定例（video / audio / text / mux stream）・暗号化（DRM、Secret Manager に置く鍵の形式）
 - Live Stream API: 概要・準備・設定項目（複数ビットレート）・pool・ログ・SCTE ad break marker・timecode・アクセス制御・ベストプラクティス・トラブルシューティング、channel・input endpoint の作成と管理、clip・DVR session・live-to-VOD、入力のプレビュー・private pool / private services access・DRM・監視・監査ログ
 - Video Stitcher API: 概要（データモデル・ad marker・manifest options・ad metadata）・ベストプラクティス・LRO・アクセス制御・トラブルシューティング、VOD source の作成・Google Ad Manager（GAM）の準備と VOD config / live config / live session・custom VOD integration・IMA DAI SDK（HTML5）・VOD リソースの後始末、ライブ配信への広告挿入の quickstart
@@ -30,26 +32,6 @@ Google Cloud (GCP) のメディア処理 API のスキル。収録範囲は次�
 skills/gcp-media-apis/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0 の help（2 グループ）
-      README.md
-      transcoder/                    # transcoder-jobs / transcoder-templates（GA）
-        README.md
-        transcoder-<group>.md
-      media/                         # alpha media（説明のみ）
-        README.md
-        media.md
-    rest/                            # 機械生成: Discovery 由来のメソッド表（1 API）
-      README.md
-      transcoder/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（1 API）
-      README.md
-      transcoder/
-    iam/                             # 機械生成: IAM roles-permissions（4 ファイル）
-      README.md
-      livestream.md
-      mediaasset.md
-      transcoder.md
-      videostitcher.md
     transcoder-overview-quickstart/  # 5 ページ
     transcoder-config-encryption/    # 4 ページ
     livestream-overview-config/      # 11 ページ
@@ -57,35 +39,27 @@ skills/gcp-media-apis/
     livestream-input-endpoints/      # 1 ページ
     livestream-clips-dvr-vod/        # 3 ページ
     livestream-preview-network-security/  # 6 ページ
-    video-stitcher-overview-concepts/     # 11 ページ
-    video-stitcher-gam-sessions/     # 6 ページ
-    video-stitcher-live-quickstart/  # 1 ページ
 ```
 
 手書きの 10 カテゴリが合計 49 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。`samples/` と `scripts/` は本スキルに無い。
 
-- `references/gcloud/` のコマンド数: `transcoder` 8（`jobs` 4 / `templates` 4。GA）、`media` はグループ 1 件のみ（alpha）
-- `references/rest/` `references/rest-schemas/` の API（1）: `transcoder`（Transcoder API v1。メソッド 8、スキーマ 63）
-- `references/iam/` のロール数: `livestream` 4（権限索引 49 行）/ `mediaasset` 1 / `transcoder` 4（16 行）/ `videostitcher` 3（49 行）
+- `references/gcloud/`（後続 PR で投入） のコマンド数: `transcoder` 8（`jobs` 4 / `templates` 4。GA）、`media` はグループ 1 件のみ（alpha）
+- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（1）: `transcoder`（Transcoder API v1。メソッド 8、スキーマ 63）
+- `references/iam/`（後続 PR で投入） のロール数: `livestream` 4（権限索引 49 行）/ `mediaasset` 1 / `transcoder` 4（16 行）/ `videostitcher` 3（49 行）
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. gcloud コマンド → `references/gcloud/README.md` から `transcoder`（GA）を選ぶ。`media` は alpha のグループの説明のみ。Live Stream・Video Stitcher は gcloud のグループが無く（同梱 help に無い）、各ガイドの REST（curl）とクライアントライブラリの例で操作する（ガイド中の gcloud は `auth` / `services` / `compute` / `storage` / `logging` 等の周辺コマンドのみ）
-3. REST（メソッド・パス・パラメータ）→ Transcoder は `references/rest/transcoder/README.md`、メッセージ型は `references/rest-schemas/transcoder/README.md`。Live Stream・Video Stitcher の REST は各ガイドの curl 例
-4. IAM ロール・権限 → `references/iam/README.md` からサービス（`livestream` / `videostitcher` / `transcoder` / `mediaasset`）を選ぶ
-5. 関連語（Cloud Media Services（`gcloud alpha media` の説明の語）、HLS / DASH、SCTE-35、DRM、Google Ad Manager、Media CDN）で探されたときは、マッピング表の該当カテゴリへ
+2. 関連語（Cloud Media Services（`gcloud alpha media` の説明の語）、HLS / DASH、SCTE-35、DRM、Google Ad Manager、Media CDN）で探されたときは、マッピング表の該当カテゴリへ
+
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://transcoder.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| `gcloud transcoder` / `gcloud alpha media` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
-| Transcoder API の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
-| Transcoder API のメッセージ型・enum（Job / JobConfig 等）を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
-| Transcoder・Live Stream・Video Stitcher の IAM ロール（`roles/transcoder.` / `roles/livestream.` / `roles/videostitcher.` で始まるもの）と Media Asset の service agent ロール（`roles/mediaasset.serviceAgent`）、権限一覧を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | Transcoder API の概要・準備・動画の transcode・Pub/Sub 通知・アクセス制御 | transcoder-overview-quickstart | [references/transcoder-overview-quickstart/README.md](references/transcoder-overview-quickstart/README.md) |
 | Transcoder の既定の stream mapping・video / audio / text / mux stream の設定例と推奨 ladder・暗号化（DRM、Secret Manager の鍵の形式、job config の `encryptions`） | transcoder-config-encryption | [references/transcoder-config-encryption/README.md](references/transcoder-config-encryption/README.md) |
 | Live Stream API の概要・準備・設定項目（IP allowlist・複数音声トラック・字幕・sprite sheet）・複数ビットレート・pool・platform log・SCTE-35 ad break marker・アクセス制御・ベストプラクティス・timecode・トラブルシューティング | livestream-overview-config | [references/livestream-overview-config/README.md](references/livestream-overview-config/README.md) |
@@ -93,21 +67,20 @@ skills/gcp-media-apis/
 | Live Stream の input endpoint（RTMP_PUSH）を作成・取得・更新・一覧・削除したい | livestream-input-endpoints | [references/livestream-input-endpoints/README.md](references/livestream-input-endpoints/README.md) |
 | Live Stream の channel clip・DVR session・ライブ配信からの VOD clip（live-to-VOD） | livestream-clips-dvr-vod | [references/livestream-clips-dvr-vod/README.md](references/livestream-clips-dvr-vod/README.md) |
 | Live Stream の入力のプレビュー・private pool・private services access・DRM の protocol reference（`EncryptionConfig` 等）・Cloud Monitoring の指標・監査ログ | livestream-preview-network-security | [references/livestream-preview-network-security/README.md](references/livestream-preview-network-security/README.md) |
-| Video Stitcher API の概要・ad marker・manifest options・ad metadata・VOD source ファイルの作成・ベストプラクティス（CDN key・Media CDN）・LRO・アクセス制御・トラブルシューティング・GAM 利用の準備・VOD config（`gamVodConfig`） | video-stitcher-overview-concepts | [references/video-stitcher-overview-concepts/README.md](references/video-stitcher-overview-concepts/README.md) |
-| Google Ad Manager の live config / live session・custom VOD integration（IMA DAI SDK なし）・IMA DAI SDK（HTML5）・クライアントアプリの準備・VOD リソース（CDN key・VOD config）の後始末 | video-stitcher-gam-sessions | [references/video-stitcher-gam-sessions/README.md](references/video-stitcher-gam-sessions/README.md) |
-| ライブ配信への広告挿入を CDN key・slate・live config・live session の順に試したい（quickstart） | video-stitcher-live-quickstart | [references/video-stitcher-live-quickstart/README.md](references/video-stitcher-live-quickstart/README.md) |
+
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `video-stitcher-overview-concepts` / `video-stitcher-gam-sessions` / `video-stitcher-live-quickstart`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
 同じ AI API ファミリーの 3 スキル:
 
-- `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Cloud Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision（旧 Vertex AI Vision）・AI Commerce Search（旧 Vertex AI Search for commerce / Retail Search。Retail API）・Recommendations AI・Cloud Talent Solution。動画の内容解析（Video Intelligence）は本スキルではなくこちら。gcloud `ml` もこちら
-- `gcp-dialogflow` — Dialogflow CX / ES と Agent Assist（`gcloud alpha dialogflow`・REST / IAM `dialogflow`）
-- `gcp-sdp-fraud-defense` — Sensitive Data Protection（旧 Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）
+- `gcp-ai-apis`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Speech-to-Text・Text-to-Speech・Cloud Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision（旧 Vertex AI Vision）・AI Commerce Search（旧 Vertex AI Search for commerce / Retail Search。Retail API）・Recommendations AI・Cloud Talent Solution。動画の内容解析（Video Intelligence）は本スキルではなくこちら。gcloud `ml` もこちら
+- `gcp-dialogflow`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Dialogflow CX / ES と Agent Assist（`gcloud alpha dialogflow`・REST / IAM `dialogflow`）
+- `gcp-sdp-fraud-defense`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Sensitive Data Protection（旧 Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）
 
 関連スキル:
 
-- `gcp-load-balancing` — Media CDN・Cloud CDN の本体。本スキルで Media CDN が出るページ（Video Stitcher の CDN key・署名付きリクエスト、Live Stream・Transcoder の出力の配信。`video-stitcher-overview-concepts/best-practices.md` 等）は、Media CDN 側の設定を持たない
+- `gcp-load-balancing` — Media CDN・Cloud CDN の本体。本スキルで Media CDN が出るページ（Video Stitcher の CDN key・署名付きリクエスト、Live Stream・Transcoder の出力の配信。`video-stitcher-overview-concepts/best-practices.md`（後続 PR で投入） 等）は、Media CDN 側の設定を持たない
 - `gcp-storage` — Cloud Storage の本体（Transcoder・Live Stream の入出力バケットの扱いは各ガイドの範囲のみ）
 - `gcp-messaging-workflows` — Pub/Sub（Transcoder の job 通知は本スキルの `create-pub-sub.md` に手順があり、Pub/Sub 本体はこちら）
 - `gcp-security` — Secret Manager（DRM の暗号化キーの保管先。本スキルは secret の形式と登録手順まで）・VPC Service Controls（Live Stream の pool の要点は本スキル）・KMS / CMEK・Cloud Armor の本体
@@ -122,7 +95,7 @@ skills/gcp-media-apis/
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 - `gcp-architecture`（予定）— アーキテクチャ ガイド
 
-本スキルに置く機械生成: gcloud `transcoder`（GA）・`media`（alpha）、REST `transcoder`（v1）、IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`。置かないもの: `aiplatform`（`gcp-agent-platform`）・Discovery Engine（`gcp-agent-search`）・`dialogflow`（`gcp-dialogflow`）。
+本スキルに置く機械生成: gcloud `transcoder`（GA）・`media`（alpha）、REST `transcoder`（v1）、IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`。置かないもの: `aiplatform`（`gcp-agent-platform`）・Discovery Engine（`gcp-agent-search`）・`dialogflow`（`gcp-dialogflow`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く））。
 
 ## 対象外
 
@@ -142,7 +115,7 @@ skills/gcp-media-apis/
 - gcloud は 593.0.0 の help（`transcoder` は GA、`media` は `gcloud alpha media` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`。`transcoder` v1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 状態（2026-11-28 確認）: Live Stream API・Video Stitcher API は製品全体の廃止告知なし（Live Stream API の release notes に廃止の項目なし、Video Stitcher API は現行の Services Summary に掲載）。Media Asset は状態未確認（docs が 404、Services Summary に無く、告知も見つからない）。ページの preview / Pre-GA の表記は原文のまま
-- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` または `Adapted from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している
 - 課金される操作（transcode job・ライブ channel の起動）は使い捨てのプロジェクトで試し、使い終えた channel・input・job template は削除する
 - 新しいメソッド・フィールド・機能は公式 reference で確認する
