@@ -9,6 +9,8 @@ user-invocable: false
 
 Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform。旧 Vertex AI）の ML 運用側のスキル。収録範囲は次のとおり。
 
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+
 - ML 向けの概要・インターフェース・MLOps・Agent Platform SDK for Python（クラス群・2.0.1 への移行）・Terraform
 - custom training（serverless training。prebuilt container・custom container・CustomJob）、計算資源（マシンタイプ・GPU / TPU・分散トレーニング・Reduction Server・予約）
 - hyperparameter tuning と Vizier
@@ -37,7 +39,7 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 出典は https://docs.cloud.google.com/vertex-ai/docs/deprecations（取得 2026-11-28）。
 
 - **Workbench の managed notebooks / user-managed notebooks**: 「On April 14, 2025, support for managed notebooks ended, and the ability to create managed notebooks instances was removed. Existing instances will continue to function until March 30, 2026, but patches, updates, and upgrades won't be available. On March 30, 2026, all managed notebooks instances and their associated data will be deleted.」「On March 30, 2026, your user-managed notebooks instances will be converted to standard Compute Engine virtual machines (VMs).」。Workbench instances は継続しており、Workbench 全体が終了したわけではない
-- **Vertex Explainable AI**: 「Vertex Explainable AI is deprecated. Beginning on March 16, 2026, no new features will be added. On March 16, 2027, the capability will be fully sunset and APIs will no longer be available.」。本スキルは概要のみ（`model-registry-evaluation-monitoring/explainable-ai-overview.md`）
+- **Vertex Explainable AI**: 「Vertex Explainable AI is deprecated. Beginning on March 16, 2026, no new features will be added. On March 16, 2027, the capability will be fully sunset and APIs will no longer be available.」。本スキルは概要のみ（`model-registry-evaluation-monitoring/explainable-ai-overview.md`（後続 PR で投入））
 - **Feature Store**: 「Vertex AI Feature Store Optimized online serving is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available.」「Vertex AI Feature Store (Legacy) is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the service will be fully sunset and APIs will no longer be available.」。deprecations の表の列は February 17, 2026 / February 17, 2027 で、本文の May 17, 2026 と併記されている。Bigtable online serving は非推奨ではなく、Feature Store 全体の終了ではない。本スキルは現行の V2 を収録し、Legacy のガイドは収録しない
 - **Legacy AI Platform Pipelines**: 「| Legacy AI Platform Pipelines | July 31, 2023 | January 31, 2025 |」（非推奨日 / 終了日）
 - **Model Monitoring**: 概要の原文は「Model Monitoring v2 is in Preview」「Model Monitoring v1 is Generally Available」。本スキルの設定ページは v2（Preview）を扱う。v1（GA）の手順ページは収録していない
@@ -48,88 +50,44 @@ Google Cloud (GCP) の Gemini Enterprise Agent Platform（以下 Agent Platform�
 skills/gcp-agent-platform-ml/
   SKILL.md
   references/
-    gcloud/                          # 機械生成: gcloud 593.0.0 の help（3 グループ）
-      README.md
-      colab/                         # colab-runtimes / colab-runtime-templates / colab-executions / colab-schedules
-        README.md
-        colab-<group>.md
-      workbench/                     # workbench-instances-1・2 / workbench-executions / workbench-schedules
-        README.md
-        workbench-<group>.md
-      notebooks/                     # notebooks-instances-1・2 / notebooks-runtimes / notebooks-environments / notebooks-locations
-        README.md
-        notebooks-<group>.md
-    rest/                            # 機械生成: Discovery 由来のメソッド表（2 API）
-      README.md
-      colaboratory/
-      notebooks/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（2 API）
-      README.md
-      colaboratory/
-      notebooks/
-    iam/                             # 機械生成: IAM roles-permissions（5 ファイル）
-      README.md
-      notebooks-1.md ... notebooks-4.md
-      visualinspection.md
-    overview-setup-sdk/              # 13 ページ
     custom-training/                 # 7 ページ
-    training-compute/                # 5 ページ
     hyperparameter-tuning-vizier/    # 4 ページ
-    training-clusters-ray/           # 10 ページ
-    inference-endpoints-deploy/      # 8 ページ
     inference-containers-batch/      # 5 ページ
-    model-registry-evaluation-monitoring/  # 9 ページ
-    pipelines/                       # 9 ページ
-    ml-metadata-experiments-tensorboard/   # 15 ページ
     feature-store-setup/             # 9 ページ
     feature-store-serving/           # 5 ページ
     automl-tabular-datasets/         # 6 ページ
-    workbench/                       # 13 ページ
     colab-enterprise/                # 8 ページ
 ```
 
 手書きの 15 カテゴリが合計 126 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 76 / `workbench` 60
-- `references/rest/` `references/rest-schemas/` の API（2）: `notebooks`（Notebooks API。スキーマ定義 112）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
-- `references/iam/` は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
+- `references/gcloud/`（後続 PR で投入） のコマンド数（リリーストラック合算）: `colab` 52 / `notebooks` 76 / `workbench` 60
+- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `notebooks`（Notebooks API。スキーマ定義 112）/ `colaboratory`（Colab API。スキーマ 12）。各メソッドの `Versions` 行で v1 / v2 / v1beta を確認する
+- `references/iam/`（後続 PR で投入） は Notebooks（`notebooks-1` ... `notebooks-4`。ロール 7）と Visual Inspection AI（`visualinspection`。ロール 5）の事前定義ロールと権限
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. gcloud コマンド → `references/gcloud/README.md` でグループを選ぶ。Workbench instances は `workbench`、Colab Enterprise は `colab`。`notebooks` は旧面。location の指定はコマンドごとに異なる（`gcloud workbench instances` は `--location`、`gcloud workbench executions` と `gcloud colab` は `--region`。各ページの Options 表で確認する）。GA と beta / alpha で存在するコマンド・フラグが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `notebooks` / `colaboratory`。CustomJob・endpoint・Feature Store 等の `aiplatform` API は `gcp-agent-platform`
-4. IAM ロール・権限 → `references/iam/README.md` から引く。`roles/notebooks.*` は 4 ファイルに分かれるため全体を grep する。`roles/aiplatform.*` は `gcp-agent-platform`
-5. 旧名で探されたとき → Vertex AI Training は Managed Training、Ray on Vertex AI は Ray on Agent Platform、Vertex AI Pipelines は Agent Platform Pipelines を引く
-6. Visual Inspection AI は IAM のみ（公式のガイド・Discovery・gcloud グループが無い）
+2. 旧名で探されたとき → Vertex AI Training は Managed Training、Ray on Vertex AI は Ray on Agent Platform、Vertex AI Pipelines は Agent Platform Pipelines を引く
+3. Visual Inspection AI は IAM のみ（公式のガイド・Discovery・gcloud グループが無い）
 
-`samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://colaboratory.googleapis.com/$discovery/rest?version=v1 、https://colaboratory.googleapis.com/$discovery/rest?version=v1beta 、https://notebooks.googleapis.com/$discovery/rest?version=v2 、https://notebooks.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| `gcloud colab` / `workbench` / `notebooks` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
-| Notebooks API・Colab API の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
-| Notebooks API・Colab API のメッセージ型・enum を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
-| `roles/notebooks.*`・`roles/visualinspection.*` の権限一覧を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
-| ML 側のインターフェース・MLOps の概要・Agent Platform SDK for Python のインストールとクラス・SDK 2.0.1 への移行・Terraform | overview-setup-sdk | [references/overview-setup-sdk/README.md](references/overview-setup-sdk/README.md) |
 | custom training の概要・方法の選択・トレーニングコードの要件・prebuilt / custom container・CustomJob の作成 | custom-training | [references/custom-training/README.md](references/custom-training/README.md) |
-| トレーニングのマシンタイプ・GPU / TPU・分散トレーニング・Reduction Server・予約 | training-compute | [references/training-compute/README.md](references/training-compute/README.md) |
 | hyperparameter tuning の設定とジョブ管理・Vizier の概要 | hyperparameter-tuning-vizier | [references/hyperparameter-tuning-vizier/README.md](references/hyperparameter-tuning-vizier/README.md) |
-| Managed Training Clusters の作成・Ray on Agent Platform のクラスタ作成・アプリケーション開発・ログ・削除 | training-clusters-ray | [references/training-clusters-ray/README.md](references/training-clusters-ray/README.md) |
-| 公開 endpoint の作成・推論の計算資源・自動スケーリング・rolling deployment・undeploy | inference-endpoints-deploy | [references/inference-endpoints-deploy/README.md](references/inference-endpoints-deploy/README.md) |
 | モデルアーティファクトの書き出し・推論用 custom container・Optimized TensorFlow runtime・batch inference | inference-containers-batch | [references/inference-containers-batch/README.md](references/inference-containers-batch/README.md) |
-| Model Registry への import・versioning・モデル評価・Explainable AI の概要（非推奨）・Model Monitoring | model-registry-evaluation-monitoring | [references/model-registry-evaluation-monitoring/README.md](references/model-registry-evaluation-monitoring/README.md) |
-| Pipelines の概要・構築・実行・キャッシュ・Google Cloud Pipeline Components・パイプラインテンプレート | pipelines | [references/pipelines/README.md](references/pipelines/README.md) |
-| ML Metadata・Experiments（run・ログ・autolog・比較）・TensorBoard | ml-metadata-experiments-tensorboard | [references/ml-metadata-experiments-tensorboard/README.md](references/ml-metadata-experiments-tensorboard/README.md) |
 | Feature Store の概要・online serving の種類・feature group / feature / online store の作成・データ同期・過去の特徴量値 | feature-store-setup | [references/feature-store-setup/README.md](references/feature-store-setup/README.md) |
 | feature view の作成・特徴量値の提供・直接書き込み | feature-store-serving | [references/feature-store-serving/README.md](references/feature-store-serving/README.md) |
 | データセットの概要・AutoML トレーニング・表形式の分類・回帰（データ準備・データセット作成・モデルのトレーニング） | automl-tabular-datasets | [references/automl-tabular-datasets/README.md](references/automl-tabular-datasets/README.md) |
-| Workbench instances の作成・IAM とアクセス管理・idle shutdown・アップグレード・イメージの版とサポート・シャットダウン・移行 | workbench | [references/workbench/README.md](references/workbench/README.md) |
 | Colab Enterprise の概要・quickstart・ランタイムとテンプレート・接続・IAM・idle shutdown | colab-enterprise | [references/colab-enterprise/README.md](references/colab-enterprise/README.md) |
+
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `overview-setup-sdk` / `training-compute` / `training-clusters-ray` / `inference-endpoints-deploy` / `model-registry-evaluation-monitoring` / `pipelines` / `ml-metadata-experiments-tensorboard` / `workbench`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -176,7 +134,7 @@ skills/gcp-agent-platform-ml/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `colab` / `notebooks` / `workbench`）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`project_id = PROJECT_ID` 等）は原文のまま残している
-- SDK: `google-cloud-aiplatform==2.0.0` は入れず、2.0.1 を version 2 の境界として扱う（`overview-setup-sdk/sdk-migration.md`）。`vertexai.Client` は非推奨で `agentplatform.Client` を使う。従来の ML の面（datasets・training・models・prediction・tracking・pipelines）は影響を受けない
+- SDK: `google-cloud-aiplatform==2.0.0` は入れず、2.0.1 を version 2 の境界として扱う（`overview-setup-sdk/sdk-migration.md`（後続 PR で投入））。`vertexai.Client` は非推奨で `agentplatform.Client` を使う。従来の ML の面（datasets・training・models・prediction・tracking・pipelines）は影響を受けない
 - 新しいメソッド・モデル・機能は公式 reference で確認する
