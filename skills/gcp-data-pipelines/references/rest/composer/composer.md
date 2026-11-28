@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `composer.projects.locations.environments.checkUpgrade`
 
@@ -24,7 +24,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://composer.googleapis.com/v1/{+parent}/environments`
 - Create a new environment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`
-- Request: [`Environment`](../../rest-schemas/composer/composer.md#environment) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: `Environment` (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `composer.projects.locations.environments.databaseFailover`
 
@@ -64,7 +64,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://composer.googleapis.com/v1/{+name}`
 - Get an existing environment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`, `https://www.googleapis.com/auth/cloudcomposer.readonly`
-- Request: —; Response: [`Environment`](../../rest-schemas/composer/composer.md#environment) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `Environment` (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `composer.projects.locations.environments.hibernate`
 
@@ -80,7 +80,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://composer.googleapis.com/v1/{+parent}/environments`
 - List environments.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`, `https://www.googleapis.com/auth/cloudcomposer.readonly`
-- Request: —; Response: [`ListEnvironmentsResponse`](../../rest-schemas/composer/composer.md#listenvironmentsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListEnvironmentsResponse` (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `composer.projects.locations.environments.loadSnapshot`
 
@@ -96,7 +96,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PATCH https://composer.googleapis.com/v1/{+name}`
 - Update an environment.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`
-- Request: [`Environment`](../../rest-schemas/composer/composer.md#environment) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: `Environment` (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `composer.projects.locations.environments.pollAirflowCommand`
 
@@ -184,7 +184,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `POST https://composer.googleapis.com/v1/{+parent}/userWorkloadsSecrets`
 - Creates a user workloads Secret. This method is supported for Cloud Composer environments in versions composer-3-airflow-\*.\*.\*-build.\* and newer.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`
-- Request: [`UserWorkloadsSecret` (v1)](../../rest-schemas/composer/composer.md#userworkloadssecret), [`UserWorkloadsSecret` (v1beta1)](../../rest-schemas/composer/composer.md#userworkloadssecret-v1beta1); Response: [`UserWorkloadsSecret` (v1)](../../rest-schemas/composer/composer.md#userworkloadssecret), [`UserWorkloadsSecret` (v1beta1)](../../rest-schemas/composer/composer.md#userworkloadssecret-v1beta1)
+- Request: `UserWorkloadsSecret` (v1), `UserWorkloadsSecret` (v1beta1); Response: `UserWorkloadsSecret` (v1), `UserWorkloadsSecret` (v1beta1)
 - Request body fields that not every version has (Discovery documents): `type` (v1beta1 only). Send only the fields of the version you call.
 
 ### `composer.projects.locations.environments.userWorkloadsSecrets.delete`
@@ -201,7 +201,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://composer.googleapis.com/v1/{+name}`
 - Gets an existing user workloads Secret. Values of the "data" field in the response are cleared. This method is supported for Cloud Composer environments in versions composer-3-airflow-\*.\*.\*-build.\* and newer.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`, `https://www.googleapis.com/auth/cloudcomposer.readonly`
-- Request: —; Response: [`UserWorkloadsSecret` (v1)](../../rest-schemas/composer/composer.md#userworkloadssecret), [`UserWorkloadsSecret` (v1beta1)](../../rest-schemas/composer/composer.md#userworkloadssecret-v1beta1)
+- Request: —; Response: `UserWorkloadsSecret` (v1), `UserWorkloadsSecret` (v1beta1)
 
 ### `composer.projects.locations.environments.userWorkloadsSecrets.list`
 
@@ -209,7 +209,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `GET https://composer.googleapis.com/v1/{+parent}/userWorkloadsSecrets`
 - Lists user workloads Secrets. This method is supported for Cloud Composer environments in versions composer-3-airflow-\*.\*.\*-build.\* and newer.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`, `https://www.googleapis.com/auth/cloudcomposer.readonly`
-- Request: —; Response: [`ListUserWorkloadsSecretsResponse`](../../rest-schemas/composer/composer.md#listuserworkloadssecretsresponse) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListUserWorkloadsSecretsResponse` (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `composer.projects.locations.environments.userWorkloadsSecrets.update`
 
@@ -217,7 +217,7 @@ Base URL: `https://composer.googleapis.com`. Methods are listed by `id`; the `Ve
 - `PUT https://composer.googleapis.com/v1/{+name}`
 - Updates a user workloads Secret. This method is supported for Cloud Composer environments in versions composer-3-airflow-\*.\*.\*-build.\* and newer.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloudcomposer`
-- Request: [`UserWorkloadsSecret` (v1)](../../rest-schemas/composer/composer.md#userworkloadssecret), [`UserWorkloadsSecret` (v1beta1)](../../rest-schemas/composer/composer.md#userworkloadssecret-v1beta1); Response: [`UserWorkloadsSecret` (v1)](../../rest-schemas/composer/composer.md#userworkloadssecret), [`UserWorkloadsSecret` (v1beta1)](../../rest-schemas/composer/composer.md#userworkloadssecret-v1beta1)
+- Request: `UserWorkloadsSecret` (v1), `UserWorkloadsSecret` (v1beta1); Response: `UserWorkloadsSecret` (v1), `UserWorkloadsSecret` (v1beta1)
 - Request body fields that not every version has (Discovery documents): `type` (v1beta1 only). Send only the fields of the version you call.
 
 ### `composer.projects.locations.environments.workloads.list`
@@ -479,7 +479,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta1 of `composer` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/composer.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/composer.v1.json, v1beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/composer.v1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/composer/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Regional endpoints: the Discovery documents (`composer` v1 revision 20261106, v1beta1 revision 20261106) each list 91 endpoints of the form `https://composer.LOCATION.rep.googleapis.com/` (Regional Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`, `us-west8` and `https://LOCATION-composer.googleapis.com/` (Locational Endpoint) for LOCATION in `africa-south1`, `asia-east1`, `asia-east2`, `asia-northeast1`, `asia-northeast2`, `asia-northeast3`, `asia-south1`, `asia-south2`, `asia-southeast1`, `asia-southeast2`, `asia-southeast3`, `australia-southeast1`, `australia-southeast2`, `europe-central2`, `europe-north1`, `europe-north2`, `europe-southwest1`, `europe-west1`, `europe-west10`, `europe-west12`, `europe-west15`, `europe-west2`, `europe-west3`, `europe-west4`, `europe-west6`, `europe-west8`, `europe-west9`, `me-central1`, `me-central2`, `me-west1`, `northamerica-northeast1`, `northamerica-northeast2`, `northamerica-south1`, `southamerica-east1`, `southamerica-west1`, `us-central1`, `us-east1`, `us-east4`, `us-east5`, `us-east7`, `us-south1`, `us-west1`, `us-west2`, `us-west3`, `us-west4`. The method URLs above use the global host `https://composer.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://composer.africa-south1.rep.googleapis.com/`) and keep the path.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Lifecycle (Managed Airflow (Legacy Gen 1) environments and Managed Airflow (Gen 2) 2.0.x environments only, not the whole service): the Managed Service for Apache Airflow documentation says "On September 15, 2026 , all Managed Airflow (Legacy Gen 1) environments will reach their planned end of life, and you won't be able to use them." and "On September 15, 2026 , versions 2.0.x of Managed Airflow (Gen 2) will reach their planned end of life, and you won't be able to use them. Versions 2.1.x and later aren't affected by this change." (https://docs.cloud.google.com/composer/docs/composer-versioning-overview (retrieved 2026-11-28); the page still uses the future tense after that date, and no later statement was found). Managed Airflow (Gen 3) and Managed Airflow (Gen 2) 2.1.x and later are not affected; the successor is Managed Airflow (Gen 3) (formerly Cloud Composer 3), or a later Managed Airflow (Gen 2) version.
