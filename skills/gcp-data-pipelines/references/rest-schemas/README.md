@@ -6,3 +6,4 @@
 | Dataflow API (dataflow) | 202 schemas | [dataflow/README.md](./dataflow/README.md) |
 | Cloud Data Fusion API (datafusion) | 41 schemas | [datafusion/README.md](./datafusion/README.md) |
 | Data pipelines API (datapipelines) | 19 schemas | [datapipelines/README.md](./datapipelines/README.md) |
+| Cloud Dataproc API (dataproc) | 279 schemas | [dataproc/README.md](./dataproc/README.md) |
