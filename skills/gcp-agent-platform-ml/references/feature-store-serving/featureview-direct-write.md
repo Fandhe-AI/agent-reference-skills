@@ -14,13 +14,13 @@ Preview. If the online store uses Bigtable online serving, you can write feature
 POST https://LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME:directWrite
 ```
 
-Adapted (not in the official docs): changed the `feature_view` value from `LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/...` to the resource name format `projects/...` given by the Discovery document.
+Adapted (not in the official docs): changed the `feature_view` value from `LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/...` to the resource name format `projects/...` given by the Discovery document, and wrapped the `data_key_and_feature_values` object in an array (`"data_key_and_feature_values": [{ ... }]`), the type the Discovery document gives the field.
 
 ```json
 [
   {
       "feature_view": "projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME",
-      "data_key_and_feature_values": {
+      "data_key_and_feature_values": [{
         "data_key": {
           "key": "ENTITY_ID"
         },
@@ -41,7 +41,7 @@ Adapted (not in the official docs): changed the `feature_view` value from `LOCAT
           }
         }
       ]
-    }
+    }]
   }
 ]
 ```
@@ -93,6 +93,7 @@ You should receive a JSON response similar to the following:
 - Direct write cannot add or remove feature columns, and cannot delete existing feature values or entity IDs.
 - The source's REST method is `featureViews.directWrite` in `v1beta1`; the Discovery document describes it as "Bidirectional streaming RPC to directly write to feature values in a feature view. Requests may not have a one-to-one mapping to responses and responses may be returned out-of-order to reduce latency." Its request schema (`GoogleCloudAiplatformV1beta1FeatureViewDirectWriteRequest`) has only `dataKeyAndFeatureValues`, and the feature view is the path parameter `featureView`; the source's JSON array of requests with an in-body `feature_view` is kept as written and is not confirmed in the official docs.
 - Corrected from the official docs: the source body sets `"feature_view": "LOCATION_ID-aiplatform.googleapis.com/v1beta1/projects/PROJECT_ID/locations/LOCATION_ID/featureOnlineStores/FEATUREONLINESTORE_NAME/featureViews/FEATUREVIEW_NAME"`; the Discovery document gives the feature view format `projects/{project}/locations/{location}/featureOnlineStores/{featureOnlineStore}/featureViews/{featureView}` (pattern `^projects/[^/]+/locations/[^/]+/featureOnlineStores/[^/]+/featureViews/[^/]+$`), the form the serve-feature-values page uses.
+- Corrected from the official docs: the source body sets `"data_key_and_feature_values": {` to a single object; in the `aiplatform.v1beta1` Discovery document `GoogleCloudAiplatformV1beta1FeatureViewDirectWriteRequest.dataKeyAndFeatureValues` is an array of `GoogleCloudAiplatformV1beta1FeatureViewDirectWriteRequestDataKeyAndFeatureValues` ("Required. The data keys and associated feature values."), so the object is given as a one-element array.
 - The source also shows a PowerShell form.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/featureview-direct-write (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

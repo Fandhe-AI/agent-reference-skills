@@ -45,11 +45,13 @@ POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locati
 
 Request JSON body (save it as `request.json` and send it with the same `curl` command as on the feature view page):
 
+Adapted (not in the official docs): `entity_id_columns` is an array (`["ENTITY_ID_COLUMN"]`) instead of the source's string `"ENTITY_ID_COLUMNS"`; `FeatureViewBigQuerySource.entityIdColumns` is `array<string>` in the `aiplatform.v1` Discovery document.
+
 ```json
 {
   "big_query_source": {
     "uri": "bq://PROJECT_NAME.DATASET_NAME.TABLE_NAME",
-    "entity_id_columns": "ENTITY_ID_COLUMNS"
+    "entity_id_columns": ["ENTITY_ID_COLUMN"]
   },
   "sync_config": {
     "cron": "CRON"
@@ -98,13 +100,15 @@ def create_feature_view_from_bq_source_with_embedding_management(
 
 ### Dedicated service account, with embeddings (REST)
 
-Same request line. Request JSON body as the source shows it; `EMBEDDING_DIMENSION` is a numeric placeholder and a comma is missing after it, so the body is kept as `text` (see Notes):
+Same request line. `EMBEDDING_DIMENSION` is a numeric placeholder (replace it with a number), so the body is kept as `text`.
+
+Adapted (not in the official docs): `entity_id_columns` is an array (`["ENTITY_ID_COLUMN"]`) instead of the source's string `"ENTITY_ID_COLUMNS"` (`FeatureViewBigQuerySource.entityIdColumns` is `array<string>` in the `aiplatform.v1` Discovery document), and the comma missing after `"embedding_dimension": EMBEDDING_DIMENSION` was added.
 
 ```text
 {
   "big_query_source": {
     "uri": "bq://PROJECT_NAME.DATASET_NAME.TABLE_NAME",
-    "entity_id_columns": "ENTITY_ID_COLUMNS"
+    "entity_id_columns": ["ENTITY_ID_COLUMN"]
   },
   "sync_config": {
     "cron": "CRON"
@@ -114,7 +118,7 @@ Same request line. Request JSON body as the source shows it; `EMBEDDING_DIMENSIO
     "embedding_column": "EMBEDDING_COLUMN",
     "filter_columns": ["FILTER_COLUMN_1", "FILTER_COLUMN_2"],
     "crowding_column": "CROWDING_COLUMN",
-    "embedding_dimension": EMBEDDING_DIMENSION
+    "embedding_dimension": EMBEDDING_DIMENSION,
     "tree_ah_config": {}
   }
 }
@@ -129,7 +133,7 @@ Same request line. Request JSON body as the source shows it; `EMBEDDING_DIMENSIO
 | `existing_feature_online_store_id` / `FEATUREONLINESTORE_NAME` | The name of the online store instance where you want to create the feature view. |
 | `feature_view_id` / `FEATUREVIEW_NAME` | The name of the new feature view that you want to create. |
 | `bq_table_uri` / `PROJECT_NAME`, `DATASET_NAME`, `TABLE_NAME` | URI of the BigQuery source table or view / your project name, BigQuery dataset name, and the table from the dataset. |
-| `entity_id_columns` / `ENTITY_ID_COLUMNS` | The column(s) containing the entity IDs: one column (`"entity_id_column_name"`) or several (`["entity_id_column_1_name", "entity_id_column_2_name", ...]`). |
+| `entity_id_columns` / `ENTITY_ID_COLUMN` | The column(s) containing the entity IDs, as a list of column names even for one column: `["entity_id_column_name"]` or `["entity_id_column_1_name", "entity_id_column_2_name", ...]`. |
 | `CRON` | Cron schedule expression representing the frequency for syncing data to the feature view. |
 | `SERVICE_AGENT_TYPE` | Service account configuration for the feature view. To use a dedicated service account for the feature view, enter `SERVICE_AGENT_TYPE_FEATURE_VIEW`. |
 | `embedding_column` / `EMBEDDING_COLUMN` | The name of the column containing the source data to create the index for vector search. Required only if you want to manage embeddings with the feature view. |
@@ -139,8 +143,8 @@ Same request line. Request JSON body as the source shows it; `EMBEDDING_DIMENSIO
 
 ## Notes
 
-- The embeddings REST body has no comma after `"embedding_dimension": EMBEDDING_DIMENSION`; add it and put a number in place of `EMBEDDING_DIMENSION` to get valid JSON.
-- The source writes `"entity_id_columns": "ENTITY_ID_COLUMNS"` (a string) while its text allows a list of columns.
+- Corrected from the official docs: both REST bodies write `"entity_id_columns": "ENTITY_ID_COLUMNS"` (a string), and the source describes `ENTITY_ID_COLUMNS` as one column `"entity_id_column_name"` or several `["entity_id_column_1_name", "entity_id_column_2_name", ...]`. In the `aiplatform.v1` Discovery document `GoogleCloudAiplatformV1FeatureViewBigQuerySource.entityIdColumns` is an array of strings ("Required. Columns to construct entity_id / row keys."), so a single column is also given as a one-element array.
+- Corrected from the official docs: the embeddings REST body has no comma after `"embedding_dimension": EMBEDDING_DIMENSION`; it was added. Put a number in place of `EMBEDDING_DIMENSION` to get valid JSON.
 - The source also has REST variants with the default service account and embeddings (the body above without `service_agent_type`), and with a dedicated service account without embeddings (the BigQuery body above plus `"service_agent_type": "SERVICE_AGENT_TYPE",`); they are not copied. Console and PowerShell forms are omitted; each REST variant uses the same `curl` command and returns an operation.
 - Embedding management uses `FeatureView.index_config` and works only if the online store is configured for Optimized online serving.
 - Deprecated: "Gemini Enterprise Agent Platform Feature Store Optimized online serving is deprecated. Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available." The source recommends migrating to Bigtable online serving, and using Vector Search to store and serve embeddings (Vector Search is covered by `gcp-agent-platform`).

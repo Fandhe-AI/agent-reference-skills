@@ -43,18 +43,20 @@ Send a `POST` request with the `featureGroups.create` method (API version `v1`; 
 POST https://LOCATION_ID-aiplatform.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION_ID/featureGroups?feature_group_id=FEATUREGROUP_NAME
 ```
 
-Request JSON body as the source shows it. It is not valid JSON and lists `time_series` and `static_data_source` together, which its own Cautions forbid, so it is kept as `text` (see Notes before using it):
+Request JSON body. It lists `time_series` and `static_data_source` together, which the source's own Cautions forbid, and `STATIC_DATA_SOURCE` / `DENSE` are unquoted boolean placeholders, so it is kept as `text`: keep only one of `time_series` and `static_data_source` and put `true` or `false` in place of the placeholders before sending it (see Notes).
+
+Adapted (not in the official docs): `entity_id_columns` is an array (`["ENTITY_ID_COLUMN"]`) instead of the source's string `"ENTITY_ID_COLUMNS"` (`FeatureGroupBigQuery.entityIdColumns` is `array<string>` in the `aiplatform.v1` Discovery document); the trailing commas after `"input_uri": "BIGQUERY_SOURCE_URI"` and after the `timestamp_column` line were removed, the missing comma after the `big_query_source` object was added, and `""TIMESTAMP_COLUMN""` is `"TIMESTAMP_COLUMN"`.
 
 ```text
 {
   "service_agent_type": "SERVICE_AGENT_TYPE",
   "big_query": {
-    "entity_id_columns": "ENTITY_ID_COLUMNS",
+    "entity_id_columns": ["ENTITY_ID_COLUMN"],
     "big_query_source": {
-      "input_uri": "BIGQUERY_SOURCE_URI",
-    }
+      "input_uri": "BIGQUERY_SOURCE_URI"
+    },
     "time_series": {
-      "timestamp_column": ""TIMESTAMP_COLUMN"",
+      "timestamp_column": "TIMESTAMP_COLUMN"
     },
     "static_data_source": STATIC_DATA_SOURCE,
     "dense": DENSE
@@ -95,7 +97,7 @@ You should receive a JSON response similar to the following:
 | `location` / `LOCATION_ID` | Python / REST | Region for the feature group, such as `us-central1` |
 | `feature_group_id` / `FEATUREGROUP_NAME` | Python / REST | Name of the new feature group |
 | `bq_table_uri` / `BIGQUERY_SOURCE_URI` | Python / REST | URI of the BigQuery source table or view to register |
-| `entity_id_columns` / `ENTITY_ID_COLUMNS` | Python / REST | Column(s) with the entity IDs: one column (`"entity_id_column_name"`) or several (`["entity_id_column_1_name", "entity_id_column_2_name", ...]`) |
+| `entity_id_columns` / `ENTITY_ID_COLUMN` | Python / REST | Column(s) with the entity IDs, as a list of column names even for one column: `["entity_id_column_name"]` or `["entity_id_column_1_name", "entity_id_column_2_name", ...]` |
 | `SERVICE_AGENT_TYPE` | REST | Optional. Enter `SERVICE_AGENT_TYPE_FEATURE_GROUP` for a dedicated service account |
 | `TIMESTAMP_COLUMN` | REST | Optional. Needed only for time-series data when the timestamp column isn't named `feature_timestamp` |
 | `STATIC_DATA_SOURCE` | REST | Optional. `true` if the data isn't a time series; default `false`. Don't include `static_data_source` if you use `time_series`, and don't include `time_series` if `static_data_source` is `true` |
@@ -109,8 +111,8 @@ You should receive a JSON response similar to the following:
 - Access: control the `FeatureGroup` resource with an IAM policy. By default the project's default service account is used and is assigned the BigQuery Data Viewer role (`roles/bigquery.dataViewer`), so anyone who can create a feature group in the project can access the data source. For restriction use a dedicated service account (the REST API or the SDK only; not the Console); its email is shown by `featureGroups.list` or `featureGroups.get`.
 - The source also shows Console steps and PowerShell. The Python sample imports `feature_store` from `vertexai.resources.preview`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/create-featuregroup (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
-- The source request body is not valid JSON: a trailing comma after `"input_uri": "BIGQUERY_SOURCE_URI"`, a missing comma after the `big_query_source` object, the doubled quotes in `""TIMESTAMP_COLUMN""`, a trailing comma after the `timestamp_column` line, and the unquoted placeholders `STATIC_DATA_SOURCE` / `DENSE` (booleans). Before sending it, keep either `time_series` or `static_data_source` (the source's Cautions: "Don't include the `time_series` parameter if you set the `static_data_source` parameter to `true`." and "Don't include `static_data_source` parameter if you use the `time_series` parameter.").
-- The source writes `"entity_id_columns": "ENTITY_ID_COLUMNS"` (a string) and allows one column as `"entity_id_column_name"`; the Discovery document (`aiplatform.v1`, `FeatureGroupBigQuery.entityIdColumns`) declares the field as an array of strings.
+- Corrected from the official docs: the source request body is not valid JSON: a trailing comma after `"input_uri": "BIGQUERY_SOURCE_URI",`, a missing comma after the `big_query_source` object, the doubled quotes in `"timestamp_column": ""TIMESTAMP_COLUMN"",` and a trailing comma after that line; they were fixed. The unquoted placeholders `STATIC_DATA_SOURCE` / `DENSE` (booleans) are kept. Before sending it, keep either `time_series` or `static_data_source` (the source's Cautions: "Don't include the `time_series` parameter if you set the `static_data_source` parameter to `true`." and "Don't include `static_data_source` parameter if you use the `time_series` parameter.").
+- Corrected from the official docs: the source writes `"entity_id_columns": "ENTITY_ID_COLUMNS",` (a string) and describes `ENTITY_ID_COLUMNS` as one column `"entity_id_column_name"` or several `["entity_id_column_1_name", "entity_id_column_2_name", ...]`. In the `aiplatform.v1` Discovery document `GoogleCloudAiplatformV1FeatureGroupBigQuery.entityIdColumns` is an array of strings ("Optional. Columns to construct entity_id / row keys. If not provided defaults to `entity_id`."), so a single column is also given as a one-element array.
 
 ## Related
 
