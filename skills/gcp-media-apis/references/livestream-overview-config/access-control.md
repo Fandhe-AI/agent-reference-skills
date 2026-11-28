@@ -57,7 +57,7 @@ gcloud storage buckets create gs://BUCKET_NAME
 | `inputs.list` | `livestream.inputs.list` on the parent location, which is a specific Google Cloud project and data location combination. |
 | `inputs.patch` | `livestream.inputs.update` on the input resource. |
 | `pools.get` | `livestream.pools.get` on the pool resource. |
-| `pools.patch` | `livestream.pools.patch` on the pool resource. |
+| `pools.patch` | `livestream.pools.update` on the pool resource. |
 
 ### Roles
 
@@ -69,7 +69,7 @@ gcloud storage buckets create gs://BUCKET_NAME
 ## Notes
 
 - Method names in the permissions table are shortened; each method's full name begins with `projects.locations`.
-- Source inconsistency: the methods table lists `livestream.pools.patch` for `pools.patch`, but `livestream.pools.patch` is not listed in the roles-permissions page for `livestream` retrieved 2026-11-14; the pool permissions listed there (and in the Live Stream Editor row above) include `livestream.pools.update`. The table is kept as written in the source.
+- Corrected from the official docs: the source's methods table reads "| `pools.patch` | `livestream.pools.patch` on the pool resource. |". `livestream.pools.patch` is not listed in the roles-permissions page for `livestream` as retrieved 2026-11-14 (https://docs.cloud.google.com/iam/docs/roles-permissions/livestream), and three sources name `livestream.pools.update` instead: the Live Stream Editor row of the same source page (retrieved 2026-11-28), the pool permissions on that roles-permissions page, and the `UpdatePool` entry (`livestream.pools.update - ADMIN_WRITE`) on https://docs.cloud.google.com/livestream/docs/how-to/audit-logging (retrieved 2026-11-28). The table uses `livestream.pools.update`, following the same pattern as `channels.patch` → `livestream.channels.update` and `inputs.patch` → `livestream.inputs.update`.
 - Caution: by default the service agent role gives the Live Stream API access to all of the project's Cloud Storage buckets. Follow "Limiting access" above to narrow it to specific buckets.
 - It can take up to 7 minutes for the service account permissions to fully propagate (see https://docs.cloud.google.com/iam/docs/access-change-propagation).
 - Snippet taken from https://docs.cloud.google.com/livestream/docs/how-to/before-you-begin (the source page has no fenced block; no Live Stream source shows a command for the per-bucket role grant).

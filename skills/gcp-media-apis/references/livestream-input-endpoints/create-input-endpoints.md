@@ -338,6 +338,6 @@ def delete_input(project_id: str, location: str, input_id: str) -> empty.Empty:
 
 ## Related
 
-- Create and manage channels that use the input endpoint: https://docs.cloud.google.com/livestream/docs/how-to/create-channels
+- [create-channels.md](../livestream-channels/create-channels.md)
 - REST reference: https://docs.cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.inputs/create
 - Supported regions: https://docs.cloud.google.com/livestream/docs/locations

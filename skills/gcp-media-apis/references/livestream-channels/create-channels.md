@@ -311,7 +311,7 @@ curl -X DELETE \
 
 ## Related
 
-- [Create input endpoints](https://docs.cloud.google.com/livestream/docs/how-to/create-input-endpoints)
+- [create-input-endpoints.md](../livestream-input-endpoints/create-input-endpoints.md)
 - [Create and manage channel events](https://docs.cloud.google.com/livestream/docs/how-to/create-channel-events)
 - [Manage long-running operations](https://docs.cloud.google.com/livestream/docs/how-to/manage-long-running-operations)
 - [Supported regions](https://docs.cloud.google.com/livestream/docs/locations)
