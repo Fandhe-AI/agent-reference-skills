@@ -39,9 +39,12 @@ skills/gcp-media-apis/
     livestream-input-endpoints/      # 1 ページ
     livestream-clips-dvr-vod/        # 3 ページ
     livestream-preview-network-security/  # 6 ページ
+    video-stitcher-overview-concepts/     # 11 ページ
+    video-stitcher-gam-sessions/     # 6 ページ
+    video-stitcher-live-quickstart/  # 1 ページ
 ```
 
-手書きの 10 カテゴリが合計 49 ページ（全パート投入後の予定。本 PR の時点で収録済みは 7 カテゴリ・31 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。`samples/` と `scripts/` は本スキルに無い。
+手書きの 10 カテゴリが合計 49 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。`samples/` と `scripts/` は本スキルに無い。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数: `transcoder` 8（`jobs` 4 / `templates` 4。GA）、`media` はグループ 1 件のみ（alpha）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（1）: `transcoder`（Transcoder API v1。メソッド 8、スキーマ 63）
@@ -67,8 +70,11 @@ skills/gcp-media-apis/
 | Live Stream の input endpoint（RTMP_PUSH）を作成・取得・更新・一覧・削除したい | livestream-input-endpoints | [references/livestream-input-endpoints/README.md](references/livestream-input-endpoints/README.md) |
 | Live Stream の channel clip・DVR session・ライブ配信からの VOD clip（live-to-VOD） | livestream-clips-dvr-vod | [references/livestream-clips-dvr-vod/README.md](references/livestream-clips-dvr-vod/README.md) |
 | Live Stream の入力のプレビュー・private pool・private services access・DRM の protocol reference（`EncryptionConfig` 等）・Cloud Monitoring の指標・監査ログ | livestream-preview-network-security | [references/livestream-preview-network-security/README.md](references/livestream-preview-network-security/README.md) |
+| Video Stitcher API の概要・ad marker・manifest options・ad metadata・VOD source ファイルの作成・ベストプラクティス（CDN key・Media CDN）・LRO・アクセス制御・トラブルシューティング・GAM 利用の準備・VOD config（`gamVodConfig`） | video-stitcher-overview-concepts | [references/video-stitcher-overview-concepts/README.md](references/video-stitcher-overview-concepts/README.md) |
+| Google Ad Manager の live config / live session・custom VOD integration（IMA DAI SDK なし）・IMA DAI SDK（HTML5）・クライアントアプリの準備・VOD リソース（CDN key・VOD config）の後始末 | video-stitcher-gam-sessions | [references/video-stitcher-gam-sessions/README.md](references/video-stitcher-gam-sessions/README.md) |
+| ライブ配信への広告挿入を CDN key・slate・live config・live session の順に試したい（quickstart） | video-stitcher-live-quickstart | [references/video-stitcher-live-quickstart/README.md](references/video-stitcher-live-quickstart/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `video-stitcher-overview-concepts` / `video-stitcher-gam-sessions` / `video-stitcher-live-quickstart`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -80,7 +86,7 @@ skills/gcp-media-apis/
 
 関連スキル:
 
-- `gcp-load-balancing` — Media CDN・Cloud CDN の本体。本スキルで Media CDN が出るページ（Video Stitcher の CDN key・署名付きリクエスト、Live Stream・Transcoder の出力の配信。`video-stitcher-overview-concepts/best-practices.md`（後続 PR で投入） 等）は、Media CDN 側の設定を持たない
+- `gcp-load-balancing` — Media CDN・Cloud CDN の本体。本スキルで Media CDN が出るページ（Video Stitcher の CDN key・署名付きリクエスト、Live Stream・Transcoder の出力の配信。`video-stitcher-overview-concepts/best-practices.md` 等）は、Media CDN 側の設定を持たない
 - `gcp-storage` — Cloud Storage の本体（Transcoder・Live Stream の入出力バケットの扱いは各ガイドの範囲のみ）
 - `gcp-messaging-workflows` — Pub/Sub（Transcoder の job 通知は本スキルの `create-pub-sub.md` に手順があり、Pub/Sub 本体はこちら）
 - `gcp-security` — Secret Manager（DRM の暗号化キーの保管先。本スキルは secret の形式と登録手順まで）・VPC Service Controls（Live Stream の pool の要点は本スキル）・KMS / CMEK・Cloud Armor の本体
@@ -115,7 +121,7 @@ skills/gcp-media-apis/
 - gcloud は 593.0.0 の help（`transcoder` は GA、`media` は `gcloud alpha media` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`。`transcoder` v1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 状態（2026-11-28 確認）: Live Stream API・Video Stitcher API は製品全体の廃止告知なし（Live Stream API の release notes に廃止の項目なし、Video Stitcher API は現行の Services Summary に掲載）。Media Asset は状態未確認（docs が 404、Services Summary に無く、告知も見つからない）。ページの preview / Pre-GA の表記は原文のまま
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 10 カテゴリ（全パート投入後の予定。本 PR の時点では 7 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` または `Adapted from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している
 - 課金される操作（transcode job・ライブ channel の起動）は使い捨てのプロジェクトで試し、使い終えた channel・input・job template は削除する
 - 新しいメソッド・フィールド・機能は公式 reference で確認する
