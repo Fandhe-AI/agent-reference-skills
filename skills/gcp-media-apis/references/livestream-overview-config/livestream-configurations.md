@@ -25,14 +25,14 @@ Restrict access to input endpoints by specifying IP ranges the input stream shou
 
 If the input stream contains more than one audio track, use the `AudioMapping` object (https://docs.cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.channels#AudioMapping) to select the track for each `AudioStream`.
 
-Adapted (not in the official docs): removed the trailing commas that make the official JSON invalid.
+Adapted (not in the official docs): removed the trailing commas that make the official JSON invalid and the leading `/` of the `input` resource name.
 
 ```json
 {
   "inputAttachments": [
     {
       "key": "MY-INPUT",
-      "input": "/projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT"
+      "input": "projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT"
     }
   ],
   "output": {
@@ -141,8 +141,8 @@ Configure the `spriteSheets` field in the `Channel` resource.
 
 ## Notes
 
-- Corrected from the official docs: the multiple-audio-tracks sample had five trailing commas before a closing `}` or `]`, which are invalid JSON: `"input": "/projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT",`, `"elementaryStreams": ["es_video"],`, `"elementaryStreams": ["es_first_audio"],`, `"elementaryStreams": ["es_second_audio"],` and `"mux_second_audio",`. They were removed; nothing else changed.
-- Source inconsistency: the multiple-audio-tracks sample writes the input as `/projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT` (leading slash, project ID), while the multiple bitrate sample writes `projects/PROJECT_NUMBER/locations/LOCATION/inputs/INPUT_ID`. Both are kept as the source writes them.
+- Corrected from the official docs: the multiple-audio-tracks sample had five trailing commas before a closing `}` or `]`, which are invalid JSON: `"input": "/projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT",`, `"elementaryStreams": ["es_video"],`, `"elementaryStreams": ["es_first_audio"],`, `"elementaryStreams": ["es_second_audio"],` and `"mux_second_audio",`. They were removed.
+- Corrected from the official docs: the multiple-audio-tracks sample writes the input as `"input": "/projects/PROJECT-ID/locations/LOCATION/inputs/MY-INPUT"` with a leading `/`. The `InputAttachment.input` field is "The resource name of an existing input, in the form of: `projects/{project}/locations/{location}/inputs/{inputId}`" (https://docs.cloud.google.com/livestream/docs/reference/rest/v1/projects.locations.channels, retrieved 2026-11-28), and the multiple bitrate sample writes `projects/PROJECT_NUMBER/locations/LOCATION/inputs/INPUT_ID`, so the leading `/` was removed. The `PROJECT-ID` and `MY-INPUT` placeholders are kept as the source writes them.
 - Shaka Player does not support the following for HLS streams with multiple audio tracks: alternate audio track playback with TS segments; secondary and alternate audio track selection with fMP4 segments.
 - Input endpoint creation: https://docs.cloud.google.com/livestream/docs/how-to/create-input-endpoints; channel creation: https://docs.cloud.google.com/livestream/docs/how-to/create-channels
 - Source: https://docs.cloud.google.com/livestream/docs/how-to/livestream-configurations (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

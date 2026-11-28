@@ -39,7 +39,7 @@ Configuration examples for encoding an input media file (an `ElementaryStream`):
 
 ### Audio stream with mapping
 
-Certain `AudioStream` properties depend on each other: `channelCount` must equal the number of layouts in the `channelLayout` array and the number of channels in a mapped input stream. The example below is an input-mapped stereo `AudioStream` composed of track 1 channel 0 and track 1 channel 1. `channelCount` must equal the number of objects under `mapping`, each with its own `outputChannel`.
+Certain `AudioStream` properties depend on each other: `channelCount` must equal the number of layouts in the `channelLayout` array. `channelCount` is the number of output audio channels, and each `mapping` object routes one input channel (`inputTrack` / `inputChannel` of one atom) to one zero-based `outputChannel`. The example below is an input-mapped stereo `AudioStream` composed of track 1 channel 0 and track 1 channel 1, with one `mapping` object per output channel; several `mapping` objects can target the same `outputChannel` (audio mixing, or one set of entries per atom when atoms are concatenated), so the number of `mapping` objects need not equal `channelCount`.
 
 ```json
 {
@@ -127,6 +127,7 @@ Add the higher frame rate step for 50/60 FPS input where it applies. Additional 
 ## Notes
 
 - Omitted blocks: basic audio stream, audio mixing (track 2 channels 0/2/4 and 1/3/5 into stereo), multi-language audio from a single file and from multiple audio files (HLS plus DASH manifests), text streams with one and two edit-list atoms (`cea708`), audio-only MP4/TS output, reusing streams in multiple manifests, and the full multi-profile ladder configuration (HLS `ts` and DASH `fmp4`, `rateControlMode` `crf`, `enableTwoPass`, `aac` / `aac-he` / `aac-he-v2`).
+- Corrected from the official docs: the source says "This value must also equal the number of channels in a mapped input stream" and "Note that the `channelCount` property value must equal the number of objects defined under `mapping`, each with its own `outputChannel`." Its own audio mixing example sets `"channelCount": 2` with six `mapping` objects that take channels 0-5 of input track 2 (three per `outputChannel`), and the default mapping for two concatenated atoms in https://docs.cloud.google.com/transcoder/docs/concepts/stream-mappings (retrieved 2026-11-28) has four entries for a two-channel output. In the Discovery document `transcoder.v1.json`, `AudioStream.channelCount` is "Number of audio channels. Must be between 1 and 6. The default is 2." and `AudioMapping.outputChannel` is "Required. The zero-based index of the channel in the output audio stream." The prose above was corrected accordingly.
 - Source: https://docs.cloud.google.com/transcoder/docs/concepts/config-examples (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - The `muxStreams` block is a fragment (a top-level key with a trailing comma), so it is shown in a `text` fence unchanged.
 - `TextStream` properties have no dependencies on each other; text streams may use an edit list to modify the output file, for example to provide captions.
