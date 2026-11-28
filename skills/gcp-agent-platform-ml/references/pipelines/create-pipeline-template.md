@@ -72,6 +72,8 @@ templateName, versionName = client.upload_pipeline(
 STAGING_BUCKET="gs://BUCKET_NAME"
 ```
 
+Adapted (not in the official docs): the version-based `template_path` is `".../hello-world/" + versionName` instead of the source's `".../hello-world@SHA256_TAG" + versionName`, which puts the version in the URL twice; `versionName` already has the form `sha256:...`, and the version download URL is `.../PACKAGE_ID/VERSION` (see Notes).
+
 ```python
 from google.cloud import aiplatform
 
@@ -84,7 +86,7 @@ aiplatform.init(
 # Create a pipeline job using a version ID.
 job = aiplatform.PipelineJob(
     display_name="hello-world-latest",
-    template_path="https://us-central1-kfp.pkg.dev/PROJECT_ID/quickstart-kfp-repo/hello-world@SHA256_TAG" + \
+    template_path="https://us-central1-kfp.pkg.dev/PROJECT_ID/quickstart-kfp-repo/hello-world/" + \
         versionName)
 
 # Alternatively, create a pipeline job using a tag.
@@ -123,7 +125,7 @@ aiplatform.PipelineJob.list(filter=filter)
 - Requirements: Kubeflow Pipelines SDK v2 or later, Agent Platform SDK for Python v1.15.0 or later, (optional) Google Cloud CLI 390.0.0 or later, and the Artifact Registry API enabled.
 - Roles for Artifact Registry as the template registry: `roles/artifactregistry.admin` to create and manage a repository; `roles/artifactregistry.repoAdmin` or `roles/artifactregistry.writer` to manage templates inside a repository; `roles/artifactregistry.reader` to download templates from a repository, and on the service account associated with Agent Platform Pipelines to create a pipeline run from a template. `PRINCIPAL` is the principal you add permissions to and `ROLE` the IAM role to grant.
 - Create a Cloud Storage staging bucket before running a template (see configure-project). The examples use `us-central1`, but any supported region works.
-- The version-based `template_path` is kept as written: `"...hello-world@SHA256_TAG" + versionName`, where the source defines `SHA256_TAG` as "The sha256 hash value of the template version" and `versionName` is returned by `client.upload_pipeline` (the upload response gives it as `sha256:abcdef123456...`). Whether both are needed in the URL is not confirmed in the official docs. `TAG` is the version tag of the template.
+- Corrected from the official docs: the source's version-based run is `template_path="https://us-central1-kfp.pkg.dev/PROJECT_ID/quickstart-kfp-repo/hello-world@SHA256_TAG" + versionName`, with `SHA256_TAG` defined as "The sha256 hash value of the template version". `versionName` returned by `client.upload_pipeline` is already the version: the source's upload response is `{packageName}/{versionName=sha256:abcdef123456...}`, and its download URL is `https://us-central1-kfp.pkg.dev/PROJECT_ID/REPO_ID/PACKAGE_ID/VERSION` with `VERSION` "the template version in the format of `sha256:abcdef123456...`" (create-pipeline-template-registry). The KFP SDK 2.18.2 `RegistryClient` builds the same version URL (`"download_version_url":"{host}/{package_name}/{version}"` in `kfp/registry/context/kfp_pkg_dev.json`, https://github.com/kubeflow/pipelines/blob/sdk-2.18.2/sdk/python/kfp/registry/context/kfp_pkg_dev.json, retrieved 2026-11-28), and `upload_pipeline` returns the version from the response `{package_name}/{version}`. In the Vertex AI SDK for Python 2.10.0, `PipelineJob` fetches an `https://*-kfp.pkg.dev/` `template_path` as given (`google/cloud/aiplatform/utils/yaml_utils.py`, https://github.com/googleapis/python-aiplatform/blob/v2.10.0/google/cloud/aiplatform/utils/yaml_utils.py, retrieved 2026-11-28). The run was not executed. `TAG` is the version tag of the template.
 - `gcloud artifacts repositories create quickstart-kfp-repo --location=LOCATION_ID --repository-format=KFP` and the `gcloud projects add-iam-policy-binding` example parse with the gcloud 593.0.0 parser; kept verbatim.
 - The source also shows Console steps, PowerShell / cmd.exe variants of the repository command, and the repository / package / version / tag Artifact Registry API links. Artifact Registry itself is in `gcp-devops`.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/create-pipeline-template (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

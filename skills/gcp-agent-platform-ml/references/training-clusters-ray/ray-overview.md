@@ -35,7 +35,7 @@ ray.init('vertex_ray://{}'.format(CLUSTER_RESOURCE_NAME))
 - Previously named Ray on Vertex AI (RoV); the source's glossary still uses that name. The source's glossary also defines batch inference, BigQuery, Cloud Logging, Colab Enterprise, endpoint, IAM, NFS, online inference, pipeline, prebuilt container, service account, Workbench and worker node; they are omitted here.
 - The source page has no code block of its own. Snippet taken from https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/develop-application
 - BigQuery is covered by the `gcp-bigquery` skill; open-source Ray on GKE is out of scope (`gcp-gke`); Ray itself is documented upstream. Generative-AI model serving is in `gcp-agent-platform`.
-- The source also links to pages on the BigQuery integration (`.../open-source/ray/bigquery-integration`) and on deploying a model and getting inferences (`.../open-source/ray/deploy-predict`); they are not in this scope.
+- The source also links to pages on the BigQuery integration (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/bigquery-integration) and on deploying a model and getting inferences (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray/deploy-predict); they are not in this scope.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/open-source/ray (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
