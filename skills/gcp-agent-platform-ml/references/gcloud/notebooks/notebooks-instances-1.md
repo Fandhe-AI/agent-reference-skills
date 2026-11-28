@@ -672,7 +672,7 @@ NOTES
 
 ### gcloud notebooks instances diagnose
 
-Adapted (not in the official docs): in this help text, the `diagnose` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `diagnose` example names the target project with the `PROJECT_ID` placeholder; the `--gcs-bucket` description of `diagnose` names the Cloud Storage permission `storage.objects.create` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -748,7 +748,7 @@ POSITIONAL ARGUMENTS
 REQUIRED FLAGS
      --gcs-bucket=GCS_BUCKET
         The Cloud Storage bucket where the log files generated from the
-        diagnose command will be stored. storage.buckets.writer permissions
+        diagnose command will be stored. Permission to write objects to the bucket (storage.objects.create)
         must be given to project's service account or user credential. Format:
         gs://{gcs_bucket}
 
@@ -1590,7 +1590,7 @@ GCLOUD WIDE FLAGS
 | `gcloud notebooks instances describe` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location of this environment https://cloud.google.com/compute/docs/regions-zones/#locations. |
 | `gcloud notebooks instances diagnose` | `INSTANCE` | POSITIONAL ARGUMENTS | ID of the instance or fully qualified identifier for the instance. |
 | `gcloud notebooks instances diagnose` | `--location=LOCATION` | POSITIONAL ARGUMENTS | Google Cloud location of this environment https://cloud.google.com/compute/docs/regions-zones/#locations. |
-| `gcloud notebooks instances diagnose` | `--gcs-bucket=GCS_BUCKET` | REQUIRED FLAGS | The Cloud Storage bucket where the log files generated from the diagnose command will be stored. storage.buckets.writer permissions must be given to project's service account or user credential. |
+| `gcloud notebooks instances diagnose` | `--gcs-bucket=GCS_BUCKET` | REQUIRED FLAGS | The Cloud Storage bucket where the log files generated from the diagnose command will be stored. |
 | `gcloud notebooks instances diagnose` | `--async` | OPTIONAL FLAGS | Return immediately, without waiting for the operation in progress to complete. |
 | `gcloud notebooks instances diagnose` | `--enable-copy-home-files` | OPTIONAL FLAGS | Enables flag to copy all /home/jupyter folder contents |
 | `gcloud notebooks instances diagnose` | `--enable-packet-capture` | OPTIONAL FLAGS | Enables flag to capture packets from the instance for 30 seconds |
@@ -1639,6 +1639,7 @@ GCLOUD WIDE FLAGS
 - Role ID: `gcloud help` writes `roles/editor` in the example and its description, but it is not listed in the IAM roles reference pages of the gcp-* skills (generated from the roles-permissions pages retrieved 2026-11-14), so this page uses the `ROLE_ID` placeholder in both (Adapted); replace it with the ID of the role to grant or to remove.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `diagnose` / `is-upgradeable` / `migrate` / `register` / `reset` / `rollback` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs (IAM policy examples): the `get-iam-policy` examples in `gcloud help` pass a short resource ID without `--project`, so gcloud takes the project from the `core/project` property and could show the policy or permissions of a same-named resource in another project; the examples here add `--project=PROJECT_ID` (replace it with the target project, or use the fully qualified resource name).
+- Corrected from the official docs: the `--gcs-bucket` description of `gcloud notebooks instances diagnose` in `gcloud help` says "storage.buckets.writer permissions must be given to project's service account or user credential". Cloud Storage has no IAM permission named `storage.buckets.writer` (https://docs.cloud.google.com/iam/docs/roles-permissions/storage, retrieved 2026-11-14, lists the `storage.buckets.*` and `storage.objects.*` permissions); writing the log files to the bucket takes `storage.objects.create`, which is in, for example, Storage Object Creator (`roles/storage.objectCreator`) and Storage Legacy Bucket Writer (`roles/storage.legacyBucketWriter`). The help does not say which other permissions `diagnose` uses (Adapted).
 - Corrected from the official docs: the `rollback` example of `gcloud notebooks instances rollback` passes `target-snapshot=projects/example-project/global/snapshots/aorlbjvpavvf` without the leading `--`; the SYNOPSIS requires `--target-snapshot=TARGET_SNAPSHOT`, and gcloud 593.0.0 rejects the example ("unrecognized arguments: target-snapshot=projects/example-project/global/snapshots/aorlbjvpavvf (did you mean '--target-snapshot'?)"). This page writes `--target-snapshot=...` in the example (Adapted).
 - Corrected from the official docs (email addresses in examples and flag descriptions): the help text uses `test-user@gmail.com`, `test123@example.domain.com`, `domain:example.domain.com` (in flag descriptions or examples), on real email domains rather than a reserved example domain; copying one into a command could change access for, or send mail to, a real account, so this page writes `test-user@example.com` for `test-user@gmail.com`, `SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com` for `test123@example.domain.com`, `domain:example.com` for `domain:example.domain.com`.
 - Corrected from the official docs (IAM policy examples): the IAM examples in `gcloud help` use `test-user@gmail.com`, an address on a real email domain rather than a reserved example domain, so running them unchanged `add-iam-policy-binding` would grant the role to the account if it exists and `remove-iam-policy-binding` would remove a matching existing binding, revoking the account's access; the examples here use `PRINCIPAL_EMAIL` for `test-user@gmail.com` (replace it with the principal you have approval to change).

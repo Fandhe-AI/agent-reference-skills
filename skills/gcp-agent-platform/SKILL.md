@@ -164,7 +164,7 @@ skills/gcp-agent-platform/
 - `gcp-run` — Cloud Run
 - `gcp-gke` — GKE
 - `gcp-integration` — Application Integration と Integration Connectors
-- `gcp-agent-platform-ml`（予定）— custom training・pipelines・Feature Store・Workbench・Colab Enterprise・Ray・model monitoring
+- `gcp-agent-platform-ml` — ML 運用側のガイド（custom training・hyperparameter tuning・Vizier・Managed Training Clusters・Ray・endpoint / batch inference・Model Registry・Model Monitoring・Pipelines・Feature Store・Experiments / TensorBoard・Workbench・Colab Enterprise）と gcloud `colab` / `workbench` / `notebooks`・REST `notebooks` / `colaboratory`・IAM `notebooks` / `visualinspection` の機械生成
 - `gcp-ai-apis`（予定）— Speech-to-Text・Text-to-Speech・Translation・Vision・Video Intelligence・Natural Language・Document AI・Dialogflow・Agent Assist・Retail API / AI Commerce Search
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 
@@ -176,7 +176,7 @@ skills/gcp-agent-platform/
 - Grounded Generation API（非推奨。公式は「Google isn't accepting new requests for the Grounded Generation API」としている）
 - Gemini Code Assist は概要と終了告知の 1 ページのみ（`code-assist-overview.md`）
 - `vectorsearch` / `geminicloudassist` の REST（同梱の Discovery に無い）
-- custom training・pipelines・Feature Store・Workbench・Colab Enterprise・Ray・model monitoring は `gcp-agent-platform-ml`（予定）
+- custom training・pipelines・Feature Store・Workbench・Colab Enterprise・Ray・model monitoring のガイドは `gcp-agent-platform-ml`（これらの `aiplatform` の REST・gcloud `ai`・IAM `aiplatform` は本スキル）
 - Agent Assist・AI Commerce Search・Speech / Translation / Vision 等は `gcp-ai-apis`（予定）
 - 料金（取得していない）。公式の料金ページで確認する
 - Console の操作手順の細部（各ページの Notes に省略した形式を記載）

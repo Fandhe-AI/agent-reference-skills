@@ -61,6 +61,7 @@ Response:
 ## Notes
 
 - The sample response shows `finalStatus.code` as `13` in both entries; the source doesn't explain the code.
+- The response example shows `dataTransfer` (with `endTime`) in each entry of `featureViewSyncs[]`. `FeatureViewSync` has no `dataTransfer` field in the local aiplatform `v1` and `v1beta1` Discovery documents or in googleapis `feature_view_sync.proto` (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1/feature_view_sync.proto and https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/aiplatform/v1beta1/feature_view_sync.proto, retrieved 2026-11-28), which define `name`, `createTime`, `runTime` (`google.type.Interval`), `finalStatus`, `syncSummary`, `satisfiesPzs` and `satisfiesPzi`; the response example is kept as the source writes it.
 - The source also shows PowerShell.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/list-data-syncs (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
