@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workload-identity-pools providers update-saml
 
+Adapted (not in the official docs): in this help text, the default mapping for AWS providers in the `--attribute-mapping` description writes the value of `"attribute.aws_role"` as one string (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workload-identity-pools providers update-saml - update a SAML
@@ -170,11 +172,7 @@ FLAGS
             {
               "google.subject":"assertion.arn",
               "attribute.aws_role":
-                  "assertion.arn.contains('assumed-role')"
-                  " ? assertion.arn.extract('{account_arn}assumed-role/')"
-                  "   + 'assumed-role/'"
-                  "   + assertion.arn.extract('assumed-role/{role_name}/')"
-                  " : assertion.arn",
+                  "assertion.arn.contains('assumed-role') ? assertion.arn.extract('{account_arn}assumed-role/')   + 'assumed-role/'   + assertion.arn.extract('assumed-role/{role_name}/') : assertion.arn",
             }
 
         * If any custom attribute mappings are defined, they must include a
@@ -235,10 +233,11 @@ gcloud iam workload-identity-pools providers update-saml my-provider \
 
 ## Notes
 
+- Corrected from the official docs: the default attribute mapping for AWS providers in the `--attribute-mapping` description (a JSON block in the flag definition, `command_lib/iam/flags.yaml` of Google Cloud CLI 593.0.0) writes the value of `"attribute.aws_role"` as five adjacent string literals on separate lines (`"assertion.arn.contains('assumed-role')"`, `" ? assertion.arn.extract('{account_arn}assumed-role/')"`, `"   + 'assumed-role/'"`, `"   + assertion.arn.extract('assumed-role/{role_name}/')"` and `" : assertion.arn"`), which neither `json.loads` nor `googlecloudsdk.core.yaml.load` of Google Cloud CLI 593.0.0 can parse ("Expecting ',' delimiter"; "while parsing a flow mapping"). This page writes them as one string, their concatenation with the spaces inside the literals (Adapted); the comma before `}` is left as in the help, which `googlecloudsdk.core.yaml.load` reads. The block shows the mapping that applies when no attribute mapping is defined; it is not a file that this command reads, and `--attribute-mapping` itself takes `KEY=VALUE` pairs (`[KEY=VALUE,...]`).
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the SAML example maps `google.subject=assertion.sub`, which is the OIDC claim form; in a SAML assertion the NameID is `assertion.subject`, so the runnable form uses `google.subject=assertion.subject`.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the provider ID `my-workload-identity-pool-provider` (34 characters) exceeds the 4-32 character limit of a provider ID, so the runnable form uses `my-provider`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
+- Text taken verbatim (except the flag description marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/update-saml (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
