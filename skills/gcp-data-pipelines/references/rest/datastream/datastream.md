@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `datastream.projects.locations.connectionProfiles.create`
 
@@ -16,7 +16,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+parent}/connectionProfiles`
 - Use this method to create a connection profile in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`ConnectionProfile` (v1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile), [`ConnectionProfile` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile-v1alpha1); Response: `Operation`
+- Request: `ConnectionProfile` (v1), `ConnectionProfile` (v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `satisfiesPzi`, `satisfiesPzs`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.connectionProfiles.delete`
@@ -33,7 +33,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+parent}/connectionProfiles:discover`
 - Use this method to discover a connection profile. The discover API call exposes the data objects and metadata belonging to the profile. Typically, a request returns children data objects of a parent data object that's optionally supplied in the request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`DiscoverConnectionProfileRequest` (v1)](../../rest-schemas/datastream/datastream-1.md#discoverconnectionprofilerequest), [`DiscoverConnectionProfileRequest` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#discoverconnectionprofilerequest-v1alpha1); Response: [`DiscoverConnectionProfileResponse` (v1)](../../rest-schemas/datastream/datastream-1.md#discoverconnectionprofileresponse), [`DiscoverConnectionProfileResponse` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#discoverconnectionprofileresponse-v1alpha1)
+- Request: `DiscoverConnectionProfileRequest` (v1), `DiscoverConnectionProfileRequest` (v1alpha1); Response: `DiscoverConnectionProfileResponse` (v1), `DiscoverConnectionProfileResponse` (v1alpha1)
 - Request body fields that not every version has (Discovery documents): `fullHierarchy`, `hierarchyDepth`, `mongodbCluster`, `postgresqlRdbms`, `salesforceOrg`, `sourceCatalog`, `spannerDatabase`, `sqlServerRdbms` (v1 only); `recursionDepth`, `recursive` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.connectionProfiles.get`
@@ -42,7 +42,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+name}`
 - Use this method to get details about a connection profile.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ConnectionProfile` (v1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile), [`ConnectionProfile` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile-v1alpha1)
+- Request: —; Response: `ConnectionProfile` (v1), `ConnectionProfile` (v1alpha1)
 
 ### `datastream.projects.locations.connectionProfiles.list`
 
@@ -50,7 +50,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+parent}/connectionProfiles`
 - Use this method to list connection profiles created in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListConnectionProfilesResponse`](../../rest-schemas/datastream/datastream-1.md#listconnectionprofilesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListConnectionProfilesResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.connectionProfiles.patch`
 
@@ -58,7 +58,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://datastream.googleapis.com/v1/{+name}`
 - Use this method to update the parameters of a connection profile.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`ConnectionProfile` (v1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile), [`ConnectionProfile` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#connectionprofile-v1alpha1); Response: `Operation`
+- Request: `ConnectionProfile` (v1), `ConnectionProfile` (v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `bigqueryProfile`, `dataverseProfile`, `mongodbProfile`, `postgresqlProfile`, `salesforceMarketingCloudProfile`, `salesforceProfile`, `satisfiesPzi`, `satisfiesPzs`, `serviceNowProfile`, `spannerProfile`, `sqlServerProfile`, `workdayProfile` (v1 only); `noConnectivity` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.fetchStaticIps`
@@ -124,7 +124,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+parent}/privateConnections`
 - Use this method to create a private connectivity configuration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`PrivateConnection` (v1)](../../rest-schemas/datastream/datastream-1.md#privateconnection), [`PrivateConnection` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#privateconnection-v1alpha1); Response: `Operation`
+- Request: `PrivateConnection` (v1), `PrivateConnection` (v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `pscInterfaceConfig`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.privateConnections.delete`
@@ -141,7 +141,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+name}`
 - Use this method to get details about a private connectivity configuration.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`PrivateConnection` (v1)](../../rest-schemas/datastream/datastream-1.md#privateconnection), [`PrivateConnection` (v1alpha1)](../../rest-schemas/datastream/datastream-1.md#privateconnection-v1alpha1)
+- Request: —; Response: `PrivateConnection` (v1), `PrivateConnection` (v1alpha1)
 
 ### `datastream.projects.locations.privateConnections.list`
 
@@ -149,7 +149,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+parent}/privateConnections`
 - Use this method to list private connectivity configurations in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListPrivateConnectionsResponse`](../../rest-schemas/datastream/datastream-1.md#listprivateconnectionsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListPrivateConnectionsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.privateConnections.routes.create`
 
@@ -189,7 +189,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+parent}/streams`
 - Use this method to create a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Stream` (v1)](../../rest-schemas/datastream/datastream-2.md#stream), [`Stream` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#stream-v1alpha1); Response: `Operation`
+- Request: `Stream` (v1), `Stream` (v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `lastRecoveryTime`, `ruleSets`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.streams.delete`
@@ -215,7 +215,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+name}`
 - Use this method to get details about a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Stream` (v1)](../../rest-schemas/datastream/datastream-2.md#stream), [`Stream` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#stream-v1alpha1)
+- Request: —; Response: `Stream` (v1), `Stream` (v1alpha1)
 
 ### `datastream.projects.locations.streams.list`
 
@@ -223,7 +223,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+parent}/streams`
 - Use this method to list streams in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListStreamsResponse`](../../rest-schemas/datastream/datastream-1.md#liststreamsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListStreamsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.streams.objects.get`
 
@@ -231,7 +231,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+name}`
 - Use this method to get details about a stream object.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`StreamObject` (v1)](../../rest-schemas/datastream/datastream-2.md#streamobject), [`StreamObject` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#streamobject-v1alpha1)
+- Request: —; Response: `StreamObject` (v1), `StreamObject` (v1alpha1)
 
 ### `datastream.projects.locations.streams.objects.list`
 
@@ -239,7 +239,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://datastream.googleapis.com/v1/{+parent}/objects`
 - Use this method to list the objects of a specific stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListStreamObjectsResponse`](../../rest-schemas/datastream/datastream-1.md#liststreamobjectsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListStreamObjectsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.streams.objects.lookup`
 
@@ -255,7 +255,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+object}:startBackfillJob`
 - Use this method to start a backfill job for the specified stream object.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`StartBackfillJobRequest` (v1)](../../rest-schemas/datastream/datastream-2.md#startbackfilljobrequest), — (v1alpha1); Response: [`StartBackfillJobResponse`](../../rest-schemas/datastream/datastream-2.md#startbackfilljobresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: `StartBackfillJobRequest` (v1), — (v1alpha1); Response: `StartBackfillJobResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.streams.objects.stopBackfillJob`
 
@@ -263,7 +263,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://datastream.googleapis.com/v1/{+object}:stopBackfillJob`
 - Use this method to stop a backfill job for the specified stream object.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`StopBackfillJobRequest` (v1)](../../rest-schemas/datastream/datastream-2.md#stopbackfilljobrequest), — (v1alpha1); Response: [`StopBackfillJobResponse`](../../rest-schemas/datastream/datastream-2.md#stopbackfilljobresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: `StopBackfillJobRequest` (v1), — (v1alpha1); Response: `StopBackfillJobResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `datastream.projects.locations.streams.patch`
 
@@ -271,7 +271,7 @@ Base URL: `https://datastream.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://datastream.googleapis.com/v1/{+name}`
 - Use this method to update the configuration of a stream.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Stream` (v1)](../../rest-schemas/datastream/datastream-2.md#stream), [`Stream` (v1alpha1)](../../rest-schemas/datastream/datastream-2.md#stream-v1alpha1); Response: `Operation`
+- Request: `Stream` (v1), `Stream` (v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `lastRecoveryTime`, `ruleSets`, `satisfiesPzi`, `satisfiesPzs` (v1 only). Send only the fields of the version you call.
 
 ### `datastream.projects.locations.streams.run`
@@ -551,7 +551,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1alpha1 of `datastream` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/datastream.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260923) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datastream.v1.json, v1alpha1 (revision 20260719) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/datastream.v1alpha1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/datastream/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `datastream.projects.locations.streams.fetchErrors`. Avoid them in new code.
 - Corrected from the Discovery document: the description of `datastream.projects.locations.privateConnections.routes.create` is "Use this method to create a route for a private connectivity configuration in a project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/privateConnections/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `datastream.projects.locations.privateConnections.routes.list` is "Use this method to list routes created for a private connectivity configuration in a project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/privateConnections/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
