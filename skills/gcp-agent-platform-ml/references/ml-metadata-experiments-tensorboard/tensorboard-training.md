@@ -29,7 +29,7 @@ model.fit(
 
 ### Create a custom training job: Python
 
-Adapted (not in the official docs): added the `from typing import List, Optional, Union` and `from google.cloud import aiplatform` imports that the sample uses.
+Adapted (not in the official docs): added the `from typing import List, Optional, Union` and `from google.cloud import aiplatform` imports that the sample uses, and changed the `replica_count` default from `0` to `1` (with `0` the SDK builds no worker pool).
 
 ```python
 from typing import List, Optional, Union
@@ -48,7 +48,7 @@ def create_training_pipeline_custom_job_sample(
     dataset_id: Optional[str] = None,
     model_display_name: Optional[str] = None,
     args: Optional[List[Union[str, float, int]]] = None,
-    replica_count: int = 0,
+    replica_count: int = 1,
     machine_type: str = "n1-standard-4",
     accelerator_type: str = "ACCELERATOR_TYPE_UNSPECIFIED",
     accelerator_count: int = 0,
@@ -152,7 +152,7 @@ curl -X POST \
 | `replica_count` | Number of worker replicas; in most cases set to 1 for your first worker pool. |
 | `machine_type` | VM type; see the training compute page for supported machine types. |
 | `accelerator_type` | GPU type attached to each VM in the resource pool. |
-| `accelerator_count` | Number of GPUs attached to each VM in the resource pool. The source states the default value is `1` (the sample signature uses `0`). |
+| `accelerator_count` | Number of GPUs attached to each VM in the resource pool. The default is `0` in the sample signature and in `CustomTrainingJob.run` (see Notes). |
 | `training_fraction_split` / `validation_fraction_split` / `test_fraction_split` | Fractions of the dataset used to train, validate, and evaluate the model. |
 | `sync` | Whether to execute the method synchronously. |
 | `tensorboard_resource_name` | Resource name of the Vertex TensorBoard instance to which the CustomJob uploads logs. |
@@ -177,6 +177,8 @@ curl -X POST \
 - The source also shows PowerShell, a sample JSON response, and links to notebooks for prebuilt and custom containers (omitted). Next steps in the source: view TensorBoard, and optimize training with Cloud Profiler.
 - Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/experiments/tensorboard-training (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the original request body used unquoted placeholders (`"displayName": JOB_NAME`, `"imageUri": TRAINING_CONTAINER,`, `"output_uri_prefix": BASE_OUTPUT_DIR,`, `"serviceAccount": USER_SA_EMAIL,`, `"tensorboard": TENSORBOARD_INSTANCE_NAME,`) and trailing commas before closing braces (`"machineType": "n1-standard-8",`).
+- Corrected from the official docs: the sample signature has `replica_count: int = 0,`, while the source describes `replica_count` as "In most cases, set this to 1 for your first worker pool". In the Vertex AI SDK for Python 2.10.0, `CustomTrainingJob.run` defaults to `replica_count: int = 1`, and `_DistributedTrainingSpec.chief_worker_pool` says "If replica_count <= 0 then an empty spec is returned." (`google/cloud/aiplatform/training_jobs.py`, `google/cloud/aiplatform/utils/worker_spec_utils.py`, https://github.com/googleapis/python-aiplatform/tree/v2.10.0/google/cloud/aiplatform, retrieved 2026-11-28), so the default is `1` here.
+- Corrected from the official docs: the source says "`accelerator_count` The number of GPUs to attach to each VM in the resource pool. The default the value is `1`."; its own sample signature uses `accelerator_count: int = 0,`, and `CustomTrainingJob.run` in the Vertex AI SDK for Python 2.10.0 defaults to `accelerator_count: int = 0`.
 - Adapted from the official docs: the Python sample uses `Optional`, `List`, `Union` and `aiplatform` without importing them (undefined names); the imports are added.
 
 ## Related
