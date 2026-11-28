@@ -41,7 +41,7 @@ skills/gcp-media-apis/
     livestream-preview-network-security/  # 6 ページ
 ```
 
-手書きの 10 カテゴリが合計 49 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。`samples/` と `scripts/` は本スキルに無い。
+手書きの 10 カテゴリが合計 49 ページ（全パート投入後の予定。本 PR の時点で収録済みは 7 カテゴリ・31 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。`samples/` と `scripts/` は本スキルに無い。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数: `transcoder` 8（`jobs` 4 / `templates` 4。GA）、`media` はグループ 1 件のみ（alpha）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（1）: `transcoder`（Transcoder API v1。メソッド 8、スキーマ 63）
@@ -115,7 +115,7 @@ skills/gcp-media-apis/
 - gcloud は 593.0.0 の help（`transcoder` は GA、`media` は `gcloud alpha media` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`。`transcoder` v1）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - 状態（2026-11-28 確認）: Live Stream API・Video Stitcher API は製品全体の廃止告知なし（Live Stream API の release notes に廃止の項目なし、Video Stitcher API は現行の Services Summary に掲載）。Media Asset は状態未確認（docs が 404、Services Summary に無く、告知も見つからない）。ページの preview / Pre-GA の表記は原文のまま
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 10 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 10 カテゴリ（全パート投入後の予定。本 PR の時点では 7 カテゴリ）は公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` または `Adapted from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している
 - 課金される操作（transcode job・ライブ channel の起動）は使い捨てのプロジェクトで試し、使い終えた channel・input・job template は削除する
 - 新しいメソッド・フィールド・機能は公式 reference で確認する
