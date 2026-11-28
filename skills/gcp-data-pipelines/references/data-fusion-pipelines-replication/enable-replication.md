@@ -10,26 +10,26 @@ Replication streams real-time data changes from operational databases. You can e
 
 ### Enable the Replication accelerator (cURL)
 
-Adapted (not in the official docs): the URL is quoted (see Notes).
+Adapted (not in the official docs): the URL is quoted; the body field is `acceleratorType`, the `datafusion` v1 Discovery name, instead of the source's `accelerator_type` (see Notes).
 
 ```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     "https://datafusion.googleapis.com/v1/projects/PROJECT_NAME/locations/LOCATION/instances/INSTANCE_NAME?updateMask=accelerators" \
     -X PATCH \
-    -d '{ "accelerators":[{"accelerator_type":"CDC", "state":"ENABLED"}]} '
+    -d '{ "accelerators":[{"acceleratorType":"CDC", "state":"ENABLED"}]} '
 ```
 
 If your instance has labels, include them in the request body so they are not overwritten:
 
-Adapted (not in the official docs): the URL is quoted (see Notes).
+Adapted (not in the official docs): the URL is quoted; the body field is `acceleratorType`, the `datafusion` v1 Discovery name, instead of the source's `accelerator_type` (see Notes).
 
 ```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     "https://datafusion.googleapis.com/v1/projects/PROJECT_NAME/locations/LOCATION/instances/INSTANCE_NAME?updateMask=accelerators" \
     -X PATCH \
-    -d '{ "accelerators":[{"accelerator_type":"CDC", "state":"ENABLED"}], "labels":{"KEY_1":"VALUE_1","KEY_2":"VALUE_2"}}'
+    -d '{ "accelerators":[{"acceleratorType":"CDC", "state":"ENABLED"}], "labels":{"KEY_1":"VALUE_1","KEY_2":"VALUE_2"}}'
 ```
 
 Replace `PROJECT_NAME` with the Google Cloud project name, `LOCATION` with the location (for example `us-east1`), `INSTANCE_NAME` with the Cloud Data Fusion instance name, and `KEY_1` and `VALUE_1` with the keys and values of your labels.
@@ -45,7 +45,8 @@ Replace `PROJECT_NAME` with the Google Cloud project name, `LOCATION` with the l
 - Adapted from the official docs: the source passes the URL `https://datafusion.googleapis.com/v1/projects/PROJECT_NAME/locations/LOCATION/instances/INSTANCE_NAME?updateMask=accelerators` without quotes; the `?` is a glob character in the shell (zsh stops with "no matches found"), so the URL is quoted.
 - Caution from the source: if the instance has labels when you enable the accelerator, attach the labels in the request body to prevent them from being overwritten.
 - The request modifies a live instance (`updateMask=accelerators`); try it on a disposable instance first.
-- Source inconsistency: the request body is kept as the source writes it (`"accelerator_type":"CDC"`). The `datafusion` v1 Discovery document names the `Accelerator` field `acceleratorType` (enum values include `CDC`; `state` includes `ENABLED`) and describes the `Instance` field `accelerators` as "Output only. List of accelerators enabled for this CDF instance.", while the source updates it with `updateMask=accelerators`.
+- Corrected from the official docs: the request bodies send `"accelerator_type":"CDC"`; the `datafusion` v1 Discovery document names the `Accelerator` fields `acceleratorType` and `state`, and the bodies use `"acceleratorType":"CDC"`.
+- Source inconsistency: the `datafusion` v1 Discovery document describes the `Instance` field `accelerators` as "Output only. List of accelerators enabled for this CDF instance.", while the source updates it with `updateMask=accelerators`; the request is kept as the source writes it in that respect.
 
 ## Related
 

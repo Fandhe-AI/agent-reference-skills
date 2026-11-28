@@ -10,14 +10,14 @@ Replication continuously copies data in real time from operational datastores su
 
 Add Replication to an existing instance by enabling the Replication (CDC) accelerator (example from the enable-replication page):
 
-Adapted (not in the official docs): the URL is quoted (see Notes).
+Adapted (not in the official docs): the URL is quoted; the body field is `acceleratorType`, the `datafusion` v1 Discovery name, instead of the source's `accelerator_type` (see Notes).
 
 ```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
     -H "Content-Type: application/json" \
     "https://datafusion.googleapis.com/v1/projects/PROJECT_NAME/locations/LOCATION/instances/INSTANCE_NAME?updateMask=accelerators" \
     -X PATCH \
-    -d '{ "accelerators":[{"accelerator_type":"CDC", "state":"ENABLED"}]} '
+    -d '{ "accelerators":[{"acceleratorType":"CDC", "state":"ENABLED"}]} '
 ```
 
 ## Options / Props
@@ -110,6 +110,7 @@ curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 ## Notes
 
 - Source: https://docs.cloud.google.com/data-fusion/docs/concepts/replication (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the request bodies send `"accelerator_type":"CDC"`; the `datafusion` v1 Discovery document names the `Accelerator` fields `acceleratorType` and `state`, and the bodies use `"acceleratorType":"CDC"`.
 - Adapted from the official docs: the source passes the URL `https://datafusion.googleapis.com/v1/projects/PROJECT_NAME/locations/LOCATION/instances/INSTANCE_NAME?updateMask=accelerators` without quotes; the `?` is a glob character in the shell (zsh stops with "no matches found"), so the URL is quoted.
 - Pricing: while Replication runs you are charged for the Managed Service for Apache Spark (formerly Dataproc) cluster and incur BigQuery processing costs. The source strongly recommends BigQuery flat rate pricing; see the Cloud Data Fusion pricing page.
 - Replication inherits Cloud Data Fusion networking and security capabilities: Private IP, VPC-SC and CMEK.

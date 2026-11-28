@@ -146,7 +146,7 @@ skills/gcp-knowledge-catalog/
 - `gcp-cli` — gcloud のインストール・設定・認証
 - `gcp-client-libraries` — クライアントライブラリ共通パターン（Knowledge Catalog 専用のライブラリガイドは本スキルに無い）
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
-- `gcp-data-pipelines`（予定）— Dataflow・Managed Service for Apache Spark・Cloud Composer（リネージの取得元になる処理基盤）
+- `gcp-data-pipelines` — Dataflow・Managed Service for Apache Spark・Cloud Composer（リネージの取得元になる処理基盤）
 - `gcp-agent-platform` — Agent Platform（旧 Vertex AI）。本スキルは Knowledge Catalog 側の context・メタデータ
 
 ## 対象外

@@ -254,7 +254,7 @@ skills/gcp-bigquery/
 - `gcp-cli` — gcloud のインストール・設定・認証。BigQuery の CLI は gcloud ではなく `bq`（本スキルの `bq-cli`）
 - `gcp-client-libraries` — Node.js / Python / Rust のクライアントライブラリ共通パターン。Storage Read / Write API のライブラリ利用は本スキルのガイド
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
-- `gcp-data-pipelines`（予定）— Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Service for Apache Airflow（旧 Cloud Composer）・Datastream。BigQuery から使う Spark（Spark プロシージャ）のガイドは本スキルに収録していない
+- `gcp-data-pipelines` — Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Service for Apache Airflow（旧 Cloud Composer）・Datastream。BigQuery から使う Spark（Spark プロシージャ）のガイドは本スキルに収録せず、`gcp-data-pipelines` の `spark-connectors-bigquery` にある
 - `gcp-agent-platform` — Agent Platform（旧 Vertex AI）。BigQuery ML のリモートモデルの接続先エンドポイント・Model Registry
 - `gcp-ai-apis`（予定）— AI 系 API（Sensitive Data Protection 等）
 - `google-gemini-api` — Gemini Developer API・Google GenAI SDK。BigQuery の `AI.GENERATE` / `ML.GENERATE_TEXT` は BigQuery 経由でモデルを呼ぶ別の機能で、本スキル
@@ -269,7 +269,7 @@ skills/gcp-bigquery/
 - 手順の詳細ページ（個別に 2,570 行を超えるもの）: `bigquery/docs/tables`・`managing-tables`・`managing-table-schemas`・`control-access-to-resources-iam`・`tags`・`column-data-masking`・`user-defined-functions-python`・`migration-assessment`・形式別の読み込み（CSV・JSON・ORC・Avro。Parquet のみ収録）。同じトピックの概要ページ（`tables-intro`・`schemas`・`column-data-masking-intro` 等）で代替する
 - DTS の転送元別ページ（Google Ads・Campaign Manager・YouTube・Amazon S3・Azure Blob・Teradata・Redshift 等、約 64 件）と、移行元別ページ（Teradata・Redshift・Snowflake・Oracle・Hive 等、約 27 件）。Cloud Storage 転送の概要と移行の概要のみ収録
 - BigQuery Graph のガイド（`graph-*`）。GQL のリファレンスは `graph-gql`
-- Spark（`use-spark`・`spark-procedures`・`connect-to-spark`）・Managed Service for Apache Airflow 連携（`orchestrate-dags`）・Dataproc Metastore からの移行。`gcp-data-pipelines`（予定）の範囲
+- Spark（`use-spark`・`spark-procedures`・`connect-to-spark`）・Managed Service for Apache Airflow 連携（`orchestrate-dags`）・Dataproc Metastore からの移行。`gcp-data-pipelines` の範囲（`spark-connectors-bigquery`・`airflow-operators-integrations`・`dataproc-metastore`）
 - BigQuery の pipelines・data preparations（BigQuery Studio の機能。Dataprep by Trifacta とは別物）
 - Looker・Looker Studio・Connected Sheets
 - データプロファイル・データ品質スキャン（機能は Knowledge Catalog の `dataplex` API。`gcp-knowledge-catalog` の範囲）
