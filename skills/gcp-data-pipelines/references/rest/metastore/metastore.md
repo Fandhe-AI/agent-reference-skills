@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `metastore.projects.locations.federations.create`
 
@@ -145,7 +145,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://metastore.googleapis.com/v1/{+parent}/backups`
 - Creates a new backup in the parent `projects/{projectsId}/locations/{locationsId}/services/{servicesId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Backup`](../../rest-schemas/metastore/metastore.md#backup) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: `Backup` (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `metastore.projects.locations.services.backups.delete`
 
@@ -161,7 +161,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+name}`
 - Gets details of a single backup.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Backup`](../../rest-schemas/metastore/metastore.md#backup) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `Backup` (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.services.backups.getIamPolicy`
 
@@ -177,7 +177,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+parent}/backups`
 - Lists backups in a service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListBackupsResponse`](../../rest-schemas/metastore/metastore.md#listbackupsresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListBackupsResponse` (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.services.backups.setIamPolicy`
 
@@ -217,7 +217,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `POST https://metastore.googleapis.com/v1/{+parent}/services`
 - Creates a metastore service in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
+- Request: `Service` (v1), `Service` (v1beta), `Service` (v1alpha); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `multiRegionConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `metastore.projects.locations.services.databases.getIamPolicy`
@@ -290,7 +290,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+name}`
 - Gets the details of a single service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta)
+- Request: —; Response: `Service` (v1), `Service` (v1beta), `Service` (v1alpha)
 
 ### `metastore.projects.locations.services.getIamPolicy`
 
@@ -306,7 +306,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `GET https://metastore.googleapis.com/v1/{+parent}/services`
 - Lists services in a project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`ListServicesResponse`](../../rest-schemas/metastore/metastore.md#listservicesresponse) (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListServicesResponse` (same fields in v1, v1beta, v1alpha; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `metastore.projects.locations.services.metadataImports.create`
 
@@ -378,7 +378,7 @@ Base URL: `https://metastore.googleapis.com`. Methods are listed by `id`; the `V
 - `PATCH https://metastore.googleapis.com/v1/{+name}`
 - Updates the parameters of a single service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`Service` (v1)](../../rest-schemas/metastore/metastore.md#service), [`Service` (v1beta)](../../rest-schemas/metastore/metastore.md#service-v1beta), [`Service` (v1alpha)](../../rest-schemas/metastore/metastore.md#service-v1beta); Response: `Operation`
+- Request: `Service` (v1), `Service` (v1beta), `Service` (v1alpha); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `multiRegionConfig` (v1beta, v1alpha only). Send only the fields of the version you call.
 
 ### `metastore.projects.locations.services.queryMetadata`
@@ -808,7 +808,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta, v1alpha of `metastore` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/metastore.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260916) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/metastore.v1.json, v1beta (revision 20260916) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/metastore.v1beta.json, v1alpha (revision 20260916) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/metastore.v1alpha.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/metastore/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `metastore.projects.locations.services.backups.create` is "Creates a new backup in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/services/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `metastore.projects.locations.services.metadataImports.create` is "Creates a new MetadataImport in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/services/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `parent` in `metastore.projects.locations.services.backups.list` gives the resource name format `projects/{project_number}/locations/{location_id}/services/{service_id}/backups`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/services/[^/]+$`; a value must match the pattern to reach the route.

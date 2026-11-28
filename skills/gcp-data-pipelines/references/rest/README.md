@@ -8,3 +8,4 @@
 | Data pipelines API (datapipelines) | Data Pipelines provides an interface for creating, updating, and managing recurring Data Analytics jobs. | [datapipelines/README.md](./datapipelines/README.md) |
 | Cloud Dataproc API (dataproc) | Manages Hadoop-based clusters and jobs on Google Cloud Platform. | [dataproc/README.md](./dataproc/README.md) |
 | Datastream API (datastream) | — | [datastream/README.md](./datastream/README.md) |
+| Dataproc Metastore API (metastore) | The Dataproc Metastore API is used to manage the lifecycle and configuration of metastore services. | [metastore/README.md](./metastore/README.md) |
