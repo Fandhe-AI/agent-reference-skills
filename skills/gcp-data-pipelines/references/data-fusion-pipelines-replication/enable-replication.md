@@ -46,6 +46,7 @@ Replace `PROJECT_NAME` with the Google Cloud project name, `LOCATION` with the l
 - Caution from the source: if the instance has labels when you enable the accelerator, attach the labels in the request body to prevent them from being overwritten.
 - The request modifies a live instance (`updateMask=accelerators`); try it on a disposable instance first.
 - Corrected from the official docs: the request bodies send `"accelerator_type":"CDC"`; the `datafusion` v1 Discovery document names the `Accelerator` fields `acceleratorType` and `state`, and the bodies use `"acceleratorType":"CDC"`.
+- Source inconsistency: the `datafusion` v1 Discovery document describes the `Instance` field `accelerators` as "Output only. List of accelerators enabled for this CDF instance.", while the source updates it with `updateMask=accelerators`; the request is kept as the source writes it in that respect.
 
 ## Related
 
