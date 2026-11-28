@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud container fleet scopes rbacrolebindings create
 
+Adapted (not in the official docs): in this help text, the viewer example passes `--role=view`, one of the values that `--role` accepts (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container fleet scopes rbacrolebindings create - create an RBAC
@@ -37,7 +39,7 @@ EXAMPLES
     people@google.com, run:
 
         $ gcloud container fleet scopes rbacrolebindings create RBRB \
-            --scope=SCOPE --role=viewer --group=people@google.com
+            --scope=SCOPE --role=view --group=people@google.com
 
     To create an RBAC RoleBinding with a custom role custom-role in scope SCOPE
     for user person@google.com, run:
@@ -133,11 +135,6 @@ NOTES
 Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
 
 ```bash
-gcloud container fleet scopes rbacrolebindings create RBRB \
-    --scope=SCOPE \
-    --role=view \
-    --group=people@google.com
-
 gcloud container fleet scopes rbacrolebindings create RBRB \
     --scope=SCOPE \
     --user=person@google.com \
@@ -380,6 +377,8 @@ NOTES
 
 ### gcloud container fleet scopes rbacrolebindings update
 
+Adapted (not in the official docs): in this help text, the viewer example passes `--role=view`, one of the values that `--role` accepts (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud container fleet scopes rbacrolebindings update - update a fleet
@@ -403,7 +402,7 @@ EXAMPLES
     the viewer role:
 
         $ gcloud container fleet scopes rbacrolebindings update RBRB \
-            --scope=SCOPE --role=viewer
+            --scope=SCOPE --role=view
 
     To update the RBAC RoleBinding RBRB in scope SCOPE in the active project to
     the custom role custom-role:
@@ -520,14 +519,6 @@ NOTES
         $ gcloud alpha container fleet scopes rbacrolebindings update
 
         $ gcloud beta container fleet scopes rbacrolebindings update
-```
-
-Adapted (not in the official docs): runnable form of the example(s) above: the corrections listed in Notes are applied.
-
-```bash
-gcloud container fleet scopes rbacrolebindings update RBRB \
-    --scope=SCOPE \
-    --role=view
 ```
 
 ### gcloud beta container fleet scopes rbacrolebindings create
@@ -668,9 +659,9 @@ SYNOPSIS
 
 - Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
 - Corrected from the official docs (runnable form only; the help text above is verbatim): the custom-role example passes both `--role=admin` and `--custom-role=custom-role`, but the SYNOPSIS takes exactly one of `--custom-role` and `--role` (gcloud 593.0.0: "Exactly one of (--custom-role | --role) must be specified"); the runnable form drops `--role=admin`.
-- Corrected from the official docs (runnable form only; the help text above is verbatim): the viewer example passes `--role=viewer`, but `--role` must be one of `admin`, `edit` and `view` (gcloud 593.0.0: "Invalid choice: 'viewer'. Did you mean 'view'?"); the runnable form uses `--role=view`.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: the viewer examples of `create` and `update` pass `--role=viewer`, but `--role` must be one of `admin`, `edit` and `view` (the help: "Predefined role to assign to principal (admin, edit, view)"; `choices=['admin', 'edit', 'view']` in `surface/container/fleet/scopes/rbacrolebindings/create.py` and `update.py` of Google Cloud CLI 593.0.0, which `gcloud_main.py` also loads as `container hub`), and gcloud 593.0.0 rejects the value ("Invalid choice: 'viewer'. Did you mean 'view'?"); this page uses `--role=view` in those examples (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/container/fleet/scopes/rbacrolebindings (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 

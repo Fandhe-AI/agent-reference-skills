@@ -10,6 +10,8 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud iam workforce-pools providers update-oidc
 
+Adapted (not in the official docs): in this help text, example lines that `gcloud help` wraps inside an argument are joined, so that each argument is on one line (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud iam workforce-pools providers update-oidc - update an OIDC workforce
@@ -54,8 +56,7 @@ EXAMPLES
             --client-secret-value="client-secret" \
             --issuer-uri="https://test-idp.com" \
             --web-sso-response-type="code" \
-            --web-sso-assertion-claims-behavior="merge-user-info-over-id-tok\
-        en-claims" --web-sso-additional-scopes="groups,photos" \
+            --web-sso-assertion-claims-behavior="merge-user-info-over-id-token-claims" --web-sso-additional-scopes="groups,photos" \
             --jwk-json-path="path/to/jwk.json"
 
 POSITIONAL ARGUMENTS
@@ -449,27 +450,6 @@ NOTES
         $ gcloud beta iam workforce-pools providers update-oidc
 ```
 
-Adapted (not in the official docs): runnable form of the example(s) above: lines wrapped by `gcloud help` are joined.
-
-```bash
-gcloud iam workforce-pools providers update-oidc my-workforce-pool-provider \
-    --workforce-pool="my-workforce-pool" \
-    --location="global" \
-    --display-name="My Workforce Pool Provider" \
-    --description="My workforce pool provider description." \
-    --disabled \
-    --detailed-audit-logging \
-    --attribute-mapping="google.subject=assertion.sub" \
-    --attribute-condition="true" \
-    --client-id="client-id" \
-    --client-secret-value="client-secret" \
-    --issuer-uri="https://test-idp.com" \
-    --web-sso-response-type="code" \
-    --web-sso-assertion-claims-behavior="merge-user-info-over-id-token-claims" \
-    --web-sso-additional-scopes="groups,photos" \
-    --jwk-json-path="path/to/jwk.json"
-```
-
 ### gcloud beta iam workforce-pools providers update-oidc
 
 ```text
@@ -528,9 +508,10 @@ SYNOPSIS
 
 ## Notes
 
-- Adapted from the official docs: where `gcloud help` wraps an example inside a value or leaves `$VARIABLE` placeholders unquoted, a runnable form with the lines joined and the variables quoted follows the help text.
-- Text taken verbatim from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
-- Examples are verbatim from `gcloud help`. Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
+- Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).
+- Corrected from the official docs: the example wraps the `--web-sso-assertion-claims-behavior` value inside its double quotes (`"merge-user-info-over-id-tok\` and, indented on the next line, `en-claims"`). Inside double quotes a shell removes the backslash and the line break but keeps the indentation in the value, so gcloud 593.0.0 gets `merge-user-info-over-id-tok        en-claims` and rejects it ("Invalid choice"; `WEB_SSO_ASSERTION_CLAIMS_BEHAVIOR must be one of: assertion-claims-behavior-unspecified, merge-user-info-over-id-token-claims, only-id-token-claims`); this page writes the value as `merge-user-info-over-id-token-claims` on one line (Adapted).
+- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-14). Release tracks on this page: alpha, beta, ga.
+- Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/providers/update-oidc (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
 
