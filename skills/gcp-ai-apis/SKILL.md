@@ -57,7 +57,7 @@ skills/gcp-ai-apis/
   references/
     gcloud/                          # 機械生成: gcloud 593.0.0 の help（ml グループ）
       README.md
-      ml/                            # ml-language・ml-speech で始まる 4・ml-translate・ml-video・ml-vision で始まる 18 の 25 ファイル、分割投入中（22 / 25 ページ。収録済みは README 掲載分のみ）
+      ml/                            # ml-language・ml-speech で始まる 4・ml-translate・ml-video・ml-vision で始まる 18 の 25 ファイル
         README.md
         ml-<group>.md
     speech-overview-recognize/       # 11 ページ
@@ -99,8 +99,6 @@ skills/gcp-ai-apis/
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://documentai.googleapis.com/$discovery/rest?version=v1 、https://documentai.googleapis.com/$discovery/rest?version=v1beta3 、https://translate.googleapis.com/$discovery/rest?version=v3 、https://translate.googleapis.com/$discovery/rest?version=v2 、https://translate.googleapis.com/$discovery/rest?version=v3beta1 、https://recommendationengine.googleapis.com/$discovery/rest?version=v1beta1 、https://language.googleapis.com/$discovery/rest?version=v2 、https://language.googleapis.com/$discovery/rest?version=v1 、https://language.googleapis.com/$discovery/rest?version=v1beta2 、https://retail.googleapis.com/$discovery/rest?version=v2 、https://retail.googleapis.com/$discovery/rest?version=v2beta 、https://retail.googleapis.com/$discovery/rest?version=v2alpha 、https://vision.googleapis.com/$discovery/rest?version=v1 、https://vision.googleapis.com/$discovery/rest?version=v1p2beta1 、https://vision.googleapis.com/$discovery/rest?version=v1p1beta1 、https://speech.googleapis.com/$discovery/rest?version=v1 、https://speech.googleapis.com/$discovery/rest?version=v1p1beta1 、https://videointelligence.googleapis.com/$discovery/rest?version=v1 、https://videointelligence.googleapis.com/$discovery/rest?version=v1p3beta1 、https://videointelligence.googleapis.com/$discovery/rest?version=v1p2beta1 、https://videointelligence.googleapis.com/$discovery/rest?version=v1p1beta1 、https://videointelligence.googleapis.com/$discovery/rest?version=v1beta2 、https://texttospeech.googleapis.com/$discovery/rest?version=v1 、https://texttospeech.googleapis.com/$discovery/rest?version=v1beta1 、https://jobs.googleapis.com/$discovery/rest?version=v4 、https://jobs.googleapis.com/$discovery/rest?version=v3 、https://jobs.googleapis.com/$discovery/rest?version=v3p1beta1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
-分割投入中のカテゴリ（`gcloud/ml`: 22 / 25 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
-
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
@@ -127,7 +125,7 @@ skills/gcp-ai-apis/
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
 | Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。一部だけ収録済み: `gcloud/ml`（22 / 25 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
