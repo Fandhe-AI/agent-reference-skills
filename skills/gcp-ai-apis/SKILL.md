@@ -64,9 +64,9 @@ skills/gcp-ai-apis/
       README.md
       documentai/ jobs/ language/ recommendationengine/ retail/
       speech/ texttospeech/ translate/ videointelligence/ vision/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（10 API）（分割投入中: 収録済みは documentai）
+    rest-schemas/                    # 機械生成: メッセージスキーマ（10 API）（分割投入中: 収録済みは documentai / jobs / language）
       README.md
-      documentai/
+      documentai/ jobs/ language/
     iam/                             # 機械生成: IAM roles-permissions（9 ファイル）
       README.md
       clouddocumentai.md cloudjobdiscovery.md cloudtranslate.md retail.md
@@ -111,7 +111,7 @@ skills/gcp-ai-apis/
 5. 旧名で探されたとき → Vertex AI Vision は Agent Platform Vision、Retail Search / Vertex AI Search for commerce は AI Commerce Search、Cloud Job Discovery は Talent Solution を引く
 6. Natural Language は IAM ページが無い。Translation Hub・Timeseries Insights はガイドが無く IAM のみ
 
-分割投入中: `references/rest-schemas/` は `documentai` のみ収録済みで、`jobs` / `language` / `recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` / `videointelligence` / `vision` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
+分割投入中: `references/rest-schemas/` は `documentai` / `jobs` / `language` のみ収録済みで、`recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` / `videointelligence` / `vision` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -142,7 +142,7 @@ skills/gcp-ai-apis/
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
 | Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/speech` / `rest-schemas/jobs` / `rest-schemas/language` / `rest-schemas/recommendationengine` / `rest-schemas/retail` / `rest-schemas/texttospeech` / `rest-schemas/translate` / `rest-schemas/videointelligence` / `rest-schemas/vision`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/speech` / `rest-schemas/recommendationengine` / `rest-schemas/retail` / `rest-schemas/texttospeech` / `rest-schemas/translate` / `rest-schemas/videointelligence` / `rest-schemas/vision`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
