@@ -62,10 +62,10 @@ skills/gcp-ai-apis/
       README.md
       documentai/ jobs/ language/ recommendationengine/ retail/
       speech/ texttospeech/ translate/ videointelligence/ vision/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（10 API）（分割投入中: 収録済みは documentai / jobs / language / recommendationengine / retail / speech / texttospeech / translate）
+    rest-schemas/                    # 機械生成: メッセージスキーマ（10 API）（分割投入中: 収録済みは documentai / jobs / language / recommendationengine / retail / speech / texttospeech / translate / videointelligence）
       README.md
       documentai/ jobs/ language/ recommendationengine/ retail/
-      speech/ texttospeech/ translate/
+      speech/ texttospeech/ translate/ videointelligence/
     iam/                             # 機械生成: IAM roles-permissions（9 ファイル）
       README.md
       clouddocumentai.md cloudjobdiscovery.md cloudtranslate.md retail.md
@@ -112,7 +112,7 @@ skills/gcp-ai-apis/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
-分割投入中: `references/rest-schemas/` は `documentai` / `jobs` / `language` / `recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` のみ収録済みで、`videointelligence` / `vision` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
+分割投入中: `references/rest-schemas/` は `documentai` / `jobs` / `language` / `recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` / `videointelligence` のみ収録済みで、`vision` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -143,7 +143,7 @@ skills/gcp-ai-apis/
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
 | Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/videointelligence` / `rest-schemas/vision`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/vision`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 

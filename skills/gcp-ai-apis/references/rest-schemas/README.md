@@ -10,3 +10,4 @@
 | Cloud Speech-to-Text API (speech) | 34 schema definitions (31 types in total; a type that differs by version has one definition per version) | [speech/README.md](./speech/README.md) |
 | Cloud Text-to-Speech API (texttospeech) | 30 schema definitions (28 types in total; a type that differs by version has one definition per version) | [texttospeech/README.md](./texttospeech/README.md) |
 | Cloud Translation API (translate) | 88 schema definitions (83 types in total; a type that differs by version has one definition per version) | [translate/README.md](./translate/README.md) |
+| Cloud Video Intelligence API (videointelligence) | 231 schemas | [videointelligence/README.md](./videointelligence/README.md) |
