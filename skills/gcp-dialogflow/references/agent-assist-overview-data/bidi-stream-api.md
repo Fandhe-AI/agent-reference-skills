@@ -10,9 +10,9 @@ The `BiDiStreamingAnalyzeContent` API is the primary API for next-generation aud
 
 ### Streaming guide
 
-1. Call `BiDiStreamingAnalyzeContent` and set `BiDiStreamingAnalyzeContentRequest.participant`; optionally set `BiDiStreamingAnalyzeContentRequest.voice_session_config.input_audio_sample_rate_hertz` (overrides `ConversationProfile.stt_config.sample_rate_hertz`) and `BiDiStreamingAnalyzeContentRequest.voice_session_config.input_audio_encoding` (overrides `ConversationProfile.stt_config.audio_encoding`).
+1. Call `BiDiStreamingAnalyzeContent`. In the first request set `config.participant`; optionally set `config.voice_session_config.input_audio_sample_rate_hertz` (overrides `ConversationProfile.stt_config.sample_rate_hertz`) and `config.voice_session_config.input_audio_encoding` (overrides `ConversationProfile.stt_config.audio_encoding`).
 2. Prepare the stream and set your audio configuration with the first request.
-3. In subsequent requests, send audio bytes through `BiDiStreamingAnalyzeContentRequest.audio`.
+3. In subsequent requests, send audio bytes through `input.audio`.
 4. After the second request with an audio payload you receive `BidiStreamingAnalyzeContentResponses`: intermediate and final transcription results in `BiDiStreamingAnalyzeContentResponse.recognition_result`; human agent suggestions and processed conversation messages in `BiDiStreamingAnalyzeContentResponse.analyze_content_response`.
 5. You can half close the stream at any time; the server then sends the remaining recognition results and potential Agent Assist suggestions.
 6. Start or restart a stream if it is broken (it stopped when it wasn't supposed to) or when the conversation approaches the request maximum of 30 minutes.
@@ -53,6 +53,7 @@ Adapted (not in the official docs): removed the stray `f` after the `name` line 
 ## Notes
 
 - Corrected from the official docs: the example configuration read `"name": "projects/PROJECT_ID/locations/global/conversationProfiles/CONVERSATION_PROFILE_ID",f` and closed `notificationConfig` with `},` directly before the `},` that closes `humanAgentAssistantConfig`; both are invalid JSON.
+- Corrected from the official docs: the streaming guide names the fields `BiDiStreamingAnalyzeContentRequest.participant`, `BiDiStreamingAnalyzeContentRequest.voice_session_config.input_audio_sample_rate_hertz` / `.input_audio_encoding` and `BiDiStreamingAnalyzeContentRequest.audio`. The Python sample on the same page (bidi-stream-api-python.md) sends `participant` and `voice_session_config` inside `config` of the first `BidiStreamingAnalyzeContentRequest` and the audio chunks as `"audio"` inside `input` of the later requests, so steps 1 and 3 above use those paths. The RPC is not in the REST Discovery documents, so only the structure shown by the sample is stated here.
 - In the local Dialogflow Discovery documents, `ConversationProfile.useBidiStreaming` is present in `v2beta1` and absent from `v2`; the Python sample uses `dialogflow_v2beta1`.
 - Stream flow: start a stream by sending an audio configuration, then send audio; the server sends a transcript or suggestions for a human agent; this continues until you half close the stream.
 - Quota: the number of concurrent `BidiStreamingAnalyzeContent` requests is limited by the quota `ConcurrentBidiStreamingSessionsPerProjectPerRegion`. For quotas, `BidiStreamingAnalyzeContent` requests to the global and US multi-region Dialogflow endpoints count in the `us-central1` region.

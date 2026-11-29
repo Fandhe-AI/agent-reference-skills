@@ -20,16 +20,19 @@ The following annotation encoding from the intent export CSV shows a system enti
 
 Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/intent
 
+Adapted (not in the official docs): the two annotated `Phrase` values are enclosed in CSV double quotes, because the comma inside `[@sys.color, color]` would otherwise split each row into four columns under the three-column header.
+
 ```text
 Intent Display Name,Language,Phrase
-Shirt Selection,en,I want a (green)[@sys.color, color] shirt
-,,I would like a (yellow)[@sys.color, color] shirt
+Shirt Selection,en,"I want a (green)[@sys.color, color] shirt"
+,,"I would like a (yellow)[@sys.color, color] shirt"
 Store Hours,en,When are you open?
 ,,What are your hours?
 ```
 
 ## Notes
 
+- Corrected from the official docs: the source's rows are `Shirt Selection,en,I want a (green)[@sys.color, color] shirt` and `,,I would like a (yellow)[@sys.color, color] shirt`, without quotes, so each has four comma-separated fields under the three-column header `Intent Display Name,Language,Phrase`. The example above quotes the `Phrase` field, as the intent page does for its training phrase import CSV (`"I want a pony"`). The quoting was not checked against a real Dialogflow CX export.
 - The full list of system entities, including which ones can be extended, is in the System entity reference (https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-entities). System entity support differs for languages (https://docs.cloud.google.com/dialogflow/cx/docs/reference/language) and regions; see the system entity limitations.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/entity-system (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/intent

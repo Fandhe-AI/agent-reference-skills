@@ -54,7 +54,7 @@ Adapted (not in the official docs): removed the trailing comma after `conversati
 }
 ```
 
-Save the body as `request.json` and run:
+Save the body as `request.json` and run. The examples use the `global` host `dialogflow.googleapis.com`. For any other `LOCATION_ID`, use `LOCATION_ID-dialogflow.googleapis.com` as the host in every request of the conversation and keep the same `locations/LOCATION_ID` in every path ([regionalization.md](../agent-assist-overview-data/regionalization.md)).
 
 ```bash
 curl -X POST \
@@ -81,8 +81,10 @@ Adapted (not in the official docs): removed the trailing comma after the `role` 
 
 Add and analyze a user message (`analyzeContent`); the source sends it with the same `curl` form, without the `x-goog-user-project` header. Request URL:
 
+Adapted (not in the official docs): added `locations/LOCATION_ID/` after `projects/PROJECT_ID/` so the request addresses the conversation created under `locations/LOCATION_ID`.
+
 ```text
-POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID/participants/PARTICIPANT_ID:analyzeContent
+POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID/participants/PARTICIPANT_ID:analyzeContent
 ```
 
 ```json
@@ -96,8 +98,10 @@ POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONV
 
 Complete the conversation when it ends (the source's `curl` sends an empty body, `-d ""`):
 
+Adapted (not in the official docs): added `locations/LOCATION_ID/` after `projects/PROJECT_ID/` so the request addresses the conversation created under `locations/LOCATION_ID`.
+
 ```text
-POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete
+POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID:complete
 ```
 
 ### Send feedback (proactively suggest Q&A)
@@ -136,7 +140,7 @@ Adapted (not in the official docs): added the missing commas after `"displayed":
 - `suggestion_trigger_event` values: by default a `CUSTOMER_MESSAGE` (message received from the end user) initiates suggestions; `AGENT_MESSAGE`: a message is sent by the human agent; `END_OF_UTTERANCE`: Proactive generative knowledge assist detects the end of a user utterance.
 - `disable_query_search_context`: when `true`, search context is generated but not added to the search query sent to the knowledge base. Search context extracts key-value pairs from the conversation to improve answers. Multiple suggested queries: the primary query is used for automatic knowledge search, additional queries are returned for the agent to use if needed.
 - Console options (the source recommends creating the profile in the Agent Assist console): enable the **Generative knowledge assist** suggestion type and link it to the flow-based or playbook-based data store agent; optional **Show all suggested queries for conversation** shows all queries even when no answer is found in your knowledge documents (intended for testing which queries can be pulled from the conversation); optional **Load proactive answers asynchronously** only gets query suggestions, and you submit a suggested query manually to the `SearchKnowledge` API (submitted automatically in the Agent Assist console simulator and UI modules).
-- Source inconsistency: the runtime URLs use the global `dialogflow.googleapis.com` host with `/locations/LOCATION_ID/` for conversation and participant creation but no location for `analyzeContent` and `complete`. Copied as written.
+- Corrected from the official docs: the source creates the conversation and participants under `https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/...` but sends `analyzeContent` to `https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID/participants/PARTICIPANT_ID:analyzeContent` and `complete` to `https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete`, without the location. The v2 Discovery document has `dialogflow.projects.locations.conversations.participants.analyzeContent` and `dialogflow.projects.locations.conversations.complete` (`v2/projects/{projectsId}/locations/{locationsId}/conversations/...`), so both URLs above keep `locations/LOCATION_ID`. The host rule for regions other than `global` is from https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/regionalization (retrieved 2026-11-28).
 - The source's `analyzeContent` response (`humanAgentSuggestionResults[].suggestKnowledgeAssistResponse.knowledgeAssistAnswer` with `suggestedQuery.queryText`, `suggestedQueryAnswer.answerText`, `generativeSource.snippets` and `answerRecord`) is not reproduced; it also has trailing commas.
 - Step 3 (Pub/Sub suggestion notifications): set `notificationConfig` when creating a conversation profile to receive suggestion notifications through Pub/Sub. When integrating through `AnalyzeContent`, enable `disable_high_latency_features_sync_delivery` in `ConversationProfile` so `AnalyzeContent` responds without waiting for Proactive generative knowledge assist suggestions and delivers them through Pub/Sub; you can also enable it from the Agent Assist console.
 - Generated queries and answers are automatically populated to Customer Experience Insights (setup: https://docs.cloud.google.com/contact-center/insights/docs/enable-dialogflow-runtime-integration); that product is covered by `gcp-gemini-enterprise-cx`. Pub/Sub itself is `gcp-messaging-workflows`.

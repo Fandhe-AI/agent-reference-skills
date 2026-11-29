@@ -34,10 +34,12 @@ Annotate every part meant to be extracted as a parameter; otherwise Dialogflow w
 
 Annotations are encoded as `(annotated part)[entity, parameter]` so they are restored on import:
 
+Adapted (not in the official docs): the two annotated `Phrase` values are enclosed in CSV double quotes, because the comma inside `[@sys.color, color]` would otherwise split each row into four columns under the three-column header.
+
 ```text
 Intent Display Name,Language,Phrase
-Shirt Selection,en,I want a (green)[@sys.color, color] shirt
-,,I would like a (yellow)[@sys.color, color] shirt
+Shirt Selection,en,"I want a (green)[@sys.color, color] shirt"
+,,"I would like a (yellow)[@sys.color, color] shirt"
 Store Hours,en,When are you open?
 ,,What are your hours?
 ```
@@ -90,6 +92,7 @@ Imported phrases are auto-annotated by default; select **Skip auto annotation** 
 
 ## Notes
 
+- Corrected from the official docs: the source's rows are `Shirt Selection,en,I want a (green)[@sys.color, color] shirt` and `,,I would like a (yellow)[@sys.color, color] shirt`, without quotes, so each has four comma-separated fields under the three-column header `Intent Display Name,Language,Phrase`. The example above quotes the `Phrase` field, as the same intent page does for its training phrase import CSV (`"I want a pony"`). The quoting was not checked against a real Dialogflow CX export.
 - The advanced NLU model is case-sensitive, while the standard NLU model is not; scores can differ slightly for input that differs only in capitalization.
 - Prefer defining entities explicitly rather than relying on implicit custom entity values created by annotating text that is not a defined entity value; the annotated text then becomes an entity reference value (and a synonym for map entities).
 - Default negative intent affects all intent matching. Avoid very large numbers of phrases (for example, 10,000 phrases negatively impacts normal intent matching) and review them regularly.

@@ -69,7 +69,7 @@ skills/gcp-dialogflow/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する。まず CX か ES か Agent Assist かを決める
-2. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（`smart-reply.md`）
+2. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（本スキル未収録。公式ガイド https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/priv/generative-smart-reply を引く。`smart-reply.md` は独自データでモデルを学習する従来型 Smart Reply で別機能）
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dialogflow.googleapis.com/$discovery/rest?version=v3 、https://dialogflow.googleapis.com/$discovery/rest?version=v2 、https://dialogflow.googleapis.com/$discovery/rest?version=v3beta1 、https://dialogflow.googleapis.com/$discovery/rest?version=v2beta1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 

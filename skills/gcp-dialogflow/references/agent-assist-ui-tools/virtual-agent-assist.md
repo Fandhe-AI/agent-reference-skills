@@ -22,7 +22,7 @@ Adapted (not in the official docs): removed the trailing comma after the only fi
 }
 ```
 
-Save the request body in a file named `request.json` and run (replace `PROJECT_ID`, `LOCATION_ID` and `CONVERSATION_PROFILE_ID`; the profile ID is the one you received when creating the conversation profile):
+Save the request body in a file named `request.json` and run (replace `PROJECT_ID`, `LOCATION_ID` and `CONVERSATION_PROFILE_ID`; the profile ID is the one you received when creating the conversation profile). The examples use the `global` host `dialogflow.googleapis.com`. For any other `LOCATION_ID`, use `LOCATION_ID-dialogflow.googleapis.com` as the host in every request of the conversation and keep the same `locations/LOCATION_ID` in every path ([regionalization.md](../agent-assist-overview-data/regionalization.md)).
 
 ```bash
 curl -X POST \
@@ -86,7 +86,9 @@ When the human agent accepts or edits a suggestion, call `analyzeContent` again 
 
 ### Complete the conversation
 
-Call the `complete` method on the `conversations` resource (replace `PROJECT_ID`, `CONVERSATION_ID`):
+Call the `complete` method on the `conversations` resource (replace `PROJECT_ID`, `LOCATION_ID`, `CONVERSATION_ID`):
+
+Adapted (not in the official docs): added `locations/LOCATION_ID/` after `projects/PROJECT_ID/` so the request addresses the conversation created under `locations/LOCATION_ID`.
 
 ```bash
 curl -X POST \
@@ -94,7 +96,7 @@ curl -X POST \
      -H "x-goog-user-project: PROJECT_ID" \
      -H "Content-Type: application/json; charset=utf-8" \
      -d "" \
-     "https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete"
+     "https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID:complete"
 ```
 
 ## Notes
@@ -104,7 +106,7 @@ curl -X POST \
 - Corrected from the official docs: the conversation request body was shown as `"conversationProfile": "projects/PROJECT_ID/locations/LOCATION_ID/conversationProfiles/CONVERSATION_PROFILE_ID",` with a trailing comma before the closing brace.
 - Corrected from the official docs: the end-user request body was shown as `"role": "END_USER",` with a trailing comma before the closing brace.
 - Corrected from the official docs: the human agent request body was shown as `"role": "HUMAN_AGENT",` with a trailing comma before the closing brace.
-- The REST URLs use the global host `https://dialogflow.googleapis.com/v2/...` with `locations/LOCATION_ID` in the path. Source inconsistency: the `:complete` URL (`projects/PROJECT_ID/conversations/CONVERSATION_ID:complete`) has no location segment although the conversation was created under `locations/LOCATION_ID`. Left as the source writes it.
+- Corrected from the official docs: the source's `complete` command sends to `"https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete"` (replace `PROJECT_ID`, `CONVERSATION_ID`), without the location, although the conversation was created under `locations/LOCATION_ID`. The v2 Discovery document has `dialogflow.projects.locations.conversations.complete` (`v2/projects/{projectsId}/locations/{locationsId}/conversations/{conversationsId}:complete`), so the command above keeps `locations/LOCATION_ID`. The REST URLs use the global host `https://dialogflow.googleapis.com/v2/...`; the host rule for regions other than `global` is from https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/regionalization (retrieved 2026-11-28).
 - Completed conversations are purged from the database after 30 days (from the `complete_conversation` sample's docstring).
 - The Python samples are not reproduced: `create_conversation` and `complete_conversation` use a `dialogflow` name that is not imported in the shown block, and `create_participant` references an undefined `ROLES`. The source also shows a PowerShell variant of each request and the JSON responses.
 - The linked reference pages are the Dialogflow ES `v2beta1` REST resources, while the URLs above use `v2`.

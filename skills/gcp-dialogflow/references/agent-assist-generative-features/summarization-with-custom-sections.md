@@ -10,7 +10,7 @@ Summarization with custom sections uses an LLM to summarize customer service con
 
 ### Create a summarization generator (REST)
 
-Call `CreateGenerator` on the Generator resource. Put the generator name in `description`, the output language in `output_language_code`, use the trigger event `MANUAL_CALL`, and select predefined sections plus custom sections (with optional few-shot examples) in `SummarizationContext`. Request URL:
+Call `CreateGenerator` on the Generator resource. Put the generator name in `description`, the output language in `output_language_code`, use the trigger event `MANUAL_CALL`, and select predefined sections plus custom sections (with optional few-shot examples) in `SummarizationContext`. The examples use the `global` host `dialogflow.googleapis.com`. For any other `LOCATION_ID`, use `LOCATION_ID-dialogflow.googleapis.com` as the host in every request on this page and keep the same `locations/LOCATION_ID` in every path ([regionalization.md](../agent-assist-overview-data/regionalization.md)). Request URL:
 
 ```text
 POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/generators
@@ -125,8 +125,10 @@ Adapted (not in the official docs): added the missing colon after `"conversation
 
 Skip this step with `generateStatelessSuggestion` (no conversation is created). Otherwise send an empty body (`-d ""` in the source's `curl`) to:
 
+Adapted (not in the official docs): added `locations/LOCATION_ID/` after `projects/PROJECT_ID/` so the request addresses the conversation created under `locations/LOCATION_ID`.
+
 ```text
-POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete
+POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/conversations/CONVERSATION_ID:complete
 ```
 
 ## Notes
@@ -137,7 +139,7 @@ POST https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONV
 - Corrected from the official docs: the stateless body had `"conversationContext" {` without a colon.
 - Corrected from the official docs: the generator body starts with `"parent": "projects/PROJECT_ID/locations/LOCATION_ID",`. In the `dialogflow` v2 Discovery document the request body of `projects.locations.generators.create` is `GoogleCloudDialogflowV2Generator`, which has no `parent` property (`parent` is the path parameter), so the field is removed above.
 - The stateless body also has a top-level `"parent"` field. Its request body is `GenerateStatelessSuggestionRequest` (the whole request message), where `parent` is the path parameter of `projects.locations.statelessSuggestion.generate` and is not listed in the Discovery schema; that body is kept as the source writes it.
-- Source inconsistency: the generator and conversation profile URLs use `/locations/LOCATION_ID/` on the global `dialogflow.googleapis.com` host, while `:complete` has no location. Copied as written.
+- Corrected from the official docs: the source creates the generator, profile and conversation under `https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/locations/LOCATION_ID/...` but completes the conversation at `https://dialogflow.googleapis.com/v2/projects/PROJECT_ID/conversations/CONVERSATION_ID:complete`, without the location. The v2 Discovery document has `dialogflow.projects.locations.conversations.complete` (`v2/projects/{projectsId}/locations/{locationsId}/conversations/{conversationsId}:complete`), so the URL above keeps `locations/LOCATION_ID`. The host rule for regions other than `global` is from https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/regionalization (retrieved 2026-11-28).
 - Predefined sections (six): **Situation**: what the customer needs help with or has questions about (an option to customize a concise summary is provided and recommended). **Action**: what the agent does to help the customer (concise-summary option provided and recommended). **Resolution**: `Y` (all customer issues and queries resolved), `P` (only some of multiple issues and queries resolved), `N` (none resolved), `N/A` (no specific issues or queries raised). **Customer satisfaction**: derived from the conversation text transcript only, based on customer statements by the end of the conversation: `D` (the customer explicitly expresses dissatisfaction, frustration, or negative feedback) or `N` (neutral or satisfied, or no explicit dissatisfaction; default). **Reason for cancellation**: the reason if the customer requests a cancellation, `N/A` otherwise. **Entities**: key-value pairs of important entities extracted from the conversation.
 - Analyze messages during a conversation with `analyzeContent` on the `Participant` resource (conversation ID plus agent- or user-participant ID); don't make duplicate `analyzeContent` calls if it was called for other Dialogflow features. After a conversation, use the `batchCreate` method on the `messages` resource to ingest historical messages.
 - Get a summary at any time for the latest message from either participant: `suggestConversationSummary` on `conversations.suggestions` (linked to the v2beta1 reference) with the conversation ID and the latest message ID, or `generateStatelessSuggestion` with the `ConversationContext`, generator name and trigger event `MANUAL_CALL`.
