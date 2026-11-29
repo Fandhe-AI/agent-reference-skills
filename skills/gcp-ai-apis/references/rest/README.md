@@ -11,3 +11,4 @@
 | Cloud Text-to-Speech API (texttospeech) | Synthesizes natural-sounding speech by applying powerful neural network models. | [texttospeech/README.md](./texttospeech/README.md) |
 | Cloud Translation API (translate) | Integrates text translation into your website or application. | [translate/README.md](./translate/README.md) |
 | Cloud Video Intelligence API (videointelligence) | Detects objects, explicit content, and scene changes in videos. | [videointelligence/README.md](./videointelligence/README.md) |
+| Cloud Vision API (vision) | Integrates Google Vision features, including image labeling, face, logo, and landmark detection, optical character recognition (OCR), and detection of explicit content, into applications. | [vision/README.md](./vision/README.md) |

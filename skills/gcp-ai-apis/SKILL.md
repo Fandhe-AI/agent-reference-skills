@@ -60,10 +60,10 @@ skills/gcp-ai-apis/
       ml/                            # ml-language・ml-speech で始まる 4・ml-translate・ml-video・ml-vision で始まる 18 の 25 ファイル
         README.md
         ml-<group>.md
-    rest/                            # 機械生成: Discovery 由来のメソッド表（10 API）（分割投入中: 収録済みは documentai / jobs / language / recommendationengine / retail / speech / texttospeech / translate / videointelligence）
+    rest/                            # 機械生成: Discovery 由来のメソッド表（10 API）
       README.md
       documentai/ jobs/ language/ recommendationengine/ retail/
-      speech/ texttospeech/ translate/ videointelligence/
+      speech/ texttospeech/ translate/ videointelligence/ vision/
     iam/                             # 機械生成: IAM roles-permissions（9 ファイル）
       README.md
       clouddocumentai.md cloudjobdiscovery.md cloudtranslate.md retail.md
@@ -103,12 +103,12 @@ skills/gcp-ai-apis/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/ml/README.md` でグループを選ぶ。トラック（GA / beta / alpha）ごとに存在するコマンドが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/README.md` の索引で収録済みの API を確認し、その `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は上記 10 API。同じ API でも版ごとにメソッドとスキーマが異なる
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は上記 10 API。同じ API でも版ごとにメソッドとスキーマが異なる
 4. IAM ロール・権限 → `references/iam/README.md` から引く。`roles/visionai.` で始まるロールは 2 ファイル（`visionai-1.md` / `visionai-2.md`）に分かれるため両方を grep する
 5. 旧名で探されたとき → Vertex AI Vision は Agent Platform Vision、Retail Search / Vertex AI Search for commerce は AI Commerce Search、Cloud Job Discovery は Talent Solution を引く
 6. Natural Language は IAM ページが無い。Translation Hub・Timeseries Insights はガイドが無く IAM のみ
 
-分割投入中: `references/rest/` は `documentai` / `jobs` / `language` / `recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` / `videointelligence` のみ収録済みで、`vision` は後続 PR で投入する。メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。未投入の API の Discovery document: https://vision.googleapis.com/$discovery/rest?version=v1 、https://vision.googleapis.com/$discovery/rest?version=v1p2beta1 、https://vision.googleapis.com/$discovery/rest?version=v1p1beta1 。
+分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -138,7 +138,7 @@ skills/gcp-ai-apis/
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
 | Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas` / `rest/vision`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
