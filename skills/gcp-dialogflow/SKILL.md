@@ -58,7 +58,7 @@ skills/gcp-dialogflow/
       dialogflow/                    # dialogflow-1 ... dialogflow-4
     rest-schemas/                    # 機械生成: メッセージスキーマ（1 API）
       README.md
-      dialogflow/                    # dialogflow-1 ... dialogflow-9、分割投入中（6 / 9 ページ。収録済みは README 掲載分のみ）
+      dialogflow/                    # dialogflow-1 ... dialogflow-9、分割投入中（8 / 9 ページ。収録済みは README 掲載分のみ）
     iam/                             # 機械生成: IAM roles-permissions（2 ファイル）
       README.md
       dialogflow-1.md
@@ -95,7 +95,7 @@ skills/gcp-dialogflow/
 5. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（本スキル未収録。公式ガイド https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/priv/generative-smart-reply を引く。`smart-reply.md` は独自データでモデルを学習する従来型 Smart Reply で別機能）
 6. Agent Assist のドキュメントを探すとき → `agent-assist-` で始まる 3 カテゴリ。API は Dialogflow なので REST は `references/rest/dialogflow/`
 
-分割投入中のカテゴリ（`rest-schemas/dialogflow`: 6 / 9 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
+分割投入中のカテゴリ（`rest-schemas/dialogflow`: 8 / 9 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -117,7 +117,7 @@ skills/gcp-dialogflow/
 | Smart Reply・要約（custom sections）・entity extraction・generative knowledge assist・proactive generative knowledge assist・Supervisor assist | agent-assist-generative-features | [references/agent-assist-generative-features/README.md](references/agent-assist-generative-features/README.md) |
 | Agent Assist の UI モジュール（container V2・event）・ツール（OpenAPI・Integration Connectors・data store）・Virtual Agent Assist・AI coach generator・感情分析・knowledge assist のフィルタ | agent-assist-ui-tools | [references/agent-assist-ui-tools/README.md](references/agent-assist-ui-tools/README.md) |
 
-分割投入中。一部だけ収録済み: `rest-schemas/dialogflow`（6 / 9 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+分割投入中。一部だけ収録済み: `rest-schemas/dialogflow`（8 / 9 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
