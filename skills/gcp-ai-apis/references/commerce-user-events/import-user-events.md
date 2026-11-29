@@ -23,13 +23,12 @@ Adapted (not in the official docs): the source JSON has a trailing comma after `
 }
 ```
 
-Adapted (not in the official docs): removed the stray `}` and `}'` lines that follow the URL in the source command (the unmatched `'` makes the command invalid); the source tags the block `console`.
+Adapted (not in the official docs): removed the stray `}` and `}'` lines that follow the URL in the source command (the unmatched `'` makes the command invalid) and the `-v` line, which prints the request headers, including the `Authorization: Bearer` access token, to stderr; the source tags the block `console`.
 
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS=/tmp/my-key.json
 
 curl -X POST \
-     -v \
      -H "Content-Type: application/json; charset=utf-8" \
      -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
      --data @./DATA_FILE.json \
@@ -40,11 +39,12 @@ curl -X POST \
 
 `SCHEMA_TYPE` is `user_event_ga4`, `user_event_ga360` or `user_event` (see Notes).
 
+Adapted (not in the official docs): removed the `-v` line, which prints the request headers, including the `Authorization: Bearer` access token, to stderr.
+
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS=/tmp/my-key.json
 
 curl \
--v \
 -X POST \
 -H "Content-Type: application/json; charset=utf-8" \
 -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
@@ -116,8 +116,9 @@ curl -X POST \
 
 - Corrected from the official docs: the Cloud Storage input file has `"inputUris": ["INPUT_FILE_1", "INPUT_FILE_2"],` (trailing comma), then `},` and `"errorsConfig":{"gcsPrefix":"ERROR_DIRECTORY"}` before a single final `}`, so `errorsConfig` sits inside `inputConfig` and one brace is missing.
 - Corrected from the official docs: the Cloud Storage `curl` command is followed by the lines `}` and `}'`.
+- Corrected from the official docs: the Cloud Storage command starts `curl -X POST \` / `-v \` and the BigQuery command starts `curl \` / `-v \` / `-X POST \`, followed by `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"`; the `-v` lines are removed because curl 8.7.1 `man curl` says of `-v, --verbose`: "A line starting with '>' means \"header data\" sent by curl" and "verbose output of curl activities and network traffic might contain sensitive data, including user names, credentials or secret data content" (https://curl.se/docs/manpage.html#-v). Real deployments should not log the access token.
 - Adapted from the official docs: the inline template lines `\{`, `\},`, `\....`, `\]` and `\}` lose their backslashes; the template is not valid JSON and is shown as `text`.
-- `dataSchema` values: `user_event_ga4` for Google Analytics 4 events; `user_event_ga360` for Google Analytics 360 events, unless you are importing only home-page-views from Google Analytics 360 (in that case, use `user_event`); `user_event` for events from sources other than Google Analytics and for importing only home-page-views from Google Analytics 360. The console schemas are Google Analytics 4, Google Analytics 360 and Retail User Events Schema. The source's Google Analytics 360 and Google Analytics 4 commands are the BigQuery command above with `"dataSchema": "user_event_ga360"` (dataset `some_ga360_export_dataset`, table `ga_sessions_YYYYMMDD`) or `"dataSchema": "user_event_ga4"` (with `"projectId": "PROJECT_ID"`); they are omitted.
+- `dataSchema` values: `user_event_ga4` for Google Analytics 4 events; `user_event_ga360` for Google Analytics 360 events, unless you are importing only home-page-views from Google Analytics 360 (in that case, use `user_event`); `user_event` for events from sources other than Google Analytics and for importing only home-page-views from Google Analytics 360. The console schemas are Google Analytics 4, Google Analytics 360 and Retail User Events Schema. The source's Google Analytics 360 and Google Analytics 4 commands are the BigQuery command above (the source's versions also carry `-v`) with `"dataSchema": "user_event_ga360"` (dataset `some_ga360_export_dataset`, table `ga_sessions_YYYYMMDD`) or `"dataSchema": "user_event_ga4"` (with `"projectId": "PROJECT_ID"`); they are omitted.
 - Cloud Storage placeholders: `INPUT_FILE` is a file or files in Cloud Storage (`gs://<bucket>/<path-to-file>/`) with each user event on its own single line, with no line breaks; `ERROR_DIRECTORY` is a Cloud Storage directory for error information (`gs://<bucket>/<folder>/`), created if it does not exist, but the bucket must already exist.
 - Size limitations: total system limit of 40 billion user events; for bulk import from Cloud Storage each file must be 2 GB or smaller and up to 100 files can be included in a single request; BigQuery imports are limited to 128 GB; inline imports have a recommended maximum of 10,000 user events per request. Initial model training and tuning can take two to five days or, for larger datasets, longer.
 - A search user event has a user interaction when it is followed by a `detail-page-view`, `add-to-cart` or `purchase` event with the same visitor ID and with one of the products included in the search event. For revenue optimization the minimum is 250,000 search user events linked with at least one user interaction (Tier 3 or Tier 4 performance requirements). If the **Unjoined events** rate is high, pass the `attributionToken` from the `SearchResponse` to the subsequent user events.

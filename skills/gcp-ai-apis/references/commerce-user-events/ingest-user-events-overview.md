@@ -10,11 +10,12 @@ Guidance and general best practices for ingesting user events into AI Commerce S
 
 ### Bulk import from BigQuery (borrowed example)
 
+Adapted (not in the official docs): removed the `-v` line, which prints the request headers, including the `Authorization: Bearer` access token, to stderr.
+
 ```bash
 export GOOGLE_APPLICATION_CREDENTIALS=/tmp/my-key.json
 
 curl \
--v \
 -X POST \
 -H "Content-Type: application/json; charset=utf-8" \
 -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
@@ -42,6 +43,7 @@ curl \
 - The source also links Cloud Shell "Guide me" tutorials for importing events from Cloud Storage, BigQuery and inline; they are not reproduced here.
 - Distance: Pub/Sub and Workflows themselves are covered by `gcp-messaging-workflows`; BigQuery by `gcp-bigquery`; Cloud Storage by `gcp-storage`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/import-user-events
+- Corrected from the official docs: the source command starts `curl \` / `-v \` / `-X POST \`, followed by `-H "Authorization: Bearer $(gcloud auth application-default print-access-token)"`; the `-v` line is removed because curl 8.7.1 `man curl` says of `-v, --verbose`: "A line starting with '>' means \"header data\" sent by curl" and "verbose output of curl activities and network traffic might contain sensitive data, including user names, credentials or secret data content" (https://curl.se/docs/manpage.html#-v). Real deployments should not log the access token.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/ai-commerce-search/ingest-user-events-overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
