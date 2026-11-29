@@ -10,11 +10,13 @@ Required and commonly used Job fields, custom attributes, and the best practices
 
 ### Create a job with a custom attribute
 
+Adapted (not in the official docs): the function also takes `job_application_url` and sets `application_info`, in the same way as the main create sample ([jobs.md](./jobs.md)), because Job creation requires one of `applicationInfo.uris`, `applicationInfo.emails` or `applicationInfo.instruction`.
+
 ```python
 from google.cloud import talent
 
 
-def create_job(project_id, tenant_id, company_id, requisition_id):
+def create_job(project_id, tenant_id, company_id, requisition_id, job_application_url):
     """Create Job with Custom Attributes"""
 
     client = talent.JobServiceClient()
@@ -23,6 +25,7 @@ def create_job(project_id, tenant_id, company_id, requisition_id):
     # tenant_id = 'Your Tenant ID (using tenancy is optional)'
     # company_id = 'Company name, e.g. projects/your-project/companies/company-id'
     # requisition_id = 'Job requisition ID, aka Posting ID. Unique per job.'
+    # job_application_url = 'https://www.example.org/job-posting/123'
     # language_code = 'en-US'
 
     if isinstance(project_id, bytes):
@@ -31,6 +34,11 @@ def create_job(project_id, tenant_id, company_id, requisition_id):
         tenant_id = tenant_id.decode("utf-8")
     if isinstance(company_id, bytes):
         company_id = company_id.decode("utf-8")
+    if isinstance(job_application_url, bytes):
+        job_application_url = job_application_url.decode("utf-8")
+
+    uris = [job_application_url]
+    application_info = {"uris": uris}
 
     # Custom attribute can be string or numeric value,
     # and can be filtered in search queries.
@@ -49,6 +57,7 @@ def create_job(project_id, tenant_id, company_id, requisition_id):
         description="This is a description of this job",
         language_code="en-us",
         custom_attributes={"FOR_STUDENTS": custom_attribute},
+        application_info=application_info,
     )
 
     response = client.create_job(parent=parent, job=job)
@@ -67,6 +76,7 @@ def create_job(project_id, tenant_id, company_id, requisition_id):
 - A job posting may have no more than 50 locations; split larger jobs into multiple jobs, each with a unique `requisitionId` (for example `ReqA`, `ReqA-1`, `ReqA-2`). Multiple jobs with the same `requisitionId`, `company` and `languageCode` are not allowed; to preserve the original `requisitionId`, store it in a `CustomAttribute`. Group the locations closest to each other in the same job.
 - Supported addresses: any address recognized by the Google Maps Geocoding API (in the `formattedAddress` field); an unrecognized address returns a 400 error on job creation or search. CTS does not provide location autocomplete suggestions; use the Google Maps Places API or similar services.
 - `postingRegion`: `ADMINISTRATIVE_AREA` and `NATION` jobs are returned for any search with a specified location inside the state / country of the job posting; `TELECOMMUTE` jobs are returned in any location-related search but treated as less relevant, and can be targeted with `telecommutePreference` = `TELECOMMUTE_ALLOWED` in the search's `LocationFilter`.
+- Corrected from the official docs: the custom-attribute sample is `def create_job(project_id, tenant_id, company_id, requisition_id):` and builds `talent.Job(company=company_id, title="Software Engineer", requisition_id=requisition_id, description="This is a description of this job", language_code="en-us", custom_attributes={"FOR_STUDENTS": custom_attribute})` without any application information, although the required-fields list of the same page asks for one of `applicationInfo.uris`, `applicationInfo.emails` or `applicationInfo.instruction`. The lines added above (`job_application_url`, `uris = [job_application_url]`, `application_info = {"uris": uris}`) are those of the main create sample on the same page.
 - The Python custom-attribute sample sets `language_code="en-us"` while the main create sample uses `en-US`; kept verbatim.
 - Source inconsistency: the source's required-fields list uses the v3 names: "`companyName`: The resource name of the company that owns the job, such as `companyName=\"projects/{ProjectId}/companies/{CompanyId}\"`." and "returned only in searches of type `FEATURED_JOBS`". The migrate page says "The field is called `companyName` in v3 and v3p1beta1 and renamed to `company` in v4beta1.", and `jobs.v4.json` has `Job.company` ("Required. The resource name of the company listing the job. The format is \"projects/{project_id}/tenants/{tenant_id}/companies/{company_id}\".") and the `SearchJobsRequest.searchMode` value `FEATURED_JOB_SEARCH`. The notes above use the v4 names.
 - Source inconsistency: the sample comment `# tenant_id = 'Your Tenant ID (using tenancy is optional)'` is the source's; the functions take `tenant_id` and build tenant paths, and in v4 the tenant path is required (migrate page: "**Tenant path is now required.**"; `jobs.v4.json` has only `projects/{projectsId}/tenants/{tenantsId}/...` paths). See [tenants.md](./tenants.md).
