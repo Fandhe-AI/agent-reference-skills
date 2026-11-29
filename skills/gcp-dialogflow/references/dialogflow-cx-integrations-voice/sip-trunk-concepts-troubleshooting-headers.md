@@ -40,10 +40,12 @@ User-to-User: 6B6579313D76616C7565313B6B6579323D76616C756532;encoding=hex;purpos
 }
 ```
 
-Read a value in a flow, or in a Playbook code block:
+Read the value of `key2` from the first `UUI` header (index `0` of the `uui-headers` list) in a flow, or in a Playbook code block:
+
+Adapted (not in the official docs): `$session.params.uui-headers` is wrapped in `$sys.func.GET(..., 0)` so that `SPLIT` receives the first header string instead of the list.
 
 ```text
-$sys.func.GET($sys.func.SPLIT($sys.func.GET($sys.func.SPLIT($session.params.uui-headers,";"),1),"="),1)
+$sys.func.GET($sys.func.SPLIT($sys.func.GET($sys.func.SPLIT($sys.func.GET($session.params.uui-headers,0),";"),1),"="),1)
 ```
 
 ```python
@@ -138,6 +140,7 @@ x-header2: value2
 
 - The Google Cloud project ID in the header is the project used in [sip-trunk-cloud-setup.md](./sip-trunk-cloud-setup.md).
 - Do not pass PII user data in SIP headers for compliance reasons; use them only to pass non-PII key-value pairs.
+- Corrected from the official docs: the source's snippet "splits it multiple times to access the appropriate value for the `key2` variable in the string" with `$sys.func.GET($sys.func.SPLIT($sys.func.GET($sys.func.SPLIT($session.params.uui-headers,";"),1),"="),1)`, passing the whole `uui-headers` list to `SPLIT`. The system functions reference describes `SPLIT`'s first argument as "the string to split" and says to use `TO_TEXT` "to convert values of other types (such as number, object, list) to a string", and `GET` takes "the index (0-indexed) of the desired value" (https://docs.cloud.google.com/dialogflow/cx/docs/reference/system-functions, retrieved 2026-11-28). The expression above first takes the header string at index `0` (`key1=value1;key2=value2` in the example payload), splits it on `;` and takes index `1` (`key2=value2`), then splits on `=` and takes index `1` (`value2`). With multiple UUI headers, change the first index to read another header.
 - If your SBC supports sending multiple UUI headers, you can send individual key-value strings per UUI header to make them available as individual values in the `uui-headers` session parameter.
 - The Python function is called from a trigger in the Playbook's code blocks (the source names `@PlaybookStartHandler`, called on entering the Playbook); other functions call it to get values from the `uui-headers` parameter.
 - Data sent in additional `UUI` headers with other `purpose` values is added to `Conversation.telephonyConnectionInfo` and is not available to the Dialogflow CX agent at runtime.
