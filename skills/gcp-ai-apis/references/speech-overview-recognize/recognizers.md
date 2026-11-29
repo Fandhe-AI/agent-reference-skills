@@ -49,6 +49,8 @@ def create_recognizer(recognizer_id: str) -> cloud_speech.Recognizer:
 
 ### Override recognizer features in a request
 
+Adapted (not in the official docs): the creation of the recognizer is moved out of `transcribe_override_recognizer` into `create_recognizer_for_override`, to be called once during setup; the lines are the official sample's.
+
 ```python
 import os
 
@@ -59,18 +61,7 @@ from google.protobuf.field_mask_pb2 import FieldMask
 PROJECT_ID = os.getenv("GOOGLE_CLOUD_PROJECT")
 
 
-def transcribe_override_recognizer(
-    audio_file: str,
-    recognizer_id: str,
-) -> cloud_speech.RecognizeResponse:
-    """Transcribe an audio file using an existing recognizer with overridden settings for the recognition request.
-    Args:
-        audio_file (str): Path to the local audio file to be transcribed.
-            Example: "resources/audio.wav"
-        recognizer_id (str): The unique ID of the recognizer to be used for transcription.
-    Returns:
-        cloud_speech.RecognizeResponse: The response containing the transcription results.
-    """
+def create_recognizer_for_override(recognizer_id: str) -> cloud_speech.Recognizer:
     # Instantiates a client
     client = SpeechClient()
 
@@ -94,6 +85,23 @@ def transcribe_override_recognizer(
     recognizer = operation.result()
 
     print("Created Recognizer:", recognizer.name)
+    return recognizer
+
+
+def transcribe_override_recognizer(
+    audio_file: str,
+    recognizer_id: str,
+) -> cloud_speech.RecognizeResponse:
+    """Transcribe an audio file using an existing recognizer with overridden settings for the recognition request.
+    Args:
+        audio_file (str): Path to the local audio file to be transcribed.
+            Example: "resources/audio.wav"
+        recognizer_id (str): The unique ID of the recognizer to be used for transcription.
+    Returns:
+        cloud_speech.RecognizeResponse: The response containing the transcription results.
+    """
+    # Instantiates a client
+    client = SpeechClient()
 
     # Reads a file as bytes
     with open(audio_file, "rb") as f:
@@ -124,7 +132,7 @@ def transcribe_override_recognizer(
 
 - Recognizers are configurable, reusable recognition configurations; creating recognizers with frequently used recognition configuration helps to simplify and reduce the size of recognition requests.
 - The core element of a recognizer is its default configuration (`default_recognition_config`): the configuration for every recognition request that this recognizer performs. You can override this default per request; the override sample sends `config` together with `config_mask=FieldMask(paths=["features.enable_word_time_offsets"])`.
-- The override sample (`transcribe_override_recognizer`) calls `create_recognizer` with `recognizer_id` before the `RecognizeRequest`, although its docstring says it uses an existing recognizer. Called again with the same `recognizer_id`, it fails at `create_recognizer` because a recognizer with that ID already exists, and never sends the overriding request. Create the recognizer once during setup, and in the transcription code send only the `RecognizeRequest` with `config` and `config_mask` to the existing recognizer (`projects/{PROJECT_ID}/locations/global/recognizers/{recognizer_id}`).
+- Corrected from the official docs: the official `transcribe_override_recognizer`, whose docstring says "Transcribe an audio file using an existing recognizer with overridden settings for the recognition request.", first runs `request = cloud_speech.CreateRecognizerRequest(...)`, `operation = client.create_recognizer(request=request)` and `recognizer = operation.result()` with the same `recognizer_id`, then sends the `RecognizeRequest`. Called again with that `recognizer_id`, it fails at `create_recognizer` because a recognizer with that ID already exists, and never sends the overriding request. The sample above moves these lines into `create_recognizer_for_override` (call it once during setup), so `transcribe_override_recognizer` sends only the `RecognizeRequest` with `config` and `config_mask` to the existing recognizer.
 - Recognizers can be used to enable features in recognition, such as automatic punctuation (https://docs.cloud.google.com/speech-to-text/docs/automatic-punctuation) or profanity filtering (https://docs.cloud.google.com/speech-to-text/docs/profanity-filter).
 - The source's "use an existing recognizer" sample (`transcribe_reuse_recognizer`) sends `RecognizeRequest(recognizer=f"projects/{PROJECT_ID}/locations/global/recognizers/{recognizer_id}", content=audio_content)` without a `config`; it is omitted for length (the override sample above also sends requests to the created recognizer).
 - Reuse recognizers as often as possible. Creating one for each request dramatically increases latency and consumes resource quotas (https://docs.cloud.google.com/speech-to-text/quotas). Create them infrequently during integration and setup. The source states samples across the documentation repeatedly illustrate creating recognizers, but you should create them infrequently and reuse them often.
