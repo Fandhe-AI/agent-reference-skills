@@ -64,6 +64,9 @@ skills/gcp-ai-apis/
       README.md
       documentai/ jobs/ language/ recommendationengine/ retail/
       speech/ texttospeech/ translate/ videointelligence/ vision/
+    rest-schemas/                    # 機械生成: メッセージスキーマ（10 API）（分割投入中: 収録済みは documentai）
+      README.md
+      documentai/  # 分割投入中（2 / 4 ページ。収録済みは README 掲載分のみ）
     iam/                             # 機械生成: IAM roles-permissions（9 ファイル）
       README.md
       clouddocumentai.md cloudjobdiscovery.md cloudtranslate.md retail.md
@@ -94,7 +97,7 @@ skills/gcp-ai-apis/
 手書きの 20 カテゴリが合計 146 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/` のコマンド数（リリーストラック合算）: `ml` 143（language 15 / speech 19 / translate 8 / video 21 / vision 80。GA 27・beta 54・alpha 62）
-- `references/rest/` `references/rest-schemas/`（後続 PR で投入） の API（10）と版: `speech`（v1 / v1p1beta1）/ `texttospeech`（v1 / v1beta1）/ `translate`（v2 / v3 / v3beta1）/ `vision`（v1 / v1p1beta1 / v1p2beta1）/ `videointelligence`（v1 と beta 4 版）/ `language`（v1 / v1beta2 / v2）/ `documentai`（v1 / v1beta3）/ `retail`（v2 / v2alpha / v2beta）/ `recommendationengine`（v1beta1）/ `jobs`（v3 / v3p1beta1 / v4）。各メソッドの `Versions` 行で版を確認する
+- `references/rest/` `references/rest-schemas/` の API（10）と版: `speech`（v1 / v1p1beta1）/ `texttospeech`（v1 / v1beta1）/ `translate`（v2 / v3 / v3beta1）/ `vision`（v1 / v1p1beta1 / v1p2beta1）/ `videointelligence`（v1 と beta 4 版）/ `language`（v1 / v1beta2 / v2）/ `documentai`（v1 / v1beta3）/ `retail`（v2 / v2alpha / v2beta）/ `recommendationengine`（v1beta1）/ `jobs`（v3 / v3p1beta1 / v4）。各メソッドの `Versions` 行で版を確認する
 - `references/iam/` は `speech`・`cloudtranslate`・`translationhub`・`clouddocumentai`・`visionai`（2 ファイル）・`retail`・`cloudjobdiscovery`・`timeseriesinsights` のロールと権限
 
 ## 探索手順
@@ -103,12 +106,14 @@ skills/gcp-ai-apis/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/ml/README.md` でグループを選ぶ。トラック（GA / beta / alpha）ごとに存在するコマンドが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は上記 10 API。同じ API でも版ごとにメソッドとスキーマが異なる
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は上記 10 API。同じ API でも版ごとにメソッドとスキーマが異なる
 4. IAM ロール・権限 → `references/iam/README.md` から引く。`roles/visionai.` で始まるロールは 2 ファイル（`visionai-1.md` / `visionai-2.md`）に分かれるため両方を grep する
 5. 旧名で探されたとき → Vertex AI Vision は Agent Platform Vision、Retail Search / Vertex AI Search for commerce は AI Commerce Search、Cloud Job Discovery は Talent Solution を引く
 6. Natural Language は IAM ページが無い。Translation Hub・Timeseries Insights はガイドが無く IAM のみ
 
-分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
+分割投入中のカテゴリ（`rest-schemas/documentai`: 2 / 4 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
+
+分割投入中: `references/rest-schemas/` は `documentai` のみ収録済みで、`jobs` / `language` / `recommendationengine` / `retail` / `speech` / `texttospeech` / `translate` / `videointelligence` / `vision` は後続 PR で投入する。それまで未収録のメッセージ型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスを引く。
 
 ## タスク → カテゴリ マッピング
 
@@ -116,6 +121,7 @@ skills/gcp-ai-apis/
 | --- | --- | --- |
 | `gcloud ml` の speech / translate / video / vision / language コマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | 各 API の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
+| 各 API のメッセージ型・enum を調べたい | rest-schemas | [references/rest-schemas/README.md](references/rest-schemas/README.md) |
 | Speech-to-Text / Translation / Translation Hub / Document AI / Agent Platform Vision（`visionai`）/ AI Commerce Search（`retail`）/ Talent Solution（`cloudjobdiscovery`）/ Timeseries Insights の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | Speech-to-Text の概要・クイックスタート・同期 / ストリーミング / バッチ認識・recognizer・エンコーディング・ベストプラクティス・マルチチャンネル・話者ダイアライゼーション・voice activity events | speech-overview-recognize | [references/speech-overview-recognize/README.md](references/speech-overview-recognize/README.md) |
 | 文字起こしモデルの選択（`chirp_3` / `chirp_2` / `telephony`）・Chirp 2 / Chirp 3・モデル適応（PhraseSet / CustomClass）・複数言語の認識 | speech-models-adaptation | [references/speech-models-adaptation/README.md](references/speech-models-adaptation/README.md) |
@@ -138,7 +144,7 @@ skills/gcp-ai-apis/
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
 | Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/speech` / `rest-schemas/jobs` / `rest-schemas/language` / `rest-schemas/recommendationengine` / `rest-schemas/retail` / `rest-schemas/texttospeech` / `rest-schemas/translate` / `rest-schemas/videointelligence` / `rest-schemas/vision`。一部だけ収録済み: `rest-schemas/documentai`（2 / 4 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -180,6 +186,6 @@ skills/gcp-ai-apis/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`translationhub.md` の Notes の非推奨告知のみ 2026-11-28）
 - gcloud は 593.0.0 の help（グループ `ml`。`dialogflow` / `dlp` / `media` が alpha のみなのと異なり、`ml` は GA・beta・alpha の 3 トラックを持つ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/` `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 20 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/` `references/rest-schemas/` `references/iam/` は機械生成。他の 20 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
