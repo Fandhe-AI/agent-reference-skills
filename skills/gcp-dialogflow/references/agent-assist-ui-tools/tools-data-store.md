@@ -17,11 +17,13 @@ gcurl -sX GET \
 "https://discoveryengine.googleapis.com/v1alpha/projects/${project_id}/locations/global/collections/default_collection/dataStores/${data_store_id}/documentProcessingConfig"
 ```
 
-Retrieve the solution type and search tier:
+Retrieve the solution type and search tier of the search app (set `engine_id` to the ID of the search app, which is a separate resource from the data store):
+
+Adapted (not in the official docs): the `engines/` path uses `${engine_id}` instead of `${data_store_id}`.
 
 ```bash
 gcurl -X GET \
-"https://discoveryengine.googleapis.com/v1alpha/projects/${project_id}/locations/global/collections/default_collection/engines/${data_store_id}"
+"https://discoveryengine.googleapis.com/v1alpha/projects/${project_id}/locations/global/collections/default_collection/engines/${engine_id}"
 ```
 
 ### Step 2: Create Cloud Run functions to call the Datastore
@@ -98,6 +100,7 @@ Follow the generator step on the OpenAPI and Integration Connectors tools page t
 - The Cloud Run functions must require an identity token (the test command uses `gcloud auth print-identity-token`); the source does not give the tool-side authentication settings on this page.
 - The function in the source authenticates to Discovery Engine with Application Default Credentials (`google.auth.default()`).
 - What the source's verification responses show: chunking enabled as `chunkingConfig.layoutBasedChunkingConfig` with `chunkSize` 500 and `includeAncestorHeadings` true; `solutionType` `SOLUTION_TYPE_SEARCH`; `searchEngineConfig.searchTier` `SEARCH_TIER_ENTERPRISE`. The JSON responses and a sample function response are not reproduced.
+- Corrected from the official docs: the source retrieves the search app with `"https://discoveryengine.googleapis.com/v1alpha/projects/${project_id}/locations/global/collections/default_collection/engines/${data_store_id}"`, and its function sets `engine_id = "${data_store_id}"`, so it only works when the search app was created with the same ID as the data store. A data store (`.../dataStores/{data_store_id}`) and a search app (`.../engines/{engine_id}`) are separate resources with their own IDs (Discovery Engine `v1alpha` paths `projects.locations.collections.dataStores` and `projects.locations.collections.engines`), so the example uses a separate `engine_id`.
 - The source's function calls `.../engines/{engine_id}/servingConfigs/default_chat:search` (Discovery Engine `v1alpha`) with `page_size` `5` and `content_search_spec.search_result_mode` `"CHUNKS"`, and returns only the top hit (`results[0].chunk.content`) as `{"content": ...}`.
 - The source uses a `gcurl` helper on this page without defining it; the Agent Assist tools page (OpenAPI and Integration Connectors tools) defines a `gcurl` shell function.
 - Other skills: Agent Search / Discovery Engine data stores and search apps are covered by `gcp-agent-search`.
