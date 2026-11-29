@@ -24,8 +24,10 @@ gcloud auth print-access-token
 
 When calling the API, pass the token in an `Authorization` header:
 
+Adapted (not in the official docs): the source's command takes the token from `gcloud auth application-default print-access-token` (Application Default Credentials), which `gcloud auth activate-service-account` does not set up; it is changed to `gcloud auth print-access-token`, the token of the service account activated above.
+
 ```bash
-curl -s -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 "https://vision.googleapis.com/v1/images:annotate" -d @request.json
 ```
@@ -48,7 +50,7 @@ POST https://vision.googleapis.com/v1/images:annotate?key=YOUR_API_KEY
 
 ## Notes
 
-- Source inconsistency: steps 2 and 3 obtain the token with `gcloud auth print-access-token`, while step 4's example uses `gcloud auth application-default print-access-token`. The examples are kept as the source writes them.
+- Corrected from the official docs: step 4's example is written `curl -s -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \`, although steps 2 and 3 activate the service account with `gcloud auth activate-service-account` and obtain the token with `gcloud auth print-access-token`. The gcloud CLI 593.0.0 help says `activate-service-account` imports these credentials from a key file "and activate them for use in `gcloud`", and that `gcloud auth application-default print-access-token` prints a token for the current Application Default Credential, which "can be specified either by using `gcloud auth application-default login`, `gcloud auth login --cred-file=/path/to/cred/file --update-adc`, or by setting the `GOOGLE_APPLICATION_CREDENTIALS` environment variable". The source's command therefore fails when ADC is not set up, and runs as a different identity when ADC holds other credentials; the example uses `gcloud auth print-access-token` ("If not specified, the current active account will be used.") instead.
 - An API key in a URL query is shown only as the source writes it; restrict the key and read the source's link "Best practices for securely using API keys" (https://support.google.com/cloud/answer/6310037) to prevent unauthorized use.
 - General IAM, service accounts and ADC are covered by the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/vision/product-search/docs/auth (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

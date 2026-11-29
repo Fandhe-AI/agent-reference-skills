@@ -61,8 +61,10 @@ Poll the operation with `v1.operations`:
 GET https://vision.googleapis.com/v1/operations/operation-id
 ```
 
+Adapted (not in the official docs): the source's poll command takes the token from `gcloud auth application-default print-access-token` (Application Default Credentials), while the request above uses `gcloud auth print-access-token`; it is changed to `gcloud auth print-access-token` so that both calls use the same gcloud CLI account.
+
 ```bash
-curl -X GET -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \
+curl -X GET -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 -H "Content-Type: application/json" \
 https://vision.googleapis.com/v1/projects/project-id/locations/location-id/operations/1efec2285bd442df
 ```
@@ -209,7 +211,8 @@ POST https://REGION_ID-vision.googleapis.com/v1/projects/PROJECT_ID/locations/RE
 - Source: https://docs.cloud.google.com/vision/docs/pdf (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - PDF/TIFF is only available for files stored in Cloud Storage; response JSON is also saved to Cloud Storage. Pricing for PDF/TIFF text detection is at the `DOCUMENT_TEXT_DETECTION` or `TEXT_DETECTION` rate (see the Vision pricing page).
 - The account used for authentication must have access to the Cloud Storage bucket that you specify for the output (`roles/editor` or `roles/storage.objectCreator` or above). `roles/editor` is a basic role that grants broad write access across the whole project, not only to the output bucket; the narrower `roles/storage.objectCreator` also meets the source's requirement.
-- Source inconsistency: the first poll example uses `GET https://vision.googleapis.com/v1/operations/operation-id`, while the curl example uses `.../v1/projects/project-id/locations/location-id/operations/1efec2285bd442df`. Both are copied as the source writes them.
+- Source inconsistency: the first poll example uses `GET https://vision.googleapis.com/v1/operations/operation-id`, while the curl example uses `.../v1/projects/project-id/locations/location-id/operations/1efec2285bd442df`. Both URLs are copied as the source writes them.
+- Corrected from the official docs: the poll command is written `curl -X GET -H "Authorization: Bearer $(gcloud auth application-default print-access-token)" \`, although the source's request command assumes that you have logged in to the gcloud CLI with your user account (`gcloud init` or `gcloud auth login`, or Cloud Shell) and uses `gcloud auth print-access-token`. The gcloud CLI 593.0.0 help says `gcloud auth application-default print-access-token` prints a token for the current Application Default Credential, which is set by `gcloud auth application-default login`, `gcloud auth login --cred-file=/path/to/cred/file --update-adc` or the `GOOGLE_APPLICATION_CREDENTIALS` environment variable, so the source's poll fails when ADC is not set up and runs as a different identity when ADC holds other credentials.
 - When a coordinate value is 0, the coordinate is omitted in the JSON response (a full-image bounding poly appears as `[{},{"x": 1},{"x": 1,"y": 1},{"y": 1}]`).
 - Output JSON is like an image's document text detection response (or text detection for `TEXT_DETECTION`) with the addition of a `context` field showing the location of the PDF or TIFF that was specified and the number of pages in the file. The full-file example is omitted because it contains `...` elisions.
 - By default Cloud Vision stores and processes resources in a Global location, which means Cloud Vision doesn't guarantee that your resources will remain within a particular location or region. If you choose the European Union location, Google will store your data and process it only in the European Union.
