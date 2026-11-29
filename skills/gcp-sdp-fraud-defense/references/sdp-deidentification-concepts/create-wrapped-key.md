@@ -62,7 +62,7 @@ curl "https://cloudkms.googleapis.com/v1/projects/PROJECT_ID/locations/global/ke
     --data "{\"plaintext\": \"BASE64_ENCODED_AES_KEY\"}"
 ```
 
-The response is similar to the following. The value of `ciphertext` is your wrapped key.
+The response is similar to the following. The value of `ciphertext` is your wrapped key. Cloud KMS keeps the key encryption key (`dlp-key`), not this value: store the `ciphertext` together with the key's resource name (the `NAME` value above), because each de-identify and re-identify request sends them as `kmsWrapped.wrappedKey` and `kmsWrapped.cryptoKeyName` (in the request itself or in the template it references).
 
 Adapted (not in the official docs): the HTML markup `<var>PROJECT_ID</var>` in `name` is replaced with the plain placeholder `PROJECT_ID`.
 
@@ -83,6 +83,7 @@ Adapted (not in the official docs): the HTML markup `<var>PROJECT_ID</var>` in `
 - Cloud KMS operations incur charges (https://cloud.google.com/kms/pricing). A Cloud HSM or Cloud EKM key consumes Cloud KMS quota on the project that contains the key; a software Cloud KMS key used with Sensitive Data Protection has no quota values.
 - The `openssl` and `base64` commands are one way to create and encode the AES key; the source notes there are many other ways.
 - Source warning: don't use the example base64 key shown in the source to protect actual sensitive workloads; because it is shared, it is not safe. The example output is omitted here.
+- `wrappedKey` ("Required. The wrapped data crypto key.") and `cryptoKeyName` ("Required. The resource name of the KMS CryptoKey to use for unwrapping.") are both required in `GooglePrivacyDlpV2KmsWrappedCryptoKey` (DLP v2 Discovery document `dlp.v2.json`). The Cloud KMS envelope encryption page has you "store the encrypted data and the wrapped DEK" and says "The KEK never leaves Cloud KMS." (https://docs.cloud.google.com/kms/docs/envelope-encryption, retrieved 2026-11-29).
 - The local `aes_key.bin` and its base64 string are an unwrapped (raw) key; for production workloads, use the Cloud KMS wrapped key (the `ciphertext`) instead of an unwrapped key.
 - The source's end-to-end example of wrapping, tokenizing and re-identifying is https://docs.cloud.google.com/sensitive-data-protection/docs/inspect-sensitive-text-de-identify.
 - Distance: Cloud KMS in general (key rings, HSM, EKM, CMEK) is covered by `gcp-security`.
