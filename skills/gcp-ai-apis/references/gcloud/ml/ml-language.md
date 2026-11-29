@@ -376,7 +376,7 @@ NOTES
 
 ### gcloud ml language classify-text
 
-Adapted (not in the official docs): in this help text, the `classify-text` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `classify-text` example names the target project with the `PROJECT_ID` placeholder; the first `classify-text` example passes an English text of at least twenty words instead of `Long Political Text.` (Notes); the third `classify-text` example uses English (`--language=en-US`) instead of Japanese, which the V1 classification model does not support (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -399,9 +399,9 @@ DESCRIPTION
     Currently only English is supported for this feature.
 
 EXAMPLES
-    To classify text in raw content 'Long Political Text.':
+    To classify text in raw content (at least twenty words):
 
-        $ gcloud ml language classify-text --content='Long Political Text.' \
+        $ gcloud ml language classify-text --content='Google, headquartered in Mountain View, unveiled the new Android phone at the Consumer Electronic Show. Sundar Pichai said in his keynote that users love their new Android phones.' \
             --project=PROJECT_ID
 
     To classify text in file 'myfile.txt':
@@ -410,11 +410,11 @@ EXAMPLES
             --project=PROJECT_ID
 
     To classify text in a remote file 'gs://bucket_name/mycontent.html' for
-    Japanese language:
+    English language:
 
         $ gcloud ml language classify-text \
             --content-file='gs://bucket_name/mycontent.html' \
-            --content-type=HTML --language=ja-JP \
+            --content-type=HTML --language=en-US \
             --project=PROJECT_ID
 
 REQUIRED FLAGS
@@ -640,6 +640,9 @@ SYNOPSIS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `analyze-entities` / `analyze-entity-sentiment` / `analyze-sentiment` / `analyze-syntax` / `classify-text` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs (the help text above is verbatim except the corrected example): the first `classify-text` example is `$ gcloud ml language classify-text --content='Long Political Text.'` ("To classify text in raw content 'Long Political Text.':"). That text has three words; the Natural Language classifying content page says "You must supply a text block (document) with at least twenty tokens (words) to the `classifyText` method when using the V1 model" (https://docs.cloud.google.com/natural-language/docs/classifying-text, retrieved 2026-11-28), and `ClassifyTextRequest.classificationModelOptions` in `language.v1.json` says "Defaults to v1 options if not specified." (the GA command calls `language/v1` and sets no model option). The example uses the English text of that page's REST sample.
+- Corrected from the official docs (the help text above is verbatim except the corrected example): the third `classify-text` example is "To classify text in a remote file 'gs://bucket_name/mycontent.html' for Japanese language:" with `--language=ja-JP`, although the description says "Currently only English is supported for this feature." The GA command calls `language/v1` `classifyText` without `classificationModelOptions`, which defaults to the V1 model, and the Language Support page lists only English (`en`) for the V1 classification model (Japanese only for the V2 model, which this command does not select). The example uses English (`en-US`); for Japanese, call `documents:classifyText` with `classificationModelOptions.v2Model` (see the classifying content guide of this skill).
+- Source inconsistency: the help descriptions list the supported languages as "Currently English, Spanish, and Japanese are supported." (`analyze-entities`, `analyze-sentiment`, `analyze-syntax`) and "Currently only English is supported for this feature." (`analyze-entity-sentiment`, `classify-text`). The Natural Language Language Support page lists `zh`, `zh-Hant`, `en`, `fr`, `de`, `it`, `ja`, `ko`, `pt`, `ru`, `es` for syntactic analysis and entity analysis; `ar`, `zh`, `zh-Hant`, `nl`, `en`, `fr`, `de`, `id`, `it`, `ja`, `ko`, `pt`, `es`, `th`, `tr`, `vi` for sentiment analysis; `en`, `ja`, `es` for entity sentiment analysis; and `en` only for the V1 content classification model that `classify-text` uses (https://docs.cloud.google.com/natural-language/docs/languages, retrieved 2026-11-28). Check that page for the current list.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28). Release tracks on this page: alpha, beta, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
