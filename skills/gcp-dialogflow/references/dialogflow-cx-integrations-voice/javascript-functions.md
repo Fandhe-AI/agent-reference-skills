@@ -62,12 +62,12 @@ dfMessenger.sendRequest('query', 'Describe shipping costs.');
 
 Sets default values for the `queryParams` field of the `detectIntent` request. Other Messenger methods can replace the respective defaults. Argument: `object` JSON data (schema: `QueryParameters`). Returns `void`.
 
+Adapted (not in the official docs): `timeZone` is moved out of `parameters` to the top level of the object, where `QueryParameters` defines it.
+
 ```javascript
 const dfMessenger = document.querySelector('df-messenger');
 const queryParameters = {
-  parameters: {
   timeZone: "America/New_York"
-  }
 };
 dfMessenger.setQueryParameters(queryParameters);
 ```
@@ -140,6 +140,7 @@ dfMessengerChatBubble.openMinChat({
 ## Notes
 
 - `sendRequest` with `event` expects a custom event name; see the Dialogflow CX handler documentation.
+- Corrected from the official docs: the source example nests the time zone in the session parameters (`parameters: {` / `timeZone: "America/New_York"` / `}`). The function takes a `QueryParameters` object (the source links the REST v3 `QueryParameters` schema, so the field names are the JSON camelCase ones). In the `dialogflow.v3.json` Discovery document, `GoogleCloudDialogflowCxV3QueryParameters` has `timeZone` (string) as its own property, and `parameters` is a free-form object (`additionalProperties` of type `any`). The proto comments describe `time_zone` as "The time zone of this conversational query from the time zone database, e.g., America/New_York, Europe/Paris. If not provided, the time zone specified in the agent is used." and `parameters` as "Additional parameters to be put into session parameters" (https://github.com/googleapis/googleapis/blob/fc38bc195c0db21fbf363f2b6d824b191e7496d1/google/cloud/dialogflow/cx/v3/session.proto, retrieved 2026-11-29). Inside `parameters`, `timeZone` would only create a session parameter of that name and the query would keep the agent's time zone.
 - Source inconsistency: the `openMinChat` argument table says `args.anchor` defaults to `left-top`, while the source example passes `anchor: 'top-left'`; both are kept as written.
 - The source also shows one-line examples for `clearStorage`, `clearAuthentication`, `openChat`, `closeChat` and `closeMinChat` (for example `dfMessenger.clearStorage();` on the `df-messenger` element and `dfMessengerBubble.openChat();` on the `df-messenger-chat-bubble` element); omitted here because they repeat the patterns above.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger/javascript-functions (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

@@ -18,8 +18,10 @@ Experiments are managed in the console: **Manage** tab > **Experiments** > **Sta
 
 Addressing an environment in a REST session call:
 
+Adapted (not in the official docs): the host is `us-dialogflow.googleapis.com`, because the path names `locations/us`.
+
 ```text
-https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/my-agent-id/environments/6db409d7-57ac-41d7-83bd-89b8768e2745/sessions/my-session-id:detectIntent
+https://us-dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/my-agent-id/environments/6db409d7-57ac-41d7-83bd-89b8768e2745/sessions/my-session-id:detectIntent
 ```
 
 ## Notes
@@ -31,7 +33,7 @@ https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/
 - "No experiment result" is shown if not enough conversations went through each variant. Green results suggest a favorable outcome, red a less favorable one; higher / lower is not always better (for example abandonment rate).
 - Limitation: the **Enable conversation history** agent setting must be enabled.
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/version
-- The example URL is copied as the version page writes it (host `dialogflow.googleapis.com` with `locations/us`). The regionalization page says: "For the `global` region, use `dialogflow.googleapis.com` for the hostname. For all other regions, use `[region-id]-dialogflow.googleapis.com` for the hostname." Check the host for your location.
+- Corrected from the official docs: the version page writes the example URL as `https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/`. The regionalization page says that for REST calls "you must do both of the following": provide the region ID in the `location` path parameter, and "For the `global` region, use `dialogflow.googleapis.com` for the hostname. For all other regions, use `[region-id]-dialogflow.googleapis.com` for the hostname." (https://docs.cloud.google.com/dialogflow/cx/docs/concept/region, retrieved 2026-11-28). The URL above uses `us-dialogflow.googleapis.com` for `locations/us`; the same page also allows the US multi-regional endpoint for the `us` location.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/experiments (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/version (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/region (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

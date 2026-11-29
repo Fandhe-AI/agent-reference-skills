@@ -12,8 +12,10 @@ Dialogflow CX has a built-in test feature to uncover bugs and prevent regression
 
 The legacy simulator asks you to select an agent environment or flow versions. To address an environment in REST session calls, `environments/environment-id` is inserted between the `agent` and `sessions` path parameters (snippet from the version page):
 
+Adapted (not in the official docs): the host is `us-dialogflow.googleapis.com`, because the path names `locations/us`.
+
 ```text
-https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/my-agent-id/environments/6db409d7-57ac-41d7-83bd-89b8768e2745/sessions/my-session-id:detectIntent
+https://us-dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/my-agent-id/environments/6db409d7-57ac-41d7-83bd-89b8768e2745/sessions/my-session-id:detectIntent
 ```
 
 ### Newest version (Conversational Agents console)
@@ -41,7 +43,7 @@ https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agents/
 - Importing always creates new test cases for the target agent and does not overwrite existing ones. Test cases are validated one by one; partial success is supported and any test case with a mismatched resource (intents, pages, transitions) fails.
 - The legacy instructions use the console, but the same functionality exists in the API.
 - Snippet taken from https://docs.cloud.google.com/dialogflow/cx/docs/concept/version
-- The example URL is copied as the version page writes it (host `dialogflow.googleapis.com` with `locations/us`). The regionalization page says: "For the `global` region, use `dialogflow.googleapis.com` for the hostname. For all other regions, use `[region-id]-dialogflow.googleapis.com` for the hostname." Check the host for your location.
+- Corrected from the official docs: the version page writes the example URL as `https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/`. The regionalization page says that for REST calls "you must do both of the following": provide the region ID in the `location` path parameter, and "For the `global` region, use `dialogflow.googleapis.com` for the hostname. For all other regions, use `[region-id]-dialogflow.googleapis.com` for the hostname." (https://docs.cloud.google.com/dialogflow/cx/docs/concept/region, retrieved 2026-11-28). The URL above uses `us-dialogflow.googleapis.com` for `locations/us`; the same page also allows the US multi-regional endpoint for the `us` location.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/test-case (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/version (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/region (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
