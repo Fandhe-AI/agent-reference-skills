@@ -57,7 +57,7 @@ skills/gcp-dialogflow/
         dialogflow-<group>.md
     rest/                            # 機械生成: Discovery 由来のメソッド表（1 API）
       README.md
-      dialogflow/                    # dialogflow-1 ... dialogflow-4、分割投入中（2 / 4 ページ。収録済みは README 掲載分のみ）
+      dialogflow/                    # dialogflow-1 ... dialogflow-4
     iam/                             # 機械生成: IAM roles-permissions（2 ファイル）
       README.md
       dialogflow-1.md
@@ -94,8 +94,6 @@ skills/gcp-dialogflow/
 5. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（本スキル未収録。公式ガイド https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/priv/generative-smart-reply を引く。`smart-reply.md` は独自データでモデルを学習する従来型 Smart Reply で別機能）
 6. Agent Assist のドキュメントを探すとき → `agent-assist-` で始まる 3 カテゴリ。API は Dialogflow なので REST は `references/rest/dialogflow/`
 
-分割投入中のカテゴリ（`rest/dialogflow`: 2 / 4 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://dialogflow.googleapis.com/$discovery/rest?version=v3 、https://dialogflow.googleapis.com/$discovery/rest?version=v2 、https://dialogflow.googleapis.com/$discovery/rest?version=v3beta1 、https://dialogflow.googleapis.com/$discovery/rest?version=v2beta1 ）を引く。
-
 分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
@@ -117,7 +115,7 @@ skills/gcp-dialogflow/
 | Smart Reply・要約（custom sections）・entity extraction・generative knowledge assist・proactive generative knowledge assist・Supervisor assist | agent-assist-generative-features | [references/agent-assist-generative-features/README.md](references/agent-assist-generative-features/README.md) |
 | Agent Assist の UI モジュール（container V2・event）・ツール（OpenAPI・Integration Connectors・data store）・Virtual Agent Assist・AI coach generator・感情分析・knowledge assist のフィルタ | agent-assist-ui-tools | [references/agent-assist-ui-tools/README.md](references/agent-assist-ui-tools/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。一部だけ収録済み: `rest/dialogflow`（2 / 4 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
