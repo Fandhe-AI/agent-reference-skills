@@ -16,6 +16,8 @@ Send the following JSON to the `DlpJob` resource. The entity ID is the user ID c
 POST https://dlp.googleapis.com/v2/projects/dlp-demo-2/dlpJobs
 ```
 
+Adapted (not in the official docs): the entity ID and quasi-identifier column names are changed from `id` and `job_title` to `user_id` and `title`, the column names of the example dataset.
+
 ```json
 {
   "riskJob": {
@@ -28,7 +30,7 @@ POST https://dlp.googleapis.com/v2/projects/dlp-demo-2/dlpJobs
       "kAnonymityConfig": {
         "entityId": {
           "field": {
-            "name": "id"
+            "name": "user_id"
           }
         },
         "quasiIds": [
@@ -36,7 +38,7 @@ POST https://dlp.googleapis.com/v2/projects/dlp-demo-2/dlpJobs
             "name": "age"
           },
           {
-            "name": "job_title"
+            "name": "title"
           }
         ]
       }
@@ -77,7 +79,7 @@ Connect the BigQuery results table to a new Data Studio report, then insert a Co
 
 ## Notes
 
-- Source inconsistency: the example table and the prose name the columns `user_id` and `title`, while the JSON uses `id` and `job_title`.
+- Corrected from the official docs: the source JSON uses `"entityId": {"field": {"name": "id"}}` and the quasi-identifier `"name": "job_title"`, while its example table and prose name the columns `user_id` and `title` (the prose says the JSON identifies the entity ID as the `user_id` column and the two quasi-identifiers as the `age` and `title` columns); with the source names the job could not resolve the columns of that table, so the JSON uses `user_id` and `title`.
 - The `user_id` column is not analyzed here; in a real scenario ensure it is redacted or tokenized. The `score` column is proprietary and excluded. The example values are kept exactly as in the source.
 - Reading the chart: the y-axis is the potential percentage of data loss (unique rows and unique quasi-identifier combinations) needed to reach the k-anonymity value on the x-axis. Higher k-anonymity means less re-identification risk but more data removed. Bucketing ages (for example 20-25, 25-30, 30-35) or job titles can reduce uniqueness with less loss.
 - The Google Cloud console can show k-anonymity and l-diversity job results without Data Studio.

@@ -62,6 +62,8 @@ Set `requiredFindingLabelKeys` when creating the job or trigger, then include ea
 
 ### Python: create trigger data and send it
 
+Adapted (not in the official docs): the polling loop gets a `timeout` parameter (default 300 seconds) and raises when the job is `FAILED` or `CANCELED` or no bytes are processed before the deadline.
+
 ```python
 import time
 
@@ -72,6 +74,7 @@ def inspect_data_to_hybrid_job_trigger(
     project: str,
     trigger_id: str,
     content_string: str,
+    timeout: int = 300,
 ) -> None:
     """
     Uses the Data Loss Prevention API to inspect sensitive information
@@ -81,6 +84,7 @@ def inspect_data_to_hybrid_job_trigger(
         project: The Google Cloud project id to use as a parent resource.
         trigger_id: The job trigger identifier for hybrid job trigger.
         content_string: The string to inspect.
+        timeout: The number of seconds to wait for processed bytes.
     """
 
     # Instantiate a client.
@@ -130,7 +134,15 @@ def inspect_data_to_hybrid_job_trigger(
     job = dlp.get_dlp_job(request={"name": dlp_job.name})
 
     # Wait for dlp job to get finished.
+    deadline = time.monotonic() + timeout
     while job.inspect_details.result.processed_bytes <= 0:
+        if job.state in (
+            google.cloud.dlp_v2.DlpJob.JobState.FAILED,
+            google.cloud.dlp_v2.DlpJob.JobState.CANCELED,
+        ):
+            raise RuntimeError(f"Job {dlp_job.name} ended in state {job.state.name}")
+        if time.monotonic() > deadline:
+            raise TimeoutError(f"No processed bytes for {dlp_job.name} after {timeout}s")
         time.sleep(5)
         job = dlp.get_dlp_job(request={"name": dlp_job.name})
 
@@ -150,7 +162,7 @@ def inspect_data_to_hybrid_job_trigger(
 - The endpoint for hybrid job triggers has no `POST` prefix in the source.
 - A request that doesn't include a required label is rejected with an error like `"code": 400`, `"message": "Trigger required labels that were not included: [appointment-bookings-comments]"`, `"status": "INVALID_ARGUMENT"` (the full error JSON is omitted).
 - The required-labels snippet is a fragment with `...` elisions, so it is shown as `text`.
-- The Python sample polls `get_dlp_job` every 5 seconds until `processed_bytes` is above zero, with no timeout. Kept verbatim as in the source. Use a disposable project; the sample sends real requests and creates a job.
+- Corrected from the official docs: the source loop is `while job.inspect_details.result.processed_bytes <= 0:` with `time.sleep(5)` and no other exit, so it polls forever when nothing is processed (for example an empty string) or the job fails first. The sample here stops with `RuntimeError` on `FAILED` / `CANCELED` (the `DlpJob.state` values in Discovery `dlp.v2.json` `GooglePrivacyDlpV2DlpJob`; the `google.cloud.dlp_v2.DlpJob.JobState` spelling is from the source's Python samples on https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-storage, retrieved 2026-11-28) and with `TimeoutError` after `timeout` seconds. Use a disposable project; the sample sends real requests and creates a job.
 - The source also shows C#, Go, Java, Node.js and PHP samples (omitted).
 - Sample data (an email address) is the source's example data.
 - Source: https://docs.cloud.google.com/sensitive-data-protection/docs/how-to-hybrid-jobs (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

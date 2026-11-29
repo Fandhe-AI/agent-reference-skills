@@ -12,6 +12,8 @@ Re-identification risk analysis (risk analysis) analyzes sensitive data to find 
 
 Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/visualizing_re-id_risk (the `riskJob` body of a `POST https://dlp.googleapis.com/v2/projects/dlp-demo-2/dlpJobs` request).
 
+Adapted (not in the official docs): the entity ID and quasi-identifier column names are changed from `id` and `job_title` to `user_id` and `title`, the column names of the example dataset.
+
 ```json
 {
   "riskJob": {
@@ -24,7 +26,7 @@ Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/
       "kAnonymityConfig": {
         "entityId": {
           "field": {
-            "name": "id"
+            "name": "user_id"
           }
         },
         "quasiIds": [
@@ -32,7 +34,7 @@ Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/
             "name": "age"
           },
           {
-            "name": "job_title"
+            "name": "title"
           }
         ]
       }
@@ -81,6 +83,7 @@ Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/
 - Delta-presence worked example from the source: two rows (85942, 72) where about 2 people aged 72 live in ZIP 85942, and one row (62083, 53) where about 5 people aged 53 live in ZIP 62083; the dataset doesn't satisfy delta-presence for any delta strictly smaller than 1. After removing the age from the two 85942 rows (80 people live in ZIP 85942), delta is about 2 / 80 = 2.5% for those records and about 1 / 5 = 20% for the 62083 record, so the dataset has a delta-presence value of around 20%.
 - Typical uses listed in the source: quantify re-identification vulnerability before sharing data, evaluate disclosure risk against population benchmarks (k-map against public demographic datasets such as US Census data), assess membership disclosure sensitivity with delta-presence, and optimize bucketing, date-shifting and tokenization transformations.
 - Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/visualizing_re-id_risk
+- Corrected from the official docs: the source JSON uses `"entityId": {"field": {"name": "id"}}` and the quasi-identifier `"name": "job_title"`, while that page's example table and prose name the columns `user_id` and `title` (the prose says the JSON identifies the entity ID as the `user_id` column and the two quasi-identifiers as the `age` and `title` columns); with the source names the job could not resolve the columns of that table, so the JSON uses `user_id` and `title`.
 - Results saved to BigQuery use BigQuery (see the `gcp-bigquery` skill for table handling).
 - Source: https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-risk-analysis (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

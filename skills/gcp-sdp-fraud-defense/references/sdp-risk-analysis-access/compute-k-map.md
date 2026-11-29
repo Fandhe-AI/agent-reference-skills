@@ -10,7 +10,7 @@ k-map is similar to k-anonymity, except that it assumes the attacker most likely
 
 ### Create the risk job
 
-Compose a request to the `projects.dlpJobs` resource, where `PROJECT_ID` is your project identifier. The body is a `RiskAnalysisJobConfig`.
+Compose a request to the `projects.dlpJobs` resource, where `PROJECT_ID` is your project identifier. The body is a `CreateDlpJobRequest` whose `riskJob` field holds the `RiskAnalysisJobConfig` (Discovery `dlp.v2.json` `GooglePrivacyDlpV2CreateDlpJobRequest`), as in the `{"riskJob": {...}}` example on [visualizing-re-id-risk.md](./visualizing-re-id-risk.md). The Python sample below passes the same config as `risk_job`.
 
 ```text
 https://dlp.googleapis.com/v2/projects/PROJECT_ID/dlpJobs
@@ -127,7 +127,8 @@ GET https://dlp.googleapis.com/v2/projects/PROJECT_ID/dlpJobs/JOB_ID
 
 ## Notes
 
-- `RiskAnalysisJobConfig` is composed of a `PrivacyMetric` (where you specify a `KMapEstimationConfig`), a `BigQueryTable` (`projectId`, `datasetId`, `tableId` of the table to scan) and a set of one or more `Action` objects, run in the order given at the completion of the job: `SaveFindings` (saves the results to a BigQuery table), `PublishToPubSub` (publishes a notification to a Pub/Sub topic), `PublishSummaryToCscc` (saves a results summary to Security Command Center), `JobNotificationEmails` (sends you an email with results) and `PublishToStackdriver` (saves results to Google Cloud Observability).
+- `RiskAnalysisJobConfig` is composed of a `PrivacyMetric` (where you specify a `KMapEstimationConfig`), a `BigQueryTable` (`projectId`, `datasetId`, `tableId` of the table to scan) and a set of one or more `Action` objects, run in the order given at the completion of the job: `SaveFindings` (saves the results to a BigQuery table), `PublishToPubSub` (publishes a notification to a Pub/Sub topic) and `JobNotificationEmails` (sends you an email with results).
+- Corrected from the official docs: this page also lists `PublishSummaryToCscc` ("Saves a results summary to Security Command Center") and `PublishToStackdriver` ("Saves results to Google Cloud Observability") as actions of the risk job. The actions table on https://docs.cloud.google.com/sensitive-data-protection/docs/concepts-actions (retrieved 2026-11-28) marks "Publish to Security Command Center" and "Publish to Cloud Monitoring" as unavailable for risk analysis, and Discovery `dlp.v2.json` `GooglePrivacyDlpV2PublishSummaryToCscc` says "Compatible with: Inspect" (while `SaveFindings` and `PublishToPubSub` say "Compatible with: Inspect, Risk"), so only the three actions above are listed (see [concepts-actions.md](../sdp-scan-scheduling-hybrid-actions/concepts-actions.md)).
 - `KMapEstimationConfig`: `quasiIds[]` is required: `TaggedField` objects considered to be quasi-identifiers to scan and use to compute k-map; no two columns can have the same tag. A tag can be an infoType (Sensitive Data Protection uses the relevant public dataset as a statistical model of population, including US ZIP codes, region codes, ages and genders), a custom infoType (a custom tag that indicates an `AuxiliaryTable` with statistical information about the possible values of the column), or the `inferred` tag (if no semantic tag is indicated; the statistical model is inferred from the distribution of values in the input data). `regionCode` is an ISO 3166-1 alpha-2 region code for statistical modeling, required if no column is tagged with a region-specific infoType (for example, a US ZIP code) or a region code. `auxiliaryTables[]` are `AuxiliaryTable` objects; each custom tag used to tag a quasi-identifier column (from `quasiIds[]`) must appear in exactly one column of one auxiliary table.
 - Depending on the type of data, Sensitive Data Protection estimates the re-identification dataset from publicly available datasets (for example, from the US Census), a custom statistical model (for example, one or more BigQuery tables that you specify), or by extrapolating from the distribution of values in your input dataset. This is in contrast to the other risk analysis methods, in which the attack dataset is explicitly known.
 - Only the DLP API or supported client libraries can compute k-map values; Sensitive Data Protection in the Google Cloud console does not support it.
@@ -135,7 +136,7 @@ GET https://dlp.googleapis.com/v2/projects/PROJECT_ID/dlpJobs/JOB_ID
 - If there are configuration or permission issues with the Pub/Sub topic, Sensitive Data Protection retries sending the notification for up to two weeks, then discards it.
 - The Python sample waits only `timeout` seconds (default 300) for the Pub/Sub notification and prints a message if none arrives. The Go, Java and PHP samples in the source suggest an asynchronous execution model such as Cloud Functions for long jobs.
 - The source also shows Go, Java, Node.js, PHP and C# samples and a REST-only description of the job config (omitted).
-- Pub/Sub is in the `gcp-messaging-workflows` skill; Security Command Center is in `gcp-security-compliance`.
+- Pub/Sub is in the `gcp-messaging-workflows` skill.
 - Name: Sensitive Data Protection was formerly Cloud Data Loss Prevention (Cloud DLP); the API stays `dlp.googleapis.com`.
 - Source: https://docs.cloud.google.com/sensitive-data-protection/docs/compute-k-map (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
