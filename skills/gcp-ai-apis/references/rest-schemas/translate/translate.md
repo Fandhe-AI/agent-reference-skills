@@ -115,7 +115,7 @@ Message types referenced by the methods listed under `references/rest/translate/
 
 - An array of languages which we detect for the given text The most likely language list first.
 - Version: v2
-- Type: array
+- Type: array; each element is an object with the fields in the table below (`[]` stands for an element of the array)
 
 ### `DocumentInputConfig`
 
@@ -649,6 +649,14 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `detections` | `array<DetectionsResource>` | A detections contains detection results of several text |
+
+### `DetectionsResource` fields
+
+| Field | Type | Description |
+|---|---|---|
+| `[].confidence` | number (float) | The confidence of the detection result of this language. |
+| `[].isReliable` | boolean | A boolean to indicate is the language detection result reliable. |
+| `[].language` | string | The language we detected. |
 
 ### `DocumentInputConfig` fields
 
