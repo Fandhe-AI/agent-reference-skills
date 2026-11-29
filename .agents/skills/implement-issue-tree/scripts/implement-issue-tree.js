@@ -8811,14 +8811,13 @@ const c=I
 const d=bB(x,f?.unresolvedComments)
 
 u=je(u,f?.unresolvedComments,o+ 1,s)
+
 const e=sD(v,f?.unresolvedComments)
-v=e.entries
-if(e.dropped>0)BV(a,`箇所ごとの巡回数の保存上限（${tY}）を超えた path ${e.dropped} 件は数えない`)
 
 let g=null
 let h=null
 try{
-g=await agent(BW(a,b,f,true,d,{history:u,pathRounds:v}),{label:`fix:#${a.number}`,phase:'Implement', ...LF('fix','sonnet'),effort:'medium',schema:Zo,isolation:'worktree'})
+g=await agent(BW(a,b,f,true,d,{history:u,pathRounds:e.entries}),{label:`fix:#${a.number}`,phase:'Implement', ...LF('fix','sonnet'),effort:'medium',schema:Zo,isolation:'worktree'})
 }catch(e){
 h=e
 }
@@ -8862,6 +8861,8 @@ zB(a,b)
 Ej(a.number,g?.worktreePath,'fix-terminal')
 return await U(b)
 }
+v=e.entries
+if(e.dropped>0)BV(a,`箇所ごとの巡回数の保存上限（${tY}）を超えた path ${e.dropped} 件は数えない`)
 o++
 
 y=g.pushed===true
