@@ -19,7 +19,7 @@ Reference architecture for a multi-tier application on Compute Engine VMs in mul
 - **Highly available application with users within a geographic area**: "We recommend a regional deployment architecture for applications that need robustness against zone outages but can tolerate some downtime caused by region outages." The application keeps running if at least one functioning component with adequate capacity exists in every tier.
 - **Low latency for application users**: if all users are within a single geographic area such as a country, deploy in the region closest to them.
 - **Low-latency networking between application components**: for example batch computing; inter-resource traffic stays within the region with no cross-region data transfer costs (intra-region network costs still apply).
-- **Compliance with data residency requirements**: for example, if a country in Europe requires all user data be stored and accessed in data centers physically within Europe, run the application in a Google Cloud region in Europe.
+- **Compliance with data residency requirements**: for example, "a country in Europe might require that all user data be stored and accessed in data centers that are located physically within Europe. To meet this requirement, you can run the application in a Google Cloud region in Europe."
 
 ### System design
 

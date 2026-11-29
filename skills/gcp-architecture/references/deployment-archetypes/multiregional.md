@@ -27,7 +27,7 @@ In the multi-regional archetype the application runs in two or more Google Cloud
 
 #### Compliance with data residency and sovereignty requirements
 
-- Can help meet data residency and operational sovereignty requirements. Example: deploy to Google Cloud regions in Europe and use DNS with a geofenced routing policy to route traffic to the appropriate region.
+- Can help meet data residency and operational sovereignty requirements. Example: "a country in Europe might require that all user data be stored and accessed in data centers that are located physically within the country. You can deploy the application to Google Cloud regions in Europe and use DNS with a geofenced routing policy to route traffic to the appropriate region." (see Notes).
 
 ### Design considerations
 
@@ -40,6 +40,7 @@ In the multi-regional archetype the application runs in two or more Google Cloud
 
 ## Notes
 
+- Data residency example: the requirement in the source's example is data centers "located physically within the country", and the source links the list of Google Cloud locations in Europe (https://cloud.google.com/about/locations#europe). A region elsewhere in Europe does not meet a requirement to keep data within one country; to meet the example requirement, the regions that hold that country's user data must be located in that country, with the geofenced routing policy sending its users there (editorial clarification of the source's example).
 - Source inconsistency: the architecture section says "user requests are routed to regional load balancers by using DNS routing policies" and that during an outage "DNS routes user requests to the load balancer in the other region", while the low-latency use case says "the global load balancer sends requests that originate in that region to another region". The two statements describe different failover mechanisms; the architecture this page describes (and the distinction from the global archetype in global.md) uses DNS routing policies in front of regional load balancers.
 - Source: https://docs.cloud.google.com/architecture/deployment-archetypes/multiregional (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Geofenced DNS routing policy: https://docs.cloud.google.com/dns/docs/policies-overview#geo-fenced-policy (setup belongs to gcp-networking).
