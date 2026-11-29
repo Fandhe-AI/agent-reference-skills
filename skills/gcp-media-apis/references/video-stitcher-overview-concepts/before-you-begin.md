@@ -32,6 +32,7 @@ gcloud auth activate-service-account --key-file PATH_TO_YOUR_SERVICE_KEY
 
 ## Notes
 
+- The source's check runs `gcloud auth application-default print-access-token` right after `gcloud init`. The gcloud CLI 593.0.0 help says this command prints a token for the current Application Default Credential (ADC), which is set by `gcloud auth application-default login`, `gcloud auth login --cred-file=/path/to/cred/file --update-adc` or the `GOOGLE_APPLICATION_CREDENTIALS` environment variable; if the check fails after `gcloud init`, set up ADC with one of these first.
 - To create the service account you need the Create Service Accounts IAM role (`roles/iam.serviceAccountCreator`) and the Project IAM Admin role (`roles/resourcemanager.projectIamAdmin`).
 - Grant the **Video Stitcher User** role (`roles/videostitcher.user`) to the service account.
 - Create a **separate** service account with only permission to create a session, because an OAuth token is passed to a client application; a leaked token then cannot compromise resources such as VOD/live configs or CDN keys.

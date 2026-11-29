@@ -119,7 +119,7 @@ skills/gcp-dialogflow/
 
 同じ AI API 群の兄弟スキル:
 
-- `gcp-ai-apis`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Speech-to-Text・Text-to-Speech・Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision・AI Commerce Search（Retail API）・Talent Solution。gcloud `ml` と、その各 API の REST・IAM もそちら。Dialogflow の音声入力が使う Speech 側の設定（本スキルは `speech-models` / `speech-adaptation` で Dialogflow 側の設定のみ）
+- `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision・AI Commerce Search（Retail API）・Talent Solution。gcloud `ml` と、その各 API の REST・IAM もそちら。Dialogflow の音声入力が使う Speech 側の設定（本スキルは `speech-models` / `speech-adaptation` で Dialogflow 側の設定のみ）
 - `gcp-media-apis` — Transcoder API・Live Stream API・Video Stitcher API
 - `gcp-sdp-fraud-defense` — Sensitive Data Protection（旧 Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）。Dialogflow の redaction が使う DLP のテンプレートの本体はそちら
 

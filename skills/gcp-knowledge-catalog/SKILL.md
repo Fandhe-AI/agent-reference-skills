@@ -138,7 +138,7 @@ skills/gcp-knowledge-catalog/
 - `gcp-bigquery` — BigQuery 本体・GoogleSQL・BigLake / Lakehouse。Policy Tag Manager（policy tag による列レベルのアクセス制御・動的データマスキング）と、`gcloud data-catalog`・REST（`datacatalog`）・IAM（`datacatalog`）の機械生成ページもこちら。本スキルの品質スキャン・プロファイリングは BigQuery テーブルを対象にするが、テーブルそのものの扱いは `gcp-bigquery`
 - `gcp-storage` — Cloud Storage のバケット・オブジェクト。本スキルは Cloud Storage を catalog の entry にする discovery（`search-discovery`）のみ
 - `gcp-databases-relational` / `gcp-databases-nosql` — Cloud SQL・Spanner・Bigtable 等のデータベース本体。本スキルはそれらを検索・カタログの対象の entry として扱う側
-- `gcp-security` — Cloud KMS（CMEK の鍵）・VPC Service Controls（Access Context Manager）。本スキルは Knowledge Catalog 側の CMEK・perimeter の設定（`security-monitoring-data-catalog`）。Sensitive Data Protection は `gcp-ai-apis`（予定）
+- `gcp-security` — Cloud KMS（CMEK の鍵）・VPC Service Controls（Access Context Manager）。本スキルは Knowledge Catalog 側の CMEK・perimeter の設定（`security-monitoring-data-catalog`）。Sensitive Data Protection は `gcp-sdp-fraud-defense`
 - `gcp-security-compliance` — Security Command Center・Assured Workloads 等のコンプライアンス
 - `gcp-observability` — Cloud Logging・Cloud Monitoring・監査ログ全般。本スキルは Knowledge Catalog の監査ログのメソッド・metrics・DCU コストの確認
 - `gcp-foundation` — IAM の基礎・リソース階層・プロジェクト・サービス有効化。本スキルは Knowledge Catalog / Data Lineage 固有のロール・権限

@@ -10,8 +10,10 @@ Google Cloud Fraud Defense (formerly reCAPTCHA Enterprise) offers role-based acc
 
 Borrowed example of a call that needs the `recaptchaenterprise.keys.list` permission (listed under API permissions below):
 
+Adapted (not in the official docs): the source starts the command with a `$ ` shell prompt, which a shell would run as a command named `$`; the prompt is removed.
+
 ```bash
-$ gcloud recaptcha keys list
+gcloud recaptcha keys list
 ```
 
 ## Options / Props
@@ -50,6 +52,7 @@ Permissions the caller needs for each method of `recaptchaenterprise.googleapis.
 ## Notes
 
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/recaptcha/keys/list (gcloud 593.0.0 help)
+- Corrected from the official docs: the help example is written `$ gcloud recaptcha keys list` with a leading shell prompt.
 - Creating and annotating assessments is what the Agent role grants ("Access to create and annotate reCAPTCHA Enterprise assessments"; https://docs.cloud.google.com/recaptcha/docs/create-assessment-website lists it as the required role). The Admin and Editor roles also grant key and policy changes, including `recaptchaenterprise.keys.delete` and `recaptchaenterprise.keys.retrievelegacysecretkey`.
 - VPC Service Controls supports Fraud Defense for additional access control on the reCAPTCHA APIs; see https://docs.cloud.google.com/vpc-service-controls/docs/supported-products#table_recaptcha_enterprise. VPC Service Controls itself is covered by the `gcp-security` skill and IAM in general by `gcp-foundation`.
 - Grant roles as in https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access; custom roles: https://docs.cloud.google.com/iam/docs/creating-custom-roles.

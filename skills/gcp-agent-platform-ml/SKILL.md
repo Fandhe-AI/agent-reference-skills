@@ -1,7 +1,7 @@
 ---
 name: gcp-agent-platform-ml
 description: >
-  Google Cloud (GCP) の Agent Platform（旧 Vertex AI）の ML 運用側。custom training・hyperparameter tuning・Vizier・Managed Training Clusters・Ray・endpoint / batch inference・Model Registry・Model Monitoring・Pipelines (KFP)・Feature Store・Experiments / TensorBoard・Workbench・Colab Enterprise、gcloud colab / workbench / notebooks。生成 AI 側は gcp-agent-platform、Vision / Speech は gcp-ai-apis（予定）
+  Google Cloud (GCP) の Agent Platform（旧 Vertex AI）の ML 運用側。custom training・hyperparameter tuning・Vizier・Managed Training Clusters・Ray・endpoint / batch inference・Model Registry・Model Monitoring・Pipelines (KFP)・Feature Store・Experiments / TensorBoard・Workbench・Colab Enterprise、gcloud colab / workbench / notebooks。生成 AI 側は gcp-agent-platform、Vision / Speech は gcp-ai-apis
 user-invocable: false
 ---
 
@@ -134,7 +134,8 @@ skills/gcp-agent-platform-ml/
 ## 他スキルとの使い分け
 
 - `gcp-agent-platform` — Agent Platform の生成 AI 側（Gemini・Gen AI SDK・Model Garden・生成モデルの tuning・Gen AI evaluation service・Agent Runtime・RAG Engine・Vector Search）と、online inference の基本（endpoint の種類の選択・API によるデプロイ・オンライン推論）・Model Registry と ML Diagnostics の基本。さらに**機械生成の `aiplatform` の REST（ML 運用側のメソッドを含む）・gcloud `ai` / `ai-platform`・IAM `aiplatform`** をすべて保持する。本スキルは ML 運用側の手書きガイドと `notebooks` / `colaboratory` / `colab` / `workbench` の機械生成を担当し、重複して収録しない
-- `gcp-ai-apis`（予定）— Speech-to-Text・Text-to-Speech・Translation・Vision・Video Intelligence・Natural Language・Document AI・Dialogflow・Agent Assist・Vertex AI Vision（現 Agent Platform Vision）
+- `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Translation・Vision・Video Intelligence・Natural Language・Document AI・Vertex AI Vision（現 Agent Platform Vision）
+- `gcp-dialogflow` — Dialogflow（CX / ES）・Agent Assist
 - `gcp-architecture`（予定）— アーキテクチャ ガイド
 - `gcp-bigquery` — BigQuery と BigQuery ML
 - `gcp-data-pipelines` — Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Airflow・Datastream
@@ -167,7 +168,7 @@ skills/gcp-agent-platform-ml/
 - Workbench / Colab Enterprise のノートブック実行のスケジュールのガイド（gcloud の `executions` / `schedules` は機械生成に収録）
 - 大規模なチュートリアル（オンプレミスから Pipelines への PSC 接続、AutoML の推論ページ、ML Metadata の `managing-metadata` 等）
 - managed notebooks / user-managed notebooks のガイド（終了済み。docs も残っていない）
-- Vertex AI Vision（現 Agent Platform Vision）のガイドは `gcp-ai-apis`（予定）。Visual Inspection AI は公式のガイド・Discovery・gcloud グループが無く、状態は一次情報で未確認。本スキルは IAM ページ（`visualinspection`）のみ収録
+- Vertex AI Vision（現 Agent Platform Vision）のガイドは `gcp-ai-apis`。Visual Inspection AI は公式のガイド・Discovery・gcloud グループが無く、状態は一次情報で未確認。本スキルは IAM ページ（`visualinspection`）のみ収録
 - オープンソースの Ray on GKE
 - Console の操作手順の細部（各ページの Notes に省略した形式を記載）
 

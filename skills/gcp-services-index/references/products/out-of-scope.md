@@ -18,8 +18,11 @@ These products are not covered by any gcp-* skill (status: 対象外). Use the o
 | Browser | — | — | — | `browser.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/browser | 対象外 |
 | Care Studio | — | — | — | `carestudio.` | 2 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/carestudio | 対象外 |
 | Cloud Healthcare API | `healthcare.googleapis.com` (v1, v1beta1) | Manage, store, and access healthcare data in Google Cloud Platform. | `healthcare` | `healthcare.` | 32 | — | — | https://cloud.google.com/healthcare | 対象外 |
+| Cloud IoT | — | — | — | `cloudiot.` | 1 | — | Shut down | https://docs.cloud.google.com/iam/docs/roles-permissions/cloudiot | 対象外 |
 | Cloud Life Sciences | — | — | — | `genomics.`, `lifesciences.` | 10 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/lifesciences | 対象外 |
+| Cloud Optimization | — | — | — | `cloudoptimization.` | 4 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/cloudoptimization | 対象外 |
 | Cloud Tool Results | — | — | — | — | 0 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/cloudtoolresults | 対象外 |
+| Content Warehouse | `contentwarehouse.googleapis.com` (v1) | — | — | `contentwarehouse.` | 7 | — | Shut down | https://cloud.google.com/document-warehouse | 対象外 |
 | Data Studio | — | — | — | `datastudio.`, `lookerstudio.` | 11 | Looker Studio | — | https://docs.cloud.google.com/iam/docs/roles-permissions/datastudio | 対象外 |
 | Device Streaming API | — | — | — | `devicestreaming.` | 2 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/devicestreaming | 対象外 |
 | Enterprise Knowledge Graph | — | — | — | `enterpriseknowledgegraph.` | 4 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/enterpriseknowledgegraph | 対象外 |
@@ -48,6 +51,7 @@ These products are not covered by any gcp-* skill (status: 対象外). Use the o
 | Firebase Security Rules | `firebaserules.googleapis.com` (v1) | Creates and manages rules that determine when a Firebase Rules-enabled service should permit a request. | — | `firebaserules.` | 4 | — | — | https://firebase.google.com/docs/storage/security | 対象外 |
 | Firebase Storage | `firebasestorage.googleapis.com` (v1beta) | The Cloud Storage for Firebase API enables programmatic management of Cloud Storage buckets for use in Firebase projects | — | `firebasestorage.` | 3 | — | — | https://firebase.google.com/docs/storage | 対象外 |
 | Firebase Test Lab | — | — | — | `cloudtestservice.` | 6 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/cloudtestservice | 対象外 |
+| FleetEngine | — | — | — | `fleetengine.` | 12 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/fleetengine | 対象外 |
 | Game Servers | — | — | — | `gameservices.` | 1 | — | Shut down | https://docs.cloud.google.com/iam/docs/roles-permissions/gameservices | 対象外 |
 | Google Analytics | — | — | — | — | 0 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseanalytics | 対象外 |
 | Google Earth | — | — | — | `earth.` | 4 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/earth | 対象外 |
@@ -68,9 +72,13 @@ These products are not covered by any gcp-* skill (status: 対象外). Use the o
 | Payments Reseller Subscription | `paymentsresellersubscription.googleapis.com` (v1) | — | — | `paymentsresellersubscription.` | 9 | — | — | https://developers.google.com/payments/reseller/subscription/ | 対象外 |
 | Proximity Beacon | — | — | — | `proximitybeacon.` | 7 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/proximitybeacon | 対象外 |
 | Remoting Cloud | — | — | — | `remotingcloud.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/remotingcloud | 対象外 |
+| Route Optimization | — | — | — | `routeoptimization.` | 4 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/routeoptimization | 対象外 |
+| Speaker ID | — | — | — | `speakerid.` | 4 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/speakerid | 対象外 |
 | Spectrum Access System (SAS) | — | — | — | `spectrumsas.` | 1 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/spectrumsas | 対象外 |
+| Stream | — | — | — | `stream.` | 6 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/stream | 対象外 |
 | Subscribe with Google | — | — | — | `subscribewithgoogledeveloper.` | 3 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/subscribewithgoogledeveloper | 対象外 |
 | Subscription Linking | `readerrevenuesubscriptionlinking.googleapis.com` (v1) | readerrevenuesubscriptionlinking.googleapis.com API. | — | `readerrevenuesubscriptionlinking.` | 3 | — | — | https://developers.google.com/news/subscribe/subscription-linking/overview | 対象外 |
+| Telco Automation API | — | — | — | `telcoautomation.` | 8 | — | — | https://docs.cloud.google.com/iam/docs/roles-permissions/telcoautomation | 対象外 |
 
 ```bash
 gcloud --help
@@ -83,8 +91,18 @@ The command shows the top-level help, which lists the GA command groups. Every t
 - Product list: IAM roles-permissions service pages (329 services) as of 2026-11-14.
 - REST service, version list, Overview and Docs come from Discovery documents (googleapis/google-api-python-client@ff2498706a01); products without a Discovery document show "—".
 - gcloud groups from `gcloud meta list-commands` (593.0.0); the column is filled only where the group name equals the IAM service name. The full group assignment is in `references/gcloud-groups/assignment.md`.
+- 対象外の理由（Cloud IoT、`cloudiot`）: 2023-08-16 に終了（`../lifecycle/shutdown-and-deprecated.md` の `cloudiot` の行）。docs も無い（`https://docs.cloud.google.com/iot/docs` は 404、2026-11-28 に確認）。
+- 対象外の理由（Cloud Optimization、`cloudoptimization`）: docs が無い（`https://docs.cloud.google.com/optimization/docs` は 404、`https://cloud.google.com/optimization` は `/ai` へリダイレクト、2026-11-28 に確認）。Route Optimization への移行は原文で確認できず、移行先も Maps。
+- 対象外の理由（Content Warehouse、`contentwarehouse`）: 2025-01-16 に終了（`../lifecycle/shutdown-and-deprecated.md` の `contentwarehouse` の行）。docs は残るが製品は使えない。REST・IAM の機械生成も作らない。
+- 対象外の理由（FleetEngine、`fleetengine`）: docs は Google Maps Platform 側（https://developers.google.com/maps/documentation/mobility/fleet-engine/essentials 、`https://docs.cloud.google.com/fleet-engine/docs` は 404、2026-11-28 に確認）。Maps Platform は gcp-* の対象外。
+- 対象外の理由（Route Optimization、`routeoptimization`）: docs は Google Maps Platform 側（https://developers.google.com/maps/documentation/route-optimization 、`https://docs.cloud.google.com/route-optimization/docs` は 404、2026-11-28 に確認）。Maps Platform は gcp-* の対象外。
+- 対象外の理由（Speaker ID、`speakerid`）: docs が無く（`speaker-id` の docs は 404、`https://cloud.google.com/speaker-id` は `/gemini-enterprise-cx` へリダイレクト）、現行の Services Summary https://cloud.google.com/terms/services にも無い（2026-11-28 に確認）。
+- 対象外の理由（Stream、`stream`）: Immersive Stream。docs が無く（`stream` の docs は 404、`immersive-stream/docs` は `/docs/ai-ml` へリダイレクト）、現行の Services Summary https://cloud.google.com/terms/services にも無い（2026-11-28 に確認）。
+- 対象外の理由（Telco Automation API、`telcoautomation`）: 業界別 API（製品メニューの "Industry Specific"。Services Summary https://cloud.google.com/terms/services では Networking の節）。業界別 API は gcp-* の対象外。docs（https://docs.cloud.google.com/telecom-network-automation/docs/overview ）は 12 件、IAM の役割は Beta（2026-11-28 に確認）。
+- Lifecycle (Cloud IoT): Shut down. Dates: IoT Core discontinued August 16, 2023 (not accepting new customers); Eventarc table: deprecated August 16, 2022, shutdown August 16, 2023. Source: https://cloud.google.com/terms/services/index-20230712 (retrieved 2026-11-28).
+- Lifecycle (Content Warehouse): Shut down. Dates: deprecated January 16, 2024 (Document AI deprecation table); no longer available after January 16, 2025. Source: https://docs.cloud.google.com/document-warehouse/docs/release-notes.md.txt (retrieved 2026-11-28).
 - Lifecycle (Game Servers): Shut down. Dates: date not stated on official pages found. Source: https://status.cloud.google.com/summary (retrieved 2026-11-14).
-- Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
+- Lifecycle information covers only products confirmed against official pages as of 2026-11-14 (Cloud IoT: 2026-11-28) (Content Warehouse: 2026-11-28) (see `../lifecycle/shutdown-and-deprecated.md`); a product without a Lifecycle entry is not confirmed to be available. Check the official product page before use.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14; content licensed under CC BY 4.0, code samples under Apache 2.0, https://developers.google.com/site-policies).
 
 ## Related

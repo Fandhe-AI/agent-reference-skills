@@ -132,6 +132,7 @@ Full lists of fields, enriched fields and normalized fields, as listed in the so
 - In the pretrained versions table, the source lists additional fields per version under "Show fields"; they are named in the last column.
 - Supported regions for Enterprise Document OCR, Custom Extractor, Form Parser, Custom Classifier, Custom Splitter: `asia-south1`, `asia-southeast1`, `australia-southeast1`, `eu`, `europe-west2`, `europe-west3`, `northamerica-northeast1`, `us`.
 - Supported regions for Layout Parser: `eu`, `us`.
+- Source inconsistency: the Layout Parser table of the Document AI regions page lists per version `us` and `eu` for v1.0, `europe-west4` and `us-central1` for v1.5 and v1.5 Pro, and `Global` for v1.6 and v1.6 Pro (https://docs.cloud.google.com/document-ai/docs/regions, retrieved 2026-11-28); check the region of the processor version you use.
 - Supported regions for Bank Statement, W2, Identity Document Proofing, Pay Slip, US Driver License: `eu`, `us`.
 - Supported regions for Expense Parser: `asia-southeast1`, `australia-southeast1`, `eu`, `northamerica-northeast1`, `us`.
 - Supported regions for Invoice Parser: `asia-south1`, `asia-southeast1`, `australia-southeast1`, `eu`, `northamerica-northeast1`, `us`.

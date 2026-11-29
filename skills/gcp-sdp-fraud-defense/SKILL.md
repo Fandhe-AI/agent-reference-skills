@@ -120,8 +120,8 @@ skills/gcp-sdp-fraud-defense/
 
 同じファミリーの 3 スキル:
 
-- `gcp-ai-apis`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Speech-to-Text・Text-to-Speech・Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision・AI Commerce Search（Retail API）・Cloud Talent Solution。gcloud `ml` と該当 REST・IAM を持つ
-- `gcp-dialogflow`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Dialogflow CX / ES・Agent Assist。gcloud `alpha dialogflow`・REST `dialogflow`・IAM `dialogflow`
+- `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision・AI Commerce Search（Retail API）・Cloud Talent Solution。gcloud `ml` と該当 REST・IAM を持つ
+- `gcp-dialogflow` — Dialogflow CX / ES・Agent Assist。gcloud `alpha dialogflow`・REST `dialogflow`・IAM `dialogflow`
 - `gcp-media-apis` — Transcoder API・Live Stream API・Video Stitcher API。gcloud `transcoder` / `alpha media`・REST `transcoder`・IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`
 
 その他のスキル:

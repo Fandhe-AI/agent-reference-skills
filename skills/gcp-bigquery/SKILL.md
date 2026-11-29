@@ -243,7 +243,7 @@ skills/gcp-bigquery/
 - `gcp-databases-relational` — 連携クエリ（`EXTERNAL_QUERY`）の接続先になる Cloud SQL・AlloyDB・Spanner。本スキルは BigQuery 側の連携クエリと Connections API
 - `gcp-databases-nosql` — Bigtable・Firestore などの NoSQL（外部テーブル・エクスポートの対象）。本スキルは BigQuery 側
 - `gcp-messaging-workflows` — Pub/Sub の BigQuery subscription・topic・subscription。continuous queries のエクスポート先の Pub/Sub トピックの設定もそちら。本スキルは BigQuery からの Pub/Sub へのエクスポートと、データセット側
-- `gcp-security` — Cloud KMS の鍵（CMEK の鍵・Autokey）・VPC Service Controls の perimeter・Secret Manager。Sensitive Data Protection は `gcp-security` の記述では `gcp-ai-apis`（予定）。本スキルは BigQuery 側の CMEK の設定と VPC Service Controls の制約
+- `gcp-security` — Cloud KMS の鍵（CMEK の鍵・Autokey）・VPC Service Controls の perimeter・Secret Manager。Sensitive Data Protection は `gcp-sdp-fraud-defense`。本スキルは BigQuery 側の CMEK の設定と VPC Service Controls の制約
 - `gcp-security-compliance` — Security Command Center・Assured Workloads・Access Transparency 等。SCC の検出結果の BigQuery へのエクスポートはそちら
 - `gcp-observability` — Cloud Logging のログシンク（BigQuery への出力）・Cloud Monitoring・Observability Analytics の linked dataset。本スキルは BigQuery 自身の監査ログとモニタリング指標
 - `gcp-foundation` — IAM の基礎・サービスアカウント・リソース階層・Cloud Billing のデータの BigQuery エクスポート。本スキルは BigQuery 固有のロールとアクセス制御
@@ -256,7 +256,8 @@ skills/gcp-bigquery/
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 - `gcp-data-pipelines` — Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Service for Apache Airflow（旧 Cloud Composer）・Datastream。BigQuery から使う Spark（Spark プロシージャ）のガイドは本スキルに収録せず、`gcp-data-pipelines` の `spark-connectors-bigquery` にある
 - `gcp-agent-platform` — Agent Platform（旧 Vertex AI）。BigQuery ML のリモートモデルの接続先エンドポイント・Model Registry
-- `gcp-ai-apis`（予定）— AI 系 API（Sensitive Data Protection 等）
+- `gcp-sdp-fraud-defense` — Sensitive Data Protection（旧 Cloud DLP）
+- `gcp-ai-apis` — AI 系 API（Speech-to-Text・Translation・Natural Language・Vision・Document AI 等）
 - `google-gemini-api` — Gemini Developer API・Google GenAI SDK。BigQuery の `AI.GENERATE` / `ML.GENERATE_TEXT` は BigQuery 経由でモデルを呼ぶ別の機能で、本スキル
 - `drizzle` / `mssql` — 別の SQL ダイアレクトと ORM / クライアント。本スキルは GoogleSQL
 - `supabase` — Postgres ベースの BaaS。本スキルの BigQuery とは別
