@@ -10,7 +10,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `dialogflow.projects.knowledgeBases.documents.reload`
 
@@ -18,7 +18,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+name}:reload`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2ReloadDocumentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2reloaddocumentrequest), [`GoogleCloudDialogflowV2beta1ReloadDocumentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1reloaddocumentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2ReloadDocumentRequest` (v2), `GoogleCloudDialogflowV2beta1ReloadDocumentRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `contentUri`, `smartMessagingPartialUpdate` (v2 only); `gcsSource` (v2beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.knowledgeBases.get`
@@ -27,7 +27,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2KnowledgeBase` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2knowledgebase), [`GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1knowledgebase)
+- Request: —; Response: `GoogleCloudDialogflowV2KnowledgeBase` (v2), `GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1)
 
 ### `dialogflow.projects.knowledgeBases.list`
 
@@ -35,7 +35,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/knowledgeBases`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListKnowledgeBasesResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listknowledgebasesresponse), [`GoogleCloudDialogflowV2beta1ListKnowledgeBasesResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listknowledgebasesresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListKnowledgeBasesResponse` (v2), `GoogleCloudDialogflowV2beta1ListKnowledgeBasesResponse` (v2beta1)
 
 ### `dialogflow.projects.knowledgeBases.patch`
 
@@ -43,7 +43,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2KnowledgeBase` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2knowledgebase), [`GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1knowledgebase); Response: [`GoogleCloudDialogflowV2KnowledgeBase` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2knowledgebase), [`GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1knowledgebase)
+- Request: `GoogleCloudDialogflowV2KnowledgeBase` (v2), `GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1); Response: `GoogleCloudDialogflowV2KnowledgeBase` (v2), `GoogleCloudDialogflowV2beta1KnowledgeBase` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.entityTypes.batchDelete`
 
@@ -51,7 +51,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entityTypes:batchDelete`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchDeleteEntityTypesRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchdeleteentitytypesrequest), [`GoogleCloudDialogflowV2beta1BatchDeleteEntityTypesRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchdeleteentitytypesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchDeleteEntityTypesRequest` (v2), `GoogleCloudDialogflowV2beta1BatchDeleteEntityTypesRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.entityTypes.batchUpdate`
 
@@ -59,7 +59,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entityTypes:batchUpdate`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchUpdateEntityTypesRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchupdateentitytypesrequest), [`GoogleCloudDialogflowV2beta1BatchUpdateEntityTypesRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchupdateentitytypesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchUpdateEntityTypesRequest` (v2), `GoogleCloudDialogflowV2beta1BatchUpdateEntityTypesRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.entityTypes.create`
 
@@ -67,7 +67,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2EntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2entitytype), [`GoogleCloudDialogflowV2beta1EntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1entitytype); Response: [`GoogleCloudDialogflowV2EntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2entitytype), [`GoogleCloudDialogflowV2beta1EntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1entitytype)
+- Request: `GoogleCloudDialogflowV2EntityType` (v2), `GoogleCloudDialogflowV2beta1EntityType` (v2beta1); Response: `GoogleCloudDialogflowV2EntityType` (v2), `GoogleCloudDialogflowV2beta1EntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.entityTypes.delete`
 
@@ -83,7 +83,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entities:batchCreate`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchCreateEntitiesRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchcreateentitiesrequest), [`GoogleCloudDialogflowV2beta1BatchCreateEntitiesRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchcreateentitiesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchCreateEntitiesRequest` (v2), `GoogleCloudDialogflowV2beta1BatchCreateEntitiesRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.entityTypes.entities.batchDelete`
 
@@ -91,7 +91,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entities:batchDelete`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchDeleteEntitiesRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchdeleteentitiesrequest), [`GoogleCloudDialogflowV2beta1BatchDeleteEntitiesRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchdeleteentitiesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchDeleteEntitiesRequest` (v2), `GoogleCloudDialogflowV2beta1BatchDeleteEntitiesRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.entityTypes.entities.batchUpdate`
 
@@ -99,7 +99,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entities:batchUpdate`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchUpdateEntitiesRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchupdateentitiesrequest), [`GoogleCloudDialogflowV2beta1BatchUpdateEntitiesRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchupdateentitiesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchUpdateEntitiesRequest` (v2), `GoogleCloudDialogflowV2beta1BatchUpdateEntitiesRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.entityTypes.get`
 
@@ -107,7 +107,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2EntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2entitytype), [`GoogleCloudDialogflowV2beta1EntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1entitytype)
+- Request: —; Response: `GoogleCloudDialogflowV2EntityType` (v2), `GoogleCloudDialogflowV2beta1EntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.entityTypes.list`
 
@@ -115,7 +115,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListEntityTypesResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listentitytypesresponse), [`GoogleCloudDialogflowV2beta1ListEntityTypesResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listentitytypesresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListEntityTypesResponse` (v2), `GoogleCloudDialogflowV2beta1ListEntityTypesResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.entityTypes.patch`
 
@@ -123,7 +123,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2EntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2entitytype), [`GoogleCloudDialogflowV2beta1EntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1entitytype); Response: [`GoogleCloudDialogflowV2EntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2entitytype), [`GoogleCloudDialogflowV2beta1EntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1entitytype)
+- Request: `GoogleCloudDialogflowV2EntityType` (v2), `GoogleCloudDialogflowV2beta1EntityType` (v2beta1); Response: `GoogleCloudDialogflowV2EntityType` (v2), `GoogleCloudDialogflowV2beta1EntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.create`
 
@@ -131,7 +131,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/environments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Environment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environment), [`GoogleCloudDialogflowV2beta1Environment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environment); Response: [`GoogleCloudDialogflowV2Environment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environment), [`GoogleCloudDialogflowV2beta1Environment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environment)
+- Request: `GoogleCloudDialogflowV2Environment` (v2), `GoogleCloudDialogflowV2beta1Environment` (v2beta1); Response: `GoogleCloudDialogflowV2Environment` (v2), `GoogleCloudDialogflowV2beta1Environment` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.delete`
 
@@ -147,7 +147,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Environment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environment), [`GoogleCloudDialogflowV2beta1Environment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environment)
+- Request: —; Response: `GoogleCloudDialogflowV2Environment` (v2), `GoogleCloudDialogflowV2beta1Environment` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.getHistory`
 
@@ -155,7 +155,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/history`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2EnvironmentHistory` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environmenthistory), [`GoogleCloudDialogflowV2beta1EnvironmentHistory` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environmenthistory)
+- Request: —; Response: `GoogleCloudDialogflowV2EnvironmentHistory` (v2), `GoogleCloudDialogflowV2beta1EnvironmentHistory` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.intents.list`
 
@@ -163,7 +163,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/intents`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListIntentsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listintentsresponse), [`GoogleCloudDialogflowV2beta1ListIntentsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listintentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListIntentsResponse` (v2), `GoogleCloudDialogflowV2beta1ListIntentsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.list`
 
@@ -171,7 +171,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/environments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListEnvironmentsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listenvironmentsresponse), [`GoogleCloudDialogflowV2beta1ListEnvironmentsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listenvironmentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListEnvironmentsResponse` (v2), `GoogleCloudDialogflowV2beta1ListEnvironmentsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.patch`
 
@@ -179,7 +179,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Environment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environment), [`GoogleCloudDialogflowV2beta1Environment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environment); Response: [`GoogleCloudDialogflowV2Environment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2environment), [`GoogleCloudDialogflowV2beta1Environment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1environment)
+- Request: `GoogleCloudDialogflowV2Environment` (v2), `GoogleCloudDialogflowV2beta1Environment` (v2beta1); Response: `GoogleCloudDialogflowV2Environment` (v2), `GoogleCloudDialogflowV2beta1Environment` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.contexts.create`
 
@@ -187,7 +187,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/contexts`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context); Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1); Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.contexts.delete`
 
@@ -203,7 +203,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: —; Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.contexts.list`
 
@@ -211,7 +211,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/contexts`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListContextsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listcontextsresponse), [`GoogleCloudDialogflowV2beta1ListContextsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listcontextsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListContextsResponse` (v2), `GoogleCloudDialogflowV2beta1ListContextsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.contexts.patch`
 
@@ -219,7 +219,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context); Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1); Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.deleteContexts`
 
@@ -235,7 +235,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+session}:detectIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2DetectIntentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2detectintentrequest), [`GoogleCloudDialogflowV2beta1DetectIntentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1detectintentrequest); Response: [`GoogleCloudDialogflowV2DetectIntentResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2detectintentresponse), [`GoogleCloudDialogflowV2beta1DetectIntentResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1detectintentresponse)
+- Request: `GoogleCloudDialogflowV2DetectIntentRequest` (v2), `GoogleCloudDialogflowV2beta1DetectIntentRequest` (v2beta1); Response: `GoogleCloudDialogflowV2DetectIntentResponse` (v2), `GoogleCloudDialogflowV2beta1DetectIntentResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.entityTypes.create`
 
@@ -243,7 +243,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype); Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1); Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.entityTypes.delete`
 
@@ -259,7 +259,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: —; Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.entityTypes.list`
 
@@ -267,7 +267,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListSessionEntityTypesResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listsessionentitytypesresponse), [`GoogleCloudDialogflowV2beta1ListSessionEntityTypesResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listsessionentitytypesresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListSessionEntityTypesResponse` (v2), `GoogleCloudDialogflowV2beta1ListSessionEntityTypesResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.environments.users.sessions.entityTypes.patch`
 
@@ -275,7 +275,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype); Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1); Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.export`
 
@@ -283,7 +283,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/agent:export`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2ExportAgentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2exportagentrequest), [`GoogleCloudDialogflowV2beta1ExportAgentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1exportagentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2ExportAgentRequest` (v2), `GoogleCloudDialogflowV2beta1ExportAgentRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.getFulfillment`
 
@@ -291,7 +291,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Fulfillment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2fulfillment), [`GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1fulfillment)
+- Request: —; Response: `GoogleCloudDialogflowV2Fulfillment` (v2), `GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.getValidationResult`
 
@@ -299,7 +299,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/agent/validationResult`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ValidationResult` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2validationresult), [`GoogleCloudDialogflowV2beta1ValidationResult` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1validationresult)
+- Request: —; Response: `GoogleCloudDialogflowV2ValidationResult` (v2), `GoogleCloudDialogflowV2beta1ValidationResult` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.import`
 
@@ -307,7 +307,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/agent:import`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2ImportAgentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2importagentrequest), [`GoogleCloudDialogflowV2beta1ImportAgentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1importagentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2ImportAgentRequest` (v2), `GoogleCloudDialogflowV2beta1ImportAgentRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.intents.batchDelete`
 
@@ -315,7 +315,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/intents:batchDelete`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchDeleteIntentsRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchdeleteintentsrequest), [`GoogleCloudDialogflowV2beta1BatchDeleteIntentsRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchdeleteintentsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchDeleteIntentsRequest` (v2), `GoogleCloudDialogflowV2beta1BatchDeleteIntentsRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.intents.batchUpdate`
 
@@ -323,7 +323,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/intents:batchUpdate`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2BatchUpdateIntentsRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2batchupdateintentsrequest), [`GoogleCloudDialogflowV2beta1BatchUpdateIntentsRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1batchupdateintentsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2BatchUpdateIntentsRequest` (v2), `GoogleCloudDialogflowV2beta1BatchUpdateIntentsRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.intents.create`
 
@@ -331,7 +331,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/intents`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Intent` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2intent), [`GoogleCloudDialogflowV2beta1Intent` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1intent); Response: [`GoogleCloudDialogflowV2Intent` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2intent), [`GoogleCloudDialogflowV2beta1Intent` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1intent)
+- Request: `GoogleCloudDialogflowV2Intent` (v2), `GoogleCloudDialogflowV2beta1Intent` (v2beta1); Response: `GoogleCloudDialogflowV2Intent` (v2), `GoogleCloudDialogflowV2beta1Intent` (v2beta1)
 - Request body fields that not every version has (Discovery documents): `mlEnabled` (v2beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.locations.agent.intents.delete`
@@ -348,7 +348,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Intent` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2intent), [`GoogleCloudDialogflowV2beta1Intent` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1intent)
+- Request: —; Response: `GoogleCloudDialogflowV2Intent` (v2), `GoogleCloudDialogflowV2beta1Intent` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.intents.list`
 
@@ -356,7 +356,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/intents`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListIntentsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listintentsresponse), [`GoogleCloudDialogflowV2beta1ListIntentsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listintentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListIntentsResponse` (v2), `GoogleCloudDialogflowV2beta1ListIntentsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.intents.patch`
 
@@ -364,7 +364,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Intent` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2intent), [`GoogleCloudDialogflowV2beta1Intent` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1intent); Response: [`GoogleCloudDialogflowV2Intent` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2intent), [`GoogleCloudDialogflowV2beta1Intent` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1intent)
+- Request: `GoogleCloudDialogflowV2Intent` (v2), `GoogleCloudDialogflowV2beta1Intent` (v2beta1); Response: `GoogleCloudDialogflowV2Intent` (v2), `GoogleCloudDialogflowV2beta1Intent` (v2beta1)
 - Request body fields that not every version has (Discovery documents): `mlEnabled` (v2beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.locations.agent.restore`
@@ -373,7 +373,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/agent:restore`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2RestoreAgentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2restoreagentrequest), [`GoogleCloudDialogflowV2beta1RestoreAgentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1restoreagentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2RestoreAgentRequest` (v2), `GoogleCloudDialogflowV2beta1RestoreAgentRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.search`
 
@@ -381,7 +381,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/agent:search`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2SearchAgentsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2searchagentsresponse), [`GoogleCloudDialogflowV2beta1SearchAgentsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1searchagentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2SearchAgentsResponse` (v2), `GoogleCloudDialogflowV2beta1SearchAgentsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.contexts.create`
 
@@ -389,7 +389,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/contexts`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context); Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1); Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.contexts.delete`
 
@@ -405,7 +405,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: —; Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.contexts.list`
 
@@ -413,7 +413,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/contexts`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListContextsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listcontextsresponse), [`GoogleCloudDialogflowV2beta1ListContextsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listcontextsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListContextsResponse` (v2), `GoogleCloudDialogflowV2beta1ListContextsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.contexts.patch`
 
@@ -421,7 +421,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context); Response: [`GoogleCloudDialogflowV2Context` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2context), [`GoogleCloudDialogflowV2beta1Context` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1context)
+- Request: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1); Response: `GoogleCloudDialogflowV2Context` (v2), `GoogleCloudDialogflowV2beta1Context` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.deleteContexts`
 
@@ -437,7 +437,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+session}:detectIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2DetectIntentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2detectintentrequest), [`GoogleCloudDialogflowV2beta1DetectIntentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1detectintentrequest); Response: [`GoogleCloudDialogflowV2DetectIntentResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2detectintentresponse), [`GoogleCloudDialogflowV2beta1DetectIntentResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1detectintentresponse)
+- Request: `GoogleCloudDialogflowV2DetectIntentRequest` (v2), `GoogleCloudDialogflowV2beta1DetectIntentRequest` (v2beta1); Response: `GoogleCloudDialogflowV2DetectIntentResponse` (v2), `GoogleCloudDialogflowV2beta1DetectIntentResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.entityTypes.create`
 
@@ -445,7 +445,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype); Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1); Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.entityTypes.delete`
 
@@ -461,7 +461,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: —; Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.entityTypes.list`
 
@@ -469,7 +469,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListSessionEntityTypesResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listsessionentitytypesresponse), [`GoogleCloudDialogflowV2beta1ListSessionEntityTypesResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listsessionentitytypesresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListSessionEntityTypesResponse` (v2), `GoogleCloudDialogflowV2beta1ListSessionEntityTypesResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.sessions.entityTypes.patch`
 
@@ -477,7 +477,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype); Response: [`GoogleCloudDialogflowV2SessionEntityType` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2sessionentitytype), [`GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1); Response: `GoogleCloudDialogflowV2SessionEntityType` (v2), `GoogleCloudDialogflowV2beta1SessionEntityType` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.train`
 
@@ -485,7 +485,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/agent:train`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2TrainAgentRequest` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2trainagentrequest), [`GoogleCloudDialogflowV2beta1TrainAgentRequest` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1trainagentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowV2TrainAgentRequest` (v2), `GoogleCloudDialogflowV2beta1TrainAgentRequest` (v2beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agent.updateFulfillment`
 
@@ -493,7 +493,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Fulfillment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2fulfillment), [`GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1fulfillment); Response: [`GoogleCloudDialogflowV2Fulfillment` (v2)](../../rest-schemas/dialogflow/dialogflow-5.md#googleclouddialogflowv2fulfillment), [`GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2beta1fulfillment)
+- Request: `GoogleCloudDialogflowV2Fulfillment` (v2), `GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1); Response: `GoogleCloudDialogflowV2Fulfillment` (v2), `GoogleCloudDialogflowV2beta1Fulfillment` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.versions.create`
 
@@ -501,7 +501,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v2/{+parent}/versions`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Version` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2version), [`GoogleCloudDialogflowV2beta1Version` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1version); Response: [`GoogleCloudDialogflowV2Version` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2version), [`GoogleCloudDialogflowV2beta1Version` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1version)
+- Request: `GoogleCloudDialogflowV2Version` (v2), `GoogleCloudDialogflowV2beta1Version` (v2beta1); Response: `GoogleCloudDialogflowV2Version` (v2), `GoogleCloudDialogflowV2beta1Version` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.versions.delete`
 
@@ -517,7 +517,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2Version` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2version), [`GoogleCloudDialogflowV2beta1Version` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1version)
+- Request: —; Response: `GoogleCloudDialogflowV2Version` (v2), `GoogleCloudDialogflowV2beta1Version` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.versions.list`
 
@@ -525,7 +525,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v2/{+parent}/versions`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowV2ListVersionsResponse` (v2)](../../rest-schemas/dialogflow/dialogflow-6.md#googleclouddialogflowv2listversionsresponse), [`GoogleCloudDialogflowV2beta1ListVersionsResponse` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-8.md#googleclouddialogflowv2beta1listversionsresponse)
+- Request: —; Response: `GoogleCloudDialogflowV2ListVersionsResponse` (v2), `GoogleCloudDialogflowV2beta1ListVersionsResponse` (v2beta1)
 
 ### `dialogflow.projects.locations.agent.versions.patch`
 
@@ -533,7 +533,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v2/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowV2Version` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2version), [`GoogleCloudDialogflowV2beta1Version` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1version); Response: [`GoogleCloudDialogflowV2Version` (v2)](../../rest-schemas/dialogflow/dialogflow-7.md#googleclouddialogflowv2version), [`GoogleCloudDialogflowV2beta1Version` (v2beta1)](../../rest-schemas/dialogflow/dialogflow-9.md#googleclouddialogflowv2beta1version)
+- Request: `GoogleCloudDialogflowV2Version` (v2), `GoogleCloudDialogflowV2beta1Version` (v2beta1); Response: `GoogleCloudDialogflowV2Version` (v2), `GoogleCloudDialogflowV2beta1Version` (v2beta1)
 
 ### `dialogflow.projects.locations.agents.changelogs.get`
 
@@ -541,7 +541,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Changelog` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3changelog), [`GoogleCloudDialogflowCxV3beta1Changelog` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1changelog)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Changelog` (v3), `GoogleCloudDialogflowCxV3beta1Changelog` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.changelogs.list`
 
@@ -549,7 +549,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/changelogs`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListChangelogsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listchangelogsresponse), [`GoogleCloudDialogflowCxV3beta1ListChangelogsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listchangelogsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListChangelogsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListChangelogsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.conversations.delete`
 
@@ -581,7 +581,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/agents`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Agent` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3agent), [`GoogleCloudDialogflowCxV3beta1Agent` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3beta1agent); Response: [`GoogleCloudDialogflowCxV3Agent` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3agent), [`GoogleCloudDialogflowCxV3beta1Agent` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3beta1agent)
+- Request: `GoogleCloudDialogflowCxV3Agent` (v3), `GoogleCloudDialogflowCxV3beta1Agent` (v3beta1); Response: `GoogleCloudDialogflowCxV3Agent` (v3), `GoogleCloudDialogflowCxV3beta1Agent` (v3beta1)
 - Request body fields that not every version has (Discovery documents): `bigqueryExportSettings` (v3beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.locations.agents.delete`
@@ -598,7 +598,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3EntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3entitytype), [`GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1entitytype); Response: [`GoogleCloudDialogflowCxV3EntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3entitytype), [`GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1entitytype)
+- Request: `GoogleCloudDialogflowCxV3EntityType` (v3), `GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1); Response: `GoogleCloudDialogflowCxV3EntityType` (v3), `GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.entityTypes.delete`
 
@@ -614,7 +614,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/entityTypes:export`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3ExportEntityTypesRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3exportentitytypesrequest), [`GoogleCloudDialogflowCxV3beta1ExportEntityTypesRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1exportentitytypesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3ExportEntityTypesRequest` (v3), `GoogleCloudDialogflowCxV3beta1ExportEntityTypesRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.entityTypes.get`
 
@@ -622,7 +622,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3EntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3entitytype), [`GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1entitytype)
+- Request: —; Response: `GoogleCloudDialogflowCxV3EntityType` (v3), `GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.entityTypes.import`
 
@@ -630,7 +630,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/entityTypes:import`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3ImportEntityTypesRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3importentitytypesrequest), [`GoogleCloudDialogflowCxV3beta1ImportEntityTypesRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1importentitytypesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3ImportEntityTypesRequest` (v3), `GoogleCloudDialogflowCxV3beta1ImportEntityTypesRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.entityTypes.list`
 
@@ -638,7 +638,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListEntityTypesResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listentitytypesresponse), [`GoogleCloudDialogflowCxV3beta1ListEntityTypesResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listentitytypesresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListEntityTypesResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListEntityTypesResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.entityTypes.patch`
 
@@ -646,7 +646,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3EntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3entitytype), [`GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1entitytype); Response: [`GoogleCloudDialogflowCxV3EntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3entitytype), [`GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1entitytype)
+- Request: `GoogleCloudDialogflowCxV3EntityType` (v3), `GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1); Response: `GoogleCloudDialogflowCxV3EntityType` (v3), `GoogleCloudDialogflowCxV3beta1EntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.continuousTestResults.list`
 
@@ -654,7 +654,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/continuousTestResults`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListContinuousTestResultsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listcontinuoustestresultsresponse), [`GoogleCloudDialogflowCxV3beta1ListContinuousTestResultsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listcontinuoustestresultsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListContinuousTestResultsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListContinuousTestResultsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.create`
 
@@ -662,7 +662,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/environments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Environment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3environment), [`GoogleCloudDialogflowCxV3beta1Environment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1environment); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3Environment` (v3), `GoogleCloudDialogflowCxV3beta1Environment` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.environments.delete`
 
@@ -678,7 +678,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+environment}:deployFlow`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3DeployFlowRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3deployflowrequest), [`GoogleCloudDialogflowCxV3beta1DeployFlowRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1deployflowrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3DeployFlowRequest` (v3), `GoogleCloudDialogflowCxV3beta1DeployFlowRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.environments.deployments.get`
 
@@ -686,7 +686,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Deployment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3deployment), [`GoogleCloudDialogflowCxV3beta1Deployment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1deployment)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Deployment` (v3), `GoogleCloudDialogflowCxV3beta1Deployment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.deployments.list`
 
@@ -694,7 +694,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/deployments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListDeploymentsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listdeploymentsresponse), [`GoogleCloudDialogflowCxV3beta1ListDeploymentsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listdeploymentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListDeploymentsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListDeploymentsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.create`
 
@@ -702,7 +702,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/experiments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment); Response: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment)
+- Request: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1); Response: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.delete`
 
@@ -718,7 +718,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.list`
 
@@ -726,7 +726,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/experiments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListExperimentsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listexperimentsresponse), [`GoogleCloudDialogflowCxV3beta1ListExperimentsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listexperimentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListExperimentsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListExperimentsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.patch`
 
@@ -734,7 +734,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment); Response: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment)
+- Request: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1); Response: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.start`
 
@@ -742,7 +742,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+name}:start`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3StartExperimentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3startexperimentrequest), [`GoogleCloudDialogflowCxV3beta1StartExperimentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1startexperimentrequest); Response: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment)
+- Request: `GoogleCloudDialogflowCxV3StartExperimentRequest` (v3), `GoogleCloudDialogflowCxV3beta1StartExperimentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.experiments.stop`
 
@@ -750,7 +750,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+name}:stop`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3StopExperimentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3stopexperimentrequest), [`GoogleCloudDialogflowCxV3beta1StopExperimentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1stopexperimentrequest); Response: [`GoogleCloudDialogflowCxV3Experiment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3experiment), [`GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1experiment)
+- Request: `GoogleCloudDialogflowCxV3StopExperimentRequest` (v3), `GoogleCloudDialogflowCxV3beta1StopExperimentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3Experiment` (v3), `GoogleCloudDialogflowCxV3beta1Experiment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.get`
 
@@ -758,7 +758,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Environment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3environment), [`GoogleCloudDialogflowCxV3beta1Environment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1environment)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Environment` (v3), `GoogleCloudDialogflowCxV3beta1Environment` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.list`
 
@@ -766,7 +766,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/environments`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListEnvironmentsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listenvironmentsresponse), [`GoogleCloudDialogflowCxV3beta1ListEnvironmentsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listenvironmentsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListEnvironmentsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListEnvironmentsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.lookupEnvironmentHistory`
 
@@ -774,7 +774,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}:lookupEnvironmentHistory`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3LookupEnvironmentHistoryResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3lookupenvironmenthistoryresponse), [`GoogleCloudDialogflowCxV3beta1LookupEnvironmentHistoryResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1lookupenvironmenthistoryresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3LookupEnvironmentHistoryResponse` (v3), `GoogleCloudDialogflowCxV3beta1LookupEnvironmentHistoryResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.patch`
 
@@ -782,7 +782,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Environment` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3environment), [`GoogleCloudDialogflowCxV3beta1Environment` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1environment); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3Environment` (v3), `GoogleCloudDialogflowCxV3beta1Environment` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.environments.runContinuousTest`
 
@@ -790,7 +790,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+environment}:runContinuousTest`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3RunContinuousTestRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3runcontinuoustestrequest), [`GoogleCloudDialogflowCxV3beta1RunContinuousTestRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1runcontinuoustestrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3RunContinuousTestRequest` (v3), `GoogleCloudDialogflowCxV3beta1RunContinuousTestRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.environments.sessions.detectIntent`
 
@@ -798,7 +798,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+session}:detectIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3DetectIntentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3detectintentrequest), [`GoogleCloudDialogflowCxV3beta1DetectIntentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1detectintentrequest); Response: [`GoogleCloudDialogflowCxV3DetectIntentResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3detectintentresponse), [`GoogleCloudDialogflowCxV3beta1DetectIntentResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1detectintentresponse)
+- Request: `GoogleCloudDialogflowCxV3DetectIntentRequest` (v3), `GoogleCloudDialogflowCxV3beta1DetectIntentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3DetectIntentResponse` (v3), `GoogleCloudDialogflowCxV3beta1DetectIntentResponse` (v3beta1)
 - Request body fields that not every version has (Discovery documents): `session` (v3beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.locations.agents.environments.sessions.entityTypes.create`
@@ -807,7 +807,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3SessionEntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3sessionentitytype), [`GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1sessionentitytype); Response: [`GoogleCloudDialogflowCxV3SessionEntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3sessionentitytype), [`GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowCxV3SessionEntityType` (v3), `GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1); Response: `GoogleCloudDialogflowCxV3SessionEntityType` (v3), `GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.entityTypes.delete`
 
@@ -823,7 +823,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3SessionEntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3sessionentitytype), [`GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1sessionentitytype)
+- Request: —; Response: `GoogleCloudDialogflowCxV3SessionEntityType` (v3), `GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.entityTypes.list`
 
@@ -831,7 +831,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/entityTypes`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listsessionentitytypesresponse), [`GoogleCloudDialogflowCxV3beta1ListSessionEntityTypesResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listsessionentitytypesresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListSessionEntityTypesResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListSessionEntityTypesResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.entityTypes.patch`
 
@@ -839,7 +839,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3SessionEntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3sessionentitytype), [`GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1sessionentitytype); Response: [`GoogleCloudDialogflowCxV3SessionEntityType` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3sessionentitytype), [`GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1sessionentitytype)
+- Request: `GoogleCloudDialogflowCxV3SessionEntityType` (v3), `GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1); Response: `GoogleCloudDialogflowCxV3SessionEntityType` (v3), `GoogleCloudDialogflowCxV3beta1SessionEntityType` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.fulfillIntent`
 
@@ -847,7 +847,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+session}:fulfillIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3FulfillIntentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3fulfillintentrequest), [`GoogleCloudDialogflowCxV3beta1FulfillIntentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1fulfillintentrequest); Response: [`GoogleCloudDialogflowCxV3FulfillIntentResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3fulfillintentresponse), [`GoogleCloudDialogflowCxV3beta1FulfillIntentResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1fulfillintentresponse)
+- Request: `GoogleCloudDialogflowCxV3FulfillIntentRequest` (v3), `GoogleCloudDialogflowCxV3beta1FulfillIntentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3FulfillIntentResponse` (v3), `GoogleCloudDialogflowCxV3beta1FulfillIntentResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.matchIntent`
 
@@ -855,7 +855,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+session}:matchIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3MatchIntentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3matchintentrequest), [`GoogleCloudDialogflowCxV3beta1MatchIntentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1matchintentrequest); Response: [`GoogleCloudDialogflowCxV3MatchIntentResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3matchintentresponse), [`GoogleCloudDialogflowCxV3beta1MatchIntentResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1matchintentresponse)
+- Request: `GoogleCloudDialogflowCxV3MatchIntentRequest` (v3), `GoogleCloudDialogflowCxV3beta1MatchIntentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3MatchIntentResponse` (v3), `GoogleCloudDialogflowCxV3beta1MatchIntentResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.environments.sessions.serverStreamingDetectIntent`
 
@@ -863,7 +863,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+session}:serverStreamingDetectIntent`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3DetectIntentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3detectintentrequest), [`GoogleCloudDialogflowCxV3beta1DetectIntentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1detectintentrequest); Response: [`GoogleCloudDialogflowCxV3DetectIntentResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3detectintentresponse), [`GoogleCloudDialogflowCxV3beta1DetectIntentResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1detectintentresponse)
+- Request: `GoogleCloudDialogflowCxV3DetectIntentRequest` (v3), `GoogleCloudDialogflowCxV3beta1DetectIntentRequest` (v3beta1); Response: `GoogleCloudDialogflowCxV3DetectIntentResponse` (v3), `GoogleCloudDialogflowCxV3beta1DetectIntentResponse` (v3beta1)
 - Request body fields that not every version has (Discovery documents): `session` (v3beta1 only). Send only the fields of the version you call.
 
 ### `dialogflow.projects.locations.agents.export`
@@ -872,7 +872,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+name}:export`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3ExportAgentRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3exportagentrequest), [`GoogleCloudDialogflowCxV3beta1ExportAgentRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1exportagentrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3ExportAgentRequest` (v3), `GoogleCloudDialogflowCxV3beta1ExportAgentRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.flows.create`
 
@@ -880,7 +880,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/flows`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Flow` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flow), [`GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flow); Response: [`GoogleCloudDialogflowCxV3Flow` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flow), [`GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flow)
+- Request: `GoogleCloudDialogflowCxV3Flow` (v3), `GoogleCloudDialogflowCxV3beta1Flow` (v3beta1); Response: `GoogleCloudDialogflowCxV3Flow` (v3), `GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.delete`
 
@@ -896,7 +896,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+name}:export`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3ExportFlowRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3exportflowrequest), [`GoogleCloudDialogflowCxV3beta1ExportFlowRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1exportflowrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3ExportFlowRequest` (v3), `GoogleCloudDialogflowCxV3beta1ExportFlowRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.flows.get`
 
@@ -904,7 +904,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Flow` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flow), [`GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flow)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Flow` (v3), `GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.getValidationResult`
 
@@ -912,7 +912,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3FlowValidationResult` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flowvalidationresult), [`GoogleCloudDialogflowCxV3beta1FlowValidationResult` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flowvalidationresult)
+- Request: —; Response: `GoogleCloudDialogflowCxV3FlowValidationResult` (v3), `GoogleCloudDialogflowCxV3beta1FlowValidationResult` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.import`
 
@@ -920,7 +920,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/flows:import`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3ImportFlowRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3importflowrequest), [`GoogleCloudDialogflowCxV3beta1ImportFlowRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1importflowrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3ImportFlowRequest` (v3), `GoogleCloudDialogflowCxV3beta1ImportFlowRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.flows.list`
 
@@ -928,7 +928,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/flows`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListFlowsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listflowsresponse), [`GoogleCloudDialogflowCxV3beta1ListFlowsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listflowsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListFlowsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListFlowsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.pages.create`
 
@@ -936,7 +936,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/pages`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Page` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3page), [`GoogleCloudDialogflowCxV3beta1Page` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1page); Response: [`GoogleCloudDialogflowCxV3Page` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3page), [`GoogleCloudDialogflowCxV3beta1Page` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1page)
+- Request: `GoogleCloudDialogflowCxV3Page` (v3), `GoogleCloudDialogflowCxV3beta1Page` (v3beta1); Response: `GoogleCloudDialogflowCxV3Page` (v3), `GoogleCloudDialogflowCxV3beta1Page` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.pages.delete`
 
@@ -952,7 +952,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3Page` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3page), [`GoogleCloudDialogflowCxV3beta1Page` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1page)
+- Request: —; Response: `GoogleCloudDialogflowCxV3Page` (v3), `GoogleCloudDialogflowCxV3beta1Page` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.pages.list`
 
@@ -960,7 +960,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/pages`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListPagesResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listpagesresponse), [`GoogleCloudDialogflowCxV3beta1ListPagesResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listpagesresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListPagesResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListPagesResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.pages.patch`
 
@@ -968,7 +968,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Page` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3page), [`GoogleCloudDialogflowCxV3beta1Page` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1page); Response: [`GoogleCloudDialogflowCxV3Page` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3page), [`GoogleCloudDialogflowCxV3beta1Page` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1page)
+- Request: `GoogleCloudDialogflowCxV3Page` (v3), `GoogleCloudDialogflowCxV3beta1Page` (v3beta1); Response: `GoogleCloudDialogflowCxV3Page` (v3), `GoogleCloudDialogflowCxV3beta1Page` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.patch`
 
@@ -976,7 +976,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3Flow` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flow), [`GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flow); Response: [`GoogleCloudDialogflowCxV3Flow` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3flow), [`GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1flow)
+- Request: `GoogleCloudDialogflowCxV3Flow` (v3), `GoogleCloudDialogflowCxV3beta1Flow` (v3beta1); Response: `GoogleCloudDialogflowCxV3Flow` (v3), `GoogleCloudDialogflowCxV3beta1Flow` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.train`
 
@@ -984,7 +984,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+name}:train`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3TrainFlowRequest` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3trainflowrequest), [`GoogleCloudDialogflowCxV3beta1TrainFlowRequest` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1trainflowrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudDialogflowCxV3TrainFlowRequest` (v3), `GoogleCloudDialogflowCxV3beta1TrainFlowRequest` (v3beta1); Response: `GoogleLongrunningOperation`
 
 ### `dialogflow.projects.locations.agents.flows.transitionRouteGroups.create`
 
@@ -992,7 +992,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://dialogflow.googleapis.com/v3/{+parent}/transitionRouteGroups`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3transitionroutegroup), [`GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1transitionroutegroup); Response: [`GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3transitionroutegroup), [`GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1transitionroutegroup)
+- Request: `GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3), `GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1); Response: `GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3), `GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.transitionRouteGroups.delete`
 
@@ -1008,7 +1008,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3transitionroutegroup), [`GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1transitionroutegroup)
+- Request: —; Response: `GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3), `GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.transitionRouteGroups.list`
 
@@ -1016,7 +1016,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://dialogflow.googleapis.com/v3/{+parent}/transitionRouteGroups`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: —; Response: [`GoogleCloudDialogflowCxV3ListTransitionRouteGroupsResponse` (v3)](../../rest-schemas/dialogflow/dialogflow-1.md#googleclouddialogflowcxv3listtransitionroutegroupsresponse), [`GoogleCloudDialogflowCxV3beta1ListTransitionRouteGroupsResponse` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-3.md#googleclouddialogflowcxv3beta1listtransitionroutegroupsresponse)
+- Request: —; Response: `GoogleCloudDialogflowCxV3ListTransitionRouteGroupsResponse` (v3), `GoogleCloudDialogflowCxV3beta1ListTransitionRouteGroupsResponse` (v3beta1)
 
 ### `dialogflow.projects.locations.agents.flows.transitionRouteGroups.patch`
 
@@ -1024,7 +1024,7 @@ Base URL: `https://dialogflow.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://dialogflow.googleapis.com/v3/{+name}`
 -
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/dialogflow`
-- Request: [`GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3transitionroutegroup), [`GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1transitionroutegroup); Response: [`GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3)](../../rest-schemas/dialogflow/dialogflow-2.md#googleclouddialogflowcxv3transitionroutegroup), [`GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)](../../rest-schemas/dialogflow/dialogflow-4.md#googleclouddialogflowcxv3beta1transitionroutegroup)
+- Request: `GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3), `GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1); Response: `GoogleCloudDialogflowCxV3TransitionRouteGroup` (v3), `GoogleCloudDialogflowCxV3beta1TransitionRouteGroup` (v3beta1)
 
 ### Example request
 
@@ -1904,7 +1904,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v3, v2, v3beta1, v2beta1 of `dialogflow` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/dialogflow.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3.json, v2 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2.json, v3beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v3beta1.json, v2beta1 (revision 20261106) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/dialogflow.v2beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/dialogflow/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Regional endpoints: the Discovery documents (`dialogflow` v3 revision 20261106, v2 revision 20261106, v3beta1 revision 20261106, v2beta1 revision 20261106) each list 1 endpoint of the form `https://dialogflow.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `us`. The method URLs above use the global host `https://dialogflow.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://dialogflow.us.rep.googleapis.com/`) and keep the path.
 - Source: https://dialogflow.googleapis.com/$discovery/rest?version=v3, https://dialogflow.googleapis.com/$discovery/rest?version=v2, https://dialogflow.googleapis.com/$discovery/rest?version=v3beta1, https://dialogflow.googleapis.com/$discovery/rest?version=v2beta1 (https://developers.google.com/discovery)
 
