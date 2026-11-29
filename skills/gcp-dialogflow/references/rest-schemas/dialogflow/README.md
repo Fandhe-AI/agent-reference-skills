@@ -8,3 +8,5 @@
 | Dialogflow API (dialogflow) part 4 | 161 schemas, `GoogleCloudDialogflowCxV3beta1LookupEnvironmentHistoryResponse` … `GoogleCloudDialogflowV2AgentCoachingSuggestionSources` | [dialogflow-4.md](./dialogflow-4.md) |
 | Dialogflow API (dialogflow) part 5 | 156 schemas, `GoogleCloudDialogflowV2AnalyzeContentRequest` … `GoogleCloudDialogflowV2IntentMessage` | [dialogflow-5.md](./dialogflow-5.md) |
 | Dialogflow API (dialogflow) part 6 | 163 schemas, `GoogleCloudDialogflowV2IntentMessageBasicCard` … `GoogleCloudDialogflowV2SummarySuggestionSummarySection` | [dialogflow-6.md](./dialogflow-6.md) |
+| Dialogflow API (dialogflow) part 7 | 157 schemas, `GoogleCloudDialogflowV2SynthesizeSpeechConfig` … `GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigConversationProcessConfig` | [dialogflow-7.md](./dialogflow-7.md) |
+| Dialogflow API (dialogflow) part 8 | 162 schemas, `GoogleCloudDialogflowV2beta1HumanAgentAssistantConfigMessageAnalysisConfig` … `GoogleCloudDialogflowV2beta1SessionEntityType` | [dialogflow-8.md](./dialogflow-8.md) |
