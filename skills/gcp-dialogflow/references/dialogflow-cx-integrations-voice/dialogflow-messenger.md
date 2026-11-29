@@ -18,7 +18,7 @@ Paste the copied embed code in a webpage. The `<script>` and `<df-messenger>` el
 
 ### Example with HTML customization, CSS customization and event handling
 
-Adapted (not in the official docs): the `<!-- TODO ... -->` comments were removed from inside the `<df-messenger>` and `<df-messenger-chat>` start tags, because HTML comments are not valid inside a tag; the placeholder values are unchanged.
+Adapted (not in the official docs): the `<!-- TODO ... -->` comments were removed from inside the `<df-messenger>` and `<df-messenger-chat>` start tags, because HTML comments are not valid inside a tag; the placeholder values are unchanged. The `df-url-suggested` handler parses the first suggested URL with `new URL()` and navigates only when the URL is `https:` and its origin is in `ALLOWED_ORIGINS` (replace `https://www.example.com` with the origins of your own sites).
 
 ```html
 <!DOCTYPE html>
@@ -60,11 +60,20 @@ Adapted (not in the official docs): the `<!-- TODO ... -->` comments were remove
 </df-messenger>
 
 <script>
+  const ALLOWED_ORIGINS = ['https://www.example.com'];
   // An example of handling events: Navigate to the first suggested URL.
   document.addEventListener('df-url-suggested', (event) => {
     if (Array.isArray(event.detail.suggestedUrls) &&
       event.detail.suggestedUrls.length) {
-      window.location.href = event.detail.suggestedUrls[0];
+      let url;
+      try {
+        url = new URL(event.detail.suggestedUrls[0]);
+      } catch (e) {
+        return;
+      }
+      if (url.protocol === 'https:' && ALLOWED_ORIGINS.includes(url.origin)) {
+        window.location.href = url.href;
+      }
   }
 });
 </script>
@@ -139,6 +148,7 @@ Embed the element in a page, start a local HTTP server for the page on a specifi
 - With authenticated access, the first time an end user uses the integration they are asked to select which scopes to allow, and must allow the Cloud API.
 - If the integration was previously set up for the agent, click **Disable...** at the bottom of the configuration dialog before reconfiguring. After selecting the environment, access mode and style, click **Enable Conversational Messenger** (**Enable Dialogflow Messenger** in the legacy Dialogflow CX console) and copy the embeddable HTML code.
 - Corrected from the official docs: the example's `<!-- TODO: update ... -->` comments inside the `<df-messenger>` / `<df-messenger-chat>` start tags were removed (for example `location="global" <!-- TODO: update agent location as needed -->`).
+- Corrected from the official docs: the `df-url-suggested` handler assigned the suggested URL directly (`window.location.href = event.detail.suggestedUrls[0];`). The event fires when URLs of suggested resources are provided to the chat, so an unchecked value could send the embedding page to a `javascript:` URL or an untrusted site. The adapted handler ignores a value that `new URL()` cannot parse and navigates only to an allowlisted `https:` origin. `suggestedUrls` is a `string[]` (https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger/javascript-events, retrieved 2026-11-28).
 - Console click-paths (Manage > Integrations > Connect) are omitted. The source links HTML, CSS, JavaScript events and fulfillment pages for the customization options.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/integration/dialogflow-messenger (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

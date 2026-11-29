@@ -90,7 +90,7 @@ endif
 | Enable webhook | Enables the webhook for the fulfillment. |
 | Webhook | Select the webhook resource. |
 | Tag | Populated into `WebhookRequest.fulfillmentInfo.tag` of the webhook request; controls fulfillment-specific webhook behavior. |
-| Return partial response | Allows cancellation of a partial response playback (see Advanced speech settings). |
+| Return partial response | With the streaming APIs, flushes the response queue and sends the queued messages as a partial response before the webhook is called (see Notes). |
 
 ## Notes
 
@@ -98,6 +98,7 @@ endif
 - Define default response messages even when using channel-specific ones; they are the fallback when no valid channel is provided. A channel name is a custom field set to any text; existing integrations require the names they recognize (for example `DF_CX_GOOGLE_CHAT`, `DF_CX_SLACK`). An integration whose documentation lists no channel names does not support channel-specific messages.
 - Custom payload templates are defined in the agent general settings; selecting one inserts its contents into the payload, and later template changes do not propagate to existing payloads.
 - Partial response: by default responses are sent only after the turn ends. Enabling **Return partial response** flushes the response queue as a partial response before the webhook is called when using streaming APIs. It is not supported for audio inputs in the simulator, and partner telephony integrations might not support it.
+- Corrected from the official docs: the source's settings table describes **Return partial response** as "Allows cancellation of a partial response playback. For details, see Advanced speech settings." The same page's "Partial response for streaming API" section says the option returns queued responses as a partial response before the webhook is called; cancelling playback is the separate fulfillment-level setting **Allow cancellation of partial response playback**, which can be enabled only when partial response is enabled at the fulfillment level (https://docs.cloud.google.com/dialogflow/cx/docs/concept/advanced-speech, retrieved 2026-11-28).
 - Advanced speech settings in fulfillment can override page, flow and agent speech settings.
 - A fulfillment field can have no more than one `<speak></speak>` tag pair (SSML). The Text-to-Speech SSML syntax is covered by the `gcp-ai-apis` skill.
 - The source also shows API reference tables for the Session resource (REST, RPC, C++, C#, Go, Java, Node.js, Python) for V3 and V3beta1.

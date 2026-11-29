@@ -10,11 +10,13 @@ Network traffic initiated by Dialogflow for webhook requests is sent on a public
 
 Sample: an agent that takes shirt orders calls a webhook on a standalone server running `openssl`, with `key.pem` (TLS private key), `fullchain.pem` (certificate chain signed by a publicly trusted CA) and `SSLcomRootCertificationAuthorityRSA.pem` (SSL.com root downloaded from SSL.com). Run on the server machine:
 
+Adapted (not in the official docs): `-verify 2` was replaced with `-Verify 2 -verify_return_error`, so the server requires a client certificate and closes the connection when verification fails.
+
 ```bash
-sudo openssl s_server -key key.pem -cert fullchain.pem -CAfile SSLcomRootCertificationAuthorityRSA.pem -accept 443 -verify 2
+sudo openssl s_server -key key.pem -cert fullchain.pem -CAfile SSLcomRootCertificationAuthorityRSA.pem -accept 443 -Verify 2 -verify_return_error
 ```
 
-Send a request such as "I want to buy a large red shirt" from the console or API. The server output shows `verify depth is 2`, the three certificates (SSL.com Root Certification Authority RSA, `SSL.com Client Certificate Intermediate CA RSA R2`, and the leaf `CN = Google LLC`), then the webhook `POST /shirts-agent-webhook` with an `authorization: Bearer` header and the JSON webhook request.
+Send a request such as "I want to buy a large red shirt" from the console or API. The source's server output (for its original `-verify 2` command) shows `verify depth is 2`, the three certificates (SSL.com Root Certification Authority RSA, `SSL.com Client Certificate Intermediate CA RSA R2`, and the leaf `CN = Google LLC`), then the webhook `POST /shirts-agent-webhook` with an `authorization: Bearer` header and the JSON webhook request.
 
 ### Request mTLS
 
@@ -43,6 +45,7 @@ Send a request such as "I want to buy a large red shirt" from the console or API
 - Custom client certificates are configured at the agent level for all webhooks and presented during the handshake; the private key and passphrase are a Secret Manager resource and the Dialogflow service agent needs Secret Manager Secret Accessor (`roles/secretmanager.secretAccessor`) permissions on the secret. They must be signed by a Certificate Authority.
 - Best practice from the source: verify the Bearer service identity token in the request's `Authorization` header to be sure requests come from your own Dialogflow agents, or verify a session parameter previously provided by your authentication server.
 - If client certificate validation fails the TLS handshake fails and the session terminates.
+- Corrected from the official docs: the source runs `sudo openssl s_server -key key.pem -cert fullchain.pem -CAfile SSLcomRootCertificationAuthorityRSA.pem -accept 443 -verify 2`. With `-verify` the server only requests a client certificate and by default continues the handshake when the certificate is missing or fails verification. `-Verify` makes the client certificate mandatory and `-verify_return_error` closes the connection on a verification error (`openssl s_server -help`, OpenSSL 4.0.3: "-Verify int  Turn on peer certificate verification, must have a cert", "-verify_return_error  Close connection on verification error"; https://www.openssl.org/docs/manmaster/man1/openssl-s_server.html, linked from the source).
 - The source also shows the full `openssl s_server` output (a `text` transcript with elided `...` certificate and cipher lines) which is not reproduced here. Secret Manager belongs to `gcp-security`.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/mtls (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

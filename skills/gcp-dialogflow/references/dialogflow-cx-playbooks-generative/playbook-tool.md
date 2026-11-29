@@ -12,33 +12,29 @@ Tools connect playbooks to external systems to augment their knowledge and execu
 
 Built-in tools are hosted by Google and can be activated without manual configuration. The agent is optimized to determine how and when to invoke them, but you can provide additional examples. Example schema:
 
+Adapted (not in the official docs): `inputParameters` / `outputParameters` (arrays of `name` / `value` objects) were rewritten as the `ToolUse` fields `inputActionParameters` / `outputActionParameters` (objects keyed by the parameter name).
+
 ```json
 {
   "toolUse": {
     "tool": "projects/PROJECT_ID/locations/LOCATION_ID/agents/AGENT_ID/tools/df-code-interpreter-tool",
     "action": "generate_and_execute",
-    "inputParameters": [
-      {
-        "name": "generate_and_execute input",
-        "value": "4 + 4"
+    "inputActionParameters": {
+      "generate_and_execute input": "4 + 4"
+    },
+    "outputActionParameters": {
+      "generate_and_execute output": {
+        "output_files": [
+          {
+            "name": "",
+            "contents": ""
+          }
+        ],
+        "execution_result": "8",
+        "execution_error": "",
+        "generated_code": "GENERATED_CODE"
       }
-    ],
-    "outputParameters": [
-      {
-        "name": "generate_and_execute output",
-        "value": {
-          "output_files": [
-            {
-              "name": "",
-              "contents": ""
-            }
-          ],
-          "execution_result": "8",
-          "execution_error": "",
-          "generated_code": "GENERATED_CODE"
-        }
-      }
-    ]
+    }
   }
 }
 ```
@@ -47,7 +43,7 @@ Built-in tools are hosted by Google and can be activated without manual configur
 
 - Built-in `Code Interpreter`: a Google first-party tool that combines code generation and code execution (data analysis, data visualization, text processing, solving equations or optimization problems).
 - OpenAPI tools (schema, limitations, schema generation): [playbook-tool-openapi.md](./playbook-tool-openapi.md). OpenAPI inputs from session parameters, default values, authentication and private network access: [playbook-tool-openapi-auth.md](./playbook-tool-openapi-auth.md). Function tools and client-side execution: [playbook-tool-function.md](./playbook-tool-function.md). Data store tools: [data-store-handler.md](./data-store-handler.md).
-- Source inconsistency: the example schema writes `toolUse.inputParameters` and `toolUse.outputParameters` as arrays of `name` / `value` objects, while `ToolUse` in the `dialogflow` v3 and v3beta1 Discovery documents (`google-api-python-client` v2.202.0) has `inputActionParameters` and `outputActionParameters` (objects) and no `inputParameters` / `outputParameters`. The example is kept as written in the source.
+- Corrected from the official docs: the source writes `"inputParameters": [{"name": "generate_and_execute input", "value": "4 + 4"}]` and `"outputParameters": [{"name": "generate_and_execute output", "value": {...}}]`. `ToolUse` in the `dialogflow` v3 and v3beta1 Discovery documents (`dialogflow.v3.json` and `dialogflow.v3beta1.json`, revision 20261106, `google-api-python-client` v2.202.0) has no `inputParameters` / `outputParameters`; its fields are `inputActionParameters` and `outputActionParameters`, each an object (`map<string, any>`). The adapted example renames the fields and turns each `name` / `value` pair into an object key and value. The Discovery documents confirm only the field names and the object type, not the keys inside; the keys are the source's parameter names.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ### Connector tools

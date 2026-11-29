@@ -12,6 +12,8 @@ Quickstart that adds a webhook to the shirts agent built in the "Build an agent 
 
 Create a Cloud Function in the same project as the agent (the easiest way to give Dialogflow CX secure access), set the entry point to `HandleWebhookRequest`, and use the latest Go runtime with the inline editor:
 
+Adapted (not in the official docs): the two `log.Printf` calls that printed the whole request and response with `%+v` now print only the fulfillment tag and the number of response messages, so session parameter values are not written to the function logs.
+
 ```go
 // Package cxwh contains an example Dialogflow CX webhook
 package cxwh
@@ -112,7 +114,7 @@ func HandleWebhookRequest(w http.ResponseWriter, r *http.Request) {
 		handleError(w, err)
 		return
 	}
-	log.Printf("Request: %+v", request)
+	log.Printf("Request tag: %q", request.FulfillmentInfo.Tag)
 
 	// Get the tag from the request, and call the corresponding
 	// function that handles that tag.
@@ -128,7 +130,7 @@ func HandleWebhookRequest(w http.ResponseWriter, r *http.Request) {
 		handleError(w, err)
 		return
 	}
-	log.Printf("Response: %+v", response)
+	log.Printf("Response messages: %d", len(response.FulfillmentResponse.Messages))
 
 	// Send response
 	if err = json.NewEncoder(w).Encode(&response); err != nil {
@@ -179,6 +181,7 @@ Add the text response `You can cancel your order within $session.params.cancel-p
 ## Notes
 
 - Prerequisites: read flow basics, perform the setup steps, and complete the "Build an agent using flows" quickstart on the same agent (a shirts agent export can be downloaded and restored). Skip this guide if you do not plan to use webhooks.
+- Corrected from the official docs: the source logs `log.Printf("Request: %+v", request)` and `log.Printf("Response: %+v", response)`. `%+v` prints `SessionInfo.Parameters` in full (end-user values, and any token or personal data that an agent keeps in session parameters), so the adapted code logs only the tag and the message count.
 - The function is created with Authentication: Require authentication; the source says keeping the agent and the function in the same project is the easiest way for Dialogflow CX to have secure access to the function (see the webhook concept page).
 - The Cloud Function is created and the webhook configured in the console; the source shows the console steps as click paths. The `confirm` tag selects the handler; most agents would have many tags.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/quick/webhook (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

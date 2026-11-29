@@ -31,34 +31,30 @@ By default the agent calls the `dataStoreTool` method on your behalf. There are 
 
 ### Example (`toolUse`) for a data store tool
 
+Adapted (not in the official docs): `inputParameters` / `outputParameters` (arrays of `name` / `value` objects) were rewritten as the `ToolUse` fields `inputActionParameters` / `outputActionParameters` (objects keyed by the parameter name).
+
 ```json
 {
   "toolUse": {
     "tool": "projects/PROJECT_ID/locations/LOCATION_ID/agents/AGENT_ID/tools/TOOL_ID",
     "action": "TOOL_DISPLAY_NAME",
-    "inputParameters": [
-      {
-        "name": "TOOL_DISPLAY_NAME input",
-        "value": {
-          "query": "QUERY"
-        }
+    "inputActionParameters": {
+      "TOOL_DISPLAY_NAME input": {
+        "query": "QUERY"
       }
-    ],
-    "outputParameters": [
-      {
-        "name": "TOOL_DISPLAY_NAME output",
-        "value": {
-          "answer": "ANSWER",
-          "snippets": [
-            {
-              "title": "TITLE",
-              "text": "TEXT_FROM_DATASTORE",
-              "uri": "URI_OF_DATASTORE"
-            }
-          ]
-        }
+    },
+    "outputActionParameters": {
+      "TOOL_DISPLAY_NAME output": {
+        "answer": "ANSWER",
+        "snippets": [
+          {
+            "title": "TITLE",
+            "text": "TEXT_FROM_DATASTORE",
+            "uri": "URI_OF_DATASTORE"
+          }
+        ]
       }
-    ]
+    }
   }
 }
 ```
@@ -116,7 +112,7 @@ do for you?"
 - Data store handler limitations: select languages in GA (see the data store column in the language reference); only the regions `global`, `us` multi-region and `eu` multi-region are supported; apps with both chunked and non-chunked data stores are not supported.
 - Access control: a project owner has the permissions needed to create a data store handler; otherwise you need the roles Dialogflow Admin (`roles/dialogflow.admin`, named Dialogflow API Admin in the IAM roles reference) and Discovery Engine Admin (`roles/discoveryengine.admin`).
 - The `dataStoreConnections` snippet is a fragment of a request body (a key and its value), not a complete JSON document; it is kept as written in a `text` fence.
-- Source inconsistency: the `toolUse` example writes `inputParameters` and `outputParameters` as arrays of `name` / `value` objects, while `ToolUse` in the `dialogflow` v3 and v3beta1 Discovery documents (`google-api-python-client` v2.202.0) has `inputActionParameters` and `outputActionParameters` (objects) and no `inputParameters` / `outputParameters`. The example is kept as written in the source.
+- Corrected from the official docs: the source writes `"inputParameters": [{"name": "TOOL_DISPLAY_NAME input", "value": {"query": "QUERY"}}]` and `"outputParameters": [{"name": "TOOL_DISPLAY_NAME output", "value": {...}}]`. `ToolUse` in the `dialogflow` v3 and v3beta1 Discovery documents (`dialogflow.v3.json` and `dialogflow.v3beta1.json`, revision 20261106, `google-api-python-client` v2.202.0) has no `inputParameters` / `outputParameters`; its fields are `inputActionParameters` and `outputActionParameters`, each an object (`map<string, any>`). The adapted example renames the fields and turns each `name` / `value` pair into an object key and value. The Discovery documents confirm only the field names and the object type, not the keys inside; the keys are the source's parameter names.
 - Console (data store tool): in the Conversational Agents console go to **Tools** > **+ Create**, enter a unique name, select **Data store** as type, **Add data stores**, then **Save**. To use it in fulfillment: **Flows** > page > **Route** > **Fulfillment** > **Data store tool**, then add **Data store tool response** under **Agent responses** (source links/citations, static fallback responses, optional **Generative fallback**). This applies to standard flow fulfillments (routes, event handlers, page entry fulfillments), not data store state handlers or playbook event handlers, and needs a supported region and language.
 - Session parameter `knowledge.overrides.query`: if non-empty, the tool uses it instead of the user's query.
 - You can overwrite an answer by adding an FAQ entry for a specific question. Data store tool examples work with playbooks-based agents only and don't influence flows-based agents.
