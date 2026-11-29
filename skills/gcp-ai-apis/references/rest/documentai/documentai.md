@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `documentai.operations.delete`
 
@@ -24,7 +24,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}:fetchProcessorTypes`
 - Fetches processor types. Note that we don't use ListProcessorTypes here, because it isn't paginated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1FetchProcessorTypesResponse` (v1), `GoogleCloudDocumentaiV1beta3FetchProcessorTypesResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1FetchProcessorTypesResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1fetchprocessortypesresponse), [`GoogleCloudDocumentaiV1beta3FetchProcessorTypesResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3fetchprocessortypesresponse)
 
 ### `documentai.projects.locations.get`
 
@@ -73,7 +73,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Gets a processor type detail.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ProcessorType` (v1), `GoogleCloudDocumentaiV1beta3ProcessorType` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ProcessorType` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processortype), [`GoogleCloudDocumentaiV1beta3ProcessorType` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processortype)
 
 ### `documentai.projects.locations.processorTypes.list`
 
@@ -81,7 +81,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/processorTypes`
 - Lists the processor types that exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListProcessorTypesResponse` (v1), `GoogleCloudDocumentaiV1beta3ListProcessorTypesResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListProcessorTypesResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listprocessortypesresponse), [`GoogleCloudDocumentaiV1beta3ListProcessorTypesResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listprocessortypesresponse)
 
 ### `documentai.projects.locations.processors.batchProcess`
 
@@ -89,7 +89,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:batchProcess`
 - LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in the \[Document\] format.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1BatchProcessRequest` (v1), `GoogleCloudDocumentaiV1beta3BatchProcessRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1BatchProcessRequest` (v1)](../../rest-schemas/documentai/documentai-1.md#googleclouddocumentaiv1batchprocessrequest), [`GoogleCloudDocumentaiV1beta3BatchProcessRequest` (v1beta3)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1beta3batchprocessrequest); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `inputConfigs`, `outputConfig` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.create`
@@ -98,7 +98,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+parent}/processors`
 - Creates a processor from the ProcessorType provided. The processor will be at `ENABLED` state by default after its creation. Note that this method requires the `documentai.processors.create` permission on the project, which is highly privileged. A user or service account with this permission can create new processors that can interact with any gcs bucket in your project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1Processor` (v1), `GoogleCloudDocumentaiV1beta3Processor` (v1beta3); Response: `GoogleCloudDocumentaiV1Processor` (v1), `GoogleCloudDocumentaiV1beta3Processor` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1Processor` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processor), [`GoogleCloudDocumentaiV1beta3Processor` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processor); Response: [`GoogleCloudDocumentaiV1Processor` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processor), [`GoogleCloudDocumentaiV1beta3Processor` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processor)
 
 ### `documentai.projects.locations.processors.dataset.batchDeleteDocuments`
 
@@ -162,7 +162,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:disable`
 - Disables a processor
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1DisableProcessorRequest` (v1), `GoogleCloudDocumentaiV1beta3DisableProcessorRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1DisableProcessorRequest` (v1)](../../rest-schemas/documentai/documentai-1.md#googleclouddocumentaiv1disableprocessorrequest), [`GoogleCloudDocumentaiV1beta3DisableProcessorRequest` (v1beta3)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1beta3disableprocessorrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.enable`
 
@@ -170,7 +170,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:enable`
 - Enables a processor
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1EnableProcessorRequest` (v1), `GoogleCloudDocumentaiV1beta3EnableProcessorRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1EnableProcessorRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1enableprocessorrequest), [`GoogleCloudDocumentaiV1beta3EnableProcessorRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3enableprocessorrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.get`
 
@@ -178,7 +178,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Gets a processor detail.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1Processor` (v1), `GoogleCloudDocumentaiV1beta3Processor` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1Processor` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processor), [`GoogleCloudDocumentaiV1beta3Processor` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processor)
 
 ### `documentai.projects.locations.processors.humanReviewConfig.reviewDocument`
 
@@ -187,7 +187,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - Send a document for Human Review. The input document should be processed by the specified processor.
 - Deprecated: `deprecated: true` in the Discovery document
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1ReviewDocumentRequest` (v1), `GoogleCloudDocumentaiV1beta3ReviewDocumentRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1ReviewDocumentRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1reviewdocumentrequest), [`GoogleCloudDocumentaiV1beta3ReviewDocumentRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3reviewdocumentrequest); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `document` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.list`
@@ -196,7 +196,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/processors`
 - Lists all processors which belong to this project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListProcessorsResponse` (v1), `GoogleCloudDocumentaiV1beta3ListProcessorsResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListProcessorsResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listprocessorsresponse), [`GoogleCloudDocumentaiV1beta3ListProcessorsResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listprocessorsresponse)
 
 ### `documentai.projects.locations.processors.process`
 
@@ -204,7 +204,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:process`
 - Processes a single document.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1ProcessRequest` (v1), `GoogleCloudDocumentaiV1beta3ProcessRequest` (v1beta3); Response: `GoogleCloudDocumentaiV1ProcessResponse` (v1), `GoogleCloudDocumentaiV1beta3ProcessResponse` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1ProcessRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processrequest), [`GoogleCloudDocumentaiV1beta3ProcessRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processrequest); Response: [`GoogleCloudDocumentaiV1ProcessResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processresponse), [`GoogleCloudDocumentaiV1beta3ProcessResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processresponse)
 - Request body fields that not every version has (Discovery documents): `document` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.processorVersions.batchProcess`
@@ -213,7 +213,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:batchProcess`
 - LRO endpoint to batch process many documents. The output is written to Cloud Storage as JSON in the \[Document\] format.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1BatchProcessRequest` (v1), `GoogleCloudDocumentaiV1beta3BatchProcessRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1BatchProcessRequest` (v1)](../../rest-schemas/documentai/documentai-1.md#googleclouddocumentaiv1batchprocessrequest), [`GoogleCloudDocumentaiV1beta3BatchProcessRequest` (v1beta3)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1beta3batchprocessrequest); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `inputConfigs`, `outputConfig` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.processorVersions.delete`
@@ -230,7 +230,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:deploy`
 - Deploys the processor version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1DeployProcessorVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1DeployProcessorVersionRequest` (v1)](../../rest-schemas/documentai/documentai-1.md#googleclouddocumentaiv1deployprocessorversionrequest), [`GoogleCloudDocumentaiV1beta3DeployProcessorVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1beta3deployprocessorversionrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.processorVersions.evaluateProcessorVersion`
 
@@ -238,7 +238,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+processorVersion}:evaluateProcessorVersion`
 - Evaluates a ProcessorVersion against annotated documents, producing an Evaluation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1EvaluateProcessorVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1EvaluateProcessorVersionRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1evaluateprocessorversionrequest), [`GoogleCloudDocumentaiV1beta3EvaluateProcessorVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3evaluateprocessorversionrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.processorVersions.evaluations.get`
 
@@ -246,7 +246,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Retrieves a specific evaluation.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1Evaluation` (v1), `GoogleCloudDocumentaiV1beta3Evaluation` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1Evaluation` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1evaluation), [`GoogleCloudDocumentaiV1beta3Evaluation` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3evaluation)
 
 ### `documentai.projects.locations.processors.processorVersions.evaluations.list`
 
@@ -254,7 +254,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/evaluations`
 - Retrieves a set of evaluations for a given processor version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListEvaluationsResponse` (v1), `GoogleCloudDocumentaiV1beta3ListEvaluationsResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListEvaluationsResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listevaluationsresponse), [`GoogleCloudDocumentaiV1beta3ListEvaluationsResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listevaluationsresponse)
 
 ### `documentai.projects.locations.processors.processorVersions.get`
 
@@ -262,7 +262,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Gets a processor version detail.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ProcessorVersion` (v1), `GoogleCloudDocumentaiV1beta3ProcessorVersion` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ProcessorVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processorversion), [`GoogleCloudDocumentaiV1beta3ProcessorVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processorversion)
 
 ### `documentai.projects.locations.processors.processorVersions.importProcessorVersion`
 
@@ -278,7 +278,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/processorVersions`
 - Lists all versions of a processor.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListProcessorVersionsResponse` (v1), `GoogleCloudDocumentaiV1beta3ListProcessorVersionsResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListProcessorVersionsResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listprocessorversionsresponse), [`GoogleCloudDocumentaiV1beta3ListProcessorVersionsResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listprocessorversionsresponse)
 
 ### `documentai.projects.locations.processors.processorVersions.process`
 
@@ -286,7 +286,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:process`
 - Processes a single document.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1ProcessRequest` (v1), `GoogleCloudDocumentaiV1beta3ProcessRequest` (v1beta3); Response: `GoogleCloudDocumentaiV1ProcessResponse` (v1), `GoogleCloudDocumentaiV1beta3ProcessResponse` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1ProcessRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processrequest), [`GoogleCloudDocumentaiV1beta3ProcessRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processrequest); Response: [`GoogleCloudDocumentaiV1ProcessResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1processresponse), [`GoogleCloudDocumentaiV1beta3ProcessResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3processresponse)
 - Request body fields that not every version has (Discovery documents): `document` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.processorVersions.train`
@@ -295,7 +295,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+parent}/processorVersions:train`
 - Trains a new processor version. Operation metadata is returned as TrainProcessorVersionMetadata.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1TrainProcessorVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3TrainProcessorVersionRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1TrainProcessorVersionRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1trainprocessorversionrequest), [`GoogleCloudDocumentaiV1beta3TrainProcessorVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3trainprocessorversionrequest); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `processorVersionOverrides` (v1beta3 only). Send only the fields of the version you call.
 
 ### `documentai.projects.locations.processors.processorVersions.undeploy`
@@ -304,7 +304,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+name}:undeploy`
 - Undeploys the processor version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1UndeployProcessorVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3UndeployProcessorVersionRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1UndeployProcessorVersionRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1undeployprocessorversionrequest), [`GoogleCloudDocumentaiV1beta3UndeployProcessorVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3undeployprocessorversionrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.setDefaultProcessorVersion`
 
@@ -312,7 +312,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+processor}:setDefaultProcessorVersion`
 - Set the default (active) version of a Processor that will be used in ProcessDocument and BatchProcessDocuments.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1SetDefaultProcessorVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionRequest` (v1beta3); Response: `GoogleLongrunningOperation`
+- Request: [`GoogleCloudDocumentaiV1SetDefaultProcessorVersionRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1setdefaultprocessorversionrequest), [`GoogleCloudDocumentaiV1beta3SetDefaultProcessorVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3setdefaultprocessorversionrequest); Response: `GoogleLongrunningOperation`
 
 ### `documentai.projects.locations.processors.updateDataset`
 
@@ -328,7 +328,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+parent}/schemas`
 - Creates a schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1NextSchema` (v1), `GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3); Response: `GoogleCloudDocumentaiV1NextSchema` (v1), `GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1NextSchema` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1nextschema), [`GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3nextschema); Response: [`GoogleCloudDocumentaiV1NextSchema` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1nextschema), [`GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3nextschema)
 
 ### `documentai.projects.locations.schemas.delete`
 
@@ -344,7 +344,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Gets a schema.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1NextSchema` (v1), `GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1NextSchema` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1nextschema), [`GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3nextschema)
 
 ### `documentai.projects.locations.schemas.list`
 
@@ -352,7 +352,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/schemas`
 - Lists Schemas.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListSchemasResponse` (v1), `GoogleCloudDocumentaiV1beta3ListSchemasResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListSchemasResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listschemasresponse), [`GoogleCloudDocumentaiV1beta3ListSchemasResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listschemasresponse)
 
 ### `documentai.projects.locations.schemas.patch`
 
@@ -360,7 +360,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://documentai.googleapis.com/v1/{+name}`
 - Updates a schema. Editable fields are: - `display_name` - `labels`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1NextSchema` (v1), `GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3); Response: `GoogleCloudDocumentaiV1NextSchema` (v1), `GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1NextSchema` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1nextschema), [`GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3nextschema); Response: [`GoogleCloudDocumentaiV1NextSchema` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1nextschema), [`GoogleCloudDocumentaiV1beta3NextSchema` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3nextschema)
 
 ### `documentai.projects.locations.schemas.schemaVersions.create`
 
@@ -368,7 +368,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+parent}/schemaVersions`
 - Creates a schema version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1SchemaVersion` (v1), `GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3); Response: `GoogleCloudDocumentaiV1SchemaVersion` (v1), `GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1SchemaVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1schemaversion), [`GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3schemaversion); Response: [`GoogleCloudDocumentaiV1SchemaVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1schemaversion), [`GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3schemaversion)
 
 ### `documentai.projects.locations.schemas.schemaVersions.delete`
 
@@ -384,7 +384,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://documentai.googleapis.com/v1/{+parent}/schemaVersions:generate`
 - Generates a schema version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1GenerateSchemaVersionRequest` (v1), `GoogleCloudDocumentaiV1beta3GenerateSchemaVersionRequest` (v1beta3); Response: `GoogleCloudDocumentaiV1GenerateSchemaVersionResponse` (v1), `GoogleCloudDocumentaiV1beta3GenerateSchemaVersionResponse` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1GenerateSchemaVersionRequest` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1generateschemaversionrequest), [`GoogleCloudDocumentaiV1beta3GenerateSchemaVersionRequest` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3generateschemaversionrequest); Response: [`GoogleCloudDocumentaiV1GenerateSchemaVersionResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1generateschemaversionresponse), [`GoogleCloudDocumentaiV1beta3GenerateSchemaVersionResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3generateschemaversionresponse)
 
 ### `documentai.projects.locations.schemas.schemaVersions.get`
 
@@ -392,7 +392,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+name}`
 - Gets a schema version.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1SchemaVersion` (v1), `GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1SchemaVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1schemaversion), [`GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3schemaversion)
 
 ### `documentai.projects.locations.schemas.schemaVersions.list`
 
@@ -400,7 +400,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://documentai.googleapis.com/v1/{+parent}/schemaVersions`
 - Lists SchemaVersions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `GoogleCloudDocumentaiV1ListSchemaVersionsResponse` (v1), `GoogleCloudDocumentaiV1beta3ListSchemaVersionsResponse` (v1beta3)
+- Request: —; Response: [`GoogleCloudDocumentaiV1ListSchemaVersionsResponse` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1listschemaversionsresponse), [`GoogleCloudDocumentaiV1beta3ListSchemaVersionsResponse` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3listschemaversionsresponse)
 
 ### `documentai.projects.locations.schemas.schemaVersions.patch`
 
@@ -408,7 +408,7 @@ Base URL: `https://documentai.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://documentai.googleapis.com/v1/{+name}`
 - Updates a schema version. Editable fields are: - `display_name` - `labels`
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `GoogleCloudDocumentaiV1SchemaVersion` (v1), `GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3); Response: `GoogleCloudDocumentaiV1SchemaVersion` (v1), `GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)
+- Request: [`GoogleCloudDocumentaiV1SchemaVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1schemaversion), [`GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3schemaversion); Response: [`GoogleCloudDocumentaiV1SchemaVersion` (v1)](../../rest-schemas/documentai/documentai-2.md#googleclouddocumentaiv1schemaversion), [`GoogleCloudDocumentaiV1beta3SchemaVersion` (v1beta3)](../../rest-schemas/documentai/documentai-3.md#googleclouddocumentaiv1beta3schemaversion)
 
 ### `documentai.projects.operations.get`
 
@@ -769,7 +769,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta3 of `documentai` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/documentai.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260929) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/documentai.v1.json, v1beta3 (revision 20260929) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/documentai.v1beta3.json). Resources on this page: operations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/documentai/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Deprecated methods (`deprecated: true` in Discovery): `documentai.projects.locations.processors.humanReviewConfig.reviewDocument`. Avoid them in new code.
 - Regional endpoints: the Discovery documents (`documentai` v1 revision 20260929, v1beta3 revision 20260929) each list 8 endpoints of the form `https://documentai.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `asia-south1`, `asia-southeast1`, `australia-southeast1`, `eu`, `europe-west2`, `europe-west3`, `northamerica-northeast1`, `us`. The method URLs above use the global host `https://documentai.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://documentai.us.rep.googleapis.com/`) and keep the path.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").

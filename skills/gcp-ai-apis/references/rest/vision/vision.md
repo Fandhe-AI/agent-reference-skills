@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `vision.files.annotate`
 
@@ -17,7 +17,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/files:annotate`
 - Service that performs image detection and annotation for a batch of files. Now only "application/pdf", "image/tiff" and "image/gif" are supported. This service will extract at most 5 (customers can specify which 5 in AnnotateFileRequest.pages) frames (gif) or pages (pdf or tiff) from each file provided and perform detection and annotation for each image extracted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1); Response: `BatchAnnotateFilesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesrequest); Response: [`BatchAnnotateFilesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesresponse)
 
 ### `vision.files.asyncBatchAnnotate`
 
@@ -25,7 +25,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/files:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of generic files, such as PDF files, which may contain multiple pages and multiple images per page. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateFilesResponse` (results).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotatefilesrequest); Response: `Operation`
 
 ### `vision.images.annotate`
 
@@ -33,7 +33,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/images:annotate`
 - Run image detection and annotation for a batch of images.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1); Response: `BatchAnnotateImagesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesrequest); Response: [`BatchAnnotateImagesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesresponse)
 
 ### `vision.images.asyncBatchAnnotate`
 
@@ -41,7 +41,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/images:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of images. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateImagesResponse` (results). This service will write image annotation outputs to json files in customer GCS bucket, each json file containing BatchAnnotateImagesResponse proto.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotateimagesrequest); Response: `Operation`
 
 ### `vision.locations.operations.get`
 
@@ -89,7 +89,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/files:annotate`
 - Service that performs image detection and annotation for a batch of files. Now only "application/pdf", "image/tiff" and "image/gif" are supported. This service will extract at most 5 (customers can specify which 5 in AnnotateFileRequest.pages) frames (gif) or pages (pdf or tiff) from each file provided and perform detection and annotation for each image extracted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1); Response: `BatchAnnotateFilesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesrequest); Response: [`BatchAnnotateFilesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesresponse)
 
 ### `vision.projects.files.asyncBatchAnnotate`
 
@@ -97,7 +97,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/files:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of generic files, such as PDF files, which may contain multiple pages and multiple images per page. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateFilesResponse` (results).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotatefilesrequest); Response: `Operation`
 
 ### `vision.projects.images.annotate`
 
@@ -105,7 +105,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/images:annotate`
 - Run image detection and annotation for a batch of images.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1); Response: `BatchAnnotateImagesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesrequest); Response: [`BatchAnnotateImagesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesresponse)
 
 ### `vision.projects.images.asyncBatchAnnotate`
 
@@ -113,7 +113,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/images:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of images. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateImagesResponse` (results). This service will write image annotation outputs to json files in customer GCS bucket, each json file containing BatchAnnotateImagesResponse proto.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotateimagesrequest); Response: `Operation`
 
 ### `vision.projects.locations.files.annotate`
 
@@ -121,7 +121,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/files:annotate`
 - Service that performs image detection and annotation for a batch of files. Now only "application/pdf", "image/tiff" and "image/gif" are supported. This service will extract at most 5 (customers can specify which 5 in AnnotateFileRequest.pages) frames (gif) or pages (pdf or tiff) from each file provided and perform detection and annotation for each image extracted.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1); Response: `BatchAnnotateFilesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesrequest); Response: [`BatchAnnotateFilesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotatefilesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateFilesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotatefilesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateFilesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotatefilesresponse)
 
 ### `vision.projects.locations.files.asyncBatchAnnotate`
 
@@ -129,7 +129,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/files:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of generic files, such as PDF files, which may contain multiple pages and multiple images per page. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateFilesResponse` (results).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateFilesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateFilesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateFilesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotatefilesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateFilesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotatefilesrequest); Response: `Operation`
 
 ### `vision.projects.locations.images.annotate`
 
@@ -137,7 +137,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/images:annotate`
 - Run image detection and annotation for a batch of images.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `BatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1); Response: `BatchAnnotateImagesResponse` (v1), `GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1), `GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)
+- Request: [`BatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesrequest); Response: [`BatchAnnotateImagesResponse` (v1)](../../rest-schemas/vision/vision-1.md#batchannotateimagesresponse), [`GoogleCloudVisionV1p2beta1BatchAnnotateImagesResponse` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1batchannotateimagesresponse), [`GoogleCloudVisionV1p1beta1BatchAnnotateImagesResponse` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1batchannotateimagesresponse)
 
 ### `vision.projects.locations.images.asyncBatchAnnotate`
 
@@ -145,7 +145,7 @@ Base URL: `https://vision.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://vision.googleapis.com/v1/{+parent}/images:asyncBatchAnnotate`
 - Run asynchronous image detection and annotation for a list of images. Progress and results can be retrieved through the `google.longrunning.Operations` interface. `Operation.metadata` contains `OperationMetadata` (metadata). `Operation.response` contains `AsyncBatchAnnotateImagesResponse` (results). This service will write image annotation outputs to json files in customer GCS bucket, each json file containing BatchAnnotateImagesResponse proto.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-vision`
-- Request: `AsyncBatchAnnotateImagesRequest` (v1), `GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1), `GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1); Response: `Operation`
+- Request: [`AsyncBatchAnnotateImagesRequest` (v1)](../../rest-schemas/vision/vision-1.md#asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p2beta1AsyncBatchAnnotateImagesRequest` (v1p2beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p2beta1asyncbatchannotateimagesrequest), [`GoogleCloudVisionV1p1beta1AsyncBatchAnnotateImagesRequest` (v1p1beta1)](../../rest-schemas/vision/vision-1.md#googlecloudvisionv1p1beta1asyncbatchannotateimagesrequest); Response: `Operation`
 
 ### `vision.projects.locations.operations.get`
 
@@ -552,7 +552,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1p2beta1, v1p1beta1 of `vision` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/vision.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vision.v1.json, v1p2beta1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vision.v1p2beta1.json, v1p1beta1 (revision 20261016) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vision.v1p1beta1.json). Resources on this page: files, images, locations, operations, projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/vision/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `parent` in `vision.projects.files.annotate`, `parent` in `vision.projects.files.asyncBatchAnnotate`, `parent` in `vision.projects.images.annotate`, `parent` in `vision.projects.images.asyncBatchAnnotate`, `parent` in `vision.projects.locations.files.annotate`, `parent` in `vision.projects.locations.files.asyncBatchAnnotate`, `parent` in `vision.projects.locations.images.annotate`, `parent` in `vision.projects.locations.images.asyncBatchAnnotate`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Corrected from the Discovery document: the description of `parent` in `vision.projects.files.annotate` gives the resource name format `projects/{project-id}/locations/{location-id}`, but the path pattern of `parent` is `^projects/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `vision.projects.files.asyncBatchAnnotate` gives the resource name format `projects/{project-id}/locations/{location-id}`, but the path pattern of `parent` is `^projects/[^/]+$`; a value must match the pattern to reach the route.
