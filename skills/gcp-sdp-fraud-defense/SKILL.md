@@ -54,7 +54,7 @@ skills/gcp-sdp-fraud-defense/
       recaptchaenterprise/
     rest-schemas/                    # 機械生成: メッセージスキーマ（2 API）（分割投入中: 収録済みは dlp）
       README.md
-      dlp/                           # dlp-1 ... dlp-3、分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
+      dlp/                           # dlp-1 ... dlp-3
     iam/                             # 機械生成: IAM roles-permissions（6 ファイル）
       README.md
       dlp-1.md ... dlp-5.md
@@ -94,8 +94,6 @@ skills/gcp-sdp-fraud-defense/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックと `references/gcloud/` を引く。
 
-分割投入中のカテゴリ（`rest-schemas/dlp`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。
-
 分割投入中: `references/rest-schemas/` は `dlp` のみ収録済みで、`recaptchaenterprise` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
@@ -121,7 +119,7 @@ skills/gcp-sdp-fraud-defense/
 | assessment の作成・解釈・annotation・追加シグナル・action・challenge の種類・iOS の組み込み・旧 SiteVerify・アクセス制御・キーの label | recaptcha-assessments | [references/recaptcha-assessments/README.md](references/recaptcha-assessments/README.md) |
 | account defender・パスワード漏えい検査・WAF の概要と Cloud Armor 連携・Cloud Armor 向けの機能（action-token / session-token / challenge page） | recaptcha-fraud-account-waf | [references/recaptcha-fraud-account-waf/README.md](references/recaptcha-fraud-account-waf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/recaptchaenterprise`。一部だけ収録済み: `rest-schemas/dlp`（2 / 3 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/recaptchaenterprise`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
