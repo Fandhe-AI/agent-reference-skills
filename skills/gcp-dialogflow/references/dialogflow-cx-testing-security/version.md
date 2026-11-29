@@ -20,7 +20,7 @@ https://us-dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/agen
 
 ### Specify flow versions for session calls
 
-Provide the chosen flow versions in the `query_parameters.flow_versions` field of the request. The versions need not be referenced in any environment. In the console simulator choose **Test agent with specific flow versions**; for environments choose **Test agent in environment**.
+Provide the chosen flow versions in the `queryParams.flowVersions` field of the request body (REST JSON; `query_params.flow_versions` in the RPC request). The versions need not be referenced in any environment. In the console simulator choose **Test agent with specific flow versions**; for environments choose **Test agent in environment**.
 
 ### Manage versions and environments
 
@@ -68,6 +68,7 @@ In the Conversational Agents console, the **Change history** button is in the up
 - To delete a version via API you must first remove all references to it in environments data.
 - **Compare versions** is limited by 2MB response size; use the REST `compareVersions` method to overcome this limitation.
 - Corrected from the official docs: the example URL starts with `https://dialogflow.googleapis.com/v3/projects/my-project-id/locations/us/`. The regionalization page says that for REST calls "you must do both of the following": provide the region ID in the `location` path parameter, and "For the `global` region, use `dialogflow.googleapis.com` for the hostname. For all other regions, use `[region-id]-dialogflow.googleapis.com` for the hostname." (https://docs.cloud.google.com/dialogflow/cx/docs/concept/region, retrieved 2026-11-28). The URL above uses `us-dialogflow.googleapis.com` for `locations/us`; the same page also allows the US multi-regional endpoint for the `us` location.
+- Corrected from the official docs: the source says to "provide the chosen flow versions in the `query_parameters.flow_versions` field of the request". In the `dialogflow.v3.json` and `dialogflow.v3beta1.json` Discovery documents, the request schemas of `dialogflow.projects.locations.agents.sessions.detectIntent` and `dialogflow.projects.locations.agents.sessions.matchIntent` (and the `environments.sessions` variants), `GoogleCloudDialogflowCxV3DetectIntentRequest` and `GoogleCloudDialogflowCxV3MatchIntentRequest` (`...V3beta1...` in v3beta1), have no `queryParameters` property; the field is `queryParams` (`GoogleCloudDialogflowCxV3QueryParameters`), whose `flowVersions` property is an array of strings. The RPC field name `query_params` is the one the playbook page uses (`DetectIntentRequest.query_params.llm_model_settings.model`, https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook, retrieved 2026-11-28).
 - The source also links client library references (C++, C#, Go, Java, Node.js, Python) for `VersionsClient` and `EnvironmentsClient`; V3beta1 has no C++, C#, Go clients and PHP / Ruby are not available.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/version (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/change-history (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

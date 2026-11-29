@@ -143,7 +143,8 @@ gcloud beta services identity create --service=dialogflow.googleapis.com --proje
 
 ## Notes
 
-- Requirements: HTTPS only (HTTP is unsupported); the URL must be publicly accessible unless hosted as a Cloud Run resource or reached as a Service Directory webhook. Without Service Directory private network access, webhook calls are outside the service perimeter and blocked when VPC Service Controls is enabled.
+- Requirements: HTTPS only (HTTP is unsupported); the URL must be publicly accessible unless hosted as a Cloud Run resource or reached as a Service Directory webhook.
+- VPC Service Controls: the requirements list on this page says "If your agent does not integrate with Service Directory private network access, webhook calls are outside the service perimeter and are blocked when enabling VPC Service Controls." The VPC Service Controls page lists two supported webhook types inside a perimeter: "Webhooks can be used to directly connect to a Cloud Function or Cloud Run endpoint within the same service perimeter as the Agent" and "Webhooks can be used to connect to services integrated with Service Directory private network access", followed by "Any other type of webhook service is not supported and will be blocked." (https://docs.cloud.google.com/dialogflow/cx/docs/concept/vpc-service-controls, retrieved 2026-11-28). Under a perimeter, a Cloud Function or Cloud Run endpoint in the same perimeter as the agent can be called directly; any other webhook service must be reached through Service Directory private network access. See also the Cloud Run note below.
 - Webhook timeout: if an attempt times out or fails with a transient error, it is retried once, so the turnaround can be up to double the timeout (default 5 seconds gives about 10 seconds) before `webhook.error.timeout` or `sys.no-match-default` handlers run. For strict upstream limits (for example IVR with a 10-second window) set the timeout to half the window (between 2.5 and 4 seconds). Make the service idempotent or deduplicate requests; for long operations return an immediate `200 OK` with a fallback message and process asynchronously.
 - If multiple authentication options are enabled, the priority is: Authentication headers, Basic auth, Third-party OAuth, Service agent auth.
 - IP ranges are not recommended for authenticating webhook requests. If you must, allow ranges from `https://www.gstatic.com/ipranges/goog.json` and deny those from `https://www.gstatic.com/ipranges/cloud.json`; Dialogflow cannot guarantee IP ranges for machines that send webhook requests.
@@ -158,6 +159,7 @@ gcloud beta services identity create --service=dialogflow.googleapis.com --proje
 - API: create with the `create` method of `Webhook`, edit with `patch` / `update` (environment-specific settings through `Environment` `patch` / `update`); Service Directory uses the `serviceDirectory` field. The source also shows console steps and client library tables.
 - Delete or change webhooks only in a disposable project first; secret and IAM changes affect other users of the project. Distance: Secret Manager and VPC Service Controls are covered by `gcp-security`, service accounts and IAM by `gcp-foundation`.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/webhook (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/vpc-service-controls (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
 
