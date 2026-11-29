@@ -29,10 +29,10 @@ function gcurl () {
 
 Use a `tool_key` value that is unique among all your tools within the project, and enter your own OpenAPI schema in `open_api_spec.text_schema`:
 
-Adapted (not in the official docs): the request URL, which expands `API_ENDPOINT`, `CLOUDSDK_CORE_PROJECT` and `REGION`, is in double quotes.
+Adapted (not in the official docs): the request URL, which expands `API_ENDPOINT`, `CLOUDSDK_CORE_PROJECT` and `REGION`, is in double quotes, and the `$ ` shell prompts before `cat` and `gcurl` are removed.
 
 ```bash
-$ cat > create-tool-request.json << EOF
+cat > create-tool-request.json << EOF
 {
   "tool_key": "UNIQUE_KEY",
   "description": "TOOL_DESCRIPTION",
@@ -43,7 +43,7 @@ $ cat > create-tool-request.json << EOF
 }
 EOF
 
-$ gcurl -X POST "${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REGION}/tools" -d @create-tool-request.json | tee create-tool-response.json
+gcurl -X POST "${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REGION}/tools" -d @create-tool-request.json | tee create-tool-response.json
 ```
 
 Save the tool resource name in an environment variable:
@@ -56,14 +56,14 @@ TOOL_RESOURCE=$(cat create-tool-response.json | jq .name | tr -d '"')
 
 The following is the first part of the source's generator block (the heredoc and one POST); the rest of that block, a stray `_EOF_` line and a repeated POST, is left out (see Notes):
 
-Adapted (not in the official docs): removed `"description":"agent coaching test",` from the instruction object, which has no `description` field, and put the request URL in double quotes.
+Adapted (not in the official docs): removed `"description":"agent coaching test",` from the instruction object, which has no `description` field, put the request URL in double quotes, and removed the `$ ` shell prompts before `cat` and `gcurl`.
 
 ```bash
-$ cat > create-generator-request.json << _EOF_
+cat > create-generator-request.json << _EOF_
 {"agent_coaching_context":{"instructions":[{"agent_action":"help customer by using the tool to find information from library of congress","condition":"The customer asks about library of congress","display_name":"Search for information"}],"overarching_guidance":"Help customer with questions"},"description":"prober-generate-suggestions-with-agent-coaching-generator","inference_parameter":{"max_output_tokens":256,"temperature":0},"tools":["${TOOL_RESOURCE}"],"trigger_event":"CUSTOMER_MESSAGE"}
 _EOF_
 
-$ gcurl -X POST "${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REGION}/generators" -d @create-generator-request.json | tee create-generator-response.json
+gcurl -X POST "${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REGION}/generators" -d @create-generator-request.json | tee create-generator-response.json
 ```
 
 Save the generator resource name:
@@ -116,6 +116,7 @@ gcurl -X POST "${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REG
 - The source also shows the JSON responses for each call; the `toolCallInfo` response example is malformed in the source and the human agent response example shows `.../conversations/Conversation-IDHuman-Agent-Participant-ID` (no `/participants/` segment). Neither is reproduced.
 - Corrected from the official docs: the instruction object in the generator request was `{"agent_action":"help customer by using the tool to find information from library of congress","condition":"The customer asks about library of congress","description":"agent coaching test","display_name":"Search for information"}`. The `dialogflow` v2beta1 Discovery document (`dialogflow.v2beta1.json`, schema `GoogleCloudDialogflowV2beta1AgentCoachingInstruction`) has no `description` field (only `agentAction`, `condition`, `displayDetails`, `displayName`, `duplicateCheckResult`, `systemAction`, `triggeringEvent`), so the field is removed. The generator's own top-level `description` (a field of `GoogleCloudDialogflowV2beta1Generator`) is kept.
 - Corrected from the official docs: the source writes the `gcurl` function header as `-H "Authorization: Bearer "$(gcloud auth print-access-token)` (command substitution outside the quotes), the assignment `API_ENDPOINT=https://${REGION}-dialogflow.googleapis.com/${API_VERSION}` and the request URLs unquoted, for example `gcurl -X POST ${API_ENDPOINT}/projects/${CLOUDSDK_CORE_PROJECT}/locations/${REGION}/tools -d @create-tool-request.json`; the page quotes the whole header, the assigned value and each URL so the expanded values are not split into words or globbed.
+- Corrected from the official docs: the OpenAPI tool and generator blocks start their `cat > ... << EOF` / `cat > ... << _EOF_` and `gcurl` lines with a `$ ` shell prompt (for example `$ cat > create-tool-request.json << EOF`), which a shell would run as a command named `$`; the prompts are removed.
 - The OpenAPI tool is used with the AI coach feature to access information outside Google Cloud and generate suggestions for contact center agents. For a complete list of supported Integration Connectors tools, the source points to the Dialogflow Connector tools list (https://docs.cloud.google.com/dialogflow/cx/docs/concept/playbook/tool#connector).
 - The API host is `https://${REGION}-dialogflow.googleapis.com/v2beta1`; the same `REGION` is used in the resource paths.
 - Other skills: BigQuery is covered by `gcp-bigquery`.
