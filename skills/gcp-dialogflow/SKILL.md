@@ -50,17 +50,20 @@ Dialogflow CX コンソール・Article suggestion / FAQ assist・Smart compose�
 skills/gcp-dialogflow/
   SKILL.md
   references/
+    dialogflow-overview-cx-agents/   # 7 ページ
     dialogflow-cx-flows-pages-intents/   # 9 ページ
     dialogflow-cx-playbooks-generative/  # 10 ページ
     dialogflow-cx-fulfillment-api/   # 7 ページ
     dialogflow-cx-integrations-voice/    # 12 ページ
     dialogflow-cx-testing-security/  # 13 ページ
+    dialogflow-es-agents-intents/    # 15 ページ
+    dialogflow-es-fulfillment-api/   # 7 ページ
     agent-assist-overview-data/      # 22 ページ
     agent-assist-generative-features/    # 6 ページ
     agent-assist-ui-tools/           # 9 ページ
 ```
 
-手書きの 11 カテゴリが合計 117 ページ（全パート投入後の予定。本 PR の時点で収録済みは 8 カテゴリ・88 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 11 カテゴリが合計 117 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数: `dialogflow` 15（`agent` 5 / `entity-types` 5 / `intents` 5。いずれも alpha）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（1）: `dialogflow`（Dialogflow API。メソッド表 4 ファイル、スキーマ 9 ファイル 1,385 定義）。各メソッドの `Versions` 行で v2 / v2beta1 / v3 / v3beta1 を確認する
@@ -81,16 +84,19 @@ skills/gcp-dialogflow/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| エディション比較・CX の基本と用語・Conversational Agents コンソール・エージェント作成のクイックスタート・エージェントの作成 / export / restore と設定・リージョン | dialogflow-overview-cx-agents | [references/dialogflow-overview-cx-agents/README.md](references/dialogflow-overview-cx-agents/README.md) |
 | CX の flow・page・intent・handler・entity・condition・session | dialogflow-cx-flows-pages-intents | [references/dialogflow-cx-flows-pages-intents/README.md](references/dialogflow-cx-flows-pages-intents/README.md) |
 | playbook・example・tool（OpenAPI・function・Code Interpreter）・code block・data store とその tool / handler・generator | dialogflow-cx-playbooks-generative | [references/dialogflow-cx-playbooks-generative/README.md](references/dialogflow-cx-playbooks-generative/README.md) |
 | CX の fulfillment・webhook（クイックスタートを含む）・parameter・API の概要・long-running operation・intent の API 管理 | dialogflow-cx-fulfillment-api | [references/dialogflow-cx-fulfillment-api/README.md](references/dialogflow-cx-fulfillment-api/README.md) |
 | CX の連携の概要・Dialogflow CX Messenger と JavaScript 関数・SIP trunk（設定・SIP ヘッダー・トラブルシューティング）・Phone Gateway・音声モデル・speech adaptation・advanced speech と音声エージェント設計・DTMF | dialogflow-cx-integrations-voice | [references/dialogflow-cx-integrations-voice/README.md](references/dialogflow-cx-integrations-voice/README.md) |
 | CX のテストケース・バージョン・環境・変更履歴・実験・アクセス制御・CMEK・セキュリティ設定・redaction・VPC Service Controls・会話履歴・ログ・BigQuery export・複数プロジェクト・webhook の mTLS | dialogflow-cx-testing-security | [references/dialogflow-cx-testing-security/README.md](references/dialogflow-cx-testing-security/README.md) |
+| ES の基本・クイックスタート・エージェント設定・バージョンと環境・設計、intent（学習フレーズ・action / parameter・レスポンス・リッチメッセージ）・context・entity（custom・system・fuzzy） | dialogflow-es-agents-intents | [references/dialogflow-es-agents-intents/README.md](references/dialogflow-es-agents-intents/README.md) |
+| ES の fulfillment webhook・API の概要・音声の detect intent・knowledge base / connector・リージョン | dialogflow-es-fulfillment-api | [references/dialogflow-es-fulfillment-api/README.md](references/dialogflow-es-fulfillment-api/README.md) |
 | Agent Assist の基本・バックエンド・会話データ形式・conversation dataset・モデル学習・文字起こし（Chirp 3）・bidirectional streaming・Pub/Sub・リージョン・言語・CMEK・redaction とデータ保持・エクスポート・フィードバック・UI モジュールの custom event・Cloud Logging・Virtual Agent Assist のコンソール | agent-assist-overview-data | [references/agent-assist-overview-data/README.md](references/agent-assist-overview-data/README.md) |
 | Smart Reply・要約（custom sections）・entity extraction・generative knowledge assist・proactive generative knowledge assist・Supervisor assist | agent-assist-generative-features | [references/agent-assist-generative-features/README.md](references/agent-assist-generative-features/README.md) |
 | Agent Assist の UI モジュール（container V2・event）・ツール（OpenAPI・Integration Connectors・data store）・Virtual Agent Assist・AI coach generator・感情分析・knowledge assist のフィルタ | agent-assist-ui-tools | [references/agent-assist-ui-tools/README.md](references/agent-assist-ui-tools/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `dialogflow-overview-cx-agents` / `dialogflow-es-agents-intents` / `dialogflow-es-fulfillment-api`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -137,7 +143,7 @@ skills/gcp-dialogflow/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。ページの Notes に記載の取得日）
 - gcloud は 593.0.0 の help（取得 2026-11-28。グループ `dialogflow`。`gcloud alpha dialogflow` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（v2 / v2beta1 / v3 / v3beta1、取得 2026-11-14）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 11 カテゴリ（全パート投入後の予定。本 PR の時点では 8 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 11 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` または `Adapted from the official docs:` として元の記述を残す。公式のプレースホルダー（`PROJECT_ID` / `LOCATION` / `AGENT_ID` 等）は原文のまま残している
 - webhook を扱うページは、公式が示す認証方法（service agent 認証・mTLS 等）をページの Notes に従って確認する。本スキルは独自の認証コードを足していない
 - エージェント・flow・データセット等の削除や大量処理の例は、使い捨てのプロジェクトで試す（各ページの Notes に注意書き）
