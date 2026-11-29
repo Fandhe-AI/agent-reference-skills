@@ -25,13 +25,15 @@ Adapted (not in the official docs): a missing comma after `"sourceLanguageCode":
 }
 ```
 
+Adapted (not in the official docs): the request URL names the same location as the `model` (`locations/REGION_NAME`); the source calls `projects/PROJECT_ID:translateText`, which is a global call.
+
 ```bash
 curl -X POST \
      -H "Authorization: Bearer $(gcloud auth print-access-token)" \
      -H "x-goog-user-project: PROJECT_ID" \
      -H "Content-Type: application/json; charset=utf-8" \
      -d @request.json \
-     "https://translation.googleapis.com/v3/projects/PROJECT_ID:translateText"
+     "https://translation.googleapis.com/v3/projects/PROJECT_ID/locations/REGION_NAME:translateText"
 ```
 
 The response from the source:
@@ -93,6 +95,7 @@ translate()
 
 - Source inconsistency: the request in the source sets `"targetLanguageCode": "it"`, but its sample response shows Spanish text; treat the sample output as illustrative.
 - The Basic example sends an API key in the URL query as the source writes it; restrict the key and keep it out of source control.
+- Corrected from the official docs: the source curl command posts to `"https://translation.googleapis.com/v3/projects/PROJECT_ID:translateText"` while the body names `projects/PROJECT_ID/locations/REGION_NAME/models/general/translation-llm`. In the Discovery document `translate.v3.json`, the `parent` of `projects.translateText` says "For global calls, use `projects/{project-number-or-id}/locations/global` or `projects/{project-number-or-id}`.", and the migration page says all resources in a single Advanced request must have the same location, so the URL uses `projects/PROJECT_ID/locations/REGION_NAME`, as the Python sample's `parent` does.
 - Corrected from the official docs: the source request JSON had `"sourceLanguageCode": "en"` directly followed by the next line `"targetLanguageCode": "it",` with no comma between them. The source shows the request as an indented (unfenced) block.
 - `contents` takes an array of strings; the source sample text says "It can include up to 1024 strings."
 - Omitted: the source's Python sample output (a protobuf text dump, not JSON, with HTML-escaped `L&#39;art est long.`).
