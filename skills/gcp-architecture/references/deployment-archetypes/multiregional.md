@@ -23,7 +23,7 @@ In the multi-regional archetype the application runs in two or more Google Cloud
 
 #### Low latency for application users
 
-- If users are within a specific geographical area such as a continent, multi-regional gives a balance between availability and performance. When a region has an outage, the global load balancer sends requests that originate there to another region; users don't perceive significant performance impact because the regions are within a geographical area.
+- If users are within a specific geographical area such as a continent, multi-regional gives a balance between availability and performance. The source says: "When one of the regions has an outage, the global load balancer sends requests that originate in that region to another region." Users don't perceive significant performance impact because the regions are within a geographical area (see the Source inconsistency line in Notes).
 
 #### Compliance with data residency and sovereignty requirements
 
@@ -40,6 +40,7 @@ In the multi-regional archetype the application runs in two or more Google Cloud
 
 ## Notes
 
+- Source inconsistency: the architecture section says "user requests are routed to regional load balancers by using DNS routing policies" and that during an outage "DNS routes user requests to the load balancer in the other region", while the low-latency use case says "the global load balancer sends requests that originate in that region to another region". The two statements describe different failover mechanisms; the architecture this page describes (and the distinction from the global archetype in global.md) uses DNS routing policies in front of regional load balancers.
 - Source: https://docs.cloud.google.com/architecture/deployment-archetypes/multiregional (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Geofenced DNS routing policy: https://docs.cloud.google.com/dns/docs/policies-overview#geo-fenced-policy (setup belongs to gcp-networking).
 

@@ -32,7 +32,7 @@ In the regional archetype, instances of the application run in two or more zones
 
 #### Compliance with data residency and sovereignty requirements
 
-- Can help meet regulatory requirements for data residency and operational sovereignty. Example: a country in Europe requires all user data be stored and accessed in data centers physically within the country; deploy to a Google Cloud region in Europe.
+- Can help meet regulatory requirements for data residency and operational sovereignty. Example: "a country in Europe might require that all user data be stored and accessed in data centers that are located physically within the country. To help meet this requirement, you can deploy the application to a Google Cloud region in Europe." (see Notes).
 
 ### Design considerations
 
@@ -50,6 +50,7 @@ In the regional archetype, instances of the application run in two or more zones
 
 ## Notes
 
+- Data residency example: the requirement in the source's example is data centers "located physically within the country", and the source links the list of Google Cloud locations in Europe (https://cloud.google.com/about/locations#europe). A region elsewhere in Europe does not meet a requirement to keep data within one country; to meet the example requirement, the region must be located in that country (editorial clarification of the source's example).
 - Source: https://docs.cloud.google.com/architecture/deployment-archetypes/regional (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - DNS routing policies: https://docs.cloud.google.com/dns/docs/policies-overview#routing_policies (product setup belongs to gcp-networking).
 
