@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v2). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `retail.projects.enrollSolution`
 
@@ -25,7 +25,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2beta/{+name}`
 - Get the AlertConfig of the requested project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2betaAlertConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaalertconfig), [`GoogleCloudRetailV2alphaAlertConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaalertconfig)
+- Request: —; Response: `GoogleCloudRetailV2betaAlertConfig` (v2beta), `GoogleCloudRetailV2alphaAlertConfig` (v2alpha)
 
 ### `retail.projects.getLoggingConfig`
 
@@ -57,7 +57,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+attributesConfig}:addCatalogAttribute`
 - Adds the specified CatalogAttribute to the AttributesConfig. If the CatalogAttribute to add already exists, an ALREADY_EXISTS error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2AddCatalogAttributeRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2addcatalogattributerequest), [`GoogleCloudRetailV2betaAddCatalogAttributeRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaaddcatalogattributerequest), [`GoogleCloudRetailV2alphaAddCatalogAttributeRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaaddcatalogattributerequest); Response: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig)
+- Request: `GoogleCloudRetailV2AddCatalogAttributeRequest` (v2), `GoogleCloudRetailV2betaAddCatalogAttributeRequest` (v2beta), `GoogleCloudRetailV2alphaAddCatalogAttributeRequest` (v2alpha); Response: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.attributesConfig.batchRemoveCatalogAttributes`
 
@@ -65,7 +65,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2beta/{+attributesConfig}:batchRemoveCatalogAttributes`
 - Removes all specified CatalogAttributes from the AttributesConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2betaBatchRemoveCatalogAttributesRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betabatchremovecatalogattributesrequest), [`GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphabatchremovecatalogattributesrequest); Response: [`GoogleCloudRetailV2betaBatchRemoveCatalogAttributesResponse` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betabatchremovecatalogattributesresponse), [`GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphabatchremovecatalogattributesresponse)
+- Request: `GoogleCloudRetailV2betaBatchRemoveCatalogAttributesRequest` (v2beta), `GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesRequest` (v2alpha); Response: `GoogleCloudRetailV2betaBatchRemoveCatalogAttributesResponse` (v2beta), `GoogleCloudRetailV2alphaBatchRemoveCatalogAttributesResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.attributesConfig.removeCatalogAttribute`
 
@@ -73,7 +73,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+attributesConfig}:removeCatalogAttribute`
 - Removes the specified CatalogAttribute from the AttributesConfig. If the CatalogAttribute to remove does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2RemoveCatalogAttributeRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2removecatalogattributerequest), [`GoogleCloudRetailV2betaRemoveCatalogAttributeRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaremovecatalogattributerequest), [`GoogleCloudRetailV2alphaRemoveCatalogAttributeRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharemovecatalogattributerequest); Response: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig)
+- Request: `GoogleCloudRetailV2RemoveCatalogAttributeRequest` (v2), `GoogleCloudRetailV2betaRemoveCatalogAttributeRequest` (v2beta), `GoogleCloudRetailV2alphaRemoveCatalogAttributeRequest` (v2alpha); Response: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.attributesConfig.replaceCatalogAttribute`
 
@@ -81,7 +81,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+attributesConfig}:replaceCatalogAttribute`
 - Replaces the specified CatalogAttribute in the AttributesConfig by updating the catalog attribute with the same CatalogAttribute.key. If the CatalogAttribute to replace does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ReplaceCatalogAttributeRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2replacecatalogattributerequest), [`GoogleCloudRetailV2betaReplaceCatalogAttributeRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betareplacecatalogattributerequest), [`GoogleCloudRetailV2alphaReplaceCatalogAttributeRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphareplacecatalogattributerequest); Response: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig)
+- Request: `GoogleCloudRetailV2ReplaceCatalogAttributeRequest` (v2), `GoogleCloudRetailV2betaReplaceCatalogAttributeRequest` (v2beta), `GoogleCloudRetailV2alphaReplaceCatalogAttributeRequest` (v2alpha); Response: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.branches.get`
 
@@ -121,7 +121,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+product}:addFulfillmentPlaces`
 - We recommend that you use the ProductService.AddLocalInventories method instead of the ProductService.AddFulfillmentPlaces method. ProductService.AddLocalInventories achieves the same results but provides more fine-grained control over ingesting local inventory data. Incrementally adds place IDs to Product.fulfillment_info.place_ids. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update will be enqueued and processed downstream. As a consequence, when a response is returned, the added place IDs are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2AddFulfillmentPlacesRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2addfulfillmentplacesrequest), [`GoogleCloudRetailV2betaAddFulfillmentPlacesRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaaddfulfillmentplacesrequest), [`GoogleCloudRetailV2alphaAddFulfillmentPlacesRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaaddfulfillmentplacesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2AddFulfillmentPlacesRequest` (v2), `GoogleCloudRetailV2betaAddFulfillmentPlacesRequest` (v2beta), `GoogleCloudRetailV2alphaAddFulfillmentPlacesRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.addLocalInventories`
 
@@ -129,7 +129,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+product}:addLocalInventories`
 - Updates local inventory information for a Product at a list of places, while respecting the last update timestamps of each inventory field. This process is asynchronous and does not require the Product to exist before updating inventory information. If the request is valid, the update will be enqueued and processed downstream. As a consequence, when a response is returned, updates are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. Local inventory information can only be modified using this method. ProductService.CreateProduct and ProductService.UpdateProduct has no effect on local inventories. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2AddLocalInventoriesRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2addlocalinventoriesrequest), [`GoogleCloudRetailV2betaAddLocalInventoriesRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaaddlocalinventoriesrequest), [`GoogleCloudRetailV2alphaAddLocalInventoriesRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaaddlocalinventoriesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2AddLocalInventoriesRequest` (v2), `GoogleCloudRetailV2betaAddLocalInventoriesRequest` (v2beta), `GoogleCloudRetailV2alphaAddLocalInventoriesRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.create`
 
@@ -137,7 +137,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/products`
 - Creates a Product.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Product` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2product), [`GoogleCloudRetailV2betaProduct` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaproduct), [`GoogleCloudRetailV2alphaProduct` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaproduct); Response: [`GoogleCloudRetailV2Product` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2product), [`GoogleCloudRetailV2betaProduct` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaproduct), [`GoogleCloudRetailV2alphaProduct` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaproduct)
+- Request: `GoogleCloudRetailV2Product` (v2), `GoogleCloudRetailV2betaProduct` (v2beta), `GoogleCloudRetailV2alphaProduct` (v2alpha); Response: `GoogleCloudRetailV2Product` (v2), `GoogleCloudRetailV2betaProduct` (v2beta), `GoogleCloudRetailV2alphaProduct` (v2alpha)
 
 ### `retail.projects.locations.catalogs.branches.products.delete`
 
@@ -153,7 +153,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2beta/{+parent}/products:export`
 - Exports multiple Products.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2betaExportProductsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaexportproductsrequest), [`GoogleCloudRetailV2alphaExportProductsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaexportproductsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2betaExportProductsRequest` (v2beta), `GoogleCloudRetailV2alphaExportProductsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.get`
 
@@ -161,7 +161,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets a Product.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2Product` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2product), [`GoogleCloudRetailV2betaProduct` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaproduct), [`GoogleCloudRetailV2alphaProduct` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaproduct)
+- Request: —; Response: `GoogleCloudRetailV2Product` (v2), `GoogleCloudRetailV2betaProduct` (v2beta), `GoogleCloudRetailV2alphaProduct` (v2alpha)
 
 ### `retail.projects.locations.catalogs.branches.products.import`
 
@@ -169,7 +169,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/products:import`
 - Bulk import of multiple Products. Request processing may be synchronous. Non-existing items are created. Note that it is possible for a subset of the Products to be successfully updated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ImportProductsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2importproductsrequest), [`GoogleCloudRetailV2betaImportProductsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaimportproductsrequest), [`GoogleCloudRetailV2alphaImportProductsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaimportproductsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2ImportProductsRequest` (v2), `GoogleCloudRetailV2betaImportProductsRequest` (v2beta), `GoogleCloudRetailV2alphaImportProductsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `skipDefaultBranchProtection` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.branches.products.list`
@@ -178,7 +178,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/products`
 - Gets a list of Products.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListProductsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listproductsresponse), [`GoogleCloudRetailV2betaListProductsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistproductsresponse), [`GoogleCloudRetailV2alphaListProductsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistproductsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListProductsResponse` (v2), `GoogleCloudRetailV2betaListProductsResponse` (v2beta), `GoogleCloudRetailV2alphaListProductsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.branches.products.patch`
 
@@ -186,7 +186,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates a Product.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Product` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2product), [`GoogleCloudRetailV2betaProduct` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaproduct), [`GoogleCloudRetailV2alphaProduct` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaproduct); Response: [`GoogleCloudRetailV2Product` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2product), [`GoogleCloudRetailV2betaProduct` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaproduct), [`GoogleCloudRetailV2alphaProduct` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaproduct)
+- Request: `GoogleCloudRetailV2Product` (v2), `GoogleCloudRetailV2betaProduct` (v2beta), `GoogleCloudRetailV2alphaProduct` (v2alpha); Response: `GoogleCloudRetailV2Product` (v2), `GoogleCloudRetailV2betaProduct` (v2beta), `GoogleCloudRetailV2alphaProduct` (v2alpha)
 
 ### `retail.projects.locations.catalogs.branches.products.purge`
 
@@ -194,7 +194,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/products:purge`
 - Permanently deletes all selected Products under a branch. This process is asynchronous. If the request is valid, the removal will be enqueued and processed offline. Depending on the number of Products, this operation could take hours to complete. Before the operation completes, some Products may still be returned by ProductService.GetProduct or ProductService.ListProducts. Depending on the number of Products, this operation could take hours to complete. To get a sample of Products that would be deleted, set PurgeProductsRequest.force to false.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2PurgeProductsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2purgeproductsrequest), [`GoogleCloudRetailV2betaPurgeProductsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapurgeproductsrequest), [`GoogleCloudRetailV2alphaPurgeProductsRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapurgeproductsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2PurgeProductsRequest` (v2), `GoogleCloudRetailV2betaPurgeProductsRequest` (v2beta), `GoogleCloudRetailV2alphaPurgeProductsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.removeFulfillmentPlaces`
 
@@ -202,7 +202,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+product}:removeFulfillmentPlaces`
 - We recommend that you use the ProductService.RemoveLocalInventories method instead of the ProductService.RemoveFulfillmentPlaces method. ProductService.RemoveLocalInventories achieves the same results but provides more fine-grained control over ingesting local inventory data. Incrementally removes place IDs from a Product.fulfillment_info.place_ids. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update will be enqueued and processed downstream. As a consequence, when a response is returned, the removed place IDs are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2RemoveFulfillmentPlacesRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2removefulfillmentplacesrequest), [`GoogleCloudRetailV2betaRemoveFulfillmentPlacesRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaremovefulfillmentplacesrequest), [`GoogleCloudRetailV2alphaRemoveFulfillmentPlacesRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharemovefulfillmentplacesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2RemoveFulfillmentPlacesRequest` (v2), `GoogleCloudRetailV2betaRemoveFulfillmentPlacesRequest` (v2beta), `GoogleCloudRetailV2alphaRemoveFulfillmentPlacesRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.removeLocalInventories`
 
@@ -210,7 +210,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+product}:removeLocalInventories`
 - Remove local inventory information for a Product at a list of places at a removal timestamp. This process is asynchronous. If the request is valid, the removal will be enqueued and processed downstream. As a consequence, when a response is returned, removals are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. Local inventory information can only be removed using this method. ProductService.CreateProduct and ProductService.UpdateProduct has no effect on local inventories. The returned Operations will be obsolete after 1 day, and GetOperation API will return NOT_FOUND afterwards. If conflicting updates are issued, the Operations associated with the stale updates will not be marked as done until being obsolete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2RemoveLocalInventoriesRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2removelocalinventoriesrequest), [`GoogleCloudRetailV2betaRemoveLocalInventoriesRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaremovelocalinventoriesrequest), [`GoogleCloudRetailV2alphaRemoveLocalInventoriesRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharemovelocalinventoriesrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2RemoveLocalInventoriesRequest` (v2), `GoogleCloudRetailV2betaRemoveLocalInventoriesRequest` (v2beta), `GoogleCloudRetailV2alphaRemoveLocalInventoriesRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.branches.products.setInventory`
 
@@ -218,7 +218,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+name}:setInventory`
 - Updates inventory information for a Product while respecting the last update timestamps of each inventory field. This process is asynchronous and does not require the Product to exist before updating fulfillment information. If the request is valid, the update is enqueued and processed downstream. As a consequence, when a response is returned, updates are not immediately manifested in the Product queried by ProductService.GetProduct or ProductService.ListProducts. When inventory is updated with ProductService.CreateProduct and ProductService.UpdateProduct, the specified inventory field value(s) overwrite any existing value(s) while ignoring the last update time for this field. Furthermore, the last update times for the specified inventory fields are overwritten by the times of the ProductService.CreateProduct or ProductService.UpdateProduct request. If no inventory fields are set in CreateProductRequest.product, then any pre-existing inventory information for this product is used. If no inventory fields are set in SetInventoryRequest.set_mask, then any existing inventory information is preserved. Pre-existing inventory information can only be updated with ProductService.SetInventory, ProductService.AddFulfillmentPlaces, and ProductService.RemoveFulfillmentPlaces. The returned Operations is obsolete after one day, and the GetOperation API returns `NOT_FOUND` afterwards. If conflicting updates are issued, the Operations associated with the stale updates are not marked as done until they are obsolete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2SetInventoryRequest` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2setinventoryrequest), [`GoogleCloudRetailV2betaSetInventoryRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasetinventoryrequest), [`GoogleCloudRetailV2alphaSetInventoryRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasetinventoryrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2SetInventoryRequest` (v2), `GoogleCloudRetailV2betaSetInventoryRequest` (v2beta), `GoogleCloudRetailV2alphaSetInventoryRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.completeQuery`
 
@@ -226,7 +226,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+catalog}:completeQuery`
 - Completes the specified prefix with keyword suggestions. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2CompleteQueryResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2completequeryresponse), [`GoogleCloudRetailV2betaCompleteQueryResponse` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacompletequeryresponse), [`GoogleCloudRetailV2alphaCompleteQueryResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacompletequeryresponse)
+- Request: —; Response: `GoogleCloudRetailV2CompleteQueryResponse` (v2), `GoogleCloudRetailV2betaCompleteQueryResponse` (v2beta), `GoogleCloudRetailV2alphaCompleteQueryResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.completionData.import`
 
@@ -234,7 +234,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/completionData:import`
 - Bulk import of processed completion dataset. Request processing is asynchronous. Partial updating is not supported. The operation is successfully finished only after the imported suggestions are indexed successfully and ready for serving. The process takes hours. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ImportCompletionDataRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2importcompletiondatarequest), [`GoogleCloudRetailV2betaImportCompletionDataRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaimportcompletiondatarequest), [`GoogleCloudRetailV2alphaImportCompletionDataRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaimportcompletiondatarequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2ImportCompletionDataRequest` (v2), `GoogleCloudRetailV2betaImportCompletionDataRequest` (v2beta), `GoogleCloudRetailV2alphaImportCompletionDataRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.controls.create`
 
@@ -242,7 +242,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/controls`
 - Creates a Control. If the Control to create already exists, an ALREADY_EXISTS error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Control` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2control), [`GoogleCloudRetailV2betaControl` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacontrol), [`GoogleCloudRetailV2alphaControl` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacontrol); Response: [`GoogleCloudRetailV2Control` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2control), [`GoogleCloudRetailV2betaControl` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacontrol), [`GoogleCloudRetailV2alphaControl` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacontrol)
+- Request: `GoogleCloudRetailV2Control` (v2), `GoogleCloudRetailV2betaControl` (v2beta), `GoogleCloudRetailV2alphaControl` (v2alpha); Response: `GoogleCloudRetailV2Control` (v2), `GoogleCloudRetailV2betaControl` (v2beta), `GoogleCloudRetailV2alphaControl` (v2alpha)
 
 ### `retail.projects.locations.catalogs.controls.delete`
 
@@ -258,7 +258,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets a Control.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2Control` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2control), [`GoogleCloudRetailV2betaControl` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacontrol), [`GoogleCloudRetailV2alphaControl` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacontrol)
+- Request: —; Response: `GoogleCloudRetailV2Control` (v2), `GoogleCloudRetailV2betaControl` (v2beta), `GoogleCloudRetailV2alphaControl` (v2alpha)
 
 ### `retail.projects.locations.catalogs.controls.list`
 
@@ -266,7 +266,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/controls`
 - Lists all Controls by their parent Catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListControlsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listcontrolsresponse), [`GoogleCloudRetailV2betaListControlsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistcontrolsresponse), [`GoogleCloudRetailV2alphaListControlsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistcontrolsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListControlsResponse` (v2), `GoogleCloudRetailV2betaListControlsResponse` (v2beta), `GoogleCloudRetailV2alphaListControlsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.controls.patch`
 
@@ -274,7 +274,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates a Control. Control cannot be set to a different oneof field, if so an INVALID_ARGUMENT is returned. If the Control to update does not exist, a NOT_FOUND error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Control` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2control), [`GoogleCloudRetailV2betaControl` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacontrol), [`GoogleCloudRetailV2alphaControl` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacontrol); Response: [`GoogleCloudRetailV2Control` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2control), [`GoogleCloudRetailV2betaControl` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacontrol), [`GoogleCloudRetailV2alphaControl` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacontrol)
+- Request: `GoogleCloudRetailV2Control` (v2), `GoogleCloudRetailV2betaControl` (v2beta), `GoogleCloudRetailV2alphaControl` (v2alpha); Response: `GoogleCloudRetailV2Control` (v2), `GoogleCloudRetailV2betaControl` (v2beta), `GoogleCloudRetailV2alphaControl` (v2alpha)
 
 ### `retail.projects.locations.catalogs.exportAnalyticsMetrics`
 
@@ -282,7 +282,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+catalog}:exportAnalyticsMetrics`
 - Exports analytics metrics. `Operation.response` is of type `ExportAnalyticsMetricsResponse`. `Operation.metadata` is of type `ExportMetadata`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ExportAnalyticsMetricsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2exportanalyticsmetricsrequest), [`GoogleCloudRetailV2betaExportAnalyticsMetricsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaexportanalyticsmetricsrequest), [`GoogleCloudRetailV2alphaExportAnalyticsMetricsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaexportanalyticsmetricsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2ExportAnalyticsMetricsRequest` (v2), `GoogleCloudRetailV2betaExportAnalyticsMetricsRequest` (v2beta), `GoogleCloudRetailV2alphaExportAnalyticsMetricsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.generativeQuestion.batchUpdate`
 
@@ -290,7 +290,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/generativeQuestion:batchUpdate`
 - Allows management of multiple questions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2batchupdategenerativequestionconfigsrequest), [`GoogleCloudRetailV2betaBatchUpdateGenerativeQuestionConfigsRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betabatchupdategenerativequestionconfigsrequest), [`GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphabatchupdategenerativequestionconfigsrequest); Response: [`GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2batchupdategenerativequestionconfigsresponse), [`GoogleCloudRetailV2betaBatchUpdateGenerativeQuestionConfigsResponse` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betabatchupdategenerativequestionconfigsresponse), [`GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphabatchupdategenerativequestionconfigsresponse)
+- Request: `GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsRequest` (v2), `GoogleCloudRetailV2betaBatchUpdateGenerativeQuestionConfigsRequest` (v2beta), `GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsRequest` (v2alpha); Response: `GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsResponse` (v2), `GoogleCloudRetailV2betaBatchUpdateGenerativeQuestionConfigsResponse` (v2beta), `GoogleCloudRetailV2alphaBatchUpdateGenerativeQuestionConfigsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.generativeQuestions.list`
 
@@ -298,7 +298,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/generativeQuestions`
 - Returns all questions for a given catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListGenerativeQuestionConfigsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listgenerativequestionconfigsresponse), [`GoogleCloudRetailV2betaListGenerativeQuestionConfigsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistgenerativequestionconfigsresponse), [`GoogleCloudRetailV2alphaListGenerativeQuestionConfigsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistgenerativequestionconfigsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListGenerativeQuestionConfigsResponse` (v2), `GoogleCloudRetailV2betaListGenerativeQuestionConfigsResponse` (v2beta), `GoogleCloudRetailV2alphaListGenerativeQuestionConfigsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.getAttributesConfig`
 
@@ -306,7 +306,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets an AttributesConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig)
+- Request: —; Response: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.getCompletionConfig`
 
@@ -314,7 +314,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets a CompletionConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2CompletionConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2completionconfig), [`GoogleCloudRetailV2betaCompletionConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacompletionconfig), [`GoogleCloudRetailV2alphaCompletionConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacompletionconfig)
+- Request: —; Response: `GoogleCloudRetailV2CompletionConfig` (v2), `GoogleCloudRetailV2betaCompletionConfig` (v2beta), `GoogleCloudRetailV2alphaCompletionConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.getConversationalSearchCustomizationConfig`
 
@@ -322,7 +322,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}/conversationalSearchCustomizationConfig`
 - Returns the conversational search customization config for a given catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchcustomizationconfig), [`GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchcustomizationconfig), [`GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchcustomizationconfig)
+- Request: —; Response: `GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2), `GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.getDefaultBranch`
 
@@ -330,7 +330,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+catalog}:getDefaultBranch`
 - Get which branch is currently default branch set by CatalogService.SetDefaultBranch method under a specified parent catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2GetDefaultBranchResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2getdefaultbranchresponse), [`GoogleCloudRetailV2betaGetDefaultBranchResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagetdefaultbranchresponse), [`GoogleCloudRetailV2alphaGetDefaultBranchResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagetdefaultbranchresponse)
+- Request: —; Response: `GoogleCloudRetailV2GetDefaultBranchResponse` (v2), `GoogleCloudRetailV2betaGetDefaultBranchResponse` (v2beta), `GoogleCloudRetailV2alphaGetDefaultBranchResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.getGenerativeQuestionFeature`
 
@@ -338,7 +338,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+catalog}/generativeQuestionFeature`
 - Manages overal generative question feature state -- enables toggling feature on and off.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2generativequestionsfeatureconfig), [`GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagenerativequestionsfeatureconfig), [`GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagenerativequestionsfeatureconfig)
+- Request: —; Response: `GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2), `GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta), `GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.list`
 
@@ -346,7 +346,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/catalogs`
 - Lists all the Catalogs associated with the project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListCatalogsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listcatalogsresponse), [`GoogleCloudRetailV2betaListCatalogsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistcatalogsresponse), [`GoogleCloudRetailV2alphaListCatalogsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistcatalogsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListCatalogsResponse` (v2), `GoogleCloudRetailV2betaListCatalogsResponse` (v2beta), `GoogleCloudRetailV2alphaListCatalogsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.merchantCenterAccountLinks.create`
 
@@ -378,7 +378,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/models`
 - Creates a new model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha); Response: `GoogleLongrunningOperation`
 - Request body fields that not every version has (Discovery documents): `pageOptimizationConfig` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.models.delete`
@@ -395,7 +395,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets a model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel)
+- Request: —; Response: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha)
 
 ### `retail.projects.locations.catalogs.models.list`
 
@@ -403,7 +403,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/models`
 - Lists all the models linked to this event store.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListModelsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listmodelsresponse), [`GoogleCloudRetailV2betaListModelsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistmodelsresponse), [`GoogleCloudRetailV2alphaListModelsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistmodelsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListModelsResponse` (v2), `GoogleCloudRetailV2betaListModelsResponse` (v2beta), `GoogleCloudRetailV2alphaListModelsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.models.patch`
 
@@ -411,7 +411,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Update of model metadata. Only fields that currently can be updated are: `filtering_option` and `periodic_tuning_state`. If other values are provided, this API method ignores them.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel); Response: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel)
+- Request: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha); Response: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha)
 - Request body fields that not every version has (Discovery documents): `pageOptimizationConfig` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.models.pause`
@@ -420,7 +420,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+name}:pause`
 - Pauses the training of an existing model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2PauseModelRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2pausemodelrequest), [`GoogleCloudRetailV2betaPauseModelRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapausemodelrequest), [`GoogleCloudRetailV2alphaPauseModelRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapausemodelrequest); Response: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel)
+- Request: `GoogleCloudRetailV2PauseModelRequest` (v2), `GoogleCloudRetailV2betaPauseModelRequest` (v2beta), `GoogleCloudRetailV2alphaPauseModelRequest` (v2alpha); Response: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha)
 
 ### `retail.projects.locations.catalogs.models.resume`
 
@@ -428,7 +428,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+name}:resume`
 - Resumes the training of an existing model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ResumeModelRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2resumemodelrequest), [`GoogleCloudRetailV2betaResumeModelRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaresumemodelrequest), [`GoogleCloudRetailV2alphaResumeModelRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharesumemodelrequest); Response: [`GoogleCloudRetailV2Model` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2model), [`GoogleCloudRetailV2betaModel` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betamodel), [`GoogleCloudRetailV2alphaModel` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphamodel)
+- Request: `GoogleCloudRetailV2ResumeModelRequest` (v2), `GoogleCloudRetailV2betaResumeModelRequest` (v2beta), `GoogleCloudRetailV2alphaResumeModelRequest` (v2alpha); Response: `GoogleCloudRetailV2Model` (v2), `GoogleCloudRetailV2betaModel` (v2beta), `GoogleCloudRetailV2alphaModel` (v2alpha)
 
 ### `retail.projects.locations.catalogs.models.tune`
 
@@ -436,7 +436,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+name}:tune`
 - Tunes an existing model.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2TuneModelRequest` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2tunemodelrequest), [`GoogleCloudRetailV2betaTuneModelRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betatunemodelrequest), [`GoogleCloudRetailV2alphaTuneModelRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphatunemodelrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2TuneModelRequest` (v2), `GoogleCloudRetailV2betaTuneModelRequest` (v2beta), `GoogleCloudRetailV2alphaTuneModelRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.operations.get`
 
@@ -460,7 +460,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates the Catalogs.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2Catalog` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2catalog), [`GoogleCloudRetailV2betaCatalog` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacatalog), [`GoogleCloudRetailV2alphaCatalog` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacatalog); Response: [`GoogleCloudRetailV2Catalog` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2catalog), [`GoogleCloudRetailV2betaCatalog` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacatalog), [`GoogleCloudRetailV2alphaCatalog` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacatalog)
+- Request: `GoogleCloudRetailV2Catalog` (v2), `GoogleCloudRetailV2betaCatalog` (v2beta), `GoogleCloudRetailV2alphaCatalog` (v2alpha); Response: `GoogleCloudRetailV2Catalog` (v2), `GoogleCloudRetailV2betaCatalog` (v2beta), `GoogleCloudRetailV2alphaCatalog` (v2alpha)
 - Request body fields that not every version has (Discovery documents): `merchantCenterLinkingConfig` (v2beta, v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.placements.conversationalSearch`
@@ -469,7 +469,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:conversationalSearch`
 - Performs a conversational search. This feature is only available for users who have Conversational Search enabled.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ConversationalSearchRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchrequest), [`GoogleCloudRetailV2betaConversationalSearchRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchrequest), [`GoogleCloudRetailV2alphaConversationalSearchRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchrequest); Response: [`GoogleCloudRetailV2ConversationalSearchResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchresponse), [`GoogleCloudRetailV2betaConversationalSearchResponse` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchresponse), [`GoogleCloudRetailV2alphaConversationalSearchResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchresponse)
+- Request: `GoogleCloudRetailV2ConversationalSearchRequest` (v2), `GoogleCloudRetailV2betaConversationalSearchRequest` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchRequest` (v2alpha); Response: `GoogleCloudRetailV2ConversationalSearchResponse` (v2), `GoogleCloudRetailV2betaConversationalSearchResponse` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.placements.predict`
 
@@ -477,7 +477,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:predict`
 - Makes a recommendation prediction.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2PredictRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2predictrequest), [`GoogleCloudRetailV2betaPredictRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapredictrequest), [`GoogleCloudRetailV2alphaPredictRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapredictrequest); Response: [`GoogleCloudRetailV2PredictResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2predictresponse), [`GoogleCloudRetailV2betaPredictResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapredictresponse), [`GoogleCloudRetailV2alphaPredictResponse` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapredictresponse)
+- Request: `GoogleCloudRetailV2PredictRequest` (v2), `GoogleCloudRetailV2betaPredictRequest` (v2beta), `GoogleCloudRetailV2alphaPredictRequest` (v2alpha); Response: `GoogleCloudRetailV2PredictResponse` (v2), `GoogleCloudRetailV2betaPredictResponse` (v2beta), `GoogleCloudRetailV2alphaPredictResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.placements.search`
 
@@ -485,7 +485,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:search`
 - Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2SearchRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2searchrequest), [`GoogleCloudRetailV2betaSearchRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasearchrequest), [`GoogleCloudRetailV2alphaSearchRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasearchrequest); Response: [`GoogleCloudRetailV2SearchResponse` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2searchresponse), [`GoogleCloudRetailV2betaSearchResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasearchresponse), [`GoogleCloudRetailV2alphaSearchResponse` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasearchresponse)
+- Request: `GoogleCloudRetailV2SearchRequest` (v2), `GoogleCloudRetailV2betaSearchRequest` (v2beta), `GoogleCloudRetailV2alphaSearchRequest` (v2alpha); Response: `GoogleCloudRetailV2SearchResponse` (v2), `GoogleCloudRetailV2betaSearchResponse` (v2beta), `GoogleCloudRetailV2alphaSearchResponse` (v2alpha)
 - Request body fields that not every version has (Discovery documents): `dynamicControls`, `experimentId`, `ignoredControlIds`, `relevanceThreshold` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.servingConfigs.addControl`
@@ -494,7 +494,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+servingConfig}:addControl`
 - Enables a Control on the specified ServingConfig. The control is added in the last position of the list of controls it belongs to (e.g. if it's a facet spec control it will be applied in the last position of servingConfig.facetSpecIds) Returns a ALREADY_EXISTS error if the control has already been applied. Returns a FAILED_PRECONDITION error if the addition could exceed maximum number of control allowed for that type of control.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2AddControlRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2addcontrolrequest), [`GoogleCloudRetailV2betaAddControlRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaaddcontrolrequest), [`GoogleCloudRetailV2alphaAddControlRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaaddcontrolrequest); Response: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig)
+- Request: `GoogleCloudRetailV2AddControlRequest` (v2), `GoogleCloudRetailV2betaAddControlRequest` (v2beta), `GoogleCloudRetailV2alphaAddControlRequest` (v2alpha); Response: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.conversationalSearch`
 
@@ -502,7 +502,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:conversationalSearch`
 - Performs a conversational search. This feature is only available for users who have Conversational Search enabled.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ConversationalSearchRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchrequest), [`GoogleCloudRetailV2betaConversationalSearchRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchrequest), [`GoogleCloudRetailV2alphaConversationalSearchRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchrequest); Response: [`GoogleCloudRetailV2ConversationalSearchResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchresponse), [`GoogleCloudRetailV2betaConversationalSearchResponse` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchresponse), [`GoogleCloudRetailV2alphaConversationalSearchResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchresponse)
+- Request: `GoogleCloudRetailV2ConversationalSearchRequest` (v2), `GoogleCloudRetailV2betaConversationalSearchRequest` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchRequest` (v2alpha); Response: `GoogleCloudRetailV2ConversationalSearchResponse` (v2), `GoogleCloudRetailV2betaConversationalSearchResponse` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.create`
 
@@ -510,7 +510,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/servingConfigs`
 - Creates a ServingConfig. A maximum of 100 ServingConfigs are allowed in a Catalog, otherwise a FAILED_PRECONDITION error is returned.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig); Response: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig)
+- Request: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha); Response: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.delete`
 
@@ -526,7 +526,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+name}`
 - Gets a ServingConfig. Returns a NotFound error if the ServingConfig does not exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig)
+- Request: —; Response: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.list`
 
@@ -534,7 +534,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `GET https://retail.googleapis.com/v2/{+parent}/servingConfigs`
 - Lists all ServingConfigs linked to this catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: [`GoogleCloudRetailV2ListServingConfigsResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2listservingconfigsresponse), [`GoogleCloudRetailV2betaListServingConfigsResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betalistservingconfigsresponse), [`GoogleCloudRetailV2alphaListServingConfigsResponse` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphalistservingconfigsresponse)
+- Request: —; Response: `GoogleCloudRetailV2ListServingConfigsResponse` (v2), `GoogleCloudRetailV2betaListServingConfigsResponse` (v2beta), `GoogleCloudRetailV2alphaListServingConfigsResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.patch`
 
@@ -542,7 +542,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates a ServingConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig); Response: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig)
+- Request: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha); Response: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.predict`
 
@@ -550,7 +550,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:predict`
 - Makes a recommendation prediction.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2PredictRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2predictrequest), [`GoogleCloudRetailV2betaPredictRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapredictrequest), [`GoogleCloudRetailV2alphaPredictRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapredictrequest); Response: [`GoogleCloudRetailV2PredictResponse` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2predictresponse), [`GoogleCloudRetailV2betaPredictResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapredictresponse), [`GoogleCloudRetailV2alphaPredictResponse` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapredictresponse)
+- Request: `GoogleCloudRetailV2PredictRequest` (v2), `GoogleCloudRetailV2betaPredictRequest` (v2beta), `GoogleCloudRetailV2alphaPredictRequest` (v2alpha); Response: `GoogleCloudRetailV2PredictResponse` (v2), `GoogleCloudRetailV2betaPredictResponse` (v2beta), `GoogleCloudRetailV2alphaPredictResponse` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.removeControl`
 
@@ -558,7 +558,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+servingConfig}:removeControl`
 - Disables a Control on the specified ServingConfig. The control is removed from the ServingConfig. Returns a NOT_FOUND error if the Control is not enabled for the ServingConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2RemoveControlRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2removecontrolrequest), [`GoogleCloudRetailV2betaRemoveControlRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaremovecontrolrequest), [`GoogleCloudRetailV2alphaRemoveControlRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharemovecontrolrequest); Response: [`GoogleCloudRetailV2ServingConfig` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2servingconfig), [`GoogleCloudRetailV2betaServingConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaservingconfig), [`GoogleCloudRetailV2alphaServingConfig` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphaservingconfig)
+- Request: `GoogleCloudRetailV2RemoveControlRequest` (v2), `GoogleCloudRetailV2betaRemoveControlRequest` (v2beta), `GoogleCloudRetailV2alphaRemoveControlRequest` (v2alpha); Response: `GoogleCloudRetailV2ServingConfig` (v2), `GoogleCloudRetailV2betaServingConfig` (v2beta), `GoogleCloudRetailV2alphaServingConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.servingConfigs.search`
 
@@ -566,7 +566,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+placement}:search`
 - Performs a search. This feature is only available for users who have Retail Search enabled. Enable Retail Search on Cloud Console before using this feature.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2SearchRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2searchrequest), [`GoogleCloudRetailV2betaSearchRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasearchrequest), [`GoogleCloudRetailV2alphaSearchRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasearchrequest); Response: [`GoogleCloudRetailV2SearchResponse` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2searchresponse), [`GoogleCloudRetailV2betaSearchResponse` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasearchresponse), [`GoogleCloudRetailV2alphaSearchResponse` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasearchresponse)
+- Request: `GoogleCloudRetailV2SearchRequest` (v2), `GoogleCloudRetailV2betaSearchRequest` (v2beta), `GoogleCloudRetailV2alphaSearchRequest` (v2alpha); Response: `GoogleCloudRetailV2SearchResponse` (v2), `GoogleCloudRetailV2betaSearchResponse` (v2beta), `GoogleCloudRetailV2alphaSearchResponse` (v2alpha)
 - Request body fields that not every version has (Discovery documents): `dynamicControls`, `experimentId`, `ignoredControlIds`, `relevanceThreshold` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.setDefaultBranch`
@@ -575,7 +575,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+catalog}:setDefaultBranch`
 - Set a specified branch id as default branch. API methods such as SearchService.Search, ProductService.GetProduct, ProductService.ListProducts will treat requests using "default_branch" to the actual branch id set as default. For example, if `projects/*/locations/*/catalogs/*/branches/1` is set as default, setting SearchRequest.branch to `projects/*/locations/*/catalogs/*/branches/default_branch` is equivalent to setting SearchRequest.branch to `projects/*/locations/*/catalogs/*/branches/1`. Using multiple branches can be useful when developers would like to have a staging branch to test and verify for future usage. When it becomes ready, developers switch on the staging branch using this API while keeping using `projects/*/locations/*/catalogs/*/branches/default_branch` as SearchRequest.branch to route the traffic to this staging branch. CAUTION: If you have live predict/search traffic, switching the default branch could potentially cause outages if the ID space of the new branch is very different from the old one. More specifically: \* PredictionService will only return product IDs from branch {newBranch}. \* SearchService will only return product IDs from branch {newBranch} (if branch is not explicitly set). \* UserEventService will only join events with products from branch {newBranch}.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2SetDefaultBranchRequest` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2setdefaultbranchrequest), [`GoogleCloudRetailV2betaSetDefaultBranchRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betasetdefaultbranchrequest), [`GoogleCloudRetailV2alphaSetDefaultBranchRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphasetdefaultbranchrequest); Response: `GoogleProtobufEmpty`
+- Request: `GoogleCloudRetailV2SetDefaultBranchRequest` (v2), `GoogleCloudRetailV2betaSetDefaultBranchRequest` (v2beta), `GoogleCloudRetailV2alphaSetDefaultBranchRequest` (v2alpha); Response: `GoogleProtobufEmpty`
 
 ### `retail.projects.locations.catalogs.updateAttributesConfig`
 
@@ -583,7 +583,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates the AttributesConfig. The catalog attributes in the request will be updated in the catalog, or inserted if they do not exist. Existing catalog attributes not included in the request will remain unchanged. Attributes that are assigned to products, but do not exist at the catalog level, are always included in the response. The product attribute is assigned default values for missing catalog attribute fields, e.g., searchable and dynamic facetable options.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig); Response: [`GoogleCloudRetailV2AttributesConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2attributesconfig), [`GoogleCloudRetailV2betaAttributesConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaattributesconfig), [`GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaattributesconfig)
+- Request: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha); Response: `GoogleCloudRetailV2AttributesConfig` (v2), `GoogleCloudRetailV2betaAttributesConfig` (v2beta), `GoogleCloudRetailV2alphaAttributesConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.updateCompletionConfig`
 
@@ -591,7 +591,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+name}`
 - Updates the CompletionConfigs.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2CompletionConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2completionconfig), [`GoogleCloudRetailV2betaCompletionConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacompletionconfig), [`GoogleCloudRetailV2alphaCompletionConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacompletionconfig); Response: [`GoogleCloudRetailV2CompletionConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2completionconfig), [`GoogleCloudRetailV2betaCompletionConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacompletionconfig), [`GoogleCloudRetailV2alphaCompletionConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacompletionconfig)
+- Request: `GoogleCloudRetailV2CompletionConfig` (v2), `GoogleCloudRetailV2betaCompletionConfig` (v2beta), `GoogleCloudRetailV2alphaCompletionConfig` (v2alpha); Response: `GoogleCloudRetailV2CompletionConfig` (v2), `GoogleCloudRetailV2betaCompletionConfig` (v2beta), `GoogleCloudRetailV2alphaCompletionConfig` (v2alpha)
 - Request body fields that not every version has (Discovery documents): `enableAgentPrompts` (v2alpha only). Send only the fields of the version you call.
 
 ### `retail.projects.locations.catalogs.updateConversationalSearchCustomizationConfig`
@@ -600,7 +600,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+catalog}/conversationalSearchCustomizationConfig`
 - Updates the conversational search customization config for a given catalog.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchcustomizationconfig), [`GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchcustomizationconfig), [`GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchcustomizationconfig); Response: [`GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2conversationalsearchcustomizationconfig), [`GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaconversationalsearchcustomizationconfig), [`GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaconversationalsearchcustomizationconfig)
+- Request: `GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2), `GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha); Response: `GoogleCloudRetailV2ConversationalSearchCustomizationConfig` (v2), `GoogleCloudRetailV2betaConversationalSearchCustomizationConfig` (v2beta), `GoogleCloudRetailV2alphaConversationalSearchCustomizationConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.updateGenerativeQuestion`
 
@@ -608,7 +608,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+catalog}/generativeQuestion`
 - Allows management of individual questions.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2GenerativeQuestionConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2generativequestionconfig), [`GoogleCloudRetailV2betaGenerativeQuestionConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagenerativequestionconfig), [`GoogleCloudRetailV2alphaGenerativeQuestionConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagenerativequestionconfig); Response: [`GoogleCloudRetailV2GenerativeQuestionConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2generativequestionconfig), [`GoogleCloudRetailV2betaGenerativeQuestionConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagenerativequestionconfig), [`GoogleCloudRetailV2alphaGenerativeQuestionConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagenerativequestionconfig)
+- Request: `GoogleCloudRetailV2GenerativeQuestionConfig` (v2), `GoogleCloudRetailV2betaGenerativeQuestionConfig` (v2beta), `GoogleCloudRetailV2alphaGenerativeQuestionConfig` (v2alpha); Response: `GoogleCloudRetailV2GenerativeQuestionConfig` (v2), `GoogleCloudRetailV2betaGenerativeQuestionConfig` (v2beta), `GoogleCloudRetailV2alphaGenerativeQuestionConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.updateGenerativeQuestionFeature`
 
@@ -616,7 +616,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2/{+catalog}/generativeQuestionFeature`
 - Manages overal generative question feature state -- enables toggling feature on and off.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2generativequestionsfeatureconfig), [`GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagenerativequestionsfeatureconfig), [`GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagenerativequestionsfeatureconfig); Response: [`GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2generativequestionsfeatureconfig), [`GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betagenerativequestionsfeatureconfig), [`GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphagenerativequestionsfeatureconfig)
+- Request: `GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2), `GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta), `GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha); Response: `GoogleCloudRetailV2GenerativeQuestionsFeatureConfig` (v2), `GoogleCloudRetailV2betaGenerativeQuestionsFeatureConfig` (v2beta), `GoogleCloudRetailV2alphaGenerativeQuestionsFeatureConfig` (v2alpha)
 
 ### `retail.projects.locations.catalogs.userEvents.collect`
 
@@ -624,7 +624,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/userEvents:collect`
 - Writes a single user event from the browser. For larger user event payload over 16 KB, the POST method should be used instead, otherwise a 400 Bad Request error is returned. This method is used only by the AI Commerce Search API JavaScript pixel and Google Tag Manager. Users should not call this method directly.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2CollectUserEventRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2collectusereventrequest), [`GoogleCloudRetailV2betaCollectUserEventRequest` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betacollectusereventrequest), [`GoogleCloudRetailV2alphaCollectUserEventRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphacollectusereventrequest); Response: `GoogleApiHttpBody`
+- Request: `GoogleCloudRetailV2CollectUserEventRequest` (v2), `GoogleCloudRetailV2betaCollectUserEventRequest` (v2beta), `GoogleCloudRetailV2alphaCollectUserEventRequest` (v2alpha); Response: `GoogleApiHttpBody`
 
 ### `retail.projects.locations.catalogs.userEvents.export`
 
@@ -632,7 +632,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2beta/{+parent}/userEvents:export`
 - Exports user events. `Operation.response` is of type `ExportResponse`. `Operation.metadata` is of type `ExportMetadata`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2betaExportUserEventsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaexportusereventsrequest), [`GoogleCloudRetailV2alphaExportUserEventsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaexportusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2betaExportUserEventsRequest` (v2beta), `GoogleCloudRetailV2alphaExportUserEventsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.userEvents.import`
 
@@ -640,7 +640,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/userEvents:import`
 - Bulk import of User events. Request processing might be synchronous. Events that already exist are skipped. Use this method for backfilling historical user events. `Operation.response` is of type `ImportResponse`. Note that it is possible for a subset of the items to be successfully inserted. `Operation.metadata` is of type `ImportMetadata`.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2ImportUserEventsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2importusereventsrequest), [`GoogleCloudRetailV2betaImportUserEventsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betaimportusereventsrequest), [`GoogleCloudRetailV2alphaImportUserEventsRequest` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaimportusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2ImportUserEventsRequest` (v2), `GoogleCloudRetailV2betaImportUserEventsRequest` (v2beta), `GoogleCloudRetailV2alphaImportUserEventsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.userEvents.purge`
 
@@ -648,7 +648,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/userEvents:purge`
 - Deletes permanently all user events specified by the filter provided. Depending on the number of events specified by the filter, this operation could take hours or days to complete. To test a filter, use the list command first.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2PurgeUserEventsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2purgeusereventsrequest), [`GoogleCloudRetailV2betaPurgeUserEventsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betapurgeusereventsrequest), [`GoogleCloudRetailV2alphaPurgeUserEventsRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphapurgeusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2PurgeUserEventsRequest` (v2), `GoogleCloudRetailV2betaPurgeUserEventsRequest` (v2beta), `GoogleCloudRetailV2alphaPurgeUserEventsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.userEvents.rejoin`
 
@@ -656,7 +656,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/userEvents:rejoin`
 - Starts a user-event rejoin operation with latest product catalog. Events are not annotated with detailed product information for products that are missing from the catalog when the user event is ingested. These events are stored as unjoined events with limited usage on training and serving. You can use this method to start a join operation on specified events with the latest version of product catalog. You can also use this method to correct events joined with the wrong product catalog. A rejoin operation can take hours or days to complete.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2RejoinUserEventsRequest` (v2)](../../rest-schemas/retail/retail-1.md#googlecloudretailv2rejoinusereventsrequest), [`GoogleCloudRetailV2betaRejoinUserEventsRequest` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betarejoinusereventsrequest), [`GoogleCloudRetailV2alphaRejoinUserEventsRequest` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alpharejoinusereventsrequest); Response: `GoogleLongrunningOperation`
+- Request: `GoogleCloudRetailV2RejoinUserEventsRequest` (v2), `GoogleCloudRetailV2betaRejoinUserEventsRequest` (v2beta), `GoogleCloudRetailV2alphaRejoinUserEventsRequest` (v2alpha); Response: `GoogleLongrunningOperation`
 
 ### `retail.projects.locations.catalogs.userEvents.write`
 
@@ -664,7 +664,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://retail.googleapis.com/v2/{+parent}/userEvents:write`
 - Writes a single user event.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2UserEvent` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2userevent), [`GoogleCloudRetailV2betaUserEvent` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betauserevent), [`GoogleCloudRetailV2alphaUserEvent` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphauserevent); Response: [`GoogleCloudRetailV2UserEvent` (v2)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2userevent), [`GoogleCloudRetailV2betaUserEvent` (v2beta)](../../rest-schemas/retail/retail-4.md#googlecloudretailv2betauserevent), [`GoogleCloudRetailV2alphaUserEvent` (v2alpha)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2alphauserevent)
+- Request: `GoogleCloudRetailV2UserEvent` (v2), `GoogleCloudRetailV2betaUserEvent` (v2beta), `GoogleCloudRetailV2alphaUserEvent` (v2alpha); Response: `GoogleCloudRetailV2UserEvent` (v2), `GoogleCloudRetailV2betaUserEvent` (v2beta), `GoogleCloudRetailV2alphaUserEvent` (v2alpha)
 
 ### `retail.projects.locations.operations.get`
 
@@ -712,7 +712,7 @@ Base URL: `https://retail.googleapis.com`. Methods are listed by `id`; the `Vers
 - `PATCH https://retail.googleapis.com/v2beta/{+name}`
 - Update the alert config of the requested project.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`GoogleCloudRetailV2betaAlertConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaalertconfig), [`GoogleCloudRetailV2alphaAlertConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaalertconfig); Response: [`GoogleCloudRetailV2betaAlertConfig` (v2beta)](../../rest-schemas/retail/retail-3.md#googlecloudretailv2betaalertconfig), [`GoogleCloudRetailV2alphaAlertConfig` (v2alpha)](../../rest-schemas/retail/retail-2.md#googlecloudretailv2alphaalertconfig)
+- Request: `GoogleCloudRetailV2betaAlertConfig` (v2beta), `GoogleCloudRetailV2alphaAlertConfig` (v2alpha); Response: `GoogleCloudRetailV2betaAlertConfig` (v2beta), `GoogleCloudRetailV2alphaAlertConfig` (v2alpha)
 
 ### `retail.projects.updateLoggingConfig`
 
@@ -1319,7 +1319,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v2, v2beta, v2alpha of `retail` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/retail.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v2 (revision 20261011) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/retail.v2.json, v2beta (revision 20261011) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/retail.v2beta.json, v2alpha (revision 20261011) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/retail.v2alpha.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/retail/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables described as "Optional" in the Discovery document are still required by the route shown, so they are `yes` in the Required column: `parent` in `retail.projects.locations.catalogs.generativeQuestion.batchUpdate`. Their "Optional" disagrees with the URL template, and the Discovery document defines no URL without that segment; their descriptions in the table are corrected to say that they are required. Where a sibling method covers an alternative parent (another resource's method listed separately), call that method's route instead.
 - Shortened from the Discovery document: the `returnPartialSuccess` description of the `operations.list` methods marked "The generic example `projects/example/locations/-` of the text is omitted" is the common `google.longrunning` text, which says "This can only be `true` when reading across collections. For example, when `parent` is set to `"projects/example/locations/-"`." On those routes the example value does not match the method's `flatPath` (the form of `name` in the table), so it does not fit the route, and neither the Discovery document nor the official docs used here say whether these routes support reading across collections; leave `returnPartialSuccess` unset there unless the product documentation says otherwise (the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise").
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".

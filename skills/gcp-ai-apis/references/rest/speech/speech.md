@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://speech.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://speech.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `speech.operations.get`
 
@@ -112,7 +112,7 @@ Base URL: `https://speech.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://speech.googleapis.com/v1/speech:longrunningrecognize`
 - Performs asynchronous speech recognition: receive results via the google.longrunning.Operations interface. Returns either an `Operation.error` or an `Operation.response` which contains a `LongRunningRecognizeResponse` message. For more information on asynchronous speech recognition, see the how-to (https://cloud.google.com/speech-to-text/docs/async-recognize).
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`LongRunningRecognizeRequest`](../../rest-schemas/speech/speech.md#longrunningrecognizerequest) (same fields in v1, v1p1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: `LongRunningRecognizeRequest` (same fields in v1, v1p1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `speech.speech.recognize`
 
@@ -120,7 +120,7 @@ Base URL: `https://speech.googleapis.com`. Methods are listed by `id`; the `Vers
 - `POST https://speech.googleapis.com/v1/speech:recognize`
 - Performs synchronous speech recognition: receive results after all audio has been sent and processed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`RecognizeRequest`](../../rest-schemas/speech/speech.md#recognizerequest) (same fields in v1, v1p1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `RecognizeResponse`
+- Request: `RecognizeRequest` (same fields in v1, v1p1beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `RecognizeResponse`
 
 ### Example request
 
@@ -220,7 +220,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1p1beta1 of `speech` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/speech.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20251201) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/speech.v1.json, v1p1beta1 (revision 20251201) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/speech.v1p1beta1.json). Resources on this page: operations, projects, speech.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/speech/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `parent` in `speech.projects.locations.customClasses.create` gives the resource name format `projects/{project}/locations/{location}/customClasses`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`; a value must match the pattern to reach the route.
 - Corrected from the Discovery document: the description of `parent` in `speech.projects.locations.customClasses.list` gives the resource name format `projects/{project}/locations/{location}/customClasses`, but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`; a value must match the pattern to reach the route.
 - Regional endpoints: the Discovery documents (`speech` v1 revision 20251201, v1p1beta1 revision 20251201) each list 7 endpoints of the form `https://speech.LOCATION.rep.googleapis.com/` (Regional Endpoint), for LOCATION in `europe-west1`, `europe-west2`, `europe-west3`, `europe-west4`, `me-west1`, `us-central1`, `us-west1`. The method URLs above use the global host `https://speech.googleapis.com/`; to send a request through one of these endpoints, replace the host with the endpoint for the resource's location (for example `https://speech.us-central1.rep.googleapis.com/`) and keep the path.

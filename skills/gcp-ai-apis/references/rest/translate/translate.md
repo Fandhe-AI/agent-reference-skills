@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v3). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `language.detections.detect`
 
@@ -17,7 +17,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/language/translate/v2/detect`
 - Detects the language of text within a request.
 - Scopes: `https://www.googleapis.com/auth/cloud-translation`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`DetectLanguageRequest` (v2)](../../rest-schemas/translate/translate.md#detectlanguagerequest-v2); Response: `DetectionsListResponse`
+- Request: `DetectLanguageRequest` (v2); Response: `DetectionsListResponse`
 
 ### `language.detections.list`
 
@@ -41,7 +41,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/v3/{+parent}:detectLanguage`
 - Detects the language of text within a request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: [`DetectLanguageRequest` (v3)](../../rest-schemas/translate/translate.md#detectlanguagerequest), [`DetectLanguageRequest` (v3beta1)](../../rest-schemas/translate/translate.md#detectlanguagerequest-v3beta1); Response: `DetectLanguageResponse`
+- Request: `DetectLanguageRequest` (v3), `DetectLanguageRequest` (v3beta1); Response: `DetectLanguageResponse`
 - Request body fields that not every version has (Discovery documents): `documentInputConfig` (v3 only). Send only the fields of the version you call.
 
 ### `translate.projects.getSupportedLanguages`
@@ -218,7 +218,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/v3/{+parent}:detectLanguage`
 - Detects the language of text within a request.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: [`DetectLanguageRequest` (v3)](../../rest-schemas/translate/translate.md#detectlanguagerequest), [`DetectLanguageRequest` (v3beta1)](../../rest-schemas/translate/translate.md#detectlanguagerequest-v3beta1); Response: `DetectLanguageResponse`
+- Request: `DetectLanguageRequest` (v3), `DetectLanguageRequest` (v3beta1); Response: `DetectLanguageResponse`
 - Request body fields that not every version has (Discovery documents): `documentInputConfig` (v3 only). Send only the fields of the version you call.
 
 ### `translate.projects.locations.get`
@@ -243,7 +243,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/v3/{+parent}/glossaries`
 - Creates a glossary and returns the long-running operation. Returns NOT_FOUND, if the project doesn't exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: [`Glossary` (v3)](../../rest-schemas/translate/translate.md#glossary), [`Glossary` (v3beta1)](../../rest-schemas/translate/translate.md#glossary-v3beta1); Response: `Operation`
+- Request: `Glossary` (v3), `Glossary` (v3beta1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `displayName` (v3 only). Send only the fields of the version you call.
 
 ### `translate.projects.locations.glossaries.delete`
@@ -260,7 +260,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://translation.googleapis.com/v3/{+name}`
 - Gets a glossary. Returns NOT_FOUND, if the glossary doesn't exist.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: —; Response: [`Glossary` (v3)](../../rest-schemas/translate/translate.md#glossary), [`Glossary` (v3beta1)](../../rest-schemas/translate/translate.md#glossary-v3beta1)
+- Request: —; Response: `Glossary` (v3), `Glossary` (v3beta1)
 
 ### `translate.projects.locations.glossaries.glossaryEntries.create`
 
@@ -308,7 +308,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://translation.googleapis.com/v3/{+parent}/glossaries`
 - Lists glossaries in the parent `projects/{projectsId}/locations/{locationsId}`. Returns NOT_FOUND, if the project doesn't exist. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: —; Response: [`ListGlossariesResponse`](../../rest-schemas/translate/translate.md#listglossariesresponse) (same fields in v3, v3beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: `ListGlossariesResponse` (same fields in v3, v3beta1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `translate.projects.locations.glossaries.patch`
 
@@ -429,7 +429,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/v3/{+parent}:translateText`
 - Translates input text and returns translated text.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: [`TranslateTextRequest` (v3)](../../rest-schemas/translate/translate.md#translatetextrequest), [`TranslateTextRequest` (v3beta1)](../../rest-schemas/translate/translate.md#translatetextrequest-v3beta1); Response: `TranslateTextResponse`
+- Request: `TranslateTextRequest` (v3), `TranslateTextRequest` (v3beta1); Response: `TranslateTextResponse`
 - Request body fields that not every version has (Discovery documents): `transliterationConfig` (v3 only). Send only the fields of the version you call.
 
 ### `translate.projects.romanizeText`
@@ -446,7 +446,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/v3/{+parent}:translateText`
 - Translates input text and returns translated text.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/cloud-translation`
-- Request: [`TranslateTextRequest` (v3)](../../rest-schemas/translate/translate.md#translatetextrequest), [`TranslateTextRequest` (v3beta1)](../../rest-schemas/translate/translate.md#translatetextrequest-v3beta1); Response: `TranslateTextResponse`
+- Request: `TranslateTextRequest` (v3), `TranslateTextRequest` (v3beta1); Response: `TranslateTextResponse`
 - Request body fields that not every version has (Discovery documents): `transliterationConfig` (v3 only). Send only the fields of the version you call.
 
 ### `language.translations.list`
@@ -463,7 +463,7 @@ Base URL: `https://translation.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://translation.googleapis.com/language/translate/v2`
 - Translates input text, returning translated text.
 - Scopes: `https://www.googleapis.com/auth/cloud-translation`, `https://www.googleapis.com/auth/cloud-platform`
-- Request: [`TranslateTextRequest` (v2)](../../rest-schemas/translate/translate.md#translatetextrequest-v2); Response: `TranslationsListResponse`
+- Request: `TranslateTextRequest` (v2); Response: `TranslationsListResponse`
 
 ### Example request
 
@@ -846,7 +846,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v3, v2, v3beta1 of `translate` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/translate.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v3 (revision 20260814) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/translate.v3.json, v2 (revision 20170525) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/translate.v2.json, v3beta1 (revision 20260814) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/translate.v3beta1.json). Resources on this page: detections, languages, projects, translations.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are listed under `references/rest-schemas/translate/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `translate.projects.locations.glossaries.list` is "Lists glossaries in a project. Returns NOT_FOUND, if the project doesn't exist.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Shortened from the Discovery document: the methods marked "Shortened from the Discovery description, which lists the forms of both routes" share their URL template with another route, and their path-variable descriptions list the resource-name forms of both routes (for example "Must be in the format projects/{project_id}/locations/{location_id} or projects/{project_id}." or "If you are using the regionless method ... If you are using the regionalized method ..."); the table removes those sentences and gives only the form of the route in the method's `flatPath`, with the method to use for the other form.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
