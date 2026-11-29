@@ -128,7 +128,8 @@ skills/gcp-agent-search/
 - `gcp-cli` — gcloud 全般のインストール・設定・認証・出力フォーマット
 - `gcp-client-libraries` — Node.js / Python / Rust のクライアントライブラリ共通パターン
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
-- `gcp-ai-apis`（予定）— Retail API / AI Commerce Search・Agent Assist・Speech / Translation / Vision 等
+- `gcp-ai-apis` — Retail API / AI Commerce Search・Speech / Translation / Vision 等
+- `gcp-dialogflow` — Agent Assist・Dialogflow（CX / ES）
 - `anthropic-*` — Claude 自体。Google 側の Agent Runtime / ADK は Claude Code・Agent SDK・OpenAI Agents とは別
 
 ## 対象外
@@ -136,7 +137,7 @@ skills/gcp-agent-search/
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
 - Gemini Enterprise のコネクタ別ページ（331 件）。ただし個別ガイドとして収録したものがあり、`gemini-enterprise-connectors-data-stores/` の Cloud Storage（`connect-cloud-storage.md`）・BigQuery（`connect-bigquery.md`）・Knowledge Catalog（`connect-knowledge-catalog.md`）・custom MCP server（`set-up-custom-mcp-server.md`）の 4 件。Google Drive・Gmail・Google Calendar などの Google データソースと、Jira Cloud・Confluence Cloud・ServiceNow などのサードパーティコネクタの個別ページは未収録で、提供段階と一覧は `create-data-store.md`（Google データソース）と `introduction-to-connectors-and-data-stores.md`（サードパーティ）にある。まずカテゴリの README.md を確認する
-- Retail API / AI Commerce Search（`gcp-ai-apis`（予定）の担当）
+- Retail API / AI Commerce Search（`gcp-ai-apis` の担当）
 - 料金（取得していない。公式の料金ページを確認する）
 - Console の操作手順の細部（各ページの Notes に省略した形式を記載）
 

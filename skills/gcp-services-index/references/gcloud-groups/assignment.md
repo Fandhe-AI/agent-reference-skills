@@ -75,8 +75,8 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `developer-connect` | `gcp-devops` | 35 | 35 | 32 |
 | `developer-knowledge` | `gcp-agent-platform` | 5 | 5 | 5 |
 | `device-run` | `gcp-hybrid-migration` | 0 | 23 | 15 |
-| `dialogflow` | `gcp-ai-apis` | 0 | 19 | 0 |
-| `dlp` | `gcp-ai-apis` | 0 | 25 | 0 |
+| `dialogflow` | `gcp-dialogflow` | 0 | 19 | 0 |
+| `dlp` | `gcp-sdp-fraud-defense` | 0 | 25 | 0 |
 | `dns` | `gcp-networking` | 53 | 64 | 59 |
 | `docker` | `gcp-cli` | 1 | 0 | 0 |
 | `domains` | `gcp-foundation` | 27 | 25 | 27 |
@@ -110,7 +110,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `looker` | 対象外 | 22 | 22 | 0 |
 | `lustre` | `gcp-storage` | 21 | 27 | 0 |
 | `managed-kafka` | `gcp-messaging-workflows` | 45 | 54 | 50 |
-| `media` | `gcp-ai-apis` | 0 | 1 | 0 |
+| `media` | `gcp-media-apis` | 0 | 1 | 0 |
 | `memcache` | `gcp-databases-nosql` | 17 | 20 | 18 |
 | `memorystore` | `gcp-databases-nosql` | 48 | 48 | 48 |
 | `metastore` | `gcp-data-pipelines` | 53 | 70 | 70 |
@@ -142,7 +142,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `publicca` | `gcp-security` | 3 | 3 | 3 |
 | `pubsub` | `gcp-messaging-workflows` | 75 | 81 | 76 |
 | `quotas` | `gcp-foundation` | 13 | 9 | 13 |
-| `recaptcha` | `gcp-ai-apis` | 18 | 21 | 0 |
+| `recaptcha` | `gcp-sdp-fraud-defense` | 18 | 21 | 0 |
 | `recommender` | `gcp-foundation` | 18 | 17 | 18 |
 | `redis` | `gcp-databases-nosql` | 64 | 66 | 64 |
 | `resource-config` | `gcp-foundation` | 0 | 7 | 5 |
@@ -168,7 +168,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `terraform` | `gcp-cli` | 0 | 2 | 2 |
 | `topic` | `gcp-cli` | 19 | 19 | 19 |
 | `trace` | `gcp-observability` | 0 | 7 | 0 |
-| `transcoder` | `gcp-ai-apis` | 11 | 0 | 0 |
+| `transcoder` | `gcp-media-apis` | 11 | 0 | 0 |
 | `transfer` | `gcp-storage` | 26 | 38 | 0 |
 | `vector-search` | `gcp-agent-platform` | 32 | 0 | 32 |
 | `version` | `gcp-cli` | 1 | 0 | 0 |

@@ -182,7 +182,7 @@ skills/gcp-security-compliance/
 - `gcp-observability`— Cloud Logging・Cloud Audit Logs・Cloud Monitoring。Access Transparency のログの読み方と Model Armor のロギング設定は本スキル
 - `gcp-devops` — Artifact Registry・Cloud Build・Cloud Deploy・`gcloud artifacts`
 - `gcp-iac` — Terraform。IaC 検証（SCC の `validate-iac`）は本スキル
-- `gcp-ai-apis`（予定）— Sensitive Data Protection（DLP）・reCAPTCHA
+- `gcp-sdp-fraud-defense` — Sensitive Data Protection（DLP）・reCAPTCHA（Google Cloud Fraud Defense）
 - `gcp-messaging-workflows`— Pub/Sub。SCC の通知とエクスポート設定は本スキル
 - `gcp-bigquery` — BigQuery。SCC のエクスポート先の設定は本スキル
 - 非 GCP との距離: Model Armor は Google Cloud のサービスとしてプロンプト・応答をスクリーニングする。`openai-agents` の guardrails や `anthropic-prompt-eval` の Claude 向けガードレールのガイダンスとは別

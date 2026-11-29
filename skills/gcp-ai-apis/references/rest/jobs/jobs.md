@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v4). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v4). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `jobs.projects.clientEvents.create`
 
@@ -17,7 +17,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/clientEvents`
 - Report events issued when end user interacts with customer's application that uses Cloud Talent Solution. You may inspect the created events in self service tools (https://console.cloud.google.com/talent-solution/overview). Learn more (https://cloud.google.com/talent-solution/docs/management-tools) about self service tools.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `CreateClientEventRequest`; Response: `ClientEvent` (v3, v3p1beta1)
+- Request: `CreateClientEventRequest`; Response: [`ClientEvent` (v3, v3p1beta1)](../../rest-schemas/jobs/jobs.md#clientevent-v3)
 
 ### `jobs.projects.companies.create`
 
@@ -73,7 +73,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs:batchDelete`
 - Deletes a list of Jobs by filter.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `BatchDeleteJobsRequest` (v3, v3p1beta1); Response: `Empty`
+- Request: [`BatchDeleteJobsRequest` (v3, v3p1beta1)](../../rest-schemas/jobs/jobs.md#batchdeletejobsrequest-v3); Response: `Empty`
 
 ### `jobs.projects.jobs.create`
 
@@ -81,7 +81,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs`
 - Creates a new job. Typically, the job becomes searchable within 10 seconds, but it may take up to 5 minutes.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `CreateJobRequest`; Response: `Job` (v3, v3p1beta1)
+- Request: `CreateJobRequest`; Response: [`Job` (v3, v3p1beta1)](../../rest-schemas/jobs/jobs.md#job-v3)
 
 ### `jobs.projects.jobs.delete`
 
@@ -97,7 +97,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `GET https://jobs.googleapis.com/v3/{+name}`
 - Retrieves the specified job, whose status is OPEN or recently EXPIRED within the last 90 days.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: —; Response: `Job` (v3, v3p1beta1)
+- Request: —; Response: [`Job` (v3, v3p1beta1)](../../rest-schemas/jobs/jobs.md#job-v3)
 
 ### `jobs.projects.jobs.list`
 
@@ -113,7 +113,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `PATCH https://jobs.googleapis.com/v3/{+name}`
 - Updates specified job. Typically, updated contents become visible in search results within 10 seconds, but it may take up to 5 minutes.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `UpdateJobRequest`; Response: `Job` (v3, v3p1beta1)
+- Request: `UpdateJobRequest`; Response: [`Job` (v3, v3p1beta1)](../../rest-schemas/jobs/jobs.md#job-v3)
 
 ### `jobs.projects.jobs.search`
 
@@ -121,7 +121,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs:search`
 - Searches for jobs using the provided SearchJobsRequest. This call constrains the visibility of jobs present in the database, and only returns jobs that the caller has permission to search against.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `SearchJobsRequest` (v3), `SearchJobsRequest` (v3p1beta1); Response: `SearchJobsResponse` (v3), `SearchJobsResponse` (v3p1beta1)
+- Request: [`SearchJobsRequest` (v3)](../../rest-schemas/jobs/jobs.md#searchjobsrequest-v3), [`SearchJobsRequest` (v3p1beta1)](../../rest-schemas/jobs/jobs.md#searchjobsrequest-v3p1beta1); Response: [`SearchJobsResponse` (v3)](../../rest-schemas/jobs/jobs.md#searchjobsresponse-v3), [`SearchJobsResponse` (v3p1beta1)](../../rest-schemas/jobs/jobs.md#searchjobsresponse-v3p1beta1)
 - Request body fields that not every version has (Discovery documents): `customRankingInfo`, `histogramQueries` (v3p1beta1 only). Send only the fields of the version you call.
 
 ### `jobs.projects.jobs.searchForAlert`
@@ -130,7 +130,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs:searchForAlert`
 - Searches for jobs using the provided SearchJobsRequest. This API call is intended for the use case of targeting passive job seekers (for example, job seekers who have signed up to receive email alerts about potential job opportunities), and has different algorithmic adjustments that are targeted to passive job seekers. This call constrains the visibility of jobs present in the database, and only returns jobs the caller has permission to search against.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `SearchJobsRequest` (v3), `SearchJobsRequest` (v3p1beta1); Response: `SearchJobsResponse` (v3), `SearchJobsResponse` (v3p1beta1)
+- Request: [`SearchJobsRequest` (v3)](../../rest-schemas/jobs/jobs.md#searchjobsrequest-v3), [`SearchJobsRequest` (v3p1beta1)](../../rest-schemas/jobs/jobs.md#searchjobsrequest-v3p1beta1); Response: [`SearchJobsResponse` (v3)](../../rest-schemas/jobs/jobs.md#searchjobsresponse-v3), [`SearchJobsResponse` (v3p1beta1)](../../rest-schemas/jobs/jobs.md#searchjobsresponse-v3p1beta1)
 - Request body fields that not every version has (Discovery documents): `customRankingInfo`, `histogramQueries` (v3p1beta1 only). Send only the fields of the version you call.
 
 ### `jobs.projects.operations.get`
@@ -593,7 +593,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v4, v3, v3p1beta1 of `jobs` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/jobs.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v4 (revision 20251014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/jobs.v4.json, v3 (revision 20251014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/jobs.v3.json, v3p1beta1 (revision 20251014) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/jobs.v3p1beta1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/jobs/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Lifecycle (the `v3` and `v3p1beta1` Discovery documents only, not the whole service; `v4` is the current version): the Cloud Talent Solution release notes say "Deprecated means that these versions will continue to work until October 13, 2021, at which time these versions will be shut down." (https://docs.cloud.google.com/talent-solution/docs/release-notes), and the migration page says "Calls to deprecated versions (v3p1beta1, v4beta1, and v3) will be unsuccessful starting October 14, 2021." (https://docs.cloud.google.com/talent-solution/job-search/docs/migrate; both retrieved 2026-11-28; the two pages give different dates, and both use the future tense). The `v3` and `v3p1beta1` methods and types are listed because the pinned Discovery documents are still published; use `v4`.
 - Source: https://jobs.googleapis.com/$discovery/rest?version=v4, https://jobs.googleapis.com/$discovery/rest?version=v3, https://jobs.googleapis.com/$discovery/rest?version=v3p1beta1 (https://developers.google.com/discovery)
 

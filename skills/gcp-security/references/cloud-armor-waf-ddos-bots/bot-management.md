@@ -44,7 +44,7 @@ request.path.matches("/login.html")
 - Example rule sets from the source: manual challenge only (rule 1 allow with a valid exemption cookie under the use threshold, rule 2 redirect to reCAPTCHA); action-token only (rule 1 allow when score is above `0.8` and use count is under the threshold, rule 2 deny); action-token plus challenge (allow above `0.8`; redirect to reCAPTCHA above `0.5` unless a valid exemption cookie is attached; final rule deny).
 - Deprecated: the gcloud 593.0.0 help marks `--action=redirect-to-recaptcha` "(DEPRECATED) ... This flag choice is deprecated. Use --action=redirect and --redirect-type=google-recaptcha instead."
 - gcloud: the redirect action, reCAPTCHA site key, and header flags of `gcloud compute security-policies rules create` are `--action=redirect`, `--redirect-type=google-recaptcha`, `--recaptcha-action-site-keys`, `--recaptcha-session-site-keys`, and `--request-headers-to-add` (gcloud 593.0.0 help; https://docs.cloud.google.com/sdk/gcloud/reference/compute/security-policies/rules/create). The full flag list is in the `gcp-compute` skill. Configuration steps are on https://docs.cloud.google.com/armor/docs/configure-bot-management.
-- reCAPTCHA product setup (`gcp-ai-apis`, planned) is outside this page.
+- reCAPTCHA product setup is outside this page; it is in the `gcp-sdp-fraud-defense` skill (the WAF and Cloud Armor integration is its `recaptcha-fraud-account-waf` category).
 - Source: https://docs.cloud.google.com/armor/docs/bot-management (retrieved 2026-11-18; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

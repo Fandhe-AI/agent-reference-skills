@@ -101,9 +101,9 @@ skills/gcp-media-apis/
 
 同じ AI API ファミリーの 3 スキル:
 
-- `gcp-ai-apis`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Speech-to-Text・Text-to-Speech・Cloud Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision（旧 Vertex AI Vision）・AI Commerce Search（旧 Vertex AI Search for commerce / Retail Search。Retail API）・Recommendations AI・Cloud Talent Solution。動画の内容解析（Video Intelligence）は本スキルではなくこちら。gcloud `ml` もこちら
-- `gcp-dialogflow`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Dialogflow CX / ES と Agent Assist（`gcloud alpha dialogflow`・REST / IAM `dialogflow`）
-- `gcp-sdp-fraud-defense`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Sensitive Data Protection（旧 Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）
+- `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Cloud Translation・Natural Language・Vision・Video Intelligence・Document AI・Agent Platform Vision（旧 Vertex AI Vision）・AI Commerce Search（旧 Vertex AI Search for commerce / Retail Search。Retail API）・Recommendations AI・Cloud Talent Solution。動画の内容解析（Video Intelligence）は本スキルではなくこちら。gcloud `ml` もこちら
+- `gcp-dialogflow` — Dialogflow CX / ES と Agent Assist（`gcloud alpha dialogflow`・REST / IAM `dialogflow`）
+- `gcp-sdp-fraud-defense` — Sensitive Data Protection（旧 Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）
 
 関連スキル:
 
@@ -122,7 +122,7 @@ skills/gcp-media-apis/
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 - `gcp-architecture`（予定）— アーキテクチャ ガイド
 
-本スキルに置く機械生成: gcloud `transcoder`（GA）・`media`（alpha）、REST `transcoder`（v1）、IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`。置かないもの: `aiplatform`（`gcp-agent-platform`）・Discovery Engine（`gcp-agent-search`）・`dialogflow`（`gcp-dialogflow`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く））。
+本スキルに置く機械生成: gcloud `transcoder`（GA）・`media`（alpha）、REST `transcoder`（v1）、IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`。置かないもの: `aiplatform`（`gcp-agent-platform`）・Discovery Engine（`gcp-agent-search`）・`dialogflow`（`gcp-dialogflow`）。
 
 ## 対象外
 

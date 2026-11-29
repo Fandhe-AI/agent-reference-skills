@@ -125,7 +125,8 @@ skills/gcp-gemini-enterprise-cx/
 - `google-gemini-api` — Gemini Developer API（aistudio.google.com）と Google GenAI SDK。本スキルは Google Cloud 上のコンタクトセンター向け製品
 - `gcp-agent-platform` — Gemini Enterprise Agent Platform（旧 Vertex AI）。ADK・Agent Runtime（旧 Agent Engine）・Gemini モデルの利用。A2A のリモート sub-agent を Agent Runtime にデプロイする側の一般論は同スキル、本スキルは CX Agent Studio からの接続
 - `gcp-agent-search` — Agent Search（旧 Vertex AI Search）と Gemini Enterprise（旧 Agentspace）。data store tool の接続先になる data store の作成・取り込みは同スキル
-- `gcp-ai-apis`（予定）— Dialogflow ES / CX API・Agent Assist・Speech-to-Text 等。本スキルの CX Agent Studio は Dialogflow CX の flow を再利用できるが、Dialogflow そのものの API は同スキル
+- `gcp-dialogflow` — Dialogflow ES / CX API・Agent Assist。本スキルの CX Agent Studio は Dialogflow CX の flow を再利用できるが、Dialogflow そのものの API は同スキル
+- `gcp-ai-apis` — Speech-to-Text 等
 - `gcp-integration` — Application Integration と Integration Connectors。CX Agent Studio の Integration Connector tool が使う connection の作成は同スキル
 - `gcp-bigquery` — BigQuery。Insights の export 先テーブルのクエリ・権限は同スキル、本スキルは export の手順とスキーマ
 - `gcp-messaging-workflows` — Pub/Sub。Insights の通知の受信側（topic・subscription）は同スキル
@@ -147,7 +148,7 @@ skills/gcp-gemini-enterprise-cx/
 次は現時点の方針として収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
 - CCAI Platform の SaaS 管理画面ページの大半（約 7% のみ選定。instance 作成・virtual agents・API・SDK・audit logging・VPC SC・組織ポリシー制約に絞った）
-- Agent Assist・Dialogflow ES / CX の API は `gcp-ai-apis`（予定）の担当
+- Agent Assist・Dialogflow ES / CX の API は `gcp-dialogflow` の担当
 - 料金（取得していない）。公式の料金ページで確認する
 - CX Agent Studio と Customer Experience Insights の監査ログ ページ（メソッドと権限タイプの対応表。CCAI Platform は `ccai-platform-overview-setup/audit-logging.md` を収録）と事前定義ロールの一覧ページ（ロールは `references/iam/` に機械生成）
 - Console の操作手順の細部（各ページの Notes に省略した形式を記載）

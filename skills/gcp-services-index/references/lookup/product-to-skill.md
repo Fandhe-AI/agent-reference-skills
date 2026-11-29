@@ -91,7 +91,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Cloud Infrastructure Entitlement Management (CIEM) | `gcp-security-compliance` | `ciem` |
 | Cloud Integrations | `gcp-integration` | `integrations` |
 | Cloud Intrusion Detection System | `gcp-networking` | `ids` |
-| Cloud IoT | `gcp-ai-apis` | `cloudiot` |
+| Cloud IoT | 対象外 | `cloudiot` |
 | Cloud Key Management Service | `gcp-security` | `cloudkms` |
 | Cloud License Manager | `gcp-foundation` | `licensemanager` |
 | Cloud Life Sciences | 対象外 | `lifesciences` |
@@ -100,7 +100,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Cloud Logging | `gcp-observability` | `logging` |
 | Cloud Monitoring | `gcp-observability` | `monitoring` |
 | Cloud Notifications | `gcp-security-compliance` | `cloudnotifications` |
-| Cloud Optimization | `gcp-ai-apis` | `cloudoptimization` |
+| Cloud Optimization | 対象外 | `cloudoptimization` |
 | Cloud OS Config | `gcp-compute` | `osconfig` |
 | Cloud Profiler | `gcp-observability` | `cloudprofiler` |
 | Cloud Quotas | `gcp-foundation` | `cloudquotas` |
@@ -137,7 +137,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Container Scanning | `gcp-security` | `containerscanning` |
 | Container Security | `gcp-gke` | `containersecurity` |
 | Container Threat Detection | `gcp-gke` | `containerthreatdetection` |
-| Content Warehouse | `gcp-ai-apis` | `contentwarehouse` |
+| Content Warehouse | 対象外 | `contentwarehouse` |
 | Customer Experience Insights | `gcp-gemini-enterprise-cx` | `contactcenterinsights` |
 | Customer Usage Data Processing | `gcp-data-pipelines` | `dataprocessing` |
 | Cyber Insurance Hub | `gcp-security-compliance` | `riskmanager` |
@@ -161,7 +161,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Dell EMC Cloud OneFS | `gcp-storage` | `dellemccloudonefs` |
 | Developer Connect | `gcp-devops` | `developerconnect` |
 | Device Streaming API | 対象外 | `devicestreaming` |
-| Dialogflow | `gcp-ai-apis` | `dialogflow` |
+| Dialogflow | `gcp-dialogflow` | `dialogflow` |
 | Discovery Engine | `gcp-agent-search` | `discoveryengine` |
 | Distributed Cloud Edge Container | `gcp-networking` | `edgecontainer` |
 | Distributed Cloud Edge Network | `gcp-networking` | `edgenetwork` |
@@ -200,8 +200,8 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Firebase Test Lab | 対象外 | `cloudtestservice` |
 | Firestore | `gcp-databases-nosql` | `firestore` |
 | Firewall Insights | `gcp-networking` | `firewallinsights` |
-| FleetEngine | `gcp-ai-apis` | `fleetengine` |
-| Fraud Defense (reCAPTCHA Enterprise) (formerly reCAPTCHA Enterprise) | `gcp-ai-apis` | `recaptchaenterprise` |
+| FleetEngine | 対象外 | `fleetengine` |
+| Fraud Defense (reCAPTCHA Enterprise) (formerly reCAPTCHA Enterprise) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Game Servers | 対象外 | `gameservices` |
 | GDC Hardware Management API | `gcp-hybrid-migration` | `gdchardwaremanagement` |
 | Gemini Cloud Assist | `gcp-agent-platform` | `geminicloudassist` |
@@ -218,7 +218,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Analytics | 対象外 | `firebaseanalytics` |
 | Google Cloud | `gcp-foundation` | `cloud` |
 | Google Cloud Contact Center as a Service | `gcp-gemini-enterprise-cx` | `contactcenteraiplatform` |
-| Google Cloud Fraud Defense | `gcp-ai-apis` | `recaptchaenterprise` |
+| Google Cloud Fraud Defense | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Google Cloud Lakehouse (formerly BigLake) | `gcp-bigquery` | `biglake` |
 | Google Cloud Managed Lustre | `gcp-storage` | `lustre` |
 | Google Cloud Managed Service for Apache Kafka | `gcp-messaging-workflows` | `managedkafka` |
@@ -246,7 +246,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Knowledge Catalog (formerly Dataplex Universal Catalog) | `gcp-knowledge-catalog` | `dataplex` |
 | KRM API Hosting | `gcp-gke` | `krmapihosting` |
 | Kubernetes Metadata API | `gcp-gke` | `kubernetesmetadata` |
-| Live Stream | `gcp-ai-apis` | `livestream` |
+| Live Stream | `gcp-media-apis` | `livestream` |
 | Looker | 対象外 | `looker` |
 | Looker Studio (now Data Studio) | 対象外 | `datastudio` |
 | Maintenance API | `gcp-foundation` | `maintenance` |
@@ -261,7 +261,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Maps Analytics | 対象外 | `mapsanalytics` |
 | Maps Platform Datasets | 対象外 | `mapsplatformdatasets` |
 | Marketplace Solutions API | 対象外 | `marketplacesolutions` |
-| Media Asset | `gcp-ai-apis` | `mediaasset` |
+| Media Asset | `gcp-media-apis` | `mediaasset` |
 | Media CDN (guides; gcloud edge-cache / REST in gcp-networking) | `gcp-load-balancing` | `networkservices` |
 | Memorystore | `gcp-databases-nosql` | `memorystore` |
 | Memorystore for Memcached | `gcp-databases-nosql` | `memcache` |
@@ -301,7 +301,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Pub/Sub Lite | `gcp-messaging-workflows` | `pubsublite` |
 | Public Certificate Authority | `gcp-security` | `publicca` |
 | Rapid Migration Assessment | `gcp-hybrid-migration` | `rapidmigrationassessment` |
-| reCAPTCHA Enterprise (now Fraud Defense (reCAPTCHA Enterprise)) | `gcp-ai-apis` | `recaptchaenterprise` |
+| reCAPTCHA Enterprise (now Fraud Defense (reCAPTCHA Enterprise)) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Recommendations | `gcp-agent-platform` | `automlrecommendations` |
 | Recommender | `gcp-foundation` | `recommender` |
 | Redis Enterprise Cloud | `gcp-databases-nosql` | `redisenterprisecloud` |
@@ -310,7 +310,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Resource Manager | `gcp-foundation` | `resourcemanager` |
 | Resource Settings | `gcp-foundation` | `resourcesettings` |
 | RISC Configuration Service | `gcp-security-compliance` | `riscconfigurationservice` |
-| Route Optimization | `gcp-ai-apis` | `routeoptimization` |
+| Route Optimization | 対象外 | `routeoptimization` |
 | SaaS Service Management | `gcp-devops` | `saasservicemgmt` |
 | SecLM | `gcp-agent-platform` | `seclm` |
 | Secret Manager | `gcp-security` | `secretmanager` |
@@ -319,7 +319,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Security Center Management API | `gcp-security-compliance` | `securitycentermanagement` |
 | Security Command Center | `gcp-security-compliance` | `securitycenter` |
 | Security Posture API | `gcp-security-compliance` | `securityposture` |
-| Sensitive Data Protection | `gcp-ai-apis` | `dlp` |
+| Sensitive Data Protection | `gcp-sdp-fraud-defense` | `dlp` |
 | Serverless Integrations | `gcp-run` | `runapps` |
 | Serverless VPC Access | `gcp-networking` | `vpcaccess` |
 | Service Catalog | `gcp-foundation` | `cloudprivatecatalog` |
@@ -333,20 +333,20 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Service Usage | `gcp-foundation` | `serviceusage` |
 | Spanner | `gcp-databases-relational` | `spanner` |
 | Spark connector for BigQuery | `gcp-bigquery` | `bigqueryspark` |
-| Speaker ID | `gcp-ai-apis` | `speakerid` |
+| Speaker ID | 対象外 | `speakerid` |
 | Spectrum Access System (SAS) | 対象外 | `spectrumsas` |
 | Speech-to-Text | `gcp-ai-apis` | `speech` |
 | Storage Insights | `gcp-storage` | `storageinsights` |
 | Storage Transfer Service | `gcp-storage` | `storagetransfer` |
-| Stream | `gcp-ai-apis` | `stream` |
+| Stream | 対象外 | `stream` |
 | Studio Query | `gcp-databases-relational` | `databasesconsole` |
 | Subscribe with Google | 対象外 | `subscribewithgoogledeveloper` |
 | Subscription Linking | 対象外 | `readerrevenuesubscriptionlinking` |
 | Talent Solution | `gcp-ai-apis` | `cloudjobdiscovery` |
-| Telco Automation API | `gcp-ai-apis` | `telcoautomation` |
+| Telco Automation API | 対象外 | `telcoautomation` |
 | Telemetry API | `gcp-observability` | `telemetry` |
 | Timeseries Insights API | `gcp-ai-apis` | `timeseriesinsights` |
-| Transcoder API | `gcp-ai-apis` | `transcoder` |
+| Transcoder API | `gcp-media-apis` | `transcoder` |
 | Transfer Appliance | `gcp-storage` | `transferappliance` |
 | Translation | `gcp-ai-apis` | `cloudtranslate` |
 | Translation Hub | `gcp-ai-apis` | `translationhub` |
@@ -354,7 +354,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Vertex AI (now Agent Platform (Gemini Enterprise Agent Platform)) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Agent Engine (formerly LangChain on Vertex AI) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Search (now Agent Search) | `gcp-agent-search` | `discoveryengine` |
-| Video Stitcher API | `gcp-ai-apis` | `videostitcher` |
+| Video Stitcher API | `gcp-media-apis` | `videostitcher` |
 | Vision AI | `gcp-ai-apis` | `visionai` |
 | Visual Inspection AI | `gcp-agent-platform-ml` | `visualinspection` |
 | VM Migration | `gcp-hybrid-migration` | `vmmigration` |

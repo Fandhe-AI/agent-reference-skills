@@ -14,11 +14,11 @@ Google Cloud (GCP) 全プロダクトの索引スキル。プロダクト名か�
 
 ## 深層スキルの状況
 
-深層スキル 29 件（`gcp-foundation` / `gcp-cli` / `gcp-run` / `gcp-storage` / `gcp-client-libraries` / `gcp-databases-relational` /
+深層スキル 32 件（`gcp-foundation` / `gcp-cli` / `gcp-run` / `gcp-storage` / `gcp-client-libraries` / `gcp-databases-relational` /
 `gcp-databases-nosql` / `gcp-gke` / `gcp-compute` / `gcp-networking` / `gcp-load-balancing` / `gcp-security` / `gcp-security-compliance` / `gcp-observability` /
 `gcp-messaging-workflows` / `gcp-integration` / `gcp-devops` / `gcp-iac` / `gcp-bigquery` / `gcp-knowledge-catalog` / `gcp-agent-platform` / `gcp-agent-search` / `gcp-gemini-enterprise-cx` / `gcp-data-pipelines` /
-`gcp-agent-platform-ml` / `gcp-ai-apis` / `gcp-api-management` / `gcp-hybrid-migration` / `gcp-architecture`）は
-`gcp-foundation`・`gcp-cli`（gcloud 横断グループ・CLI 設定・Cloud Shell、製品ページは持たない）・`gcp-run`・`gcp-storage`・`gcp-client-libraries`・`gcp-databases-relational`・`gcp-databases-nosql`・`gcp-gke`・`gcp-compute`・`gcp-networking`・`gcp-load-balancing`（Cloud Load Balancing・Cloud CDN・Media CDN・Service Extensions のガイドのみ。製品ページは持たず、`references/lookup/product-to-skill.md` の別行で引く）・`gcp-security`・`gcp-security-compliance`・`gcp-observability`・`gcp-messaging-workflows`・`gcp-integration`（gcloud グループを持たず、REST・IAM の機械生成とガイド）・`gcp-devops`・`gcp-iac`・`gcp-bigquery`・`gcp-knowledge-catalog`・`gcp-agent-platform`・`gcp-agent-search`（gcloud グループを持たず、REST・IAM の機械生成とガイド）・`gcp-gemini-enterprise-cx`（同じく gcloud グループを持たない）・`gcp-data-pipelines`・`gcp-agent-platform-ml` が収録済みで、残りは未収録（予定）。各製品ページの Status 列が最新の状況。収録しなかったプロダクトは「対象外」として `references/products/out-of-scope.md` に分離する。
+`gcp-agent-platform-ml` / `gcp-ai-apis` / `gcp-dialogflow` / `gcp-media-apis` / `gcp-sdp-fraud-defense` / `gcp-api-management` / `gcp-hybrid-migration` / `gcp-architecture`）は
+`gcp-foundation`・`gcp-cli`（gcloud 横断グループ・CLI 設定・Cloud Shell、製品ページは持たない）・`gcp-run`・`gcp-storage`・`gcp-client-libraries`・`gcp-databases-relational`・`gcp-databases-nosql`・`gcp-gke`・`gcp-compute`・`gcp-networking`・`gcp-load-balancing`（Cloud Load Balancing・Cloud CDN・Media CDN・Service Extensions のガイドのみ。製品ページは持たず、`references/lookup/product-to-skill.md` の別行で引く）・`gcp-security`・`gcp-security-compliance`・`gcp-observability`・`gcp-messaging-workflows`・`gcp-integration`（gcloud グループを持たず、REST・IAM の機械生成とガイド）・`gcp-devops`・`gcp-iac`・`gcp-bigquery`・`gcp-knowledge-catalog`・`gcp-agent-platform`・`gcp-agent-search`（gcloud グループを持たず、REST・IAM の機械生成とガイド）・`gcp-gemini-enterprise-cx`（同じく gcloud グループを持たない）・`gcp-data-pipelines`・`gcp-agent-platform-ml`・`gcp-ai-apis`・`gcp-dialogflow`・`gcp-media-apis`・`gcp-sdp-fraud-defense` が収録済みで、残りは未収録（予定）。各製品ページの Status 列が最新の状況。収録しなかったプロダクトは「対象外」として `references/products/out-of-scope.md` に分離する。
 
 範囲方針は深層スキル側で定義する。gcloud・REST・IAM は全件、ガイド系ページは各プロダクトの主要ページに絞る。
 
@@ -74,6 +74,7 @@ skills/gcp-services-index/
       gcp-databases-nosql.md
       gcp-databases-relational.md
       gcp-devops.md
+      gcp-dialogflow.md
       gcp-foundation.md
       gcp-gemini-enterprise-cx.md
       gcp-gke.md
@@ -81,10 +82,12 @@ skills/gcp-services-index/
       gcp-iac.md
       gcp-integration.md
       gcp-knowledge-catalog.md
+      gcp-media-apis.md
       gcp-messaging-workflows.md
       gcp-networking.md
       gcp-observability.md
       gcp-run.md
+      gcp-sdp-fraud-defense.md
       gcp-security.md
       gcp-security-compliance.md
       gcp-storage.md
