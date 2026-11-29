@@ -6,3 +6,5 @@
 | Dialogflow API (dialogflow) part 2 | 162 schemas, `GoogleCloudDialogflowCxV3LlmModelSettings` … `GoogleCloudDialogflowCxV3beta1BatchRunTestCasesMetadata` | [dialogflow-2.md](./dialogflow-2.md) |
 | Dialogflow API (dialogflow) part 3 | 165 schemas, `GoogleCloudDialogflowCxV3beta1BatchRunTestCasesRequest` … `GoogleCloudDialogflowCxV3beta1LoadVersionRequest` | [dialogflow-3.md](./dialogflow-3.md) |
 | Dialogflow API (dialogflow) part 4 | 161 schemas, `GoogleCloudDialogflowCxV3beta1LookupEnvironmentHistoryResponse` … `GoogleCloudDialogflowV2AgentCoachingSuggestionSources` | [dialogflow-4.md](./dialogflow-4.md) |
+| Dialogflow API (dialogflow) part 5 | 156 schemas, `GoogleCloudDialogflowV2AnalyzeContentRequest` … `GoogleCloudDialogflowV2IntentMessage` | [dialogflow-5.md](./dialogflow-5.md) |
+| Dialogflow API (dialogflow) part 6 | 163 schemas, `GoogleCloudDialogflowV2IntentMessageBasicCard` … `GoogleCloudDialogflowV2SummarySuggestionSummarySection` | [dialogflow-6.md](./dialogflow-6.md) |
