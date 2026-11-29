@@ -62,7 +62,10 @@ Adapted (not in the official docs): the official command is `git clone github.co
 git clone https://github.com/GoogleCloudPlatform/reCAPTCHA-PLD
 ```
 
+Adapted (not in the official docs): `cd reCAPTCHA-PLD` is added before `docker build`, because `git clone` does not change the working directory and the build context must be the cloned repository.
+
 ```bash
+cd reCAPTCHA-PLD
 docker build . -t pld-local
 ```
 
@@ -123,6 +126,7 @@ curl -X POST \
 - Docker container authentication: the container supports Application Default Credentials or accepts an API key. Because it accepts sensitive end-user credentials (usernames and passwords), it must be run either with HTTPS or in a localhost-only demo mode.
 - Helper libraries for generating the request parameters: https://github.com/GoogleCloudPlatform/java-recaptcha-password-check-helpers (Java) and https://github.com/GoogleCloudPlatform/typescript-recaptcha-password-check-helpers (TypeScript).
 - Adapted from the official docs: `git clone github.com/GoogleCloudPlatform/reCAPTCHA-PLD` was changed to the `https://github.com/GoogleCloudPlatform/reCAPTCHA-PLD` form that the source links to as the GitHub repo.
+- Corrected from the official docs: the source runs `docker build . -t pld-local` directly after `git clone github.com/GoogleCloudPlatform/reCAPTCHA-PLD`. `git clone` leaves the shell in the parent directory, so `.` would not be the cloned repository; the build step here first runs `cd reCAPTCHA-PLD`.
 - Source inconsistency: the source text says to extract `reEncryptedUserCredentials` and `encryptedLeakMatchPrefixes` from the response, while the response shows `reencryptedUserCredentialsHash` and `encryptedLeakMatchPrefixes` (the Discovery document has `reencryptedUserCredentialsHash`). The sample JSON response is omitted because it contains `...` and a missing comma.
 - Omitted: the Java `verify` snippet (it passes `result.getReEncryptedUserCredentials()` while declaring `result` itself), the full Java sample `CreatePasswordLeakAssessment`, the Node.js (TypeScript) sample (linked on GitHub in the source), and the PowerShell variants.
 

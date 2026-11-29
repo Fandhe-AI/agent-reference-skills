@@ -50,6 +50,8 @@ class ViewController: UIViewController {
 
 ### Execute and get a token (Swift)
 
+Adapted (not in the official docs): `print(token)` is replaced with a comment, so the token is sent to your backend for assessment instead of being written to the log.
+
 ```swift
 guard let recaptchaClient = recaptchaClient else {
   print("RecaptchaClient creation failed.")
@@ -58,7 +60,7 @@ guard let recaptchaClient = recaptchaClient else {
 Task {
   do {
     let token = try await recaptchaClient.execute(withAction: RecaptchaAction.login)
-    print(token)
+    // Send the token to your backend to create an assessment. Do not log the token.
   } catch let error as RecaptchaError {
     print(error.errorMessage)
   }
@@ -67,13 +69,15 @@ Task {
 
 ### Set a timeout
 
+Adapted (not in the official docs): `print(token)` is replaced with a comment, so the token is sent to your backend for assessment instead of being written to the log.
+
 ```swift
   Task {
     do {
       let token = try await recaptchaClient.execute(
         withAction: RecaptchaAction.login,
         withTimeout: 10000)
-      print(token)
+      // Send the token to your backend to create an assessment. Do not log the token.
     } catch let error as RecaptchaError {
       print(error.errorMessage)
     }
@@ -120,6 +124,7 @@ func initializeWithFetchClient() {
 - The SDK uses reflection and dynamic code to update detection in deployed apps; the available classes are restricted to a controlled list. reCAPTCHA uses Apple's App Attest as part of detection.
 - reCAPTCHA response tokens are assessed and annotated from your backend server, not from the mobile device. To assess the token, create an assessment: https://docs.cloud.google.com/recaptcha/docs/create-assessment-mobile.
 - Objective-C: if the app is written in Objective-C, add a dummy Swift file and set "Always Embed Swift Standard Libraries" to `Yes`. The source also shows Objective-C and SwiftUI variants.
+- Corrected from the official docs: the Swift `execute` examples (with and without `withTimeout`) write the returned token to the log with `print(token)`. A reCAPTCHA token is a credential that your backend sends in an assessment; printing it can leak it to device logs and log collectors, so the examples replace that line with a comment. Send the token to your backend and create the assessment there (https://docs.cloud.google.com/recaptcha/docs/create-assessment-mobile).
 - The Podfile fence uses a `...` elision copied from the source, so it is tagged `text`.
 - Source: https://docs.cloud.google.com/recaptcha/docs/instrument-ios-apps (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 

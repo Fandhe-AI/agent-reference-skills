@@ -28,8 +28,10 @@ SELECT COUNT(DISTINCT(container_name))
 
 ### Select all transformations that used character masking
 
+Adapted (not in the official docs): `info_type.name` is changed to `tr.info_type.name`, because the infoType is a child of the repeated `transformation` record that is unnested as `tr`.
+
 ```sql
-SELECT resource_name, container_name, info_type.name
+SELECT resource_name, container_name, tr.info_type.name
     FROM `PROJECT_ID.DATASET_ID.TABLE_ID`,
     UNNEST(transformation) AS tr
     WHERE tr.type LIKE "CHARACTER_MASK";
@@ -75,6 +77,7 @@ Adapted (not in the official docs): removed a stray closing brace at the end of 
 - `status_details.result_status_type` values: `STATE_TYPE_UNSPECIFIED` (couldn't determine the status of the transformation), `INVALID_TRANSFORM` (couldn't transform the finding), `METADATA_UNRETRIEVABLE` (a finding is in the custom metadata of a file and the metadata couldn't be retrieved while writing the transformed file), `SUCCESS` (the transformation was successful).
 - `transformation_location`: `finding_id` and `record_transformation` are mutually exclusive; exactly one is populated depending on the transformation type. `finding_id` is set for an infoType transformation and correlates to an entry in the findings output table, which is created only if the inspection job saves findings to BigQuery. `record_transformation` is set for a record transformation on tabular data and contains `field_id` (the table column that contains the finding), `container_timestamp` (modification timestamp of the file) and `container_version` (generation number of the file). `container_type` is one of `TRANSFORM_UNKNOWN_CONTAINER`, `TRANSFORM_BODY` (finding in the body of a file), `TRANSFORM_METADATA` (finding in the metadata of a file) and `TRANSFORM_TABLE` (finding in a table).
 - Corrected from the official docs: the record-transformation JSON example in the source ends with `"container_type": "TRANSFORM_TABLE"`, then a line `  }`, then `}`, which leaves one closing brace too many; the `  }` line was removed so the JSON is valid.
+- Corrected from the official docs: the source query is `SELECT resource_name, container_name, info_type.name` over `` `PROJECT_ID.DATASET_ID.TABLE_ID`, UNNEST(transformation) AS tr ``. The infoType is not a top-level column: the source's table contents list it under `transformation` (with `type`, `description` and `condition`), and in the DLP v2 Discovery document `infoType` is a property of `GooglePrivacyDlpV2TransformationDescription`, the item type of the `transformation` array of `GooglePrivacyDlpV2TransformationDetails`. After `UNNEST(transformation) AS tr` it is referenced as `tr.info_type.name`. The column name `info_type` is kept from the source query (the contents list writes `infoType`).
 - Distance: BigQuery querying is covered by `gcp-bigquery`; Cloud Storage by `gcp-storage`.
 - Name: Sensitive Data Protection was formerly Cloud Data Loss Prevention (Cloud DLP); the API stays `dlp.googleapis.com`.
 - Source: https://docs.cloud.google.com/sensitive-data-protection/docs/transformation-details (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
