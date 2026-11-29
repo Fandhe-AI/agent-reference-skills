@@ -57,9 +57,10 @@ The source says you should receive a successful status code (2xx) and an empty r
 
 Install the client library `google-cloud-documentai`, then run the processor. This code enables image and table annotation by default.
 
-Adapted (not in the official docs): added `from google.cloud import documentai`, which the sample uses but does not import, and replaced `client.processor_path(...)` with `client.processor_version_path(...)`, because `processor_path` takes three arguments and the sample passes four.
+Adapted (not in the official docs): added `from google.cloud import documentai`, which the sample uses but does not import, created the client with `ClientOptions(api_endpoint=f"{location}-documentai.googleapis.com")` so that it connects to the processor's location, and replaced `client.processor_path(...)` with `client.processor_version_path(...)`, because `processor_path` takes three arguments and the sample passes four.
 
 ```python
+from google.api_core.client_options import ClientOptions
 from google.cloud import documentai
 
 
@@ -69,7 +70,10 @@ def process_layout_parser(
     """
     Processes a document with the layout parser and prints chunk text.
     """
-    client = documentai.DocumentProcessorServiceClient()
+    # You must set the `api_endpoint` if you use a location other than "us".
+    opts = ClientOptions(api_endpoint=f"{location}-documentai.googleapis.com")
+
+    client = documentai.DocumentProcessorServiceClient(client_options=opts)
 
     # The full resource name of the processor
     processor_version_id = 'pretrained-layout-parser-v1.5-2025-08-25'
@@ -140,7 +144,7 @@ Adapted (not in the official docs): `enableTableAnnotation` / `enableImageAnnota
 - Corrected from the official docs: the Python sample starts at `def process_layout_parser(` without importing `documentai`, and calls `name = client.processor_path(project_id, location, processor_id, processor_version_id)`. In `google-cloud-documentai` 3.17.0 (PyPI, checked 2026-11-28), `DocumentProcessorServiceClient.processor_path` takes `project`, `location`, `processor`, and `processor_version_path` takes `project`, `location`, `processor`, `processor_version` (same in the `documentai_v1` and `documentai_v1beta3` clients of that package).
 - Placeholders: `LOCATION` is your processor's location, for example `us` (United States) or `eu` (European Union); `PROCESSOR_ID` is the ID of the processor; `MIME_TYPE`: layout parser supports `application/pdf` and `text/html` (as this page says); `GCS_FILE_PATH` is the file path for the Cloud Storage bucket with your document; `CHUNK_SIZE` (optional) is the chunk size, in tokens, to use when splitting documents (the batch section calls it the maximum chunk size); `INCLUDE_ANCESTOR_HEADINGS` / `INCLUDE_ANCESTOR_HEADINGS_BOOLEAN` (optional, boolean) is whether to include ancestor headings (the parents of subheadings in the original document) when splitting documents; up to two levels of headings can be included with a chunk.
 - Corrected from the official docs: the REST body and the batch fragment write `"enableTableAnnotation": "true"` and `"enableImageAnnotation": "true"` as strings; the Discovery document `documentai.v1beta3.json` types both `ProcessOptions.LayoutConfig` fields as booleans, so they are written `true`. `chunkingConfig.includeAncestorHeadings` is also a boolean and `chunkSize` an integer there: replace `INCLUDE_ANCESTOR_HEADINGS` / `INCLUDE_ANCESTOR_HEADINGS_BOOLEAN` together with their quotes by `true` or `false`, and `CHUNK_SIZE` by a number. The Python sample passes native values (`True`, `1024`).
-- The Python sample does not set `api_endpoint`. A comment in the send request page's Python sample reads: You must set the `api_endpoint` if you use a location other than "us". (https://docs.cloud.google.com/document-ai/docs/send-request, retrieved 2026-11-28).
+- Corrected from the official docs: the Python sample takes `location` but creates the client with `client = documentai.DocumentProcessorServiceClient()`, which uses the default endpoint, so a processor in another location such as `eu` does not match the endpoint. The sample above adds the endpoint in the same way as the send request page's Python sample (`from google.api_core.client_options import ClientOptions`, the comment `` # You must set the `api_endpoint` if you use a location other than "us". ``, `opts = ClientOptions(api_endpoint=f"{location}-documentai.googleapis.com")` and `client_options=opts`; https://docs.cloud.google.com/document-ai/docs/send-request, retrieved 2026-11-28).
 - There's bounding box support only for version `pretrained-layout-parser-v1.0-2024-06-03`. The document view in the console is only available for the PDF file type.
 - The source shows a full output sample for the third page of "Winnie the Pooh" (`document_layout` blocks with text blocks of types such as `header`, `paragraph`, `footer` and image blocks with `annotations`, plus `chunked_document.chunks`); it is omitted here.
 - Clean up: the source says to delete your processor and project if you don't need them, to avoid unnecessary Google Cloud charges (console: Document AI, My Processors, More actions, Delete processor, enter the processor name). Try the quickstart in a disposable project first.

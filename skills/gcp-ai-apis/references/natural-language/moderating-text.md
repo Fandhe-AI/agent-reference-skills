@@ -69,7 +69,7 @@ The response lists `moderationCategories`, one `name` / `confidence` pair per sa
 
 | Language | ISO-639-1 | Support |
 |----------|-----------|---------|
-| English | es | yes |
+| English | en | yes |
 | Spanish | es | yes |
 | Portuguese | pt | yes |
 | French | fr | yes |
@@ -90,7 +90,7 @@ The response lists `moderationCategories`, one `name` / `confidence` pair per sa
 - Each safety attribute has a confidence score between 0.00 and 1.00, reflecting the likelihood of the input or response belonging to a given category. Scores indicate that content belongs to a category, not its severity (for example, "The robot punched me." may score a higher probability of being unsafe than "The robot slashed me up.", which may still be the higher severity).
 - The confidence scores are only predictions. Do not depend on them for reliability or accuracy; Google is not responsible for interpreting or using them for business decisions. Test the safety filters and define confidence thresholds that suit your business, and carefully test the appropriate level of blocking for your use case.
 - The API has no hard restriction on language support, so unlisted languages still return predictions, but their quality cannot be verified. "Limited" support means results may vary by type of text (for example webpage, chat message) for some attributes; the source recommends thorough evaluation for your use case.
-- Source inconsistency: the language table lists English with ISO-639-1 code `es`; English is `en` in [languages.md](./languages.md).
+- Corrected from the official docs: the Language support table has the row `| English | es | yes |`; English is `en` in [languages.md](./languages.md), so the table above writes `en`.
 - Source: https://docs.cloud.google.com/natural-language/docs/languages (retrieved 2026-11-28; CC BY 4.0) for the `en` code.
 - Corrected from the official docs: both REST bodies were single-quoted JSON (`'document':{` inside `--data "{` or `-d "{`), and the Cloud Storage example used `'gcsContentUri':'gs://<bucket-name>/<object-name>'`.
 - Model Armor (in `gcp-security-compliance`) is a separate product for screening prompts and responses; this page covers the Natural Language API `moderateText` method only.
