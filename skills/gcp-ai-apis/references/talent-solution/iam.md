@@ -73,6 +73,7 @@ def get_job(project_id, tenant_id, job_id):
 - Basic roles (Owner, Editor, Viewer) give access to resources across Google Cloud Platform rather than only CTS and do not provide the same fine-grained control as the CTS roles. Custom roles can be created when predefined roles do not fit.
 - Principals can be individuals, groups or service accounts, and may hold several roles.
 - Policies can be managed in the Console, with IAM API methods, or through the CTS APIs; see `gcp-foundation` for IAM in general.
+- Source inconsistency: the sample comment `# tenant_id = 'Your Tenant ID (using tenancy is optional)'` is the source's; the functions take `tenant_id` and build tenant paths, and in v4 the tenant path is required (migrate page: "**Tenant path is now required.**"; `jobs.v4.json` has only `projects/{projectsId}/tenants/{tenantsId}/...` paths). See [tenants.md](./tenants.md).
 - Source: https://docs.cloud.google.com/talent-solution/docs/iam (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/talent-solution/job-search/docs/jobs
 

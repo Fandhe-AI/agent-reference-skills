@@ -33,7 +33,7 @@ https://translation.googleapis.com/v3/projects/my-project/locations/us-central1/
 
 - Authentication: Basic accepts API keys or service accounts. Advanced has features that require customer-managed resources with IAM role and permissions management, so API keys cannot be used; use service accounts.
 - IAM: for Basic, service accounts are used for authentication only, and any call works regardless of the service account's permissions; for Advanced the permissions apply (for example, assign `roles/cloudtranslate.user` to translate text).
-- Models: Basic uses a pre-trained NMT model; Advanced can use the pre-trained NMT model, the Translation LLM, or a custom AutoML Translation model.
+- Models: Basic uses a pre-trained NMT model by default and can also call the standard Translation LLM (no customized models; see [translate-text-models-transliteration.md](./translate-text-models-transliteration.md)); Advanced can use the pre-trained NMT model, the Translation LLM, or a custom AutoML Translation model.
 - Client libraries: the Advanced client libraries and methods differ from Basic; calls to Advanced require resource names (a qualified name that includes the project and its location).
 - Content limit per request: the recommended maximum is 5K characters (code points); the more characters, the higher the response latency. The maximum for Advanced is 30K code points per request; Basic has a maximum request size of 100K bytes.
 - All resources in a single Advanced request must have the same location. Currently only `global` and `us-central1` locations are supported. All custom resources (AutoML models, glossaries, long-running operations) must use `us-central1`; `us-central1` can also be used with general translation models and language detection; `global` can only be used with general translation models and language detection.
@@ -44,7 +44,9 @@ https://translation.googleapis.com/v3/projects/my-project/locations/us-central1/
 - Pricing: see https://cloud.google.com/translate/pricing.
 - The source also links an Advanced translate text quickstart and the Advanced "Translating text" page.
 - Deprecated: "| Feature | Deprecated date | Shutdown date | Details |" and "| AutoML Translation | September 16, 2024 | September 30, 2025 | Migrate your applications to Cloud Translation - Advanced to replicate the functionality of AutoML Translation. |" Source: https://docs.cloud.google.com/translate/automl/docs/deprecations (retrieved 2026-11-28)
+- Source inconsistency: this page says "When you request a translation by using Cloud Translation - Basic, Google uses a pre-trained Neural Machine Translation (NMT) model."; the Translating text page says "To use the standard `Translation LLM` model in Cloud Translation - Basic API, pass its full resource name in the `model` parameter." and "The Cloud Translation - Basic API supports only standard NMT and standard LLM models, not customized models." The Models line above follows the Translating text page.
 - Source: https://docs.cloud.google.com/translate/docs/migrate-to-v3 (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/translate/docs/translate-text (retrieved 2026-11-28)
 
 ## Related
 

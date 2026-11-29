@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/translate/docs/api-overview
 
 # Overview of the Cloud Translation API
 
-Cloud Translation API translates text for more than 100 language pairs and can detect the source language. It comes in two editions: Basic (v2 client libraries, API keys or service accounts, unmodified Google NMT model only) and Advanced (v3 client libraries, service accounts with IAM roles, choice of models, glossaries, batch and document translation).
+Cloud Translation API translates text for more than 100 language pairs and can detect the source language. It comes in two editions: Basic (v2 client libraries, API keys or service accounts; the Google NMT model by default, and the standard Translation LLM when its full model resource name is passed in `model`; no customized models) and Advanced (v3 client libraries, service accounts with IAM roles, choice of models, glossaries, batch and document translation).
 
 ## Signature / Usage
 
@@ -19,6 +19,8 @@ POST https://translation.googleapis.com/v3/projects/PROJECT_NUMBER_OR_ID:transla
 ## Options / Props
 
 ### Edition comparison
+
+The table is the source's own. Its "Translate with the Translation LLM" row (Basic: No) conflicts with the Translating text and Translation LLM pages, which call the standard Translation LLM through Basic; customized models need Advanced (see Notes).
 
 | Feature | Basic | Advanced |
 |---|---|---|
@@ -65,7 +67,10 @@ POST https://translation.googleapis.com/v3/projects/PROJECT_NUMBER_OR_ID:transla
 - Pricing is per character sent, billed monthly; see https://cloud.google.com/translate/pricing (prices are not copied).
 - Authentication, service accounts and IAM in general are covered by `gcp-foundation`.
 - Snippet taken from https://docs.cloud.google.com/translate/docs/translate-text
+- Source inconsistency: the API overview says Basic "only gives access to the unmodified Google Neural Machine Translation (NMT) model" and its edition comparison has "| Translate with the Translation LLM | No | Yes |". The Translating text page says "To use the standard `Translation LLM` model in Cloud Translation - Basic API, pass its full resource name in the `model` parameter." and "The Cloud Translation - Basic API supports only standard NMT and standard LLM models, not customized models.", and the Translation LLM page says "You can use the Cloud Translation - Basic (V2) REST API to call the standard `Translation LLM` model." So Basic can call the standard (Google-provided) NMT model and the standard Translation LLM; customized models, document translation and glossaries need Advanced.
 - Source: https://docs.cloud.google.com/translate/docs/api-overview (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
+- Source: https://docs.cloud.google.com/translate/docs/translate-text (retrieved 2026-11-28)
+- Source: https://docs.cloud.google.com/translate/docs/translation-llm (retrieved 2026-11-28)
 
 ## Related
 

@@ -40,6 +40,7 @@ def create_tenant(project_id, external_id):
 
 - Supported site use cases: **Job boards** (returns a list of jobs to job seekers), **Career site providers** (provides career site services to client companies), **Staffing agencies** (provides short- or long-term employees to clients), **Applicant tracking systems** (tracks applicants throughout the hiring process).
 - Organizational tiers: all data uploaded to CTS is owned by a Google Cloud project; optionally, data can be assigned to one or more tenants, a middle layer between the project and the data (jobs and companies). A tenant enforces data isolation (for example, data can't be queried across more than one tenant in a single API call) as well as machine learning training models.
+- In v4 the job, company and client event methods take a tenant path (`projects/{projectsId}/tenants/{tenantsId}/...` in the Discovery document `jobs.v4.json`); see [tenants.md](./tenants.md).
 - Multi-tenancy is useful when you support more than one customer, don't want to share data between them, and want one project for internal billing and reporting (for example job site providers serving organizations with multiple subsidiaries, or hiring agencies building applicant tracking systems for multiple businesses).
 - CTS is the Job Search API `jobs.googleapis.com` (IAM prefix `cloudjobdiscovery`).
 - The source links to best practices, an implementation guide and a launch checklist that are not part of this category.
