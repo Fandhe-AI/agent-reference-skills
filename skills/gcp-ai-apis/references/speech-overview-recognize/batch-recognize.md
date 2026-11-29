@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/speech-to-text/docs/batch-recognize
 
 # Asynchronous (Batch) Speech Recognition
 
-Batch speech recognition starts a long-running audio processing operation for audio longer than 60 seconds, up to 480 minutes (8 hours). It transcribes only audio stored in Cloud Storage; output is returned inline (single-file requests) or written to Cloud Storage. The request returns an `Operation` you poll for completion.
+Batch speech recognition starts a long-running audio processing operation for audio longer than 60 seconds, up to 480 minutes (8 hours). Models can have lower limits: the samples on this page use `chirp_3`, whose `Speech.BatchRecognize` support the Chirp 3 page describes as "good for long audio 1 minute to 1 hour in general, but up to 20 minutes with word-level timestamp enabled" (see [chirp-3.md](../speech-models-adaptation/chirp-3.md)). It transcribes only audio stored in Cloud Storage; output is returned inline (single-file requests) or written to Cloud Storage. The request returns an `Operation` you poll for completion.
 
 ## Signature / Usage
 
