@@ -24,3 +24,6 @@
 | gcloud ml vision detect-web | 3 commands (alpha, beta, ga); ml vision detect-web … | [ml-vision-detect-web.md](./ml-vision-detect-web.md) |
 | gcloud ml vision operations describe | 2 commands (alpha, beta); beta ml vision operations describe … | [ml-vision-operations-describe.md](./ml-vision-operations-describe.md) |
 | gcloud ml vision product-search images | 8 commands (alpha, beta); beta ml vision product-search images create … | [ml-vision-product-search-images.md](./ml-vision-product-search-images.md) |
+| gcloud ml vision product-search product-sets | 18 commands (alpha, beta); beta ml vision product-search product-sets add-product … | [ml-vision-product-search-product-sets.md](./ml-vision-product-search-product-sets.md) |
+| gcloud ml vision product-search products | 11 commands (alpha, beta); beta ml vision product-search products create … | [ml-vision-product-search-products.md](./ml-vision-product-search-products.md) |
+| gcloud ml vision suggest-crop | 3 commands (alpha, beta, ga); ml vision suggest-crop … | [ml-vision-suggest-crop.md](./ml-vision-suggest-crop.md) |
