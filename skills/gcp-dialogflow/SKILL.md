@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の Dialogflow（CX と ES）と Agent Assist のスキル。API は `dialogflow.googleapis.com`、IAM ロール接頭辞は `roles/dialogflow.*`。Agent Assist の公式ドキュメントは `gemini-enterprise-cx/agent-assist/` にあるが、API と IAM は Dialogflow と共通のため本スキルに置く。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Dialogflow CX: エディション比較・基本・Conversational Agents コンソール・エージェントと設定・リージョン、flow / page / intent / handler / entity / condition / session
 - CX の生成 AI 機能: playbook（example・tool・OpenAPI tool・function tool・code block）・data store とその handler・generator
@@ -50,6 +50,15 @@ Dialogflow CX コンソール・Article suggestion / FAQ assist・Smart compose�
 skills/gcp-dialogflow/
   SKILL.md
   references/
+    gcloud/                          # 機械生成: gcloud 593.0.0 の help（1 グループ・alpha のみ）
+      README.md
+      dialogflow/                    # dialogflow-agent / dialogflow-entity-types / dialogflow-intents
+        README.md
+        dialogflow-<group>.md
+    iam/                             # 機械生成: IAM roles-permissions（2 ファイル）
+      README.md
+      dialogflow-1.md
+      dialogflow-2.md
     dialogflow-overview-cx-agents/   # 7 ページ
     dialogflow-cx-flows-pages-intents/   # 9 ページ
     dialogflow-cx-playbooks-generative/  # 10 ページ
@@ -65,9 +74,9 @@ skills/gcp-dialogflow/
 
 手書きの 11 カテゴリが合計 117 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/`（後続 PR で投入） のコマンド数: `dialogflow` 15（`agent` 5 / `entity-types` 5 / `intents` 5。いずれも alpha）
+- `references/gcloud/` のコマンド数: `dialogflow` 15（`agent` 5 / `entity-types` 5 / `intents` 5。いずれも alpha）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（1）: `dialogflow`（Dialogflow API。メソッド表 4 ファイル、スキーマ 9 ファイル 1,385 定義）。各メソッドの `Versions` 行で v2 / v2beta1 / v3 / v3beta1 を確認する
-- `references/iam/`（後続 PR で投入） は Dialogflow（`dialogflow-1`・`dialogflow-2`。ロール 22）の事前定義ロールと権限
+- `references/iam/` は Dialogflow（`dialogflow-1`・`dialogflow-2`。ロール 22）の事前定義ロールと権限
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
@@ -76,14 +85,18 @@ skills/gcp-dialogflow/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する。まず CX か ES か Agent Assist かを決める
-2. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（本スキル未収録。公式ガイド https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/priv/generative-smart-reply を引く。`smart-reply.md` は独自データでモデルを学習する従来型 Smart Reply で別機能）
+2. gcloud コマンド → `references/gcloud/README.md`。`gcloud alpha dialogflow` の `agent` / `entity-types` / `intents` のみ（ES 向けの面）。GA / beta の `gcloud dialogflow` は存在しない
+3. IAM ロール・権限 → `references/iam/README.md`。ロールは `dialogflow-1.md`、権限の逆引きは両ファイルにまたがるため全体を grep する
+4. 旧コンソール・終了した機能 → Dialogflow CX コンソールと Vertex AI Agent Builder コンソールは Conversational Agents コンソールのページを引く。終了した Smart compose の代替は Generative smart reply（本スキル未収録。公式ガイド https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/priv/generative-smart-reply を引く。`smart-reply.md` は独自データでモデルを学習する従来型 Smart Reply で別機能）
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://dialogflow.googleapis.com/$discovery/rest?version=v3 、https://dialogflow.googleapis.com/$discovery/rest?version=v2 、https://dialogflow.googleapis.com/$discovery/rest?version=v3beta1 、https://dialogflow.googleapis.com/$discovery/rest?version=v2beta1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://dialogflow.googleapis.com/$discovery/rest?version=v3 、https://dialogflow.googleapis.com/$discovery/rest?version=v2 、https://dialogflow.googleapis.com/$discovery/rest?version=v3beta1 、https://dialogflow.googleapis.com/$discovery/rest?version=v2beta1 ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| `gcloud alpha dialogflow` の agent / entity-types / intents コマンドを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| `roles/dialogflow.*` の事前定義ロール（22）と権限の逆引きを調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | エディション比較・CX の基本と用語・Conversational Agents コンソール・エージェント作成のクイックスタート・エージェントの作成 / export / restore と設定・リージョン | dialogflow-overview-cx-agents | [references/dialogflow-overview-cx-agents/README.md](references/dialogflow-overview-cx-agents/README.md) |
 | CX の flow・page・intent・handler・entity・condition・session | dialogflow-cx-flows-pages-intents | [references/dialogflow-cx-flows-pages-intents/README.md](references/dialogflow-cx-flows-pages-intents/README.md) |
 | playbook・example・tool（OpenAPI・function・Code Interpreter）・code block・data store とその tool / handler・generator | dialogflow-cx-playbooks-generative | [references/dialogflow-cx-playbooks-generative/README.md](references/dialogflow-cx-playbooks-generative/README.md) |
@@ -96,7 +109,7 @@ skills/gcp-dialogflow/
 | Smart Reply・要約（custom sections）・entity extraction・generative knowledge assist・proactive generative knowledge assist・Supervisor assist | agent-assist-generative-features | [references/agent-assist-generative-features/README.md](references/agent-assist-generative-features/README.md) |
 | Agent Assist の UI モジュール（container V2・event）・ツール（OpenAPI・Integration Connectors・data store）・Virtual Agent Assist・AI coach generator・感情分析・knowledge assist のフィルタ | agent-assist-ui-tools | [references/agent-assist-ui-tools/README.md](references/agent-assist-ui-tools/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -120,7 +133,7 @@ skills/gcp-dialogflow/
 - `gcp-bigquery` — BigQuery。CX の BigQuery export・Agent Assist のエクスポート先の本体
 - `gcp-knowledge-catalog` — Knowledge Catalog（旧 Dataplex Universal Catalog）。Dialogflow の data store とは別
 - `gcp-messaging-workflows` — Pub/Sub の本体（Agent Assist の Pub/Sub 通知の購読設定のページは本スキル）
-- `gcp-foundation` — IAM 全般・サービスアカウント・ADC・課金・クォータ全般。Dialogflow Service Agent の位置づけは本スキルの `access-control` 系ページと `references/iam/`（後続 PR で投入）
+- `gcp-foundation` — IAM 全般・サービスアカウント・ADC・課金・クォータ全般。Dialogflow Service Agent の位置づけは本スキルの `access-control` 系ページと `references/iam/`
 - `gcp-client-libraries` — クライアントライブラリ共通パターン（Python / Node.js / Rust）。`google-cloud-dialogflow-cx` / `google-cloud-dialogflow` の呼び出しコードは各ガイド側
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 
@@ -143,7 +156,7 @@ skills/gcp-dialogflow/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。ページの Notes に記載の取得日）
 - gcloud は 593.0.0 の help（取得 2026-11-28。グループ `dialogflow`。`gcloud alpha dialogflow` のみ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（v2 / v2beta1 / v3 / v3beta1、取得 2026-11-14）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 11 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 11 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` または `Adapted from the official docs:` として元の記述を残す。公式のプレースホルダー（`PROJECT_ID` / `LOCATION` / `AGENT_ID` 等）は原文のまま残している
 - webhook を扱うページは、公式が示す認証方法（service agent 認証・mTLS 等）をページの Notes に従って確認する。本スキルは独自の認証コードを足していない
 - エージェント・flow・データセット等の削除や大量処理の例は、使い捨てのプロジェクトで試す（各ページの Notes に注意書き）
