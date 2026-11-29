@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の Sensitive Data Protection（旧 Cloud Data Loss Prevention / Cloud DLP）と Google Cloud Fraud Defense（旧 reCAPTCHA Enterprise）のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Sensitive Data Protection: 概要・メソッドの種類・infoType・likelihood・infoType リファレンス（説明・カテゴリと提供地域・機微度スコア）、テキスト / 構造化テキストの検査・対応ファイル形式・テンプレートの概念と inspection template の作成、custom infoType（regex・hotword による likelihood の調整・テーブル列）
 - 匿名化: 匿名化を使う場面と infoType detector の指定・テキスト / 画像の redaction の概念・仮名化・date shifting・bucketing・transformation details テーブル・Cloud KMS の wrapped key、DLP API での匿名化（`deidentify-sensitive-data`）、Cloud Storage のデータの匿名化コピー、テキストの redaction（`redacting-sensitive-data`）
@@ -40,6 +40,14 @@ Google Cloud (GCP) の Sensitive Data Protection（旧 Cloud Data Loss Preventio
 skills/gcp-sdp-fraud-defense/
   SKILL.md
   references/
+    gcloud/                          # 機械生成: gcloud 593.0.0 の help（2 グループ）
+      README.md
+      dlp/                           # dlp-datasources / images / job-triggers / jobs / text（alpha のみ）
+        README.md
+        dlp-<group>.md
+      recaptcha/                     # recaptcha-firewall-policies / keys / policies
+        README.md
+        recaptcha-<group>.md
     sdp-overview-infotypes/          # 8 ページ
     sdp-inspection-templates/        # 6 ページ
     sdp-custom-infotypes/            # 4 ページ
@@ -58,7 +66,7 @@ skills/gcp-sdp-fraud-defense/
 
 手書きの 14 カテゴリが合計 91 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/`（後続 PR で投入） のコマンド数（リリーストラック合算）: `dlp` 16（alpha のみ）/ `recaptcha` 32（GA 15・alpha 17）
+- `references/gcloud/` のコマンド数（リリーストラック合算）: `dlp` 16（alpha のみ）/ `recaptcha` 32（GA 15・alpha 17）
 - `references/rest/`（後続 PR で投入） のメソッド数: `dlp` 150（v2）/ `recaptchaenterprise` 24（v1）。`references/rest-schemas/`（後続 PR で投入） のスキーマ数: `dlp` 382 / `recaptchaenterprise` 89
 - `references/iam/`（後続 PR で投入） のロール数: `dlp` 37（`dlp-1` ... `dlp-5`）/ `recaptchaenterprise` 4
 
@@ -67,15 +75,19 @@ skills/gcp-sdp-fraud-defense/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. 旧名で探されたとき → Cloud DLP は Sensitive Data Protection、reCAPTCHA Enterprise は Google Cloud Fraud Defense を引く（API・gcloud・ロールは旧名のまま）
-3. 公式ページが収録外のとき → 「対象外」の節の一覧を確認する
+2. gcloud コマンド → `references/gcloud/README.md` でグループを選ぶ。`gcloud dlp` は alpha のみ（GA・beta の `gcloud dlp` は無い。`gcloud alpha dlp ...` と書く）。`gcloud recaptcha` は GA と alpha があり、`policies` は alpha のみ
+3. 旧名で探されたとき → Cloud DLP は Sensitive Data Protection、reCAPTCHA Enterprise は Google Cloud Fraud Defense を引く（API・gcloud・ロールは旧名のまま）
+4. 公式ページが収録外のとき → 「対象外」の節の一覧を確認する
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://recaptchaenterprise.googleapis.com/$discovery/rest?version=v1 、https://dlp.googleapis.com/$discovery/rest?version=v2 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+`samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックと `references/gcloud/` を引く。
+
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://recaptchaenterprise.googleapis.com/$discovery/rest?version=v1 、https://dlp.googleapis.com/$discovery/rest?version=v2 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| `gcloud alpha dlp` / `gcloud recaptcha` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | Sensitive Data Protection の概要・メソッドの種類・infoType・likelihood・infoType リファレンス（説明・カテゴリと提供地域・機微度スコア） | sdp-overview-infotypes | [references/sdp-overview-infotypes/README.md](references/sdp-overview-infotypes/README.md) |
 | テキスト / 構造化テキストの検査（JSON の quickstart を含む）・対応ファイル形式・テンプレートの概念（InspectTemplate / DeidentifyTemplate）・inspection template の作成 | sdp-inspection-templates | [references/sdp-inspection-templates/README.md](references/sdp-inspection-templates/README.md) |
 | custom infoType の種類と作成（regex・hotword による likelihood の調整・テーブル列） | sdp-custom-infotypes | [references/sdp-custom-infotypes/README.md](references/sdp-custom-infotypes/README.md) |
@@ -91,7 +103,7 @@ skills/gcp-sdp-fraud-defense/
 | assessment の作成・解釈・annotation・追加シグナル・action・challenge の種類・iOS の組み込み・旧 SiteVerify・アクセス制御・キーの label | recaptcha-assessments | [references/recaptcha-assessments/README.md](references/recaptcha-assessments/README.md) |
 | account defender・パスワード漏えい検査・WAF の概要と Cloud Armor 連携・Cloud Armor 向けの機能（action-token / session-token / challenge page） | recaptcha-fraud-account-waf | [references/recaptcha-fraud-account-waf/README.md](references/recaptcha-fraud-account-waf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -132,7 +144,7 @@ skills/gcp-sdp-fraud-defense/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`references/iam/`（後続 PR で投入） の各ページの Notes の取得日）
 - gcloud は 593.0.0 の help。`dlp` は `gcloud alpha dlp` のみ、`recaptcha` は GA と alpha。REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）。`dlp` は v2、`recaptchaenterprise` は v1 のみ
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 14 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 14 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している
 - 匿名化は暗号化とは限らない。可逆性は変換ごとに異なり、各ページの記述に従う。例の `crypto_key` は公式の書き方のままで、本番では KMS で wrap した鍵を使う
 - reCAPTCHA / Fraud Defense のトークンは必ずバックエンドの assessment で検証する。クライアント側の検査だけでは防御にならない
