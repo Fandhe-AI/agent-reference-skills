@@ -39,7 +39,7 @@ Google Cloud (GCP) の事前学習済み AI API 群のスキル。収録範囲�
 
 出典は `data/lifecycle.json` の各エントリ（`automl` / `translationhub` / `clouddocumentai` / `cloudjobdiscovery` / `recommendationengine` / `timeseriesinsights`）と、該当ページの Notes の `- Deprecated:` 行（Vision API・AI Commerce Search・Text-to-Speech）。取得 2026-11-28。
 
-- **AutoML Translation**: deprecated 2024-09-16 / shutdown 2025-09-30。移行先は Cloud Translation - Advanced（`translation-documents-custom/automl-upgrade.md`（後続 PR で投入））。レガシー AutoML Vision・Natural Language・Video Intelligence も終了済みで、docs は Agent Platform 側へリダイレクトされる。Translation 自体は終了していない
+- **AutoML Translation**: deprecated 2024-09-16 / shutdown 2025-09-30。移行先は Cloud Translation - Advanced（`translation-documents-custom/automl-upgrade.md`）。レガシー AutoML Vision・Natural Language・Video Intelligence も終了済みで、docs は Agent Platform 側へリダイレクトされる。Translation 自体は終了していない
 - **Translation Hub**: 「Starting on June 30, 2025, Translation Hub is officially deprecated and will no longer be supported. You can continue using Translation Hub until September 20, 2026, when it will be shut down.」。日付は取得日より前だが原文は未来形のまま。ガイドは持たず IAM ページ（`translationhub`）のみ
 - **Document AI**: legacy processors は「will be discontinued on **June 30, 2026**」（release notes）、Human in the Loop は 2024-01-16 に deprecated、processor version `pretrained-foundation-model-v1.4-2025-05-16` は 2026-03-31 に deprecated（`document-ai-overview-processors/deprecation.md`）。Document AI 全体は継続
 - **Vision API**: Celebrity Recognition は 2024-09-16 に deprecated、「will no longer be available on Google Cloud after September 16, 2025」。face detection の emotion 項目（`joyLikelihood` 等）は deprecated で、2026-10-15 から新規プロジェクトと最近 Face Detection を使っていないプロジェクトで `UNKNOWN`、「Beginning January 14, 2027, these fields will permanently return `UNKNOWN` for all projects.」。どちらも機能単位で、Vision API 本体は継続（`vision-features-ocr/features-list.md`（後続 PR で投入） の Notes）
@@ -58,16 +58,21 @@ skills/gcp-ai-apis/
     speech-overview-recognize/       # 11 ページ
     speech-models-adaptation/        # 5 ページ
     speech-v1-custom-security/       # 15 ページ
+    text-to-speech/                  # 8 ページ
+    translation-overview-text/       # 9 ページ
+    translation-documents-custom/    # 7 ページ
     natural-language/                # 5 ページ
+    video-intelligence/              # 7 ページ
     document-ai-overview-processors/ # 7 ページ
     document-ai-requests-layout/     # 5 ページ
     document-ai-custom-security/     # 8 ページ
     commerce-overview-catalog/       # 6 ページ
     commerce-user-events/            # 4 ページ
     commerce-search-recommendations/ # 7 ページ
+    talent-solution/                 # 9 ページ
 ```
 
-手書きの 20 カテゴリが合計 146 ページ（全パート投入後の予定。本 PR の時点で収録済みは 10 カテゴリ・73 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 20 カテゴリが合計 146 ページ（全パート投入後の予定。本 PR の時点で収録済みは 15 カテゴリ・113 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数（リリーストラック合算）: `ml` 143（language 15 / speech 19 / translate 8 / video 21 / vision 80。GA 27・beta 54・alpha 62）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（10）と版: `speech`（v1 / v1p1beta1）/ `texttospeech`（v1 / v1beta1）/ `translate`（v2 / v3 / v3beta1）/ `vision`（v1 / v1p1beta1 / v1p2beta1）/ `videointelligence`（v1 と beta 4 版）/ `language`（v1 / v1beta2 / v2）/ `documentai`（v1 / v1beta3）/ `retail`（v2 / v2alpha / v2beta）/ `recommendationengine`（v1beta1）/ `jobs`（v3 / v3p1beta1 / v4）。各メソッドの `Versions` 行で版を確認する
@@ -90,15 +95,20 @@ skills/gcp-ai-apis/
 | Speech-to-Text の概要・クイックスタート・同期 / ストリーミング / バッチ認識・recognizer・エンコーディング・ベストプラクティス・マルチチャンネル・話者ダイアライゼーション・voice activity events | speech-overview-recognize | [references/speech-overview-recognize/README.md](references/speech-overview-recognize/README.md) |
 | 文字起こしモデルの選択（`chirp_3` / `chirp_2` / `telephony`）・Chirp 2 / Chirp 3・モデル適応（PhraseSet / CustomClass）・複数言語の認識 | speech-models-adaptation | [references/speech-models-adaptation/README.md](references/speech-models-adaptation/README.md) |
 | v1 から v2 への移行・v1 のリクエスト・Custom Speech models（データ準備・学習・評価・デプロイ・利用）・自動句読点・不適切な表現のフィルタ・単語ごとの信頼度・暗号化（CMEK）・IAM・トラブルシューティング | speech-v1-custom-security | [references/speech-v1-custom-security/README.md](references/speech-v1-custom-security/README.md) |
+| 音声合成の基本・コマンドラインのクイックスタート・Chirp 3: HD（SSML・音声コントロール）・Gemini-TTS（単一話者 / 複数話者 / Vertex AI API 経由 / markup tag・safety 設定） | text-to-speech | [references/text-to-speech/README.md](references/text-to-speech/README.md) |
+| Translation の概要・Basic と Advanced の違い・テキスト翻訳・モデル指定と transliteration・言語検出・Advanced への移行・Translation LLM・エンドポイント・IAM | translation-overview-text | [references/translation-overview-text/README.md](references/translation-overview-text/README.md) |
+| ドキュメント翻訳（online / batch）・adaptive translation・custom translation・AutoML Translation からの移行 | translation-documents-custom | [references/translation-documents-custom/README.md](references/translation-documents-custom/README.md) |
 | Natural Language の基本（メソッド・リクエスト・レスポンス・データ使用 FAQ）・感情分析・テキスト分類・モデレーション・対応言語 | natural-language | [references/natural-language/README.md](references/natural-language/README.md) |
+| Video Intelligence のコマンドラインのクイックスタート・ラベル・ショット検出・文字起こし・長時間オペレーション・ライブストリーミング / ストリーミング（Beta） | video-intelligence | [references/video-intelligence/README.md](references/video-intelligence/README.md) |
 | Document AI の概要・事前学習済みパーサー・プロセッサ一覧・Enterprise Document OCR・Form Parser・出力サンプル・非推奨 | document-ai-overview-processors | [references/document-ai-overview-processors/README.md](references/document-ai-overview-processors/README.md) |
 | Document AI のリクエスト送信（online / batch）・Layout Parser（Gemini layout parser・クイックスタート）・リージョン・対応ファイル形式 | document-ai-requests-layout | [references/document-ai-requests-layout/README.md](references/document-ai-requests-layout/README.md) |
 | Document AI のカスタム extractor / classifier / splitter・データセットとスキーマ・ラベル付け・評価・セキュリティ | document-ai-custom-security | [references/document-ai-custom-security/README.md](references/document-ai-custom-security/README.md) |
 | AI Commerce Search の概要・仕組み・セットアップ・カタログのアップロードと管理・IAM | commerce-overview-catalog | [references/commerce-overview-catalog/README.md](references/commerce-overview-catalog/README.md) |
 | AI Commerce Search のユーザーイベントの記録・インポート・管理 | commerce-user-events | [references/commerce-user-events/README.md](references/commerce-user-events/README.md) |
 | AI Commerce Search の検索と browse・自動補完（SAYT）・推薦モデルの種類と作成・推薦（predict）・serving control | commerce-search-recommendations | [references/commerce-search-recommendations/README.md](references/commerce-search-recommendations/README.md) |
+| Talent Solution の基本・事前準備（API 有効化・認証情報）・テナント・求人の作成と求人フィールド / ロケーション・求人検索とフィルタ・v4 への移行・IAM | talent-solution | [references/talent-solution/README.md](references/talent-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `text-to-speech` / `translation-overview-text` / `translation-documents-custom` / `vision-features-ocr` / `vision-labels-files-batch` / `vision-product-search` / `video-intelligence` / `vision-ai-apps-streams` / `vision-ai-warehouse-models` / `talent-solution`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `vision-features-ocr` / `vision-labels-files-batch` / `vision-product-search` / `vision-ai-apps-streams` / `vision-ai-warehouse-models`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -110,7 +120,7 @@ skills/gcp-ai-apis/
 - `gcp-gemini-enterprise-cx` — CX Agent Studio・CCAI Platform・Customer Experience Insights。AI Commerce Search は docs が `gemini-enterprise-cx/ai-commerce-search` 配下にあるが、API は Retail API で本スキルが担当
 - `gcp-agent-search` — Agent Search / Discovery Engine（Agent Search for Industry を含む）。Retail API（本スキル）とは別の API
 - `gcp-agent-platform` — Gemini モデル・Gen AI SDK・Model Garden・`aiplatform` の REST / gcloud `ai` / IAM。本スキルの Vision・Translation・Speech とは別で、`aiplatform` の機械生成は本スキルに無い
-- `gcp-agent-platform-ml` — custom training・Agent Platform 上の AutoML・ML モデルの endpoint など ML 運用側。レガシー AutoML Vision / Natural Language / Video Intelligence と AutoML Translation は終了済みで、本スキルには AutoML Translation からの移行ページ（`translation-documents-custom/automl-upgrade.md`（後続 PR で投入））のみ
+- `gcp-agent-platform-ml` — custom training・Agent Platform 上の AutoML・ML モデルの endpoint など ML 運用側。レガシー AutoML Vision / Natural Language / Video Intelligence と AutoML Translation は終了済みで、本スキルには AutoML Translation からの移行ページ（`translation-documents-custom/automl-upgrade.md`）のみ
 - `google-gemini-api` — Gemini Developer API（`aistudio.google.com`）。Gemini-TTS（Cloud Text-to-Speech API の機能）とは別
 - `gcp-security` / `gcp-security-compliance` — Cloud Armor・KMS / CMEK・VPC Service Controls・Security Command Center・Model Armor。本スキルの CMEK・IAM ページは各製品側の設定のみ
 - `gcp-load-balancing` — Media CDN / Cloud CDN
@@ -140,6 +150,6 @@ skills/gcp-ai-apis/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`translationhub.md` の Notes の非推奨告知のみ 2026-11-28）
 - gcloud は 593.0.0 の help（グループ `ml`。`dialogflow` / `dlp` / `media` が alpha のみなのと異なり、`ml` は GA・beta・alpha の 3 トラックを持つ）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 20 カテゴリ（全パート投入後の予定。本 PR の時点では 10 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 20 カテゴリ（全パート投入後の予定。本 PR の時点では 15 カテゴリ）は公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
