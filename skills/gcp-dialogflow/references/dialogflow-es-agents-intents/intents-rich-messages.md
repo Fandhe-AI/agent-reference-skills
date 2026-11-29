@@ -39,8 +39,9 @@ Configure it on the default platform with JSON similar to the following. Dialogf
 - Custom payload: JSON format defined in the platform's documentation; custom payload JSON must be limited to 24 levels of depth.
 - You can add up to 10 ordered messages in each platform tab. Platform tabs can reuse default responses to avoid duplicates. Each platform supports a subset of response types.
 - Parameter references can be used in responses to reference parameters from the end-user or from events.
-- Google Assistant response types are described in the Google Assistant responses reference (https://developers.google.com/assistant/conversational/responses). The complete message list is in the response message REST reference (https://docs.cloud.google.com/dialogflow/docs/reference/rest/v2/projects.agent.intents#Message).
+- The source still has a Google Assistant response types section ("The Google Assistant integration provides many response message types.") that links the Google Assistant responses reference (https://developers.google.com/assistant/conversational/responses); that integration has since been removed (see the Deprecated line below). The complete message list is in the response message REST reference (https://docs.cloud.google.com/dialogflow/docs/reference/rest/v2/projects.agent.intents#Message).
 - The source's custom payload sample is an indented block, shown here as `json`.
+- Deprecated: the Dialogflow ES Google Assistant integration page says "Google Assistant Conversational Actions was sunsetted on June 13, 2023. At that time, this Dialogflow Google Assistant integration was removed." Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/aog (retrieved 2026-11-28). The Google Assistant / Actions on Google mentions on this page describe that removed integration and are historical.
 - Source: https://docs.cloud.google.com/dialogflow/es/docs/intents-rich-messages (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

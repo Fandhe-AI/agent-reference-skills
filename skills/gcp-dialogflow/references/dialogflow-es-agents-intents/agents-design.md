@@ -38,6 +38,7 @@ Segment intent names with punctuation, with specificity increasing from left to 
 - Related guides in the source: voice agent design, Dialogflow best practices, Google Cloud Well-Architected Framework, the Actions on Google conversation design guide and SSML guide.
 - The source mentions the Data Loss Prevention API for masking sensitive information (now Sensitive Data Protection, formerly Cloud DLP; covered by the `gcp-sdp-fraud-defense` skill), BigQuery (`gcp-bigquery`) and service account keys (`gcp-foundation`).
 - Snippet taken from https://docs.cloud.google.com/dialogflow/es/docs/intents-actions-parameters
+- Deprecated: the Dialogflow ES Google Assistant integration page says "Google Assistant Conversational Actions was sunsetted on June 13, 2023. At that time, this Dialogflow Google Assistant integration was removed." Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/aog (retrieved 2026-11-28). The Actions on Google team's conversation design guide and SSML guide are listed by the source as design references; the Dialogflow Google Assistant integration itself is no longer available.
 - Source: https://docs.cloud.google.com/dialogflow/es/docs/agents-design (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

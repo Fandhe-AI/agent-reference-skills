@@ -10,7 +10,14 @@ Dialogflow data residency keeps your data-at-rest physically within a geographic
 
 ### REST endpoints
 
-Supply a `location` URL path parameter (`global` for the global region). For the `global` region use the hostname `dialogflow.googleapis.com`; for all other regions use `[REGION_ID]-dialogflow.googleapis.com`. Examples from the source: `https://dialogflow.googleapis.com/v2/projects/PROJECT/locations/global/agents/` and `https://asia-northeast1-dialogflow.googleapis.com/v2/projects/PROJECT/locations/asia-northeast1/agents/`.
+Supply a `location` URL path parameter (`global` for the global region). For the `global` region use the hostname `dialogflow.googleapis.com`; for all other regions use `[REGION_ID]-dialogflow.googleapis.com`. Examples:
+
+Adapted (not in the official docs): the source's `/agents/` path segment is replaced with the singular `/agent` resource that the ES (v2) API uses.
+
+```text
+https://dialogflow.googleapis.com/v2/projects/PROJECT/locations/global/agent
+https://asia-northeast1-dialogflow.googleapis.com/v2/projects/PROJECT/locations/asia-northeast1/agent
+```
 
 ### Client libraries
 
@@ -41,6 +48,7 @@ projects/PROJECT_ID/locations/REGION_ID/agent/sessions/SESSION_ID
 
 ## Notes
 
+- Corrected from the official docs: the source's examples are "`https://dialogflow.googleapis.com/v2/projects/PROJECT/locations/global/agents/`" and "`https://asia-northeast1-dialogflow.googleapis.com/v2/projects/PROJECT/locations/asia-northeast1/agents/`". In the local `dialogflow.v2.json` and `dialogflow.v2beta1.json` Discovery documents no method path contains `/agents`; the ES agent is the singleton `agent`, for example `dialogflow.projects.locations.getAgent` (`GET v2/projects/{projectsId}/locations/{locationsId}/agent`), with child resources under it such as `dialogflow.projects.locations.agent.intents.list` (`v2/projects/{projectsId}/locations/{locationsId}/agent/intents`) and `dialogflow.projects.locations.agent.sessions.detectIntent` (`v2/projects/{projectsId}/locations/{locationsId}/agent/sessions/{sessionsId}:detectIntent`). The plural `agents` collection belongs to the CX (v3) API.
 - Footnote `*` on the `global` row: calls to the `global` region may have higher latency when called from outside of the US. Prefer a more specific region that is closer to your services and end-users, if possible.
 - Regions are used for regulatory or policy requirements on where data must reside, and for latency (for example, UK customers using `europe-west2` can expect better latency).
 - Data-at-rest includes all Dialogflow developer user and end-user data, for example: all agent resources set with console or API (intents, entities, etc.); all agent settings set with console or API; query history; validation results; model creation tasks; training tasks; long-running operation tasks.

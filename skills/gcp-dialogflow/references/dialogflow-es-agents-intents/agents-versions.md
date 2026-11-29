@@ -32,9 +32,10 @@ Call detect intent, altering the endpoint URL by inserting `environments/environ
 - Caution (source): loading a previous version to draft will negate all recent changes to draft and can't be undone; you may want to save the draft to a version first. In the console, a version can also be created without publishing via **Create version without publishing**.
 - To export a version, load it to draft first, then export the agent.
 - Fulfillment and text-to-speech are configured by the environment, so the agent uses the environment's settings for these features. See agent application levels at https://docs.cloud.google.com/dialogflow/es/docs/data-level.
-- Actions on Google release environments: see the versioning limitations of the Dialogflow fulfillment library. Mega agent: see how versions and environments work in mega agents (https://docs.cloud.google.com/dialogflow/es/docs/agents-mega#versions).
+- Actions on Google release environments: the source says that if you use them, see the versioning limitations of the Dialogflow fulfillment library (the Dialogflow Google Assistant integration has since been removed, see the Deprecated line below). Mega agent: see how versions and environments work in mega agents (https://docs.cloud.google.com/dialogflow/es/docs/agents-mega#versions).
 - Try version loading in a disposable project first.
 - The source also shows Console click-paths, which are omitted.
+- Deprecated: the Dialogflow ES Google Assistant integration page says "Google Assistant Conversational Actions was sunsetted on June 13, 2023. At that time, this Dialogflow Google Assistant integration was removed." Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/aog (retrieved 2026-11-28). The Google Assistant / Actions on Google mentions on this page describe that removed integration and are historical.
 - Source: https://docs.cloud.google.com/dialogflow/es/docs/agents-versions (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

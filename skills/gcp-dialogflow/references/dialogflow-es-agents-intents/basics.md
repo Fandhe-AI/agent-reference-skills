@@ -44,9 +44,10 @@ API processing flow:
 - Follow-up intents: a child of a parent intent. Creating one adds an output context to the parent and an input context of the same name to the follow-up intent; it is matched only when the parent intent is matched in the previous turn. Multiple levels of nesting are possible, and predefined follow-up intents exist for replies such as "yes", "no" or "cancel".
 - Each intent has a setting to enable fulfillment. If an intent without fulfillment is matched, Dialogflow uses the static response defined for the intent. When fulfillment is enabled, the static response is used only if the webhook service fails.
 - The Dialogflow Console is different from the Google Cloud Platform (GCP) Console: the Dialogflow Console manages agents, the GCP Console manages GCP-specific Dialogflow settings (for example billing) and other GCP resources. In most cases build agents in the Dialogflow Console; the Dialogflow API is for advanced scenarios.
-- For conversation platforms such as Google Assistant, Slack and Facebook Messenger, use an integration; direct end-user interactions are handled for you.
+- For conversation platforms such as Slack and Facebook Messenger, use an integration; direct end-user interactions are handled for you. The source's list is "Google Assistant, Slack, and Facebook Messenger"; the Google Assistant integration has since been removed (see the Deprecated line below).
 - Snippet taken from https://docs.cloud.google.com/dialogflow/es/docs/agents-versions
 - This page covers Dialogflow ES. Dialogflow CX is covered by the CX categories of this skill.
+- Deprecated: the Dialogflow ES Google Assistant integration page says "Google Assistant Conversational Actions was sunsetted on June 13, 2023. At that time, this Dialogflow Google Assistant integration was removed." Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/aog (retrieved 2026-11-28). The Google Assistant / Actions on Google mentions on this page describe that removed integration and are historical.
 - Source: https://docs.cloud.google.com/dialogflow/es/docs/basics (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

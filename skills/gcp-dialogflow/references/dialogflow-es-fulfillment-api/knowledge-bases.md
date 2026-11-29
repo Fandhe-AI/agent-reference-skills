@@ -112,7 +112,7 @@ The response is a long-running operation; the path segment after `operations` is
 
 ## Notes
 
-- Document limits: the maximum document size is 50 MB; FAQ: the number of QA pairs in one document should not exceed 2000; Extractive QA: the number of paragraphs in one document should not exceed 2000, and if an article is long (> 1000 words), try to break it down into multiple, smaller articles; Google Assistant responses have a 640 character limit per chat bubble, so long answers are truncated.
+- Document limits: the maximum document size is 50 MB; FAQ: the number of QA pairs in one document should not exceed 2000; Extractive QA: the number of paragraphs in one document should not exceed 2000, and if an article is long (> 1000 words), try to break it down into multiple, smaller articles; the source states that Google Assistant responses have a 640 character limit per chat bubble, so long answers are truncated (the Google Assistant integration has since been removed, see the Deprecated line below).
 - Document methods on the `Document` type: `create` (long-running operation), `list` (all knowledge documents of a knowledge base), `delete`, and `reload` (manually refresh Cloud Storage or public URL document content).
 - Knowledge documents are only parsed when explicitly created or updated; update them when the source content changes. Content refreshes automatically only if provided as a public URL and **Enable Automatic Reload** is checked. Uploaded raw content is refreshed by `delete` then `create`.
 - Creating a document is a long-running operation; poll it (https://docs.cloud.google.com/dialogflow/docs/how/long-running-operations). Once complete it contains the new document ID.
@@ -123,6 +123,7 @@ The response is a long-running operation; the path segment after `operations` is
 - Cloud Storage: use public URIs or private URIs your user or service account can access. For non-public content Cloud Storage is recommended: select the project used for Dialogflow, grant read permission on the objects to the account that calls the Dialogflow API, use the Standard Storage class, and choose the bucket location nearest to you (note the location ID, for example `us-west1`). Set `contentUri` to `gs://bucket-name/object-name`.
 - Corrected from the official docs: the source writes `"knowledgeTypes": "FAQ"` in the document create body; changed to `["FAQ"]` (array).
 - Omitted: the source also shows Console steps, PowerShell, Java and Node.js samples, and a Python `create_document` sample (it references an undefined `KNOWLEDGE_TYPES` mapping; left out rather than guessed).
+- Deprecated: the Dialogflow ES Google Assistant integration page says "Google Assistant Conversational Actions was sunsetted on June 13, 2023. At that time, this Dialogflow Google Assistant integration was removed." Source: https://docs.cloud.google.com/dialogflow/es/docs/integrations/aog (retrieved 2026-11-28). The Google Assistant / Actions on Google mentions on this page describe that removed integration and are historical.
 - Source: https://docs.cloud.google.com/dialogflow/es/docs/how/knowledge-bases (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 - The Python sample imports `dialogflow_v2beta1` from `google.cloud`. Cloud Storage buckets themselves are covered by the `gcp-storage` skill.
 
