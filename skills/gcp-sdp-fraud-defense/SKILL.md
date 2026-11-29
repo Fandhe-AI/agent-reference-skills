@@ -43,15 +43,20 @@ skills/gcp-sdp-fraud-defense/
     sdp-overview-infotypes/          # 8 ページ
     sdp-inspection-templates/        # 6 ページ
     sdp-custom-infotypes/            # 4 ページ
+    sdp-deidentification-concepts/   # 8 ページ
+    sdp-deidentify-content/          # 1 ページ
     sdp-deidentify-storage/          # 4 ページ
     sdp-scan-scheduling-hybrid-actions/  # 7 ページ
     sdp-job-triggers/                # 1 ページ
     sdp-discovery-profiles/          # 7 ページ
     sdp-discovery-actions-integrations/  # 8 ページ
     sdp-risk-analysis-access/        # 8 ページ
+    recaptcha-overview-keys-setup/   # 14 ページ
+    recaptcha-assessments/           # 10 ページ
+    recaptcha-fraud-account-waf/     # 5 ページ
 ```
 
-手書きの 14 カテゴリが合計 91 ページ（全パート投入後の予定。本 PR の時点で収録済みは 9 カテゴリ・53 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 14 カテゴリが合計 91 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数（リリーストラック合算）: `dlp` 16（alpha のみ）/ `recaptcha` 32（GA 15・alpha 17）
 - `references/rest/`（後続 PR で投入） のメソッド数: `dlp` 150（v2）/ `recaptchaenterprise` 24（v1）。`references/rest-schemas/`（後続 PR で投入） のスキーマ数: `dlp` 382 / `recaptchaenterprise` 89
@@ -74,14 +79,19 @@ skills/gcp-sdp-fraud-defense/
 | Sensitive Data Protection の概要・メソッドの種類・infoType・likelihood・infoType リファレンス（説明・カテゴリと提供地域・機微度スコア） | sdp-overview-infotypes | [references/sdp-overview-infotypes/README.md](references/sdp-overview-infotypes/README.md) |
 | テキスト / 構造化テキストの検査（JSON の quickstart を含む）・対応ファイル形式・テンプレートの概念（InspectTemplate / DeidentifyTemplate）・inspection template の作成 | sdp-inspection-templates | [references/sdp-inspection-templates/README.md](references/sdp-inspection-templates/README.md) |
 | custom infoType の種類と作成（regex・hotword による likelihood の調整・テーブル列） | sdp-custom-infotypes | [references/sdp-custom-infotypes/README.md](references/sdp-custom-infotypes/README.md) |
+| 匿名化を使う場面と infoType detector の指定・テキスト / 画像の redaction の概念・仮名化・date shifting・bucketing・transformation details テーブル・Cloud KMS の wrapped key の作成 | sdp-deidentification-concepts | [references/sdp-deidentification-concepts/README.md](references/sdp-deidentification-concepts/README.md) |
+| DLP API（`content.deidentify`）でテキスト・表を匿名化したい（infoType / record の変換・条件付き変換と record suppression・可逆変換・findings 数の上限） | sdp-deidentify-content | [references/sdp-deidentify-content/README.md](references/sdp-deidentify-content/README.md) |
 | Cloud Storage のデータの匿名化コピー（概念・API / コンソール）、テキストの redaction（`content.deidentify`） | sdp-deidentify-storage | [references/sdp-deidentify-storage/README.md](references/sdp-deidentify-storage/README.md) |
 | job trigger の概念・定期スキャンの quickstart・hybrid job（概念・作成・`hybridInspect` でのデータ送信）・action・findings の照会 | sdp-scan-scheduling-hybrid-actions | [references/sdp-scan-scheduling-hybrid-actions/README.md](references/sdp-scan-scheduling-hybrid-actions/README.md) |
 | inspection job と job trigger の作成・一覧・取得・削除・即時実行（activate）・更新・新しい内容だけのスキャン | sdp-job-triggers | [references/sdp-job-triggers/README.md](references/sdp-job-triggers/README.md) |
 | data profile（discovery）の概要・プロジェクト単位の BigQuery の設定・管理・分析（ファイルストアを含む）・トラブルシューティング・機微度 / リスクの算出 | sdp-discovery-profiles | [references/sdp-discovery-profiles/README.md](references/sdp-discovery-profiles/README.md) |
 | discovery action・data profile の SCC への送信・Knowledge Catalog aspect（profile / inspection job）・機微度に基づくアクセス制御・secrets discovery（Cloud Run の環境変数）・BigQuery のガイドの索引・VPC-SC | sdp-discovery-actions-integrations | [references/sdp-discovery-actions-integrations/README.md](references/sdp-discovery-actions-integrations/README.md) |
 | 再識別リスク分析の概念（k-anonymity・l-diversity・k-map・δ-presence）・k-map / δ-presence の計算・k-anonymity の可視化・IAM のアクセス制御・サービスエージェント・コストのベストプラクティス | sdp-risk-analysis-access | [references/sdp-risk-analysis-access/README.md](references/sdp-risk-analysis-access/README.md) |
+| reCAPTCHA（Fraud Defense）の概要・tier の比較・導入手順・環境準備・キーの種類と作成 / 管理・Web / Android の組み込み・reCAPTCHA Classic と `v1beta1` からの移行・旧用語の対応 | recaptcha-overview-keys-setup | [references/recaptcha-overview-keys-setup/README.md](references/recaptcha-overview-keys-setup/README.md) |
+| assessment の作成・解釈・annotation・追加シグナル・action・challenge の種類・iOS の組み込み・旧 SiteVerify・アクセス制御・キーの label | recaptcha-assessments | [references/recaptcha-assessments/README.md](references/recaptcha-assessments/README.md) |
+| account defender・パスワード漏えい検査・WAF の概要と Cloud Armor 連携・Cloud Armor 向けの機能（action-token / session-token / challenge page） | recaptcha-fraud-account-waf | [references/recaptcha-fraud-account-waf/README.md](references/recaptcha-fraud-account-waf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `sdp-deidentification-concepts` / `sdp-deidentify-content` / `recaptcha-overview-keys-setup` / `recaptcha-assessments` / `recaptcha-fraud-account-waf`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -122,7 +132,7 @@ skills/gcp-sdp-fraud-defense/
 - 取得日: 2026-11-28（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions。`references/iam/`（後続 PR で投入） の各ページの Notes の取得日）
 - gcloud は 593.0.0 の help。`dlp` は `gcloud alpha dlp` のみ、`recaptcha` は GA と alpha。REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）。`dlp` は v2、`recaptchaenterprise` は v1 のみ
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 14 カテゴリ（全パート投入後の予定。本 PR の時点では 9 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 14 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に `Corrected from the official docs:` として元の記述を残す。公式のプレースホルダーは原文のまま残している
 - 匿名化は暗号化とは限らない。可逆性は変換ごとに異なり、各ページの記述に従う。例の `crypto_key` は公式の書き方のままで、本番では KMS で wrap した鍵を使う
 - reCAPTCHA / Fraud Defense のトークンは必ずバックエンドの assessment で検証する。クライアント側の検査だけでは防御にならない
