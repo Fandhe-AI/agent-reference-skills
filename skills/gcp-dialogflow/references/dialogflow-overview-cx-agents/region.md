@@ -12,8 +12,12 @@ When you create an agent you must specify a region as its location. Requests are
 
 You must specify a region for all API requests. For REST calls provide the region ID in the `location` URL path parameter and use the matching hostname: `dialogflow.googleapis.com` for `global`, `[region-id]-dialogflow.googleapis.com` for all other regions. For the `us` multi-region you can also use the US multi-regional endpoint.
 
-- `dialogflow.googleapis.com/projects/{PROJECT_ID}/locations/global/agents/{AGENT_ID}`
-- `us-central1-dialogflow.googleapis.com/projects/{PROJECT_ID}/locations/us-central1/agents/{AGENT_ID}`
+Adapted (not in the official docs): the `/v3` API version segment, missing after the hostname in the source, is added.
+
+```text
+dialogflow.googleapis.com/v3/projects/{PROJECT_ID}/locations/global/agents/{AGENT_ID}
+us-central1-dialogflow.googleapis.com/v3/projects/{PROJECT_ID}/locations/us-central1/agents/{AGENT_ID}
+```
 
 ### Credentials for regionalized endpoints
 
@@ -72,6 +76,7 @@ Example: `dialogflow.us.rep.googleapis.com/v3/projects/{PROJECT_ID}/locations/us
 - To change an agent's location, export and restore to a new agent in the other location. Try this in a disposable project first.
 - The US multi-regional endpoint terminates TLS and processes requests within the multi-region; it does not change where agent data is stored. Use it only for resources in `us`; for `us-central1`, `us-east1`, `us-west1` and other locations use their own hostname.
 - Cloud Logging: see the Cloud logging guide to control the region where logs are stored. CMEK keys are managed in Cloud KMS (`gcp-security`).
+- Corrected from the official docs: the source's examples are "`dialogflow.googleapis.com/projects/{PROJECT_ID}/locations/global/agents/{AGENT_ID}`" and "`us-central1-dialogflow.googleapis.com/projects/{PROJECT_ID}/locations/us-central1/agents/{AGENT_ID}`", without an API version. In the local `dialogflow.v3.json` Discovery document the method `dialogflow.projects.locations.agents.get` has the path `v3/projects/{projectsId}/locations/{locationsId}/agents/{agentsId}` (`rootUrl` `https://dialogflow.googleapis.com/`), and the source's own US multi-regional example ("`dialogflow.us.rep.googleapis.com/v3/projects/{PROJECT_ID}/locations/us/agents/{AGENT_ID}`") includes `/v3`.
 - Source: https://docs.cloud.google.com/dialogflow/cx/docs/concept/region (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -119,9 +119,11 @@ Adapted (not in the official docs): removed the `//` comments and the trailing c
 
 ### Webhook error in the detect intent response
 
+Adapted (not in the official docs): the source's top-level `status` field is replaced with the v2 `webhookStatus` field, and its `206` code with a placeholder.
+
 ```text
-"status": {
-    "code": 206,
+"webhookStatus": {
+    "code": <google.rpc.Code value>,
     "message": "Webhook call failed. <details of the error...>"
 }
 ```
@@ -175,7 +177,8 @@ def handleWebhook(request):
 - It's important to secure your webhook service so that only you or your Dialogflow agent are authorized to make requests. The Python sample above performs no authentication by itself; the source relies on the authentication methods listed above.
 - Enable fulfillment in the Dialogflow ES console: select an agent, **Fulfillment** in the sidebar, toggle **Webhook** to **Enabled**, fill in the form (leave authentication blank if not needed), **Save**. For an intent: **Intents**, select the intent, **Fulfillment** section, toggle **Enable webhook call for this intent**, **Save**.
 - In any of these error situations Dialogflow responds with the built-in response configured for the matched intent: the response timeout was exceeded, an error status code was received, the response is invalid, or the webhook service is unavailable.
-- If a detect intent API call triggers the match, the `status` field of the detect intent response contains the webhook error information.
+- If a detect intent API call triggers the match, the `webhookStatus` field of the detect intent response contains the webhook error information. `webhookStatus` is a `google.rpc.Status` object (`code`, `message`, `details`); its `code` is not an HTTP status code: googleapis-common-protos 1.76.0 `google/rpc/status.proto` describes it in a comment as `The status code, which should be an enum value of [google.rpc.Code][google.rpc.Code].`
+- Corrected from the official docs: the source says "the `status` field in the detect intent response contains the webhook error information" and shows `"status": { "code": 206, "message": "Webhook call failed. <details of the error...>" }`. In the local `dialogflow.v2.json` and `dialogflow.v2beta1.json` Discovery documents `GoogleCloudDialogflowV2DetectIntentResponse` has the properties `outputAudio`, `outputAudioConfig`, `queryResult`, `responseId` and `webhookStatus` (`GoogleCloudDialogflowV2beta1DetectIntentResponse` adds `alternativeQueryResults`), `webhookStatus` is a `GoogleRpcStatus` (`code` int32, `message`, `details`), and neither the response nor `QueryResult` has a `status` field. `206` is not one of the `google.rpc.Code` values (0 to 16) in googleapis-common-protos 1.76.0 `google/rpc/code.proto`, so the example uses a placeholder.
 - Automatic retries: Dialogflow ES retries on certain webhook errors; only non-terminal errors, such as timeout or connection errors, are retried. To reduce duplicated calls, set longer webhook timeout thresholds and support idempotency or deduplicate requests.
 - Cloud Run functions: the inline editor integrates with Cloud Run functions. A function in the same project as the agent can be called without extra configuration. Manual setup is needed when (1) the **Dialogflow Service Agent** service account `service-agent-project-number@gcp-sa-dialogflow.iam.gserviceaccount.com` does not exist for the agent project (it is normally created with the first agent; agents created before May 10, 2021 may need to create a new agent and run the `gcloud beta services identity create` command above), or (2) the function is in a different project than the agent, in which case provide the **Cloud Functions Invoker** IAM role (`roles/cloudfunctions.invoker`) to the Dialogflow Service Agent service account in the function's project.
 - Service identity tokens: Dialogflow provides a Google identity token with each request. A webhook can optionally validate it with Google client libraries or open-source libraries such as github.com/googleapis/google-auth-library-nodejs, for example by verifying that the `email` of the ID token is `service-agent-project-number@gcp-sa-dialogflow.iam.gserviceaccount.com`.
