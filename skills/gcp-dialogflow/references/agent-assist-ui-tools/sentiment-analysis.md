@@ -68,6 +68,7 @@ Where these settings live in a conversation profile: the Agent Assist Pub/Sub pa
 - The Discovery documents for `dialogflow` `v2` and `v2beta1` list `enableSentimentAnalysis`, `enableSentimentAnalysisV3` and `enableEntityExtraction` on `HumanAgentAssistantConfig.MessageAnalysisConfig`.
 - For how to interpret `score` and `magnitude`, the source points to the Natural Language sentiment analysis documentation. The Natural Language API itself is covered by `gcp-ai-apis`; Pub/Sub by `gcp-messaging-workflows`.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/pub-sub. It is that page's profile for all Pub/Sub notifications (with an `ARTICLE_SUGGESTION` feature config) and does not itself enable sentiment analysis.
+- Deprecated: "| Feature | No new conversation profiles date | Deprecated date | Shutdown date |", "| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |" and "| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |" Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations (retrieved 2026-11-28)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/sentiment-analysis (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

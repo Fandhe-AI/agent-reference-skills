@@ -60,6 +60,7 @@ Configure a Pub/Sub topic for receiving intermediate transcriptions with `Conver
 - Optional subscription configurations: handle message failures with a subscription retry policy; replay previously-acked messages or purge messages; forward undelivered messages to a topic for unprocessed messages.
 - The source labels the JSON example with a `bash` code tag; it is a JSON body.
 - Distance: Pub/Sub subscriptions, ordering and replay are covered by `gcp-messaging-workflows`.
+- Deprecated: "| Feature | No new conversation profiles date | Deprecated date | Shutdown date |", "| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |" and "| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |" Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations (retrieved 2026-11-28)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/pubsub-intermediate-transcription (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

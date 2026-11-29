@@ -66,6 +66,7 @@ A conversation profile is created with the Agent Assist console or by calling th
   5. Termination stage: the end-user is disconnected from the text chat.
 - To implement Agent Assist for text-based conversations you must integrate the Agent Assist API into your agent desktop.
 - Snippet taken from https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/pub-sub
+- Deprecated: "| Feature | No new conversation profiles date | Deprecated date | Shutdown date |", "| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |" and "| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |" Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations (retrieved 2026-11-28)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/basics (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

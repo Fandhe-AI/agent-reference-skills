@@ -95,7 +95,7 @@ interface ConnectorConfig {
      * Additional HTTP headers to include in the Dialogflow/proxy server API
      * request.
      */
-    headers?: Array;
+    headers?: Array<readonly [string, string]>;
   }
 
   /** Event-based connector config. Required for voice/omnichannel conversations and some features of chat conversations. */
@@ -166,7 +166,7 @@ connector.init({
 - Specify an exact version for any production use. When upgrading versions, always upgrade all used scripts to the latest.
 - If your host application enforces a Content Security Policy, allow UI module assets from `https://www.gstatic.com` and include `'wasm-unsafe-eval'` in the `script-src` directive. The companion agent and container UI modules use WebAssembly to render Markdown; if `script-src` blocks WebAssembly compilation, Markdown content can't render as formatted HTML. You don't need to allow `'unsafe-eval'`.
 - `apiConfig.authToken` should be a valid OAuth token for the Dialogflow API (or any other token for custom API endpoints). The `abc123` token in the example is a placeholder; do not hard-code real tokens in page source.
-- Suspected source error left verbatim: `headers?: Array;` in the interface omits the type argument that TypeScript requires for `Array`.
+- `headers?: Array<readonly [string, string]>;` is taken from the HTML source of https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/ui-modules (retrieved 2026-11-29). The page writes the type argument unescaped inside the code block, so the browser treats `<readonly [string, string]>` as a tag and the rendered page and its Markdown twin show `headers?: Array;`.
 - Price disclaimer: using UI modules incurs costs for the underlying services, including Pub/Sub, Memorystore for Redis and Cloud Run (see the respective pricing pages). Pub/Sub is covered by `gcp-messaging-workflows`.
 - The source also covers the LivePerson tutorial and per-feature module pages (companion agent, knowledge assist, generative knowledge assist, smart reply, summarization, transcript) on separate pages.
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/ui-modules (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)

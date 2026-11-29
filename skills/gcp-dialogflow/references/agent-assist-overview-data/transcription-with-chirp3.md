@@ -70,6 +70,7 @@ Adapted (not in the official docs): removed the stray `f` after the `name` line 
 - Avoid enabling extended streaming with Chirp 3: extended streaming requires a model that supports the single utterance configuration.
 - To view quota usage or request an increase, see the Google Cloud quotas guide https://docs.cloud.google.com/docs/quotas/view-manage#managing_your_quota_console.
 - Distance: Chirp 3 and Speech-to-Text v2 themselves are covered by `gcp-ai-apis`.
+- Deprecated: "| Feature | No new conversation profiles date | Deprecated date | Shutdown date |", "| Article suggestion | August 21, 2025 | April 1, 2026 | April 1, 2026 |" and "| FAQ assist | August 21, 2025 | April 1, 2026 | April 1, 2026 |" Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/deprecations (retrieved 2026-11-28)
 - Source: https://docs.cloud.google.com/gemini-enterprise-cx/agent-assist/transcription-with-chirp3 (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -28,9 +28,11 @@ gcurl -X GET \
 
 Configure the Cloud Run functions to require an identity token. The function fills in additional fields in the request, calls the Datastore API to perform the search, and processes the response to return the top results. The source's Python function is not reproduced (see Notes). Test the deployed function from a shell (identity token, query `what is the price of iphone 13`):
 
+Adapted (not in the official docs): the whole `Authorization` header, including the `$(gcloud auth print-identity-token)` command substitution, is in one pair of double quotes, and the `CLOUDSDK_CORE_PROJECT` value is in double quotes.
+
 ```bash
-export CLOUDSDK_CORE_PROJECT=${project_id}
-curl -H "Authorization: Bearer "$(gcloud auth print-identity-token) -H "X-Goog-User-Project: ${CLOUDSDK_CORE_PROJECT}" -H "Content-Type: application/json; charset=utf-8" -X GET "https://${CLOUD_FUNCTION_ENDPOINT}/?query=what%20is%20the%20price%20of%20iphone%2013"
+export CLOUDSDK_CORE_PROJECT="${project_id}"
+curl -H "Authorization: Bearer $(gcloud auth print-identity-token)" -H "X-Goog-User-Project: ${CLOUDSDK_CORE_PROJECT}" -H "Content-Type: application/json; charset=utf-8" -X GET "https://${CLOUD_FUNCTION_ENDPOINT}/?query=what%20is%20the%20price%20of%20iphone%2013"
 ```
 
 ### Step 3: Create an OpenAPI tool
@@ -91,6 +93,7 @@ Follow the generator step on the OpenAPI and Integration Connectors tools page t
 ## Notes
 
 - The source's Python Cloud Run function (about 78 lines) is left out: it assigns shell-style placeholders as Python (`project_id = ${project_id}`, a literal `"${data_store_id}"`, and `projects/${project_id}` inside an f-string), which is not valid Python, and it reads `query` only from a JSON body (`request.get_json(silent=True)`, default `what is the price of iphone 13?`) while the test command and the OpenAPI schema pass `query` as a URL query parameter on a GET. It cannot be repaired from the twin alone.
+- Corrected from the official docs: the source's test command writes the header as `-H "Authorization: Bearer "$(gcloud auth print-identity-token)`, with the command substitution outside the quotes, and the assignment as `export CLOUDSDK_CORE_PROJECT=${project_id}`; the page quotes the whole header so the token is passed as part of one argument, and quotes the assigned value.
 - Source inconsistency: the OpenAPI `400` example text says "for POST requests" although the schema defines a `get` operation.
 - The Cloud Run functions must require an identity token (the test command uses `gcloud auth print-identity-token`); the source does not give the tool-side authentication settings on this page.
 - The function in the source authenticates to Discovery Engine with Application Default Credentials (`google.auth.default()`).
