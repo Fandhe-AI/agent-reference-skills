@@ -59,10 +59,10 @@ Response:
 
 Copy the `audioContent` value into `synthesize-output-base64.txt`, then decode it into `synthesized-audio.mp3` (macOS form shown; the Linux form uses `base64 SOURCE_BASE64_TEXT_FILE -d > DESTINATION_AUDIO_FILE`, Windows uses `certutil -decode`).
 
-Adapted (not in the official docs): the official block starts the command with a `$ ` shell prompt, which the shell would run as a command named `$`; the prompt is removed.
+Adapted (not in the official docs): the official block starts the command with a `$ ` shell prompt, which the shell would run as a command named `$`; the prompt is removed, and the input file is passed with `-i` because the macOS `base64` does not take it as a positional argument.
 
 ```bash
-base64 --decode SOURCE_BASE64_TEXT_FILE > DESTINATION_AUDIO_FILE
+base64 --decode -i SOURCE_BASE64_TEXT_FILE > DESTINATION_AUDIO_FILE
 ```
 
 ## Notes
@@ -70,7 +70,7 @@ base64 --decode SOURCE_BASE64_TEXT_FILE > DESTINATION_AUDIO_FILE
 - The REST sample authenticates with `gcloud auth print-access-token` for a user account (`gcloud init` or `gcloud auth login`, or Cloud Shell). The page text also mentions `gcloud auth application-default print-access-token`.
 - If you use an external identity provider (IdP), first sign in to the gcloud CLI with your federated identity.
 - The source also shows a PowerShell (Windows) request form and Windows / Linux decode variants; they are omitted here.
-- Adapted from the official docs: the macOS decode command is written `$ base64 --decode SOURCE_BASE64_TEXT_FILE > DESTINATION_AUDIO_FILE` with a leading shell prompt.
+- Corrected from the official docs: the macOS decode command is written `$ base64 --decode SOURCE_BASE64_TEXT_FILE > DESTINATION_AUDIO_FILE` with a leading shell prompt. The macOS `base64` usage is `base64 [-Ddh] [-b num] [-i in_file] [-o out_file]` ("-i, --input       input file (default: "-" for stdin)"); run with a positional file it exits with `base64: invalid argument` (checked with `/usr/bin/base64` on macOS 27.2.1, 2026-11-29) and leaves the redirect target empty, so the input file is passed with `-i`.
 - The source's clean-up step deletes the project in the Google Cloud console to avoid charges; do this only with a disposable project.
 - Source: https://docs.cloud.google.com/text-to-speech/docs/create-audio-text-command-line (retrieved 2026-11-28; CC BY 4.0, code samples Apache 2.0)
 
