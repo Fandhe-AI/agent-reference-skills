@@ -9,7 +9,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v4). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v4). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `jobs.projects.clientEvents.create`
 
@@ -17,7 +17,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/clientEvents`
 - Report events issued when end user interacts with customer's application that uses Cloud Talent Solution. You may inspect the created events in self service tools (https://console.cloud.google.com/talent-solution/overview). Learn more (https://cloud.google.com/talent-solution/docs/management-tools) about self service tools.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `CreateClientEventRequest`; Response: `ClientEvent` (v3), `ClientEvent` (v3p1beta1)
+- Request: `CreateClientEventRequest`; Response: `ClientEvent` (v3, v3p1beta1)
 
 ### `jobs.projects.companies.create`
 
@@ -73,7 +73,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs:batchDelete`
 - Deletes a list of Jobs by filter.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `BatchDeleteJobsRequest` (v3), `BatchDeleteJobsRequest` (v3p1beta1); Response: `Empty`
+- Request: `BatchDeleteJobsRequest` (v3, v3p1beta1); Response: `Empty`
 
 ### `jobs.projects.jobs.create`
 
@@ -81,7 +81,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `POST https://jobs.googleapis.com/v3/{+parent}/jobs`
 - Creates a new job. Typically, the job becomes searchable within 10 seconds, but it may take up to 5 minutes.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `CreateJobRequest`; Response: `Job` (v3), `Job` (v3p1beta1)
+- Request: `CreateJobRequest`; Response: `Job` (v3, v3p1beta1)
 
 ### `jobs.projects.jobs.delete`
 
@@ -97,7 +97,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `GET https://jobs.googleapis.com/v3/{+name}`
 - Retrieves the specified job, whose status is OPEN or recently EXPIRED within the last 90 days.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: —; Response: `Job` (v3), `Job` (v3p1beta1)
+- Request: —; Response: `Job` (v3, v3p1beta1)
 
 ### `jobs.projects.jobs.list`
 
@@ -113,7 +113,7 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 - `PATCH https://jobs.googleapis.com/v3/{+name}`
 - Updates specified job. Typically, updated contents become visible in search results within 10 seconds, but it may take up to 5 minutes.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`, `https://www.googleapis.com/auth/jobs`
-- Request: `UpdateJobRequest`; Response: `Job` (v3), `Job` (v3p1beta1)
+- Request: `UpdateJobRequest`; Response: `Job` (v3, v3p1beta1)
 
 ### `jobs.projects.jobs.search`
 
@@ -319,10 +319,10 @@ Base URL: `https://jobs.googleapis.com`. Methods are listed by `id`; the `Versio
 
 ### Example request
 
-Generated from the Discovery entry of `jobs.projects.companies.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
+Generated from the Discovery entry of `jobs.projects.operations.get` (not in the official docs); replace the upper-case placeholders (path variables from the method's `flatPath`; URL-encode query values) and `ACCESS_TOKEN`. `ACCESS_TOKEN` is an OAuth 2.0 access token for a principal allowed to call the method; the Google Cloud client libraries (the gcp-client-libraries skill) obtain and send it:
 
 ```http
-GET /v3/projects/PROJECT/companies/COMPANY HTTP/1.1
+GET /v4/projects/PROJECT/operations/OPERATION HTTP/1.1
 Host: jobs.googleapis.com
 Authorization: Bearer ACCESS_TOKEN
 ```
