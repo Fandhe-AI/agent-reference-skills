@@ -12,7 +12,7 @@ Re-identification risk analysis (risk analysis) analyzes sensitive data to find 
 
 Snippet taken from https://docs.cloud.google.com/sensitive-data-protection/docs/visualizing_re-id_risk (the `riskJob` body of a `POST https://dlp.googleapis.com/v2/projects/dlp-demo-2/dlpJobs` request).
 
-Adapted (not in the official docs): the entity ID and quasi-identifier column names are changed from `id` and `job_title` to `user_id` and `title`, the column names of the example dataset.
+Adapted (not in the official docs): the entity ID and quasi-identifier column names are changed from `id` and `job_title` to `user_id` and `title`, the column names of the example dataset on the visualizing_re-id_risk source page.
 
 ```json
 {
