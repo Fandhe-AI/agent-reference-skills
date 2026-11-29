@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud alpha dlp datasources bigquery analyze
 
-Adapted (not in the official docs): in this help text, the `analyze` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `analyze` example names the target project with the `PROJECT_ID` placeholder; the `bigquery analyze` example passes `myproject.myds.mytable` in single quotes instead of backticks, which a shell would run as a command (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -32,14 +32,14 @@ EXAMPLES
     myproject.myds.mytable, run:
 
         $ gcloud alpha dlp datasources bigquery analyze \
-            `myproject.myds.mytable` --job-id my-ds-job \
+            'myproject.myds.mytable' --job-id my-ds-job \
             --output-topics my-topic --numerical-stat-field col2 \
             --project=PROJECT_ID
 ```
 
 ### gcloud alpha dlp datasources bigquery inspect
 
-Adapted (not in the official docs): in this help text, the `inspect` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `inspect` example names the target project with the `PROJECT_ID` placeholder; the `bigquery inspect` example passes `myproject.myds.mytable` in single quotes instead of backticks, which a shell would run as a command (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -62,7 +62,7 @@ EXAMPLES
     table myproject.myds.mytable:
 
         $ gcloud alpha dlp datasources bigquery inspect \
-            `myproject.myds.mytable` --job-id my-ds-job \
+            'myproject.myds.mytable' --job-id my-ds-job \
             --min-time '2018-01-01T12:00:00Z' \
             --max-time '2018-01-31T12:00:00Z' --output-topics my-topic \
             --max-findings-per-item 3 --max-findings 1000 \
@@ -107,7 +107,7 @@ EXAMPLES
 
 ### gcloud alpha dlp datasources gcs inspect
 
-Adapted (not in the official docs): in this help text, the `inspect` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `inspect` example names the target project with the `PROJECT_ID` placeholder; the `gcs inspect` example passes `gs://testproject/dlp/*` in single quotes instead of backticks, which a shell would run as a command (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -130,7 +130,7 @@ EXAMPLES
     Cloud Storage path gs://testproject/dlp/*:
 
         $ gcloud alpha dlp datasources gcs inspect \
-            `gs://testproject/dlp/*` --job-id my-gcs-job \
+            'gs://testproject/dlp/*' --job-id my-gcs-job \
             --file-size-limit 10000 --min-time '2018-01-01T12:00:00Z' \
             --max-time '2018-01-31T12:00:00Z' --output-topics my-topic \
             --max-findings-per-item 3 --max-findings 1000 \
@@ -195,6 +195,7 @@ EXAMPLES
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-28); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-28) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `analyze` / `inspect` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
+- Corrected from the official docs: the examples of `gcloud alpha dlp datasources bigquery analyze`, `gcloud alpha dlp datasources bigquery inspect` and `gcloud alpha dlp datasources gcs inspect` in `gcloud help` write the positional argument (`INPUT_TABLE`, `PATH`) with backticks: `` `myproject.myds.mytable` `` and `` `gs://testproject/dlp/*` ``. A shell runs the backticked text as a command substitution (`/bin/bash` reports "myproject.myds.mytable: command not found" and "gs://testproject/dlp/*: No such file or directory" and the substitution yields no argument), so the table or path does not reach gcloud. This page writes them in single quotes, `'myproject.myds.mytable'` and `'gs://testproject/dlp/*'`, which also keep the shell from expanding the `*` (Adapted).
 - Corrected from the official docs: the example of `gcloud alpha dlp datasources datastore inspect` in `gcloud help` writes the positional `DATASTORE_KIND` as `` `myds:mykind` `` with backticks; a shell runs the backticked text as a command substitution (`/bin/bash` reports "myds:mykind: command not found" and passes no argument), so the kind does not reach gcloud. This page writes `myds:mykind` without the backticks (Adapted).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-28): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
