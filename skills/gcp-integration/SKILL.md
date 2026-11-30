@@ -113,7 +113,8 @@ skills/gcp-integration/
 - `gcp-cli` — gcloud 全般のインストール・設定・認証・出力フォーマット
 - `gcp-client-libraries` — Node.js / Python / Rust のクライアントライブラリ共通パターン
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
-- `gcp-api-management`（予定）— Apigee・API Gateway。Apigee 連携のページは本スキルに無い
+- `gcp-api-management` — API Gateway・Cloud Endpoints・API hub
+- `gcp-apigee` / `gcp-apigee-ops` — Apigee（API プロキシ・ポリシー / provisioning・hybrid の運用）。Apigee 連携のページは本スキルに無い
 - `gcp-bigquery` — コネクタ・task の接続先になる BigQuery
 - `gcp-agent-platform` — Gemini・AI エージェント関連の機能。Application Integration の AI 機能は本スキルに無い
 - `gcp-iac` — Terraform のサンプル

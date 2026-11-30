@@ -21,8 +21,8 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `alpha` | `gcp-cli` | 0 | 1 | 0 |
 | `anthos` | `gcp-gke` | 15 | 18 | 6 |
 | `api-gateway` | `gcp-api-management` | 30 | 30 | 30 |
-| `api-registry` | `gcp-api-management` | 0 | 4 | 4 |
-| `apigee` | `gcp-api-management` | 27 | 39 | 37 |
+| `api-registry` | 対象外 | 0 | 4 | 4 |
+| `apigee` | `gcp-apigee` | 27 | 39 | 37 |
 | `apihub` | `gcp-api-management` | 104 | 104 | 0 |
 | `app` | `gcp-run` | 60 | 15 | 68 |
 | `app-lifecycle-manager` | `gcp-devops` | 49 | 0 | 75 |
@@ -74,7 +74,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `design-center` | `gcp-devops` | 86 | 106 | 0 |
 | `developer-connect` | `gcp-devops` | 35 | 35 | 32 |
 | `developer-knowledge` | `gcp-agent-platform` | 5 | 5 | 5 |
-| `device-run` | `gcp-hybrid-migration` | 0 | 23 | 15 |
+| `device-run` | `gcp-devops` | 0 | 23 | 15 |
 | `dialogflow` | `gcp-dialogflow` | 0 | 19 | 0 |
 | `dlp` | `gcp-sdp-fraud-defense` | 0 | 25 | 0 |
 | `dns` | `gcp-networking` | 53 | 64 | 59 |
@@ -119,7 +119,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `mldiagnostics` | `gcp-agent-platform` | 0 | 18 | 0 |
 | `model-armor` | `gcp-security-compliance` | 12 | 12 | 12 |
 | `monitoring` | `gcp-observability` | 35 | 53 | 49 |
-| `mps` | `gcp-hybrid-migration` | 0 | 1 | 0 |
+| `mps` | 対象外 | 0 | 1 | 0 |
 | `netapp` | `gcp-storage` | 91 | 58 | 91 |
 | `network-connectivity` | `gcp-networking` | 110 | 24 | 97 |
 | `network-management` | `gcp-networking` | 38 | 20 | 19 |
@@ -172,7 +172,7 @@ All 172 top-level groups of gcloud 593.0.0 (141 have GA commands).
 | `transfer` | `gcp-storage` | 26 | 38 | 0 |
 | `vector-search` | `gcp-agent-platform` | 32 | 0 | 32 |
 | `version` | `gcp-cli` | 1 | 0 | 0 |
-| `vmware` | `gcp-hybrid-migration` | 117 | 0 | 0 |
+| `vmware` | `gcp-vmware-engine` | 117 | 0 | 0 |
 | `web-security-scanner` | `gcp-security-compliance` | 0 | 15 | 0 |
 | `workbench` | `gcp-agent-platform-ml` | 34 | 0 | 34 |
 | `workflows` | `gcp-messaging-workflows` | 14 | 0 | 14 |

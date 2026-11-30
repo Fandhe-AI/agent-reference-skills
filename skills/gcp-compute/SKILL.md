@@ -195,9 +195,10 @@ skills/gcp-compute/
 - `gcp-networking` — VPC・ファイアウォール・Cloud DNS・Cloud NAT・VPN / Interconnect の概念と手順。これらのコマンド・メソッド・ロールは本スキルの機械生成ページ（`compute` グループ）にある
 - `gcp-load-balancing` — Cloud Load Balancing（バックエンドサービス・転送ルール・URL マップ・ヘルスチェック・SSL 証明書）・Cloud CDN の概念と手順。これらのコマンド・メソッド・ロールは本スキルの機械生成ページ（`compute` グループ）にある
 - `gcp-security` / `gcp-security-compliance` — Cloud KMS（CMEK の鍵管理）・IAP 本体・Cloud Armor（`gcp-security`）、Security Command Center（`gcp-security-compliance`）。VM 側の Shielded VM / Confidential VM と、IAP TCP 転送による SSH の接続手順は本スキル
-- `gcp-observability`— Cloud Logging・Cloud Monitoring・Ops Agent
+- `gcp-observability` — Cloud Logging・Cloud Monitoring・Ops Agent
 - `gcp-iac` — Terraform
-- `gcp-hybrid-migration`（予定）— VMware Engine・Migrate to Virtual Machines
+- `gcp-hybrid-migration` — Migrate to Virtual Machines・Migration Center
+- `gcp-vmware-engine` — Google Cloud VMware Engine
 
 ## 料金
 
@@ -225,7 +226,7 @@ Oracle Database@Google Cloud の料金は、公式ドキュメント内に Oracl
 - legacy Cloud TPU API の作成手順・キュー型リソース（`queued-resources`）・マルチスライス・ML ツール（JAX / PyTorch / TensorFlow のチュートリアル）・ML Diagnostics
 - VM Manager のパッチデプロイの作成と管理・OS ポリシーの例・legacy guest policies・Shielded VM のセキュアブート変更 / vTPM の個別手順・Batch のジョブの種類別ガイド（GPU / TPU / コンテナ / MPI）と監視・Confidential Computing の個別設定とトラブルシューティング・Oracle Database@Google Cloud の VM クラスタ / バックアップ / GoldenGate / 監視
 - VPC・ファイアウォール・Cloud NAT・VPN / Interconnect・ロードバランシング・Cloud Armor の概念と手順（`gcp-networking` / `gcp-load-balancing` / `gcp-security`。コマンド・メソッド・ロールのみ本スキルに機械生成で収録）
-- VMware Engine・Migrate to Virtual Machines（`gcp-hybrid-migration`（予定））
+- VMware Engine（`gcp-vmware-engine`）・Migrate to Virtual Machines（`gcp-hybrid-migration`）
 - リリースノート・料金（上記 URL の導線のみ）・SLA
 
 ## 鮮度・ライセンス・既知の制約

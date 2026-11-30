@@ -136,7 +136,7 @@ skills/gcp-vmware-engine/
 
 - 料金・クォータ・SLA・release notes
 - Google Distributed Cloud の air-gapped 構成（`decisions.md` の判断。`gcp-gke` の software only の方針と同じ）
-- SAP 関連（後日の `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） の候補）
+- SAP 関連（後日の `gcp-sap` の候補）
 - AWS などの他クラウドの製品対の移行と、移行全般（`gcp-hybrid-migration`）
 - VMware 側の製品ドキュメント（vSphere・NSX・vSAN・HCX・VCF の一般的な操作手順）
 - 収録していない主なガイド群: 上記カテゴリの範囲外のページ（収録範囲は各カテゴリ README を正とする）

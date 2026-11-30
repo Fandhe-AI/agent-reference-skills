@@ -28,8 +28,8 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | API Hub | `gcp-api-management` | `apihub` |
 | API Keys | `gcp-foundation` | `apikeys` |
 | API Management | `gcp-networking` | `apim` |
-| Apigee | `gcp-api-management` | `apigee` |
-| Apigee Connect | `gcp-api-management` | `apigeeconnect` |
+| Apigee | `gcp-apigee` | `apigee` |
+| Apigee Connect | `gcp-apigee-ops` | `apigeeconnect` |
 | Apigee Registry | `gcp-api-management` | `apigeeregistry` |
 | App Development Experience | `gcp-run` | `appdevelopmentexperience` |
 | App Engine | `gcp-run` | `appengine` |
@@ -85,7 +85,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Cloud DNS | `gcp-networking` | `dns` |
 | Cloud Domains | `gcp-foundation` | `domains` |
 | Cloud Endpoints | `gcp-api-management` | `endpoints` |
-| Cloud Endpoints Portal | `gcp-api-management` | `endpointsportal` |
+| Cloud Endpoints Portal | 対象外 | `endpointsportal` |
 | Cloud Functions (now Cloud Run functions) | `gcp-run` | `cloudfunctions` |
 | Cloud Healthcare API | 対象外 | `healthcare` |
 | Cloud Hub | `gcp-foundation` | `cloudhub` |
@@ -229,7 +229,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Cloud NetApp Volumes | `gcp-storage` | `netapp` |
 | Google Cloud Observability | `gcp-observability` | `observability` |
 | Google Cloud Support | `gcp-foundation` | `cloudsupport` |
-| Google Cloud VMware Engine | `gcp-hybrid-migration` | `vmwareengine` |
+| Google Cloud VMware Engine | `gcp-vmware-engine` | `vmwareengine` |
 | Google Cloud Well-Architected Framework (formerly Architecture Framework) | `gcp-architecture` | — |
 | Google Distributed Cloud | `gcp-gke` | `gkeonprem` |
 | Google Earth | 対象外 | `earth` |
@@ -304,7 +304,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Pub/Sub | `gcp-messaging-workflows` | `pubsub` |
 | Pub/Sub Lite | `gcp-messaging-workflows` | `pubsublite` |
 | Public Certificate Authority | `gcp-security` | `publicca` |
-| Rapid Migration Assessment | `gcp-hybrid-migration` | `rapidmigrationassessment` |
+| Rapid Migration Assessment | 対象外 | `rapidmigrationassessment` |
 | reCAPTCHA Enterprise (now Fraud Defense (reCAPTCHA Enterprise)) | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Recommendations | `gcp-agent-platform` | `automlrecommendations` |
 | Recommender | `gcp-foundation` | `recommender` |
