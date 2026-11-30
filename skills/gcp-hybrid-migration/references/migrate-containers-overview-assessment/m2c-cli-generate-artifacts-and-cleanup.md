@@ -6,6 +6,8 @@ source: https://docs.cloud.google.com/migrate/containers/docs/m2c-cli/execute-th
 
 After you customize the migration plan, `m2c generate` writes the artifacts used to deploy the workloads: one or more Dockerfiles, one or more Kubernetes deployment specs and a Skaffold configuration that builds and deploys all generated images in a single step. For Linux applications, a prebuilt Linux system container acts as a bootloader for the services the application needs. This page also covers cleaning up the local machine and the usage-statistics setting.
 
+Skaffold notice (Migrate to Containers Windows build page, https://docs.cloud.google.com/migrate/containers/docs/windows/build-container-image): "Skaffold will be removed from gcloud CLI releases after January 15, 2027. Going forward, Skaffold can be installed following the instructions in the Installing Skaffold documentation." (https://skaffold.dev/docs/install/) "On January 29, 2027 the Skaffold GitHub repository will be archived. All existing releases will remain available to users."
+
 ## Signature / Usage
 
 ### Generate migration artifacts
@@ -115,6 +117,7 @@ Turn on sending usage statistics:
 - The review page refers to the "Container Registry" for the upgraded runtime, as the source writes it.
 - Deprecated: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr.md.txt). The successor is Artifact Registry (`gcp-devops`).
 - The generated Dockerfile's commented example `# RUN wget http://github.com` is kept as generated. If you add a real download, use `https://` and verify the downloaded file (for example against a published checksum) before you use it.
+- Source: https://docs.cloud.google.com/migrate/containers/docs/windows/build-container-image (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0); the Skaffold notice only.
 - Source: https://docs.cloud.google.com/migrate/containers/docs/m2c-cli/execute-the-migration-plan (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/containers/docs/review-deployment-files (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/containers/docs/about-linux-system-containers (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

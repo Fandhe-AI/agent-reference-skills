@@ -33,6 +33,8 @@ Snippet taken from https://docs.cloud.google.com/migrate/containers/docs/m2c-cli
 | Workload deployment | Deploy migrated container workloads on any GKE or GKE Enterprise cluster meeting the minimum requirements. Artifacts can include one or more Dockerfiles, one or more Kubernetes deployment specs and a Skaffold configuration file |
 | Maintenance | Optimization and maintenance after migration. The extracted workload content and the generated Dockerfile can be integrated in a CI/CD pipeline for image-based maintenance |
 
+Skaffold notice (Migrate to Containers Windows build page, https://docs.cloud.google.com/migrate/containers/docs/windows/build-container-image): "Skaffold will be removed from gcloud CLI releases after January 15, 2027. Going forward, Skaffold can be installed following the instructions in the Installing Skaffold documentation." (https://skaffold.dev/docs/install/) "On January 29, 2027 the Skaffold GitHub repository will be archived. All existing releases will remain available to users."
+
 ### Benefits of containers
 
 | Benefit | Description |
@@ -51,6 +53,7 @@ Snippet taken from https://docs.cloud.google.com/migrate/containers/docs/m2c-cli
 - GKE Enterprise core components named by the source: GKE clusters, Config Sync, Policy Controller, Config Controller, Cloud Service Mesh, GKE Enterprise security. GKE itself is covered by `gcp-gke`, Cloud Run by `gcp-run`; this page does not copy their content.
 - Deprecated: Policy Controller is listed as the source writes it, but "Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027. In version 1.39 and later, Google Kubernetes Engine (GKE) clusters don't support Policy Controller." (https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller, retrieved 2026-11-16; see `gcp-gke`).
 - The source also links the Autopilot / Cloud Run pages (`autopilot-overview`, `services-manager`) and the migration journey phases (`migration-journey`), which are outside this category.
+- Source: https://docs.cloud.google.com/migrate/containers/docs/windows/build-container-image (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0); the Skaffold notice only.
 - Source: https://docs.cloud.google.com/migrate/containers/docs/getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/containers/docs/anthos-migrate-benefits (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/containers/docs/m2c-cli/architecture (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
