@@ -27,7 +27,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 - **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.5、`supported-platforms.md` は 1.14〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
 - **hybrid のインストールは Helm**: `apigeectl` は hybrid 1.12 以降で非推奨。`apigeectl` の記述はほぼ hybrid v1.11 の docs にしか無い
-- **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md`（後続 PR で投入） と `apigee-hybrid-identity-secrets/mart-service-account.md`（後続 PR で投入）、IAM は `references/iam/apigeeconnect.md`
+- **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md`（後続 PR で投入） と `apigee-hybrid-identity-secrets/mart-service-account.md`、IAM は `references/iam/apigeeconnect.md`
 - IAM ページの `roles/apigeeconnect.viewer` の権限に `resourcemanager.projects.*` が含まれる点などは `references/iam/apigeeconnect.md` の説明を参照する。権限表に無い権限は「付与されていない」証拠にならない
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -47,18 +47,21 @@ skills/gcp-apigee-ops/
   SKILL.md
   references/
     apigee-admin-instances-users/    # 8 ページ
+    apigee-hybrid-cassandra/         # 11 ページ
+    apigee-hybrid-identity-secrets/  # 8 ページ
     apigee-apim-operator-kubernetes/ # 10 ページ
+    apigee-envoy-adapter/            # 7 ページ
     apigee-debug-trace-antipatterns/ # 12 ページ
 ```
 
-手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 3 カテゴリ・30 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
+手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 6 カテゴリ・56 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`（後続 PR で投入））→ overrides（`apigee-hybrid-install-overrides`（後続 PR で投入））→ Helm の手順（`apigee-hybrid-install-helm-charts`（後続 PR で投入））→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`（後続 PR で投入））→ 運用（`apigee-hybrid-operations`（後続 PR で投入） / `apigee-hybrid-cassandra`（後続 PR で投入） / `apigee-hybrid-logging-metrics`（後続 PR で投入））
+2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`（後続 PR で投入））→ overrides（`apigee-hybrid-install-overrides`（後続 PR で投入））→ Helm の手順（`apigee-hybrid-install-helm-charts`（後続 PR で投入））→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`（後続 PR で投入））→ 運用（`apigee-hybrid-operations`（後続 PR で投入） / `apigee-hybrid-cassandra` / `apigee-hybrid-logging-metrics`（後続 PR で投入））
 3. IAM ロール・権限（Apigee Connect）→ `references/iam/apigeeconnect.md`（後続 PR で投入）。Apigee 本体のロールは `apigee-admin-instances-users/apigee-roles-and-iam-conditions.md`
 4. gcloud コマンド・REST のメソッド → 本スキルには無い。`gcp-apigee` を引く
 5. エラーや障害 → `apigee-troubleshoot-playbooks`（後続 PR で投入）、デバッグ → `apigee-debug-trace-antipatterns`
@@ -68,17 +71,20 @@ skills/gcp-apigee-ops/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | インスタンス・複数リージョン・メンテナンス・client IP・ingress access ログ・Spaces・ユーザー / ロール・IAM Conditions | apigee-admin-instances-users | [references/apigee-admin-instances-users/README.md](references/apigee-admin-instances-users/README.md) |
+| Cassandra の StorageClass・本番設定・スケール・認証・バックアップ・復元・外部 datastore | apigee-hybrid-cassandra | [references/apigee-hybrid-cassandra/README.md](references/apigee-hybrid-cassandra/README.md) |
+| hybrid の WIF・サービスアカウントキー・Vault・Kubernetes secrets・暗号化キー・Synchronizer のアクセス・MART サービスアカウント | apigee-hybrid-identity-secrets | [references/apigee-hybrid-identity-secrets/README.md](references/apigee-hybrid-identity-secrets/README.md) |
 | Apigee Operator for Kubernetes のインストール・ポリシー追加・API key / quota・トラブルシュート・アンインストール | apigee-apim-operator-kubernetes | [references/apigee-apim-operator-kubernetes/README.md](references/apigee-apim-operator-kubernetes/README.md) |
+| Apigee Adapter for Envoy のインストール・運用・トラブルシュート・extension processor | apigee-envoy-adapter | [references/apigee-envoy-adapter/README.md](references/apigee-envoy-adapter/README.md) |
 | Debug セッション・オフライン Debug・ヘルスチェック・antipatterns・Apigee の非推奨を調べたい | apigee-debug-trace-antipatterns | [references/apigee-debug-trace-antipatterns/README.md](references/apigee-debug-trace-antipatterns/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-provisioning` / `apigee-provisioning-cli` / `apigee-security-networking-iam` / `apigee-hybrid-overview-install` / `apigee-hybrid-install-overrides` / `apigee-hybrid-install-helm-charts` / `apigee-hybrid-install-config` / `apigee-hybrid-cassandra` / `apigee-hybrid-identity-secrets` / `apigee-hybrid-operations` / `apigee-hybrid-logging-metrics` / `apigee-envoy-adapter` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-provisioning` / `apigee-provisioning-cli` / `apigee-security-networking-iam` / `apigee-hybrid-overview-install` / `apigee-hybrid-install-overrides` / `apigee-hybrid-install-helm-charts` / `apigee-hybrid-install-config` / `apigee-hybrid-operations` / `apigee-hybrid-logging-metrics` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
 本スキルを含む 5 スキルの分割で担当を分ける。
 
 - `gcp-apigee` — Apigee の開発側。gcloud・REST・API proxy・ポリシー等。本スキルは運用側で、機械生成は IAM `apigeeconnect` のみ
-- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理の隣接製品（API Gateway・API hub 等）。Apigee 本体は対象外
+- `gcp-api-management` — API 管理の隣接製品（API Gateway・API hub 等）。Apigee 本体は対象外
 - `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行系製品。Apigee hybrid の運用は本スキル
 - `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine
 - `gcp-networking` — VPC・Private Service Connect・Cloud NAT・Cloud DNS。本スキルは Apigee 側の設定のみ
@@ -111,6 +117,6 @@ skills/gcp-apigee-ops/
 - 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 3 カテゴリ）は公式ガイド由来の手書き
+- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 6 カテゴリ）は公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している
 - 新しい hybrid の版・機能は公式ドキュメントで確認する
