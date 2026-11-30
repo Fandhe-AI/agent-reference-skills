@@ -24,3 +24,9 @@
 | gcloud vmware private-clouds management-dns-zone-bindings | 6 commands (ga); vmware private-clouds management-dns-zone-bindings create … | [vmware-private-clouds-management-dns-zone-bindings.md](./vmware-private-clouds-management-dns-zone-bindings.md) |
 | gcloud vmware private-clouds migrate-management-vms | vmware private-clouds migrate-management-vms | [vmware-private-clouds-migrate-management-vms.md](./vmware-private-clouds-migrate-management-vms.md) |
 | gcloud vmware private-clouds nsx | 2 commands (ga); vmware private-clouds nsx credentials describe … | [vmware-private-clouds-nsx.md](./vmware-private-clouds-nsx.md) |
+| gcloud vmware private-clouds subnets | 3 commands (ga); vmware private-clouds subnets describe … | [vmware-private-clouds-subnets.md](./vmware-private-clouds-subnets.md) |
+| gcloud vmware private-clouds undelete | vmware private-clouds undelete | [vmware-private-clouds-undelete.md](./vmware-private-clouds-undelete.md) |
+| gcloud vmware private-clouds update | vmware private-clouds update | [vmware-private-clouds-update.md](./vmware-private-clouds-update.md) |
+| gcloud vmware private-clouds upgrades | 2 commands (ga); vmware private-clouds upgrades describe … | [vmware-private-clouds-upgrades.md](./vmware-private-clouds-upgrades.md) |
+| gcloud vmware private-clouds vcenter | 2 commands (ga); vmware private-clouds vcenter credentials describe … | [vmware-private-clouds-vcenter.md](./vmware-private-clouds-vcenter.md) |
+| gcloud vmware private-connections | 6 commands (ga); vmware private-connections create … | [vmware-private-connections.md](./vmware-private-connections.md) |
