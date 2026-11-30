@@ -16,9 +16,11 @@ Before you begin, install the Google Cloud SDK and the `gcloud beta apigee` comp
 2. Attach the environment to a runtime instance with the Instances attachment API. This triggers a long-running operation; make sure the attachment completed before continuing.
 3. Create an environment group if you do not have one, using the Create environment groups API. Check the status with a request like the following:
 
+Adapted (not in the official docs): the URL is changed from `/environments/ENVIRONMENT_NAME` to `/envgroups/ENVIRONMENT_GROUP_NAME`, so the request gets the environment group (`organizations.envgroups.get`) instead of the environment.
+
 ```bash
 curl -i -H "$AUTH" -H "Content-Type:application/json" \
-  "https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/environments/ENVIRONMENT_NAME"
+  "https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/envgroups/ENVIRONMENT_GROUP_NAME"
 ```
 
 4. Attach the new environment to the environment group with the Environment group attachment API. This makes the proxies routable via the hostnames in the group and triggers a long-running operation that can take several minutes; wait a minute or two before the next step.
@@ -101,6 +103,7 @@ The following response is returned:
 
 ## Notes
 
+- Corrected from the official docs: `"https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/environments/ENVIRONMENT_NAME"` in the request that checks that the environment group was created. That URL gets an environment; the environment group is read with `GET v1/organizations/{organizationsId}/envgroups/{envgroupsId}` (Apigee v1 Discovery document, `organizations.envgroups.get`).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Corrected from the official docs: the original second command line reads `curl https://INTERNAL_LOAD_BALANCER_IP/helloworld /` followed by `-H "Host: ENV_GROUP_HOSTNAME"`; the `/` is not a line continuation, so the `-H` option would not belong to the `curl` command.
 - Adapted from the official docs: the original last call reads `apikey=ZQA5euYtNeJ7ZCGCJMpvd6F2BZOmxOzY` (a sample key), replaced with the placeholder `API_KEY`.

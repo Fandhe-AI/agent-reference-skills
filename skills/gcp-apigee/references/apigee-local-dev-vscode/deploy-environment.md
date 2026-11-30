@@ -16,7 +16,7 @@ Position the cursor over the **environments** folder and click create, or select
 
 Mask configurations replace specific data with asterisks in trace and debug output (for example `<description>**********</description>`). Edit the file directly. Fields are described in the REST `DebugMask` resource.
 
-Adapted (not in the official docs): the invalid JSON escape in `"$.store.book[\].author"` was changed to `"$.store.book[*].author"`, the form used by the third JSONPath entry.
+Adapted (not in the official docs): the invalid JSON escape in `"$.store.book[\].author"` (`requestJSONPaths`) and the JSONPath `"$.store.book[].author"` (`responseJSONPaths`) were changed to `"$.store.book[*].author"`, the form used by the third JSONPath entry.
 
 ```json
 {
@@ -36,7 +36,7 @@ Adapted (not in the official docs): the invalid JSON escape in `"$.store.book[\]
     "$.store.book[*].author"
   ],
   "responseJSONPaths": [
-    "$.store.book[].author"
+    "$.store.book[*].author"
   ],
   "faultJSONPaths": [
     "$.store.book[*].author"
@@ -181,7 +181,7 @@ Install the Apigee Emulator first. Position the cursor over the environment fold
 
 ## Notes
 
-- Corrected from the official docs: the original debug mask fragment is `"requestJSONPaths": [ "$.store.book[\].author" ]` (an invalid JSON escape). The source's `responseJSONPaths` entry `"$.store.book[].author"` is left as written.
+- Corrected from the official docs: the original debug mask fragment is `"requestJSONPaths": [ "$.store.book[\].author" ]` (an invalid JSON escape). The source's `responseJSONPaths` entry `"$.store.book[].author"` is also corrected to `"$.store.book[*].author"`: `[]` is not the `[*]` array wildcard, and the data masking page (https://docs.cloud.google.com/apigee/docs/api-platform/security/data-masking, retrieved 2026-11-30) uses `"$.store.book[*].author"` for `requestJSONPaths`, `responseJSONPaths` and `faultJSONPaths`.
 - The source names the file `debugmask.json` in headings and prose and `debugmasks.json` in its table; both spellings are kept as written.
 - The source's keystore prose mentions the aliases `mycert-alias` and `mykeycert-alias` while the JSON uses `my-cert-alias` and `my-keycert-alias`; the JSON is kept verbatim.
 - Permissive: attaching a shared flow to a flow hook has a very broad effect: it executes at the hook's point for every proxy deployed to that environment. The `mtlsserver` example sets `"protocol": "HTTP"` together with `tlsInfo` enabled; it is kept as the source writes it.
@@ -189,7 +189,7 @@ Install the Apigee Emulator first. Position the cursor over the environment fold
 - The deployed revision is incremented each time you deploy the same environment.
 - The source also shows the Console / UI wizards and screenshots, and the `<description>**********</description>` masking illustration.
 - Distance line: service accounts and Google authentication are covered by `gcp-foundation` and the `gcp-apigee` security pages; shared flow dependency behavior is in `develop-sharedflows.md`.
-- Source inconsistency: the source says "When editing the `deployments.json` file, you can associate the API proxy or shared flow with a Google Cloud service account."; the environments overview (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview, retrieved 2026-11-30) says for environments with Archive deployment "At this time, Google Authentication using Service Accounts is not supported." See [environments-overview.md](../apigee-overview-concepts/environments-overview.md).
+- Source inconsistency: the source says "When editing the `deployments.json` file, you can associate the API proxy or shared flow with a Google Cloud service account."; the environments overview (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview, retrieved 2026-11-30) says for environments with Archive deployment "At this time, Google Authentication using Service Accounts is not supported." See [environments-overview.md](https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/deploy-environment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

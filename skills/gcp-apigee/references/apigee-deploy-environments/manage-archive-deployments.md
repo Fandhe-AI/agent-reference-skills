@@ -115,16 +115,16 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/arch
 
 Undeploying an archive is not possible in this release; deploy an archive with no deployments defined, then delete the environment.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the leading `/` before `${TEMP}` is removed so the path matches the later `cd "${TEMP}/archive"`.
 
 ```bash
-mkdir -p "/${TEMP}/archive/src/main/apigee/environments/${ENV}"
+mkdir -p "${TEMP}/archive/src/main/apigee/environments/${ENV}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the leading `/` before `${TEMP}` is removed so the path matches the later `cd "${TEMP}/archive"`.
 
 ```bash
-touch "/${TEMP}/archive/src/main/apigee/environments/${ENV}/deployments.json"
+touch "${TEMP}/archive/src/main/apigee/environments/${ENV}/deployments.json"
 ```
 
 ```json
@@ -182,7 +182,7 @@ Only files in `src/main/apigee` with these extensions are zipped: `.jar`, `.java
 - Suspected error left as written: the PATCH labels request (omitted here) has no `Content-Type` header; the prose says `build_id` while the example uses `build`.
 - Omitted: Console steps, API responses, the list/describe/update/PATCH API forms, and the archive-update response. Machine-generated `gcloud beta apigee archives` pages are in this skill's gcloud reference.
 - Distance: Apigee in VS Code local development is covered by other categories of `gcp-apigee`.
-- Source inconsistency: the source creates the directory with "mkdir -p /$TEMP/archive/src/main/apigee/environments/$ENV" (leading `/`) but later runs "cd $TEMP/archive" (no leading `/`); the two paths are the same only when `$TEMP` is an absolute path.
+- Corrected from the official docs: `mkdir -p /$TEMP/archive/src/main/apigee/environments/$ENV` and `touch /$TEMP/archive/src/main/apigee/environments/$ENV/deployments.json` (leading `/`), while the source later runs `cd $TEMP/archive` (no leading `/`); the paths are the same only when `$TEMP` is an absolute path, so all three commands use `"${TEMP}/archive"`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/deploy/manage-archive-deployments (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

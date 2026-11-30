@@ -14,9 +14,11 @@ This page applies to **Apigee** and **Apigee hybrid** (Apigee Edge is documented
 2. Attach the environment to a runtime instance with the Instances attachment API (a long-running operation; confirm it completed).
 3. Create an environment group if you do not have one. Check its status with:
 
+Adapted (not in the official docs): the URL is changed from `/environments/ENVIRONMENT_NAME` to `/envgroups/ENVIRONMENT_GROUP_NAME`, so the request gets the environment group (`organizations.envgroups.get`) instead of the environment.
+
 ```bash
 curl -i -H "$AUTH" -H "Content-Type:application/json" \
-  "https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/environments/ENVIRONMENT_NAME"
+  "https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/envgroups/ENVIRONMENT_GROUP_NAME"
 ```
 
 4. Attach the environment to the environment group (a long-running operation that can take several minutes; wait a minute or two).
@@ -105,6 +107,7 @@ vrytwbhso558oil53m                prod          2021-04-20 21:20:53   release=05
 
 ## Notes
 
+- Corrected from the official docs: `"https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/environments/ENVIRONMENT_NAME"` in the request that checks that the environment group was created. That URL gets an environment; the environment group is read with `GET v1/organizations/{organizationsId}/envgroups/{envgroupsId}` (Apigee v1 Discovery document, `organizations.envgroups.get`).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Corrected from the official docs: `--labels=release=052021.1` (and `release=052021.1` in the `archives list` output). The gcloud 593.0.0 parser rejects that value ("argument --labels: Bad value [052021.1]: Only hyphens (-), underscores (_), lowercase characters, and numbers are allowed."), so the command and the output use `release=052021-1`.
 - Preview: "This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support." (the source labels it "Preview --- Archive deployment").
