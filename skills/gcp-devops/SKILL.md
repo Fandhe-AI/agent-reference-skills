@@ -23,7 +23,7 @@ Google Cloud (GCP) の CI/CD・成果物管理・ソース管理・アプリケ�
 skills/gcp-devops/
   SKILL.md
   references/
-    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14
+    gcloud/                       # 機械生成: gcloud 593.0.0、取得 2026-11-14（device-run は 2026-11-30）
       README.md
       artifacts/                  # Artifact Registry: repositories・packages・docker・files・tags・versions・attachments・sbom・vulnerabilities 等
         README.md
@@ -55,6 +55,9 @@ skills/gcp-devops/
       app-optimize/               # App Optimize: reports（beta のみ）
         README.md
         app-optimize-<group>.md
+      device-run/                 # Developer Device Platform（Device Run）: devices・sessions・software-versions・operations・locations（alpha / beta のみ）
+        README.md
+        device-run-<group>.md
       workload-manager/           # Workload Manager: evaluations・rules（alpha のみ）
         README.md
         workload-manager-<group>.md
@@ -142,9 +145,9 @@ skills/gcp-devops/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（12）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）。
 
-- alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
+- alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
 - `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ
 - `deploy` グループの `releases create` の `--skaffold-file` 等は Skaffold に依存する。Skaffold の gcloud 同梱終了は上記の告知と `cloud-deploy-skaffold-targets/` を参照する
 - `gcloud container images`（Container Registry 向けの旧コマンド）は `container` グループで `gcp-gke` の担当
@@ -153,7 +156,7 @@ skills/gcp-devops/
 `references/rest/` `references/rest-schemas/` の API（9）: `artifactregistry` / `cloudbuild` / `clouddeploy` / `securesourcemanager` / `developerconnect` / `apphub` / `saasservicemgmt` / `workloadmanager` / `devicerun`。版は各 `<api>.md` 末尾の Notes に記載する。
 
 - `saasservicemgmt` は App Lifecycle Manager（旧 SaaS Runtime）の REST API
-- `devicerun` は Developer Device Platform（Device Run）の REST API。ガイドは `app-optimize-device-platform/` に App Optimize と同居
+- `devicerun` は Developer Device Platform（Device Run）の REST API。gcloud は `device-run` グループ（`references/gcloud/device-run/`）。ガイドは `app-optimize-device-platform/` に App Optimize と同居
 - Cloud Source Repositories・Design Center・App Optimize・Software Delivery Trust・Progressive Rollout・Remote Build Execution の REST ページは無い（Discovery document を取得できた API のみ）
 
 `references/iam/` のファイル（15）: `artifactregistry-1` / `artifactregistry-2` / `containerregistry`（停止済み）/ `cloudbuild` / `clouddeploy` / `securesourcemanager` / `source`（新規顧客は利用不可）/ `developerconnect` / `apphub-1` / `apphub-2` / `designcenter` / `saasservicemgmt` / `workloadmanager` / `progressiverollout` / `remotebuildexecution`。
@@ -179,7 +182,7 @@ skills/gcp-devops/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
-| gcloud のコマンド・フラグを調べたい（12 グループ） | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| gcloud のコマンド・フラグを調べたい（13 グループ） | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | `gcloud artifacts`（repositories・packages・docker・files・tags・attachments・sbom・vulnerabilities 等）のフラグを調べたい | gcloud/artifacts | [references/gcloud/artifacts/README.md](references/gcloud/artifacts/README.md) |
 | `gcloud builds`（submit・triggers・connections・repositories・worker-pools 等）のフラグを調べたい | gcloud/builds | [references/gcloud/builds/README.md](references/gcloud/builds/README.md) |
 | `gcloud deploy`（apply・delivery-pipelines・targets・releases・rollouts・automations・deploy-policies 等）のフラグを調べたい | gcloud/deploy | [references/gcloud/deploy/README.md](references/gcloud/deploy/README.md) |
@@ -190,6 +193,7 @@ skills/gcp-devops/
 | `gcloud design-center`（spaces・application-templates・catalogs・applications）のフラグを調べたい | gcloud/design-center | [references/gcloud/design-center/README.md](references/gcloud/design-center/README.md) |
 | `gcloud app-lifecycle-manager`（saas・units・releases・rollouts・tenants・flags）のフラグを調べたい | gcloud/app-lifecycle-manager | [references/gcloud/app-lifecycle-manager/README.md](references/gcloud/app-lifecycle-manager/README.md) |
 | `gcloud beta app-optimize`（reports）のフラグを調べたい | gcloud/app-optimize | [references/gcloud/app-optimize/README.md](references/gcloud/app-optimize/README.md) |
+| `gcloud alpha device-run` / `gcloud beta device-run`（Device Run の devices・sessions（submit instrumentation・android-executable・xctest）・software-versions・operations・locations）のフラグを調べたい | gcloud/device-run | [references/gcloud/device-run/README.md](references/gcloud/device-run/README.md) |
 | `gcloud alpha workload-manager`（evaluations・rules）のフラグを調べたい | gcloud/workload-manager | [references/gcloud/workload-manager/README.md](references/gcloud/workload-manager/README.md) |
 | `gcloud alpha software-delivery-trust`（attestations・authorities・policies・policy-bindings・settings）のコマンドを調べたい | gcloud/software-delivery-trust | [references/gcloud/software-delivery-trust/README.md](references/gcloud/software-delivery-trust/README.md) |
 | ロール ID の権限一覧・事前定義ロールを調べたい（`roles/artifactregistry.*` / `roles/cloudbuild.*` / `roles/clouddeploy.*` / `roles/securesourcemanager.*` / `roles/developerconnect.*` / `roles/apphub.*` / `roles/designcenter.*` / `roles/saasservicemgmt.*` / `roles/workloadmanager.*` 等） | iam | [references/iam/README.md](references/iam/README.md) |
