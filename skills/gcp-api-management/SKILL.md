@@ -91,7 +91,7 @@ skills/gcp-api-management/
 
 - `gcp-apigee` — Apigee X / hybrid のプロキシ開発・ポリシー・API product・開発者ポータル・セキュリティ。本スキルの API hub はその上の登録・管理面
 - `gcp-apigee-ops` — Apigee のプロビジョニング・hybrid のインストール・運用・デバッグ
-- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine` — 移行（Migration Center 等）と VMware Engine。本スキルとは無関係
+- `gcp-hybrid-migration` / `gcp-vmware-engine` — 移行（Migration Center 等）と VMware Engine。本スキルとは無関係
 
 隣接する公開済みスキル（スキル名のみ参照）:
 
