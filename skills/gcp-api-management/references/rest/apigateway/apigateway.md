@@ -307,7 +307,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name of the API Config./locations/global/apis/{api}/configs/{api_config}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apis/{apisId}/configs/{configsId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the ApiConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
+| `updateMask` | query | string (google-fieldmask) | yes | Optional. Field mask is used to specify the fields to be overwritten in the ApiConfig resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
 
 ### `apigateway.projects.locations.apis.configs.setIamPolicy` parameters
 
@@ -362,7 +362,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name of the API./locations/global/apis/{api}. Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/apis/{apisId}`. (Shortened from the Discovery description, which gives the resource-name format of another route; see Notes.) |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the Api resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
+| `updateMask` | query | string (google-fieldmask) | yes | Optional. Field mask is used to specify the fields to be overwritten in the Api resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
 
 ### `apigateway.projects.locations.apis.setIamPolicy` parameters
 
@@ -417,7 +417,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `name` | path | string | yes | Identifier. Resource name of the Gateway. Format: projects/{project}/locations/{location}/gateways/{gateway} Format for this method (from its `flatPath`): `projects/{projectsId}/locations/{locationsId}/gateways/{gatewaysId}`. |
-| `updateMask` | query | string (google-fieldmask) | no | Optional. Field mask is used to specify the fields to be overwritten in the Gateway resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
+| `updateMask` | query | string (google-fieldmask) | yes | Optional. Field mask is used to specify the fields to be overwritten in the Gateway resource by the update. The fields specified in the update_mask are relative to the resource, not the full request. A field will be overwritten if it is in the mask. The request fails if `update_mask` is missing or empty. |
 
 ### `apigateway.projects.locations.gateways.setIamPolicy` parameters
 
@@ -484,6 +484,7 @@ Authorization: Bearer ACCESS_TOKEN
 - Corrected from the Discovery document: the description of `apigateway.projects.locations.apis.configs.list` is "Lists ApiConfigs in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/apis/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Shortened from the Discovery document: the path variables marked "Shortened from the Discovery description, which gives the resource-name format of another route" have a description whose resource-name format is that of another route of the API; the table omits that format and shows the format from the method's `flatPath`, which is the route that the method's URL takes. The original descriptions are in the Discovery documents under Source.
+- Source inconsistency: the `updateMask` descriptions of `apigateway.projects.locations.apis.patch`, `apigateway.projects.locations.apis.configs.patch` and `apigateway.projects.locations.gateways.patch` begin with "Optional." and the Discovery document does not mark the parameter as required, but they end with "The request fails if `update_mask` is missing or empty."; the Required column shows yes from that sentence. The proto comments of `UpdateApiRequest.update_mask`, `UpdateApiConfigRequest.update_mask` and `UpdateGatewayRequest.update_mask` in google/cloud/apigateway/v1/apigateway.proto at googleapis commit `97f6460` (https://github.com/googleapis/googleapis/blob/97f6460c3558c1435d7fd001a9251f8df058ae2f/google/cloud/apigateway/v1/apigateway.proto, retrieved 2026-11-30) instead say "If the user does not provide a mask then all fields will be overwritten."; a request that names the fields to change in `updateMask` is valid under both texts.
 - Source: https://apigateway.googleapis.com/$discovery/rest?version=v1, https://apigateway.googleapis.com/$discovery/rest?version=v1beta (https://developers.google.com/discovery)
 
 ## Related

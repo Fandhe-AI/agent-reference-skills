@@ -107,6 +107,8 @@ EXAMPLES
 
 ### gcloud alpha endpoints quota list
 
+Adapted (not in the official docs): in this help text, the second and fourth `list` examples pass the consumers that their descriptions name (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud alpha endpoints quota list - list service quota metrics for a
@@ -128,7 +130,7 @@ EXAMPLES
     'projects/hello-world', run:
 
         $ gcloud alpha endpoints quota list \
-            --service=example.googleapis.com --consumer=projects/helloworld
+            --service=example.googleapis.com --consumer=projects/hello-world
 
     To list the quota metrics for service 'example.googleapis.com' and consumer
     'folders/12345', run:
@@ -140,7 +142,7 @@ EXAMPLES
     'organizations/54321', run:
 
         $ gcloud alpha endpoints quota list \
-            --service=example.googleapis.com --consumer=folders/54321
+            --service=example.googleapis.com --consumer=organizations/54321
 ```
 
 ### gcloud alpha endpoints quota update
@@ -230,6 +232,7 @@ EXAMPLES
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-30); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-30) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change.
 - Corrected from the official docs: in the alpha `gcloud alpha endpoints quota` help, the fourth `create` example writes `metric=...` without `--`, the `update` examples pass `--override-id=hello123` although the `update` SYNOPSIS has no `--override-id` flag, and the `delete` examples omit `--override-id`, which the `delete` SYNOPSIS requires; gcloud 593.0.0 rejects them ("unrecognized arguments: metric=...", "unrecognized arguments: --override-id=hello123", "argument --override-id: Must be specified."). This page writes `--metric=`, drops `--override-id` from `update` and adds `--override-id=OVERRIDE_ID` to `delete` (Adapted; the help says "The override ID can be found from list command output.").
+- Corrected from the official docs: two `list` examples of `gcloud alpha endpoints quota list` in `gcloud help` pass a consumer other than the one their description names: "To list the quota metrics for service 'example.googleapis.com' and consumer 'projects/hello-world', run:" passes `--consumer=projects/helloworld`, and "To list the quota metrics for service 'example.googleapis.com' and consumer 'organizations/54321', run:" passes `--consumer=folders/54321` (a folder, not an organization). This page passes the consumers that the descriptions name, `--consumer=projects/hello-world` and `--consumer=organizations/54321` (Adapted; the parse was checked with gcloud 593.0.0).
 - The EXAMPLES of alpha / beta commands that have no GA version (under the beta command when it exists, otherwise under the alpha command) are verbatim from `gcloud alpha|beta <command> --help` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30), except the examples marked Adapted (see the Corrected lines above).
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30): the NAME and SYNOPSIS of every command and the full help text of GA commands; the EXAMPLES of alpha / beta commands that have no GA version come from their `--help` (see the EXAMPLES line). Release tracks on this page: alpha.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.
