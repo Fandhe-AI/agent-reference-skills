@@ -27,7 +27,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 - **hybrid の版**: 手書きページは hybrid v1.17 を基準とする（アップグレード手順は 1.17.5、`supported-platforms.md` は 1.14〜1.17 の互換表）。Apigee Operator for Kubernetes の Helm chart は 1.1.2。版が URL に無いページ（`supported-platforms.md` 等）は表の列が hybrid のマイナー版
 - **hybrid のインストールは Helm**: `apigeectl` は hybrid 1.12 以降で非推奨。`apigeectl` の記述はほぼ hybrid v1.11 の docs にしか無い
-- **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md`（後続 PR で投入） と `apigee-hybrid-identity-secrets/mart-service-account.md`、IAM は `references/iam/apigeeconnect.md`
+- **Apigee Connect**: 管理プレーンと MART の接続。hybrid 側は `apigee-hybrid-logging-metrics/apigee-connect.md` と `apigee-hybrid-identity-secrets/mart-service-account.md`、IAM は `references/iam/apigeeconnect.md`
 - IAM ページの `roles/apigeeconnect.viewer` の権限に `resourcemanager.projects.*` が含まれる点などは `references/iam/apigeeconnect.md` の説明を参照する。権限表に無い権限は「付与されていない」証拠にならない
 
 ## 非推奨・終了（原文のまま、範囲を限る）
@@ -36,7 +36,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 
 - **Apigee Classic UI**: 非推奨一覧の行は「May 29, 2025 | August 29, 2025」。Apigee release notes の 2025-11-02 の項に「The Apigee Classic UI shutdown is complete.」とあり、非推奨一覧は終了日が取得日より前でも行を残している（`apigee-debug-trace-antipatterns/deprecations.md`）
 - **`apigeectl`**: 非推奨一覧は 2024-04-17 に非推奨・2025-04-17 に終了。hybrid v1.17 の CLI reference は「deprecated in Apigee hybrid version 1.12 and later. Use Helm」、`helm-reference` は「has not been supported since Apigee hybrid v1.11」と書き、原文の食い違いは両方残している（`apigee-hybrid-install-config/cli-reference.md`）
-- **hybrid の旧版**: 公式の EOL 日は 1.13 以前で到達済み。月次パッチは出ず、明示的な例外契約の顧客以外はアップグレードが必要（`apigee-hybrid-overview-install/supported-platforms.md`（後続 PR で投入））
+- **hybrid の旧版**: 公式の EOL 日は 1.13 以前で到達済み。月次パッチは出ず、明示的な例外契約の顧客以外はアップグレードが必要（`apigee-hybrid-overview-install/supported-platforms.md`）
 - 非推奨一覧にはほかに ProxyV2 / TargetV2 metrics・Configurable API proxies (Preview)・Gemini Code Assist の `@Apigee` ツール・GenAI Incident Summary (Preview) がある（`data/lifecycle.json` の `scope`）
 - **`apigeeconnect`**: 告知なし。release notes は Apigee Connect agent が修正を受け続けていることを示すのみ（`data/lifecycle.json`、弱い根拠）
 
@@ -47,24 +47,27 @@ skills/gcp-apigee-ops/
   SKILL.md
   references/
     apigee-admin-instances-users/    # 8 ページ
+    apigee-hybrid-overview-install/  # 9 ページ
     apigee-hybrid-install-overrides/ # 1 ページ
     apigee-hybrid-install-helm-charts/ # 8 ページ
     apigee-hybrid-install-config/    # 16 ページ
     apigee-hybrid-cassandra/         # 11 ページ
     apigee-hybrid-identity-secrets/  # 8 ページ
+    apigee-hybrid-operations/        # 10 ページ
+    apigee-hybrid-logging-metrics/   # 13 ページ
     apigee-apim-operator-kubernetes/ # 10 ページ
     apigee-envoy-adapter/            # 7 ページ
     apigee-debug-trace-antipatterns/ # 12 ページ
 ```
 
-手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 9 カテゴリ・81 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
+手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 12 カテゴリ・113 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`（後続 PR で投入））→ overrides（`apigee-hybrid-install-overrides`）→ Helm の手順（`apigee-hybrid-install-helm-charts`）→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`）→ 運用（`apigee-hybrid-operations`（後続 PR で投入） / `apigee-hybrid-cassandra` / `apigee-hybrid-logging-metrics`（後続 PR で投入））
+2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`）→ overrides（`apigee-hybrid-install-overrides`）→ Helm の手順（`apigee-hybrid-install-helm-charts`）→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`）→ 運用（`apigee-hybrid-operations` / `apigee-hybrid-cassandra` / `apigee-hybrid-logging-metrics`）
 3. IAM ロール・権限（Apigee Connect）→ `references/iam/apigeeconnect.md`（後続 PR で投入）。Apigee 本体のロールは `apigee-admin-instances-users/apigee-roles-and-iam-conditions.md`
 4. gcloud コマンド・REST のメソッド → 本スキルには無い。`gcp-apigee` を引く
 5. エラーや障害 → `apigee-troubleshoot-playbooks`（後続 PR で投入）、デバッグ → `apigee-debug-trace-antipatterns`
@@ -74,16 +77,19 @@ skills/gcp-apigee-ops/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | インスタンス・複数リージョン・メンテナンス・client IP・ingress access ログ・Spaces・ユーザー / ロール・IAM Conditions | apigee-admin-instances-users | [references/apigee-admin-instances-users/README.md](references/apigee-admin-instances-users/README.md) |
+| hybrid のアーキテクチャ・対応プラットフォーム・前提条件・クラスタ作成・namespace・cert-manager・CRD | apigee-hybrid-overview-install | [references/apigee-hybrid-overview-install/README.md](references/apigee-hybrid-overview-install/README.md) |
 | hybrid の overrides ファイル（認証方式別テンプレート） | apigee-hybrid-install-overrides | [references/apigee-hybrid-install-overrides/README.md](references/apigee-hybrid-install-overrides/README.md) |
 | hybrid の Helm インストール手順・WIF（GKE / 他プラットフォーム）での chart 設定 | apigee-hybrid-install-helm-charts | [references/apigee-hybrid-install-helm-charts/README.md](references/apigee-hybrid-install-helm-charts/README.md) |
 | hybrid の TLS 証明書・ingress 公開・テスト proxy・サービスアカウント・環境・virtual host・ports・Helm chart 一覧・`apigeectl` 非推奨 | apigee-hybrid-install-config | [references/apigee-hybrid-install-config/README.md](references/apigee-hybrid-install-config/README.md) |
 | Cassandra の StorageClass・本番設定・スケール・認証・バックアップ・復元・外部 datastore | apigee-hybrid-cassandra | [references/apigee-hybrid-cassandra/README.md](references/apigee-hybrid-cassandra/README.md) |
 | hybrid の WIF・サービスアカウントキー・Vault・Kubernetes secrets・暗号化キー・Synchronizer のアクセス・MART サービスアカウント | apigee-hybrid-identity-secrets | [references/apigee-hybrid-identity-secrets/README.md](references/apigee-hybrid-identity-secrets/README.md) |
+| hybrid のアップグレード・ロールバック・スケール / autoscale・専用ノード・アンインストール・org / リージョンの撤去・PV 拡張・セキュリティパッチ | apigee-hybrid-operations | [references/apigee-hybrid-operations/README.md](references/apigee-hybrid-operations/README.md) |
+| hybrid のログ・メトリクス・監視・ApigeeIssue・Apigee Connect・データの保存先・guardrails・ingress 管理・Kubernetes リソース | apigee-hybrid-logging-metrics | [references/apigee-hybrid-logging-metrics/README.md](references/apigee-hybrid-logging-metrics/README.md) |
 | Apigee Operator for Kubernetes のインストール・ポリシー追加・API key / quota・トラブルシュート・アンインストール | apigee-apim-operator-kubernetes | [references/apigee-apim-operator-kubernetes/README.md](references/apigee-apim-operator-kubernetes/README.md) |
 | Apigee Adapter for Envoy のインストール・運用・トラブルシュート・extension processor | apigee-envoy-adapter | [references/apigee-envoy-adapter/README.md](references/apigee-envoy-adapter/README.md) |
 | Debug セッション・オフライン Debug・ヘルスチェック・antipatterns・Apigee の非推奨を調べたい | apigee-debug-trace-antipatterns | [references/apigee-debug-trace-antipatterns/README.md](references/apigee-debug-trace-antipatterns/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-provisioning` / `apigee-provisioning-cli` / `apigee-security-networking-iam` / `apigee-hybrid-overview-install` / `apigee-hybrid-operations` / `apigee-hybrid-logging-metrics` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-provisioning` / `apigee-provisioning-cli` / `apigee-security-networking-iam` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -123,6 +129,6 @@ skills/gcp-apigee-ops/
 - 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 9 カテゴリ）は公式ガイド由来の手書き
+- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 12 カテゴリ）は公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している
 - 新しい hybrid の版・機能は公式ドキュメントで確認する
