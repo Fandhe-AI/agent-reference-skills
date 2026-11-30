@@ -37,13 +37,15 @@ The JSONThreatProtection policy screens JSON payloads for violations of limits o
 
 ### Example fault rule
 
+Adapted (not in the official docs): the outer condition names `JSON-Threat-Protection-1`, the policy defined on this page, instead of `JPT-SecureRequest`.
+
 ```xml
 <FaultRule name="JSONThreatProtection Policy Faults">
     <Step>
         <Name>AM-CustomErrorResponse</Name>
         <Condition>(fault.name Matches "ExecutionFailed") </Condition>
     </Step>
-    <Condition>(jsonattack.JPT-SecureRequest.failed = true) </Condition>
+    <Condition>(jsonattack.JSON-Threat-Protection-1.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -95,7 +97,8 @@ None.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/policies/runtime/jsonthreatprotection-errors (retrieved 2026-11-30; the runtime error table links there for fixes)
 - Source: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy (retrieved 2026-11-30; the source points there for the most recent policy schemas)
 - Limits: all settings are optional; an element that is omitted or set to a negative integer enforces no limit, so tune the settings against your service requirements. A non-JSON `Content-Type` skips the policy.
-- Source inconsistency: the example error response and fault rule use `JPT-SecureRequest` in some places and `JTP-SecureRequest` in others for the policy name (the fault variable is `jsonattack.policy_name.failed`, using your own policy name). Copied as written.
+- Corrected from the official docs: the fault rule's outer condition `jsonattack.JPT-SecureRequest.failed` names no policy on this page; it now uses `jsonattack.JSON-Threat-Protection-1.failed` for the policy defined above. Replace it with the name of the JSONThreatProtection policy you handle.
+- Source inconsistency: the example error response uses both `JPT-SecureRequest` and `JTP-SecureRequest` for the same policy, and the fault variables example uses `JTP-SecureRequest`; these are copied as written.
 - Distance: related policies are the JSONtoXML, XMLThreatProtection and RegularExpressionProtection policy pages of `gcp-apigee`; Cloud Armor request filtering is in `gcp-security`.
 
 ## Related

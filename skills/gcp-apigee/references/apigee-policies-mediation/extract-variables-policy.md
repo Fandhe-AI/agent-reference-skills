@@ -163,13 +163,15 @@ With basepath `/basepath/v1`, the request `http://myCo.com/basepath/v1/a/b` matc
 
 ### Fault rule and error response
 
+Adapted (not in the official docs): the outer condition names `ExtractVariables-2`, a policy on this page whose `<Source>` is `request`, instead of `EM-ParseJsonResponse`.
+
 ```xml
 <FaultRule name="Extract Variable Faults">
     <Step>
         <Name>AM-CustomErrorMessage</Name>
         <Condition>(fault.name = "SourceMessageNotAvailable") </Condition>
     </Step>
-    <Condition>(extractvariables.EM-ParseJsonResponse.failed = true) </Condition>
+    <Condition>(extractvariables.ExtractVariables-2.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -275,7 +277,8 @@ With basepath `/basepath/v1`, the request `http://myCo.com/basepath/v1/a/b` matc
 - If a pattern does not match, the variable is not created and a policy that references it can fail; set `<IgnoreUnresolvedVariables>` to `true` in the referencing policy to treat it as an empty string. In `<JSONPayload>` and `<XMLPayload>` all `<Variable>` elements are evaluated; one that does not evaluate to a valid field is not created.
 - If the extracted variable does not show up in the Debug tool, try removing `<VariablePrefix>` (source tip).
 - For error handling, trap the `errorcode` part of the error response; do not rely on `faultstring`, which could change.
-- Source inconsistency: the fault rule example uses `extractvariables.EM-ParseJsonResponse.failed` while the fault variable example uses `EV-ParseJsonResponse`; the source text also writes `queryInfo.secondWeather` and `directionresponse.travelmode` with different spelling from the variables it defines. Deployment error `EmptyJSONPathExpression` is described in the source with `XPath` / `XMLPayload` wording. All copied as written.
+- Corrected from the official docs: the fault rule's outer condition `extractvariables.EM-ParseJsonResponse.failed` names no policy on this page (the fault variable example and the error response use `EV-ParseJsonResponse`); it now uses `extractvariables.ExtractVariables-2.failed` for the query-parameter sample, whose `<Source>` is `request`, matching the error response below ("request message is not available"). Replace it with the name of the ExtractVariables policy you handle.
+- Source inconsistency: the fault variable example and the error response use `EV-ParseJsonResponse`; the source text also writes `queryInfo.secondWeather` and `directionresponse.travelmode` with different spelling from the variables it defines. Deployment error `EmptyJSONPathExpression` is described in the source with `XPath` / `XMLPayload` wording. All copied as written.
 - Policy schemas are in https://github.com/apigee/api-platform-samples/tree/master/schemas/policy.
 - Omitted from the source: the companion AssignMessage policies that print the extracted variables, the sample JSON response payload, the multiple-query-parameter sample (`w` and `w.2`), the wildcard (`/a/*/{id}`, `/a/**/{id}`) and `%` escape snippets, the multi-variable URIPath variant, and the repeated per-element snippets (covered by the tables above). Complete policy XML for the AssignMessage policy is on https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/extract-variables-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

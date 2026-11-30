@@ -127,6 +127,8 @@ Load is distributed across the target servers `httpbin` and `yahoo`.
 
 ### Authenticate with a Google ID token (Cloud Run)
 
+Adapted (not in the official docs): `<Audience>` is the Cloud Run service URL without the `/test` path; the path stays in `<URL>`.
+
 ```xml
 <ServiceCallout name="ServiceCallout-CloudRun">
   <Response>CloudRunResponse</Response>
@@ -134,7 +136,7 @@ Load is distributed across the target servers `httpbin` and `yahoo`.
   <HTTPTargetConnection>
     <Authentication>
       <GoogleIDToken>
-        <Audience>https://cloudrun-hostname.a.run.app/test</Audience>
+        <Audience>https://cloudrun-hostname.a.run.app</Audience>
       </GoogleIDToken>
     </Authentication>
     <URL>https://cloudrun-hostname.a.run.app/test</URL>
@@ -242,6 +244,7 @@ Load is distributed across the target servers `httpbin` and `yahoo`.
 - Access token scopes: the examples use `https://www.googleapis.com/auth/cloud-platform`, which grants broad access to Google Cloud services; the default `<LifetimeInSeconds>` is 3600 and the source does not recommend changing it except to limit the risk of leaked access tokens or improve performance. `<IncludeEmail>` set to `true` puts the service account email in the token.
 - `<SSLInfo>` KeyStore: a reference in the form `ref://mykeystoreref` is recommended over a direct name or flow variable.
 - Code omitted to keep the page short: the full element-reference XML, the `<SSLInfo>` / `<Properties>` / `<LoadBalancer>` / URL-variable fragments, the `<HeaderName>` examples (for example `X-Serverless-Authorization`) and the `<Audience>` syntax forms (explicit value, `ref`, `useTargetUrl`); the element tables above cover them. The `<HeaderName>` and `<Scope>` examples in the source that wrap the scope in literal quote characters were not copied.
+- Adapted from the official docs: the Cloud Run sample sets `<Audience>` to `https://cloudrun-hostname.a.run.app` instead of `https://cloudrun-hostname.a.run.app/test`; `/test` stays in `<URL>`. The Cloud Run service-to-service authentication page (https://docs.cloud.google.com/run/docs/authenticating/service-to-service, retrieved 2026-11-15) describes the audience as the URL of the service you are invoking or a configured custom audience. This page's own `<GoogleIDToken>` example also uses a host-only audience (`https://httpserver0-bar.run.app`).
 - Typical composition: AssignMessage builds the request, ServiceCallout sends it, ExtractVariables parses the response. Callout request and response headers are already available as flow variables. An alternative is an HTTPClient in JavaScript using the JavaScript object model.
 - For error handling, trap the `errorcode` part of the error response, not the `faultstring`, which could change.
 - The example error response (errorcode `steps.servicecallout.RequestVariableNotMessageType`) is not reproduced.

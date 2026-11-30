@@ -10,6 +10,8 @@ The JavaScript policy runs custom JavaScript in the context of the API proxy flo
 
 ### Rewrite the target URL
 
+Adapted (not in the official docs): the user name is passed through `encodeURIComponent`, and the `user` query parameter is left out when the form parameter is missing.
+
 ```javascript
 if (context.flow=="PROXY_REQ_FLOW") {
      var username = context.getVariable("request.formparam.user");
@@ -21,7 +23,7 @@ if (context.flow=="TARGET_REQ_FLOW") {
      context.setVariable("request.verb", "GET");
      var name = context.getVariable("info.username");
      var url = "http://mocktarget.apigee.net/"
-     context.setVariable("target.url", url + "?user=" + name);
+     context.setVariable("target.url", name ? url + "?user=" + encodeURIComponent(name) : url);
 }
 ```
 
@@ -36,7 +38,7 @@ The `target.url` flow variable is read/write in the Target Request flow; setting
 </Javascript>
 ```
 
-Attach the policy to the Target Endpoint PreFlow request side. If the code needs includes, use `<IncludeURL>` elements.
+Attach the policy to the request side of both the Proxy Endpoint PreFlow and the Target Endpoint PreFlow: the `PROXY_REQ_FLOW` branch runs in the ProxyEndpoint request flow and saves the form parameter in `info.username`, and the `TARGET_REQ_FLOW` branch reads it and rewrites `target.url`. If the code needs includes, use `<IncludeURL>` elements.
 
 ### Retrieve a property value from JavaScript
 
@@ -195,7 +197,8 @@ This policy does not populate any variables by default; use `context.getVariable
 - Within the policy, reading `request.content.asJSON` in read-only mode converts large integers to exponential notation in the message body and overwrites the message with the converted values.
 - Debug: use `print()`; output appears in the Debug tool under the policy's Properties tab as `stepExecution-stdout`.
 - Deprecated: `async` - "This attribute is deprecated."
-- The "Rewrite the target URL" source sample targets `http://mocktarget.apigee.net/` over plain HTTP, and the source's test call uses `http://myorg-test.apigee.net/js-example` with a form-post `curl`; that `curl` block is left out here. The source also shows the Console steps.
+- The "Rewrite the target URL" source sample targets `http://mocktarget.apigee.net/` over plain HTTP, and the source's test call uses `http://myorg-test.apigee.net/js-example` with a form-post `curl`; that `curl` block is left out here. The source also shows the Console steps, which add the policy to the Proxy Endpoint PreFlow and then to the request side of the Target Endpoint PreFlow.
+- Adapted from the official docs: the source sets `target.url` to `url + "?user=" + name`, so a form value containing `&`, `#` or `=` changes the query string of the target URL, and a missing form parameter produces `?user=null`. The sample encodes the value with `encodeURIComponent` and omits the parameter when the value is missing.
 - For error handling, trap the `errorcode` part of the error response, not the `faultstring`. The error response example is kept as a `text` block because its `faultstring` contains unescaped quotes.
 - Community posts linked from the source do not necessarily represent best practices recommended by Apigee.
 - Source inconsistency: the `NoResourceURLOrSource` deployment error row says "`<ResourceURL>` element is a mandatory element.", while the `<ResourceURL>` element reference says "Either `<ResourceURL>` or `<Source>` is required. If both `<ResourceURL>` and `<Source>` are present, the policy ignores `<ResourceURL>`."

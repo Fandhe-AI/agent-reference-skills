@@ -139,6 +139,8 @@ Error format for operations that generate tokens and codes (when `<GenerateRespo
 
 ### Fault rule
 
+Adapted (not in the official docs): the outer condition uses the `oauthV2.policy_name.failed` variables of the `GenerateAccessToken` and `OAuthV2-Verify-Access-Token` policies on this page instead of `oauthV2.failed`.
+
 ```xml
 <FaultRule name="OAuthV2 Faults">
     <Step>
@@ -149,7 +151,7 @@ Error format for operations that generate tokens and codes (when `<GenerateRespo
         <Name>AM-InvalidTokenResponse</Name>
         <Condition>(fault.name = "invalid_access_token")</Condition>
     </Step>
-    <Condition>(oauthV2.failed = true) </Condition>
+    <Condition>(oauthV2.GenerateAccessToken.failed = true) OR (oauthV2.OAuthV2-Verify-Access-Token.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -360,6 +362,7 @@ AppGroup-specific variables:
 - Source inconsistency: for `<GenerateResponse>` the source says "If set to `false` or if the `<GenerateResponse>` element is omitted, no response is sent.", while the element's default is listed as `true` and the text also says "If set to `true` or if the `enabled` attribute is omitted, the policy generates and returns a response."
 - Known issue in source: for `steps.oauth.v2.UnSupportedGrantType` the source says "There is currently a bug where unsupported grant type errors are not thrown correctly. If an unsupported grant type error occurs, the proxy does not enter the Error Flow, as expected."
 - For a complete list of OAuth HTTP errors see https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauth-http-status-code-reference. For error handling trap `errorcode`, not `faultstring`.
+- Corrected from the official docs: the fault rule's outer condition `(oauthV2.failed = true)` does not follow the `oauthV2.policy_name.failed` fault variable in the table above. It now checks `oauthV2.GenerateAccessToken.failed` and `oauthV2.OAuthV2-Verify-Access-Token.failed`, the policies on this page whose operations raise the inner fault names: `invalid_client` / `InvalidClientIdentifier` come from `GenerateAccessToken` / `RefreshAccessToken`, and `invalid_access_token` (`keymanagement.service.invalid_access_token`) from `VerifyAccessToken`. Replace them with the names of the OAuthV2 policies you handle. The fault variables table keeps the source's example name `GenerateAccesstoken` (lowercase `t`); a policy name in a condition must match the `name` attribute exactly.
 
 ## Related
 

@@ -40,13 +40,15 @@ Result: `UserToken__apiAccessToken__<value_of_client_id>`.
 
 ### Example fault rule
 
+Adapted (not in the official docs): the outer condition names `Populate-Cache-1`, the policy defined on this page, instead of `POP-CACHE-1`.
+
 ```xml
 <FaultRule name="Populate Cache Fault">
     <Step>
         <Name>AM-EntryCannotBeCached</Name>
         <Condition>(fault.name Matches "EntryCannotBeCached") </Condition>
     </Step>
-    <Condition>(populatecache.POP-CACHE-1.failed = true) </Condition>
+    <Condition>(populatecache.Populate-Cache-1.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -135,6 +137,7 @@ If several are specified, the order of precedence is `TimeoutInSeconds`, `Expiry
 - Deprecated: the Apigee hybrid supported-platforms page (https://docs.cloud.google.com/apigee/docs/hybrid/supported-platforms, retrieved 2026-11-30) says "The official EOL dates for Apigee hybrid versions 1.13 and older have been reached." The hybrid 1.4 minimum version above is kept as in the source.
 - Source inconsistency: the Runtime errors table lists the fault code `policies.populatecache.EntryCannotBeCached`, while the example error response shows `"errorcode": "steps.populatecache.EntryCannotBeCached"`; both kept as written.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/populate-cache-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the fault rule's outer condition `populatecache.POP-CACHE-1.failed` names no policy on this page; it now uses `populatecache.Populate-Cache-1.failed` for the policy defined above. Replace it with the name of the PopulateCache policy you handle. The fault variables table keeps the source's example name `POP-CACHE-1`.
 
 ## Related
 

@@ -147,7 +147,7 @@ RS\*, PS\* and ES\* use the same elements, but ES\* key data differs from RS\*/P
 | RSA-OAEP-256 | `<PrivateKey><Value ref="private.rsa_privatekey"/></PrivateKey>` (PEM-encoded RSA private key) |
 | ECDH-ES, ECDH-ES+A128KW, ECDH-ES+A192KW, ECDH-ES+A256KW | `<PrivateKey><Value ref="private.ec_privatekey"/></PrivateKey>` (PEM-encoded elliptic curve private key) |
 | A128KW, A192KW, A256KW, A128GCMKW, A192GCMKW, A256GCMKW | `<SecretKey encoding="base16\|hex\|base64\|base64url"><Value ref="private.flow-variable-name-here"/></SecretKey>` |
-| PBES2-HS256+A128KW, PBES2-HS384+A192KW, PBES2-HS512+A256KW | `<PasswordKey><Value ref="private.password-key"/><SaltLength><PBKDF2Iterations></PasswordKey>` |
+| PBES2-HS256+A128KW, PBES2-HS384+A192KW, PBES2-HS512+A256KW | `<PasswordKey><Value ref="private.password-key"/><SaltLength>SALT_LENGTH</SaltLength><PBKDF2Iterations>ITERATION_COUNT</PBKDF2Iterations></PasswordKey>` |
 | dir | `<DirectKey><Value encoding="base16\|hex\|base64\|base64url" ref="private.directkey"/></DirectKey>` |
 
 Content encryption algorithms supported regardless of the key algorithm: A128CBC-HS256, A192CBC-HS384, A256CBC-HS512, A128GCM, A192GCM, A256GCM.
@@ -278,6 +278,7 @@ Content encryption algorithms supported regardless of the key algorithm: A128CBC
 - Key handling: keys and passwords come from flow variables with the `private` prefix (for example `private.secretkey`); the samples use no inline key material. `<JWKS uriRef>` should only point to vetted URIs (see the JWT policies overview).
 - Source inconsistency: the `InsufficientKeyLength` row says "HS386" where the key-length rules elsewhere name HS384 (48 bytes); the row `InvalidNameForAdditionalHeader` names `<AdditionalClaims>` where the source describes `<AdditionalHeaders>`; text after the samples says "The `<PrivateKey>` element specifies the key used to sign the JWT", while the verification samples use `<SecretKey>` / `<PublicKey>`. Copied as written.
 - Left out: the element-reference `<Algorithms>` skeleton (its closing tag reads `</Algorithm>`, which is malformed), the curl example with an elided `Authorization: Bearer eyJhbGciOiJ...` token, JWT header/payload JSON examples, and per-element syntax fragments (summarized in the child elements table). The `Fix` links in the source error tables carry no text.
+- Corrected from the official docs: the `<PasswordKey>` row of the encrypted-JWT key table reads `<PasswordKey> <Value ref="private.password-key"/> <SaltLength> <PBKDF2Iterations> </PasswordKey>`, which leaves `<SaltLength>` and `<PBKDF2Iterations>` unclosed. The retrieved source has no element section for these two elements, so `SALT_LENGTH` and `ITERATION_COUNT` are placeholders: the runtime errors `InvalidSaltLength` and `InvalidIterationCount` compare the salt length and iteration count used in the encrypted JWT with the values in the policy configuration.
 - Distance: GenerateJWT, VerifyJWS and OAuth policies are separate policy pages in `gcp-apigee`; IAM-based verification is the VerifyIAM policy.
 
 ## Related

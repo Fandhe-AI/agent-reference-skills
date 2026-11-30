@@ -114,7 +114,7 @@ skills/gcp-apigee/
 
 - `gcp-apigee-ops` — Apigee hybrid のインストール・運用・トラブルシュート・IAM・ネットワーク、`apigeectl` から Helm への移行、debug / trace の運用
 - `gcp-api-management` — API Gateway・Cloud Endpoints・API hub（Apigee のデプロイ連携を含む API hub 側）
-- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine` — 移行・VMware 系。Apigee の開発とは別面
+- `gcp-hybrid-migration` / `gcp-vmware-engine` — 移行・VMware 系。Apigee の開発とは別面
 - `gcp-networking` / `gcp-load-balancing` — VPC・PSC・Application Load Balancer。Apigee Extension Processor が使う load balancer / traffic extension の製品側の設定は `gcp-load-balancing`
 - `gcp-security` — Cloud Armor・KMS・Secret Manager・IAP
 - `gcp-security-compliance` — Model Armor（Apigee のポリシーから呼び出す製品側の設定）・Security Command Center

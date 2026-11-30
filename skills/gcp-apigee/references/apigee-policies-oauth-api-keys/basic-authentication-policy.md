@@ -63,15 +63,17 @@ Adapted (not in the official docs): the `assignTo` variables use the `private.` 
 
 ### Inbound decoding
 
-Decodes the `Authorization` header (form `Basic Base64EncodedString`) into `request.header.username` and `request.header.password`.
+Decodes the `Authorization` header (form `Basic Base64EncodedString`) into the flow variables `private.inbound.username` and `private.inbound.password` (the source writes them to `request.header.username` and `request.header.password`; see Notes).
+
+Adapted (not in the official docs): `<User>` and `<Password>` write to `private.inbound.username` and `private.inbound.password` instead of `request.header.username` and `request.header.password`, so the decoded credentials are not stored as request headers and are hidden from Trace / debug sessions.
 
 ```xml
 <BasicAuthentication name="DecodeBaseAuthHeaders">
    <DisplayName>Decode Basic Authentication Header</DisplayName>
    <Operation>Decode</Operation>
    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
-   <User ref="request.header.username" />
-   <Password ref="request.header.password" />
+   <User ref="private.inbound.username" />
+   <Password ref="private.inbound.password" />
    <Source>request.header.Authorization</Source>
 </BasicAuthentication>
 ```
@@ -103,6 +105,8 @@ Decodes the `Authorization` header (form `Basic Base64EncodedString`) into `requ
 }
 ```
 
+Adapted (not in the official docs): the outer condition names `DecodeBaseAuthHeaders`, the Decode policy defined on this page, instead of `BA-Authentication`.
+
 ```xml
 <FaultRule name="Basic Authentication Faults">
     <Step>
@@ -113,7 +117,7 @@ Decodes the `Authorization` header (form `Basic Base64EncodedString`) into `requ
         <Name>AM-AuthFailedResponse</Name>
         <Condition>(fault.name = "InvalidBasicAuthenticationSource")</Condition>
     </Step>
-    <Condition>(BasicAuthentication.BA-Authentication.failed = true) </Condition>
+    <Condition>(BasicAuthentication.DecodeBaseAuthHeaders.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -183,7 +187,8 @@ Decodes the `Authorization` header (form `Basic Base64EncodedString`) into `requ
 - Policy schemas: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy
 - Corrected from the official docs: the KeyValueMapOperations sample writes `<Get assignTo="credentials.username" ...>` and `credentials.password`, while the Encode sample reads `<User ref="BasicAuth.credentials.username" />` and `<Password ref="BasicAuth.credentials.password" />`. With `<IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>` the Encode policy fails when the variables do not resolve, so both samples use the same names.
 - Adapted from the official docs: both samples use `private.credentials.username` and `private.credentials.password`. The KeyValueMapOperations policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/key-value-map-operations-policy, retrieved 2026-11-30) says "Use the `private.` attribute with all variables when accessing a KVM with the `GET` command to hide the KVM information in a Debug session"; without it, retrieved values appear in cleartext in Debug sessions.
-- Source inconsistency: the example fault rule uses `(BasicAuthentication.BA-Authentication.failed = true)`, while the fault variables example uses `BasicAuthentication.BA-Authenticate.failed = true`, and no policy on this page is named `BA-Authentication`. The policy name in the condition must match the policy being handled.
+- Corrected from the official docs: the example fault rule uses `(BasicAuthentication.BA-Authentication.failed = true)`, but no policy on this page is named `BA-Authentication` (the fault variables example uses yet another name, `BA-Authenticate`). The condition now uses `BasicAuthentication.DecodeBaseAuthHeaders.failed`, the Decode policy above, which can raise both `InvalidBasicAuthenticationSource` (decode only) and `UnresolvedVariable` (decode or encode). Replace it with the name of the policy you handle.
+- Adapted from the official docs: the Decode sample writes the decoded credentials to `private.inbound.username` and `private.inbound.password` instead of `request.header.username` and `request.header.password`, so the decoded password is not stored in a request header. The data masking page (https://docs.cloud.google.com/apigee/docs/api-platform/security/data-masking, retrieved 2026-11-30) says you can prevent sensitive data from appearing in the Trace tool and debug sessions "by choosing a name that begins with `private.` for your custom variables."
 
 ## Related
 
