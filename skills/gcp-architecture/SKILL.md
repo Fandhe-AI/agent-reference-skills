@@ -172,8 +172,8 @@ skills/gcp-architecture/
 - 製品横断の reference architecture 97 ページ（AI の RAG・agentic / 生成 AI の use case・AI のネットワーク、identity の deploy 手順の一部、アプリ開発・データ・可用性・ストレージ・hybrid の各種ガイド）は容量のため見送り。後日の候補
 - `disaster-recovery`（Architecting for cloud infrastructure outages）の 99 製品の DR 付録（Appendix: Product reference）
 - identity の deploy 手順 17 ページ（AD / Entra ID / Okta / Keycloak との連携の構築手順）と partners 配下の 15 ページ（第三者製品）
-- AWS・Azure からの製品対ごとの移行（EC2・EKS・S3・Lambda・RDS 等の 8 ページ）と VMware Engine の blueprint は `gcp-hybrid-migration`（予定）に置く。Migration Center・Migrate to VMs・Google Distributed Cloud も同スキルの範囲
-- API Gateway / Apigee のベストプラクティスは `gcp-api-management`（予定）に置く
+- AWS からの製品対ごとの移行（原文は 8 ページ。Azure の製品対のガイドは Architecture Center の外の googlecloudplatform.github.io/cloud-solutions にあり、収録しない）のうち EC2・EKS の 2 件は `gcp-hybrid-migration`（予定）に置き、S3・Lambda・RDS 等の残りは収録しない。Migration Center・Migrate to VMs・Google Distributed Cloud connected も同スキルの範囲。VMware Engine の blueprint は `gcp-vmware-engine`（予定）、Database Migration Service は `gcp-databases-relational`
+- Apigee のベストプラクティスは `gcp-apigee`（予定）に置く。API Gateway・Cloud Endpoints・API hub は `gcp-api-management`（予定）
 - 特定製品 1 つの構築手順（`*/deployment`、GKE・BigQuery・Cloud Logging 等）、Jump Start Solutions（no longer maintained）、printable / one-page-view 版、release notes
 - 料金（各ページは公式が示す価格ページへの言及のみ）
 

@@ -82,7 +82,7 @@ Consistent means: Complete (all data specified is migrated, all data or a subset
 ## Notes
 
 - Related guides named in the source: Migrating from PostgreSQL to Spanner (https://docs.cloud.google.com/spanner/docs/migrating-postgres-spanner), Migrating from an Oracle OLTP system to Spanner (https://docs.cloud.google.com/solutions/migrating-oracle-to-cloud-spanner), Database migration guides (https://docs.cloud.google.com/solutions/database-migration), and part 2 (https://docs.cloud.google.com/solutions/database-migration-concepts-principles-part-2).
-- Database Migration Service as a migration product is planned for `gcp-hybrid-migration` (planned); Cloud SQL, AlloyDB and Spanner belong to `gcp-databases-relational`.
+- Database Migration Service as a migration product belongs to `gcp-databases-relational`; Cloud SQL, AlloyDB and Spanner belong to `gcp-databases-relational`.
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Source: https://docs.cloud.google.com/architecture/database-migration-concepts-principles-part-1 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

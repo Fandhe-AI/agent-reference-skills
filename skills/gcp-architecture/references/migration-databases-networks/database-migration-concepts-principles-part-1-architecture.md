@@ -95,7 +95,7 @@ Reasons: full control over every detail; reuse of the capabilities; reduced cost
 ## Notes
 
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
-- Database Migration Service as a migration product is planned for `gcp-hybrid-migration` (planned); Cloud Data Fusion belongs to `gcp-data-pipelines`.
+- Database Migration Service as a migration product belongs to `gcp-databases-relational`; Cloud Data Fusion belongs to `gcp-data-pipelines`.
 - Source: https://docs.cloud.google.com/architecture/database-migration-concepts-principles-part-1 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
