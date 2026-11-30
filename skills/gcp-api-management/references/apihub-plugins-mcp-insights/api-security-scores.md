@@ -10,13 +10,13 @@ This page applies to **Apigee** and **Apigee hybrid**. It describes the risk ass
 
 ### View security scores (REST)
 
-Make a `POST` request to the `securityAssessmentResults:batchCompute` API to get the scores of each deployment of an API.
+Make a `POST` request to the Apigee API method `securityAssessmentResults:batchCompute` to get the scores of each deployment of an API.
 
-Adapted (not in the official docs): added the missing `\` line continuations so the shell runs one `curl` command.
+Adapted (not in the official docs): added the missing `\` line continuations so the shell runs one `curl` command, and the host `apihub.googleapis.com` is replaced with `apigee.googleapis.com`, where the method is defined.
 
 ```bash
 curl -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-"https://apihub.googleapis.com/v1/organizations/APIGEE_ORG/securityAssessmentResults:batchCompute" \
+"https://apigee.googleapis.com/v1/organizations/APIGEE_ORG/securityAssessmentResults:batchCompute" \
 -X POST -H "Content-Type: application/json" -d '
 {
   "profile": "PROFILE_ID",
@@ -39,7 +39,7 @@ Go to **API hub > APIs**, click the API, open the **Security** tab and choose a 
 |---|---|
 | `APIGEE_ORG` | Name of the Apigee organization provisioned in your Google Cloud project. |
 | `PROFILE_ID` | The name of the security profile. |
-| `API_HUB_API_NAME` | The name of the API registered in API hub. |
+| `API_HUB_API_NAME` | The name of the API registered in API hub. The Apigee Discovery document describes `apis` as "The array of API Hub API IDs. Format: `projects/{project}/locations/{location}/apis/{api}`". |
 | `DEPLOYMENT_ID` | The UUID of the API deployment. |
 
 ### Deployments by severity
@@ -80,7 +80,7 @@ The severity of a deployment is a direct mapping of its score range against the 
 - Before you begin: enable and configure the Apigee Advanced API Security add-on for your API hub instance, and grant the required IAM roles and permissions to your principal account (see the multi-gateway Advanced API Security pages in API hub documentation).
 - The weight points assigned to each failure may vary based on the number of assessment checks in your security profile.
 - The **Edit proxy** button is only available for Apigee X and Apigee hybrid deployments; for Apigee Edge Public Cloud, edit the deployment in the Apigee Edge Management Console (Apigee Edge documentation).
-- Suspected error left as written: the request uses the host `apihub.googleapis.com` with the path `v1/organizations/APIGEE_ORG/securityAssessmentResults:batchCompute`; the apihub Discovery document has no such method, while `apigee.organizations.securityAssessmentResults.batchCompute` is in the apigee Discovery document. The host is kept as the source writes it.
+- Corrected from the official docs: the source sends the request to `https://apihub.googleapis.com/v1/organizations/APIGEE_ORG/securityAssessmentResults:batchCompute`. The apihub Discovery document has no such method; the Apigee API Discovery document defines `apigee.organizations.securityAssessmentResults.batchCompute` with root URL `https://apigee.googleapis.com/` and path `v1/organizations/{organizationsId}/securityAssessmentResults:batchCompute` (POST), so the example uses that host. The request body fields (`profile`, `apiHubApis.apis`, `include.resources[].type` with `API_HUB_DEPLOYMENT`) are in its `GoogleCloudApigeeV1BatchComputeSecurityAssessmentResultsRequest`; the source's snake_case `api_hub_apis` is kept.
 - Corrected from the official docs: the block was written as `curl -H "Authorization: ..."` / `"https://..."` / `-X POST -H "Content-Type: application/json" -d '` on separate lines without `\`.
 - The source also shows the Console steps and a screenshot of the security scores.
 - Distance: Advanced API Security profiles and the Apigee API are covered by `gcp-apigee`.

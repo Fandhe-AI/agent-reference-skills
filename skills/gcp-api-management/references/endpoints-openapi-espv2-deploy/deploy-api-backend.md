@@ -61,12 +61,16 @@ config_id is forbidden when rollout_strategy is set to "managed".
 gcloud compute ssh INSTANCE_NAME
 ```
 
-```bash
-sudo docker network create --driver bridge esp_net
-```
+Adapted (not in the official docs): the source prefixes the command with `sudo`; it is removed, so run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
 
 ```bash
-sudo docker run \
+docker network create --driver bridge esp_net
+```
+
+Adapted (not in the official docs): the source prefixes the command with `sudo`; it is removed, so run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
+
+```bash
+docker run \
     --detach \
     --name=YOUR_API_CONTAINER_NAME \
     --net=esp_net \
@@ -75,8 +79,10 @@ sudo docker run \
 
 Then run ESP with the service name (the `host` of your OpenAPI document):
 
+Adapted (not in the official docs): the source prefixes the command with `sudo`; it is removed, so run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
+
 ```bash
-sudo docker run \
+docker run \
     --name=esp \
     --detach \
     --publish=80:8080 \
@@ -133,6 +139,7 @@ To pin a configuration ID add `--version` and either remove `--rollout_strategy=
 - Plain HTTP ports are used in the examples; SSL is covered in the "Enabling SSL for Endpoints" page.
 - Deploying to App Engine flexible, Compute Engine and GKE creates billable resources; try this in a disposable project.
 - Distance: App Engine and Cloud Run are in `gcp-run`; Compute Engine in `gcp-compute`; GKE in `gcp-gke`; Artifact Registry and Cloud Build in `gcp-devops`.
+- Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
 
 ## Related
 

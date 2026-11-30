@@ -179,6 +179,8 @@ securityDefinitions:
 
 OpenAPI 3.x (replace the contents of `openapi.yaml`; use `servers.url` for the service name and remove any `host` field):
 
+Adapted (not in the official docs): `google_jwt`'s `audiences` is written as a one-item list instead of the source's single string.
+
 ```yaml
 openapi: 3.0.4
 info:
@@ -270,7 +272,8 @@ components:
       x-google-auth:
         issuer: "jwt-client.endpoints.sample.google.com"
         jwksUri: "https://www.googleapis.com/service_accounts/v1/jwk/YOUR_SERVICE_ACCOUNT_EMAIL"
-        audiences: "echo.endpoints.sample.google.com"
+        audiences:
+          - "echo.endpoints.sample.google.com"
 
     google_id_token:
       type: "oauth2"
@@ -367,9 +370,11 @@ curl -f -o "/tmp/service_config.json" -H "Authorization: Bearer $(gcloud auth pr
   "https://servicemanagement.googleapis.com/v1/services/SERVICE/configs/CONFIG_ID?view=FULL"
 ```
 
+Adapted (not in the official docs): `--from-file=service_config.json:/tmp/service_config.json` is written `--from-file=service_config.json=/tmp/service_config.json` (`[key=]source`).
+
 ```bash
 kubectl create configmap service-config-configmap \
-  --from-file=service_config.json:/tmp/service_config.json
+  --from-file=service_config.json=/tmp/service_config.json
 ```
 
 Mount the ConfigMap into the container and point ESPv2 at it:
@@ -492,13 +497,15 @@ With `target: "192.0.2.1"` the deploy creates an A-record resolving to that IP; 
 - The source also shows the Console steps for the API key, the PowerShell and Postman variants, and the Java / PHP / Ruby / NodeJS / Go clone steps and per-language `kubectl apply` commands.
 - Plain `http://` and port 80 are used in the sample (`schemes: http`, `http://IP_ADDRESS:80/...`), so the API key is sent unencrypted; the source points to "Enabling SSL for Endpoints" for DNS and SSL. The OpenAPI 2.0 sample's `# - "https"` line is for when you configure SSL.
 - The sample OpenAPI documents require an API key on every operation; the two `/auth/info/*` operations also require a Google JWT or Google ID token with the issuer, `jwks_uri` and audiences shown.
-- Source inconsistency: the prose says to use the flag `--service_config_path`, while the example uses `--service_json_path`. The source's `kubectl create configmap` example uses `--from-file=service_config.json:/tmp/service_config.json` verbatim; it is left unchanged and not verified against `kubectl`.
+- Source inconsistency: the prose says to use the flag `--service_config_path`, while the example uses `--service_json_path`.
 - Adapted from the official docs: the source's download command is `curl -o "/tmp/service_config.json" -H ...` without `-f`; `-f` was added so an HTTP error response is not saved as the service config.
 - Source inconsistency: the DNS example in the source later refers to the A-record as `echo-api.endpoints.my-project-id.cloud.goog` while the example config uses `example-project-12345`. A separate source snippet for the OpenAPI 3.x `servers` object has `x-google-endpoint: {}` indented more deeply than `url`, which is not valid YAML; it is left out because the full OpenAPI 3.x document above already shows the `servers` object.
-- Permissions: ESP and ESPv2 run as the attached service account (the node service account on GKE, usually the Compute Engine default service account; with Workload Identity, the Google service account bound to the pod's Kubernetes service account). If it is the Compute Engine default service account and the service configuration is in the same project, the IAM role steps can be skipped; otherwise see `deploy-api-backend` and the IAM roles `roles/servicemanagement.serviceController` (on the endpoint service configuration) and `roles/cloudtrace.agent` (on the tracing project).
+- Permissions: ESP and ESPv2 run as the attached service account (the node service account on GKE, usually the Compute Engine default service account; with Workload Identity, the Google service account bound to the pod's Kubernetes service account). The source says the IAM role steps can be skipped if it is the Compute Engine default service account and the service configuration is in the same project, because that account "should have enough permissions"; skip them only after checking that the attached service account actually holds the roles (a default service account does not necessarily have them), and otherwise grant them, see `deploy-api-backend` and the IAM roles `roles/servicemanagement.serviceController` (on the endpoint service configuration) and `roles/cloudtrace.agent` (on the tracing project).
 - The source note: for singular or smaller endpoint fleets use `--rollout_strategy=managed` with `SERVICE_NAME`; for large fleets, mount the service configuration.
 - Creating the GKE cluster and the Ingress external IP incur charges; use a disposable project and follow "Deleting an API and API instances" in the source to clean up.
 - Distance: GKE (clusters, Ingress, Workload Identity) is covered by `gcp-gke`; the `gcloud services` commands and Service Management / Service Control REST pages by `gcp-foundation`; DNS and Cloud DNS by `gcp-networking`.
+- Corrected from the official docs: in the OpenAPI 3.x document, `google_jwt` sets `x-google-auth.audiences` to a single string (`audiences: "echo.endpoints.sample.google.com"`); the OpenAPI 3.x extensions reference types `audiences` as `[string]` (https://docs.cloud.google.com/endpoints/docs/openapi/oasv3-extensions, retrieved 2026-11-30, see `oasv3-extensions.md`), and `google_id_token` in the same document uses a list, so it is written as a one-item list.
+- Corrected from the official docs: the `kubectl create configmap` example uses `--from-file=service_config.json:/tmp/service_config.json`. `kubectl create configmap --help` (kubectl v1.33.9) gives the form `[--from-file=[key=]source]`, and with `:` kubectl treats the whole value `service_config.json:/tmp/service_config.json` as one file path and fails to read it, so the key and path are separated with `=`.
 
 ## Related
 

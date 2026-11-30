@@ -38,10 +38,12 @@ gcloud endpoints services add-iam-policy-binding example-service-name \
 
 Remove the IAM role from the member who previously had it.
 
+Adapted (not in the official docs): the source removes `roles/editor`; the role granted to this user above, `roles/servicemanagement.admin`, is removed instead.
+
 ```bash
 gcloud endpoints services remove-iam-policy-binding example-service-name \
   --member='user:example-user@gmail.com' \
-  --role='roles/editor'
+  --role='roles/servicemanagement.admin'
 ```
 
 ```bash
@@ -50,10 +52,12 @@ gcloud endpoints services remove-iam-policy-binding example-service-name \
   --role='roles/servicemanagement.configEditor'
 ```
 
+Adapted (not in the official docs): the source removes `roles/viewer`; the role granted to this group above, `roles/servicemanagement.configEditor`, is removed instead.
+
 ```bash
 gcloud endpoints services remove-iam-policy-binding example-service-name \
       --member='group:example-group@googlegroups.com' \
-      --role='roles/viewer'
+      --role='roles/servicemanagement.configEditor'
 ```
 
 ## Options / Props
@@ -74,7 +78,7 @@ Grantable for a specific service on the Endpoints > Services page, by using the 
 - Capabilities: grant access to principals on a per-service basis, grant a user or service account permission to deploy an updated Endpoints configuration, and grant API users access to enable your API in their own Google Cloud project. Access can be granted at the project level and at the individual Endpoints service level.
 - Although you can grant other roles at the service level, the source recommends the four roles above to manage your API. The Console role list also offers other roles that aren't useful for managing your API.
 - The Service Management roles don't allow users to access the Endpoints > Services page in the Google Cloud console; to allow that, grant Project Viewer or a higher role on the project.
-- Permissive: the first example grants `roles/servicemanagement.admin`, which includes permission to manage access to the API (it can grant further access) in addition to the Service Config Editor, Service Consumer and Service Controller permissions. The revoke example removes `roles/editor` (a project-level role name used as the source writes it).
+- Permissive: the first example grants `roles/servicemanagement.admin`, which includes permission to manage access to the API (it can grant further access) in addition to the Service Config Editor, Service Consumer and Service Controller permissions.
 - Using Google Groups lets you grant or revoke access for a whole group at once and add or remove members without changing the IAM role.
 - Omitted: the Console steps (add members, choose Service Management roles, delete members); the generic templates with `[SERVICE-NAME]`, `[EMAIL-ADDRESS]`, `[ROLE]` placeholders (square brackets are shell glob characters; the concrete examples are kept). To try the commands, use a disposable project first.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/control-api-access (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
@@ -83,6 +87,7 @@ Grantable for a specific service on the Endpoints > Services page, by using the 
 - Source inconsistency: the source says these roles are "Grantable for a specific service"; the IAM role page for Service Management (https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement, retrieved 2026-11-14) lists, for Service Controller (`roles/servicemanagement.serviceController`), "Lowest-level resources where you can grant this role: - Project".
 - Distance: IAM in general (roles, policies, groups) is covered by `gcp-foundation`.
 - Snippet verification: `gcloud endpoints services add-iam-policy-binding` and `remove-iam-policy-binding` exist in gcloud 593.0.0 with `--member` and `--role`.
+- Corrected from the official docs: the revoke examples remove `roles/editor` from the user and `roles/viewer` from the group, while the grant examples gave the user `roles/servicemanagement.admin` and the group `roles/servicemanagement.configEditor`; removing a role the member does not hold leaves the granted access in place, so the examples remove the granted roles.
 
 ## Related
 

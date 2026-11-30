@@ -29,8 +29,10 @@ Adapted (not in the official docs): `--http_port=8081` replaced by `--listener_p
 
 Compute Engine: update the docker image tag from `:1` to `:2` in the `docker run` command.
 
+Adapted (not in the official docs): the source prefixes the command with `sudo`; it is removed, so run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
+
 ```bash
-sudo docker run \
+docker run \
     --detach \
     DOCKER_ARGUMENTS \
     gcr.io/endpoints-release/endpoints-runtime:2 \
@@ -47,13 +49,17 @@ ESPv2 is deployed as a Cloud Run service to manage your application running on C
 - The `gcloud_build_image` script is downloaded from a different location and uses `gcr.io/endpoints-release/endpoints-runtime-serverless:2` as the base image.
 - Startup flags use the environment variable `ESPv2_ARGS` (ESP: `ESP_ARGS`).
 
+Adapted (not in the official docs): the source deploys the base image `gcr.io/endpoints-release/endpoints-runtime-serverless:2`; the image built by `gcloud_build_image` (with the service configuration built in) is deployed instead.
+
 ```bash
 gcloud run deploy CLOUD_RUN_SERVICE_NAME \
---image="gcr.io/endpoints-release/endpoints-runtime-serverless:2" \
+--image="gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID" \
 --allow-unauthenticated \
 --platform managed \
 --project=ESP_PROJECT_ID
 ```
+
+`gcloud_build_image -s CLOUD_RUN_HOSTNAME -c CONFIG_ID -p ESP_PROJECT_ID` uploads the image as `gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID` (see the ESPv2 Cloud Run setup page, `set-up-cloud-run-espv2.md`).
 
 ### Default JWT locations
 
@@ -195,6 +201,9 @@ ESPv2 (copied as the source writes it, including the trailing comma):
 - Source inconsistency: the source's heading says "Serverless platforms (Cloud Run, Cloud Functions, App Engine)"; its introduction says "serverless platforms (Cloud Run, Cloud Run functions, App Engine)". Cloud Functions is now named Cloud Run functions (covered by `gcp-run`).
 - `--platform managed` is not listed in the gcloud 593.0.0 help for `gcloud run deploy`. The published `gcp-run` page for `gcloud run deploy` says "`--platform`, `--cluster` and `--cluster-location` are not listed in this help's SYNOPSIS, but gcloud 593.0.0 accepts them."
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/migrate-to-esp-v2 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
+- Corrected from the official docs: the Cloud Run example deploys `--image="gcr.io/endpoints-release/endpoints-runtime-serverless:2"`, the base image, while the same section says you must build your existing service configuration into a new ESPv2 image and deploy that image, and that `gcloud_build_image` "uses `gcr.io/endpoints-release/endpoints-runtime-serverless:2` as the base image". Deploying the base image would replace the configured image. The example uses the image name that the ESPv2 Cloud Run setup page gives for the script's output (https://docs.cloud.google.com/endpoints/docs/openapi/set-up-cloud-run-espv2, retrieved 2026-11-30).
+- Source inconsistency: the ESPv2 Cloud Run setup page gives the built image as `gcr.io/ESPv2_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-ESPv2_CLOUD_RUN_HOSTNAME-CONFIG_ID`, while the startup options and CORS pages write `gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:CLOUD_RUN_HOSTNAME-CONFIG_ID` without the version; this page follows the setup page, which describes the script output. Use the name of the image that `gcloud_build_image` uploaded.
 
 ## Related
 

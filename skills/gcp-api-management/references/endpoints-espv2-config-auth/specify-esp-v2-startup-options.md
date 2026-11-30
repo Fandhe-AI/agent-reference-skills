@@ -12,8 +12,10 @@ The Extensible Service Proxy V2 (ESPv2) is an Envoy-based proxy that enables Clo
 
 ESPv2 configuration flags for Compute Engine are specified in the `docker run` command. In this example, `--service`, `--rollout_strategy` and `--backend` are the ESPv2 configuration flags.
 
+Adapted (not in the official docs): the source prefixes the command with `sudo`; it is removed, so run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
+
 ```bash
-sudo docker run \
+docker run \
     --detach \
     DOCKER_ARGUMENTS \
     gcr.io/endpoints-release/endpoints-runtime:2 \
@@ -133,7 +135,7 @@ Flags that may be required when ESPv2 is deployed outside Google Cloud.
 | Flag | Description |
 |---|---|
 | `--service_account_key` | Service account key JSON file used to access Google services. If omitted, the proxy contacts the Google Cloud metadata server to fetch an access token. |
-| `--dns_resolver_addresses` | Addresses of DNS resolvers, each `IP_ADDR` or `IP_ADDR:PORT`, separated with a semi-colon (`;`). For `IP_ADDR`, the default DNS port 52 will be used. Example: `--dns_resolver_addresses=127.0.0.1;127.0.0.2;127.0.0.3:8000`. If unset, ESPv2 uses the default resolver configured in `/etc/resolv.conf`. |
+| `--dns_resolver_addresses` | Addresses of DNS resolvers, each `IP_ADDR` or `IP_ADDR:PORT`, separated with a semi-colon (`;`). For `IP_ADDR` without a port, the default DNS port 53 is used (the source writes 52; see Notes). Example: `--dns_resolver_addresses=127.0.0.1;127.0.0.2;127.0.0.3:8000`. If unset, ESPv2 uses the default resolver configured in `/etc/resolv.conf`. |
 | `--backend_dns_lookup_family` | DNS lookup family for all backends: `auto`, `v4only`, `v6only`, `v4preferred` and `all`. Default is `v4preferred`. `auto` is a legacy value equivalent to `v6preferred`. |
 | `--non_gcp` | By default the proxy tries to connect to the Google Cloud Metadata Server to get VM location in the first few requests. Set to `true` to skip this step. |
 
@@ -227,8 +229,8 @@ Each flag can be repeated, for example `--add_request_header=key1=value1 --add_r
 |---|---|
 | `--underscores_in_headers` | Allow header names that contain underscores to pass through. Defaults to `false`. RFC-7230 allows underscores, but the default is a security measure because some systems treat `_` and `-` as interchangeable. |
 | `--envoy_connection_buffer_limit_bytes` | Maximum data buffered for each request/response body, in bytes. If not set, the default is decided by Envoy. |
-| `--disable_normalize_path` | Disable normalization of the `path` HTTP header according to RFC 3986. Recommended to keep enabled if your backend normalizes paths by default. Examples (request path, without normalization, with normalization): `/hello/../world` rejected, `/world`; `/%4A` stays `/%4A`, `/J`; `/%4a` stays `/%4a`, `/J`. Enabled by default. Following RFC 3986, this option does not unescape percent-encoded slashes (see `--disallow_escaped_slashes_in_path`); case normalization is not supported. |
-| `--disable_merge_slashes_in_path` | Disable merging of adjacent slashes in the `path` header. Recommended to keep enabled if your backend merges by default. Examples (request path, without, with): `/hello//world` rejected, `/hello/world`; `/hello///` rejected, `/hello`. Enabled by default. |
+| `--disable_normalize_path` | Disable normalization of the `path` HTTP header according to RFC 3986. By default ESPv2 normalizes paths (leave this flag unset); disable normalization only if your traffic is affected by the behavior. The source recommends keeping normalization enabled if your backend performs path normalization by default. Examples (request path, without normalization, with normalization): `/hello/../world` rejected, `/world`; `/%4A` stays `/%4A`, `/J`; `/%4a` stays `/%4a`, `/J`. Following RFC 3986, this option does not unescape percent-encoded slashes (see `--disallow_escaped_slashes_in_path`); case normalization is not supported. |
+| `--disable_merge_slashes_in_path` | Disable merging of adjacent slashes in the `path` header. By default ESPv2 merges slashes (leave this flag unset); disable merging only if your traffic is affected by the behavior. The source recommends keeping merging enabled if your backend performs merging by default. Examples (request path, without, with): `/hello//world` rejected, `/hello/world`; `/hello///` rejected, `/hello`. |
 | `--disallow_escaped_slashes_in_path` | Disallow requests with escaped percent-encoded slashes (`%2F` or `%2f` as `/`; `%5C` or `%5c` as `\`). For OpenAPI backends such paths are unescaped via a redirect; for gRPC backends they are rejected. Not RFC 3986 compliant, so off by default. If your backend is not RFC 3986 compliant and escapes slashes, you must enable it to prevent path confusion attacks that result in security requirements not being enforced. |
 
 ### JWT authentication
@@ -250,11 +252,14 @@ Configure ESPv2 to fetch remote JWKS with retries.
 - Kubernetes: do NOT surround field values with quotes in config files. For example `--cors_allow_origin="http://example.com"` assigns the string `\"http://example.com\"` instead of `http://example.com`.
 - Applies to ESPv2 (flag set differs from ESP). Flags in "Non-serverless configuration" can not be set on Cloud Run for serverless platforms.
 - `--cors_preset` defaults send `Access-Control-Allow-Origin: *`, which allows any origin unless overridden with `--cors_allow_origin` / `--cors_allow_origin_regex`. `--service_control_network_fail_policy` defaults to `open`: requests are allowed when Service Control cannot be reached (the API keys page recommends `close` when relying on API keys).
-- Suspected errors left as written: `--dns_resolver_addresses` says the default DNS port is 52; the `--cors_allow_methods` Cloud Run script example in the source uses `--cors_allow_method`.
+- Suspected error left as written: the `--cors_allow_methods` Cloud Run script example in the source uses `--cors_allow_method`.
+- Corrected from the official docs: `--dns_resolver_addresses` says "For IP_ADDR, the default DNS port 52 will be used." The ESPv2 implementation at release v2.57.3 defines `DNSDefaultPort = "53"` ("DNSDefaultPort is the default port for DNS protocol.") and appends it to an address without a port (https://github.com/GoogleCloudPlatform/esp-v2/blob/bac7d972f10ad5c147b089266399af67f1687dd3/src/go/configgenerator/clustergen/helpers/dns.go, retrieved 2026-11-30), so the table says 53. The flag's help text in `src/go/startproxy/flags.go` at the same commit also says "the default DNS port 52 will be used".
+- `--disable_normalize_path` and `--disable_merge_slashes_in_path` turn the normalization off; the source says "By default, ESPv2 will normalize paths" and "By default, ESPv2 will merge slashes", and "Disable the feature only if your traffic is affected by the behavior." Its "We recommend keeping this option enabled" refers to the normalization, not to the disable flag.
 - Omitted: the source's `gcloud_build_image` Dockerfile heredoc block (its `COPY` line contains `\ENDPOINTS_SERVICE_PATH` and the block uses `--cors_allow_method`, which does not match the documented flag `--cors_allow_methods`); the source's two path-normalization example tables are summarized in the flag rows; links to the Envoy references and the esp-v2 GitHub `start_proxy.py` help text for additional flag examples are on the source page.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/specify-esp-v2-startup-options (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Container Registry: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." The `gcr.io/ESP_PROJECT_ID/...` image path works only through a `gcr.io` repository in Artifact Registry; "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown" (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr; see `gcp-devops`).
 - Distance: Cloud Run is covered by `gcp-run`; ESPv2 service-config flags belong to this skill.
+- Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
 
 ## Related
 

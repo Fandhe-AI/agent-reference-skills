@@ -147,8 +147,10 @@ security:
 
 To protect specific methods only, add an empty top-level `security: []` and then `security: - api_key: []` on the methods to protect (the source also shows a `/shelves` path example). Redeploy the configuration after editing. Clients pass the key in the `key` query parameter:
 
+Adapted (not in the official docs): the source sends `curl "${ESPv2_CLOUD_RUN_HOSTNAME}/echo?key=${API_KEY}"`; `https://` is added and the path is `/hello`, the path this page's OpenAPI document defines.
+
 ```bash
-curl "${ESPv2_CLOUD_RUN_HOSTNAME}/echo?key=${API_KEY}"
+curl "https://${ESPv2_CLOUD_RUN_HOSTNAME}/hello?key=${API_KEY}"
 ```
 
 ### 4. Deploy the Endpoints configuration
@@ -219,7 +221,7 @@ gcloud run deploy ESPv2_CLOUD_RUN_SERVICE_NAME \
   --project ESPv2_PROJECT_ID
 ```
 
-Grant ESPv2 permission to call Service Management and Service Control (not needed if the ESPv2 Cloud Run instance was deployed without `--service-account`):
+Grant ESPv2 permission to call Service Management and Service Control. The source says this step is not needed if the ESPv2 Cloud Run instance was deployed without `--service-account` (it then runs as the default compute service account); skip it only after checking that the service account shown for the ESPv2 service on the Cloud Run page holds the role, and otherwise grant it to that account:
 
 ```bash
 gcloud projects add-iam-policy-binding ESPv2_PROJECT_ID \
@@ -227,7 +229,7 @@ gcloud projects add-iam-policy-binding ESPv2_PROJECT_ID \
        --role roles/servicemanagement.serviceController
 ```
 
-Grant ESPv2 permission to invoke each backend service (not needed if the ESPv2 service was deployed without `--service-account` and `BACKEND_SERVICE_NAME` is deployed in the `ESPv2_PROJECT_NUMBER` project). Use `hello` for the sample backend; `ESPv2_PROJECT_NUMBER` is the project number (the Default compute service account is used in `--member`):
+Grant ESPv2 permission to invoke each backend service. The source says this step is not needed if the ESPv2 service was deployed without `--service-account` and `BACKEND_SERVICE_NAME` is deployed in the `ESPv2_PROJECT_NUMBER` project; skip it only after checking that the ESPv2 service account can invoke the backend, and otherwise grant `roles/run.invoker` to it. Use `hello` for the sample backend; `ESPv2_PROJECT_NUMBER` is the project number (the Default compute service account is used in `--member`):
 
 ```bash
 gcloud run services add-iam-policy-binding BACKEND_SERVICE_NAME \
@@ -268,7 +270,7 @@ curl --request GET \
 - Best practice from the source: if you rely on API keys to protect the API and user data, set `--service_control_network_fail_policy` to `close` in the ESPv2 startup options (default `open`), so requests with unverifiable (possibly fraudulent) keys are rejected when Service Control cannot be reached.
 - Source inconsistency: the prose says the `api_key` scheme "looks for the API key in the `x-api-key` header", while the YAML defines `name: "key"` with `in: "query"` and the curl example uses `?key=`.
 - Source inconsistency: the example output image name ends with a stray `"` in the source and is not reproduced here.
-- Source inconsistency: the API key example sends `curl "${ESPv2_CLOUD_RUN_HOSTNAME}/echo?key=${API_KEY}"`, but the OpenAPI document on this page defines only `/hello:`, and `ESPv2_CLOUD_RUN_HOSTNAME` is defined as `gateway-12345-uc.a.run.app` (no `https://`); the later request examples use `"https://${ENDPOINTS_HOST}/hello"`.
+- Corrected from the official docs: the API key example sends `curl "${ESPv2_CLOUD_RUN_HOSTNAME}/echo?key=${API_KEY}"`, but the OpenAPI document on this page defines only `/hello:`, and `ESPv2_CLOUD_RUN_HOSTNAME` is defined as `gateway-12345-uc.a.run.app` (no `https://`), so curl would use plain HTTP and send the API key unencrypted; the example uses `https://` and `/hello`, as the later request example `"https://${ENDPOINTS_HOST}/hello"` does.
 - `--platform managed` is not listed in the gcloud 593.0.0 help for `gcloud run deploy` or `gcloud run services add-iam-policy-binding`. The published `gcp-run` page for `gcloud run deploy` says "`--platform`, `--cluster` and `--cluster-location` are not listed in this help's SYNOPSIS, but gcloud 593.0.0 accepts them." Not verified here for `gcloud run services add-iam-policy-binding`.
 - Container Registry: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." The `gcr.io/ESPv2_PROJECT_ID/...` image path works only through a `gcr.io` repository in Artifact Registry; "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown" (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr; see `gcp-devops`).
 - The reservation step deploys a public sample service and the build/deploy steps create billable Cloud Run and Endpoints resources; try this in a disposable project and follow the "Deleting an API and API instances" guide to clean up.

@@ -70,8 +70,10 @@ gcloud endpoints services deploy api_descriptor.pb api_config.yaml api_config_ht
 
 ### Check configuration files and the status page
 
+Adapted (not in the official docs): `--` is added before the command (`kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` in the source).
+
 ```bash
-kubectl exec -ti -c CONTAINER_NAME POD_NAME bash
+kubectl exec -ti -c CONTAINER_NAME POD_NAME -- bash
 ```
 
 ```bash
@@ -101,7 +103,7 @@ curl http://localhost:8090/endpoints_status
 - Service name check: the `--service` value in `deployment.yaml` must match the host name in the `name` property of `api_config.yaml`.
 - Destructive: deleting the service with `gcloud endpoints services delete` takes 30 days for the service to be deleted from Google Cloud, and you cannot reuse the service name during this time. Within those 30 days the service can be restored with `gcloud endpoints services undelete` (see [restore-managed-service.md](https://docs.cloud.google.com/endpoints/docs/openapi/restore-managed-service)). Try this in a disposable project first.
 - Suspected error left as written: the source writes the service configuration file as `service.jso` and the directory as `etc/nginx/endpoints/` (no leading slash).
-- Suspected error left as written: `kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` is written without `--` before the command, as in the source; no verification source here settles whether current `kubectl` accepts it.
+- Corrected from the official docs: the source writes `kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` without `--`. kubectl v1.33.9 rejects it ("exec [POD] [COMMAND] is not supported anymore. Use exec [POD] -- [COMMAND] instead"), and its help gives `kubectl exec (POD | TYPE/NAME) [-c CONTAINER] [flags] -- COMMAND [args...]`.
 - The status page step also requires installing `curl` in the container; the source links https://curl.haxx.se/download.html.
 - The source shows ESP (container `gcr.io/endpoints-release/endpoints-runtime:1`), not ESPv2.
 - Not shown: the Console cluster-creation option and the duplicate `kubectl exec` block for the status page.
