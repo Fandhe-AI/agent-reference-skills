@@ -12,7 +12,7 @@ If you have existing container workloads created using Migrate to Containers ver
 
 - Dockerfile: set the Migrate to Containers version to 1.15.0, insert two `ADD` commands to copy the `logs.yaml` file to the container image, and insert a `RUN` command for the `servicemanager_generate_config` utility.
 - `deployment_spec.yaml`: delete the `hostPath` and `volumeMounts` definitions for `/sys/fs/cgroup`, the `securityContext` definition and the `readinessProbe` definition. You can leave the `mountPath` and `configMap` definitions for `logs-config`, however logging does not currently work with the simplified Linux service manager. Other source pages describe logging with the simplified Linux service manager through `logs.yaml`, which the two `ADD` commands copy into the image; the Linux plan page says that if `logs.yaml` exists, the `ConfigMap` logging settings are ignored (see Notes).
-- Stateful workloads (`StatefulSet`) often mount additional volumes in `spec.containers.volumeMounts`: retain those `volumeMounts` definitions and remove only the ones for `/sys/fs/cgroup`.
+- Stateful workloads (`StatefulSet`) often mount additional volumes in `spec.template.spec.containers[].volumeMounts`: retain those `volumeMounts` definitions and remove only the ones for `/sys/fs/cgroup`.
 
 ### Convert a stateless workload
 
@@ -37,7 +37,7 @@ RUN /servicemanager_generate_config build-all -o /.m4a/
 ENTRYPOINT [ "/.v2k.go" ]
 ```
 
-Open `deployment_spec.yaml` and delete the indicated lines:
+Open `deployment_spec.yaml` and delete the indicated lines (the `...` line stands for the omitted lines between `metadata` and the Pod template `spec`, `spec.template.spec`):
 
 ```text
 apiVersion: apps/v1
@@ -109,43 +109,46 @@ kubectl get pods
 
 Edit the Dockerfile exactly as for a stateless workload, then locate the three sections of `deployment_spec.yaml` and delete only the indicated lines (remove only the `volumeMounts` and `volumes` definitions for `cgroups`). The data volume names in your generated file differ from the example; keep each remaining `volumeMounts[].name` equal to the `name` of a remaining `volumes` entry, as the `cgroups` mount and volume are paired here:
 
-Adapted (not in the official docs): the retained data volume is named `data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5`, the name its `volumeMounts` entry refers to; `claimName` is unchanged.
+Adapted (not in the official docs): the retained data volume is named `data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5`, the name its `volumeMounts` entry refers to; `claimName` is unchanged. `containers` and `volumes` are nested under `spec.template.spec`, the Pod template of the StatefulSet.
 
 ```text
 apiVersion: apps/v1
 kind: StatefulSet
 ...
 spec:
-  containers:
-  - image: gcr.io/PROJECT_NAME/IMAGE_NAME:LABEL
-    name: IMAGE_NAME
+  ...
+  template:
+    spec:
+      containers:
+      - image: gcr.io/PROJECT_NAME/IMAGE_NAME:LABEL
+        name: IMAGE_NAME
 # Delete the following lines:
-    readinessProbe:
-      exec:
-        command:
-        - /code/ready.sh
-    resources: {}
-    securityContext:
-      privileged: true
+        readinessProbe:
+          exec:
+            command:
+            - /code/ready.sh
+        resources: {}
+        securityContext:
+          privileged: true
 # Stop the delete here.
-    volumeMounts:
+        volumeMounts:
 # Delete the following lines:
-    - mountPath: /sys/fs/cgroup
-      name: cgroups
+        - mountPath: /sys/fs/cgroup
+          name: cgroups
 # Stop the delete here.
-    - mountPath: /opt/suitecrm-7.10.5-0/mysql/data
-      name: data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5
-      subPath: opt/suitecrm-7.10.5-0/mysql/data
-  volumes:
+        - mountPath: /opt/suitecrm-7.10.5-0/mysql/data
+          name: data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5
+          subPath: opt/suitecrm-7.10.5-0/mysql/data
+      volumes:
 # Delete the following lines:
-  - hostPath:
-      path: /sys/fs/cgroup
-      type: Directory
-    name: cgroups
+      - hostPath:
+          path: /sys/fs/cgroup
+          type: Directory
+        name: cgroups
 # Stop the delete here.
-  - name: data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5
-    persistentVolumeClaim:
-      claimName: data-pvc-0-1a2-d0af-48b3-9f5e-605fa5
+      - name: data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5
+        persistentVolumeClaim:
+          claimName: data-pvc-0-1a2-d0af-48b3-9f5e-605fa5
 ```
 
 If you are using Migrate to Containers 1.10 or later, skip the `HC_V2K_SERVICE_MANAGER` step; otherwise add the same `env` entry shown for the stateless case (the source shows it again between the container `image` / `name` lines and the `volumeMounts`). Then build the image (`gcloud builds submit`), deploy (`kubectl apply -f deployment_spec.yaml`) and view the pods (`kubectl get pods`) with the same commands as above.
@@ -208,6 +211,7 @@ ENTRYPOINT [ "/.v2k.go" ]
 - Source inconsistency: this page says "logging does not currently work with the simplified Linux service manager", while the enhanced runtime overview (https://docs.cloud.google.com/migrate/containers/docs/autopilot-overview) lists for version 1.8.1 "Added logging support that lets you customize log data written to Cloud Logging", and the Linux migration plan page (https://docs.cloud.google.com/migrate/containers/docs/m2c-cli/linux/customizing-a-migration-plan) says that if `logs.yaml` exists, `ConfigMap` logging settings are ignored. The conversion copies `logs.yaml` into the image (`ADD logs.yaml /code/config/logs/logsArtifact.yaml`).
 - Distance line: `gcp-gke` holds GKE Autopilot clusters; `gcp-devops` holds Cloud Build.
 - Corrected from the official docs: the stateful spec mounts `name: data-pvc-0-1b12-d0af-48b3-9f5e-6c25fa5` under `volumeMounts` but defines the volume as `- name: data-pvc-2-d0af-48b3-9f5e09c25fa5` (with `claimName: data-pvc-0-1a2-d0af-48b3-9f5e-605fa5`), so after the `cgroups` lines are deleted the data mount refers to no volume in the spec; the `cgroups` mount and volume in the same spec share the name `cgroups`. The example renames the volume to the mount's name and keeps the `claimName`.
+- Corrected from the official docs: the source says stateful workloads "mount additional volumes by using the `StatefulSet` in `spec.containers.volumeMounts`", and its stateful excerpt shows, after a `...` line, `spec:` at the left margin with `containers:` and `volumes:` directly under it and no `template:`. A StatefulSet's containers and volumes are in its Pod template (`spec.template.spec`), as in the StatefulSet example on https://docs.cloud.google.com/migrate/containers/docs/mounting-external-volumes, so the text names `spec.template.spec.containers[].volumeMounts` and the excerpt is nested under `spec.template.spec`.
 - Source: https://docs.cloud.google.com/migrate/containers/docs/convert-runtime (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

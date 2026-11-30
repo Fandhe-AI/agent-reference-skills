@@ -58,7 +58,7 @@ kubectl create configmap blocklistcm --from-file=./my-blocklist.yaml
 kubectl describe configmaps
 ```
 
-Edit the `deployment_spec.yaml` created when you migrated the container. Add a volume for the `configmap` under `volumes`.
+Edit the `deployment_spec.yaml` created when you migrated the container. Add a volume for the `configmap` under `volumes` (in the Pod template, `spec.template.spec.volumes`, of the Deployment or StatefulSet in the file; the fragments below show only the keys to add).
 
 Adapted (not in the official docs): corrected the indentation so `name: blocklistvol` is a sibling of `configMap`; the source indents it one column off.
 
@@ -69,7 +69,7 @@ volumes:
   name: blocklistvol # Name of the configmap volume.
 ```
 
-Add a volume mount for the configmap:
+Add a volume mount for the configmap to the container (`spec.template.spec.containers[].volumeMounts`; the `spec` of the fragment is the Pod template spec):
 
 Adapted (not in the official docs): `volumeMounts` is placed in a list item of `containers`, as in the `env` and `image` fragments on this page.
 
