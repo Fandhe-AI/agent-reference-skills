@@ -38,7 +38,7 @@ Guides are hosted at https://googlecloudplatform.github.io/cloud-solutions/migra
 ## Notes
 
 - The table in Options / Props summarizes the source's list of journeys; the source has no such table.
-- The Azure to Google Cloud product-pair migration guides listed in Options / Props are hosted outside Architecture Center (https://googlecloudplatform.github.io/cloud-solutions/migrate-from-azure-to-google-cloud/), not on docs.cloud.google.com, and are not collected in this skill or in `gcp-hybrid-migration` (planned), which covers the migration tooling (Migration Center, Migrate to VMs). Related: Microsoft workloads on Google Cloud (https://cloud.google.com/windows) and the service comparison https://docs.cloud.google.com/free/docs/aws-azure-gcp-service-comparison.
+- The Azure to Google Cloud product-pair migration guides listed in Options / Props are hosted outside Architecture Center (https://googlecloudplatform.github.io/cloud-solutions/migrate-from-azure-to-google-cloud/), not on docs.cloud.google.com, and are not collected in this skill or in `gcp-hybrid-migration`, which covers the migration tooling (Migration Center, Migrate to VMs). Related: Microsoft workloads on Google Cloud (https://cloud.google.com/windows) and the service comparison https://docs.cloud.google.com/free/docs/aws-azure-gcp-service-comparison.
 - Source: https://docs.cloud.google.com/architecture/migration-from-azure-get-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

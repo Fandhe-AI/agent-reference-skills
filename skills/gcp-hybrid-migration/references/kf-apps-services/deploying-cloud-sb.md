@@ -32,10 +32,20 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 gcloud sql databases create servicebroker -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page. The sample password `csbpassword` is replaced by the placeholder `DB_PASSWORD`.
+Type the database user's password at the `read -rs` prompt (no echo, not saved in the shell history); the later steps use the same `DB_PASSWORD` variable. `gcloud sql users create` has no prompt option (in gcloud 593.0.0 only `gcloud sql users set-password` has `--prompt-for-password`), so the password is still an argument of `gcloud`, and other local users can read it in the process list while the command runs.
+
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the database user's password into `DB_PASSWORD`, which the next block uses.
 
 ```bash
-gcloud sql users create csbuser -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}" --password=DB_PASSWORD
+read -rs DB_PASSWORD
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page. The sample password `csbpassword` is replaced by the variable `DB_PASSWORD`, read with `read -rs` in the block above.
+
+```bash
+gcloud sql users create csbuser -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}" --password="${DB_PASSWORD}"
 ```
 
 ### Set up a Google Service Account
@@ -98,9 +108,17 @@ gcloud iam service-accounts add-iam-policy-binding "csb-${CLUSTER_NAME}-sa@${CLU
 
 ### Create the configuration Secret
 
-Replace `DB_PASSWORD` with the database user's password and `BROKER_PASSWORD` with a password for the broker API.
+Type a password for the broker API at the `read -rs` prompt; the heredoc writes the `DB_PASSWORD` and `BROKER_PASSWORD` variables into the file. The values are written unquoted, as in the source, so choose passwords that YAML reads as plain strings (no `: ` or ` #`, and no leading `*`, `&`, `!`, `"` or `'`).
 
-Adapted (not in the official docs): the file is written with `>` instead of appended to with `>>`, and the sample passwords `csbpassword` and `password` are replaced by the placeholders `DB_PASSWORD` and `BROKER_PASSWORD`.
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads a password for the broker API into `BROKER_PASSWORD`, which the heredoc in the next block uses.
+
+```bash
+read -rs BROKER_PASSWORD
+```
+
+Adapted (not in the official docs): the file is written with `>` instead of appended to with `>>`, and the sample passwords `csbpassword` and `password` are replaced by the variables `DB_PASSWORD` and `BROKER_PASSWORD`, read with `read -rs` in the blocks above.
 
 ```bash
 cat << EOF > ./config.yml
@@ -109,12 +127,12 @@ gcp:
   project: ${CLUSTER_PROJECT_ID}
 db:
   host: 127.0.0.1
-  password: DB_PASSWORD
+  password: ${DB_PASSWORD}
   user: csbuser
   tls: false
 api:
   user: servicebroker
-  password: BROKER_PASSWORD
+  password: ${BROKER_PASSWORD}
 EOF
 ```
 
@@ -158,12 +176,12 @@ kubectl get pods -n kf-csb
 
 ### Create the service broker and validate
 
-The user and password must match the Kubernetes secret.
+The user and password must match the Kubernetes secret. The password is an argument of `kf create-service-broker`, so other local users can read it in the process list while the command runs; no other input for it is confirmed.
 
-Adapted (not in the official docs): the sample password `password` is replaced by the placeholder `BROKER_PASSWORD`.
+Adapted (not in the official docs): the sample password `password` is replaced by the variable `BROKER_PASSWORD` read in the configuration step.
 
 ```bash
-kf create-service-broker cloud-service-broker servicebroker BROKER_PASSWORD http://csb-controller.kf-csb/
+kf create-service-broker cloud-service-broker servicebroker "${BROKER_PASSWORD}" http://csb-controller.kf-csb/
 ```
 
 The broker URL is an in-cluster `http://` address, so the broker user and password are sent without TLS. For an `https` broker URL with a self-signed certificate, the Kf controller needs the CA certificate ([customizing-features.md](./customizing-features.md)).
@@ -240,7 +258,7 @@ gcloud iam service-accounts delete "csb-${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Adapted from the official docs: the source creates the Cloud SQL instance, database and user (`gcloud sql instances create`, `gcloud sql databases create`, `gcloud sql users create`) without `--project`, while the service account, the IAM bindings, the instance connection name `${CLUSTER_PROJECT_ID}:${COMPUTE_REGION}:${INSTANCE_NAME}` in `kf-csb.yaml` and the cleanup `gcloud sql instances delete` all use `CLUSTER_PROJECT_ID`. Exporting `CLUSTER_PROJECT_ID` does not change the gcloud `core/project` property, so `--project="${CLUSTER_PROJECT_ID}"` is added to the three create commands.
-- Adapted from the official docs: the source creates the database user `csbuser` with the sample password `csbpassword`, uses `password: password` for the broker API in `config.yml` and in `kf create-service-broker cloud-service-broker servicebroker password ...`, and writes `config.yml` with `cat << EOF >> ./config.yml`, which appends a second copy of the keys when the step is run again. The example uses the placeholders `DB_PASSWORD` and `BROKER_PASSWORD`, overwrites the file with `>`, and removes it after `kubectl create secret`; the passwords then live only in the Kubernetes Secret `csb-secret` in namespace `kf-csb`. The source says to set a secure password for the default `root` user of Cloud SQL for MySQL and to replace the default user and password if desired. Document the database name and user, which are used in later steps. `--password=DB_PASSWORD` is still passed on the `gcloud sql users create` command line, as the source does.
+- Adapted from the official docs: the source creates the database user `csbuser` with the sample password `csbpassword`, uses `password: password` for the broker API in `config.yml` and in `kf create-service-broker cloud-service-broker servicebroker password ...`, and writes `config.yml` with `cat << EOF >> ./config.yml`, which appends a second copy of the keys when the step is run again. The example reads the passwords with `read -rs` into the variables `DB_PASSWORD` and `BROKER_PASSWORD` (so they are not typed into a command line or the heredoc and are not saved in the shell history), overwrites the file with `>`, and removes it after `kubectl create secret`; the passwords then live only in the Kubernetes Secret `csb-secret` in namespace `kf-csb`. The source says to set a secure password for the default `root` user of Cloud SQL for MySQL and to replace the default user and password if desired. Document the database name and user, which are used in later steps. `--password="${DB_PASSWORD}"` and the `kf create-service-broker` password are still passed on the command line, as the source does: the gcloud 593.0.0 help for `gcloud sql users create` lists only `--password=PASSWORD`, while `gcloud sql users set-password` also has `--prompt-for-password` ("Prompt for the Cloud SQL user's password with character echo disabled.").
 - `roles/cloudsql.admin` and `roles/redis.admin` are admin roles granted at project level so the broker can provision instances; the source describes them as the roles required to provision Cloud SQL for MySQL and Memorystore.
 - The Workload Identity member is `${CLUSTER_PROJECT_ID}.svc.id.goog[kf-csb/csb-user]`.
 - Cleanup is destructive (deletes the broker, the `kf-csb` namespace, the Cloud SQL instance and the service account). Try the whole flow in a disposable project first.

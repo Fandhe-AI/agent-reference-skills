@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud vmware node-types describe
 
-Adapted (not in the official docs): in this help text, the `describe` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the description of the `describe` example names the --project / --location flags that the example passes (Notes); the `describe` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the `describe` example passes `--location=us-west1-a`, the location that its description names (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -29,15 +29,16 @@ EXAMPLES
     To describe node type standard-72 in location us-west1-a, run:
 
         $ gcloud vmware node-types describe standard-72 \
-            --location=us-central1 --project=my-project
+            --location=us-west1-a --project=my-project
 
     Or:
 
         $ gcloud vmware node-types describe standard-72 \
             --location=LOCATION
 
-    In the second example, the project and location are taken from gcloud
-    properties core/project and compute/zone.
+    In the second example, the location is passed with --location. When a flag
+    is omitted, the project and location are taken from gcloud properties
+    core/project and compute/zone.
 
 POSITIONAL ARGUMENTS
      Node type resource - node_type. The arguments in this group can be used to
@@ -183,6 +184,8 @@ GCLOUD WIDE FLAGS
 ## Notes
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-30); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-30) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
+- Corrected from the official docs: the `describe` example of `gcloud vmware node-types describe` in `gcloud help` says "To describe node type standard-72 in location us-west1-a" but passes `--location=us-central1`. This page passes `--location=us-west1-a`, the location that the description names; the help takes the location from the `compute/zone` property (Adapted).
+- Adapted from the official docs: in EXAMPLES, a sentence that says the project or location "is taken from gcloud properties" (or that the location "is taken as global") now first says which of --project / --location the example passes, because the example on this page passes those flags; the original sentence follows verbatim after "When a flag is omitted," and describes the behavior when the flag is not given.
 - Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
 - Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30). Release tracks on this page: ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them), and some omit positional arguments that the SYNOPSIS requires; follow the SYNOPSIS.

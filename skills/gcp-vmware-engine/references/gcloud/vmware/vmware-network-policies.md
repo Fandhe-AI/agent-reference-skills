@@ -50,9 +50,11 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively. If the
-    --external-ip-access flag is not specified, it is taken as False.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively. If the --external-ip-access flag is not specified, it is taken
+    as False.
 
 POSITIONAL ARGUMENTS
      VMware Engine Network Policy resource - network_policy. The arguments in
@@ -155,8 +157,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine Network Policy resource - network_policy. The arguments in
@@ -208,7 +212,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the description of the `describe` example names the --project / --location flags that the example passes (Notes); the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -235,8 +239,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine Network Policy resource - network_policy. The arguments in
@@ -330,9 +336,11 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively. The --action field
-    also isn't specified, so its value defaults to ALLOW.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively. The --action field also isn't specified, so its value defaults
+    to ALLOW.
 
 POSITIONAL ARGUMENTS
      VMware Engine External Access Rule resource - external_access_rule. The
@@ -460,8 +468,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine External Access Rule resource - external_access_rule. The
@@ -521,7 +531,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies external-access-rules describe
 
-Adapted (not in the official docs): in this help text, the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`EXTERNAL_ACCESS_RULE_ID`, `NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the description of the `describe` example names the --project / --location flags that the example passes (Notes); the `describe` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`EXTERNAL_ACCESS_RULE_ID`, `NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID, for checking a resource before a change (give it the same project, location and ID as the change; Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -539,7 +549,7 @@ DESCRIPTION
 
 EXAMPLES
     To get a description of an external access firewall rule called
-    my-external-access-rule in project PROJECT_ID and region us-west2
+    EXTERNAL_ACCESS_RULE_ID in project PROJECT_ID and region us-west2
     associated with network policy NETWORK_POLICY_ID, run:
 
         $ gcloud vmware network-policies external-access-rules describe \
@@ -553,8 +563,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine External Access Rule resource - external_access_rule. The
@@ -608,7 +620,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies external-access-rules list
 
-Adapted (not in the official docs): in this help text, the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the `--format` example of `external-access-rules list` passes the required network policy and location (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the description of the `list` example names the --project / --location flags that the example passes (Notes); the `list` example adds `--location=LOCATION`, which the SYNOPSIS requires with the short ID (the project is left as the help gives it) (Notes); the `--format` example of `external-access-rules list` passes the required network policy and location (Notes); the description of the `list` example says "newest to oldest", the order that `--sort-by=~create_time` gives (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -627,7 +639,7 @@ DESCRIPTION
 EXAMPLES
     To list external access firewall rules in your project in the region
     us-west2 associated with network policy my-network-policy, sorted from
-    oldest to newest, run:
+    newest to oldest, run:
 
         $ gcloud vmware network-policies external-access-rules list \
             --location=us-west2 --project=my-project \
@@ -639,8 +651,9 @@ EXAMPLES
             --sort-by=~create_time --network-policy=my-network-policy \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/region respectively.
+    In the second example, the location is passed with --location. When a flag
+    is omitted, the project and the location are taken from gcloud properties
+    core/project and compute/region respectively.
 
     To list custom set of fields of external access firewall rules in a
     project, run:
@@ -734,7 +747,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies external-access-rules update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`EXTERNAL_ACCESS_RULE_ID`, `NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`EXTERNAL_ACCESS_RULE_ID`, `NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the description of the `update` example names the `compute/region` property (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -771,8 +784,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/regions respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine External Access Rule resource - external_access_rule. The
@@ -866,6 +881,8 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies list
 
+Adapted (not in the official docs): in this help text, the description of the `list` example says "newest to oldest", the order that `--sort-by=~create_time` gives (Notes); the rest of the help text is verbatim (see Notes).
+
 ```text
 NAME
     gcloud vmware network-policies list - list VMware Engine network policies
@@ -880,7 +897,7 @@ DESCRIPTION
 
 EXAMPLES
     To list network policies in your project in the region us-west2 sorted from
-    oldest to newest, run:
+    newest to oldest, run:
 
         $ gcloud vmware network-policies list --location=us-west2 \
             --project=my-project --sort-by=~create_time
@@ -966,7 +983,7 @@ GCLOUD WIDE FLAGS
 
 ### gcloud vmware network-policies update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`NETWORK_POLICY_ID`), and adds `--location=LOCATION`, which the SYNOPSIS requires, also in its description; the description of the `update` example names the `compute/region` property (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -996,8 +1013,10 @@ EXAMPLES
             --project=PROJECT_ID \
             --location=LOCATION
 
-    In the second example, the project and the location are taken from gcloud
-    properties core/project and compute/regions respectively.
+    In the second example, the project and the location are passed with
+    --project and --location. When a flag is omitted, the project and the
+    location are taken from gcloud properties core/project and compute/region
+    respectively.
 
 POSITIONAL ARGUMENTS
      VMware Engine Network Policy resource - network_policy. The arguments in
@@ -1137,8 +1156,11 @@ GCLOUD WIDE FLAGS
 
 - The `## Options / Props` table lists the positional arguments and flags of each command as the `gcloud help` text of Google Cloud CLI 593.0.0 gives them: for GA commands, the help text above (`gcloud meta generate-help-docs`, retrieved 2026-11-30); for a command that has no GA version, `gcloud alpha|beta <command> --help` (retrieved 2026-11-30) of the track that carries the EXAMPLES on this page; each description is the first sentence of the help description (as adapted where the help text is marked Adapted), with "Default: ..." moved from `; default=` in the argument heading and, in parentheses, notes from the Corrected lines or a Note in the help. The table does not show which flags are required or mutually exclusive: follow the SYNOPSIS and the group conditions in the help text above (a flag in REQUIRED FLAGS is required only as they say). Defaults, choices and the rest of each description are in the help text above, or in `gcloud alpha|beta <command> --help` for alpha and beta commands.
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `create` / `delete` / `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`EXTERNAL_ACCESS_RULE_ID`, `EXTERNAL_ADDRESS_ID`, `NETWORK_POLICY_ID`, `PRIVATE_CLOUD_ID`, `VMWARE_ENGINE_NETWORK_ID`), also in their descriptions. Examples that omit the `--location` of the resource that the SYNOPSIS requires (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
+- Adapted from the official docs: in EXAMPLES, a sentence that says the project or location "is taken from gcloud properties" (or that the location "is taken as global") now first says which of --project / --location the example passes, because the example on this page passes those flags; the original sentence follows verbatim after "When a flag is omitted," and describes the behavior when the flag is not given.
 - Adapted from the official docs: the two `create` examples of `gcloud vmware network-policies external-access-rules` in `gcloud help` pass `--source-ranges=34.148.30.114/32`, a fixed public IP address, with `--destination-ports=22` and `ALLOW` (the second example omits `--action`, which defaults to `ALLOW`). Running an example after replacing only the other values would allow SSH from an address you may not control, so this page uses the placeholder `SOURCE_CIDR`; replace it with the CIDR of the clients you manage.
 - Corrected from the official docs: the `--format` example of `gcloud vmware network-policies external-access-rules list` in `gcloud help` ("To list custom set of fields of external access firewall rules in a project") passes no network policy, but the SYNOPSIS requires `(--network-policy=NETWORK_POLICY : --location=LOCATION)` and gcloud 593.0.0 rejects the example ("argument (--network-policy : --location): Must be specified."). This page adds `--network-policy=my-network-policy --location=us-west2`, the values of the first `list` example (Adapted).
+- Corrected from the official docs: the descriptions of the `list` examples that pass `--sort-by=~create_time` say "sorted from oldest to newest", but the `--sort-by` description in the same help says that the default order is ascending and that a field prefixed with `~` is sorted in descending order, so these examples list the newest first. This page changes "oldest to newest" to "newest to oldest" in those descriptions and leaves the examples as they are (Adapted).
+- Corrected from the official docs: in EXAMPLES of `update`, `gcloud help` says that the location is taken from the property `compute/regions`, which gcloud does not have; the POSITIONAL ARGUMENTS of the same command name `compute/region`. This page writes `compute/region` (Adapted).
 - Corrected from the official docs (examples for checking before a change): in groups whose examples change resources, the `describe` examples here use `--project=PROJECT_ID` (and placeholders for resource IDs), for checking a resource before a change. The examples in `gcloud help` may name a different resource in the check than in the change, so when you use one for that, give it the same project, location and ID as the change. Other read-only examples keep the project as the help gives it. Those that omit the `--location` that the SYNOPSIS requires with the short ID (gcloud 593.0.0 otherwise fails with "Error parsing [...]") add `--location=LOCATION`.
 - Corrected from the official docs (read-only examples): read-only examples that name the resource by a short ID omit `--location`, which the SYNOPSIS requires with it (gcloud 593.0.0 otherwise fails with "Error parsing [...]"); the examples here add `--location=LOCATION` and leave the project as the help gives it.
 - Corrected from the official docs: `gcloud help` wraps some example lines inside an argument, with a trailing backslash right after a character such as `/`, `,` or `=` and the rest of the argument indented on the next line. A shell removes the backslash and the line break but keeps that indentation, which splits the argument in two (inside single quotes, the backslash and the line break stay in the value), so this page joins those lines and wraps only between arguments (Adapted).

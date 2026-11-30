@@ -322,7 +322,7 @@ DESCRIPTION
 
 EXAMPLES
     To get the information about a private connection resource called
-    my-private-connection in project PROJECT_ID and region us-west1, run:
+    PRIVATE_CONNECTION_ID in project PROJECT_ID and region us-west1, run:
 
         $ gcloud vmware private-connections describe PRIVATE_CONNECTION_ID \
             --location=us-west1 --project=PROJECT_ID

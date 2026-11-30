@@ -88,7 +88,7 @@ Historically many FS organizations built proprietary technologies for competitiv
 
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/fsi/performance-optimization (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Customer results (HSBC, BidFX, Deutsche Bank) and percentages are the source's reported examples and are not generalized here.
-- The source's link for the API management system points to Apigee documentation; Apigee is covered by `gcp-apigee` (planned).
+- The source's link for the API management system points to Apigee documentation; Apigee is covered by `gcp-apigee`.
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Product-level how-to belongs to `gcp-gke` (Kueue), `gcp-data-pipelines` (Dataflow), `gcp-bigquery` (BigQuery sharing), `gcp-databases-relational` (Spanner), `gcp-agent-platform` (grounding, RAG).
 

@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `migrationcenter.projects.locations.assets.aggregateValues`
 
@@ -32,7 +32,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/assets:batchUpdate`
 - Updates the parameters of a list of assets.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `BatchUpdateAssetsRequest` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `BatchUpdateAssetsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: [`BatchUpdateAssetsRequest`](../../rest-schemas/migrationcenter/migrationcenter-1.md#batchupdateassetsrequest) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: [`BatchUpdateAssetsResponse`](../../rest-schemas/migrationcenter/migrationcenter-1.md#batchupdateassetsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.assets.delete`
 
@@ -48,7 +48,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of an asset.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Asset` (v1), `Asset` (v1alpha1)
+- Request: —; Response: [`Asset` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset), [`Asset` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset-v1alpha1)
 
 ### `migrationcenter.projects.locations.assets.list`
 
@@ -56,7 +56,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/assets`
 - Lists all the assets in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListAssetsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListAssetsResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listassetsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.assets.patch`
 
@@ -64,7 +64,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates the parameters of an asset.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Asset` (v1), `Asset` (v1alpha1); Response: `Asset` (v1), `Asset` (v1alpha1)
+- Request: [`Asset` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset), [`Asset` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset-v1alpha1); Response: [`Asset` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset), [`Asset` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#asset-v1alpha1)
 - Request body fields that not every version has (Discovery documents): `awsApiGatewayRestApiDetails`, `awsAppSyncGraphqlApiDetails`, `awsApplicationLoadBalancerDetails`, `awsAthenaWorkGroupDetails`, `awsAutoscalingGroupDetails`, `awsBatchComputeEnvironmentDetails`, `awsCloudFrontDistributionDetails`, `awsDynamodbTableDetails`, `awsEbsVolumeDetails`, `awsEcrRepositoryDetails`, `awsEcsClusterDetails`, `awsEfsFileSystemDetails` and 20 more (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.assets.reportAssetFrames`
@@ -73,7 +73,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/assets:reportAssetFrames`
 - Reports a set of frames.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Frames` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `ReportAssetFramesResponse`
+- Request: [`Frames`](../../rest-schemas/migrationcenter/migrationcenter-1.md#frames) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `ReportAssetFramesResponse`
 
 ### `migrationcenter.projects.locations.assetsExportJobs.create`
 
@@ -121,7 +121,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/discoveryClients`
 - Creates a new discovery client.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `DiscoveryClient` (v1), `DiscoveryClient` (v1alpha1); Response: `Operation`
+- Request: [`DiscoveryClient` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient), [`DiscoveryClient` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.discoveryClients.delete`
@@ -138,7 +138,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of a discovery client.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `DiscoveryClient` (v1), `DiscoveryClient` (v1alpha1)
+- Request: —; Response: [`DiscoveryClient` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient), [`DiscoveryClient` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient-v1alpha1)
 
 ### `migrationcenter.projects.locations.discoveryClients.list`
 
@@ -146,7 +146,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/discoveryClients`
 - Lists all the discovery clients in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListDiscoveryClientsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListDiscoveryClientsResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listdiscoveryclientsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.discoveryClients.patch`
 
@@ -154,7 +154,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates a discovery client.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `DiscoveryClient` (v1), `DiscoveryClient` (v1alpha1); Response: `Operation`
+- Request: [`DiscoveryClient` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient), [`DiscoveryClient` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#discoveryclient-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `recommendedVersions` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.discoveryClients.sendHeartbeat`
@@ -179,7 +179,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of regional settings.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Settings` (v1), `Settings` (v1alpha1)
+- Request: —; Response: [`Settings` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#settings), [`Settings` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#settings-v1alpha1)
 
 ### `migrationcenter.projects.locations.groups.addAssets`
 
@@ -243,7 +243,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/importJobs`
 - Creates an import job.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `ImportJob` (v1), `ImportJob` (v1alpha1); Response: `Operation`
+- Request: [`ImportJob` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importjob), [`ImportJob` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#importjob-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `gcsPayload`, `inlinePayload` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.importJobs.delete`
@@ -260,7 +260,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of an import job.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ImportJob` (v1), `ImportJob` (v1alpha1)
+- Request: —; Response: [`ImportJob` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importjob), [`ImportJob` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#importjob-v1alpha1)
 
 ### `migrationcenter.projects.locations.importJobs.importDataFiles.create`
 
@@ -300,7 +300,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/importJobs`
 - Lists all import jobs.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListImportJobsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListImportJobsResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listimportjobsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.importJobs.patch`
 
@@ -308,7 +308,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates an import job.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `ImportJob` (v1), `ImportJob` (v1alpha1); Response: `Operation`
+- Request: [`ImportJob` (v1)](../../rest-schemas/migrationcenter/migrationcenter-1.md#importjob), [`ImportJob` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#importjob-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `gcsPayload`, `inlinePayload` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.importJobs.run`
@@ -374,7 +374,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/preferenceSets`
 - Creates a new preference set in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `PreferenceSet` (v1), `PreferenceSet` (v1alpha1); Response: `Operation`
+- Request: [`PreferenceSet` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset), [`PreferenceSet` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `databasePreferences`, `regionPreferences` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.preferenceSets.delete`
@@ -391,7 +391,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of a preference set.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `PreferenceSet` (v1), `PreferenceSet` (v1alpha1)
+- Request: —; Response: [`PreferenceSet` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset), [`PreferenceSet` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset-v1alpha1)
 
 ### `migrationcenter.projects.locations.preferenceSets.list`
 
@@ -399,7 +399,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/preferenceSets`
 - Lists all the preference sets in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListPreferenceSetsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListPreferenceSetsResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listpreferencesetsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.preferenceSets.patch`
 
@@ -407,7 +407,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates the parameters of a preference set.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `PreferenceSet` (v1), `PreferenceSet` (v1alpha1); Response: `Operation`
+- Request: [`PreferenceSet` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset), [`PreferenceSet` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#preferenceset-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `databasePreferences`, `regionPreferences` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.relations.get`
@@ -464,7 +464,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/reports`
 - Creates a report.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Report` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
+- Request: [`Report`](../../rest-schemas/migrationcenter/migrationcenter-2.md#report) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes)); Response: `Operation`
 
 ### `migrationcenter.projects.locations.reportConfigs.reports.delete`
 
@@ -480,7 +480,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets details of a single Report.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Report` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`Report`](../../rest-schemas/migrationcenter/migrationcenter-2.md#report) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.reportConfigs.reports.list`
 
@@ -488,7 +488,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/reports`
 - Lists Reports in a given ReportConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListReportsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListReportsResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listreportsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.reportConfigs.reports.reportExportJobs.create`
 
@@ -536,7 +536,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `POST https://migrationcenter.googleapis.com/v1/{+parent}/sources`
 - Creates a new source in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Source` (v1), `Source` (v1alpha1); Response: `Operation`
+- Request: [`Source` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source), [`Source` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `managed` (v1 only); `isManaged` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.sources.delete`
@@ -553,7 +553,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of an error frame.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ErrorFrame` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ErrorFrame`](../../rest-schemas/migrationcenter/migrationcenter-1.md#errorframe) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.sources.errorFrames.list`
 
@@ -561,7 +561,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/errorFrames`
 - Lists all error frames in a given source and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListErrorFramesResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListErrorFramesResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listerrorframesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.sources.get`
 
@@ -569,7 +569,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+name}`
 - Gets the details of a source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Source` (v1), `Source` (v1alpha1)
+- Request: —; Response: [`Source` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source), [`Source` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source-v1alpha1)
 
 ### `migrationcenter.projects.locations.sources.list`
 
@@ -577,7 +577,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `GET https://migrationcenter.googleapis.com/v1/{+parent}/sources`
 - Lists all the sources in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListSourcesResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListSourcesResponse`](../../rest-schemas/migrationcenter/migrationcenter-2.md#listsourcesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `migrationcenter.projects.locations.sources.patch`
 
@@ -585,7 +585,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates the parameters of a source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Source` (v1), `Source` (v1alpha1); Response: `Operation`
+- Request: [`Source` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source), [`Source` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#source-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `managed` (v1 only); `isManaged` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `migrationcenter.projects.locations.updateSettings`
@@ -594,7 +594,7 @@ Base URL: `https://migrationcenter.googleapis.com`. Methods are listed by `id`; 
 - `PATCH https://migrationcenter.googleapis.com/v1/{+name}`
 - Updates the regional-level project settings.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Settings` (v1), `Settings` (v1alpha1); Response: `Operation`
+- Request: [`Settings` (v1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#settings), [`Settings` (v1alpha1)](../../rest-schemas/migrationcenter/migrationcenter-2.md#settings-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `customerConsentForGoogleSalesToAccessMigrationCenter` (v1alpha1 only). Send only the fields of the version you call.
 
 ### Example request
@@ -1154,7 +1154,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1alpha1 of `migrationcenter` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/migrationcenter.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260730) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/migrationcenter.v1.json, v1alpha1 (revision 20260730) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/migrationcenter.v1alpha1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/migrationcenter/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Path variables whose description starts with "Output only" are still required in the URL: they name the resource that the method acts on, so they are `yes` in the Required column: `name` in `migrationcenter.projects.locations.assets.patch`, `name` in `migrationcenter.projects.locations.discoveryClients.patch`, `name` in `migrationcenter.projects.locations.groups.patch`, `name` in `migrationcenter.projects.locations.importJobs.patch`, `name` in `migrationcenter.projects.locations.preferenceSets.patch`, `name` in `migrationcenter.projects.locations.sources.patch`, `name` in `migrationcenter.projects.locations.updateSettings`. The Discovery document gives them the description of the resource field of the same name, and "Output only" applies to that field of the resource, not to the URL. In the parameter tables their description starts with "Required in the URL" in place of the leading "Output only".
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".
 - Source: https://migrationcenter.googleapis.com/$discovery/rest?version=v1, https://migrationcenter.googleapis.com/$discovery/rest?version=v1alpha1 (https://developers.google.com/discovery)

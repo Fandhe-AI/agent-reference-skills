@@ -39,7 +39,7 @@ Introduces a multi-part series on designing, implementing and validating a plan 
 ## Notes
 
 - The table in Options / Props summarizes the source's list of journeys; the source has no such table.
-- The AWS to Google Cloud product-pair migration guides are not distilled here; the EC2 and EKS guides are planned for `gcp-hybrid-migration` (planned), and the other pairs are not collected. Related comparison: https://docs.cloud.google.com/free/docs/aws-azure-gcp-service-comparison.
+- The AWS to Google Cloud product-pair migration guides are not distilled here; the EC2 and EKS guides are in `gcp-hybrid-migration`, and the other pairs (including S3, Lambda and RDS / Aurora) are not collected. Related comparison: https://docs.cloud.google.com/free/docs/aws-azure-gcp-service-comparison.
 - Source: https://docs.cloud.google.com/architecture/migration-from-aws-get-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

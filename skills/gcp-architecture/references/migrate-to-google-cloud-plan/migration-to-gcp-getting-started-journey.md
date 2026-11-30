@@ -66,7 +66,7 @@ Part of the multi-part "Migrate to Google Cloud" series. Helps you plan, design 
 - Source: https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The migration types table in Options / Props summarizes the source's prose; the source has no such table (the first table is the source's).
 - The source's four starting situations are copied as written; private hosting appears in all four.
-- Migration products (Migration Center, Migrate to Virtual Machines) will be covered by `gcp-hybrid-migration` (planned); Database Migration Service belongs to `gcp-databases-relational`.
+- Migration products (Migration Center, Migrate to Virtual Machines) are covered by `gcp-hybrid-migration`; Database Migration Service belongs to `gcp-databases-relational`.
 
 ## Related
 

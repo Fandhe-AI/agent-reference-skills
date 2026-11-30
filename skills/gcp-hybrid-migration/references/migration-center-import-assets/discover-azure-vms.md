@@ -55,10 +55,17 @@ Adapted (not in the official docs): the flags are joined with `\` line continuat
 
 To discover from any computer with access to your Azure account (Linux form). The client secret is an argument of `mcdc`, so other local users and monitoring tools can read it in the process list while the command runs; the source documents no prompt, environment variable or file for it. From the Azure Cloud Shell, use the existing-credentials form above instead, which needs no client secret:
 
-Adapted (not in the official docs): the flags are joined with `\` line continuations and the square brackets are removed; `--subscription` and `--resource-group` are optional and can be omitted. The client secret is read into the variable `CLIENT_SECRET` with `read -rs` (no echo, not saved in the shell history) and passed as `"${CLIENT_SECRET}"`.
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the client secret into `CLIENT_SECRET`, which the next block uses.
 
 ```bash
 read -rs CLIENT_SECRET
+```
+
+Adapted (not in the official docs): the flags are joined with `\` line continuations and the square brackets are removed; `--subscription` and `--resource-group` are optional and can be omitted. The client secret is read into the variable `CLIENT_SECRET` with `read -rs` in the block above (no echo, not saved in the shell history) and passed as `"${CLIENT_SECRET}"`.
+
+```bash
 ./mcdc discover azure --tenant TENANT_ID \
   --client CLIENT_ID \
   --secret "${CLIENT_SECRET}" \

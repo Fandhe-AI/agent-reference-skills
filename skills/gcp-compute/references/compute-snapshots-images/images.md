@@ -56,7 +56,7 @@ gcloud compute images list --project opensuse-cloud --no-standard-images
 - Some guest OS features (for example multiqueue SCSI) exist only on certain OS images; specify them when creating a custom image.
 - Cost: premium OS images (public or custom) incur licensing fees via PAYG or BYOL/BYOS; custom images also incur an image storage charge. Pricing: https://docs.cloud.google.com/compute/disks-image-pricing.
 - Image families group images so you can roll forward or back; a family always points to the latest non-deprecated image (for example the `debian-13` family in the `debian-cloud` project). Custom families let templates and scripts avoid hard-coded image versions; roll back by deprecating the latest image, provided the previous one is not deprecated.
-- Oracle Linux import uses the Migrate to Virtual Machines import tool (VM migration is in the planned `gcp-hybrid-migration`).
+- Oracle Linux import uses the Migrate to Virtual Machines import tool (VM migration is in `gcp-hybrid-migration`).
 - FreeBSD gVNIC support (Preview) is available with release 14.0 and later; for earlier releases create a custom OS image that supports gVNIC or install the driver manually.
 - The source also shows a Console path for listing images.
 - Source: https://docs.cloud.google.com/compute/docs/images (retrieved 2026-11-17; CC BY 4.0, code samples Apache 2.0)

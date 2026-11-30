@@ -77,7 +77,7 @@ gcloud vmware private-clouds vcenter credentials describe \
 - To disable or re-enable all solution user accounts, contact Cloud Customer Care. Passwords are retrieved and reset with the credentials methods; keep them out of source control.
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/private-clouds/vcenter/credentials/describe (gcloud 593.0.0 help)
 - Adapted from the official docs: the reset body was `{ "username": :"USERNAME_ID" }` and the get/reset URLs were bare. The source's `gcloud ... credentials describe/reset --username=USERNAME_ID` examples were omitted (no such flag in the 593.0.0 help).
-- Suspected error left as written in the Discovery-backed REST description: the Discovery document lists `CloudOwner@gve.local` and `zertoadmin@gve.local` as valid usernames besides the five solution users; the source lists only the five.
+- Source inconsistency: the Discovery document lists `CloudOwner@gve.local` and `zertoadmin@gve.local` as valid usernames besides the five solution users; the source lists only the five.
 - Distance: IAM in general is in `gcp-foundation`.
 
 ## Related

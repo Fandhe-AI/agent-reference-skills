@@ -66,7 +66,7 @@ The four phases of a migration (Assess, Plan, Deploy, Optimize) and the help ava
 
 - Source: https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The phases and tools tables in Options / Props summarize the source's prose; the source has no such tables.
-- Migration tool product details (Migration Center, Migrate to Virtual Machines) belong to `gcp-hybrid-migration` (planned), and Database Migration Service to `gcp-databases-relational`; Storage Transfer Service and Transfer Appliance to gcp-storage; BigQuery Migration Service to gcp-bigquery.
+- Migration tool product details (Migration Center, Migrate to Virtual Machines) belong to `gcp-hybrid-migration`, and Database Migration Service to `gcp-databases-relational`; Storage Transfer Service and Transfer Appliance to gcp-storage; BigQuery Migration Service to gcp-bigquery.
 
 ## Related
 

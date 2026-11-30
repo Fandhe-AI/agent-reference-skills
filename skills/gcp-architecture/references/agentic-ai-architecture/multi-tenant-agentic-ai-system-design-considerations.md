@@ -95,7 +95,7 @@ To deploy this reference architecture use the multi-tenant agentic AI Terraform 
 
 - Source: https://docs.cloud.google.com/architecture/multi-tenant-agentic-ai-system (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
-- Product setup belongs to `gcp-agent-platform`, `gcp-security`, `gcp-security-compliance`, `gcp-iac` (Terraform) and `gcp-observability`; API Gateway to `gcp-api-management` (planned).
+- Product setup belongs to `gcp-agent-platform`, `gcp-security`, `gcp-security-compliance`, `gcp-iac` (Terraform) and `gcp-observability`; API Gateway to `gcp-api-management`.
 
 ## Related
 
