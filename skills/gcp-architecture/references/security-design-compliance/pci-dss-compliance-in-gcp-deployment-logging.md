@@ -96,6 +96,7 @@ How to deploy and configure instances from the base image, implement immutable a
 
 ## Notes
 
+- Source inconsistency: the source says "before Access Approval logging, if you opened a ticket with Google Support that required data access, it wouldn't have been tracked in Cloud Audit Logs. Access Approval closes that gap, capturing near real-time logs of manual, targeted access by either support or engineering", after introducing the same logs as Access Transparency; the Access Transparency documentation (https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview, retrieved 2026-11-30) states that "Access Approval lets you authorize requests from Google personnel to access Customer Data, and Access Transparency helps you discover information about when Customer Data is accessed" and that "Access Transparency logs record the actions that Google personnel take when accessing Customer Data." Use Access Transparency for the logs of access by Google personnel, and Access Approval to approve such access before it happens; Access Approval does not replace Access Transparency logging. Both are covered by gcp-security-compliance.
 - Source: https://docs.cloud.google.com/architecture/pci-dss-compliance-in-gcp (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Product names such as "Logging agent" and "Logging and Monitoring" are copied as the source writes them.
 - The table in Options / Props summarizes the source's prose; the source has no such table.

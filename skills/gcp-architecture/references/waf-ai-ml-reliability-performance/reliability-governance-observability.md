@@ -83,6 +83,7 @@ Holistic observability covers infrastructure, application code, data, and model 
 
 ## Notes
 
+- Source inconsistency: the source says to track input-output token counts and model-specific error rates "such as hallucination or query resolution failures" with Model Monitoring on Agent Platform; the Model Monitoring documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview, retrieved 2026-11-30) states that "Model Monitoring lets you run monitoring jobs as needed or on a regular schedule to track the quality of your tabular models", that "Model Monitoring v2 is in Preview", and that v1 supports feature skew and drift detection for categorical and numerical features. Do not rely on Model Monitoring for token counts or hallucination rates of generative models; use the Gen AI evaluation service for output quality, and Cloud Logging and Cloud Monitoring (including the built-in model metrics) for token counts and error rates. Model Monitoring is covered by gcp-agent-platform-ml, and the Gen AI evaluation service by gcp-agent-platform.
 - Product how-to belongs to `gcp-security` and `gcp-foundation` (IAM, audit logs), `gcp-security-compliance`, `gcp-agent-platform-ml` (Model Registry, Model Monitoring), and `gcp-observability`.
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/reliability (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
