@@ -1,0 +1,10 @@
+# vmware-engine-security-dr-blueprints
+
+| Name | Description | Path |
+| --- | --- | --- |
+| Security best practices | Networking, IAM, logging, encryption, backup and DR recommendations | [best-practices-security.md](./best-practices-security.md) |
+| vSAN encryption | GMEK, CMEK, external KMS, key rotation, gcloud and REST; vTPM and shallow re-key | [vsan-encryption.md](./vsan-encryption.md) |
+| DR with VMware SRM | vSphere Replication and SRM deployment | [disaster-recovery-srm.md](./disaster-recovery-srm.md) |
+| DR with JetStream | JetStream DR (Preview), MSA, Cloud Storage | [disaster-recovery-jetstream.md](./disaster-recovery-jetstream.md) |
+| Enterprise blueprint | Architecture Center blueprint: networking, subnets, cost | [vmware-engine-blueprint.md](./vmware-engine-blueprint.md) |
+| Advanced network security | NGFW, DDoS, SSL offloading, egress with load balancers | [gcve-advanced-network-security.md](./gcve-advanced-network-security.md) |
