@@ -15,10 +15,13 @@ Apigee supports two health check approaches, depending on how client traffic rea
 
 Health check path `/healthz/ingress` with request header `User-Agent: GoogleHC`. `$HOST` is the host name defined in the Apigee environment group served by the load balancer.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The leading `$ ` prompt is removed and the response line is shown in a separate `text` fence, so the command can be pasted as is.
 
 ```bash
-$ curl -H 'User-Agent: GoogleHC' "https://${HOST}/healthz/ingress"
+curl -H 'User-Agent: GoogleHC' "https://${HOST}/healthz/ingress"
+```
+
+```text
 Apigee Ingress is healthy
 ```
 
@@ -26,10 +29,13 @@ Apigee Ingress is healthy
 
 Prepend `/healthz/` to the basepath of any valid proxy deployed in the environment and add `User-Agent: GoogleHC`. For a deployed proxy with basepath `/catalog`:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The leading `$ ` prompt is removed and the response line is shown in a separate `text` fence, so the command can be pasted as is.
 
 ```bash
-$ curl -H 'User-Agent: GoogleHC' "https://${HOST}/healthz/catalog"
+curl -H 'User-Agent: GoogleHC' "https://${HOST}/healthz/catalog"
+```
+
+```text
 Server Ready
 ```
 
@@ -37,10 +43,10 @@ Server Ready
 
 Deploy a proxy to the environment (for example basepath `/healthcheck-prod` in the `prod` environment) with your own validation logic and call it as a regular API:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The leading `$ ` prompt is removed so the command can be pasted as is.
 
 ```bash
-$ curl "https://${HOST}/healthcheck-prod"
+curl "https://${HOST}/healthcheck-prod"
 ```
 
 ### Verify PSC health state in Cloud Logging
@@ -73,6 +79,7 @@ resource.type="compute.googleapis.com/NetworkEndpointGroupV2"
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Adapted from the official docs: the source writes the three `curl` commands with a leading `$ ` prompt and the response on the next line; the prompt is removed and the responses (`Apigee Ingress is healthy`, `Server Ready`) are shown in separate `text` fences.
 - Google Cloud load balancers set the correct `User-Agent` header for regional and environment checks; if your own client calls them, set it yourself. For Apigee hybrid, the health check feature is only available for version 1.4 and higher.
 - PSC health check is Preview. The source banner says "This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support."
 - Source inconsistency: the Preview banner in the source is headed "Preview --- BigQuery Connector", although the page section is about PSC health check.
