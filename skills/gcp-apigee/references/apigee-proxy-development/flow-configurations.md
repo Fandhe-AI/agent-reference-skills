@@ -1,0 +1,96 @@
+---
+source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-configurations
+---
+
+# Conditional Flow Configuration
+
+In a conditional flow, policies run only if the flow's condition evaluates to `true` (unlike PreFlow and PostFlow, which always run). This page applies to Apigee and Apigee hybrid (Apigee Edge is documented separately).
+
+## Signature / Usage
+
+### Example 1: a flow for any HTTP GET request
+
+```text
+<ProxyEndpoint name="default">
+  <PreFlow>
+    <Request/>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="Flow-1">
+      <Condition>request.verb="GET"</Condition>
+      <Request/>
+      <Response/>
+    </Flow>
+  </Flows>
+  <PostFlow>
+    <Request/>
+    <Response/>
+  </PostFlow>
+  ...
+</ProxyEndpoint>
+```
+
+### Example 2: flows per resource
+
+An API with weather resources is called with URLs of this form:
+
+```text
+http://myAPIs.myCo.com/weather/reports
+```
+
+```text
+http://myAPIs.myCo.com/weather/forecasts
+```
+
+Conditional flows mapped to those resources use the `proxy.pathsuffix` flow variable:
+
+```text
+<ProxyEndpoint name="default">
+  <PreFlow>
+    <Request/>
+    <Response/>
+  </PreFlow>
+  <Flows>
+    <Flow name="Flow-1">
+      <Condition>(proxy.pathsuffix MatchesPath "/reports")</Condition>
+      <Request/>
+      <Response/>
+    </Flow>
+    <Flow name="Flow-2">
+      <Condition>(proxy.pathsuffix MatchesPath "/forecasts")</Condition>
+      <Request/>
+      <Response/>
+    </Flow>
+  </Flows>
+  <PostFlow>
+    <Request/>
+    <Response/>
+  </PostFlow>
+  ...
+</ProxyEndpoint>
+```
+
+## Options / Props
+
+| Item | Detail |
+|---|---|
+| Executed flows | Only one conditional flow is executed per segment: the first flow whose condition evaluates to `true` |
+| Operators | `\|\|` (OR) and `&&` (AND) |
+| Precedence (as written in the source) | By default, `\|\|` has higher precedence than `&&`; ` A && B \|\| C && D` is evaluated as `A && (B \|\| C) && D` |
+| `request.verb` | Flow variable used in Example 1 |
+| `proxy.pathsuffix` | Flow variable holding the suffix portion of the URL used to access the API proxy (Example 2) |
+
+## Notes
+
+- Parenthesize expressions to change the operator precedence.
+- UI steps (Develop tab > Proxy endpoints > default > add conditional flow with Path and verb; entering `/` in Path matches any request; then attach a Quota policy to `Flow-1` so that it is enforced for `GET` requests only) are in the source; the Console steps are omitted here.
+- With the Quota example, requests of other types do not contribute to the maximum number of requests in the Quota policy.
+- The `ProxyEndpoint` fences are shown as `text` because the source blocks contain `...` elisions; the URL fences are not XML.
+- The precedence statement (`||` above `&&`) is kept as the source writes it.
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-configurations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [what-are-flows.md](./what-are-flows.md)
+- [attaching-policy-proxyendpoint-or-targetendpoint-flow.md](./attaching-policy-proxyendpoint-or-targetendpoint-flow.md)

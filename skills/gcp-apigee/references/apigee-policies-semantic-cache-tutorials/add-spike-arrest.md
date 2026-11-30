@@ -1,0 +1,38 @@
+---
+source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/add-spike-arrest
+---
+
+# Add a SpikeArrest policy (tutorial)
+
+Tutorial that adds the SpikeArrest policy to an existing API proxy to guard the target service against sudden traffic spikes (increased usage, buggy clients or malicious attacks). When the number of requests exceeds the rate limit, the API returns an HTTP `429` error. Applies to Apigee and Apigee hybrid; Apigee Edge is documented separately.
+
+## Signature / Usage
+
+### Default policy XML
+
+The policy created in the Develop tab (default name prefix `SA-`) looks like this.
+
+```xml
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SpikeArrest continueOnError="false" enabled="true" name="SA-">
+    <DisplayName>SA-</DisplayName>
+    <Properties/>
+    <Identifier ref="request.header.some-header-name"/>
+    <MessageWeight ref="request.header.weight"/>
+    <Rate>30ps</Rate>
+</SpikeArrest>
+```
+
+Change the `<Rate>` element to `1pm` (roughly two requests allowed every 60 seconds in the cloud) to see the policy act. Rates are an integer per minute (`pm`) or per second (`ps`).
+
+## Notes
+
+- Requirements: an Apigee installation, a working API proxy with at least one policy attached, and an HTTP API client such as `curl`.
+- Steps in the source (Console): create the policy under Policies (Traffic Management > SpikeArrest), attach it to a step in the Response element of the proxy endpoint `default` PreFlow, edit `<Rate>`, click Save. The source also shows these Console steps; they are not reproduced here.
+- `1pm` is a very low limit used only to demonstrate the policy; typically a much higher limit is used. SpikeArrest uses a smoothing algorithm across multiple message processors, which affects the actual behavior you see; the property inspector `Rate` value and the XML stay in sync.
+- Source inconsistency: the tutorial says "The behavior of SpikeArrest involves a smoothing algorithm across multiple message processors", and its default policy XML has no `<UseEffectiveCount>` element (default `false`, smoothing); the SpikeArrest policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says for `<UseEffectiveCount>` "Although the default value is `false`, Apigee organizations should set this element to `true`." and "Rate smoothing is not supported for Apigee organizations.", and the Quota / SpikeArrest comparison page (https://docs.cloud.google.com/apigee/docs/api-platform/develop/comparing-quota-and-spike-arrest-policies, retrieved 2026-11-30) says "Smoothing is not coordinated across Message Processors." See [spike-arrest-policy.md](../apigee-policies-quota-spike-arrest/spike-arrest-policy.md).
+- Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/add-spike-arrest (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Policy reference: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy
+
+## Related
+
+- [prompt-token-limit-policy.md](./prompt-token-limit-policy.md)
