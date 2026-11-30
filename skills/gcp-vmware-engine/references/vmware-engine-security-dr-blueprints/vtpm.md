@@ -8,13 +8,14 @@ A vTPM is a software-based representation of a physical TPM 2.0 chip that you ad
 
 ## Signature / Usage
 
-The source has no commands for vTPM (it is added in vSphere). The block below is the CMEK key update of the key provider used for VM encryption.
+The source has no commands for vTPM: the key provider, the vTPM device and the re-key are configured in vCenter and the vSphere Client. To find the vCenter of the private cloud, get the connection details of the private cloud (`REGION` is its zone for a standard private cloud, or its region for a stretched private cloud).
+
+Adapted (not in the official docs): the source passes `--private-cloud=PRIVATE_CLOUD_ID`; gcloud 593.0.0 `private-clouds describe` takes the private cloud as the positional `PRIVATE_CLOUD` and rejects `--private-cloud` as an unrecognized argument.
 
 ```bash
-gcloud vmware private-clouds update PC_NAME \
-  --location=ZONE \
-  --encryption-type=CMEK \
-  --kms-key=projects/PROJECT_ID/locations/REGION/keyRings/RING/cryptoKeys/KEY
+gcloud vmware private-clouds describe PRIVATE_CLOUD_ID \
+ --project=PROJECT_ID \
+ --location=REGION
 ```
 
 ### Re-key an encrypted VM after a KMS key rotation
@@ -46,8 +47,8 @@ gcloud vmware private-clouds update PC_NAME \
 ## Notes
 
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-ecosystem/howto-vtpm (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/vmware-engine/docs/vmware-ecosystem/howto-vsan-encryption (same category; `gcloud vmware private-clouds update` with `--encryption-type=CMEK`, verified against gcloud 593.0.0 help).
-- Replace `PC_NAME`, `ZONE`, `PROJECT_ID`, `REGION`, `RING` and `KEY` with your values. Changing the key provider of a running private cloud: try it in a disposable project first.
+- Snippet taken from https://docs.cloud.google.com/vmware-engine/docs/vmware-platform/howto-access-management (`access-management.md` in the vmware-engine-private-cloud-operations category): the read-only `gcloud vmware private-clouds describe` that returns the vCenter connection details. Corrected from the official docs there: the source passes `--private-cloud=PRIVATE_CLOUD_ID`, which gcloud 593.0.0 rejects. The source's `REGION` description ("the region of the private cloud. If this is stretched private cloud, specify the zone for this private cloud") is inverted; a private cloud is in a zone and a stretched private cloud in a region (see the Notes of that page).
+- The private cloud's CMEK setting (`gcloud vmware private-clouds update --encryption-type=CMEK --kms-key=...`) is not a vTPM setting: it sets the Cloud KMS key that protects the vSAN data-at-rest encryption of the whole private cloud (`vsan-encryption.md`). The vSAN encryption page says that if VM Encryption (or vTPM) uses a KMS, each VM must be re-encrypted (shallow re-key) after a KMS key rotation, as in the steps above.
 - VMware documentation linked by the source: Generate New Encryption Keys; Virtual Machine Re-encryption.
 
 ## Related

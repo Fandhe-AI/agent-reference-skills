@@ -10,29 +10,13 @@ A standalone agent forwards vCenter metrics and logs of one private cloud to Clo
 
 ### Configure the agent to access vCenter
 
-Copy the example file, then edit it.
+Copy the example file, then edit the copy in `/opt/bpagent/config/metrics/sources` (keep the key structure of the installed example file).
 
 ```bash
 cp /opt/bpagent/config/metrics/examples/vmware_vcenter.yaml /opt/bpagent/config/metrics/sources
 ```
 
-```yaml
-collection_interval: 1m0s
-connection_info:
-connection_timeout: "30"
-enable_performance_counters: "true"
-host: VCSA_FQDN
-password: SOLUTION_USER_PASSWORD
-performance_counter_end_time: ""
-performance_counter_query_timeout: "15"
-performance_counter_start_time: ""
-port: "443"
-sdk_path: ""
-ssl_config: "No Verify"
-username: SOLUTION_USER_ACCOUNT
-```
-
-`VCSA_FQDN` is the FQDN of the vCenter Server Appliance, `SOLUTION_USER_PASSWORD` the password of the solution user account, `SOLUTION_USER_ACCOUNT` the solution user account the agent uses.
+Set the vCenter connection keys listed under "vCenter connection keys" below: `host` is the FQDN of the vCenter Server Appliance (`VCSA_FQDN`), `username` the solution user account the agent uses (`SOLUTION_USER_ACCOUNT`), and `password` the password of that account (`SOLUTION_USER_PASSWORD`).
 
 ### Configure the agent to report to Google Cloud
 
@@ -79,6 +63,24 @@ systemctl stop bpagent
 ```
 
 ## Options / Props
+
+### vCenter connection keys (`vmware_vcenter.yaml`)
+
+| Key | Value in the source example |
+|-----|-----------------------------|
+| `collection_interval` | `1m0s` |
+| `connection_info` | Empty in the source listing (see Notes) |
+| `connection_timeout` | `"30"` |
+| `enable_performance_counters` | `"true"` |
+| `host` | `VCSA_FQDN` |
+| `password` | `SOLUTION_USER_PASSWORD` |
+| `performance_counter_end_time` | `""` |
+| `performance_counter_query_timeout` | `"15"` |
+| `performance_counter_start_time` | `""` |
+| `port` | `"443"` |
+| `sdk_path` | `""` |
+| `ssl_config` | Not reproduced here (see Notes) |
+| `username` | `SOLUTION_USER_ACCOUNT` |
 
 ### Agent host VM requirements
 
@@ -200,7 +202,7 @@ systemctl stop bpagent
 
 - Prerequisites: enable the Cloud Monitoring API; identify a solution user account and set a strong password; create the agent host VM. To obtain agent binaries and installation steps, contact Cloud Customer Care.
 - The service account needs the **Monitoring Admin** role for metrics and the **Logs Writer** role for logs. Monitoring Admin is broader than the agent needs for writing metrics; the source specifies it. For a VMware VM host, create a JSON key and copy it to `/opt/bpagent/config/destinations/google_cloud`; the same JSON key is used for metrics and logging. Protect the key file and the vCenter password in `vmware_vcenter.yaml` (plain text on the agent host). For Compute Engine hosts Google manages key rotation of the connected service account.
-- `ssl_config: "No Verify"` in the example turns off TLS certificate verification of the vCenter connection.
+- Left out: the source's `vmware_vcenter.yaml` listing. It sets `ssl_config: "No Verify"`, which turns off TLS certificate verification of the vCenter connection while the agent sends the solution user credentials, and the source gives no other `ssl_config` value. The listing is also shown flat (every key at the same indentation directly under `connection_info:`), so which keys belong under `connection_info` cannot be confirmed from the source; keep the structure of the example file installed in `/opt/bpagent/config/metrics/examples/`.
 - The ESXi listener example uses `enable_tls: false` on `0.0.0.0:514`, so syslog is received unencrypted from any source that can reach the port; the source does not add other controls. If you use port `514` for ESXi syslog, keep the target port on the agent `TCP/514` in the ESXi configuration. The `credentials_file` and ESXi entries are shown as the source writes them (indentation as in the source; the second block has no `...` header and is shown as a `text` fragment of `log_agent.yaml`).
 - Caution (source): be aware of your service account key refresh intervals. If your private key expires, generate a new private key and update `log_agent.yaml` with any filename changes.
 - Cost: the standalone agent is at no additional cost, but collected metrics are charged at standard custom metric rates.

@@ -23,10 +23,12 @@ gcloud vmware private-clouds clusters update CLUSTER_ID \
 --update-nodes-config=type=NODE_TYPE,count=NODE_COUNT
 ```
 
+Adapted (not in the official docs): the update mask `node_type_configs.*.node_count` is written in lowerCamelCase, `nodeTypeConfigs.*.nodeCount`.
+
 ```bash
 curl -L -X PATCH -H "Authorization: Bearer TOKEN" \
 -H "Content-Type: application/json" \
-"https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/ZONE/privateClouds/PRIVATE_CLOUD_ID/clusters/CLUSTER_ID?updateMask=node_type_configs.*.node_count" \
+"https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/ZONE/privateClouds/PRIVATE_CLOUD_ID/clusters/CLUSTER_ID?updateMask=nodeTypeConfigs.*.nodeCount" \
 -d '{
 "nodeTypeConfigs": {
   "standard-72" : {
@@ -175,7 +177,7 @@ gcloud vmware private-clouds clusters nodes describe NODE_NAME \
 - Console-only sections (summary page, IP Plan version lookup, subnets, activity logs, vSphere management network) are summarized: the **IP Plan version** field on the private cloud page shows version 1.0 or 2.0 (private clouds created after November 2022 use 2.0); the **Subnets** tab lists management subnets; activity is in Logs Viewer.
 - Omitted blocks: the `gcloud config set` / access-token / Python setup, the Python client functions for listing, resizing, creating, deleting clusters, the REST list-clusters, create-cluster, remove-node and delete-cluster `curl` requests (same shape as the shown ones), and the REST list / describe node `GET` requests. The source also shows the Console steps.
 - Corrected from the official docs: `clusters node list` → `clusters nodes list` (and the missing space in `--project=PROJECT_ID\`). The `<var>` markup in the delete placeholders is dropped.
-- Suspected error left as written: `?updateMask=node_type_configs.*.node_count` (snake_case path, as in the source).
+- Adapted from the official docs: the update request used `?updateMask=node_type_configs.*.node_count` (snake_case paths); the Discovery document gives `updateMask` the `google-fieldmask` format, whose JSON form uses lowerCamelCase field names (`Cluster.nodeTypeConfigs`, `NodeTypeConfig.nodeCount`).
 - Source: https://docs.cloud.google.com/vmware-engine/docs/private-clouds/howto-manage-private-cloud (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Distance line: Privileged Access Manager and IAM roles are in `gcp-foundation` / `gcp-security`; Terraform on Google Cloud is in `gcp-iac`.
 

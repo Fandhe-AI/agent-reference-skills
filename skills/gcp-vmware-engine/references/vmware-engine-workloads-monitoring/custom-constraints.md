@@ -10,9 +10,12 @@ Use Organization Policy custom constraints to restrict specific operations on VM
 
 ### Define a custom constraint
 
+Adapted (not in the official docs): `resourceTypes: RESOURCE_NAME` is written as a one-element list (`resourceTypes` is an array in the Organization Policy v2 API).
+
 ```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
-resourceTypes: RESOURCE_NAME
+resourceTypes:
+- RESOURCE_NAME
 methodTypes:
   - CREATE
   - UPDATE 
@@ -57,13 +60,15 @@ gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 
 Save as `constraint-mgmt-cidr.yaml`:
 
+Adapted (not in the official docs): the condition reads `resource.networkConfig.managementCidr` instead of `resource.managementCidr`.
+
 ```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/custom.privateCloudManagementCidr
 resourceTypes:
 - vmwareengine.googleapis.com/PrivateCloud
 methodTypes:
 - CREATE
-condition: "!resource.managementCidr.startsWith('192.168.0.0')"
+condition: "!resource.networkConfig.managementCidr.startsWith('192.168.0.0')"
 actionType: DENY
 displayName: Restrict private cloud management CIDR
 description: Private clouds must have a management CIDR range starting with 192.168.0.0.
@@ -75,11 +80,13 @@ gcloud org-policies set-custom-constraint constraint-mgmt-cidr.yaml
 
 A CIDR that violates the policy (fails with a custom organization policy violation):
 
+Adapted (not in the official docs): `--location=us-west1-b` and `type=standard-128` are replaced with `--location=us-central1-a` and `type=standard-72` (see Notes).
+
 ```bash
 gcloud vmware private-clouds create testpc \
-    --location=us-west1-b \
+    --location=us-central1-a \
     --cluster=mycluster \
-    --node-type-config=type=standard-128,count=3 \
+    --node-type-config=type=standard-72,count=3 \
     --management-range="10.0.0.0/24" \
     --vmware-engine-network=default \
     --project=PROJECT_ID
@@ -87,11 +94,13 @@ gcloud vmware private-clouds create testpc \
 
 A conforming CIDR (succeeds):
 
+Adapted (not in the official docs): `--location=us-west1-b` and `type=standard-128` are replaced with `--location=us-central1-a` and `type=standard-72` (see Notes).
+
 ```bash
 gcloud vmware private-clouds create testpc \
-    --location=us-west1-b \
+    --location=us-central1-a \
     --cluster=mycluster \
-    --node-type-config=type=standard-128,count=3 \
+    --node-type-config=type=standard-72,count=3 \
     --management-range="192.168.0.0/24" \
     --vmware-engine-network=default \
     --project=PROJECT_ID
@@ -228,6 +237,9 @@ gcloud vmware private-clouds create testpc \
 - The source's policy YAML (`dryRunSpec` and `spec` in one file) is shown as written; the twin says dry-run mode is applied with `--update-mask=dryRunSpec` and the live policy with `--update-mask=spec`.
 - The source also shows the Console steps for creating and enforcing the constraint, policy simulation and tag-conditional rules.
 - Not verified: some fields in the supported-fields table are not in the VMware Engine v1 Discovery document (revision 20261012): `Cluster` has no `disableNodeAdditionDuringUpgrade` or `vsanType`; `AutoscalingSettings` has no `scheduleId`; `AutoscalingPolicy` has no `minNodeCount` or `maxNodeCount`; `ManagementCluster` has no `autoscalingSettings` or `vsanType`; `PrivateCloud` has no `dnsProfile`; and `NetworkConfig` has no `nsxEdgeConfig` or `serviceSubnets`. The table is kept as the source writes it; check that a field exists on the resource before you write a condition on it.
+- Adapted from the official docs: the constraint template wrote `resourceTypes: RESOURCE_NAME` (a string); `GoogleCloudOrgpolicyV2CustomConstraint.resourceTypes` is an array in the Organization Policy v2 Discovery document, and the source's own example writes it as a list.
+- Corrected from the official docs: the example condition was `"!resource.managementCidr.startsWith('192.168.0.0')"`. `PrivateCloud` has no `managementCidr` field in the Discovery document (`vmwareengine` v1); the management CIDR is `PrivateCloud.networkConfig.managementCidr` (`NetworkConfig.managementCidr`: "Management CIDR used by VMware management appliances."), and the supported-fields table above lists `resource.networkConfig.managementCidr`.
+- Adapted from the official docs: the test commands used `--location=us-west1-b` and `--node-type-config=type=standard-128,count=3`. `us-west1` is not in the region table of the node types page (`node-types.md` in the vmware-engine-overview-concepts category), and `standard-128` is not a node type ID given there or in the Discovery document (`NodeType.nodeTypeId`: "For example: standard-72"; `NodeType.displayName`: "For example: ve1-standard-72"). The examples use the zone `us-central1-a` (ve1 and ve2 node types) and `standard-72`, the ID used by the gcloud 593.0.0 help examples. Check the node types available in your zone with `gcloud vmware node-types list --location=ZONE`.
 - Organization policy in general and IAM are covered by `gcp-foundation`.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/custom-constraints (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
