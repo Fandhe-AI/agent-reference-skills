@@ -17,3 +17,8 @@
 | gcloud apihub apis versions operations | 10 commands (alpha, ga); apihub apis versions operations create … | [apihub-apis-versions-operations.md](./apihub-apis-versions-operations.md) |
 | gcloud apihub apis versions specs (part 1) | 6 commands (ga); apihub apis versions specs create … | [apihub-apis-versions-specs-1.md](./apihub-apis-versions-specs-1.md) |
 | gcloud apihub apis versions specs (part 2) | 8 commands (alpha, ga); apihub apis versions specs update … | [apihub-apis-versions-specs-2.md](./apihub-apis-versions-specs-2.md) |
+| gcloud apihub apis versions update | 2 commands (alpha, ga); apihub apis versions update … | [apihub-apis-versions-update.md](./apihub-apis-versions-update.md) |
+| gcloud apihub attributes | 10 commands (alpha, ga); apihub attributes create … | [apihub-attributes.md](./apihub-attributes.md) |
+| gcloud apihub curations | 10 commands (alpha, ga); apihub curations create … | [apihub-curations.md](./apihub-curations.md) |
+| gcloud apihub dependencies | 10 commands (alpha, ga); apihub dependencies create … | [apihub-dependencies.md](./apihub-dependencies.md) |
+| gcloud apihub deployments (part 1) | 4 commands (ga); apihub deployments create … | [apihub-deployments-1.md](./apihub-deployments-1.md) |
