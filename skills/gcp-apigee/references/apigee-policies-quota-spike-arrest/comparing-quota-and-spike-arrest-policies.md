@@ -11,9 +11,9 @@ The Quota, SpikeArrest, PromptTokenLimit, and LLMTokenQuota policies are all use
 Example SpikeArrest policy (attach it before any Quota policy in the ProxyEndpoint Request PreFlow):
 
 ```xml
-<SpikeArrest name="SA-Static-5ps">
-  <Rate>5ps</Rate>
-  <UseEffectiveCount>false</UseEffectiveCount>
+<SpikeArrest name="SA-Static-12pm">
+  <Rate>12pm</Rate>
+  <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
 
@@ -36,6 +36,8 @@ Example SpikeArrest policy (attach it before any Quota policy in the ProxyEndpoi
 - SpikeArrest and PromptTokenLimit are designed to use a Redis best-effort cache that is not replicated, so counts may be lost (for example when cache servers restart). The source recommends against them for use cases that require accurate counting; only the synchronous Quota or LLMTokenQuota policy offers accurate counting across all regions in a given timeframe.
 - Other ways named in the source to protect slow backends: reusable shared flows and chaining API proxies together.
 - Distance: LLMTokenQuota and PromptTokenLimit are AI policies documented in another category of `gcp-apigee`.
+- The example is Example 2 of the SpikeArrest reference (`<UseEffectiveCount>true</UseEffectiveCount>`). The SpikeArrest reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads."
+- Source inconsistency: this page says SpikeArrest "Lets you choose between a *smoothing* algorithm or an effective count algorithm" without a restriction, while the SpikeArrest reference says that smoothing (`<UseEffectiveCount>false</UseEffectiveCount>`, the default) is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads. The table row is kept as the source writes it; smoothing is usable only in Apigee hybrid organizations that do not run production workloads.
 
 ## Related
 

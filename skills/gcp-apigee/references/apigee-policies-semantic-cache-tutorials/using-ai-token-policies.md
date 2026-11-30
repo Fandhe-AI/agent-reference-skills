@@ -12,6 +12,8 @@ Apigee's LLM token policies provide cost control, performance optimization and p
 
 Add this policy to the request flow of your API proxy.
 
+Adapted (not in the official docs): added `<UseEffectiveCount>true</UseEffectiveCount>`.
+
 ```xml
 <PromptTokenLimit continueOnError="false" enabled="true" name="PTL-limitTokens-1">
   <DisplayName>Limit Prompt Tokens</DisplayName>
@@ -19,6 +21,7 @@ Add this policy to the request flow of your API proxy.
   <Rate>1000pm</Rate>
   <!-- Specifies where to get the user's prompt from the request -->
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
+  <UseEffectiveCount>true</UseEffectiveCount>
 </PromptTokenLimit>
 ```
 
@@ -74,6 +77,7 @@ Add an `EnforceOnly` policy to the request flow to check whether the quota was e
 - Reference pages: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy (examples, flow variables, errors); LLMTokenQuota with streaming server-sent events: https://docs.cloud.google.com/apigee/docs/api-platform/develop/server-sent-events#llm-token-quota; REST: https://docs.cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations.apiproducts
 - Source inconsistency: the tutorial "applies to **Apigee** , but not to **Apigee hybrid**"; the PromptTokenLimit and LLMTokenQuota policy references (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy and https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy, retrieved 2026-11-30) both say "This policy is supported on Apigee, and on Apigee hybrid **version 1.16.1 and later**."
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-ai-token-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the tutorial's PromptTokenLimit example has no `<UseEffectiveCount>` element, so it uses the default `false`. The PromptTokenLimit reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The example on this page adds `<UseEffectiveCount>true</UseEffectiveCount>`.
 
 ## Related
 

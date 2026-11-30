@@ -29,6 +29,10 @@ Use Quota to enforce business contracts or SLAs with developers and partners; us
 
 ### Default policy added in the UI
 
+The UI adds the policy with `<UseEffectiveCount>false</UseEffectiveCount>`; for Apigee and for Apigee hybrid organizations running production workloads, set it to `true`.
+
+Adapted (not in the official docs): `<UseEffectiveCount>` changed from `false` to `true`.
+
 ```xml
 <SpikeArrest async="false" continueOnError="false" enabled="true" name="Spike-Arrest-1">
   <DisplayName>Spike Arrest-1</DisplayName>
@@ -36,11 +40,13 @@ Use Quota to enforce business contracts or SLAs with developers and partners; us
   <Identifier ref="request.header.some-header-name"/>
   <MessageWeight ref="request.header.weight"/>
   <Rate>30ps</Rate>
-  <UseEffectiveCount>false</UseEffectiveCount>
+  <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
 
 ### Five requests per second
+
+Smoothing example (`<UseEffectiveCount>false</UseEffectiveCount>`). The source says `false` is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads, so this example applies only to Apigee hybrid organizations that do not run production workloads; elsewhere use `true` (see the next example).
 
 ```xml
 <SpikeArrest name="SA-Static-5ps">
@@ -149,7 +155,7 @@ Adapted (not in the official docs): the `<` in the second `<Condition>` was esca
 | `<Identifier>` | n/a | Optional | String | `ref` (Required): flow variable that groups requests (for example per developer ID or from VerifyAPIKey variables). If the element is empty, one rate limit is enforced for all requests into the proxy. |
 | `<MessageWeight>` | n/a | Optional | Integer | `ref` (Required): flow variable with the message weight. With `<Rate>` `10pm` and a weight of `2`, only five messages per minute are permitted. |
 | `<Rate>` | n/a | Required | Integer | Rate in the form `intps` (per second, smoothed into milliseconds) or `intpm` (per minute, smoothed into seconds); `int` is a positive, non-zero integer. Optional attribute `ref` (flow variable; takes precedence when set in the request, the reverse when it is not set). If `ref` is given with no body value and the client passes no value, the policy throws an error. |
-| `<UseEffectiveCount>` | false | Optional | Boolean | `true`: distributed in a region (counts synchronized across message processors) with a sliding-window algorithm and no smoothing. `false`: token-bucket smoothing. |
+| `<UseEffectiveCount>` | false | Optional | Boolean | `true`: distributed in a region (counts synchronized across message processors) with a sliding-window algorithm and no smoothing. `false`: token-bucket smoothing; not supported for Apigee organizations or for Apigee hybrid organizations running production workloads (see Notes). |
 
 ### `<Rate>` traffic-throttling attributes
 
@@ -202,6 +208,7 @@ Adapted (not in the official docs): the `<` in the second `<Condition>` was esca
 - Corrected from the official docs: the "Identifier" example `<Rate>42pm</Rate/>` was corrected to `<Rate>42pm</Rate>`; the fault rule condition `ratelimit.Spike-Arrest-1.available.count < 1` was written as `... &lt; 1` inside the XML.
 - Policy schemas: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy
 - Distance: the Quota policy is for per-client consumption limits over longer periods.
+- Corrected from the official docs: the source's default policy example sets `<UseEffectiveCount>false</UseEffectiveCount>`, while the same page says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The default policy example on this page uses `true`; the smoothing example (`SA-Static-5ps`) keeps `false` and is limited to Apigee hybrid organizations that do not run production workloads.
 
 ## Related
 

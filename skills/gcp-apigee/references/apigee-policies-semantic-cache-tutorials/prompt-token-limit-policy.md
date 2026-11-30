@@ -26,6 +26,8 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 
 ### Limiting within a single replica
 
+This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (limiting within a single replica). The source says `false` is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads, so this example applies only to Apigee hybrid organizations that do not run production workloads; elsewhere use `true` as in the distributed example.
+
 ```xml
 <PromptTokenLimit continueOnError="false" enabled="true" name="PTL-limitTokens-1">
   <DisplayName></DisplayName>
@@ -52,6 +54,8 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 
 ### Context window size limiting per request
 
+This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (limiting within a single replica, for context window size limiting per request). The source says `false` is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads, so this example applies only to Apigee hybrid organizations that do not run production workloads; elsewhere use `true` as in the distributed example.
+
 ```xml
 <PromptTokenLimit continueOnError="false" enabled="true" name="PTL-limitTokens-1">
   <DisplayName></DisplayName>
@@ -64,6 +68,8 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 ```
 
 ### Rate: five tokens per second
+
+This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (smoothing). The source says `false` is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads, so this example applies only to Apigee hybrid organizations that do not run production workloads; elsewhere use `true` as in the distributed example.
 
 ```xml
 <PromptTokenLimit name="PTL-Static-5ps">
@@ -116,7 +122,7 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 | `<DisplayName>` | Optional | policy `name` | Label in the proxy editor. |
 | `<Identifier>` | Optional | N/A | Groups requests per client (attribute `ref`, required, a flow variable such as `developer.id`). If empty, one rate limit applies to all requests into the API proxy. |
 | `<Rate>` | Required | N/A | Integer tokens per period: `intps` (per second, smoothed into milliseconds) or `intpm` (per minute, smoothed into seconds); `int` must be a positive, non-zero integer. Optional `ref` flow variable; if both `ref` and the body are set, `ref` wins when the variable is set. If `ref` is set, the body is empty and the client passes no value, the policy throws an error. |
-| `<UseEffectiveCount>` | Optional | false | `true`: distributed in a region (counts synchronized across message processors, sliding window). `false`: token bucket algorithm with rate smoothing. Optional `ref` attribute. |
+| `<UseEffectiveCount>` | Optional | false | `true`: distributed in a region (counts synchronized across message processors, sliding window). `false`: token bucket algorithm with rate smoothing; not supported for Apigee organizations or for Apigee hybrid organizations running production workloads (see Notes). Optional `ref` attribute. |
 | `<UserPromptSource>` | Optional | N/A (Example 4 states the default is `{jsonPath('$.messages',request.content,true)}`) | Message template returning a single value of the user prompt text. |
 | `<IgnoreUnresolvedVariables>` | Optional | false | `true` ignores unresolved variables and continues. |
 
@@ -168,6 +174,7 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 - Omitted blocks: the `<Identifier>` Example 1 in the source contains `<Rate>42pm</Rate/>`, which is not well-formed XML and cannot be repaired from the twin alone (reported); Example 4 (default `<UserPromptSource>`), the `<UseEffectiveCount>` `true` snippet, the 12pm snippet, and the `<DisplayName>` blocks (contain `...`) are also omitted.
 - Policy schemas (`.xsd`) are available at https://github.com/apigee/api-platform-samples/tree/master/schemas/policy. See also https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, https://docs.cloud.google.com/apigee/docs/api-platform/develop/rate-limiting and https://docs.cloud.google.com/apigee/docs/api-platform/develop/comparing-quota-and-spike-arrest-policies.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the source's examples for a single replica, context window size limiting per request and the `5ps` rate use `<UseEffectiveCount>false</UseEffectiveCount>`, while the same page (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The examples are kept as the source writes them, and the text before each limits it to Apigee hybrid organizations that do not run production workloads.
 
 ## Related
 

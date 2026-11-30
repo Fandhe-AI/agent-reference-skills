@@ -160,12 +160,14 @@ Add under `<HTTPTargetConnection>`:
 
 ### Custom error code with RaiseFault (response PostFlow)
 
+Adapted (not in the official docs): `contentType` changed from `application/json` to `application/xml` to match the XML payload.
+
 ```xml
 <RaiseFault name="ModelArmorTemplateErrorCodeHandler">
   <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
   <FaultResponse>
       <Set>
-          <Payload contentType="application/json">
+          <Payload contentType="application/xml">
               <ErrorResponse>
                   <Error>
                       <Status>{sanitizationMetadata.errorCode}</Status>
@@ -261,6 +263,7 @@ Expected response shape (the source shows the same shape for all three tests, wi
 - The `RaiseFault` example uses status 401 and reason phrase "Invalid API Key" verbatim; the disable example is a copy of the response policy with `enabled="false"`. The service account granted `roles/iam.serviceAccountUser` at project level can act as service accounts in the project; try this in a disposable project first.
 - Model Armor itself (templates, filters, quotas) belongs to `gcp-security-compliance`; IAM basics to `gcp-foundation`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-model-armor-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Policy reference: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy
+- Corrected from the official docs: the source's RaiseFault example sets `<Payload contentType="application/json">` but the payload is XML (`<ErrorResponse><Error>...`). The RaiseFault policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/raise-fault-policy, retrieved 2026-11-30) says for `contentType`: "If contentType is specified, its value is assigned to the `Content-Type` header." It sets the header only and does not convert the payload, so the example on this page uses `application/xml`.
 
 ## Related
 

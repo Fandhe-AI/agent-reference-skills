@@ -10,6 +10,8 @@ A shared flow combines policies and resources that can be consumed from multiple
 
 ### Policy inside the shared flow
 
+Adapted (not in the official docs): added `<UseEffectiveCount>true</UseEffectiveCount>`.
+
 ```xml
 <SpikeArrest async="false" continueOnError="false" enabled="true" name="Spike-Arrest">
     <DisplayName>Spike Arrest</DisplayName>
@@ -17,6 +19,7 @@ A shared flow combines policies and resources that can be consumed from multiple
     <Identifier ref="request.header.some-header-name"/>
     <MessageWeight ref="request.header.weight"/>
     <Rate>30ps</Rate>
+    <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
 
@@ -89,6 +92,7 @@ curl "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/
 - `$TOKEN` is an OAuth 2.0 access token; `$ORG`, `$ENV`, `$SHAREDFLOW` and `$REV` are environment variables for the request.
 - With Apigee Spaces enabled you can associate a shared flow with a Space when creating it. The source also shows the Console steps (creating, uploading and calling a shared flow), omitted here.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/shared-flows (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's SpikeArrest example has no `<UseEffectiveCount>` element, so it uses the default `false`. The SpikeArrest reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The example on this page adds `<UseEffectiveCount>true</UseEffectiveCount>`.
 
 ## Related
 
