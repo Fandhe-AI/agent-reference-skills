@@ -13,7 +13,7 @@ This page applies to **Apigee** and **Apigee hybrid** (Apigee Edge is documented
 1. The app calls Apigee with the client ID and redirect URI; Apigee validates the client ID and redirects the user's browser to a login page.
 2. The user enters credentials, then gives consent (scope selections).
 3. The login app POSTs the redirect URI, client ID, scope, any user-specific information and a login-success indication to the `/authorizationcode` endpoint of Apigee. The client app never sees this.
-4. Apigee checks the login was successful and that the redirect URI matches the one registered, then generates the authorization code. Example request:
+4. The proxy checks that the request comes from the login app and that the login and consent were successful (the source: "by checking HTTP status or some other means"), and that the redirect URI matches the one registered, then generates the authorization code. The GetAuthCode policy (`GenerateAuthorizationCode`) below has no element that checks the login: the proxy must verify the login app's result with its own policies before GetAuthCode runs, and reject the request when the result cannot be verified. Otherwise anyone can call `/authorizationcode` directly, skip the login page and get a code. Example request:
 
 Adapted (not in the official docs): `http://` changed to `https://`.
 
@@ -26,9 +26,9 @@ https://myorg-test.apigee.net/oauth/authorizationcode?client_id={consumer_key}&r
 
 ### Custom flows
 
-Each `<Step>` names a policy by its `name` attribute: the Steps below call the policies `GetAuthCode` and `GetAccessToken` defined in the next sections. `RedirectToLoginPage` is a policy you supply (for example one that redirects the browser to your login app); this page does not define it.
+Each `<Step>` names a policy by its `name` attribute: the Steps below call the policies `GetAuthCode` and `GetAccessToken` defined in the next sections. `RedirectToLoginPage` is a policy you supply (for example one that redirects the browser to your login app); this page does not define it. `VerifyLoginResult` stands for the policies you supply to verify the login app's result before the code is generated (for example a ServiceCallout policy to your login app or user authentication service, or a JavaScript policy, the mechanisms that access-tokens.md names for validating user credentials); they must raise a fault, for example with a RaiseFault policy, when the login or consent cannot be verified, so that GetAuthCode does not run. This page does not define them.
 
-Adapted (not in the official docs): the Step names `GenerateAuthCode` and `GenerateAccessToken` changed to `GetAuthCode` and `GetAccessToken`, the names of the policies on this page.
+Adapted (not in the official docs): the Step names `GenerateAuthCode` and `GenerateAccessToken` changed to `GetAuthCode` and `GetAccessToken`, the names of the policies on this page, and a `VerifyLoginResult` Step added before `GetAuthCode`.
 
 ```xml
 <Flows>
@@ -49,6 +49,7 @@ Adapted (not in the official docs): the Step names `GenerateAuthCode` and `Gener
          -->
     <Condition>proxy.pathsuffix == "/oauth/authorizationcode"</Condition>
     <Request>
+        <Step><Name>VerifyLoginResult</Name></Step>
         <Step><Name>GetAuthCode</Name></Step>
     </Request>
   </Flow>
@@ -149,6 +150,7 @@ $ curl -H "Authorization: Bearer UAj2yiGAcMZGxfN2DhcUbl9v8WsR" \
 - Corrected from the official docs: the access-token request `curl https://{org_name}-test.apigee.net/oauth/accesstoken?grant_type=authorization_code -X POST -d 'client_id=...&client_secret=...'` has no `code` parameter, and the unquoted `?` fails in zsh. The authorization_code grant requires `code`, and `redirect_uri` when it was sent in the authorization code request (see access-tokens.md); both are added and the URL is quoted.
 - The source shows two `curl` calls for the login redirect and the authorization code (unquoted URLs with `&`) and a second access-token curl using a `/my_oauth_proxy/accesstoken?code=...` URL; they are not reproduced because the unquoted `&` breaks them in a shell.
 - The source also shows a video (recorded with a previous version of the Apigee UI) and a flow diagram.
+- Corrected from the official docs: the source says that when Apigee receives the request from the login app on `/authorizationcode`, "Apigee determines that the login was successful (by checking HTTP status or some other means)", but its `GetAuthCode` flow runs only the GenerateAuthorizationCode policy, with nothing that checks the login. The source says the step is "handled server-side and negotiated between the login app and Apigee" and points to the authorization code sample implementation (https://github.com/apigee/api-platform-samples/tree/master/sample-proxies/oauth-advanced). The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "Avoid exposing unauthenticated API endpoints that issue access tokens, OAuth tokens, JWTs, or other security tokens, or return sensitive data in production environments. API proxy developers are responsible for securing all API endpoints in Apigee using appropriate security policies." The flow on this page adds a `VerifyLoginResult` Step before `GetAuthCode`, and the body states the check as required.
 
 ## Related
 

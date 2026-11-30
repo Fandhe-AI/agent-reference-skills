@@ -48,7 +48,7 @@ Specify RS256, RS384 or RS512 in `<Algorithm>` and provide the private key in `<
 
 ### Generate a token with the implicit grant type
 
-`GenerateJWTAccessTokenImplicitGrant` gives the token the implicit grant type automatically, so `<SupportedGrantTypes>` is not required; `<Algorithm>` is required.
+`GenerateJWTAccessTokenImplicitGrant` gives the token the implicit grant type automatically, so `<SupportedGrantTypes>` is not required; `<Algorithm>` is required. The operation does not authenticate the user: before this policy runs, the proxy must authenticate the user (see the implicit grant in access-tokens.md) and reject the request when that fails.
 
 ```xml
 <OAuthV2 name="generate-policy">
@@ -199,6 +199,7 @@ For generate and refresh, `access_token` is a serialized JWT; a refresh token, r
 - Corrected from the official docs: both RefreshJWTAccessToken samples set `<RefreshTokenExpiresIn ref="kvm.oauth.expires_in">3600000</RefreshTokenExpiresIn>` (1 hour), while the Apigee limits page (https://docs.cloud.google.com/apigee/docs/api-platform/reference/limits, retrieved 2026-11-30) lists "OAuth refresh token expiration" as ">= 1 day, <= 2 years", currently enforced for Apigee and Apigee hybrid. See [limits.md](../apigee-reference-proxy-config/limits.md). The samples use `86400000` (1 day).
 - Corrected from the official docs: the RSA verification example uses `<Algorithm>RS512</Algorithm>`, while every RSA generate and refresh example signs with `<Algorithm>RS256</Algorithm>`, so a token from those examples would not verify. The verification example uses RS256.
 - Corrected from the official docs: the sample response text says "For generate and refresh, `access_token` is a serialized JWT and the refresh token is a traditional opaque token.", while the generate examples use `client_credentials`, which does not mint a refresh token (see access-tokens.md); the sentence is limited to grant types that support refresh tokens.
+- The implicit-grant requirement to authenticate the user before the token is issued is not on the source page. The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "Avoid exposing unauthenticated API endpoints that issue access tokens, OAuth tokens, JWTs, or other security tokens, or return sensitive data in production environments."
 
 ## Related
 

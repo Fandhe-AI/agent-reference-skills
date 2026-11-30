@@ -82,6 +82,7 @@ runtime:
 - Apigee hybrid only: if you set a large token expiration, such as 48 hours, you may see an unexpected increase in disk space usage for Cassandra. Set a shorter expiration (one hour is recommended) with the `ExpiresIn` element of the OAuthV2 policy and/or shorten the three-day post-expiration purge delay with the override above.
 - Tokens: IETF OAuth 2.0 specification https://tools.ietf.org/html/rfc6749.
 - Distance line: Workload Identity Federation and general IAM OAuth for Google Cloud APIs are covered by `gcp-foundation`.
+- When Apigee is the authorization server, the OAuthV2 policy does not authenticate the user: for the password grant it only verifies that `username` and `password` are present (OAuthV2 policy reference, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauthv2-policy, retrieved 2026-11-30), so the password, implicit and authorization code flows need the user authenticated by other policies before the token or code is issued; see access-tokens.md and oauth-v2-policy-authorization-code-grant-type.md.
 
 ## Related
 

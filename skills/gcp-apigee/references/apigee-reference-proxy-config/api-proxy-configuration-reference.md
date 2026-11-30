@@ -90,9 +90,11 @@ The `useTargetUrl="true"` attribute on `Audience` (Apigee hybrid 1.8 and later) 
 
 Outbound client authentication (two-way TLS):
 
+Adapted (not in the official docs): the connection element is written `HTTPTargetConnection` (opening and closing tags) instead of `HttpTargetConnection`.
+
 ```xml
 <TargetEndpoint name="default">
-  <HttpTargetConnection>
+  <HTTPTargetConnection>
         <URL>https://myservice.com</URL>
     <SSLInfo>
       <Enabled>true</Enabled>
@@ -102,7 +104,7 @@ Outbound client authentication (two-way TLS):
       <KeyAlias>myKey</KeyAlias>
       <TrustStore>myTruststore</TrustStore>
     </SSLInfo>
-  </HttpTargetConnection>
+  </HTTPTargetConnection>
 </TargetEndpoint>
 ```
 
@@ -307,7 +309,7 @@ Configure only one of HTTPTargetConnection, LocalTargetConnection (proxy chainin
 - Corrected from the official docs: the create-reference `curl` sends an XML `<ResourceReference>` body without a `Content-Type` header. The Apigee API Discovery document describes a reference (`GoogleCloudApigeeV1Reference`) with the JSON fields `name` ("Required. The resource id of this reference. Values must match the regular expression [\w\s\-.]+."), `refers` ("Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resource_type."), `resourceType` ("Valid values are 'KeyStore' or 'TrustStore'.") and `description` (optional). The REST method is `organizations.environments.references.create`. The page sends that JSON body with `Content-Type: application/json`.
 - Corrected from the official docs: the environment `PUT` uses `curl -Ss -v`, which prints the request headers including the `Authorization` bearer token, and the literal `Bearer TOKEN` while the create-reference call uses `$TOKEN`. `-v` is dropped and both calls use `$TOKEN`.
 - Direct URL RouteRules use plain `http://` targets in the source examples; use `https://` for real backends.
-- The outbound client authentication sample writes `<HttpTargetConnection>`; every other place in the source writes `HTTPTargetConnection`. Left verbatim.
+- Corrected from the official docs: the outbound client authentication sample writes `<HttpTargetConnection>` ... `</HttpTargetConnection>`(the source's prose on `<Authentication>` also writes `<HttpTargetConnection>`), while the source's TargetEndpoint element table and its other XML samples write `HTTPTargetConnection`, and XML element names are case-sensitive, so the example on this page uses `HTTPTargetConnection`.
 - The BasePath default `/` is read from the flattened ProxyEndpoint table in the twin (it sits between the description and `Yes`).
 - Environment-level `SSLInfo.Enforce` set to `true` or `false` overrides the `<Enforce>` value in TargetEndpoint and TargetServer `<SSLInfo>` blocks; if unset, the per-block value applies. The PUT call replaces the environment properties it sends: re-specify existing feature flags, and try it in a disposable environment first.
 - Public CAs are discontinuing the `clientAuth` Extended Key Usage in publicly trusted certificates. Apigee requires `clientAuth` EKU in client certificates for mTLS handshakes (north- and southbound), otherwise mTLS connections fail (see the source's linked blog post).

@@ -73,6 +73,8 @@ curl -H "Content-Type: application/x-www-form-urlencoded" \
   -d "grant_type=password&username=a_username&password=a_password"
 ```
 
+The OAuthV2 policy does not authenticate the user: for `username` and `password` it only verifies that they are present. Before this policy runs, the proxy must validate the user's credentials against your identity provider or credential store (the source names an LDAP or JavaScript policy) and reject the request when validation fails. Without that step, any app with valid client credentials gets an access token for any username and password.
+
 Adapted (not in the official docs): the refresh token lifetime changed from 8 hours (`28800000`) to 1 day (`86400000`), the minimum in the Apigee limits.
 
 ```xml
@@ -88,6 +90,8 @@ Adapted (not in the official docs): the refresh token lifetime changed from 8 ho
 ```
 
 ### Implicit grant
+
+The `GenerateAccessTokenImplicitGrant` operation issues the token without authenticating the user. Before this policy runs, the proxy must authenticate the user and record consent (the source says user credentials are typically validated against a credential store using an LDAP service callout or JavaScript policy) and reject the request when that fails.
 
 The implicit request and the authorization code request pass the app's client ID (consumer key) in the URL, never the Base64 Basic credential, which also contains the client secret.
 
@@ -108,6 +112,8 @@ $ curl -X POST -H 'Content-Type: application/x-www-form-urlencoded' \
 ```
 
 ### Get an authorization code
+
+The `GenerateAuthorizationCode` operation does not authenticate the user. Call it only after the proxy has verified the login and consent result from your login app or user authentication service, and reject the request otherwise (see oauth-v2-policy-authorization-code-grant-type.md).
 
 Adapted (not in the official docs): `client_id=c3FIOG9vSGV4VHo4QzAyg5T1JvNnJoZ3ExaVNyQWw6WjRsanRKZG5lQk9qUE1BVQ` replaced with `client_id=CLIENT_ID`, and `http://my-callback.com` with `https://my-callback.com`.
 
@@ -191,7 +197,7 @@ export CREDENTIALS="$(echo -n 'ns4fQc14Zg4hKFCNaSzArVuwszX95X:ZIjFyTsNgQNyxI' | 
 - `<ExpiresIn>` and `<RefreshTokenExpiresIn>` are in milliseconds in the policy, while `expires_in` is in seconds in the response. Returned expiry values are 1 second less than configured because of transit time and a margin of safety.
 - The authorization_code, password and refresh_token grants mint a refresh token; client_credentials and implicit do not. After a new refresh token is minted, the original is no longer valid. Attributes of an existing token cannot be appended, deleted or modified during `RefreshAccessToken`; use the SetOAuthV2Info policy.
 - A custom attribute set in the OAuthV2 policy is returned as `oauthv2.{policy_name}.{attribute_name}`; an access token generated from an auth code inherits the custom variables set in the auth code.
-- User credentials for the password flow are typically validated against a credential store using an LDAP or JavaScript policy.
+- Corrected from the official docs: the source says only that "User credentials are typically validated against a credential store using an LDAP or JavaScript policy." (password grant) and "... using an LDAP service callout or JavaScript policy." (implicit grant), and its examples show the OAuthV2 policy alone. The OAuthV2 policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauthv2-policy, retrieved 2026-11-30) says for `<UserName>` and `<PassWord>`: "The OAuthV2 policy doesn't do anything else with these credential values; Apigee is simply verifying that they are present. It is up to the API developer to retrieve the values request and send them to an identity provider before the token generation policy executes." The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "Avoid exposing unauthenticated API endpoints that issue access tokens, OAuth tokens, JWTs, or other security tokens, or return sensitive data in production environments." The password, implicit and authorization code sections on this page state the user authentication as a required step before the policy runs.
 - Apigee hashes all OAuth access and refresh tokens in the database; you use non-hashed tokens in API calls.
 - The source recommends passing client_id and client_secret as an HTTP Basic Authorization header (IETF RFC 2617); form parameters are also accepted. The curl examples contain the source's example credentials; keep real secrets out of shell history and source control.
 - Corrected from the official docs: the authorization code token request, the implicit request and the authorization code request use plain `http://` callback URLs (`http://example-callback.com`, `http://callback-example.com`, `http://my-callback.com`), so the code or token would be delivered without TLS; they use `https://`.
