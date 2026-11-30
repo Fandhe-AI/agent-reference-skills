@@ -54,6 +54,12 @@ skills/gcp-vmware-engine/
       vmware/
         README.md
         vmware-<group>.md
+    rest/                                   # 機械生成: Discovery 由来のメソッド表
+      README.md
+      vmwareengine/
+    iam/                                    # 機械生成: IAM roles-permissions
+      README.md
+      vmwareengine-1.md vmwareengine-2.md
     vmware-engine-overview-concepts/        # 11 ページ
     vmware-engine-private-clouds/           # 6 ページ
     vmware-engine-private-cloud-operations/ # 9 ページ
@@ -67,8 +73,8 @@ skills/gcp-vmware-engine/
 手書きの 8 カテゴリが合計 65 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/vmware/` は `gcloud vmware` の 88 コマンド（リリーストラック合算）。ファイルは `vmware-<group>.md`（announcements / datastores / dns-bind-permission / locations / network-peerings / network-policies / networks / node-types / operations / private-clouds-* / private-connections）
-- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は `vmwareengine` API の 1 本
-- `references/iam/`（後続 PR で投入） は `vmwareengine-1.md`（7 ロール・権限索引 113 行）と `vmwareengine-2.md`（権限索引 7 行）。権限は両方のファイルを grep する
+- `references/rest/` `references/rest-schemas/`（後続 PR で投入） は `vmwareengine` API の 1 本
+- `references/iam/` は `vmwareengine-1.md`（7 ロール・権限索引 113 行）と `vmwareengine-2.md`（権限索引 7 行）。権限は両方のファイルを grep する
 
 ## 探索手順
 
@@ -76,16 +82,20 @@ skills/gcp-vmware-engine/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/vmware/README.md` で目的のグループ（`private-clouds` 配下は操作ごとに分かれる）を選ぶ
-3. VMware Engine か VMware solution（VCF）かが不明なとき → `vmware-solution-vcf/overview.md` の比較から入る
-4. 移行の計画・評価全般（Migration Center / Migrate to VMs）は本スキルの範囲外。VMware VM の HCX 移行手順だけが `vmware-engine-workloads-monitoring/` にある
+3. REST（メソッド・パス・パラメータ）→ `references/rest/vmwareengine/vmwareengine.md`、メッセージ型 → `references/rest-schemas/vmwareengine/vmwareengine.md`（後続 PR で投入）
+4. IAM ロール・権限 → `references/iam/README.md` から引く。`vmwareengine-1.md` と `vmwareengine-2.md` の両方を確認する
+5. VMware Engine か VMware solution（VCF）かが不明なとき → `vmware-solution-vcf/overview.md` の比較から入る
+6. 移行の計画・評価全般（Migration Center / Migrate to VMs）は本スキルの範囲外。VMware VM の HCX 移行手順だけが `vmware-engine-workloads-monitoring/` にある
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://vmwareengine.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | `gcloud vmware` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| VMware Engine API の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
+| VMware Engine の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | 概要・Oracle ワークロードのサポート・node types（ve1 / ve2）・ESXi / vCenter / vSAN / NSX / HCX のバージョン・権限モデル・責任分担・可用性・メンテナンス・VLAN / subnet・VPN gateway | vmware-engine-overview-concepts | [references/vmware-engine-overview-concepts/README.md](references/vmware-engine-overview-concepts/README.md) |
 | private cloud の作成・単一ノード・ノードやクラスタの追加削除・capacity allocations・autoscale・CIDR / ファイアウォールポート要件 | vmware-engine-private-clouds | [references/vmware-engine-private-clouds/README.md](references/vmware-engine-private-clouds/README.md) |
 | private cloud の削除と復元・stretched private cloud・solution user・vCenter / NSX Manager のアクセス・identity source・ve1 ハードウェアからの移行・Update center・既知の問題 | vmware-engine-private-cloud-operations | [references/vmware-engine-private-cloud-operations/README.md](references/vmware-engine-private-cloud-operations/README.md) |
@@ -95,7 +105,7 @@ skills/gcp-vmware-engine/
 | セキュリティのベストプラクティス・vSAN 暗号化（GMEK / CMEK / 外部 KMS）・vTPM・SRM / JetStream による DR・ブループリント・NGFW / DDoS / SSL オフロード | vmware-engine-security-dr-blueprints | [references/vmware-engine-security-dr-blueprints/README.md](references/vmware-engine-security-dr-blueprints/README.md) |
 | VMware solution（BYOL の VCF）の概要・アーキテクチャ・ノードネットワーク・容量管理・コンソール / Terraform デプロイ・VCF appliance 追加・既知の問題 | vmware-solution-vcf | [references/vmware-solution-vcf/README.md](references/vmware-solution-vcf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -136,6 +146,6 @@ skills/gcp-vmware-engine/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `vmware`、2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/` `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した場合、コードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・機能は公式 reference で確認する
