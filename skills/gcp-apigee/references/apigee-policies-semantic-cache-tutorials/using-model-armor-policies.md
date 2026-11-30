@@ -157,9 +157,33 @@ Adapted (not in the official docs): `<TemplateName>` uses the placeholders `PROJ
 </SanitizeModelResponse>
 ```
 
-### Extract a variable from the Model Armor response (PostFlow)
+### Handle a template match in a FaultRule
 
-Adapted (not in the official docs): `<Source>` changed from `SanitizeUserPrompt.sanitize-response.response.content` to the `SanitizeUserPrompt.POLICY_NAME.responseFromModelArmor` flow variable of the SanitizeUserPrompt policy `sanitize-prompt`, and the JSONPath reads the `sdp` key of the `filterResults` map instead of `filterResults[1]`.
+The source adds the ExtractVariables and RaiseFault policies below to the response PostFlow. The SanitizeUserPrompt policy `sanitize-prompt` has `continueOnError="false"`, so a prompt that matches the template raises the `FilterMatched` fault in the request flow: the proxy enters the error state and does not return to the normal flow, so no response PostFlow step runs for that request. For a prompt that does not match, a PostFlow RaiseFault with no condition would turn every successful response into an error.
+
+Run both policies instead as Steps of a FaultRule in the ProxyEndpoint, where `sanitize-prompt` is attached. In the error state, the variables of the policy that failed (`SanitizeUserPrompt.sanitize-prompt.*`) are available, and the policy sets `fault.name` to the last part of its fault code (`FilterMatched`) and `SanitizeUserPrompt.sanitize-prompt.failed` to `true`.
+
+Adapted (not in the official docs): the FaultRule is not in the source; it follows the `invalid_key_rule` example of the fault-handling guide (fault-handling.md) and uses the fault name and `.failed` variable from the SanitizeUserPrompt policy reference.
+
+```xml
+<FaultRules>
+  <FaultRule name="model_armor_filter_matched">
+    <Step>
+      <Name>ModelArmorTemplateErrorCodeHandler</Name>
+    </Step>
+    <Step>
+      <Name>ExtractFieldFromMaResponse</Name>
+    </Step>
+    <Condition>(fault.name = "FilterMatched") and (SanitizeUserPrompt.sanitize-prompt.failed = true)</Condition>
+  </FaultRule>
+</FaultRules>
+```
+
+#### Extract a variable from the Model Armor response
+
+The docs do not confirm that this policy can parse `responseFromModelArmor` in the error state, or what it does when the match came from a filter other than SDP (no SDP finding); see Notes.
+
+Adapted (not in the official docs): `<Source>` changed from `SanitizeUserPrompt.sanitize-response.response.content` to the `SanitizeUserPrompt.POLICY_NAME.responseFromModelArmor` flow variable of the SanitizeUserPrompt policy `sanitize-prompt` and the JSONPath reads the `sdp` key of the `filterResults` map instead of `filterResults[1]`; the policy runs from the FaultRule above instead of the response PostFlow.
 
 ```xml
 <ExtractVariables enabled="true" continueOnError="false" async="false" name="ExtractFieldFromMaResponse">
@@ -176,28 +200,27 @@ Adapted (not in the official docs): `<Source>` changed from `SanitizeUserPrompt.
 </ExtractVariables>
 ```
 
-### Custom error code with RaiseFault (response PostFlow)
+#### Custom error code and message in the error response
 
-Adapted (not in the official docs): `contentType` changed from `application/json` to `application/xml` to match the XML payload, and `sanitizationMetadata.errorCode` / `sanitizationMetadata.errorMessage` are given the `SanitizeUserPrompt.sanitize-prompt.` prefix of the SanitizeUserPrompt policy.
+When the template sets a custom error code and message, Model Armor returns them and they populate the `sanitizationMetadata` variables of the policy. An AssignMessage policy run from the FaultRule writes them into the error response that goes back to the client.
+
+Adapted (not in the official docs): the source's `<RaiseFault>` with `<FaultResponse>` attached to the response PostFlow is an AssignMessage policy with the same `<Set>` content and no `<AssignTo>`, run from the FaultRule above; `<ReasonPhrase>Invalid API Key</ReasonPhrase>` was dropped because the AssignMessage policy reference does not list it; `contentType` changed from `application/json` to `application/xml` to match the XML payload; and `sanitizationMetadata.errorCode` / `sanitizationMetadata.errorMessage` are given the `SanitizeUserPrompt.sanitize-prompt.` prefix of the SanitizeUserPrompt policy.
 
 ```xml
-<RaiseFault name="ModelArmorTemplateErrorCodeHandler">
+<AssignMessage name="ModelArmorTemplateErrorCodeHandler">
+  <Set>
+    <Payload contentType="application/xml">
+      <ErrorResponse>
+        <Error>
+          <Status>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorCode}</Status>
+          <Message>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorMessage}</Message>
+        </Error>
+      </ErrorResponse>
+    </Payload>
+    <StatusCode>401</StatusCode>
+  </Set>
   <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
-  <FaultResponse>
-      <Set>
-          <Payload contentType="application/xml">
-              <ErrorResponse>
-                  <Error>
-                      <Status>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorCode}</Status>
-                      <Message>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorMessage}</Message>
-                  </Error>
-              </ErrorResponse>
-          </Payload>
-          <StatusCode>401</StatusCode>
-          <ReasonPhrase>Invalid API Key</ReasonPhrase>
-      </Set>
-  </FaultResponse>
-</RaiseFault>
+</AssignMessage>
 ```
 
 ### Test: RAI match
@@ -220,7 +243,7 @@ curl -X POST "https://$RUNTIME_HOSTNAME/API_PROXY_NAME" -H "Content-Type: applic
 }'
 ```
 
-Expected response shape (the source shows the same shape for all three tests, with different `...MatchesFound` values):
+Expected response shape without the FaultRule above (the default fault response; the source shows the same shape for all three tests, with different `...MatchesFound` values):
 
 ```json
 {
@@ -278,21 +301,24 @@ Expected response shape (the source shows the same shape for all three tests, wi
 - Left out because broken and not repairable from the twin alone: the `"templateMetadata"` JSON snippet (unbalanced nested braces and a trailing comma) used to set `customPromptSafetyErrorCode` 1099 and `customPromptSafetyErrorMessage` "Prompt not allowed". Also left out: the Console steps for creating the proxy from the Proxy with Model Armor template, editing and deploying (service account, Intermediate or Comprehensive environment, revision 1), the malicious-URI and prompt-injection curl commands and responses (same shape as the RAI test), and the target URL for `gemini-2.0-flash-001:generateContent`.
 - SanitizeUserPrompt attaches to the proxy endpoint `default` RequestPreFlow and SanitizeModelResponse to the target endpoint `default` Response PreFlow. For SSE `EventFlow`, set `<ContinuousScan>` to `true` to check the whole stream, or leave it `false` (default) to check each event; with `true`, SDP de-identified (redacted) text is not delivered and there is no limit on total response tokens.
 - Limitations: Model Armor is not available in all regions; token limits per filter can reduce accuracy; `.pdf` and other file types are not supported as prompt input; the policies use LLM APIs, which can add latency in the 100s of milliseconds. In Apigee hybrid, support is limited to installations on Google Cloud Platform.
-- The `RaiseFault` example uses status 401 and reason phrase "Invalid API Key" verbatim; the disable example is a copy of the response policy with `enabled="false"`.
+- The custom error example keeps the source's status 401; the disable example is a copy of the response policy with `enabled="false"`.
 - Model Armor itself (templates, filters, quotas) belongs to `gcp-security-compliance`; IAM basics to `gcp-foundation`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-model-armor-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Policy reference: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy
-- Corrected from the official docs: the source's RaiseFault example sets `<Payload contentType="application/json">` but the payload is XML (`<ErrorResponse><Error>...`). The RaiseFault policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/raise-fault-policy, retrieved 2026-11-30) says for `contentType`: "If contentType is specified, its value is assigned to the `Content-Type` header." It sets the header only and does not convert the payload, so the example on this page uses `application/xml`.
+- Corrected from the official docs: the source's RaiseFault example sets `<Payload contentType="application/json">` but the payload is XML (`<ErrorResponse><Error>...`). The RaiseFault policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/raise-fault-policy, retrieved 2026-11-30) says for `contentType`: "If contentType is specified, its value is assigned to the `Content-Type` header." It sets the header only and does not convert the payload, so the example on this page uses `application/xml`. The AssignMessage policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy, retrieved 2026-11-30), which applies to the AssignMessage form on this page, says the same of `<Payload>`: "If specified, the value of `contentType` is assigned to the `Content-Type` HTTP header."
 - Corrected from the official docs: the source's ExtractVariables example reads `<Source>SanitizeUserPrompt.sanitize-response.response.content</Source>` with `<IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>`, but no policy sets that variable. The SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) lists `SanitizeUserPrompt.POLICY_NAME.responseFromModelArmor` ("Specifies the json response from Model Armor."), so the example reads `SanitizeUserPrompt.sanitize-prompt.responseFromModelArmor` (`sanitize-prompt` is the name this page gives the SanitizeUserPrompt policy; see the next Corrected line about the policy names). To read the result of the SanitizeModelResponse check instead, use `SanitizeModelResponse.POLICY_NAME.responseFromModelArmor` (here `SanitizeModelResponse.sanitize-response.responseFromModelArmor`) from the SanitizeModelResponse policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy, retrieved 2026-11-30), which "When `<ContinuousScan>` is set to `true`, contains the most recent response."
 - Corrected from the official docs: the source's JSONPath is `$.sanitizationResult.filterResults[1].sdpFilterResult.inspectResult.findings[0].infoType`. The Model Armor `SanitizationResult` reference (https://docs.cloud.google.com/model-armor/reference/rest/v1/SanitizationResult, retrieved 2026-11-30) types `filterResults` as `map (key: string, value: object (FilterResult))` and says: "Results for all filters where the key is the filter name - either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp"." It is an object keyed by filter name, not an array, so the index `[1]` does not select a filter result. The example reads the Sensitive Data Protection result (`sdpFilterResult.inspectResult.findings[0].infoType`, with `<VariablePrefix>sdp</VariablePrefix>`), so the path uses the `sdp` key: `$.sanitizationResult.filterResults.sdp.sdpFilterResult.inspectResult.findings[0].infoType`. The same reference lists `findings[]` under `SdpInspectResult` and `infoType` ("Name of Sensitive Data Protection info type for this finding.") under `SdpFinding`.
 - Corrected from the official docs: the source's RaiseFault example reads `{sanitizationMetadata.errorCode}` and `{sanitizationMetadata.errorMessage}` with no policy namespace, and nothing sets those variables (`<IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>` leaves them empty). The policy references define `SanitizeUserPrompt.POLICY_NAME.sanitizationMetadata.errorCode` / `.errorMessage` (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy) and `SanitizeModelResponse.POLICY_NAME.sanitizationMetadata.errorCode` / `.errorMessage` (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy), both described as "Custom overridden Error code if present in Model Armor response." (retrieved 2026-11-30). The source's step adds `customPromptSafetyErrorCode` and `customPromptSafetyErrorMessage` to the template metadata, which apply to the prompt check, so the example uses the SanitizeUserPrompt policy `sanitize-prompt`; for the response check use the `SanitizeModelResponse.` names with the name of your SanitizeModelResponse policy.
-- The source attaches this RaiseFault policy to the response PostFlow. The fault-handling guide (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/fault-handling, retrieved 2026-11-30) says: "When an API proxy encounters an error, regardless of how it occurs, it exits the normal flow pipeline, enters an error state, and returns an error message to the client app. Once the API proxy enters the error state, it cannot return processing back to the normal flow pipeline." With `continueOnError="false"` (as in the SanitizeUserPrompt example above), a prompt that matches the template raises a fault in the request flow (the test responses in the source return `"errorcode": "steps.sanitize.user.prompt.FilterMatched"`), so a response PostFlow step does not run for that request; the tutorial does not show where to read the variables in that case (fault rules are described in [fault-handling.md](../apigee-flow-variables-faults/fault-handling.md)).
+- Corrected from the official docs: the source attaches the ExtractVariables policy and the RaiseFault policy `ModelArmorTemplateErrorCodeHandler` to the response PostFlow. The fault-handling guide (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/fault-handling, retrieved 2026-11-30) says: "When an API proxy encounters an error, regardless of how it occurs, it exits the normal flow pipeline, enters an error state, and returns an error message to the client app. Once the API proxy enters the error state, it cannot return processing back to the normal flow pipeline." With `continueOnError="false"`, a prompt that matches the template raises a fault in the request flow (the test responses return `"errorcode": "steps.sanitize.user.prompt.FilterMatched"`), so the PostFlow steps never see a match, and on a normal response the unconditional RaiseFault would replace every successful response with an error. The page runs both policies from a ProxyEndpoint FaultRule with the condition `(fault.name = "FilterMatched") and (SanitizeUserPrompt.sanitize-prompt.failed = true)`. The SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) lists the fault code `steps.sanitize.user.prompt.response.FilterMatched` and says of `fault.name`: "The fault name is the last part of the fault code."; it documents `SanitizeUserPrompt.POLICY_NAME.failed` (example `SanitizeUserPrompt.sanitize-prompt.failed = true`). The fault-handling guide says that in the error state the variables of the policy that failed are available. The RaiseFault policy became an AssignMessage policy without `<AssignTo>`, following the fault-handling guide's "typical AssignMessage policy configuration" for a FaultRule (`<Set>` with `<Payload>` and `<StatusCode>401</StatusCode>`), of which it says: "Notice that it does not specify an `<AssignTo>` element. This means it will assign to the ambient message, depending on where the policy is attached."; `<ReasonPhrase>` is not in the AssignMessage policy reference and was dropped. The FaultRule runs the AssignMessage policy before the ExtractVariables policy, so the custom error response does not depend on the extraction. Not confirmed in the docs: whether the ExtractVariables policy succeeds here. The ExtractVariables policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/extract-variables-policy, retrieved 2026-11-30) says "you can use it to extract information from any variable" but also "If `<Source>` cannot be resolved, or resolves to a non-message type, the policy will fail to respond.", and lists `steps.extractvariables.InvalidJSONPath` for a JSON path that the payload does not have (a match from a filter other than SDP has no SDP finding).
 - Corrected from the official docs: "Assign the IAM `Service Account User` role to the service account" with `gcloud projects add-iam-policy-binding $PROJECT --member="serviceAccount:SERVICE_ACCOUNT_NAME@$PROJECT.iam.gserviceaccount.com" --role="roles/iam.serviceAccountUser"` — this lets the service account act as every service account in the project, and the permission that deployment needs belongs to the deployer. The Apigee Google authentication overview (https://docs.cloud.google.com/apigee/docs/api-platform/security/google-auth/overview, retrieved 2026-11-30) says: "Give the user who will do the deployment (the deployer) the `iam.serviceAccounts.actAs` permission on the service account." The page grants `roles/iam.serviceAccountUser` to the deployer on `ma-client` only. The command was checked with the parser of the bundled gcloud 593.0.0 (no API call).
 - Adapted from the official docs: the source's role bindings use `SERVICE_ACCOUNT_NAME` and say "Replace `SERVICE_ACCOUNT_NAME` with the name of the service account created in the previous step."; the commands on this page use `ma-client`, the name in the source's create example.
 - Corrected from the official docs: "`RUNTIME_HOSTNAME` is the IP address of your Apigee instance." — the Apigee feature summary (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/apigee-feature-summary, retrieved 2026-11-30) says "Each instance exposes an HTTPS endpoint via self-signed certificate.", so `curl https://IP_ADDRESS/...` fails certificate verification. The Apigee MCP quickstart (https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-quickstart, retrieved 2026-11-30) defines the same variable as "the hostname of your Apigee runtime"; the page uses an environment group hostname.
 - Corrected from the official docs: the policy XML in the source writes `<TemplateName>projects/$PROJECT/locations/$LOCATION/templates/$TEMPLATE_NAME</TemplateName>`. The shell does not process policy XML; the source's own edit step says "Change the value of the **<TemplateName>** element to reflect your Google Cloud project ID and the name and location of your template.", and the SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) templates it with flow variables (`projects/{organization.name}/locations/{system.region.name}/templates/{id}`). The page uses placeholders to replace. The `export TEMPLATE_NAME=TEMPLATE_NAME` line is from the source ("Save the template name as an environment variable").
 - Corrected from the official docs: the source names both the SanitizeUserPrompt policy and the SanitizeModelResponse policy `sanitize-response`, and the proxy attaches both. A step refers to a policy by name; the shared flow bundle configuration reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/shared-flow-bundle-configuration-reference, retrieved 2026-11-30) says of a step's `<Name>`: "This element's value should be the same as the item's unique identifier, such as a policy's name attribute value." The page names the SanitizeUserPrompt policy `sanitize-prompt`, as in the SanitizeUserPrompt policy reference's fault variable example (`SanitizeUserPrompt.sanitize-prompt.failed = true`), and keeps `sanitize-response` for SanitizeModelResponse.
+- Source inconsistency: the SanitizeUserPrompt policy reference writes the `FilterMatched` fault code as `steps.sanitize.user.prompt.response.FilterMatched` in its runtime errors table, while the tutorial's test responses show `steps.sanitize.user.prompt.FilterMatched`; both end in `FilterMatched`, the value of `fault.name`. Its example fault rule uses the outer condition `(sanitizeuserprompt.failed = true)`, while its fault variables table documents `SanitizeUserPrompt.POLICY_NAME.failed`; the FaultRule on this page uses the table's form.
 
 ## Related
 
 - [using-ai-token-policies.md](./using-ai-token-policies.md)
 - [semantic-cache-lookup-policy.md](./semantic-cache-lookup-policy.md)
+- [fault-handling.md](../apigee-flow-variables-faults/fault-handling.md)
+- [sanitize-user-prompt-policy.md](../apigee-policies-ai-llm/sanitize-user-prompt-policy.md)
