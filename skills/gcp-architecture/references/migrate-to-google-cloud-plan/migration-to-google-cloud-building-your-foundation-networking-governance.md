@@ -66,12 +66,13 @@ Questions: How can you ensure users support and meet compliance needs and align 
 
 | Method | Use |
 |---|---|
-| Security marks | Classify resources for Security Command Center insights; enforce policies on groups |
+| Security marks | Classify resources for Security Command Center insights; enforce policies on groups; since April 15, 2025 marks no longer affect how Security Health Analytics processes assets (use muting to suppress findings) |
 | Labels | Track spend in Cloud Billing; extra insights in Cloud Logging |
 | Tags for firewalls | Sources and targets in global and regional network firewall policies |
 
 ## Notes
 
+- Security marks: the source says security marks let you classify resources "to provide security insights from Security Command Center, and to enforce policies on groups of resources"; the Security Command Center deprecations page (https://docs.cloud.google.com/security-command-center/docs/deprecations, retrieved 2026-11-30) lists "Security Health Analytics use of security marks for asset allowlists" as deprecated on June 26, 2023 and shut down on or after April 15, 2025, and states that "After April 15, 2025, you can still apply security marks to assets, but they no longer affect the way that Security Health Analytics processes assets." For activations that began on or after June 26, 2023 it directs you to "use the mute feature to suppress findings for certain assets". Use security marks to classify and search resources and findings, and use muting to suppress findings; do not rely on marks to change how Security Health Analytics treats assets. Security Command Center is covered by gcp-security-compliance.
 - Source: https://docs.cloud.google.com/architecture/migration-to-google-cloud-building-your-foundation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Network product setup belongs to gcp-networking (Cloud DNS, Cloud Interconnect, Cloud VPN) and gcp-load-balancing; Security Command Center to gcp-security-compliance; Terraform to gcp-iac (plain-text references only). Pricing: see the Google Cloud pricing pages.
 
