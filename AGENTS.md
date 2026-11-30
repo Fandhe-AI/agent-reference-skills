@@ -55,7 +55,12 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
 - **ページテンプレート準拠（P1）**: 個別リファレンスは `# Name` → `## Signature / Usage` →
   `## Options / Props` → `## Notes` → `## Related`、カテゴリ README は索引表
   （`| Name | Description | Path |`）の書式に従う（`reference-template.md`）。
-  空セクションは省略、コード例は最小 1 スニペット
+  空セクションは省略、コード例は最小 1 スニペット。例外は `gcp-architecture`（Google Cloud
+  Architecture Center と Well-Architected Framework の設計ガイド）のみで、公式ページ自身にコードがある
+  ページだけにコードを載せる（公式ページはほぼ散文で、担当範囲内に借りられる関連コードも無いため。
+  2026-11-30 のユーザー判断）。免除するのはコード例の有無だけで、このスキルでも無関係なページからの
+  コードの借用は P1、コードの捏造（存在しない API・シグネチャ・オプション・コマンドの記載）は
+  「出典の偽装・捏造」として P0 で指摘する
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
