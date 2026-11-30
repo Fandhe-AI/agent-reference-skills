@@ -47,7 +47,7 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 - **Gemini Code Assist `@Apigee` ツール**: 2025-10-09 / 2025-10-14
 - **GenAI Incident Summary (Preview)**: deprecated and shut down as of July 10, 2026（release notes は July 9, 2026 と書き、両方を原文のまま残す）
 - **Apigee hybrid の旧版**: 「The official EOL dates for Apigee hybrid versions 1.13 and older have been reached.」（supported-platforms ページ）
-- **API hub 側の告知**（Vertex AI Extensions、Apigee プラグインの pull-based ingestion、Apigee proxy deployment attributes）は `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） の担当
+- **API hub 側の告知**（Vertex AI Extensions、Apigee プラグインの pull-based ingestion、Apigee proxy deployment attributes）は `gcp-api-management` の担当
 
 ## ディレクトリ構成
 
@@ -103,7 +103,7 @@ skills/gcp-apigee/
 本スキルは Apigee と周辺の API 管理を扱う 5 スキルの 1 つで、次のように分担する。
 
 - `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Apigee hybrid のインストール・運用・トラブルシュート・IAM・ネットワーク、`apigeectl` から Helm への移行、debug / trace の運用
-- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API Gateway・Cloud Endpoints・API hub（Apigee のデプロイ連携を含む API hub 側）
+- `gcp-api-management` — API Gateway・Cloud Endpoints・API hub（Apigee のデプロイ連携を含む API hub 側）
 - `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行・VMware 系。Apigee の開発とは別面
 - `gcp-networking` / `gcp-load-balancing` — VPC・PSC・Application Load Balancer。Apigee Extension Processor が使う load balancer / traffic extension の製品側の設定は `gcp-load-balancing`
 - `gcp-security` — Cloud Armor・KMS・Secret Manager・IAP

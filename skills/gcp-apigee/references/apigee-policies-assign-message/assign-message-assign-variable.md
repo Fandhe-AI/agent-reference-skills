@@ -273,9 +273,10 @@ Policy 1 (request flow) creates three variables; policy 2 (request flow, after p
 
 ## Notes
 
+- Corrected from the official docs: `context.getVariables("propertyset.routingrules." + ruleName);`. The JavaScript object model (https://docs.cloud.google.com/apigee/docs/api-platform/reference/javascript-object-model, retrieved 2026-11-30) has no `getVariables` method on the `context` object; a single flow variable is read with `context.getVariable("variable-name")`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The `<Name>`, `<Value>` and `<Template>` sections of the source repeat the examples above; they are not repeated here.
-- The source also describes a JavaScript alternative for picking a property set key at runtime (`context.getVariables("propertyset.routingrules." + ruleName)`); `<PropertySetRef>` lets you do this without JavaScript.
+- The source also describes a JavaScript alternative for picking a property set key at runtime (`context.getVariable("propertyset.routingrules." + ruleName)`); `<PropertySetRef>` lets you do this without JavaScript.
 - Policies #1 and #2 must be attached to the request flow with #1 before #2; policy #3 is attached to the response flow. The source's test step (a `curl -vL` request to a sample proxy URL, optionally piped through `xmllint --format -`) was left out.
 - `<AssignVariable>` of `target.url` is described with `<Set>`/`<Path>` in `assign-message-set.md`.
 - Deprecated: the property set example uses `<AssignMessage async="false" ...>`; the source's attribute table says of `async`: "This attribute is deprecated."

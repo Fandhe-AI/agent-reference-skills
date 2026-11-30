@@ -53,13 +53,15 @@ Set `<ContinuousScan>true</ContinuousScan>` and point `<LLMResponseSource>` at `
 
 ### Fault rule and error response
 
+Adapted (not in the official docs): the conditions use the `SanitizeModelResponse.POLICY_NAME.failed` variable (policy `sanitize-response`) and the `FilterMatched` fault name from this page's tables; the step name is renamed to match.
+
 ```xml
 <FaultRule name="SanitizeModelResponse Faults">
     <Step>
-        <Name>SMR-CustomSetVariableErrorResponse</Name>
-        <Condition>(fault.name = "SetVariableFailed")</Condition>
+        <Name>SMR-CustomFilterMatchedErrorResponse</Name>
+        <Condition>(fault.name = "FilterMatched")</Condition>
     </Step>
-    <Condition>(sanitizemodelresponse.failed = true)</Condition>
+    <Condition>(SanitizeModelResponse.sanitize-response.failed = true)</Condition>
 </FaultRule>
 ```
 
@@ -206,6 +208,7 @@ Model Armor can override the error code and message; they populate the `sanitiza
 
 ## Notes
 
+- Corrected from the official docs: the source's fault rule uses `<Condition>(fault.name = "SetVariableFailed")</Condition>` in a step named `SMR-CustomSetVariableErrorResponse` and `<Condition>(sanitizemodelresponse.failed = true)</Condition>`. Neither matches this page's error contract (fault variable `SanitizeModelResponse.POLICY_NAME.failed`; `FAULT_NAME` is the last part of a runtime fault code such as `steps.sanitize.model.response.FilterMatched`), so the rule uses `SanitizeModelResponse.sanitize-response.failed` (the policy name in the source's error example) and `FilterMatched`.
 - Applies to Apigee and Apigee hybrid (1.15.1 and later); Apigee Edge is documented separately.
 - With a forward proxy configured for the environment, outbound Model Armor calls are routed through it with no policy-level configuration; applicable for Apigee and Apigee hybrid 1.16.10 and later, and 1.17.0 and later.
 - Permissive: `<IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>` (used in the default policy) lets processing continue when a variable is unresolved. `continueOnError="true"` with `<ContinuousScan>` `true` lets the matching text and the rest of the response through unchecked.
@@ -215,7 +218,7 @@ Model Armor can override the error code and message; they populate the `sanitiza
 - The `<LLMResponseSource>` and `<UserPromptSource>` message-template examples in the source (`{jsonpath('$.input.prompt.text',request.content,false)}`) are generic examples; the default policy block (same as the syntax block without `<ContinuousScan>`) is omitted.
 - Model Armor itself (templates, quotas) belongs to the Google Cloud security documentation (skill `gcp-security-compliance`); this page only covers the Apigee policy.
 - Source inconsistency: the `<ContinuousScan>` table names the fault "`steps.sanitize.modelarmor.ModelArmorAPIFailed`", while the runtime errors table lists "`steps.sanitize.model.response.ModelArmorAPIFailed`".
-- Source inconsistency: the example fault rule uses `(fault.name = "SetVariableFailed")` and `(sanitizemodelresponse.failed = true)`, and the example error code is `steps.sanitizemodelresponse.UnresolvedVariable`; the fault variables table gives `SanitizeModelResponse.POLICY_NAME.failed` (for example `SanitizeModelResponse.sanitize-response.failed = true`), and neither `SetVariableFailed` nor `UnresolvedVariable` is in the runtime errors table. The examples are kept verbatim.
+- Source inconsistency: the example fault rule uses `(fault.name = "SetVariableFailed")` and `(sanitizemodelresponse.failed = true)`, and the example error code is `steps.sanitizemodelresponse.UnresolvedVariable`; the fault variables table gives `SanitizeModelResponse.POLICY_NAME.failed` (for example `SanitizeModelResponse.sanitize-response.failed = true`), and neither `SetVariableFailed` nor `UnresolvedVariable` is in the runtime errors table. The fault rule above is corrected (see the Corrected line); the error response example is kept verbatim.
 - Source inconsistency: this page describes `SanitizeModelResponse.POLICY_NAME.requestSentToModelArmor` as "the JSON request sent to Model Armor"; the SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) describes its `requestSentToModelArmor` variable as a "Boolean value indicating whether a request was sent to Model Armor." See [sanitize-user-prompt-policy.md](./sanitize-user-prompt-policy.md).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

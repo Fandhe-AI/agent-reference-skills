@@ -20,7 +20,7 @@ export RUNTIME_HOSTNAME=RUNTIME_HOSTNAME
 
 ### OpenAPI 3.0.x specification (quickstart sample)
 
-Create `mcp-quickstart-openapi.yaml` in the `oas` directory of the API proxy bundle. The sample (shown up to the end of `paths`) has three operations: `GET /artists`, `POST /artists`, `GET /artists/{username}`.
+Create `mcp-quickstart-openapi.yaml` in the `oas` directory of the API proxy bundle. The sample has three operations: `GET /artists`, `POST /artists`, `GET /artists/{username}`.
 
 ```yaml
 openapi: 3.0.3
@@ -101,6 +101,30 @@ paths:
                 $ref: "#/components/schemas/Artist"
         "404":
           description: Artist not found
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    oauth2:
+      type: oauth2
+      flows:
+        authorizationCode:
+          authorizationUrl: /oauth/authorize
+          tokenUrl: /oauth/token
+          scopes:
+            artists.read: Grants read access
+            artists.write: Grants write access
+  schemas:
+    Artist:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Unique identifier for the artist
 ```
 
 ### Initialize the MCP server (stateful protocol)
@@ -172,7 +196,7 @@ curl -X POST "https://MCP_ENDPOINT_URL/mcp" \
 - Applies to Apigee and Apigee hybrid. Apigee Edge is documented separately.
 - The source also shows the Console steps (creating the proxy from the **MCP Discovery Proxy** template, adding an OAuthV2 `VerifyAccessToken` policy at the start of the ProxyEndpoint PreFlow, deploying, filtering **Style > MCP** in API hub). Proxy creation can take up to ten minutes; deployment shows **Provisioning** and then **Deployed**. The default proxy endpoint has base path `/mcp` and the target `ORG_NAME.mcp.apigee.internal` (`mcp.apigee.internal` also supported for backward compatibility).
 - Security: the source recommends securing the MCP Discovery Proxy with OAuth tokens or an API key. The curl samples treat `TOKEN` as optional, so an unsecured proxy accepts unauthenticated calls.
-- Omitted blocks: the `components` section of the sample OpenAPI file (`securitySchemes` `bearerAuth` and `oauth2` with scopes `artists.read` / `artists.write`, and the `Artist` schema with a required `id` of `format: uuid`), the `gcloud auth login` / `gcloud config set project $PROJECT_ID` block, the `echo` check, the stateful `tools/list` request and responses for `initialize` / `tools/list`, and the stateless `tools/call` request (same `_meta` object, header `Mcp-Method: tools/call`, header `Mcp-Name` equal to `params.name`).
+- Omitted blocks: the `gcloud auth login` / `gcloud config set project $PROJECT_ID` block, the `echo` check, the stateful `tools/list` request and responses for `initialize` / `tools/list`, and the stateless `tools/call` request (same `_meta` object, header `Mcp-Method: tools/call`, header `Mcp-Name` equal to `params.name`).
 - Stateless `tools/list`: on Apigee hybrid `1.17.0` through `1.17.3` skip this step (stateless support starts at `1.17.4`). Results include `resultType`, `cacheScope`, and `ttlMs`.
 - Related products: API hub and its ingestion are covered by `gcp-api-management`; hybrid enablement by `gcp-apigee-ops`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-quickstart (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

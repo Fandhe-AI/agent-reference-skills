@@ -25,6 +25,8 @@ For error handling, the best practice is to trap the `errorcode` part of the err
 
 ### Example fault rule
 
+Adapted (not in the official docs): the outer condition uses the `assignmessage.POLICY_NAME.failed` variable from the fault variables table (policy `AM-SetResponse`).
+
 ```xml
 <FaultRule name="Assign Message Faults">
     <Step>
@@ -35,7 +37,7 @@ For error handling, the best practice is to trap the `errorcode` part of the err
         <Name>AM-CustomSetVariableErrorResponse</Name>
         <Condition>(fault.name = "SetVariableFailed")</Condition>
     </Step>
-    <Condition>(assignmessage.failed = true) </Condition>
+    <Condition>(assignmessage.AM-SetResponse.failed = true) </Condition>
 </FaultRule>
 ```
 
@@ -70,11 +72,12 @@ These errors can occur when you deploy a proxy containing this policy.
 
 ## Notes
 
+- Corrected from the official docs: the source's example fault rule uses `<Condition>(assignmessage.failed = true) </Condition>`, which has no policy name; the fault variables table defines `assignmessage.POLICY_NAME.failed`, so the rule uses `assignmessage.AM-SetResponse.failed` (the table's example policy name). The inner `VariableOfNonMsgType` and `SetVariableFailed` conditions are in the runtime errors table and are kept.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The source links the `Fix` column to troubleshooting pages for `VariableOfNonMsgType`, `UnresolvedVariable`, `InvalidIndex` and `InvalidVariableName` (runtime and deployment troubleshooting playbooks, covered by `gcp-apigee-ops`).
 - Each policy type is defined by an XML schema (`.xsd`); the policy schemas are available in the `apigee/api-platform-samples` GitHub repository.
 - Fault handling in general (fault rules, `continueOnError`) is described in the Apigee fault-handling guide, covered by `gcp-apigee`.
-- Source inconsistency: the example fault rule uses `<Condition>(assignmessage.failed = true) </Condition>`, while the fault variables table gives `assignmessage.POLICY_NAME.failed` (for example `assignmessage.AM-SetResponse.failed = true`). Both are copied as written.
+- Source inconsistency: the example fault rule uses `<Condition>(assignmessage.failed = true) </Condition>`, while the fault variables table gives `assignmessage.POLICY_NAME.failed` (for example `assignmessage.AM-SetResponse.failed = true`). The fault rule above uses the table's form (see the Corrected line).
 
 ## Related
 

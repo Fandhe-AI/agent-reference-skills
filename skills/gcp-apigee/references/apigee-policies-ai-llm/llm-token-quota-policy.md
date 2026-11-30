@@ -63,6 +63,8 @@ The LLMTokenQuota policy counts and limits LLM tokens (input or output) that an 
 
 ### Basic quota: 10,000 tokens per hour
 
+The source shows this sample and the dynamic quota sample below without `<CountOnly>` or `<EnforceOnly>`. Its deployment error table rejects such a policy with `policies.llmtokenquota.InvalidConfiguration` ("Exactly one of `<CountOnly>` or `<EnforceOnly>` must be set to true"), so these two samples show only the `<Allow>`, `<Interval>` and `<TimeUnit>` settings. To deploy them, use the pair in "Shared counter: enforce on request, count on response" below: an `<EnforceOnly>` policy in the request flow and a `<CountOnly>` policy in the response flow with the same `<SharedName>`, each with these settings.
+
 ```xml
 <LLMTokenQuota name="MyLLMTokenQuota">
   <Interval>1</Interval>
@@ -271,7 +273,7 @@ Attach it in the event flow:
 - Source inconsistency: `<SyncIntervalInSeconds>` must be >= 10 seconds, while the deployment error is raised for values less than zero.
 - `<Distributed>` `false` can exceed the quota; set `<Distributed>` and `<Synchronous>` to `true` to keep counters synchronized on every request.
 - Omitted code blocks to keep the page short: the `type` illustration, `calendar` start-time, `<Identifier>` and `<Class>` samples, the AssignMessage sample that returns quota variables as headers, the ProxyEndpoint sample for shared counters, the samples with API product variables, the Distributed / Synchronous / AsynchronousConfiguration snippets and the example error response (errorcode `policies.llmtokenquota.LLMTokenQuotaViolation`, `faultstring` "Rate limit LLM Token quota violation. Quota limit exceeded." followed by the identifier).
-- Source inconsistency: the source says "one of the `<CountOnly>` or `<EnforceOnly>` elements must be specified and set to `true`", but its basic samples (the 10,000 tokens per hour and dynamic API product quotas above) set neither element.
+- Source inconsistency: the source says "one of the `<CountOnly>` or `<EnforceOnly>` elements must be specified and set to `true`", but its basic samples (the 10,000 tokens per hour and dynamic API product quotas above) set neither element. The samples are kept as the source writes them, and the text above them points to the shared counter pair for a deployable configuration.
 - The full element syntax block is a list of elements, not a valid configuration as written; the source introduces it with "Note that some element combinations are mutually exclusive or not required. See the samples for specific usage." Compared with the element table on this page, the block has `<Class ref=...>` alongside `<Identifier>` (`<Class>` "Cannot be combined with `<Identifier>`"), `<EnforceOnly>true</EnforceOnly>` with an empty `<SharedName/>` (`<EnforceOnly>` "needs `<SharedName>`"), `<UseQuotaConfigInAPIProduct>` without the required `stepName` attribute, and `<StartTime>2025-7-16 12:00:00</StartTime>`, which does not match the `yyyy-MM-dd HH:mm:ss` format of the `InvalidStartTime` row. The block is kept verbatim.
 - Counting / `429` note: requests over LLMTokenQuota or PromptTokenLimit thresholds return HTTP `429 Too Many Requests`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
