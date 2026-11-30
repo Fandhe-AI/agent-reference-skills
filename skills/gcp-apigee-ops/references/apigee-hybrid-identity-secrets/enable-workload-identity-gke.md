@@ -1,0 +1,168 @@
+---
+source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke
+---
+
+# Enable Workload Identity Federation for GKE for Apigee hybrid
+
+How to enable Workload Identity Federation for GKE for Apigee hybrid v1.17 so hybrid components authenticate through Kubernetes service accounts (KSA) bound to Google service accounts (GSA) instead of downloaded service account key files. This page applies to **Apigee hybrid** v1.17 on **GKE** only; AKS and EKS use a different page (see Related).
+
+## Signature / Usage
+
+### Prepare: overrides, gcloud project and cluster
+
+Required `overrides.yaml` setting for all installations (production installations also need `connectAgent.gsa`, `envs.gsa.runtime`, `envs.gsa.synchronizer`, `guardrails.gsa`, `logger.gsa`, `mart.gsa`, `metrics.gsa`, `watcher.gsa`, and `mintTaskscheduler.gsa` when using Monetization on v1.15.1 and later; non-production installations set `gcp.workloadIdentity.gsa`):
+
+```yaml
+gcp:
+  workloadIdentity:
+    enabled: true
+```
+
+```bash
+gcloud config get project
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud config set project "${PROJECT_ID}"
+```
+
+Verify the cluster (regional cluster shown; zonal clusters use `--zone`). Expected output is `workloadPool: PROJECT_ID.svc.id.goog`; `null` means it is not enabled:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud container clusters describe "${CLUSTER_NAME}" \
+  --region "${CLUSTER_LOCATION}" \
+  --project "${PROJECT_ID}" \
+  --flatten 'workloadIdentityConfig'
+```
+
+If it is `null`, enable it:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud container clusters update "${CLUSTER_NAME}" \
+  --workload-pool="${PROJECT_ID}.svc.id.goog" \
+  --project "${PROJECT_ID}" \
+  --region "${CLUSTER_LOCATION}"
+```
+
+Enable it on each node pool (up to 30 minutes for each node; the default pools are usually `apigee-data` and `apigee-runtime`):
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud container node-pools update NODE_POOL_NAME \
+  --cluster="${CLUSTER_NAME}" \
+  --region "${CLUSTER_LOCATION}" \
+  --project "${PROJECT_ID}" \
+  --workload-metadata=GKE_METADATA
+```
+
+### Get the binding commands from a Helm dry run
+
+For `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env`, a `helm upgrade` with `--dry-run` (or `--dry-run=server`) prints the `gcloud iam service-accounts add-iam-policy-binding` and `kubectl annotate serviceaccount` commands under `NOTES:`. Run those commands.
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+helm upgrade datastore apigee-datastore/ \
+  --namespace "${NAMESPACE}" \
+  -f OVERRIDES_FILE \
+  --dry-run=server
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+helm upgrade "${ENV_NAME}" apigee-env/ \
+  --namespace "${NAMESPACE}" \
+  --set env="${ENV_NAME}" \
+  -f OVERRIDES_FILE \
+  --dry-run
+```
+
+Sample of the printed commands (Cassandra):
+
+```text
+gcloud iam service-accounts add-iam-policy-binding apigee-cassandra@PROJECT_ID.iam.gserviceaccount.com \
+      --role roles/iam.workloadIdentityUser \
+      --member "serviceAccount:PROJECT_ID.svc.id.goog[APIGEE_NAMESPACE/apigee-cassandra-default]" \
+      --project PROJECT_ID
+
+kubectl annotate serviceaccount apigee-cassandra-default \
+      iam.gke.io/gcp-service-account=apigee-cassandra@PROJECT_ID.iam.gserviceaccount.com \
+      --namespace APIGEE_NAMESPACE
+```
+
+### Verify
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+kubectl run --rm -it --image google/cloud-sdk:slim \
+  --namespace "${NAMESPACE}" workload-identity-test\
+  -- gcloud auth list
+```
+
+Adapted (not in the official docs): the source calls `k get secrets`, an undefined alias, inside a destructive command; replaced with `kubectl get secrets`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+kubectl delete secrets -n "${NAMESPACE}" $(kubectl get secrets -n "${NAMESPACE}" | grep svc-account | awk '{print $1}')
+```
+
+### Guardrails (fresh installs only)
+
+Guardrails are intended for fresh installs of Apigee hybrid. Bind the guardrails GSA to the KSA `apigee-operator-guardrails-sa` before running `helm upgrade` for the `apigee-operator` chart:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud iam service-accounts list --project "${PROJECT_ID}" --filter "apigee"
+```
+
+```yaml
+guardrails:
+  gsa: GSA_EMAIL
+```
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
+  --role roles/iam.workloadIdentityUser \
+  --member "serviceAccount:PROJECT_ID.svc.id.goog[APIGEE_NAMESPACE/apigee-operator-guardrails-sa]" \
+  --project PROJECT_ID
+```
+
+## Options / Props
+
+| Variable | Description |
+|---|---|
+| `PROJECT_ID` | The ID of your Google Cloud project. |
+| `ORG_NAME` | The name of your Apigee organization. |
+| `ENV_NAME` | The name of the Apigee environment. |
+| `NAMESPACE` | Your Apigee namespace (usually `apigee`). |
+| `CLUSTER_LOCATION` | The region or zone of your Kubernetes cluster, for example `us-west1`. |
+| `CLUSTER_NAME` | The name of your cluster. |
+
+## Notes
+
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Applies to Apigee hybrid v1.17 on GKE only: "Workload Identity Federation for GKE is only available for hybrid installations on GKE."
+- Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory).
+- Apigee hybrid requires IAM service account impersonation (the `*.gsa` properties in `overrides.yaml`), even though granting roles directly to a Kubernetes ServiceAccount principal (`principal://`) is the recommended practice for Workload Identity Federation for GKE.
+- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, and try it in a disposable project first.
+- Corrected from the official docs: the source wrote `$(k get secrets -n $NAMESPACE ...)`.
+- Source inconsistency: this page writes the property as `mintTaskscheduler.gsa`, as the source does; the overrides page writes the block as `mintTaskScheduler:` (capital `S`) in its templates (see install-create-overrides.md in the `apigee-hybrid-install-overrides` category).
+- The Console page "Kubernetes: Workloads Overview" may show an error status for `apigee-cassandra-backup` and `apigee-cassandra-restore` until Cassandra backup and restore are configured.
+- Left out: the source's log check `kubectl logs -n $NAMESPACE -l app=apigee=synchronizer,env=$ENV_NAME,org=$ORG_NAME apigee-synchronizer` has a malformed label selector (`app=apigee=synchronizer`), so it is not reproduced here; check the Synchronizer pod logs with a valid selector.
+- The source also shows zonal-cluster variants and node pool verification commands (`gcloud container node-pools describe`).
+- Distance: `gcp-gke` covers GKE Workload Identity Federation in general; `gcp-foundation` covers IAM service accounts and Workload Identity Federation in general.
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [enable-workload-identity-federation.md](./enable-workload-identity-federation.md)
+- [storing-sa-keys-in-k8s-secrets.md](./storing-sa-keys-in-k8s-secrets.md)

@@ -1,0 +1,170 @@
+---
+source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/storing-secrets-in-vault
+---
+
+# Storing AX hash salt, Redis password and encryption keys in Hashicorp Vault
+
+How to keep the AX Hash Salt, Redis password and encryption keys of Apigee hybrid v1.17 in Hashicorp Vault instead of `overrides.yaml`, using the Kubernetes Secrets Store CSI driver and the Vault CSI provider. This page applies to **Apigee hybrid** v1.17.
+
+## Signature / Usage
+
+### Create Vault policies and roles
+
+Policy files grant read access to one secret path each (the other three follow the same shape):
+
+```text
+cat axhashsalt-auth-policy.txt
+path "secret/data/apigee/axhashsalt" {
+  capabilities = ["read"]
+}
+```
+
+Then write the policy (shown for the AX hash salt; the source repeats it for each policy):
+
+```bash
+vault policy write apigee-axhashsalt-auth axhashsalt-auth-policy.txt
+```
+
+Script that lists the encoded Kubernetes service account names to bind (`generate-encoded-sas.sh`):
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+# generate-encoded-sas.sh
+
+ORG="${APIGEE_ORG}"            # Apigee organization name
+ENVS="${APIGEE_ENV_LIST}"      # comma separated env names, for example: dev,prod
+
+ORG_SHORT_NAME=$(echo "${ORG}" | head -c 15)
+ENCODE=$(echo -n "${ORG}" | shasum -a 256 | head -c 7)
+ORG_ENCODE=$(echo "$ORG_SHORT_NAME-$ENCODE")
+NAMES="apigee-manager,apigee-redis-default,apigee-redis-envoy-default,apigee-mart-${ORG_ENCODE},apigee-mint-task-scheduler-${ORG_ENCODE}"
+
+for ENV in ${ENVS//,/ }
+do
+  ENV_SHORT_NAME=$(echo "${ENV}" | head -c 15)
+  ENCODE=$(echo -n "${ORG}:${ENV}" | shasum -a 256 | head -c 7)
+  ENV_ENCODE=$(echo "$ORG_SHORT_NAME-$ENV_SHORT_NAME-$ENCODE")
+  NAMES+=",apigee-runtime-${ENV_ENCODE},apigee-synchronizer-${ENV_ENCODE}"
+done
+
+echo "${NAMES}"
+```
+
+Create a Vault role per policy, binding the service account names from the script (AX hash salt shown; Redis, org and env encryption keys use `apigee-redis`, `apigee-orgencryptionkeys`, `apigee-envencryptionkeys` with their policies):
+
+```bash
+vault write auth/kubernetes/role/apigee-axhashsalt \
+	bound_service_account_names=BOUND_SA_NAMES \
+	bound_service_account_namespaces=APIGEE_NAMESPACE \
+	policies=apigee-axhashsalt-auth \
+	ttl=1m
+```
+
+### Create `SecretProviderClass` objects
+
+```yaml
+# axhashsalt-spc.yaml
+
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: apigee-axhashsalt-spc
+spec:
+  provider: vault
+  parameters:
+    roleName: apigee-axhashsalt
+    vaultAddress: VAULT_ADDRESS
+    # "objectName" is an alias used within the SecretProviderClass to reference
+    # that specific secret. This will also be the filename containing the secret.
+    # Apigee Hybrid expects these exact values so they must not be changed.
+    # "secretPath" is the path in Vault where the secret should be retrieved.
+    # "secretKey" is the key within the Vault secret response to extract a value from.
+    objects: |
+      - objectName: "ax-hash-salt"
+        secretPath: ""
+        secretKey: ""
+```
+
+```bash
+kubectl -n APIGEE_NAMESPACE apply -f axhashsalt-spc.yaml
+```
+
+### Enable the external secrets in `overrides.yaml` and upgrade
+
+```yaml
+axHashSaltSecretProviderClass: apigee-axhashsalt-spc
+```
+
+```yaml
+redis:
+  auth:
+    secretProviderClass: apigee-redis-spc
+```
+
+```yaml
+encryptionKeySecretProviderClass: apigee-orgencryptionkeys-spc
+```
+
+```yaml
+envs:
+- name: ENV_NAME
+  encryptionKeySecretProviderClass: apigee-envencryptionkeys-spc
+```
+
+```bash
+helm upgrade org apigee-org/ \
+  --namespace APIGEE_NAMESPACE \
+  -f overrides.yaml
+```
+
+Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator` then `apigee-redis`; env keys: `apigee-env` once per environment (`helm upgrade ENV_NAME apigee-env/ --namespace APIGEE_NAMESPACE --set env=ENV_NAME -f overrides.yaml`).
+
+### Rollback (AX hash salt)
+
+```text
+# Comment out or delete the following line:
+# axHashSaltSecretProviderClass: apigee-axhashsalt-spc
+```
+
+Then upgrade the `org` chart again. Redis rollback upgrades `apigee-redis` then `apigee-operator`; encryption keys roll back env first (per environment), then org.
+
+## Options / Props
+
+### Vault secrets and expected object names
+
+| Vault secret path | Keys in the secret / expected object file names |
+|---|---|
+| `secret/data/apigee/axhashsalt` | `ax-hash-salt` |
+| `secret/data/apigee/redis` | `redis-password` |
+| `secret/data/apigee/orgencryptionkeys` | `kmsEncryptionKey`, `kvmEncryptionKey`, `contractEncryptionKey` |
+| `secret/data/apigee/envencryptionkeys` | `cacheEncryptionKey`, `kvmEncryptionKey`, `envKvmEncryptionKey`, `kmsEncryptionKey` |
+
+### Overrides properties
+
+| Property | Value |
+|---|---|
+| `axHashSaltSecretProviderClass` | `apigee-axhashsalt-spc` |
+| `redis.auth.secretProviderClass` | `apigee-redis-spc` |
+| `encryptionKeySecretProviderClass` (org) | `apigee-orgencryptionkeys-spc` |
+| `envs[].encryptionKeySecretProviderClass` | `apigee-envencryptionkeys-spc` |
+
+## Notes
+
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Applies to Apigee hybrid v1.17. Prerequisites: a Kubernetes Secrets Store CSI driver and the Vault CSI provider; supported versions are listed on the Apigee hybrid "supported platforms and versions" page (sections "Secret Store CSI driver" and "Vault").
+- Credential handling: the `contractEncryptionKey` value must be a base64 encoded string with a length of 16, 24, or 32 characters. Create the secrets in the Vault UI or API (the source's JSON examples use placeholders such as `AX_HASH_SALT_VALUE`); the Vault roles use `ttl=1m` and bind only the listed Kubernetes service accounts.
+- After the procedure, all secrets, including Cassandra backup service account secrets and Google service account keys, may still be present in Kubernetes secrets; the source says they can be deleted once securely stored in Vault.
+- `VAULT_ADDRESS` is the Vault endpoint; for Vault in the same cluster and namespace as Apigee it is generally `http://vault.APIGEE_NAMESPACE.svc.cluster.local:VAULT_SERVICE_PORT` (plain `http://` inside the cluster, as the source writes it).
+- Source inconsistency: the source links "Data encryption" for the encryption key format to this same page; see the key encryption page for the 16, 24 or 32 byte Base64 rule.
+- The source also shows the Redis, org and env `SecretProviderClass` YAML, the other three policy files and Vault role commands, and the full rollback for Redis and encryption keys; they follow the AX hash salt pattern.
+- This page's source does not mention Valkey; its script and examples cover only `apigee-redis-default` / `apigee-redis-envoy-default` and `redis.auth.secretProviderClass`. The hybrid v1.17 upgrade page says: "If you set `redis.auth.secretProviderClass` to read the password from Vault, set `valkey.auth.secretProviderClass` to the same value. Then rewrite the `apigee-redis` Vault role with `vault write`. In `bound_service_account_names`, include the existing service account names and add `apigee-valkey-default` and `apigee-valkey-envoy-default`. The command replaces the whole list." (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade; see upgrade.md in the `apigee-hybrid-operations` category).
+- Source inconsistency: the upgrade and rollback commands here use the Helm release name `org` (`helm upgrade org apigee-org/`), while the Helm install page installs the organization chart as release `$ORG_NAME` and [key-encryption.md](./key-encryption.md) uses `helm upgrade ORG_NAME apigee-org/`. The commands are copied as the source writes them.
+- Other Vault pages (Cassandra secrets, service account keys) are separate Apigee hybrid pages.
+- Distance: `gcp-security` covers Secret Manager and KMS.
+- Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/storing-secrets-in-vault (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [key-encryption.md](./key-encryption.md)
+- [storing-sa-keys-in-k8s-secrets.md](./storing-sa-keys-in-k8s-secrets.md)
