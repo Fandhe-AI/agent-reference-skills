@@ -1,0 +1,124 @@
+---
+name: gcp-vmware-engine
+description: >
+  Google Cloud (GCP) の Google Cloud VMware Engine (GCVE)。private cloud・stretched / 単一ノード・ve1 / ve2 node types・VMware Engine network・network policy・VPC peering・DNS binding・NFS datastore・vSAN 暗号化・vTPM・DR (SRM / JetStream)・HCX・VMware solution (VCF BYOL)、gcloud vmware、REST vmwareengine、IAM。移行全般は gcp-hybrid-migration
+user-invocable: false
+---
+
+# gcp-vmware-engine
+
+Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は次のとおり。
+
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+
+- 概念（private cloud・node types（ve1 / ve2）・VMware コンポーネントのバージョン・権限モデル・セキュリティ・可用性・メンテナンス・VLAN / subnet・VPN gateway・移行とバックアップの選択肢）
+- private cloud の作成・管理（単一ノード、capacity allocations、autoscale、ネットワーク要件）
+- 運用（削除と復元、stretched private cloud、solution user、vCenter / NSX Manager のアクセス、identity source、ve1 ハードウェアからの移行、Update center、既知の問題）
+- ネットワーク（VMware Engine network、private connections、VPC peering、network policy、external access rule、外部 IP、subnet、オンプレミス接続）
+- DNS・インターネットアクセス・NFS datastore
+- ワークロード移行（HCX、NSX Layer 2 stretch）・監視（syslog、Cloud Monitoring agent、Google SecOps）・カスタム組織ポリシー・ベストプラクティス
+- セキュリティ・DR・ブループリント（vSAN 暗号化、vTPM、Oracle、SRM、JetStream、Architecture Center のブループリント、高度なネットワークセキュリティ）
+- VMware solution（BYOL の VCF をベアメタルノード上に構築する構成。アーキテクチャ・ノードネットワーク・容量・Terraform デプロイ）
+
+機械生成の層として、gcloud `vmware` グループ、REST `vmwareengine` API、メッセージスキーマ、IAM ロール・権限（`vmwareengine`、2 ファイル）を収録する。
+
+名称に関する補足: HCX や VMware Live Recovery（`migrate-workloads.md` に「formerly Site Recovery Manager」の記述あり）など VMware 側の製品名は原文のまま。
+
+参照本文は英語（公式ドキュメント・`gcloud help` の原語）。
+
+## 重要な注意
+
+- **VMware Engine（マネージドサービス）と VMware solution（BYOL の VCF）は別の構成**。後者は `references/vmware-solution-vcf/`（後続 PR で投入） に分けてあり、モデルの違いは `overview.md` の比較で確認する
+- **ve1 と ve2 の node types を取り違えない**。`node-types.md` でリージョン・課金を確認する
+- **VMware Engine network は standard（global）と legacy（regional）で挙動が異なる**（DNS を含む）。`vmware-engine-networking/` の各ページで前提を確認する
+- **Preview 機能がある**（capacity allocations / placement groups、JetStream DR 等）。各ページの表記を確認する
+- 「elevate privilege」の旧記述は原文に残る。現在は solution user でのサインインに置き換わっている（下記）
+- `gcloud vmware` はリリーストラックごとにコマンドが異なる。`references/gcloud/vmware/README.md` で確認する
+
+## 非推奨・終了（原文のまま、範囲を限る）
+
+出典は `data/lifecycle.json` の `vmwareengine` エントリと該当ページの Notes の `- Deprecated:` 行。取得 2026-11-30。
+
+- **第 1 世代 `ve1` ハードウェア**（`migrate-ve1-hardware.md`）: 「Google Cloud is retiring first-generation `ve1` hardware on a rolling basis as the physical infrastructure reaches the end of its useful life.」。対象は `ve1` ハードウェアのみで、`ve2` は対象外。製品全体の終了告知は無い（lifecycle の status は active）。lifecycle の dates は「targeted EoL notifications begin rolling out in Q1 2026」
+- **Elevate privilege**: release notes（2023-11-14）は「Elevate privilege option is no longer available. You can sign in using one of the solution users to perform elevated privileges actions.」。`permission-model.md`・`security.md`・`manage-stretched-private-cloud.md` の旧記述は原文のまま残し Notes に明記
+- **StratoZone**（`migrate-workloads.md` の Notes）: 「StratoZone reached end of sale on July 30, 2024, and was shut down on September 30, 2024.」。移行評価は gcp-hybrid-migration の Migration Center
+
+## ディレクトリ構成
+
+```text
+skills/gcp-vmware-engine/
+  SKILL.md
+  references/
+    vmware-engine-overview-concepts/        # 11 ページ
+    vmware-engine-private-cloud-operations/ # 9 ページ
+    vmware-engine-networking/               # 9 ページ
+    vmware-engine-dns-internet-nfs/         # 6 ページ
+```
+
+手書きの 8 カテゴリが合計 67 ページ（全パート投入後の予定。本 PR の時点で収録済みは 4 カテゴリ・35 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+
+- `references/gcloud/vmware/` は `gcloud vmware` の 88 コマンド（リリーストラック合算）。ファイルは `vmware-<group>.md`（announcements / datastores / dns-bind-permission / locations / network-peerings / network-policies / networks / node-types / operations / private-clouds-* / private-connections）
+- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は `vmwareengine` API の 1 本
+- `references/iam/`（後続 PR で投入） は `vmwareengine-1.md`（7 ロール・権限索引 113 行）と `vmwareengine-2.md`（権限索引 7 行）。権限は両方のファイルを grep する
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
+
+1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
+
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://vmwareengine.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+| --- | --- | --- |
+| 概要・node types（ve1 / ve2）・ESXi / vCenter / vSAN / NSX / HCX のバージョン・権限モデル・責任分担・可用性・メンテナンス・VLAN / subnet・VPN gateway | vmware-engine-overview-concepts | [references/vmware-engine-overview-concepts/README.md](references/vmware-engine-overview-concepts/README.md) |
+| private cloud の削除と復元・stretched private cloud・solution user・vCenter / NSX Manager のアクセス・identity source・ve1 ハードウェアからの移行・Update center・既知の問題 | vmware-engine-private-cloud-operations | [references/vmware-engine-private-cloud-operations/README.md](references/vmware-engine-private-cloud-operations/README.md) |
+| VMware Engine network・private connections・VPC peering・network policy・外部アクセスルール・外部 IP・subnet・オンプレミス接続 | vmware-engine-networking | [references/vmware-engine-networking/README.md](references/vmware-engine-networking/README.md) |
+| ワークロードのインターネットアクセス・DNS binding・Management DNS・オンプレミス DNS・NFS datastore | vmware-engine-dns-internet-nfs | [references/vmware-engine-dns-internet-nfs/README.md](references/vmware-engine-dns-internet-nfs/README.md) |
+
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `vmware-engine-private-clouds` / `vmware-engine-workloads-monitoring` / `vmware-engine-security-dr-blueprints` / `vmware-solution-vcf`。収録済みのページは各カテゴリの README.md の索引で確認する
+
+## 他スキルとの使い分け
+
+本スキルを含む 5 スキルの分割で担当を分ける。
+
+- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行全般（Migration Center・Migrate to Virtual Machines 等）。VMware Engine への HCX 移行手順の一部だけ本スキル
+- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee` / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理系（本スキルとは無関係）
+- `gcp-networking` — VPC・Cloud DNS・Cloud VPN・Cloud Interconnect・Cloud NAT・Private Service Connect。本スキルは VMware Engine 側の設定のみ
+- `gcp-load-balancing` — Cloud Load Balancing。本スキルの NEG・ロードバランサ併用は各ガイドの範囲のみ
+- `gcp-security` — Cloud KMS・VPC Service Controls・Cloud Armor。vSAN 暗号化の CMEK や VPC Service Controls は本スキルのガイドの範囲のみ
+- `gcp-security-compliance` — Security Command Center・Assured Workloads 等
+- `gcp-compute` — Compute Engine・Cloud TPU・Bare Metal Solution・Oracle Database@Google Cloud。VMware solution のベアメタルノードのデプロイは本スキル
+- `gcp-gke` — GKE・Fleet
+- `gcp-run` — Cloud Run・App Engine
+- `gcp-devops` — Cloud Build・Artifact Registry・Cloud Deploy
+- `gcp-iac` — Infrastructure Manager・Terraform on Google Cloud。VCF の Terraform デプロイは本スキル
+- `gcp-storage` — Cloud Storage・Filestore・NetApp Volumes・Backup and DR。NFS datastore と JetStream の Cloud Storage 連携は本スキルのガイドの範囲のみ
+- `gcp-databases-relational` — Cloud SQL・Database Migration Service 等
+- `gcp-observability` — Cloud Logging・Cloud Monitoring。本スキルは VMware Engine 側の転送設定のみ
+- `gcp-foundation` — IAM 全般・組織ポリシー・ADC
+- `gcp-client-libraries` — クライアントライブラリ共通パターン
+- `gcp-architecture` — Architecture Center の設計ガイド。VMware Engine のブループリントは `vmware-engine-blueprint.md` に収録
+- `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
+
+## 対象外
+
+次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
+
+- 料金・クォータ・SLA・release notes
+- Google Distributed Cloud の air-gapped 構成（`decisions.md` の判断。`gcp-gke` の software only の方針と同じ）
+- SAP 関連（後日の `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） の候補）
+- AWS などの他クラウドの製品対の移行と、移行全般（`gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く））
+- VMware 側の製品ドキュメント（vSphere・NSX・vSAN・HCX・VCF の一般的な操作手順）
+- 収録していない主なガイド群: 上記カテゴリの範囲外のページ（収録範囲は各カテゴリ README を正とする）
+
+## 鮮度・ライセンス・既知の制約
+
+- 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
+- gcloud は 593.0.0 の help（グループ `vmware`、2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
+- ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリ（全パート投入後の予定。本 PR の時点では 4 カテゴリ）は公式ガイド由来の手書き
+- 一部の公式の例は安全性・正しさのために修正した場合、コードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
+- Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・機能は公式 reference で確認する
