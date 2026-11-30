@@ -104,6 +104,7 @@ Network security recommendations (limiting external access, service perimeters, 
 
 ## Notes
 
+- Source inconsistency: the subnet isolation example sets the source filter to "Subnets" and the subnets to "Select subnet by name (example: subnet-1)". VPC firewall rules have no subnet source. The Cloud NGFW documentation (https://docs.cloud.google.com/firewall/docs/firewalls, retrieved 2026-11-30) lists the sources for ingress rules as the default source range, "Source IPv4 ranges: A list of IPv4 addresses in CIDR format.", "Source IPv6 ranges: A list of IPv6 addresses in CIDR format.", source network tags, source service accounts, and combinations of ranges with tags or service accounts. To permit traffic between VMs in `subnet-1`, keep the target tag `subnet-1` and set the source to the subnet's IP address ranges (for example, Source filter: IPv4 ranges with the subnet's CIDR), or to the source network tag `subnet-1`. Cloud NGFW firewall rules are covered by gcp-networking.
 - The three-tier example rule 1 uses source IP range `0.0.0.0/0`, which opens the instances tagged `web` to traffic from any source IP address; rules 2 and 3 restrict the `app` and `db` tiers to source tags (`web` and `app`).
 - The Identifying VMs and Internet access choices tables in Options / Props summarize the source's prose; the source has no such tables.
 - Cloud NGFW, Cloud NAT, Cloud DNS, Private Google Access, Private Service Connect, VPC Service Controls, Cloud Armor, and IAP product setup belongs to the `gcp-networking`, `gcp-security`, and `gcp-load-balancing` skills.
