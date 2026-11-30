@@ -120,7 +120,7 @@ skills/gcp-media-apis/
 - `gcp-client-libraries` — クライアントライブラリ共通パターン（Python / Node.js / Rust）
 - `gcp-cli` — gcloud のインストール・認証
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
-- `gcp-architecture`（予定）— アーキテクチャ ガイド
+- `gcp-architecture` — アーキテクチャ ガイド
 
 本スキルに置く機械生成: gcloud `transcoder`（GA）・`media`（alpha）、REST `transcoder`（v1）、IAM `transcoder` / `livestream` / `videostitcher` / `mediaasset`。置かないもの: `aiplatform`（`gcp-agent-platform`）・Discovery Engine（`gcp-agent-search`）・`dialogflow`（`gcp-dialogflow`）。
 

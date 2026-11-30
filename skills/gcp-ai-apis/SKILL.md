@@ -161,7 +161,7 @@ skills/gcp-ai-apis/
 - `gcp-messaging-workflows` — Pub/Sub
 - `gcp-foundation` — IAM 全般・サービスアカウント・ADC・クォータ全般
 - `gcp-client-libraries` — クライアントライブラリ共通パターン（本スキルは各 API のサンプルコードのみ）
-- `gcp-architecture`（予定）— アーキテクチャ ガイド
+- `gcp-architecture` — アーキテクチャ ガイド
 - `gcp-services-index` — 製品名から担当スキルを引く索引。担当が不明なときの入口
 
 ## 対象外
