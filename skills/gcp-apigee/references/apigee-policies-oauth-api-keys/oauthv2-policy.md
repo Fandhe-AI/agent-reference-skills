@@ -20,10 +20,12 @@ Verifies that an access token submitted to Apigee is valid. By default the token
 
 Attach the policy to the ProxyEndpoint request PreFlow to protect every request:
 
+Adapted (not in the official docs): the Step names the policy above, `OAuthV2-Verify-Access-Token`; the source's Step names `VerifyOAuthAccessToken`, a policy defined in a different sample.
+
 ```xml
 <PreFlow>
   <Request>
-    <Step><Name>VerifyOAuthAccessToken</Name></Step>
+    <Step><Name>OAuthV2-Verify-Access-Token</Name></Step>
   </Request>
 </PreFlow>
 ```
@@ -353,7 +355,7 @@ AppGroup-specific variables:
 - Keys: store JWT keys in an environment-scoped property set or key value map (KVM) to protect secrets. The sample generateAccessToken policy (password grant on the response flow) carries literal sample credentials; do not hard-code real credentials.
 - Warning in source: `VerifyAPIKey` and `OAuthV2` policies may experience increased p90+ latencies when QPS is very low (single-digit) and Message Processors are over-provisioned, attributed to inefficient cache utilization.
 - Omitted: the response-flow example (a password-grant `generateAccessToken` policy plus a JavaScript policy that sets the `Authorization` request header), the `curl` command for passing a bearer token and the alternate verification response-error block (its braces are unbalanced in the source). The source also shows links to grant-type walkthroughs under https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/access-tokens and JWT operations under https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/using-jwt-oauth.
-- Step name: the PreFlow sample attaches `<Step><Name>VerifyOAuthAccessToken</Name></Step>`, which in the source refers to a policy named `VerifyOAuthAccessToken` (`<OAuthV2 name="VerifyOAuthAccessToken">`); the policy sample above is named `OAuthV2-Verify-Access-Token`. The Step name must match the name of the policy it attaches.
+- Adapted from the official docs: the source's PreFlow sample attaches `<Step><Name>VerifyOAuthAccessToken</Name></Step>`, which refers to a policy named `VerifyOAuthAccessToken` (`<OAuthV2 name="VerifyOAuthAccessToken">`) in another sample of the source; the PreFlow on this page names the policy sample above it, `OAuthV2-Verify-Access-Token`, because a Step must name a policy that exists in the proxy.
 - Source inconsistency: the `<Operation>` default says "If neither `<Operation>` nor `<SupportedGrantTypes>` are specified, the default grant type is authorization_code. That is, authorization_code grant type requests will succeed, but all others will fail.", while the `<SupportedGrantTypes>` element says "If no supported grant types are specified, then the only allowed grant types are `authorization_code` and `implicit`."
 - Source inconsistency: for `<GenerateResponse>` the source says "If set to `false` or if the `<GenerateResponse>` element is omitted, no response is sent.", while the element's default is listed as `true` and the text also says "If set to `true` or if the `enabled` attribute is omitted, the policy generates and returns a response."
 - Known issue in source: for `steps.oauth.v2.UnSupportedGrantType` the source says "There is currently a bug where unsupported grant type errors are not thrown correctly. If an unsupported grant type error occurs, the proxy does not enter the Error Flow, as expected."

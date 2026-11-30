@@ -34,9 +34,11 @@ The property value must be a string; a flow variable cannot be referenced. Confi
 
 Implement this constructor on the Execution class:
 
+Adapted (not in the official docs): `Map<string, string>` is changed to `Map<String, String>`; Java has no `string` type.
+
 ```java
 public class MyJavaCallout implements Execution{
-    public MyJavaCallout(Map<string, string> props){
+    public MyJavaCallout(Map<String, String> props){
 
             // Extract property values from map.
     }
@@ -130,7 +132,7 @@ public class MyJavaCallout implements Execution{
 - Packaging: place the JAR and any third-party JARs in `/resources/java`; no policy change is needed for dependent JARs. Prefer environment-scoped resources for common JARs. Do not deploy multiple copies or versions of the same JAR (for example as proxy bundle and environment resource): this can cause non-deterministic behavior from ClassLoader conflicts.
 - Source inconsistency: the page says "Supported Java versions include: Oracle JDK 11 and OpenJDK 11." while the `IncompatibleJavaVersion` row says "Supported Java versions include: Oracle JDK 7/8 and OpenJDK 7/8". Both are kept as written.
 - Source inconsistency: the example error response shows `"errorcode":"javacallout.ExecutionError"` while the runtime errors table lists `steps.javacallout.ExecutionError`.
-- The Java snippet is verbatim and contains the source's `Map<string, string>` and a `...` elision.
+- Corrected from the official docs: the constructor was written `public MyJavaCallout(Map<string, string> props)`; the Java type is `String` (`java.lang.String`), so it is `Map<String, String>`. The `...` elision is kept as in the source.
 - Deprecated: `async` - "This attribute is deprecated."
 - Javadoc for callout code and compile / deploy steps (Maven or javac) are linked from the source, not reproduced.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/java-callout-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

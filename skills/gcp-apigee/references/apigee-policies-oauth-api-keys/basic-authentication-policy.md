@@ -10,13 +10,15 @@ The BasicAuthentication extensible policy Base64-encodes a username and password
 
 ### Outbound encoding
 
+Adapted (not in the official docs): `<User>` and `<Password>` read `private.credentials.username` and `private.credentials.password`, the variables the KeyValueMapOperations policy below writes, so the two policies use the same names and the decrypted credentials stay hidden in Debug sessions.
+
 ```xml
 <BasicAuthentication name="ApplyBasicAuthHeader">
    <DisplayName>ApplyBasicAuthHeader</DisplayName>
    <Operation>Encode</Operation>
    <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
-   <User ref="BasicAuth.credentials.username" />
-   <Password ref="BasicAuth.credentials.password" />
+   <User ref="private.credentials.username" />
+   <Password ref="private.credentials.password" />
    <AssignTo createNew="false">request.header.Authorization</AssignTo>
 </BasicAuthentication>
 ```
@@ -39,17 +41,19 @@ Adapted (not in the official docs): the missing closing double quotes after `MyU
 }
 ```
 
-Attach this KeyValueMapOperations policy before BasicAuthentication to populate `credentials.username` and `credentials.password`:
+Attach this KeyValueMapOperations policy before BasicAuthentication to populate `private.credentials.username` and `private.credentials.password`:
+
+Adapted (not in the official docs): the `assignTo` variables use the `private.` prefix, so the decrypted username and password do not appear in Debug sessions.
 
 ```xml
 <KeyValueMapOperations name="getCredentials" mapIdentifier="BasicAuthCredentials">
   <Scope>apiproxy</Scope>
-  <Get assignTo="credentials.username" index='1'>
+  <Get assignTo="private.credentials.username" index='1'>
     <Key>
       <Parameter>username</Parameter>
     </Key>
   </Get>
-  <Get assignTo="credentials.password" index='1'>
+  <Get assignTo="private.credentials.password" index='1'>
     <Key>
       <Parameter>password</Parameter>
     </Key>
@@ -177,7 +181,8 @@ Decodes the `Authorization` header (form `Basic Base64EncodedString`) into `requ
 - The source links each runtime and deployment error to a troubleshooting page: https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/policies/runtime/basic-authentication-runtime-errors and https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/policies/deployment/basic-authentication-deployment-errors
 - Key Value Map Operations policy: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/key-value-map-operations-policy; Service Callout policy: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/service-callout-policy
 - Policy schemas: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy
-- Source inconsistency: the KeyValueMapOperations sample writes `<Get assignTo="credentials.username" ...>` and `credentials.password`, while the Encode sample reads `<User ref="BasicAuth.credentials.username" />` and `<Password ref="BasicAuth.credentials.password" />`. The variable names must match for the Encode policy to find the values; both samples are kept verbatim.
+- Corrected from the official docs: the KeyValueMapOperations sample writes `<Get assignTo="credentials.username" ...>` and `credentials.password`, while the Encode sample reads `<User ref="BasicAuth.credentials.username" />` and `<Password ref="BasicAuth.credentials.password" />`. With `<IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>` the Encode policy fails when the variables do not resolve, so both samples use the same names.
+- Adapted from the official docs: both samples use `private.credentials.username` and `private.credentials.password`. The KeyValueMapOperations policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/key-value-map-operations-policy, retrieved 2026-11-30) says "Use the `private.` attribute with all variables when accessing a KVM with the `GET` command to hide the KVM information in a Debug session"; without it, retrieved values appear in cleartext in Debug sessions.
 - Source inconsistency: the example fault rule uses `(BasicAuthentication.BA-Authentication.failed = true)`, while the fault variables example uses `BasicAuthentication.BA-Authenticate.failed = true`, and no policy on this page is named `BA-Authentication`. The policy name in the condition must match the policy being handled.
 
 ## Related
