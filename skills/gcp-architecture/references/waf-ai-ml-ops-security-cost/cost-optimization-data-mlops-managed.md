@@ -121,6 +121,7 @@ Managed services reduce the cost of training and simplify infrastructure managem
 
 ## Notes
 
+- Model Monitoring scope: the Model Monitoring documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview, retrieved 2026-11-30) states that "Model Monitoring lets you run monitoring jobs as needed or on a regular schedule to track the quality of your tabular models" and that "Model Monitoring v2 is in Preview" (v1 is generally available). Do not assume that Model Monitoring v2 is generally available or that it covers non-tabular or generative models; for generative AI, use the Gen AI evaluation service and Cloud Monitoring metrics. Model Monitoring is covered by gcp-agent-platform-ml.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/cost-optimization (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Explainable AI: Vertex Explainable AI is deprecated as of March 16, 2026, and access to it will no longer be available on or after March 16, 2027 (https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview, retrieved 2026-11-30).
 - Split from the same source page as [cost-optimization.md](./cost-optimization.md); this page covers the H2 sections "Enforce data management and governance practices", "Automate and streamline with MLOps", and "Use managed services and pre-trained models".
