@@ -29,6 +29,7 @@ EXAMPLES
     'PRINCIPAL_EMAIL' on the API 'API_ID', run:
 
         $ gcloud api-gateway apis add-iam-policy-binding API_ID \
+            --project=PROJECT_ID \
             --member='user:PRINCIPAL_EMAIL' --role='ROLE_ID'
 
 POSITIONAL ARGUMENTS
