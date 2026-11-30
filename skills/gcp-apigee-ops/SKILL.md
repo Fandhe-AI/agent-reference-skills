@@ -19,7 +19,7 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 - Debug（旧 Trace）・ヘルスチェック・antipatterns・Apigee の非推奨一覧
 - トラブルシュート playbook
 
-機械生成の層は IAM の `apigeeconnect`（Apigee Connect の 3 ロール）のみ。gcloud グループ・REST API は持たない。それらは `gcp-apigee`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） が担当する。
+機械生成の層は IAM の `apigeeconnect`（Apigee Connect の 3 ロール）のみ。gcloud グループ・REST API は持たない。それらは `gcp-apigee` が担当する。
 
 参照本文は英語（公式ドキュメントの原語）。
 
@@ -77,7 +77,7 @@ skills/gcp-apigee-ops/
 
 本スキルを含む 5 スキルの分割で担当を分ける。
 
-- `gcp-apigee`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Apigee の開発側。gcloud・REST・API proxy・ポリシー等。本スキルは運用側で、機械生成は IAM `apigeeconnect` のみ
+- `gcp-apigee` — Apigee の開発側。gcloud・REST・API proxy・ポリシー等。本スキルは運用側で、機械生成は IAM `apigeeconnect` のみ
 - `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理の隣接製品（API Gateway・API hub 等）。Apigee 本体は対象外
 - `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行系製品。Apigee hybrid の運用は本スキル
 - `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine

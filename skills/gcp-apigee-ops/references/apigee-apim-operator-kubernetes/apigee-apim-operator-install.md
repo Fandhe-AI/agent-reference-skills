@@ -48,8 +48,10 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 gcloud container clusters get-credentials "${CLUSTER_NAME}" --location="${REGION}" --project="${PROJECT_ID}"
 ```
 
+Adapted (not in the official docs): adds `--project="${PROJECT_ID}"`; exporting `PROJECT_ID` does not change the gcloud default project, and the later bindings and Helm values refer to `apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com`.
+
 ```bash
-gcloud iam service-accounts create apigee-apim-gsa
+gcloud iam service-accounts create apigee-apim-gsa --project="${PROJECT_ID}"
 ```
 
 Grant roles to the service account (Apigee Admin, service extension admin, networking admin, load balancer admin, and workload identity user):
@@ -192,6 +194,7 @@ Expected: `helm list` shows `apigee-apim-crds` and `apigee-apim-operator` as `de
 
 ## Notes
 
+- Adapted from the official docs: the source creates the service account with `gcloud iam service-accounts create apigee-apim-gsa` and no `--project`, before any `gcloud config set project`; `--project="${PROJECT_ID}"` is added so the account is created in the project that the IAM bindings and the Helm `serviceAccount` value (`apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com`) refer to.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Workload identity changes can take a few minutes, "potentially 7 minutes or longer", to propagate.
 - The service account receives broad roles (`roles/apigee.admin`, `roles/networkservices.serviceExtensionsAdmin`, `roles/compute.networkAdmin`, `roles/compute.loadBalancerAdmin`); the source lists them as required for this setup. Use a disposable project to try it first.
