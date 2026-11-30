@@ -71,6 +71,7 @@ The recommendations in the sustainability pillar are mapped to these core princi
 
 ## Notes
 
+- Source inconsistency: the source says cloud data centers "are built for high power usage effectiveness (PUE)". The Google data center efficiency page (https://www.google.com/about/datacenters/efficiency/, retrieved 2026-11-30) states that "A PUE closer to 1.0 means nearly all the energy is used for computing." A lower PUE is more efficient, so read the source as "a low PUE" (Google reports a 2025 fleet-wide average of 1.09).
 - Google also publishes these guidelines as Agent Skills (`google-cloud-waf-*`), installed with the command above; this page is this repository's own distillation of the same official page.
 - The environmental report named by the source: https://sustainability.google/google-2026-environmental-report/ ; shared responsibility page: https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate ; TELUS collaboration: https://cloud.google.com/blog/topics/sustainability/google-cloud-and-telus-collaborate-for-sustainability
 - Source: https://docs.cloud.google.com/architecture/framework/sustainability (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
