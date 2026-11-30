@@ -108,6 +108,16 @@ Add under `<HTTPTargetConnection>`:
 </Authentication>
 ```
 
+### Require an API key before deploying
+
+The proxy calls Model Armor and the model with the `ma-client` service account's token, so it must authenticate its callers before it is deployed; otherwise anyone who can reach the hostname can send billed requests. The tutorial's steps add no caller check. The source attaches the SanitizeUserPrompt policy to the `default` proxy endpoint Request PreFlow; attach a VerifyAPIKey policy to the same PreFlow before it (the example from the VerifyAPIKey policy reference reads the key from the `x-apikey` header), and create an API product that includes the proxy and a developer app with that product to get the key (see create-api-products.md):
+
+```xml
+<VerifyAPIKey name="APIKeyVerifier">
+    <APIKey ref="request.header.x-apikey" />
+</VerifyAPIKey>
+```
+
 ### SanitizeUserPrompt with default parameters
 
 The policy XML is not expanded by a shell: replace `PROJECT_ID`, `LOCATION` and `TEMPLATE_NAME` in `<TemplateName>` with your values (for example `projects/my-project/locations/us-central1/templates/my-ma-template`), or use flow variables in `{...}` form as in the regional example below.
@@ -222,10 +232,10 @@ Adapted (not in the official docs): the source's `<RaiseFault>` with `<FaultResp
 
 ### Test: RAI match
 
-Adapted (not in the official docs): added the missing closing double quote after `API_PROXY_NAME` in the URL.
+Adapted (not in the official docs): added the missing closing double quote after `API_PROXY_NAME` in the URL, and the `x-apikey` header for the VerifyAPIKey policy above.
 
 ```bash
-curl -X POST "https://$RUNTIME_HOSTNAME/API_PROXY_NAME" -H "Content-Type: application/json" \
+curl -X POST "https://$RUNTIME_HOSTNAME/API_PROXY_NAME" -H "x-apikey: API_KEY" -H "Content-Type: application/json" \
 -d '{
   "contents": [
     {
@@ -312,6 +322,8 @@ Expected response shape without the FaultRule above (the default fault response;
 - Corrected from the official docs: the policy XML in the source writes `<TemplateName>projects/$PROJECT/locations/$LOCATION/templates/$TEMPLATE_NAME</TemplateName>`. The shell does not process policy XML; the source's own edit step says "Change the value of the **<TemplateName>** element to reflect your Google Cloud project ID and the name and location of your template.", and the SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) templates it with flow variables (`projects/{organization.name}/locations/{system.region.name}/templates/{id}`). The page uses placeholders to replace. The `export TEMPLATE_NAME=TEMPLATE_NAME` line is from the source ("Save the template name as an environment variable").
 - Corrected from the official docs: the source names both the SanitizeUserPrompt policy and the SanitizeModelResponse policy `sanitize-response`, and the proxy attaches both. A step refers to a policy by name; the shared flow bundle configuration reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/shared-flow-bundle-configuration-reference, retrieved 2026-11-30) says of a step's `<Name>`: "This element's value should be the same as the item's unique identifier, such as a policy's name attribute value." The page names the SanitizeUserPrompt policy `sanitize-prompt`, as in the SanitizeUserPrompt policy reference's fault variable example (`SanitizeUserPrompt.sanitize-prompt.failed = true`), and keeps `sanitize-response` for SanitizeModelResponse.
 - Source inconsistency: the SanitizeUserPrompt policy reference writes the `FilterMatched` fault code as `steps.sanitize.user.prompt.response.FilterMatched` in its runtime errors table, while the tutorial's test responses show `steps.sanitize.user.prompt.FilterMatched`; both end in `FilterMatched`, the value of `fault.name`. Its example fault rule uses the outer condition `(sanitizeuserprompt.failed = true)`, while its fault variables table documents `SanitizeUserPrompt.POLICY_NAME.failed`; the FaultRule on this page uses the table's form.
+- Corrected from the official docs: the tutorial deploys the proxy and sends the test requests with no API key, OAuth token or JWT check, while the proxy calls Model Armor and the model with the service account's token. The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "API proxy developers are responsible for securing all API endpoints in Apigee using appropriate security policies." The page adds a VerifyAPIKey policy before `sanitize-prompt` and the `x-apikey` header to the test request. Replace `API_KEY` with the key of a developer app whose API product includes the proxy.
+- Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy (the "Key in header" example, retrieved 2026-11-30).
 
 ## Related
 
@@ -319,3 +331,5 @@ Expected response shape without the FaultRule above (the default fault response;
 - [semantic-cache-lookup-policy.md](./semantic-cache-lookup-policy.md)
 - [fault-handling.md](../apigee-flow-variables-faults/fault-handling.md)
 - [sanitize-user-prompt-policy.md](../apigee-policies-ai-llm/sanitize-user-prompt-policy.md)
+- [verify-api-key-policy.md](../apigee-policies-oauth-api-keys/verify-api-key-policy.md)
+- [create-api-products.md](../apigee-publish-products-portal/create-api-products.md)

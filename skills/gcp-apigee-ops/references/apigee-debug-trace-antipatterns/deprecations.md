@@ -10,13 +10,16 @@ Google Cloud's terms of service define the deprecation policy that applies to Ap
 
 The `apigeectl` command line interface is replaced by Helm for installing and managing Apigee hybrid. The first chart of a Helm installation (Apigee Operator/Controller), as a server-side dry run from the `APIGEE_HELM_CHARTS_HOME` directory:
 
+Adapted (not in the official docs): `--hide-secret` is added to the `helm upgrade` dry run, so the Kubernetes Secrets that the chart renders are not printed.
+
 ```bash
 helm upgrade operator apigee-operator/ \
   --install \
   --namespace APIGEE_NAMESPACE \
   --atomic \
   -f overrides.yaml \
-  --dry-run=server
+  --dry-run=server \
+  --hide-secret
 ```
 
 ## Options / Props
@@ -39,6 +42,7 @@ helm upgrade operator apigee-operator/ \
 
 ## Notes
 
+- Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Deprecated: "| Apigee Classic UI | May 29, 2025 | August 29, 2025 | See [Apigee Classic UI shutdown](https://docs.cloud.google.com/apigee/docs/deprecations/apigee-classic-ui) |" (https://docs.cloud.google.com/apigee/docs/deprecations.md.txt, retrieved 2026-11-30). Only individual features, a UI, a CLI and metrics are listed; Apigee and Apigee hybrid themselves continue.
 - Source inconsistency: the source lists "Apigee Classic UI" with shutdown date August 29, 2025 under "current" deprecations, although that date is before the retrieval date (2026-11-30); the row is copied as the source writes it.
 - Shut down: the Apigee release notes (https://docs.cloud.google.com/apigee/docs/release-notes, retrieved 2026-11-30) say, in the November 02, 2025 entry, "The Apigee Classic UI shutdown is complete. The shutdown was finalized on November 2, 2025, completing the migration of Apigee to the Google Cloud console."

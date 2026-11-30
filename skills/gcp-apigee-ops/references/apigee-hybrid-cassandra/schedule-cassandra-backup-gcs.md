@@ -26,7 +26,7 @@ Adapted (not in the official docs): `--env prod` replaced by `--prod`, because t
 ./tools/create-service-account --prod --dir ./
 ```
 
-Then move each service account key into its corresponding chart directory (see the table below). With `--non-prod`, copy the `apigee-non-prod` key into `apigee-datastore/` as well, because `backup:serviceAccountPath` is relative to that chart directory.
+Then move each service account key into its corresponding chart directory (see the table below). With `--non-prod`, copy the single `apigee-non-prod` key into `apigee-datastore/`, `apigee-operator/`, `apigee-telemetry/`, `apigee-org/` and `apigee-env/`; for the backup, `backup:serviceAccountPath` is relative to `apigee-datastore/`.
 
 ### Enable backup in overrides.yaml
 
@@ -98,13 +98,16 @@ kubectl create job -n APIGEE_NAMESPACE --from=cronjob/apigee-cassandra-backup BA
 | Service account | Apigee Helm chart |
 |---|---|
 | `apigee-cassandra` | `apigee-datastore` |
+| `apigee-guardrails` | `apigee-operator` |
 | `apigee-logger` | `apigee-telemetry` |
 | `apigee-mart` | `apigee-org` |
 | `apigee-metrics` | `apigee-telemetry` |
+| `apigee-mint-task-scheduler` (Monetization for Apigee hybrid only) | `apigee-org` |
 | `apigee-runtime` | `apigee-env` |
 | `apigee-synchronizer` | `apigee-env` |
-| `apigee-udca` | `apigee-org` |
+| `apigee-udca` (not confirmed for v1.17, see Notes) | `apigee-org` |
 | `apigee-watcher` | `apigee-org` |
+| `apigee-non-prod` (Non-prod) | `apigee-datastore`, `apigee-operator`, `apigee-telemetry`, `apigee-org`, `apigee-env` |
 
 ### Backup properties
 
@@ -129,6 +132,7 @@ kubectl create job -n APIGEE_NAMESPACE --from=cronjob/apigee-cassandra-backup BA
 - If you see `Error: UPGRADE FAILED: "datastore" has no deployed releases`, replace `upgrade` with `install`.
 - Backups to a remote server use `cloudProvider: "HYBRID"`; see the overview page.
 - Distance line: Cloud Storage buckets, retention policies and IAM roles are in `gcp-storage` and `gcp-foundation`.
+- Corrected from the official docs: the source's service account to chart table has no `apigee-guardrails`, `apigee-mint-task-scheduler` or `apigee-non-prod` row. The service account creation page writes the Production keys with `--prod apigee-guardrails --dir $APIGEE_HELM_CHARTS_HOME/apigee-operator` and `--prod apigee-mint-task-scheduler --dir $APIGEE_HELM_CHARTS_HOME/apigee-org` (Monetization for Apigee hybrid), creates no `apigee-udca` account, and copies the Non-prod key into `apigee-operator/`, `apigee-telemetry/`, `apigee-org/` and `apigee-env/` besides `apigee-datastore` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-service-accounts, retrieved 2026-11-30); the `create-service-account` page lists no `apigee-udca` account either (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account, retrieved 2026-11-30). The missing rows are added; the source's `apigee-udca` row is kept but marked not confirmed, because none of those v1.17 pages creates that account.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/schedule-cassandra-backup-gcs (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

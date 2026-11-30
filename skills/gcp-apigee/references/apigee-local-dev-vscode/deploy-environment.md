@@ -189,7 +189,7 @@ Install the Apigee Emulator first. Position the cursor over the environment fold
 - The deployed revision is incremented each time you deploy the same environment.
 - The source also shows the Console / UI wizards and screenshots, and the `<description>**********</description>` masking illustration.
 - Distance line: service accounts and Google authentication are covered by `gcp-foundation` and the `gcp-apigee` security pages; shared flow dependency behavior is in `develop-sharedflows.md`.
-- Source inconsistency: the source says "When editing the `deployments.json` file, you can associate the API proxy or shared flow with a Google Cloud service account."; the environments overview (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview, retrieved 2026-11-30) says for environments with Archive deployment "At this time, Google Authentication using Service Accounts is not supported." See [environments-overview.md](https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview).
+- Source inconsistency: the source says "When editing the `deployments.json` file, you can associate the API proxy or shared flow with a Google Cloud service account."; the environments overview (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environments-overview, retrieved 2026-11-30) says for environments with Archive deployment "At this time, Google Authentication using Service Accounts is not supported." See [environments-overview.md](../apigee-overview-concepts/environments-overview.md).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/deploy-environment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -182,10 +182,20 @@ kubectl logs -n "${NAMESPACE}" SYNCHRONIZER_POD_NAME
 
 Only after the upgrades have completed, the state checks above report `running`, and the token check prints `OK` for every Kubernetes service account whose key secret will be removed, and the Synchronizer logs show no authentication errors, if upgrading from a previous install, clean up the secrets that contained service account private keys:
 
-Adapted (not in the official docs): the source calls `k get secrets`, an undefined alias, inside a destructive command; replaced with `kubectl get secrets`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+First list the candidate secrets. `grep svc-account` matches the text anywhere in a line, so review the list and keep only the secrets that held the private keys of the service accounts that now use Workload Identity (names such as `apigee-synchronizer-svc-account`, see Notes):
+
+Adapted (not in the official docs): the source passes the output of `k get secrets -n $NAMESPACE | grep svc-account | awk '{print $1}'` straight to `kubectl delete`; here the same filter (with `kubectl`, as `k` is an undefined alias) only lists the candidates. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-kubectl delete secrets -n "${NAMESPACE}" $(kubectl get secrets -n "${NAMESPACE}" | grep svc-account | awk '{print $1}')
+kubectl get secrets -n "${NAMESPACE}" | grep svc-account
+```
+
+Then delete the reviewed secrets by their exact names:
+
+Adapted (not in the official docs): the source's `kubectl delete secrets` with the reviewed names written out (`SECRET_NAME`, one or more) instead of the `grep` substring match.
+
+```bash
+kubectl delete secrets -n "${NAMESPACE}" SECRET_NAME
 ```
 
 ### Guardrails (fresh installs only)
@@ -219,6 +229,7 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 | `ENV_NAME` | The name of the Apigee environment. |
 | `ENV_RELEASE_NAME` | The Helm release name of the `apigee-env` chart for the environment (usually the same as `ENV_NAME`). |
 | `NAMESPACE` | Your Apigee namespace (usually `apigee`). |
+| `SECRET_NAME` | The exact name of a secret from the reviewed list of the key secrets to remove; write several names separated by spaces. |
 | `CLUSTER_LOCATION` | The region or zone of your Kubernetes cluster, for example `us-west1`. |
 | `CLUSTER_NAME` | The name of your cluster. |
 
@@ -232,7 +243,7 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 - Applies to Apigee hybrid v1.17 on GKE only: "Workload Identity Federation for GKE is only available for hybrid installations on GKE."
 - Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory); delete them only after the token check and component checks above succeed and `overrides.yaml` no longer references them through `serviceAccountPath` / `serviceAccountPaths`.
 - Apigee hybrid requires IAM service account impersonation (the `*.gsa` properties in `overrides.yaml`), even though granting roles directly to a Kubernetes ServiceAccount principal (`principal://`) is the recommended practice for Workload Identity Federation for GKE.
-- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, only after the upgrades complete, the components report `running`, and the token check prints `OK` for each annotated Kubernetes service account you rely on (`gcloud auth list` alone does not show that impersonation works), and try it in a disposable project first.
+- Destructive: the source's `kubectl delete secrets -n $NAMESPACE $(k get secrets -n $NAMESPACE | grep svc-account | awk '{print $1}')` removes every secret whose `kubectl get secrets` line contains `svc-account` in the namespace; this page lists the candidates first and deletes only the reviewed names. Secret names such as `apigee-synchronizer-svc-account` and `apigee-runtime-svc-account` are examples from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-11-30). Delete the secrets only when upgrading from a previous key-based install, only after the upgrades complete, the components report `running`, and the token check prints `OK` for each annotated Kubernetes service account you rely on (`gcloud auth list` alone does not show that impersonation works), and try it in a disposable project first.
 - Corrected from the official docs: the source wrote `$(k get secrets -n $NAMESPACE ...)`.
 - Corrected from the official docs: the source lists the properties as `envs.gsa.runtime`, `envs.gsa.synchronizer` and `mintTaskscheduler.gsa`; the configuration property reference names them `envs[].gsa.runtime`, `envs[].gsa.synchronizer` and `mintTaskScheduler.gsa` (capital `S`), and the overrides templates write the block as `mintTaskScheduler:` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30).
 - Adapted from the official docs: the source shows the `helm upgrade` commands only with `--dry-run` (to print the binding commands) and never applies the charts; the real upgrades (`--atomic`, without `--dry-run`) and the `running` state checks were added from the Helm chart installation page (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), and the secret cleanup is gated on the Workload Identity check passing.

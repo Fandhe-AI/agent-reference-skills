@@ -8,6 +8,8 @@ How to add Apigee runtime policies and a Google token injection policy to the GK
 
 ## Signature / Usage
 
+`PROJECT_ID` is exported in apigee-apim-operator-install.md.
+
 ### Service account for token creation (optional)
 
 Needed only if you create Google tokens. Skip the first command if you already created `apigee-apim-gsa` during installation.

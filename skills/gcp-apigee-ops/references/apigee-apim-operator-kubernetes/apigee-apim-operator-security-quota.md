@@ -130,10 +130,12 @@ kubectl -n default apply -f apim-policies.yaml
 
 ### Test
 
-Create a developer and an app (`demo-app`, credential `demo-credential`, type API Key) in the Apigee console, add the API product, and copy the key. Then:
+Create a developer and an app (`demo-app`, credential `demo-credential`, type API Key) in the Apigee console, add the API product, and copy the key. Then (only the status code is printed, because a response body that echoes the request headers, as httpbin's `/get` does in the source, contains the API key):
+
+Adapted (not in the official docs): adds `-s -o /dev/null -w '%{http_code}\n'`, so a response body that echoes the request headers (as httpbin's `/get` does in the source) is not printed.
 
 ```bash
-curl http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY"
+curl -s -o /dev/null -w '%{http_code}\n' http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY"
 ```
 
 ```bash
@@ -142,10 +144,12 @@ kubectl get gateways.gateway.networking.k8s.io GATEWAY_NAME -o=jsonpath="{.statu
 
 Quota test (send the request ten times within a minute; the script sends 11):
 
+Adapted (not in the official docs): each response is passed through `jq -c '{fault}'`, which prints only the `fault` object (`null` for a request that passes), so request headers echoed by the backend, including the API key, are not printed.
+
 ```bash
 #!/bin/sh
 for i in $(seq 1 11); do
-    curl http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY"
+    curl -s http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY" | jq -c '{fault}'
     sleep 1
 done
 ```
@@ -182,6 +186,7 @@ curl http://GATEWAY_IP_ADDRESS/post -H "Host: HOST_NAME" -H "x-api-key: API_KEY"
 
 ## Notes
 
+- Adapted from the official docs: in the source the backend is httpbin, whose `/get` echoes the request headers, including `x-api-key`, in its response body. The test requests print only the status code, or only the `fault` object with `jq`, instead of the whole response.
 - No additional IAM roles are needed if the install page's roles were granted; you can also use Kubernetes RBAC to authorize actions on cluster resources.
 - API Analytics: in the Console, Analytics > API metrics, API Proxy Performance tab, choose the environment created for the operator.
 - Source inconsistency: this page's banner says it applies to Apigee and Apigee hybrid, while the overview page's Requirements say the operator "can't be used with Apigee hybrid at this time" and the install page's banner says it applies to Apigee "but not to Apigee hybrid" (see [apigee-apim-operator-overview.md](./apigee-apim-operator-overview.md)).

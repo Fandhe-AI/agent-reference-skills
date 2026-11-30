@@ -6,9 +6,13 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administra
 
 This page applies to Apigee, but not to Apigee hybrid. An Apigee organization can be expanded across multiple regions for high availability (traffic is still served by the remaining regions if one fails), high capacity and low latency. You can have one runtime instance per region, so adding a region means creating a new instance in that region, attaching existing environments to it, and configuring routing (Private Service Connect NEG or managed instance group).
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
 
-Steps: check prerequisites and limits, define environment variables (`NEW_REGION_LOCATION`, `NEW_INSTANCE_NAME`, `NETWORK_NAME`, `DISK_KEY_RING_NAME`, `DISK_KEY_NAME`, `PROJECT_ID`, `AUTH`, `PROJECT_NUMBER`), create a key ring and key, reserve address ranges, create the instance, attach environments, configure routing.
+`AUTH` on this page holds the whole header, not only the token: the multi-region source page sets it with `export AUTH="Authorization: Bearer $(gcloud auth print-access-token)"`. The CLI installation pages in the `apigee-provisioning-cli` category set `AUTH` to the token alone, so set it again in this form before running these commands.
+
+Steps: check prerequisites and limits, define environment variables (`NEW_REGION_LOCATION`, `NEW_INSTANCE_NAME`, `NETWORK_NAME`, `DISK_KEY_RING_NAME`, `DISK_KEY_NAME`, `PROJECT_ID`, `AUTH`, `PROJECT_NUMBER`; also `NEW_RANGE_NAME_22` and `NEW_RANGE_NAME_28`, the names of the /22 and /28 ranges you create, and `MIG_NAME` for MIG routing), create a key ring and key, reserve address ranges, create the instance, attach environments, configure routing.
 
 ### Create a disk key ring, key and grant the Apigee Service Agent
 
@@ -149,6 +153,7 @@ gcloud compute backend-services add-backend BACKEND_SERVICE_NAME \
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Each region requires its own disk encryption key and, recommended, its own key ring. No new database encryption key is needed: all instances in an organization share it.
 - Attach existing environments to the new instance; do not define a new environment serving the same basepaths for the same hosts, or runtime calls may return `HTTP 503`. Attach one environment per call. Environments are already attached to their environment groups.

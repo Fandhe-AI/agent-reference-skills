@@ -26,9 +26,11 @@ gcloud api-gateway api-configs create CONFIG_ID \
 
 Describe it:
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
 gcloud api-gateway api-configs describe CONFIG_ID \
-      --api=API_ID
+      --api=API_ID --project=PROJECT_ID
 ```
 
 ```text
@@ -47,8 +49,10 @@ updateTime: '2020-02-04T18:33:12.219323647Z'
 
 Enable the managed service (once, when the API is created):
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable MANAGED_SERVICE_NAME.apigateway.PROJECT_ID.cloud.goog
+gcloud services enable MANAGED_SERVICE_NAME.apigateway.PROJECT_ID.cloud.goog --project=PROJECT_ID
 ```
 
 With options:
@@ -120,6 +124,7 @@ gcloud api-gateway api-configs delete CONFIG_ID --api=API_ID --project=PROJECT_I
 - To change an API definition, edit the OpenAPI spec and create a new API config with the same command.
 - gcloud 593.0.0 help confirms `api-configs create` accepts `--grpc-files` or `--openapi-spec` (exactly one required), `--api`, `--async`, `--backend-auth-service-account`, `--display-name`, `--labels`.
 - The source also shows the Console steps (API config is created when deploying an API to a gateway). The source's update sentence lists the options as "the following \`gcloud\`".
+- Adapted from the official docs: in the "Create an API config" procedure the source passes `--project=PROJECT_ID` to `gcloud api-gateway api-configs create` but not to `api-configs describe` or `gcloud services enable`; `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default (`gcloud config list project` only shows it). The page adds `--project=PROJECT_ID` to those two commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
 
 ## Related
 

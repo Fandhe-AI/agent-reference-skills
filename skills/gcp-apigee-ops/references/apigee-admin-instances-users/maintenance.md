@@ -6,6 +6,8 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administra
 
 This page applies to Apigee, but not to Apigee hybrid (Apigee Edge is documented separately). Apigee routinely performs maintenance (features, performance, security patches), usually seamlessly. You configure a maintenance window and an order of update per instance, and optionally opt in to email notifications.
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
 
 ### Set a preferred maintenance window
@@ -98,6 +100,7 @@ In the Google Cloud console, go to **User preferences > Communication**, and in 
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - "Week 1" / "Week 2" are rollout phases and notification lead times, not the first or second calendar week of the month.
 - Maintenance typically takes several hours; without a configured window maintenance can begin at any time. Apigee makes a best effort to respect windows but may update outside them for compatibility and security, possibly without advance notice.
 - Changes to or clearing of settings after maintenance is scheduled do not cancel or postpone the pending event. Customer-defined freeze or exclusion windows are not supported.

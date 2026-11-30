@@ -182,6 +182,8 @@ Expected: `helm list` shows `apigee-apim-crds` and `apigee-apim-operator` as `de
 | Network endpoint groups | `roles/compute.instanceAdmin` |
 | Backend services | `roles/compute.loadBalancerAdmin` |
 | Apigee resources | `roles/apigee.admin` |
+| Enable the APIs (`gcloud services enable`; not in the source's list, see Notes) | `roles/serviceusage.serviceUsageAdmin` |
+| Grant project-level IAM bindings (`gcloud projects add-iam-policy-binding`; not in the source's list, see Notes) | `roles/resourcemanager.projectIamAdmin` |
 
 ### Helm values for `apigee-apim-operator-helm`
 
@@ -194,6 +196,7 @@ Expected: `helm list` shows `apigee-apim-crds` and `apigee-apim-operator` as `de
 
 ## Notes
 
+- Adapted from the official docs: the source's role list has no role that grants `serviceusage.services.enable` (used by `gcloud services enable`) or `resourcemanager.projects.setIamPolicy` (used by `gcloud projects add-iam-policy-binding`). The IAM roles reference lists them in Service Usage Admin (`roles/serviceusage.serviceUsageAdmin`, https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage) and Project IAM Admin (`roles/resourcemanager.projectIamAdmin`, https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager) (both retrieved 2026-11-14), so those rows were added; Owner also has both.
 - Adapted from the official docs: the source creates the service account with `gcloud iam service-accounts create apigee-apim-gsa` and no `--project`, before any `gcloud config set project`; `--project="${PROJECT_ID}"` is added so the account is created in the project that the IAM bindings and the Helm `serviceAccount` value (`apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com`) refer to.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Workload identity changes can take a few minutes, "potentially 7 minutes or longer", to propagate.

@@ -10,7 +10,7 @@ Security actions define how Apigee handles traffic: explicitly allow, deny or fl
 
 ### Enable the add-on first
 
-Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/enable-security: the page requires the Advanced API Security add-on to be enabled (Subscription customers per organization; Pay-as-you-go customers in eligible environments). The `setAddons` request overwrites the current add-ons configuration, so include every current add-on entry.
+Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/enable-security: the page requires the Advanced API Security add-on to be enabled (Subscription customers per organization; Pay-as-you-go customers in eligible environments). The `setAddons` request overwrites the current add-ons configuration, so include every current add-on entry. The `integrationConfig` and `monetizationConfig` entries are the source's example of add-ons that are already enabled; read your current `addonsConfig` with `organizations.get` and send exactly those entries next to `apiSecurityConfig`, because the body fully replaces the add-ons configuration (an entry the organization does not have would be added).
 
 ```bash
 curl "https://apigee.googleapis.com/v1/organizations/ORG:setAddons" \

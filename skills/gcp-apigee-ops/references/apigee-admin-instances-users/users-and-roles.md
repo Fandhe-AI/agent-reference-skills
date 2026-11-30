@@ -6,11 +6,17 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administra
 
 This page applies to Apigee and Apigee hybrid (Apigee Edge is documented separately). A user is an authenticated account that can access an organization and its entities (environments, API proxies, keystores). You grant access first in the Google Cloud project (broad, all environments) and then, optionally, in the Apigee UI per environment. Roles are IAM roles; permissions cannot be granted directly.
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
+
+`TOKEN` in the commands on this page is your OAuth 2.0 access token; set it with `TOKEN="$(gcloud auth print-access-token)"`, which stores the token without printing it.
 
 ### Grant an IAM role on an Apigee resource (API form)
 
 The pages in this group use the console and the Apigee UI (**Apigee > Management > Environments** > environment > **Access** tab > **+Grant Access** > enter the email, pick role(s), **Grant**). The pages merged here contain no API example of their own; the example below is the Spaces `setIamPolicy` call from the Spaces page, which shows the member and role binding shape.
+
+Caution: the source says that calling `setIamPolicy` on a space "creates a new IAM policy that replaces the existing policy", so after this request the space has only the binding it sends; read the current policy with `getIamPolicy` and send it back with the new binding added. The Apigee v1 Discovery document says that systems "are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy"; without it, a change made by someone else after your `getIamPolicy` is overwritten.
 
 ```bash
 curl -X POST -H "Authorization: Bearer $TOKEN" -H "Content-type: application/json" \
@@ -71,6 +77,7 @@ Environment-level roles only affect resources under the hierarchy that includes 
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Role recommendation from the source: when adding a normal user, set a role with a minimal permission set in the Console (for example `API Admin`), then add environment-scoped roles in the Apigee UI. This is not necessary for super users or administrators.
 - Removing a user at the environment level does not remove project-level access. To revoke access entirely, also remove the user from the Google Cloud project. To change environment roles use **Actions > Edit** in the **Access** tab, then **OK** and **Update**; to remove use **Actions > Remove** and **Remove Access**. Before adding a user in the UI, grant that user access to the Google Cloud project.
 - The `about-global-users` page defines organization roles by names (such as Operations Administrator and Business User) that differ from the IAM role names on the roles page; both are copied as the sources write them.

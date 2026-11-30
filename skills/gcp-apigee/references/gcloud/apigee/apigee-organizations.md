@@ -144,7 +144,7 @@ SYNOPSIS
 
 ### gcloud alpha apigee organizations provision
 
-Adapted (not in the official docs): in this help text, the `provision` example names the target project with the `PROJECT_ID` placeholder; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `provision` example names the target project with the `PROJECT_ID` placeholder, also in its description; the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -172,7 +172,7 @@ EXAMPLES
           --authorized-network=default --async --format="value(name)" \
           --project=PROJECT_ID
 
-    To provision an organization for the project named my-proj, with analytics
+    To provision an organization for the project named PROJECT_ID, with analytics
     and runtimes located in us-central1, run:
 
         $ gcloud alpha apigee organizations provision \

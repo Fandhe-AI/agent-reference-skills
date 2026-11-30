@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `apigateway.projects.locations.apis.configs.create`
 
@@ -16,7 +16,7 @@ Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `
 - `POST https://apigateway.googleapis.com/v1/{+parent}/configs`
 - Creates a new ApiConfig in the parent `projects/{projectsId}/locations/{locationsId}/apis/{apisId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `ApigatewayApiConfig` (v1), `ApigatewayApiConfig` (v1beta); Response: `ApigatewayOperation`
+- Request: [`ApigatewayApiConfig` (v1)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig), [`ApigatewayApiConfig` (v1beta)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig-v1beta); Response: `ApigatewayOperation`
 - Request body fields that not every version has (Discovery documents): `gatewayConfig` (v1beta only). Send only the fields of the version you call.
 
 ### `apigateway.projects.locations.apis.configs.delete`
@@ -33,7 +33,7 @@ Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://apigateway.googleapis.com/v1/{+name}`
 - Gets details of a single ApiConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ApigatewayApiConfig` (v1), `ApigatewayApiConfig` (v1beta)
+- Request: —; Response: [`ApigatewayApiConfig` (v1)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig), [`ApigatewayApiConfig` (v1beta)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig-v1beta)
 
 ### `apigateway.projects.locations.apis.configs.getIamPolicy`
 
@@ -49,7 +49,7 @@ Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `
 - `GET https://apigateway.googleapis.com/v1/{+parent}/configs`
 - Lists ApiConfigs in the parent `projects/{projectsId}/locations/{locationsId}/apis/{apisId}`. (Corrected from the Discovery document; the original description is quoted in Notes.)
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ApigatewayListApiConfigsResponse` (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ApigatewayListApiConfigsResponse`](../../rest-schemas/apigateway/apigateway.md#apigatewaylistapiconfigsresponse) (same fields in v1, v1beta; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `apigateway.projects.locations.apis.configs.patch`
 
@@ -57,7 +57,7 @@ Base URL: `https://apigateway.googleapis.com`. Methods are listed by `id`; the `
 - `PATCH https://apigateway.googleapis.com/v1/{+name}`
 - Updates the parameters of a single ApiConfig.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `ApigatewayApiConfig` (v1), `ApigatewayApiConfig` (v1beta); Response: `ApigatewayOperation`
+- Request: [`ApigatewayApiConfig` (v1)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig), [`ApigatewayApiConfig` (v1beta)](../../rest-schemas/apigateway/apigateway.md#apigatewayapiconfig-v1beta); Response: `ApigatewayOperation`
 - Request body fields that not every version has (Discovery documents): `gatewayConfig` (v1beta only). Send only the fields of the version you call.
 
 ### `apigateway.projects.locations.apis.configs.setIamPolicy`
@@ -479,7 +479,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1beta of `apigateway` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/apigateway.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/apigateway.v1.json, v1beta (revision 20261028) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/apigateway.v1beta.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/apigateway/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `apigateway.projects.locations.apis.configs.create` is "Creates a new ApiConfig in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/apis/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `apigateway.projects.locations.apis.configs.list` is "Lists ApiConfigs in a given project and location.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/apis/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Not confirmed: the `returnPartialSuccess` description of the `operations.list` methods marked "is the common `google.longrunning` text" keeps the example `projects/example/locations/-` because it matches the method's `flatPath`, but the example comes from the common `google.longrunning` text, and neither the Discovery document nor the official docs used here say whether this API supports `-` in place of a location; the text itself says the field "will result in an `UNIMPLEMENTED` error if set unless explicitly documented otherwise".

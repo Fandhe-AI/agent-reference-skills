@@ -185,6 +185,7 @@ kubectl get gateways.gateway.networking.k8s.io GATEWAY_NAME -o=jsonpath="{.statu
 
 ## Notes
 
+- The install steps also run `gcloud services enable` and `gcloud projects add-iam-policy-binding`, which none of the roles above grant; they need `serviceusage.services.enable` (for example Service Usage Admin, `roles/serviceusage.serviceUsageAdmin`, https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage) and `resourcemanager.projects.setIamPolicy` (for example Project IAM Admin, `roles/resourcemanager.projectIamAdmin`, https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager) (both retrieved 2026-11-14). See [apigee-apim-operator-install.md](./apigee-apim-operator-install.md).
 - The page says to "ask your administrator to grant" the roles above; the broad `*.admin` roles are the source's listed requirement, not a least-privilege recommendation.
 - The sample `httpbin` Service is `type: LoadBalancer`, and the external Gateway listens on plain HTTP port 80 for HTTPRoutes from all namespaces; both expose test traffic publicly. Try it in a disposable project first.
 - Source inconsistency: this page's banner says it applies to Apigee and Apigee hybrid, while the overview page's Requirements say the operator "can't be used with Apigee hybrid at this time" and the install page's banner says it applies to Apigee "but not to Apigee hybrid" (see [apigee-apim-operator-overview.md](./apigee-apim-operator-overview.md)).

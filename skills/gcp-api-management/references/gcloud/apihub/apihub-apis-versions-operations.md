@@ -10,7 +10,7 @@ GA commands show the full `gcloud help` text; alpha and beta commands show NAME 
 
 ### gcloud apihub apis versions operations create
 
-Adapted (not in the official docs): in this help text, the `gcloud apihub apis versions operations create` example adds the arguments that the SYNOPSIS requires (`OPERATION --api=API --version=VERSION`) and the target project (`--project=PROJECT_ID`); the `create` example also passes `--location`, `--http-operation-method` and `--http-operation-path` (Notes); the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `gcloud apihub apis versions operations create` example adds the arguments that the SYNOPSIS requires (`OPERATION --api=API --version=VERSION`) and the target project (`--project=PROJECT_ID`); the `create` example also passes `--location`, `--http-operation-method` and `--http-operation-path` (Notes); the `--details-deprecated` and `--[no-]details-deprecated` descriptions restore the opening backtick of `operation.deprecated` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -210,7 +210,7 @@ FLAGS
      The operation details parsed from the spec.
 
      --details-deprecated
-        For OpenAPI spec, this will be set if operation.deprecated`is marked as
+        For OpenAPI spec, this will be set if `operation.deprecated`is marked as
         true in the spec.
 
      --details-description=DETAILS_DESCRIPTION
@@ -652,7 +652,7 @@ NOTES
 
 ### gcloud apihub apis versions operations update
 
-Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`API_ID`, `OPERATION_ID`, `VERSION_ID`), also in its description; the rest of the help text is verbatim (see Notes).
+Adapted (not in the official docs): in this help text, the `update` example names the target project with the `PROJECT_ID` placeholder and the existing resources with placeholders (`API_ID`, `OPERATION_ID`, `VERSION_ID`), also in its description; the `--details-deprecated` and `--[no-]details-deprecated` descriptions restore the opening backtick of `operation.deprecated` (Notes); the rest of the help text is verbatim (see Notes).
 
 ```text
 NAME
@@ -955,7 +955,7 @@ FLAGS
         Set googleCloudApihubV1ApiOperation.details back to default value.
 
      --[no-]details-deprecated
-        For OpenAPI spec, this will be set if operation.deprecated`is marked as
+        For OpenAPI spec, this will be set if `operation.deprecated`is marked as
         true in the spec. Use *--details-deprecated* to enable and
         *--no-details-deprecated* to disable.
 
@@ -1374,7 +1374,7 @@ SYNOPSIS
 | `gcloud apihub apis versions operations create` | `--attributes=[ATTRIBUTES,...]` | FLAGS | The list of user defined attributes associated with the API operation resource. |
 | `gcloud apihub apis versions operations create` | `--deployments=[DEPLOYMENTS,...]` | FLAGS | IDs of the deployments or fully qualified identifiers for the deployments. |
 | `gcloud apihub apis versions operations create` | `--location=LOCATION` | FLAGS | For resources \[operation, deployments\], provides fallback value for resource location attribute. |
-| `gcloud apihub apis versions operations create` | `--details-deprecated` | FLAGS | For OpenAPI spec, this will be set if operation.deprecated\`is marked as true in the spec. |
+| `gcloud apihub apis versions operations create` | `--details-deprecated` | FLAGS | For OpenAPI spec, this will be set if \`operation.deprecated\`is marked as true in the spec. |
 | `gcloud apihub apis versions operations create` | `--details-description=DETAILS_DESCRIPTION` | FLAGS | Description of the operation behavior. |
 | `gcloud apihub apis versions operations create` | `--documentation-external-uri=DOCUMENTATION_EXTERNAL_URI` | FLAGS | The uri of the externally hosted documentation. |
 | `gcloud apihub apis versions operations create` | `--http-operation-method=HTTP_OPERATION_METHOD` | FLAGS | Operation method Note: Even though this field is optional, it is required for \[CreateApiOperation\]\[google.cloud.apihub.v1.ApiHub.CreateApiOperation\] API and we will fail the request if not provided. |
@@ -1416,7 +1416,7 @@ SYNOPSIS
 | `gcloud apihub apis versions operations update` | `--clear-attributes` | FLAGS | Clear attributes value and set to empty map. |
 | `gcloud apihub apis versions operations update` | `--remove-attributes=REMOVE_ATTRIBUTES` | FLAGS | Remove existing value from map attributes. |
 | `gcloud apihub apis versions operations update` | `--clear-details` | FLAGS | Set googleCloudApihubV1ApiOperation.details back to default value. |
-| `gcloud apihub apis versions operations update` | `--[no-]details-deprecated` | FLAGS | For OpenAPI spec, this will be set if operation.deprecated\`is marked as true in the spec. |
+| `gcloud apihub apis versions operations update` | `--[no-]details-deprecated` | FLAGS | For OpenAPI spec, this will be set if \`operation.deprecated\`is marked as true in the spec. |
 | `gcloud apihub apis versions operations update` | `--details-description=DETAILS_DESCRIPTION` | FLAGS | Description of the operation behavior. |
 | `gcloud apihub apis versions operations update` | `--documentation-external-uri=DOCUMENTATION_EXTERNAL_URI` | FLAGS | The uri of the externally hosted documentation. |
 | `gcloud apihub apis versions operations update` | `--http-operation-method=HTTP_OPERATION_METHOD` | FLAGS | Operation method Note: Even though this field is optional, it is required for \[CreateApiOperation\]\[google.cloud.apihub.v1.ApiHub.CreateApiOperation\] API and we will fail the request if not provided. |
@@ -1447,7 +1447,8 @@ SYNOPSIS
 - Corrected from the official docs (examples of commands other than read-only ones such as `describe` and `list`): the `update` examples in `gcloud help` name a project with a valid-looking project ID (such as `my-project`) or leave it to the `core/project` property, so a copied command could act on a same-named resource in a project you can access; the examples here use `--project=PROJECT_ID`. Replace it and the resource IDs in the example with your values, and check the target first with the `describe` command of the same group where it exists, with the same project, location and ID as the change. Existing resources that the examples name with fixed numeric IDs (such as `123`) or fixed names (such as `my-policy`; a name that the example creates is left as it is) are written as placeholders (`API_ID`, `OPERATION_ID`, `VERSION_ID`), also in their descriptions.
 - Corrected from the official docs (examples that give only the command): the examples of `gcloud apihub apis versions operations create` (added: `OPERATION --api=API --version=VERSION`); `gcloud apihub apis versions operations delete` (added: `OPERATION --api=API --location=LOCATION --version=VERSION`); `gcloud apihub apis versions operations describe` (added: `OPERATION --api=API --location=LOCATION --version=VERSION`); `gcloud apihub apis versions operations list` (added: `--version=VERSION --api=API --location=LOCATION`) in `gcloud help` give only the command, without the arguments that the SYNOPSIS requires; the examples here add them as the SYNOPSIS placeholders, plus `--project=PROJECT_ID` so that the command does not act on the `core/project` property. Replace them with your values.
 - Corrected from the official docs: the example of `gcloud apihub apis versions operations create` (built from the SYNOPSIS, see the Corrected line above) names no location, but the help says how the location attribute of `OPERATION` is set ("provide the argument operation on the command line with a fully specified name;" or "provide the argument --location on the command line."; no property gives it a default) and "This must be specified."; it also omits `--http-operation-method` and `--http-operation-path`, whose descriptions say "Note: Even though this field is optional, it is required for `[CreateApiOperation][google.cloud.apihub.v1.ApiHub.CreateApiOperation]` API and we will fail the request if not provided." (the reference link markup is in a code span here) The example here adds `--location=LOCATION`, `--http-operation-method=get` (one of the values that the flag description lists; choose the method of the operation) and `--http-operation-path=HTTP_OPERATION_PATH` (the "Complete path relative to server endpoint"). (Adapted; the parse was checked with gcloud 593.0.0, the service behavior was not).
-- Text taken verbatim (except the examples marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30). Release tracks on this page: alpha, ga.
+- Corrected from the official docs: the `--details-deprecated` description of `gcloud apihub apis versions operations create` and the `--[no-]details-deprecated` description of `gcloud apihub apis versions operations update` read "For OpenAPI spec, this will be set if operation.deprecated" followed by a backtick (U+0060) and "is marked as true in the spec.", with no backtick before `operation.deprecated`; the API Hub Discovery document (`apihub.v1`, the `deprecated` field of `GoogleCloudApihubV1OperationDetails`) writes `operation.deprecated` and `true` as code spans, so this page restores the opening backtick before `operation.deprecated` (the help text drops the backticks around `true`, which this page leaves as is).
+- Text taken verbatim (except the examples and flag descriptions marked Adapted (see the Corrected lines above)) from `gcloud meta generate-help-docs` of Google Cloud CLI 593.0.0 (retrieved 2026-11-30). Release tracks on this page: alpha, ga.
 - Examples are verbatim from `gcloud help`, except the examples marked Adapted (see the Corrected lines above). Some wrap a long value with a trailing backslash and indentation (join the lines when running them); the examples that gave only the command add the SYNOPSIS placeholders (see the Corrected line above).
 - GCLOUD_WIDE_FLAG stands for the global flags (`--help`, `--project`, `--format`, `--quiet`, `--verbosity`, ...); see the gcloud-wide flags in the `gcp-cli` skill.
 - Source: https://docs.cloud.google.com/sdk/gcloud/reference/apihub/apis/versions/operations (CC BY 4.0, code samples Apache 2.0; https://developers.google.com/site-policies)
