@@ -109,6 +109,7 @@ Second part of the DR series. Covers the Google Cloud and cross-platform product
 ## Notes
 
 - Source: https://docs.cloud.google.com/architecture/dr-scenarios-building-blocks (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the source lists "Cloud VPN (IPsec VPN)" and "Direct peering" as features of Cloud Interconnect; the Cloud Interconnect documentation (https://docs.cloud.google.com/network-connectivity/docs/interconnect/concepts/overview, retrieved 2026-11-30) states that Cloud VPN and Direct Peering are separate connectivity options, and that Cloud Interconnect does not encrypt traffic by default (MACsec on supported circuits or HA VPN over Cloud Interconnect add encryption). Do not assume Interconnect provides IPsec or that VPN and peering are part of it; choose and configure each option and its encryption explicitly. Cloud Interconnect and Cloud VPN are covered by gcp-networking.
 - The source points to a product reference appendix for how product design influences DR strategy: https://docs.cloud.google.com/architecture/disaster-recovery#appendix_product_reference
 - Product-level setup belongs to gcp-compute, gcp-storage (Cloud Storage, Backup and DR, Filestore), gcp-gke, gcp-load-balancing, gcp-networking (Cloud DNS, Cloud Interconnect), gcp-observability and gcp-iac. Cloud Service Mesh is covered by gcp-gke.
 

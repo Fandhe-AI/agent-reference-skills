@@ -88,6 +88,7 @@ Example: test and development environments built on Google Cloud; a managed data
 ## Notes
 
 - Managed Service for Apache Spark (formerly Dataproc).
+- Source inconsistency: the source lists "JMS, Kafka" under "Compatible with Google Cloud product" as "Pub/Sub"; the Pub/Sub and Kafka comparison documentation (https://docs.cloud.google.com/pubsub/docs/choose-pubsub-kafka, retrieved 2026-11-30) states that moving Kafka workloads with minimal code changes calls for Managed Service for Apache Kafka, while moving to Pub/Sub means rewriting the applications. Do not treat Pub/Sub as a drop-in replacement for Kafka clients; use Managed Service for Apache Kafka when Kafka API compatibility is needed. Pub/Sub and Managed Service for Apache Kafka are covered by gcp-messaging-workflows.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/environment-hybrid-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

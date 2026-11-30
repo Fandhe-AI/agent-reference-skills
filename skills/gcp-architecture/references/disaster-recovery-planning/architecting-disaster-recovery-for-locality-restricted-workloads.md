@@ -106,7 +106,7 @@ Consider locality restrictions of each managed database service in addition to t
 
 | Product | Locality configuration |
 | --- | --- |
-| Bigtable | Zonal; production instances need at least two clusters in unique zones; automatic replication |
+| Bigtable | Zonal; production instances have a minimum of two clusters, which must be in unique zones; automatic replication |
 | BigQuery | Regional or multi-regional dataset; back up outside the multi-region's scope |
 | Firestore | Multi-region (survives region loss without data loss) or regional (multi-zone) |
 | Cloud SQL | HA regional instance (primary + standby in two zones); cross-region replicas |
@@ -124,6 +124,7 @@ Consider locality restrictions of each managed database service in addition to t
 
 - Source: https://docs.cloud.google.com/architecture/architecting-disaster-recovery-for-locality-restricted-workloads (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The source mentions the whitepaper "Data residency, operational transparency, and privacy for European customers on Google Cloud" (PDF): https://services.google.com/fh/files/misc/googlecloud_european_commitments_whitepaper.pdf
+- Source inconsistency: the source says "Production instances have a minimum of two clusters, which must be in unique zones in the region"; the Bigtable documentation (https://docs.cloud.google.com/bigtable/docs/instances-clusters-nodes, retrieved 2026-11-30) states that a single-cluster instance is allowed and does not replicate, and that replication starts automatically when a second cluster is added. For disaster recovery, do not assume every instance is replicated; configure two or more clusters in different zones explicitly. Bigtable is covered by gcp-databases-nosql.
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Product-level setup belongs to gcp-foundation (organization policies, IAM), gcp-security (Cloud KMS / EKM, VPC Service Controls, IAP, Cloud Armor), gcp-storage, gcp-databases-relational, gcp-databases-nosql, gcp-bigquery and gcp-gke.
 
