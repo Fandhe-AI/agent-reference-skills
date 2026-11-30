@@ -87,8 +87,6 @@ gcloud compute --project="${BACKEND_SERVICE_PROJECT}" instances create-with-cont
   --container-image=kennethreitz/httpbin --container-restart-policy=always --tags http-server
 ```
 
-Create and deploy an Apigee API proxy by following the steps in Create an API proxy (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/create-proxy); the test call below assumes the proxy basepath `/myproxy`.
-
 Get the internal IP address of the VM where the target service is running:
 
 Adapted (not in the official docs): adds `--project="${BACKEND_SERVICE_PROJECT}"`, the project in which the previous command creates the `httpbin` VM.
@@ -97,10 +95,14 @@ Adapted (not in the official docs): adds `--project="${BACKEND_SERVICE_PROJECT}"
 gcloud compute instances list --filter=name=httpbin --project="${BACKEND_SERVICE_PROJECT}"
 ```
 
-The source then calls the proxy with that internal IP and says the call returns `Hello, Guest!`. `INTERNAL_IP` is the address of the `httpbin` VM, not of the Apigee runtime, so this request does not go through Apigee (see Notes):
+Create and deploy an Apigee API proxy by following the steps in Create an API proxy (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/create-proxy). Use the proxy basepath `/myproxy`, and as the target URL the VM's internal IP address from the previous command, for example `http://INTERNAL_IP`: the source says to "use its private RFC1918 IP address as the target URL for your Apigee API proxies". In the Apigee UI this is the target URL field, "URL (including HTTP or HTTPS) of the backend service that this API proxy invokes".
+
+Call the proxy through Apigee, using the hostname of the environment group where the proxy is deployed (`ENV_GROUP_HOSTNAME`). With the provisioning script, that is the host of the test URL it prints, such as `10-111-111-111.nip.io`:
+
+Adapted (not in the official docs): the request goes to the Apigee environment group hostname `ENV_GROUP_HOSTNAME` instead of the source's `INTERNAL_IP`, the address of the `httpbin` VM, which a request reaches without going through Apigee.
 
 ```bash
-curl -v https://INTERNAL_IP/myproxy
+curl -v https://ENV_GROUP_HOSTNAME/myproxy
 ```
 
 ## Options / Props
@@ -116,6 +118,8 @@ curl -v https://INTERNAL_IP/myproxy
 | `PEERING_CIDR` | CIDR block for the Apigee VPC, for example `10.111.0.0/23` |
 | `BACKEND_SERVICE_PROJECT` | Service project created for the backend services |
 | `SHARED_VPC_SUBNET` | One of the subnetworks from `list-usable` |
+| `INTERNAL_IP` | Internal IP address of the `httpbin` VM, used in the proxy's target URL |
+| `ENV_GROUP_HOSTNAME` | Hostname of the environment group where the proxy is deployed (with the provisioning script, the host of the test URL it prints) |
 
 ## Notes
 
@@ -123,8 +127,8 @@ curl -v https://INTERNAL_IP/myproxy
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Deprecated (quoted from the gcloud 593.0.0 help for `gcloud compute instances create-with-container`): "The option to deploy a container during VM creation using the container startup agent is deprecated. Use alternative services to run containers on your VMs. Learn more at https://cloud.google.com/compute/docs/containers/migrate-containers." The example is kept as the source writes it; the command is covered by `gcp-compute`.
 - The provisioning script is cloned from the `apigee/devrel` GitHub repository; review it before running it. It configures Apigee VPC peering and a firewall and deploys a sample proxy, and the example creates a test VM, which can be billed: try them in a disposable project first.
-- Suspected error left as written: the source's last test command is `curl -v https://INTERNAL_IP/myproxy`, where `INTERNAL_IP` is "the internal IP address of the virtual machine (VM) where the target service is running" (the `httpbin` VM), and says it returns `Hello, Guest!`. That address is the target VM, not the Apigee endpoint that the provisioning script's test call (`https://10-111-111-111.nip.io/hello-world`) reaches; the response for an `httpbin` target was not confirmed.
-- Adapted from the official docs: the source's step "Create and deploy an Apigee API proxy by following the steps in Create an API proxy", which the `/myproxy` call depends on, is included before the VM IP lookup; it was previously left out of this page.
+- Corrected from the official docs: the source's last test command is `curl -v https://INTERNAL_IP/myproxy`, where `INTERNAL_IP` is "the internal IP address of the virtual machine (VM) where the target service is running" (the `httpbin` VM). That request goes to the target VM directly, not through Apigee, so it does not show that Apigee reaches the backend over the Shared VPC. The page uses the VM's address as the proxy's target URL, as the source's "use its private RFC1918 IP address as the target URL for your Apigee API proxies" says, and calls the environment group hostname, the endpoint that the provisioning script's test call (`https://10-111-111-111.nip.io/hello-world`) reaches. The source says the call returns `Hello, Guest!`; that response was not confirmed for an `httpbin` target and is not repeated here.
+- Adapted from the official docs: the source creates the proxy (its step 4) before it looks up the VM's internal IP (step 5). The page looks up the IP first, because the proxy's target URL uses it. The target URL field wording is quoted from https://docs.cloud.google.com/apigee/docs/api-platform/develop/ui-create-proxy (retrieved 2026-11-30), and the `http://` scheme in `http://INTERNAL_IP` is an example; the source gives no scheme.
 - The test `httpbin` image and the `nip.io` hostname are test fixtures from the source, not production settings.
 - The source also shows the architecture diagrams and example `list-usable` output.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administration/shared-vpcs (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
