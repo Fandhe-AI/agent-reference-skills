@@ -56,7 +56,7 @@ Each predefined role can be bound to a subject within a Kubernetes Namespace man
 | Cloud Foundry role | Closest equivalent |
 |--------------------|--------------------|
 | UAA Admin | `roles/container.admin` IAM role |
-| UAA Admin read-only | `roles/container.admin` IAM role (as the source writes it) |
+| UAA Admin read-only | No read-only IAM role matches directly; `roles/container.viewer` gives read-only access without Secrets, and read access that includes Secrets needs a custom IAM role |
 | UAA Global auditor (read access to all API endpoints except secrets) | No equivalent IAM role; create a custom IAM role with similar permissions |
 | CAPI Space auditor | `space-auditor` Kf role |
 | CAPI Space developer | `space-developer` Kf role |
@@ -67,6 +67,7 @@ Each predefined role can be bound to a subject within a Kubernetes Namespace man
 - Snippet taken from https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/rbac
 - The source also lists GKE IAM predefined roles and service agent roles (for example `roles/container.cloudKmsKeyUser`, `roles/container.defaultNodeServiceAccount`) in two permission tables; they are not repeated here. Service agent roles should only be granted to service agents.
 - Permissive: `roles/container.admin` for platform administrators is a broad GKE administrator role, as the source recommends.
+- Corrected from the official docs: the source says "**Admin read-only** users in Cloud Foundry can access all Cloud Foundry API endpoints. The role is most similar to the `roles/container.admin` IAM role." Kubernetes Engine Admin (`roles/container.admin`) is the role this page gives platform administrators to install, upgrade and delete Kf, so it would give read-only users write and delete access. Kubernetes Engine Viewer (`roles/container.viewer`, "Provides read-only access to resources within GKE clusters, such as nodes, pods, and GKE API objects.") has no `container.secrets.*` permission and no create, update or delete permission other than `container.tokenReviews.create` (https://docs.cloud.google.com/iam/docs/roles-permissions/container, retrieved 2026-11-14), so no predefined read-only role covers all endpoints including Secrets; the source makes the same point for UAA Global auditor ("There is no equivalent IAM role, but you can create a custom role with similar permissions").
 - Policy rules of each predefined role: the Kf roles reference (https://docs.cloud.google.com/migrate/kf/docs/2.11/reference/kubernetes-roles).
 - Distance line: GKE IAM roles and RBAC in general are covered by `gcp-gke` and `gcp-foundation`.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/role-based-access-control (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

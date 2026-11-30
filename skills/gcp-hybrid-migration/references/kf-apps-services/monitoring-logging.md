@@ -12,11 +12,13 @@ Kf provides several types of logs, all queried in Cloud Logging (Logs Explorer):
 
 All logs written to standard output `stdout` and standard error `stderr` are uploaded to Cloud Logging under the log name `user-container`.
 
+Adapted (not in the official docs): the `(e.g. us-central1-a)` example after `GCP_COMPUTE_ZONE` is moved to the Notes.
+
 ```text
 resource.type="k8s_container"
 log_name="projects/YOUR_PROJECT_ID/logs/user-container"
 resource.labels.project_id=YOUR_PROJECT_ID
-resource.labels.location=GCP_COMPUTE_ZONE (e.g. us-central1-a)
+resource.labels.location=GCP_COMPUTE_ZONE
 resource.labels.cluster_name=YOUR_CLUSTER_NAME
 resource.labels.namespace_name=YOUR_KF_SPACE_NAME
 resource.labels.pod_name:YOUR_KF_APP_NAME
@@ -26,11 +28,13 @@ resource.labels.pod_name:YOUR_KF_APP_NAME
 
 Provided through Istio sidecar injection and stored under the log name `server-accesslog-stackdriver`.
 
+Adapted (not in the official docs): the `(e.g. us-central1-a)` example after `GCP_COMPUTE_ZONE` is moved to the Notes.
+
 ```text
 resource.type="k8s_container"
 log_name="projects/YOUR_PROJECT_ID/logs/server-accesslog-stackdriver"
 resource.labels.project_id=YOUR_PROJECT_ID
-resource.labels.location=GCP_COMPUTE_ZONE (e.g. us-central1-a)
+resource.labels.location=GCP_COMPUTE_ZONE
 resource.labels.cluster_name=YOUR_CLUSTER_NAME
 resource.labels.namespace_name=YOUR_KF_SPACE_NAME
 resource.labels.pod_name:YOUR_KF_APP_NAME
@@ -40,11 +44,13 @@ resource.labels.pod_name:YOUR_KF_APP_NAME
 
 A chronological record of calls made to the Kubernetes API server, useful for investigating suspicious API requests, collecting statistics or creating alerts for unwanted API calls.
 
+Adapted (not in the official docs): the resource type is `k8s_cluster` instead of `k8s_container`, and the `(e.g. us-central1-a)` example after `GCP_COMPUTE_ZONE` is moved to the Notes.
+
 ```text
-resource.type="k8s_container"
+resource.type="k8s_cluster"
 log_name="projects/YOUR_PROJECT_ID/logs/cloudaudit.googleapis.com%2Factivity"
 resource.labels.project_id=YOUR_PROJECT_ID
-resource.labels.location=GCP_COMPUTE_ZONE (e.g. us-central1-a)
+resource.labels.location=GCP_COMPUTE_ZONE
 resource.labels.cluster_name=YOUR_CLUSTER_NAME
 protoPayload.request.metadata.name=YOUR_APP_NAME
 protoPayload.methodName:"deployments."
@@ -63,6 +69,8 @@ protoPayload.methodName:"deployments."
 - To give developers and other team members access to logs, follow the Cloud Logging access control instructions; the role `roles/logging.viewer` provides read-only access to logs.
 - Logs Router can route the logs to supported destinations.
 - Omitted: the sample access log entry, a long JSON document with masked values (`***`) that is not valid JSON; it shows `httpRequest`, `resource`, and `labels` fields such as `source_canonical_service`, `request_id`, `response_flag`, `upstream_cluster` and `service_authentication_policy`.
+- Corrected from the official docs: the audit log query is written with `resource.type="k8s_container"`; the Kubernetes API server audit logs (`cloudaudit.googleapis.com/activity`) are on the `k8s_cluster` resource type, as in the Cloud Logging query library ("Kubernetes cluster deployment": `resource.type="k8s_cluster" AND log_id("cloudaudit.googleapis.com/activity") AND protoPayload.methodName:"deployments"`, https://docs.cloud.google.com/logging/docs/view/query-library, `gcp-observability`).
+- Adapted from the official docs: the source writes `resource.labels.location=GCP_COMPUTE_ZONE (e.g. us-central1-a)` in each query; the example is removed from the queries because statements given without an operator are joined with an implicit `AND` and a bare value is a global restriction matched against every field (https://docs.cloud.google.com/logging/docs/view/logging-query-language, `gcp-observability`), so `(e.g. us-central1-a)` would become another search term. Replace `GCP_COMPUTE_ZONE` with the cluster location, for example `us-central1-a`.
 - Cloud Logging and Logs Router are covered by the `gcp-observability` skill; this page covers only the Kf log names and queries.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/monitoring-logging (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

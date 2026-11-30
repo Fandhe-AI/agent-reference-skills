@@ -53,12 +53,22 @@ gcloud iam roles create serviceAccountUpdater \
 
 Allow the service account to modify its own policy (the Kf controller adds new namespaces to the policy for Workload Identity reuse):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The custom role is bound on the service account itself with `gcloud iam service-accounts add-iam-policy-binding` instead of on the project, so `iam.serviceAccounts.setIamPolicy` applies only to this account's own policy.
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding \
+  "${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
+  --project="${CLUSTER_PROJECT_ID}" \
+  --member="serviceAccount:${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
+  --role="projects/${CLUSTER_PROJECT_ID}/roles/serviceAccountUpdater"
+```
+
+Adapted (not in the official docs): the read permissions that the source's project-level binding also gave (`iam.serviceAccounts.get`, `getIamPolicy` and `list` on the project's service accounts) are granted separately on the project with the read-only View Service Accounts role.
 
 ```bash
 gcloud projects add-iam-policy-binding "${CLUSTER_PROJECT_ID}" \
   --member="serviceAccount:${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
-  --role="projects/${CLUSTER_PROJECT_ID}/roles/serviceAccountUpdater"
+  --role="roles/iam.serviceAccountViewer"
 ```
 
 Grant write access to Cloud Monitoring and Cloud Logging:
@@ -186,7 +196,7 @@ gcloud artifacts repositories add-iam-policy-binding "${CLUSTER_NAME}" \
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - The source also shows the Console links to enable the Compute Engine, Artifact Registry and Google Kubernetes Engine APIs, the `gcloud components update` and default `compute/region` / `compute/zone` advice, and a Windows PowerShell variant of the environment variables (omitted here).
 - Read the Workload Identity security implications in the Kf security overview (see [security-overview.md](./security-overview.md)).
-- Permissive: the source says "Allow the service account to modify its own policy", but the command binds the custom `serviceAccountUpdater` role (which holds `iam.serviceAccounts.setIamPolicy`) at the project level with `gcloud projects add-iam-policy-binding`, so the account can change the IAM policy of every service account in the project, not only its own. Kept as the source writes it.
+- Corrected from the official docs: the source says "Allow the service account to modify its own policy", but binds the custom `serviceAccountUpdater` role (`iam.serviceAccounts.get`, `iam.serviceAccounts.getIamPolicy`, `iam.serviceAccounts.list`, `iam.serviceAccounts.setIamPolicy`) on the project with `gcloud projects add-iam-policy-binding "${CLUSTER_PROJECT_ID}"`. A project-level binding lets the account change the IAM policy of every service account in the project, and the account is shared through Workload Identity with the namespaces the Kf controller adds to its policy (see [security-overview.md](./security-overview.md)), so its credentials could grant impersonation of other service accounts. The example binds the role on the account itself with `gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT --member=PRINCIPAL --role=ROLE` (gcloud 593.0.0 help: "Adding a binding to a service account grants the specified member the specified role on the service account."; `gcp-foundation`), and grants the read part on the project with View Service Accounts (`roles/iam.serviceAccountViewer`, "Read access to service accounts, metadata, and keys.", no `setIamPolicy`; https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14). The project-level viewer role keeps `iam.serviceAccounts.list` on the project. The custom role creation is kept as the source writes it.
 - `--scopes cloud-platform` gives the node access scope for all Google Cloud APIs; the permissions actually granted are those of the node service account `${CLUSTER_NAME}-sa`.
 - Run this in a disposable project first: the steps create billable GKE nodes, a service account, IAM bindings and an Artifact Registry repository.
 - Distance line: GKE itself is covered by `gcp-gke`; Artifact Registry by `gcp-devops`; Workload Identity Federation for GKE and IAM by `gcp-foundation`.
