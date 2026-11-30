@@ -34,10 +34,17 @@ gcloud sql databases create servicebroker -i "${INSTANCE_NAME}" --project="${CLU
 
 Type the database user's password at the `read -rs` prompt (no echo, not saved in the shell history); the later steps use the same `DB_PASSWORD` variable. `gcloud sql users create` has no prompt option (in gcloud 593.0.0 only `gcloud sql users set-password` has `--prompt-for-password`), so the password is still an argument of `gcloud`, and other local users can read it in the process list while the command runs.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page. The sample password `csbpassword` is replaced by the variable `DB_PASSWORD`, read with `read -rs`.
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the database user's password into `DB_PASSWORD`, which the next block uses.
 
 ```bash
 read -rs DB_PASSWORD
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page. The sample password `csbpassword` is replaced by the variable `DB_PASSWORD`, read with `read -rs` in the block above.
+
+```bash
 gcloud sql users create csbuser -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}" --password="${DB_PASSWORD}"
 ```
 
@@ -103,10 +110,17 @@ gcloud iam service-accounts add-iam-policy-binding "csb-${CLUSTER_NAME}-sa@${CLU
 
 Type a password for the broker API at the `read -rs` prompt; the heredoc writes the `DB_PASSWORD` and `BROKER_PASSWORD` variables into the file. The values are written unquoted, as in the source, so choose passwords that YAML reads as plain strings (no `: ` or ` #`, and no leading `*`, `&`, `!`, `"` or `'`).
 
-Adapted (not in the official docs): the file is written with `>` instead of appended to with `>>`, and the sample passwords `csbpassword` and `password` are replaced by the variables `DB_PASSWORD` and `BROKER_PASSWORD`, read with `read -rs`.
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads a password for the broker API into `BROKER_PASSWORD`, which the heredoc in the next block uses.
 
 ```bash
 read -rs BROKER_PASSWORD
+```
+
+Adapted (not in the official docs): the file is written with `>` instead of appended to with `>>`, and the sample passwords `csbpassword` and `password` are replaced by the variables `DB_PASSWORD` and `BROKER_PASSWORD`, read with `read -rs` in the blocks above.
+
+```bash
 cat << EOF > ./config.yml
 gcp:
   credentials: ""
