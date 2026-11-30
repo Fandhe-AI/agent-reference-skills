@@ -205,10 +205,20 @@ curl https://DEFAULT_HOSTNAME/hello
 UNAUTHENTICATED:Method doesn't allow unregistered callers (callers without established identity). Please use API Key or other form of API consumer identity to call this API.
 ```
 
+With the OpenAPI 2.0 description (key in the `key` query parameter):
+
 Adapted (not in the official docs): quoted the URL that contains `?`, because zsh treats an unquoted `?` as a glob pattern.
 
 ```bash
 curl 'https://DEFAULT_HOSTNAME/hello?key=API_KEY'
+```
+
+With the OpenAPI 3.x description (key in the `x-api-key` header):
+
+Adapted (not in the official docs): the OpenAPI 3.x description above reads the key from the `x-api-key` header (`name: x-api-key`, `in: header`), so this request sends the key in that header; the source tests only with `?key=API_KEY`.
+
+```bash
+curl -H 'x-api-key: API_KEY' https://DEFAULT_HOSTNAME/hello
 ```
 
 ## Options / Props
@@ -237,7 +247,7 @@ curl 'https://DEFAULT_HOSTNAME/hello?key=API_KEY'
 - Creating a complex API config could take up to ten minutes; only one API config at a time may be created for a given API.
 - Allowed gateway regions are the ten listed on the deployment page (`asia-northeast1`, `australia-southeast1`, `europe-west1`, `europe-west2`, `us-east1`, `us-east4`, `us-central1`, `us-west2`, `us-west3`, `us-west4`).
 - API key as protection: the API-key spec requires a key; calls without it fail as shown. Keep the key secure; the source says to copy the key string and "keep it secure". The key is sent in the URL query in the `curl` test, which exposes it to logs and history; it is the source's form.
-- Source inconsistency: the OpenAPI 3.x spec defines the key as header `x-api-key`, but the sentence after it and the test command describe a query parameter `key` (`?key=API_KEY`). The 2.0 spec matches the query form. Both kept as written.
+- Source inconsistency: the OpenAPI 3.x spec defines the key as header `x-api-key`, but the sentence after it and the test command describe a query parameter `key` (`?key=API_KEY`). The 2.0 spec matches the query form. The spec is kept as written, and a header form of the test command is added for the 3.x spec.
 - Source inconsistency: the steps name the file `openapi-functions.yaml`, but the example commands use `--openapi-spec=openapi2-functions.yaml`; the API-key example `--backend-auth-service-account=0000000000000compute@developer.gserviceaccount.com` omits the hyphen present in the earlier example. Left verbatim.
 - Omitted: the base OpenAPI 3.x description (the API-key 3.x spec is the same plus security), the Node.js `helloGET` function code, example command output blocks and the Console steps. The Cloud Run functions deployment itself is covered by `gcp-run`.
 - Clean up: delete the API and the gateways, or the whole project. Use a disposable project; billing must be enabled.

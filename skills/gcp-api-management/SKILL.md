@@ -23,7 +23,7 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 
 ## 重要な注意
 
-- **Apigee 本体は別スキル**: Apigee X / hybrid のプロキシ開発・ポリシー・環境・運用は `gcp-apigee` / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）。本スキルの API hub は Apigee のドキュメント配下にあるが、API の登録・管理面（`apihub`）のみ
+- **Apigee 本体は別スキル**: Apigee X / hybrid のプロキシ開発・ポリシー・環境・運用は `gcp-apigee` / `gcp-apigee-ops`。本スキルの API hub は Apigee のドキュメント配下にあるが、API の登録・管理面（`apihub`）のみ
 - **ESP と ESPv2 を取り違えない**: Endpoints は ESP または ESPv2 で動く。プラットフォーム別の対応は `endpoints-overview-openapi/about-cloud-endpoints.md`（後続 PR で投入）（例: App Engine flexible は ESP のみ、App Engine standard と Cloud Run functions は ESPv2 のみ）。移行は `endpoints-espv2-config-auth/migrate-to-esp-v2.md`（後続 PR で投入）
 - **API Gateway と Cloud Endpoints は別製品**: OpenAPI の拡張（`x-google-*`）や quota の扱いが似ているが、デプロイ単位と用語（API config / gateway と service configuration / ESP）が異なる。Endpoints の OpenAPI を API Gateway に載せる手順は `api-gateway-openapi-grpc/endpoints-apis.md`
 - **Preview の機能が多い**: API Gateway のカスタムドメイン・ロードバランサ連携・MCP、API hub の spec linter / spec boost / API observation などは各ページが Preview と明記する。GA 前提で使わず、各ページの表記を確認する
@@ -90,8 +90,8 @@ skills/gcp-api-management/
 同じ分割の 5 スキルで担当を分ける。
 
 - `gcp-apigee` — Apigee X / hybrid のプロキシ開発・ポリシー・API product・開発者ポータル・セキュリティ。本スキルの API hub はその上の登録・管理面
-- `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Apigee のプロビジョニング・hybrid のインストール・運用・デバッグ
-- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行（Migration Center 等）と VMware Engine。本スキルとは無関係
+- `gcp-apigee-ops` — Apigee のプロビジョニング・hybrid のインストール・運用・デバッグ
+- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine` — 移行（Migration Center 等）と VMware Engine。本スキルとは無関係
 
 隣接する公開済みスキル（スキル名のみ参照）:
 

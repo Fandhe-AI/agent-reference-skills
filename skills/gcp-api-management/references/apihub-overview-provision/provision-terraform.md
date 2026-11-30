@@ -80,12 +80,15 @@ resource "google_project_service_identity" "apihub_service_identity" {
 
 Grant `apihub.admin` and `apihub.runtimeProjectServiceAgent` to the service identity:
 
+Adapted (not in the official docs): added `project = google_project.project.project_id`, as the sibling CMEK binding block sets it, so the roles are granted on the project this configuration creates.
+
 ```hcl
 resource "google_project_iam_member" "apihub_service_identity_permission" {
   for_each = toset([
     "roles/apihub.admin",
     "roles/apihub.runtimeProjectServiceAgent"
   ])
+  project = google_project.project.project_id
   role    = each.key
   member  = "serviceAccount:${google_project_service_identity.apihub_service_identity.email}"
   depends_on = [google_project_service_identity.apihub_service_identity]
@@ -117,20 +120,29 @@ resource "google_project_iam_member" "apihub_service_identity_cmek_permission" {
 
 Instance with the default GMEK:
 
+Adapted (not in the official docs): added `project = google_project.project.project_id` and a `depends_on` on the host project registration and the service identity role grants, so the instance is created in the new project only after the steps the source runs before it (Terraform does not apply blocks in file order).
+
 ```hcl
 resource "google_apihub_api_hub_instance" "apihub-instance-without-search"{
+  project = google_project.project.project_id
   location = "HUB_LOCATION"
   config {
       disable_search = SEMANTIC_SEARCH_BOOLEAN
   }
+  depends_on = [
+    google_apihub_host_project_registration.apihub_host_project,
+    google_project_iam_member.apihub_service_identity_permission
+  ]
 }
 ```
 
 Instance with CMEK:
 
+Adapted (not in the official docs): `project = "PROJECT_ID"` is written `google_project.project.project_id`, and a `depends_on` on the host project registration and the service identity role grants (including the key access grant) is added, so the instance is created in the new project only after the steps the source runs before it (Terraform does not apply blocks in file order).
+
 ```hcl
 resource "google_apihub_api_hub_instance" "apihub-instance-search"{
-  project = "PROJECT_ID"
+  project = google_project.project.project_id
   api_hub_instance_id = "API_HUB_INSTANCE_ID"
   description = "DESCRIPTION"
   location = "LOCATION"
@@ -140,6 +152,11 @@ resource "google_apihub_api_hub_instance" "apihub-instance-search"{
       disable_search = SEMANTIC_SEARCH_BOOLEAN
       vertex_location = "VERTEX_AI_LOCATION"
   }
+  depends_on = [
+    google_apihub_host_project_registration.apihub_host_project,
+    google_project_iam_member.apihub_service_identity_permission,
+    google_project_iam_member.apihub_service_identity_cmek_permission
+  ]
 }
 ```
 
@@ -173,7 +190,7 @@ terraform apply
 
 | Name | Description |
 |---|---|
-| `ORG_ID` | The ID of the Apigee organization (as the source words it). |
+| `ORG_ID` | The numeric ID of the Google Cloud organization the new project is created in (the `organization_id` of `organizations/[organization_id]`, for example `1234`); see Notes. |
 | `HOST_PROJECT_LOCATION`, `HUB_LOCATION` | The location of the host project / API hub instance; the instance location must equal the host project location. |
 | `SEMANTIC_SEARCH_BOOLEAN` | `false` to enable semantic search, `true` otherwise. |
 | `VERTEX_AI_LOCATION` | Location of the Vertex AI instance where search data is stored (see https://docs.cloud.google.com/generative-ai-app-builder/docs/locations). |
@@ -182,7 +199,9 @@ terraform apply
 
 - The source also shows Cloud Shell and local-shell setup (`gcloud init`, installing Terraform) and the file-creation step (`mkdir terraform && cd terraform && cat > main.tf`, then `Ctrl+D`); these are omitted here.
 - Corrected from the official docs: the source writes `google_project.project.PROJECT_ID` in references; the source's own `google_project` block defines `project_id`, so the references are written `google_project.project.project_id`.
-- Source inconsistency: the `google_project_iam_member "apihub_service_identity_permission"` block and the GMEK `google_apihub_api_hub_instance "apihub-instance-without-search"` block set no `project` attribute, while the sibling `apihub_service_identity_cmek_permission` block sets `project    = google_project.project.PROJECT_ID` (written `google_project.project.project_id` here) and the CMEK instance block sets `project = "PROJECT_ID"`. The configuration creates its own project and the source shows no provider-level default project. Not verified: whether the provider resolves the project for the two blocks without `project`; setting `project = google_project.project.project_id` on them matches the sibling blocks.
+- Corrected from the official docs: the `google_project_iam_member "apihub_service_identity_permission"` block and the GMEK `google_apihub_api_hub_instance "apihub-instance-without-search"` block set no `project`, and the CMEK instance block sets `project = "PROJECT_ID"`. The configuration creates its own project and has no provider block with a default project, while the sibling `apihub_service_identity_cmek_permission` block sets `project = google_project.project.PROJECT_ID` (written `google_project.project.project_id` here); all three now reference the created project.
+- Corrected from the official docs: neither instance block depends on the earlier blocks. The source provisions the instance after registering the host project and granting the roles to the service identity; Terraform orders resources only by references and `depends_on`, so both instance blocks now depend on the host project registration and the role grants.
+- Corrected from the official docs: the source describes `ORG_ID` as "the ID of the Apigee organization". The value is passed to `google_project.org_id`, the Google Cloud organization the project is created in; in the Discovery document for Cloud Resource Manager v3, `Organization.name` says 'Its format is "organizations/[organization_id]". For example, "organizations/1234".' and `Project.parent` says "A reference to a parent Resource. eg., `organizations/123` or `folders/876`."
 - Irreversible: the source's `google_project` block sets `deletion_policy = "DELETE"`, so destroying the configuration deletes the project. Try it in a disposable project first.
 - Irreversible: with CMEK, if the key is disabled or unavailable for more than 7 days, all data in the API hub instance is permanently deleted and the instance becomes unrecoverable.
 - Permissive: the configuration grants `roles/apihub.admin` and `roles/apihub.runtimeProjectServiceAgent` to the API hub service identity, and `roles/cloudkms.cryptoKeyEncrypterDecrypter` at project level to it for CMEK.
