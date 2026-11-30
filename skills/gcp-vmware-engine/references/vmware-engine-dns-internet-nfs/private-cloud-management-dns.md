@@ -48,9 +48,11 @@ POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/ZONE/
 }'
 ```
 
+Adapted (not in the official docs): the source sends `"vmware_engine_network" : "NETWORK_ID"`; the API takes the full resource name `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID`, as in the gcloud example above.
+
 ```text
 POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/ZONE/privateClouds/PRIVATE_CLOUD_ID/managementDnsZoneBindings?management_dns_zone_binding_id=DNS_ZONE_BINDING_ID" -d '{
-  "vmware_engine_network" : "NETWORK_ID"
+  "vmware_engine_network" : "projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID"
 }'
 ```
 
@@ -106,14 +108,14 @@ GET "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/ZONE/p
 | `PRIVATE_CLOUD_ID` | Private cloud name |
 | `DNS_ZONE_BINDING_ID` | DNS zone binding ID |
 | `VPC_PROJECT_ID` / `VPC_NETWORK` | Project and name of the VPC network to bind |
-| `NETWORK_ID` | Name of the VMware Engine network to bind |
+| `NETWORK_ID` | ID of the VMware Engine network to bind (used in the full resource name `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID`) |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/vmware-engine/docs/networking/howto-private-cloud-management-dns (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - gcloud 593.0.0 also has `management-dns-zone-bindings repair`; the twin does not cover it.
 - Corrected from the official docs: `?update_mask_description` (the Discovery parameter is `updateMask`). The create requests keep the source's `management_dns_zone_binding_id` query name and snake_case body fields (Discovery names the parameter `managementDnsZoneBindingId`).
-- Suspected error left as written: the REST create body for a VMware Engine network sends `"vmware_engine_network" : "NETWORK_ID"`; the Discovery document (`vmwareengine` v1, `ManagementDnsZoneBinding.vmwareEngineNetwork`) says "Specify the name in the following form for VMware engine network: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`", and the source's own gcloud example passes `--vmware-engine-network=projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID`.
+- Corrected from the official docs: `"vmware_engine_network" : "NETWORK_ID"` in the REST create body for a VMware Engine network. The Discovery document (`vmwareengine` v1, `ManagementDnsZoneBinding.vmwareEngineNetwork`) says "Specify the name in the following form for VMware engine network: `projects/{project}/locations/global/vmwareEngineNetworks/{vmware_engine_network_id}`", and the source's own gcloud example passes `--vmware-engine-network=projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID`.
 - Deleting a binding removes name resolution of management appliances from that network; try it in a disposable project first.
 - Cloud DNS itself is covered by `gcp-networking`. See https://docs.cloud.google.com/vmware-engine/docs/private-clouds/howto-manage-private-cloud for managing private cloud resources.
 

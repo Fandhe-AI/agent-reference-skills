@@ -65,8 +65,10 @@ gcloud vmware private-connections routes list \
     --location=REGION
 ```
 
+Adapted (not in the official docs): removed the space after the comma in `update_mask=description, routing_mode`; a field mask is a comma-separated list of paths without spaces.
+
 ```text
-PATCH "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/privateConnections/PRIVATE_CONNECTION_ID?update_mask=description, routing_mode"
+PATCH "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/privateConnections/PRIVATE_CONNECTION_ID?update_mask=description,routing_mode"
 
 '{
   "description": "Updated description for the private connection",
@@ -100,10 +102,10 @@ GET "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION
 - Deleting: after deleted private connections are no longer listed, delete the private connection in the console; doing this out of order can leave stale DNS entries in both projects. Try in a disposable project first.
 - Corrected from the official docs: the source wrote `--location=REGION\` and `--service-project=SERVICE_NETWORKING_TENANT_PROJECT\` (no space before the backslash), and `"vmware_engine_network":\n"projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID` without the closing quote and comma.
 - Source inconsistency: this page says "you can *advertise* at most **100** unique routes from VMware Engine to your VPC network using private services access"; the peer-vpc-network page says "you can *advertise* at most **250** unique routes". Both are kept.
-- Suspected error left as written: the edit request writes `?update_mask=description, routing_mode` with a space after the comma; the Discovery document types `updateMask` of `privateConnections.patch` as `google-fieldmask`, and the external access rules page of the same docs writes a multi-field mask without spaces (`update_mask=action,ip_protocol,priority`).
+- Corrected from the official docs: `?update_mask=description, routing_mode` (with a space after the comma) in the edit request. The Discovery document types `updateMask` of `privateConnections.patch` as `google-fieldmask`, and the external access rules page of the same docs writes a multi-field mask without spaces (`update_mask=action,ip_protocol,priority`). With the Discovery parameter name and lowerCamelCase paths the query is `?updateMask=description,routingMode`.
 - The source writes the query parameters as `private_connection_id` and `update_mask`; the Discovery document names them `privateConnectionId` and `updateMask`.
 - The edit-command placeholder list in the source also names `PROJECT_ID`, which the command does not use. The Console steps and the troubleshooting video link are omitted.
-- Not verified: the API body keeps the source's `projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID`, and the source says `REGION` "must match the VMware Engine network region". The create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network) says the network location is "either `global` for standard networks or the region for legacy networks", so for a standard network the network path is `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID` per that page, while the private connection itself is created in a region.
+- The API body keeps the source's `projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID`, and the source says `REGION` "must match the VMware Engine network region". This matches the Discovery document (`vmwareengine` v1, `PrivateConnection.vmwareEngineNetwork`): "The relative resource name of Legacy VMware Engine network. Specify the name in the following form: `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}` where `{project}`, `{location}` will be same as specified in private connection resource name and `{vmware_engine_network_id}` will be in the form of `{location}`-default". Unlike the standard (global) networks on the other pages, the network here is the legacy regional one.
 - Generic Cloud VPN / Interconnect / VPC content belongs to `gcp-networking`.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/networking/howto-setup-private-service-access (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

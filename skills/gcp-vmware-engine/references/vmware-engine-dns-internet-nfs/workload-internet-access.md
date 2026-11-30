@@ -12,21 +12,21 @@ Internet access for VMware workloads in Google Cloud VMware Engine is configured
 
 Requires admin access to VMware Engine and an edge services CIDR range (RFC 1918, `/26`, no overlap with other VMware Engine, VPC or on-premises ranges). The source also shows the Console steps and the Python sample (`google-cloud-vmwareengine`).
 
-Adapted (not in the official docs): the source writes `locations/LOCATIONS/` in the network path, which is not a placeholder defined on the page; it is `LOCATION`.
+Adapted (not in the official docs): the source writes `locations/LOCATIONS/` in the network path, which is not a placeholder defined on the page; a standard VMware Engine network is global, so the network path is `locations/global/` while `--location` stays the policy's region.
 
 ```bash
 gcloud vmware network-policies create NETWORK_POLICY_NAME \
-    --vmware-engine-network projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/NETWORK_ID \
+    --vmware-engine-network projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID \
     --edge-services-cidr=IP_RANGE \
     --location=LOCATION \
     --internet-access
 ```
 
-Adapted (not in the official docs): added the missing `-d` option and quoted the URL so the shell does not treat `?` as a glob; the field `edgeServiceCidr` is `edgeServicesCidr` in the VMware Engine v1 API.
+Adapted (not in the official docs): added the missing `-d` option and quoted the URL so the shell does not treat `?` as a glob; the field `edgeServiceCidr` is `edgeServicesCidr` in the VMware Engine v1 API; the standard (global) network is referenced as `locations/global` while the policy path keeps the region.
 
 ```bash
 curl -X POST -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json; charset=utf-8" "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/networkPolicies?networkPolicyId=NETWORK_POLICY_NAME" -d '{
-  "vmwareEngineNetwork":"projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/NETWORK_ID",
+  "vmwareEngineNetwork":"projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID",
   "edgeServicesCidr":"IP_RANGE",
   "internetAccess": {
     "enabled": true
@@ -144,8 +144,8 @@ gcloud services vpc-peerings disable-vpc-service-controls \
 - Legacy networks only: enabling VPC Service Controls removes the IPv4 default route (`0.0.0.0/0`, next hop default internet gateway) in the service producer VPC and forwards internet traffic over the VPC peering default route. Run the command from the project that owns the network and the `servicenetworking.googleapis.com` peering (the Shared VPC host project if Shared VPC is used). Disabling it makes on-premises internet access fail even if the default route is advertised.
 - When `0.0.0.0/0` is advertised from on-premises, VMware Engine forwards internet traffic through the on-premises connection whether Internet access is enabled or not. If Apigee uses VPC peering on the same VPC network, its outbound traffic then also goes through on-premises, and firewall rules relying on Apigee's external IP address must be updated.
 - Permissive: enabling internet access and public IP service opens outbound internet egress (and inbound reachability through public IPs) for workload VMs; control it with external access rules (https://docs.cloud.google.com/vmware-engine/docs/networking/external-access-rules).
-- Corrected from the official docs: the source writes `"edgeServiceCidr":"IP_RANGE"` (field is `edgeServicesCidr`), `--no-external-ip-address` (flag is `--no-external-ip-access`), `LOCATIONS` in the create example is `LOCATION`, and the curl examples had no `-d` / broken quoting.
-- Source inconsistency: the source's REST examples use one `LOCATION` for the policy path and the network path (its gcloud example writes `LOCATIONS` in the network path, see above), and the source says "`LOCATION`: `global` for legacy networks or the region of a standard network"; the create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network) says the network location is "either `global` for standard networks or the region for legacy networks", and the gcloud help (`gcloud vmware network-policies create`, gcloud 593.0.0) says "Only one network policy applies to a VMware Engine network per region". Per those pages, a standard network is written `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID` while the policy itself is created in a region; this page does not verify what the API accepts.
+- Corrected from the official docs: the source writes `"edgeServiceCidr":"IP_RANGE"` (field is `edgeServicesCidr`), `--no-external-ip-address` (flag is `--no-external-ip-access`), `--vmware-engine-network projects/PROJECT_ID/locations/LOCATIONS/vmwareEngineNetworks/NETWORK_ID` and `"vmwareEngineNetwork":"projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/NETWORK_ID"` (the standard network is in `locations/global`), and the curl examples had no `-d` / broken quoting.
+- Source inconsistency: the source's examples use one `LOCATION` for the policy path and the network path, and the source says "`LOCATION`: `global` for legacy networks or the region of a standard network". The create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network, retrieved 2026-11-30) says the network location is "either `global` for standard networks or the region for legacy networks", the Discovery document (`vmwareengine` v1, `networkPolicies.create`) describes `parent` as "The resource name of the location (region) to create the new network policy in", and the gcloud help (`gcloud vmware network-policies create`, gcloud 593.0.0) says "Only one network policy applies to a VMware Engine network per region". The examples above therefore reference the standard network as `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID` and keep `LOCATION` (a region) for the policy. For a legacy network, the network path is `projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/LOCATION-default` (the legacy form given by `PrivateConnection.vmwareEngineNetwork` in the same Discovery document).
 - Source inconsistency: the source says "Up to 100 public IP addresses for each region"; the external IP page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-allocate-external-ip) says "You can reserve up to 100 external IP addresses for the primary VPC network connected to VMware Engine." See `allocate-external-ip.md` in the vmware-engine-networking category.
 - The REST create example under "Enable the internet access service in a region" also sets `"externalIp": {"enabled": true}`, so it enables the public IP (external IP) service as well; the gcloud example passes only `--internet-access`, which leaves `--external-ip-access` disabled (the gcloud help for `network-policies create` says "If the --external-ip-access flag is not specified, it is taken as False"). Both examples are as in the source.
 - Try network policy changes in a disposable project first; disabling services affects running workloads.

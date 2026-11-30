@@ -35,14 +35,14 @@ gcloud vmware private-clouds list \
 
 ### Create with the API
 
-Adapted (not in the official docs): the official block was `POST "https://.../privateClouds?private_cloud_id=PRIVATE_CLOUD_ID"` followed by a separate `-d '{...}'` line, which is not a runnable request; it is written as a `curl` command with the Discovery query parameter name `privateCloudId`, and `projects//locations/REGION/vmwareEngineNetworks/NETWORK_ID` is completed to `projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID`.
+Adapted (not in the official docs): the official block was `POST "https://.../privateClouds?private_cloud_id=PRIVATE_CLOUD_ID"` followed by a separate `-d '{...}'` line, which is not a runnable request; it is written as a `curl` command with the Discovery query parameter name `privateCloudId`, and `projects//locations/REGION/vmwareEngineNetworks/NETWORK_ID` is completed to `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID` (a standard VMware Engine network is global; the private cloud path keeps the region).
 
 ```bash
 curl -X POST -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json; charset=utf-8" \
   "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/privateClouds?privateCloudId=PRIVATE_CLOUD_ID" \
   -d '{
     "network_config": {
-      "vmware_engine_network": "projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID",
+      "vmware_engine_network": "projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID",
       "management_cidr": "MANAGEMENT_CIDR"
     },
     "management_cluster": {
@@ -93,8 +93,8 @@ curl -X POST -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json
 - Source: https://docs.cloud.google.com/vmware-engine/docs/private-clouds/howto-create-stretched-private-cloud (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Once a stretched private cloud is created, it cannot be converted back to a standard private cloud, and you cannot convert an existing private cloud to a stretched private cloud.
 - If creation fails with `error Stretched private cloud creation is not allowed in projects without the gcp.requiresPhysicalZoneSeparation organizational policy constraint`, reach out to your account or support team before creating the stretched cluster for a new organization.
-- Adapted from the official docs: the API request was written `POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/privateClouds?private_cloud_id=PRIVATE_CLOUD_ID"` with `"vmware_engine_network": "projects//locations/REGION/vmwareEngineNetworks/NETWORK_ID"`.
-- Not verified: the network path `projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/NETWORK_ID` keeps the source's `locations/REGION`. The create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network) says the network location is "either `global` for standard networks or the region for legacy networks", and the standard private cloud page uses `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_NAME` (`create-private-cloud.md` in the vmware-engine-private-clouds category); the Discovery document (`NetworkConfig.vmwareEngineNetwork`) gives only the generic `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}`. For a standard network, `REGION` in that path is `global` per those pages.
+- Corrected from the official docs: the API request was written `POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/privateClouds?private_cloud_id=PRIVATE_CLOUD_ID"` with `"vmware_engine_network": "projects//locations/REGION/vmwareEngineNetworks/NETWORK_ID"`.
+- Source inconsistency: the source's network path uses the private cloud's `locations/REGION`. The create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network, retrieved 2026-11-30) says the network location is "either `global` for standard networks or the region for legacy networks", and the standard private cloud page uses `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_NAME` (`create-private-cloud.md` in the vmware-engine-private-clouds category); the Discovery document (`NetworkConfig.vmwareEngineNetwork`) gives the generic `projects/{project}/locations/{location}/vmwareEngineNetworks/{vmware_engine_network_id}`. The body above uses `locations/global` for the standard network; a legacy network would be `projects/PROJECT_ID/locations/REGION/vmwareEngineNetworks/REGION-default`.
 - The source writes the node type as `standard-72` in the commands; the node types, generations and regions that support stretched private clouds are in `vmware-engine-overview-concepts` (`node-types.md`, `high-availability.md`). Creating a private cloud is billed while it runs: try it in a disposable project first.
 - The source also shows the Console steps, and repeats the optional `GET .../privateClouds/PRIVATE_CLOUD_ID` request twice to list details.
 - The Console form's "Customize Cores" toggle refers to the custom core counts described in the concepts category.

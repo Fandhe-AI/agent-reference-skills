@@ -27,8 +27,10 @@ gcloud vmware network-policies external-access-rules create RULE_NAME \
 --action=ACTION
 ```
 
+Adapted (not in the official docs): the source's URL has `networkPolicies/NETWORK_POLICY_NAME-network-policy`; the suffix is dropped so the request targets the same policy as the gcloud, list and edit examples.
+
 ```text
-POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/networkPolicies/NETWORK_POLICY_NAME-network-policy/externalAccessRules?external_access_rule_id=RULE_NAME"
+POST "https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/REGION/networkPolicies/NETWORK_POLICY_NAME/externalAccessRules?external_access_rule_id=RULE_NAME"
 
 '{
   "priority": 1000,
@@ -86,7 +88,7 @@ gcloud vmware network-policies external-access-rules delete RULE_NAME \
 - The maximum number of ports in a single rule is 15; a port range counts as two ports.
 - Permissive: the create example sets `--destination-ranges=0.0.0.0/0` (all IP addresses allowed per the gcloud help) and the action is a placeholder; review source and destination ranges before use.
 - Source inconsistency: the source says the action is "such as `ACCESS` or `DENY`"; the gcloud 593.0.0 help says "ACTION must be one of: ALLOW, DENY". The API example also uses lowercase `"ip_protocol": "tcp"` and the help lists `TCP, UDP, ICMP`. Kept as written.
-- Suspected error left as written: the API create URL uses `networkPolicies/NETWORK_POLICY_NAME-network-policy`, while the list and edit URLs use `NETWORK_POLICY_NAME`.
+- Corrected from the official docs: `networkPolicies/NETWORK_POLICY_NAME-network-policy/externalAccessRules` in the API create URL; the source's list, edit and delete URLs use `networkPolicies/NETWORK_POLICY_NAME`, its gcloud examples pass `--network-policy=NETWORK_POLICY_NAME`, and it defines `NETWORK_POLICY_NAME` as "the network policy for this request".
 - The source writes the query parameter as `external_access_rule_id`; the Discovery document names it `externalAccessRuleId`.
 - Deleting a rule: try it in a disposable project first.
 - Corrected from the official docs: the gcloud create example did not include `--source-ranges`, which is a required flag.

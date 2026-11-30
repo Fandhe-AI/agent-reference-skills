@@ -64,7 +64,7 @@ gcloud vmware datastores create DATASTORE_ID \
 --netapp=projects/NETAPP_PROJECT_ID/locations/LOCATION/volumes/VOLUME_NAME
 ```
 
-Third-party NFS (body `nfs_datastore.third_party_nfs` with `network` as `projects/{project}/global/networks/{network}`, `file_share`, `servers`):
+Third-party NFS (body `nfs_datastore.third_party_file_service` (JSON `thirdPartyFileService`) with `network` as `projects/{project}/global/networks/{network}`, `file_share`, `servers`):
 
 ```bash
 gcloud vmware datastores create DATASTORE_ID \
@@ -193,7 +193,7 @@ gcloud vmware datastores delete DATASTORE_ID \
 - Deleting a Datastore removes only the Datastore resource from VMware Engine; the underlying Filestore instance or Google Cloud NetApp Volumes volume is not deleted.
 - Terraform unmount: remove the `datastore_mount_config` block from the `google_vmwareengine_cluster` resource; Terraform unmounts on the next apply. For the management cluster, import it as a separate `google_vmwareengine_cluster` resource first (the source's example is tagged `bash` in the twin and is left out here).
 - gcloud 593.0.0: `datastores create` needs exactly one of `--filestore`, `--netapp` or the three `--third-party-nfs-*` flags; `--async` is on by default; `mount-datastore` takes `--datastore-network` or `--subnet` (with optional `--connection-count`, `--mtu`), plus `--access-mode`, `--ignore-colocation` and `--nfs-version` (`NFS_V3` or `NFS_V4`).
-- Suspected error left as written: the source names the third-party NFS body field `third_party_nfs` ("**`third_party_nfs`:** (Required) Contains configuration for third-party NFS."); the Discovery document (`vmwareengine` v1, `NfsDatastore`) has only `googleFileService`, `googleVmwareFileService` and `thirdPartyFileService` ("Third party file service configuration"), so the field is `thirdPartyFileService` (`third_party_file_service`).
+- Source inconsistency: the source names the third-party NFS body field `third_party_nfs` ("**`third_party_nfs`:** (Required) Contains configuration for third-party NFS."); the Discovery document (`vmwareengine` v1, `NfsDatastore`) has only `googleFileService`, `googleVmwareFileService` and `thirdPartyFileService` ("Third party file service configuration", schema `ThirdPartyFileService` with `fileShare`, `network`, `servers`), so this page names the field `third_party_file_service` (`thirdPartyFileService`).
 - Source inconsistency: the overview page says only NFSv3 is supported, while the gcloud help lists `NFS_V4` for `--nfs-version`.
 - Left out: Terraform for NetApp and for mounting on a cluster, the JSON bodies for NetApp and third-party NFS (fields listed above), the unmount API body and Terraform, the mounted `datastoreMountConfig` output example (contains `...`).
 - Mount, unmount and delete affect running VMs on the Datastore; try them in a disposable project first.
