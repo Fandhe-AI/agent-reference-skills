@@ -105,6 +105,8 @@ Custom attributes on the developer:
 
 Attach a Quota with `<EnforceOnly>` to the request flow, an ExtractVariables policy to the response flow, and a second Quota with `<CountOnly>` and `<MessageWeight>` to the response flow. Both use the same `<SharedName>`.
 
+Adapted (not in the official docs): the second, empty `<Response/>` in `<PreFlow>` is removed.
+
 ```xml
 <ProxyEndpoint name="default">
   <PreFlow name="PreFlow">
@@ -121,7 +123,6 @@ Attach a Quota with `<EnforceOnly>` to the request flow, an ExtractVariables pol
         <Name>Quota-Count-Only</Name>
       </Step>
     </Response>
-    <Response/>
   </PreFlow>
   <Flows/>
   <PostFlow name="PostFlow">
@@ -338,7 +339,8 @@ Adapted (not in the official docs): the outer condition names `QuotaPolicy`, the
 - The `<StartTime>` samples in the source use `2021-7-16 12:00:00`, while the deployment-error text names the format `yyyy-MM-dd HH:mm:ss`; the sample was not copied.
 - Distance: API products and developer apps are covered in other categories of `gcp-apigee`; LLM token quotas use the LLMTokenQuota policy.
 - Corrected from the official docs: the `stepName` text names "a `ValidateToken` policy operation of the OAuthv2 policy" (the OAuthV2 reference, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauthv2-policy retrieved 2026-11-30, describes `ValidateToken` as "Reinstates or "approves" an access token that was previously revoked."), while the source's API product setup steps require "an OAuthv2 policy with a VerifyAccessToken operation in the request flow". The `stepName` row names an OAuthV2 policy with the `VerifyAccessToken` operation.
-- The shared-counter ProxyEndpoint sample is kept verbatim: its `<PreFlow>` has a second, empty `<Response/>` after the `<Response>` block, and its `<RouteRule name="noroute"/>` names no target, which is a null route, where "the request message does not need to be forwarded to a `TargetEndpoint`" (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-routes, retrieved 2026-11-30). Treat it as an illustration of policy placement rather than a complete endpoint.
+- Corrected from the official docs: the shared-counter ProxyEndpoint sample in the source has a second, empty `<Response/>` in `<PreFlow>` after the `<Response>` block that attaches `EV-Token-Count` and `Quota-Count-Only`; a flow has one request and one response section, so the empty duplicate is removed.
+- The shared-counter sample's `<RouteRule name="noroute"/>` names no target, which is a null route, where "the request message does not need to be forwarded to a `TargetEndpoint`" (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-routes, retrieved 2026-11-30). Treat it as an illustration of policy placement rather than a complete endpoint.
 - Corrected from the official docs: the fault rule's outer condition `ratelimit.Quota-1.failed=true` names no policy on this page; it now uses `ratelimit.QuotaPolicy.failed=true` for the first sample's policy. Replace it with the name of the Quota policy you handle; the step's fault name `QuotaViolation` is in the runtime errors table. The fault variables table keeps the source's example name `QT-QuotaPolicy`.
 
 ## Related
