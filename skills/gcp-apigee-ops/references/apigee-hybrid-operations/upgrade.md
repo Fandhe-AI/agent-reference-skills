@@ -30,11 +30,13 @@ valkey:
 
 ### Pull the Apigee Helm charts
 
-Run the pulls in your `APIGEE_HELM_CHARTS_HOME` directory (the directory where the 1.16 charts are installed; `cd` into it), after you have made the backup copy of that directory listed in Notes. Each `helm pull ... --untar` unpacks its chart into a directory named after the chart (`apigee-operator/`, `apigee-datastore/` and so on) in the current directory, and the following steps use these directories with relative paths. The source does not say how existing 1.16 chart directories of the same names are handled; before you continue, check that the `version` in each chart's `Chart.yaml` is `1.17.5`.
+Make the backup copy of your 1.16 `APIGEE_HELM_CHARTS_HOME` directory listed in Notes first. Then pull the 1.17.5 charts into a new, empty directory (`NEW_CHARTS_DIR`, a path outside the 1.16 directory, for example a sibling directory), not into the 1.16 directory: each `helm pull ... --untar` unpacks its chart into a directory named after the chart (`apigee-operator/`, `apigee-datastore/` and so on) in the current directory, and the 1.16 directory already holds chart directories with these names. The source's rollback step pulls the earlier charts the same way ("In a new directory, pull the version 1.17.3 charts"). `mkdir` without `-p` stops if `NEW_CHARTS_DIR` already exists. Before you continue, check that the `version` in each chart's `Chart.yaml` is `1.17.5`.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the pulls run in a new, empty directory (`mkdir` and `cd`, as in the source's rollback step) instead of the 1.16 charts directory. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
+mkdir NEW_CHARTS_DIR
+cd NEW_CHARTS_DIR
 export CHART_REPO=oci://us-docker.pkg.dev/apigee-release/apigee-hybrid-helm-charts
 export CHART_VERSION=1.17.5
 helm pull "${CHART_REPO}/apigee-operator" --version "${CHART_VERSION}" --untar
@@ -46,6 +48,26 @@ helm pull "${CHART_REPO}/apigee-redis" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-valkey" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-telemetry" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-virtualhost" --version "${CHART_VERSION}" --untar
+```
+
+### Carry over your files to the new charts directory
+
+Copy these files from the 1.16 directory to the same relative paths in `NEW_CHARTS_DIR`. The overrides refer to some of them with paths relative to a chart directory, and the following steps and the runtime upgrade use the chart directories with relative paths:
+
+| File | Location in the 1.16 `APIGEE_HELM_CHARTS_HOME` directory |
+|------|------------------------------------------------------------|
+| Overrides file | `overrides.yaml` in the directory itself (see install-create-overrides.md in the `apigee-hybrid-install-overrides` category) |
+| TLS certificate and key files (`.crt`, `.key`, `.pem`) | `apigee-virtualhost/` (the `certs/` directory that install-create-tls-certificates.md in the `apigee-hybrid-install-config` category creates) |
+| Service account key files, or credential configuration files with Workload Identity Federation | The chart directories listed for each file in install-create-overrides.md |
+| Any other file that your overrides refer to with a path relative to a chart directory | The same chart directory |
+
+Then, in `NEW_CHARTS_DIR`, set `APIGEE_HELM_CHARTS_HOME` to the new directory and run the following steps and upgrade-install-runtime.md from it. Keep the 1.16 directory unchanged for a rollback (upgrade-rollback.md).
+
+Adapted (not in the official docs): the source's `export APIGEE_HELM_CHARTS_HOME=$PWD` from "Back up your hybrid installation", run here in `NEW_CHARTS_DIR`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+export APIGEE_HELM_CHARTS_HOME="${PWD}"
+echo "${APIGEE_HELM_CHARTS_HOME}"
 ```
 
 ### Custom Apigee namespace for the CRDs
@@ -167,7 +189,7 @@ Versions 1.17.3, 1.17.4, and 1.17.6 replace the `ApigeeRedis` resource with the 
 - Upgrading to hybrid 1.17 may require downtime. When the Apigee controller is upgraded to 1.17.5 all Apigee deployments undergo a rolling restart. To minimize downtime in production, run at least two clusters, divert all production traffic to one cluster, take the cluster to upgrade offline, upgrade it, and repeat for each cluster.
 - Apigee recommends upgrading all clusters as soon as possible after the first one. There is no time limit, but until all clusters are upgraded, Cassandra backup and restore cannot work with mixed versions (a backup from hybrid 1.16 cannot restore a hybrid 1.17 instance).
 - Management plane changes do not need to be fully suspended during an upgrade.
-- Back up before upgrading: keep a copy of your 1.16 Helm charts directory (`APIGEE_HELM_CHARTS_HOME`), back up Cassandra (see Cassandra backup and recovery in the v1.17 docs), and keep the TLS `.crt`, `.key` and `.pem` files in `apigee-virtualhost/`. The source also shows the Linux / macOS / Windows environment variable and `tar` commands for the Helm charts backup.
+- Back up before upgrading: keep a copy of your 1.16 Helm charts directory (`APIGEE_HELM_CHARTS_HOME`), back up Cassandra (see Cassandra backup and recovery in the v1.17 docs), and keep the TLS `.crt`, `.key` and `.pem` files in `apigee-virtualhost/` (of the 1.16 directory; copy them to the new charts directory as described in "Carry over your files to the new charts directory"). The source also shows the Linux / macOS / Windows environment variable and `tar` commands for the Helm charts backup.
 - Moving the runtime to `ApigeeValkey` resets the rate-limit counters to zero; while the runtime pods restart, old and new pods keep separate counters and the runtime can allow more requests than a rate limit permits. Plan the upgrade for low traffic.
 - Keep the `apigee-redis` chart installed and keep upgrading it; do not uninstall it. The runtime uses `ApigeeRedis` if `ApigeeValkey` is not running, and a rollback needs it.
 - The 1.17.3 or later (or 1.16.13 or later when upgrading from 1.16) check is also made by the `apigee-operator` chart, also with `--dry-run=server`; the error starts with `ApigeeRedis default in namespace`. Do not set the `disableMandatoryPreviousHybridVersionCheckForValkey` property, which skips the check.
@@ -179,7 +201,7 @@ Versions 1.17.3, 1.17.4, and 1.17.6 replace the `ApigeeRedis` resource with the 
 - Table footnotes: Apigee hybrid is tested on OpenShift with the Kubernetes version bundled with each OCP version; OpenShift 4.19, 4.20, 4.21 and 4.22 support is available with hybrid 1.15.2 and newer (1.15 column) and 1.14.4 and newer (1.14 column); Vault is not certified on Google Distributed Cloud for VMware; Cloud Service Mesh is installed automatically with hybrid 1.9 and newer; hybrid installations are not currently supported on Autopilot clusters. The official EOL dates for hybrid 1.13 and older have been reached: regular monthly patches are no longer available and those releases are no longer officially supported except for customers with explicit and official exceptions; other customers must upgrade. The source also lists the unsupported 1.6 to 1.13 columns, and the cert-manager recommendations per hybrid version.
 - Source inconsistency: the page says "Apigee hybrid v1.17 supports cert-manager releases 1.16 through 1.19", while the table lists 1.17.x, 1.18.x, 1.19.x, 1.20.x and 1.21.x for 1.17.
 - Source inconsistency: the prerequisites say "Helm version v3.14.2+", while the table lists "3.17.0 through 3.x.x" for 1.17; the Options row shows both.
-- The source defines `APIGEE_HELM_CHARTS_HOME` and the backup of that directory in "Back up your hybrid installation" before "Pull the Apigee Helm charts", and says "From this step onwards, all commands should be run under the chart repo root directory"; this page puts the directory in the pull step.
+- Adapted from the official docs: the source defines `APIGEE_HELM_CHARTS_HOME` as "the directory in your file system where you have installed the Helm charts" in "Back up your hybrid installation", does not say where to run the 1.17.5 pulls, and says "From this step onwards, all commands should be run under the chart repo root directory". The 1.16 directory already holds chart directories with the names that `helm pull --untar` unpacks into, so this page pulls the 1.17.5 charts into a new, empty directory, as the source's rollback step does for the 1.17.3 charts ("In a new directory, pull the version 1.17.3 charts"), carries over the overrides, TLS and service account files, and sets `APIGEE_HELM_CHARTS_HOME` to the new directory. The file locations come from the source's backup step (TLS files in `apigee-virtualhost/`) and from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides (retrieved 2026-11-30; `overrides.yaml` in `$APIGEE_HELM_CHARTS_HOME`, key files in the chart directories).
 - Distance: GKE and Google Distributed Cloud (software only) clusters are covered by `gcp-gke`; cert-manager and Vault are third-party tools; Cloud Service Mesh and MCP in Apigee proxies are outside this page (`gcp-apigee` holds MCP and AI policies).
 
 ## Related

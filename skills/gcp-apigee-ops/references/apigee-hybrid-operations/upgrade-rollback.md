@@ -10,7 +10,7 @@ This page applies to Apigee hybrid v1.17 (Helm-managed). To roll back, use the o
 
 ### Roll back to the previous version (1.16.x charts)
 
-The following commands assume you are using the charts from the previous version (v1.16.x), as the source says. Run them from a directory that holds the 1.16 charts (for example the backup copy of your 1.16 `APIGEE_HELM_CHARTS_HOME` directory from upgrade.md, restored into a separate directory), not from the directory with the 1.17.5 charts, because the chart paths (`apigee-virtualhost/` and so on) and the CRD path are relative.
+The following commands assume you are using the charts from the previous version (v1.16.x), as the source says. Run them from a directory that holds the 1.16 charts (for example your 1.16 charts directory, which upgrade.md leaves unchanged by pulling the 1.17.5 charts into a new directory, or the backup copy of it from upgrade.md, restored into a separate directory), not from the directory with the 1.17.5 charts, because the chart paths (`apigee-virtualhost/` and so on) and the CRD path are relative.
 
 Revert the charts in this order: `apigee-virtualhost` (each environment group), `apigee-env` (each environment), `apigee-org`, `apigee-ingress-manager`, `apigee-redis`, `apigee-telemetry`, `apigee-datastore`, `apigee-operator`.
 

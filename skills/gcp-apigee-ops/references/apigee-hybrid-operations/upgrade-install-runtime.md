@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade
 
 # Install the hybrid 1.17.5 runtime (upgrade)
 
-This page applies to Apigee hybrid v1.17 (Helm-managed). It covers the Helm upgrade of each hybrid chart to 1.17.5, after the preparation steps in [upgrade.md](./upgrade.md). Run the commands from your `APIGEE_HELM_CHARTS_HOME` directory. The upgrade assumes the same namespace and service accounts; reflect any configuration changes in your overrides file before installing the charts.
+This page applies to Apigee hybrid v1.17 (Helm-managed). It covers the Helm upgrade of each hybrid chart to 1.17.5, after the preparation steps in [upgrade.md](./upgrade.md). Run the commands from your `APIGEE_HELM_CHARTS_HOME` directory (the new directory with the 1.17.5 charts and your carried-over files, set in upgrade.md). The upgrade assumes the same namespace and service accounts; reflect any configuration changes in your overrides file before installing the charts.
 
 ## Signature / Usage
 
