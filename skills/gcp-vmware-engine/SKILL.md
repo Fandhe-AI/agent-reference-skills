@@ -51,7 +51,7 @@ skills/gcp-vmware-engine/
   references/
     gcloud/                                 # 機械生成: gcloud 593.0.0 の help（vmware グループ）
       README.md
-      vmware/  # 分割投入中（22 / 28 ページ。収録済みは README 掲載分のみ）
+      vmware/
         README.md
         vmware-<group>.md
     vmware-engine-overview-concepts/        # 11 ページ
@@ -81,8 +81,6 @@ skills/gcp-vmware-engine/
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://vmwareengine.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
-分割投入中のカテゴリ（`gcloud/vmware`: 22 / 28 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
-
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
@@ -97,7 +95,7 @@ skills/gcp-vmware-engine/
 | セキュリティのベストプラクティス・vSAN 暗号化（GMEK / CMEK / 外部 KMS）・vTPM・SRM / JetStream による DR・ブループリント・NGFW / DDoS / SSL オフロード | vmware-engine-security-dr-blueprints | [references/vmware-engine-security-dr-blueprints/README.md](references/vmware-engine-security-dr-blueprints/README.md) |
 | VMware solution（BYOL の VCF）の概要・アーキテクチャ・ノードネットワーク・容量管理・コンソール / Terraform デプロイ・VCF appliance 追加・既知の問題 | vmware-solution-vcf | [references/vmware-solution-vcf/README.md](references/vmware-solution-vcf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。一部だけ収録済み: `gcloud/vmware`（22 / 28 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
