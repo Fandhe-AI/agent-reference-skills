@@ -118,6 +118,8 @@ resource "google_project_iam_member" "apihub_service_identity_cmek_permission" {
 }
 ```
 
+API hub instance: put only one of the two blocks below in `main.tf`, the GMEK one or the CMEK one. You can provision only one API hub instance per host project, so with both blocks the second instance fails.
+
 Instance with the default GMEK:
 
 Adapted (not in the official docs): added `project = google_project.project.project_id` and a `depends_on` on the host project registration and the service identity role grants, so the instance is created in the new project only after the steps the source runs before it (Terraform does not apply blocks in file order).
@@ -136,7 +138,7 @@ resource "google_apihub_api_hub_instance" "apihub-instance-without-search"{
 }
 ```
 
-Instance with CMEK:
+Instance with CMEK (instead of the GMEK block):
 
 Adapted (not in the official docs): `project = "PROJECT_ID"` is written `google_project.project.project_id`, and a `depends_on` on the host project registration and the service identity role grants (including the key access grant) is added, so the instance is created in the new project only after the steps the source runs before it (Terraform does not apply blocks in file order).
 
@@ -199,9 +201,9 @@ terraform apply
 
 - The source also shows Cloud Shell and local-shell setup (`gcloud init`, installing Terraform) and the file-creation step (`mkdir terraform && cd terraform && cat > main.tf`, then `Ctrl+D`); these are omitted here.
 - Corrected from the official docs: the source writes `google_project.project.PROJECT_ID` in references; the source's own `google_project` block defines `project_id`, so the references are written `google_project.project.project_id`.
-- Corrected from the official docs: the `google_project_iam_member "apihub_service_identity_permission"` block and the GMEK `google_apihub_api_hub_instance "apihub-instance-without-search"` block set no `project`, and the CMEK instance block sets `project = "PROJECT_ID"`. The configuration creates its own project and has no provider block with a default project, while the sibling `apihub_service_identity_cmek_permission` block sets `project = google_project.project.PROJECT_ID` (written `google_project.project.project_id` here); all three now reference the created project.
+- Corrected from the official docs: the `google_project_iam_member "apihub_service_identity_permission"` block and the GMEK `google_apihub_api_hub_instance "apihub-instance-without-search"` block set no `project`, and the CMEK instance block sets `project = "PROJECT_ID"`. The configuration creates its own project and has no provider block with a default project, while the sibling `apihub_service_identity_cmek_permission` block sets `project = google_project.project.PROJECT_ID` (written `google_project.project.project_id` here); all three now reference the created project. In the Terraform Google provider documentation (v8.12.0), the `project` argument of `google_project_iam_member` is "(Required) The project id of the target project. This is not inferred from the provider." (https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/google_project_iam.html.markdown, retrieved 2026-11-30), and for `google_apihub_api_hub_instance` it is "(Optional) ... If it is not provided, the provider project is used." (https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/apihub_api_hub_instance.html.markdown, retrieved 2026-11-30).
 - Corrected from the official docs: neither instance block depends on the earlier blocks. The source provisions the instance after registering the host project and granting the roles to the service identity; Terraform orders resources only by references and `depends_on`, so both instance blocks now depend on the host project registration and the role grants.
-- Corrected from the official docs: the source describes `ORG_ID` as "the ID of the Apigee organization". The value is passed to `google_project.org_id`, the Google Cloud organization the project is created in; in the Discovery document for Cloud Resource Manager v3, `Organization.name` says 'Its format is "organizations/[organization_id]". For example, "organizations/1234".' and `Project.parent` says "A reference to a parent Resource. eg., `organizations/123` or `folders/876`."
+- Corrected from the official docs: the source describes `ORG_ID` as "the ID of the Apigee organization". The value is passed to `google_project.org_id`, the Google Cloud organization the project is created in; in the Discovery document for Cloud Resource Manager v3, `Organization.name` says 'Its format is "organizations/[organization_id]". For example, "organizations/1234".' and `Project.parent` says "A reference to a parent Resource. eg., `organizations/123` or `folders/876`." The Terraform Google provider documentation (v8.12.0) describes `org_id` as "(Optional) The numeric ID of the organization this project belongs to." (https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/website/docs/r/project.html.markdown, retrieved 2026-11-30).
 - Irreversible: the source's `google_project` block sets `deletion_policy = "DELETE"`, so destroying the configuration deletes the project. Try it in a disposable project first.
 - Irreversible: with CMEK, if the key is disabled or unavailable for more than 7 days, all data in the API hub instance is permanently deleted and the instance becomes unrecoverable.
 - Permissive: the configuration grants `roles/apihub.admin` and `roles/apihub.runtimeProjectServiceAgent` to the API hub service identity, and `roles/cloudkms.cryptoKeyEncrypterDecrypter` at project level to it for CMEK.
@@ -209,6 +211,7 @@ terraform apply
 - The project must not have the `Google Cloud Platform - Resource Location Restriction` organization policy constraint; see `provision-cli.md`. Terraform on Google Cloud itself belongs to `gcp-iac`.
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-terraform (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the `gcloud services enable` command has a no-break space (U+00A0) and a space between `cloudresourcemanager.googleapis.com` and `iam.googleapis.com`; the shell does not split on U+00A0, so the first argument would be the service name followed by U+00A0.
+- The source shows the GMEK and CMEK instance blocks one after the other in `main.tf`; the source's own procedure says "You can provision only one API hub instance per host project", so only one of the two belongs in the configuration.
 
 ## Related
 

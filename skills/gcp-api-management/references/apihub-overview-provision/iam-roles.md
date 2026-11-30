@@ -98,7 +98,7 @@ Grants access to API resources whose name starts with a prefix (including versio
 - The per-role permission lists (for example `apihub.*` under `roles/apihub.admin`) are not reproduced; see the full table at https://docs.cloud.google.com/iam/docs/roles-permissions/apihub.
 - Warning (source): do not grant service agent roles to any principals except service agents.
 - Permissive: `roles/apihub.admin` gives full access to all API hub resources; `roles/apihub.provisioningAdmin` covers instance, host project registration and runtime attachment management.
-- Source inconsistency: the deprovision page writes the admin role as `roles/apiHub.admin`; this page and the IAM reference write `roles/apihub.admin`.
+- The deprovision source page writes the admin role as `roles/apiHub.admin`; this page and the IAM reference write `roles/apihub.admin`, and `deprovision.md` is corrected to `roles/apihub.admin`.
 - The source also shows the Console steps for adding an IAM condition to an existing principal (**+ Add IAM Condition**, Condition builder or Condition editor with CEL). The CEL expressions above are fragments, shown as `text`. IAM in general belongs to `gcp-foundation`.
 - Snippet-level note: the source marks both expressions with the code type `html`; they are CEL conditions.
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/iam-roles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

@@ -10,14 +10,14 @@ Attach, edit and detach runtime projects in API hub. Attaching a runtime project
 
 ### Attach a runtime project (REST)
 
-Adapted (not in the official docs): the missing `\` line continuations are restored so the command is a single `curl` call; the fence tag `restructuredtext` is changed to `bash`.
+Adapted (not in the official docs): the missing `\` line continuations are restored so the command is a single `curl` call; the fence tag `restructuredtext` is changed to `bash`; `runtime_project` is the project resource name `projects/RUNTIME_PROJECT_ID`, the format the field requires.
 
 ```bash
 curl -X POST \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
   -d '{
-    "runtime_project": "RUNTIME_PROJECT_ID"
+    "runtime_project": "projects/RUNTIME_PROJECT_ID"
   }' \
   "https://apihub.googleapis.com/v1/projects/HUB_PROJECT_ID/locations/LOCATION/runtimeProjectAttachments?runtime_project_attachment_id=RUNTIME_PROJECT_ID"
 ```
@@ -40,7 +40,7 @@ curl -X DELETE \
 |---|---|
 | `HUB_PROJECT_ID` | Project ID of your API hub host project. |
 | `LOCATION` | Location of your API hub host project. |
-| `RUNTIME_PROJECT_ID` | Google Cloud project name or ID to attach or detach. |
+| `RUNTIME_PROJECT_ID` | Project ID of the runtime project to attach or detach. In the request body it is written as `projects/RUNTIME_PROJECT_ID`; the attachment ID in the URL must be the same project ID (see Notes). |
 
 ### Supported services for auto-registration
 
@@ -70,7 +70,7 @@ curl -X DELETE \
 - Auto-discovery of OpenAPI specs: when a proxy is deployed, API hub detects a valid OpenAPI spec in the proxy's resources folder, ingests and parses it, lints it and populates operations. This happens whether the runtime project is attached manually or automatically as part of Apigee provisioning.
 - Deprecated: "Pull-based ingestion is no longer supported for Apigee and Apigee hybrid plugins as of **July 31, 2025**. For existing projects that have pull-based Apigee and hybrid plugins configured, these plugins will continue to function and will be automatically migrated to the push-based type starting **August, 2025**." (the scheduler row applies only to pull-based plugin instances; push-based ingestion is triggered by source changes).
 - Deprecated: "The Apigee instance type attribute is no longer added to API deployments as of **July 31, 2025**. For existing projects that have Apigee instance type attributes configured, we recommend that you remove these attributes from any filtered search queries. You can use the **Source project** and **Source environment** fields instead."
-- Source inconsistency: this page sends `"runtime_project": "RUNTIME_PROJECT_ID"` (project name or ID) while `provision-cli.md` sends `"runtimeProject": "projects/YOUR_PROJECT_ID"`; Discovery documents the format `projects/abc` or `projects/123` and says project ID or number are accepted as input.
+- Corrected from the official docs: `"runtime_project": "RUNTIME_PROJECT_ID"`, with `RUNTIME_PROJECT_ID` described as "Google Cloud project name or ID". In the Discovery document `GoogleCloudApihubV1RuntimeProjectAttachment.runtimeProject` is "Required. Immutable. Google cloud project name in the format: \"projects/abc\" or \"projects/123\". As input, project name with either project id or number are accepted.", and `provision-cli.md` sends `"runtimeProject": "projects/YOUR_PROJECT_ID"`. The `runtimeProjectAttachmentId` query parameter "must be the same as the project ID of the Google cloud project specified in the runtime_project_attachment.runtime_project field", so the URL keeps the bare project ID.
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/manage-project-associations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/auto-register-apis (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: both REST blocks were fenced as `restructuredtext` and split the `curl` command across lines with trailing spaces instead of `\` (`curl -X POST   ` / `-H "Content-Type: application/json"` / `  }'   "https://apihub.googleapis.com/..."`, and `curl -X DELETE   -H "Authorization: ..."` / `"https://apihub.googleapis.com/..."`).

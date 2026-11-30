@@ -81,7 +81,7 @@ The API returns `"done": true` when the deletion is complete.
 
 | Requirement |
 |---|
-| `roles/apiHub.admin` (Cloud API hub Admin) on the project, as the source writes it. |
+| `roles/apihub.admin` (Cloud API Hub Admin) on the project. |
 | `roles/apihub.provisioningAdmin` on the default service account. |
 | All plugin instances deleted from API hub. |
 | With Apigee: all Apigee instances deleted (an active Apigee instance blocks deprovisioning). |
@@ -93,7 +93,7 @@ The API returns `"done": true` when the deletion is complete.
 - Irreversible (source): "Deprovisioning an API hub instance deletes only the API hub data associated with the instance. Any associated **Apigee organizations** (with no Apigee instances) are also deleted. This action can't be undone." Once deprovisioned you can provision again, but you must wait **7 days**. Try it in a disposable project first.
 - Source: to exclude Apigee Gateway proxy data without deprovisioning, detach the gateway under **Settings > Project Association**; this deletes all existing Apigee Gateway data from API hub and stops syncing proxy data.
 - The source also shows the Console steps (**Settings > Actions > Deprovision API hub**, type `deprovision`).
-- Source inconsistency: the prerequisites write `roles/apiHub.admin`; the IAM roles page writes `roles/apihub.admin`.
+- Corrected from the official docs: the prerequisites write `roles/apiHub.admin`. The IAM roles and permissions reference lists "Cloud API Hub Admin (`roles/apihub.admin`)" (https://docs.cloud.google.com/iam/docs/roles-permissions/apihub, retrieved 2026-11-14), and the API hub IAM roles page (`iam-roles.md`) writes `roles/apihub.admin`.
 - Source: https://docs.cloud.google.com/apigee/docs/apihub/deprovision (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
