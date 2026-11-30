@@ -26,14 +26,18 @@ Example `MEMBER` values: `user:test-user@gmail.com`, `group:admins@example.com`,
 
 The cluster admin role, or members with the SpaceManager role, can assign a role to a user, group or service account:
 
+Adapted (not in the official docs): `ROLE` is added after `MEMBER`, as in the `kf set-space-role` examples on this page and the CLI reference.
+
 ```text
-kf set-space-role MEMBER -t [Group|ServiceAccount|User]
+kf set-space-role MEMBER ROLE -t [Group|ServiceAccount|User]
 ```
 
 and remove a member from a role:
 
+Adapted (not in the official docs): `ROLE` is added after `MEMBER`, as in the `kf unset-space-role` CLI reference.
+
 ```text
-kf unset-space-role MEMBER -t [Group|ServiceAccount|User]
+kf unset-space-role MEMBER ROLE -t [Group|ServiceAccount|User]
 ```
 
 View members and their roles within a Space:
@@ -112,7 +116,9 @@ kf set-space-role bob SpaceDeveloper --as TEST_USER --as-group manager-group@exa
 
 - Corrected from the official docs: the source verifies the group with `kf set-space-role bob SpaceDeveloper --as-group manager-group@example.com`, without `--as`. In Kubernetes client impersonation a group is impersonated together with a user: kubectl v1.33.9 describes `--as` as "Username to impersonate for the operation" and `--as-group` as "Group to impersonate for the operation, this flag can be repeated to specify multiple groups", and with `--as-group` alone it stops before contacting the API server with "requesting uid, groups or user-extra for ... without impersonating a user". The example adds `--as TEST_USER`; the operation is then checked with the permissions of that user and the group. The `kf` CLI itself was not run.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- The two generic `kf set-space-role` / `kf unset-space-role` forms and the `kf push ... -p [PATH_TO_APP_ROOT_DIRECTORY]` form are usage patterns with bracketed alternatives and placeholders, so they are in `text` fences; the explicit role argument shown in the examples (`SpaceDeveloper`) is not part of the generic `set-space-role` pattern in the source.
+- Corrected from the official docs: the source writes the generic forms as `kf set-space-role MEMBER -t [Group|ServiceAccount|User]` and `kf unset-space-role MEMBER -t [Group|ServiceAccount|User]`, without the role. The Kf CLI reference gives the synopses `kf set-space-role SUBJECT_NAME ROLE [flags]` (https://docs.cloud.google.com/migrate/kf/docs/2.11/cli/kf-set-space-role, retrieved 2026-11-30) and `kf unset-space-role SUBJECT_NAME ROLE [flags]` (https://docs.cloud.google.com/migrate/kf/docs/2.11/cli/kf-unset-space-role, retrieved 2026-11-30), with examples such as `kf unset-space-role my-group SpaceAuditor -t Group`, and describes `-t, --type` as "Type of subject, valid values are Group|ServiceAccount|User(default)". `ROLE` is added to both forms; the examples on this page (`kf set-space-role alice@example.com SpaceDeveloper`) also pass the role after the member.
+- The two generic `kf set-space-role` / `kf unset-space-role` forms and the `kf push ... -p [PATH_TO_APP_ROOT_DIRECTORY]` form are usage patterns with bracketed alternatives and placeholders, so they are in `text` fences.
+- `CLUSTER_PROJECT_ID` is the project that contains the cluster (the variable exported in [install.md](./install.md)); `MEMBER` takes the example values shown after the command.
 - The `kf logs` and `kf ssh` commands appear in the source as mangled inline code (`posix-terminal` text), so they are given inline.
 - Corrected from the official docs: `--role="container.clusterViewer"`. The gcloud 593.0.0 help for `gcloud projects add-iam-policy-binding` says of `--role`: "The role name is the complete path of a predefined role, such as roles/logging.viewer, or the role ID for a custom role", so the example uses `roles/container.clusterViewer`. The Kf concepts page also names IAM roles with the `roles/` prefix (for example `roles/container.viewer`).
 - Distance line: GKE RBAC and IAM are covered by `gcp-gke` and `gcp-foundation`.

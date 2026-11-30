@@ -40,19 +40,27 @@ A list of published CNB stacks is available from the Buildpack CLI `pack`; `pack
 pack suggest-stacks
 ```
 
-To use the stack published by Heroku, edit the `kfsystem` Custom Resource and add an entry to the `spaceStacksV3` key:
+To use the stack published by Heroku, edit the `kfsystem` Custom Resource and add an entry to the `spaceStacksV3` list under `spec.kf.config`:
 
-```text
+```bash
 kubectl edit kfsystem kfsystem
-spaceStacksV3: |
-  - name: org.cloudfoundry.stacks.cflinuxfs3
-    description: A large Cloud Foundry stack based on Ubuntu 18.04
-    buildImage: cloudfoundry/cnb:cflinuxfs3
-    runImage: cloudfoundry/run:full-cnb
-  - name: heroku-18
-    description: The official Heroku stack based on Ubuntu 18.04
-    buildImage: heroku/pack:18-build
-    runImage: heroku/pack:18
+```
+
+Adapted (not in the official docs): the stacks are written as a YAML list under `spec.kf.config`, the form the V2 vs V3 buildpacks page uses for the `kfsystem` resource, instead of the `spaceStacksV3: |` string.
+
+```yaml
+spec:
+  kf:
+    config:
+      spaceStacksV3:
+      - name: org.cloudfoundry.stacks.cflinuxfs3
+        description: A large Cloud Foundry stack based on Ubuntu 18.04
+        buildImage: cloudfoundry/cnb:cflinuxfs3
+        runImage: cloudfoundry/run:full-cnb
+      - name: heroku-18
+        description: The official Heroku stack based on Ubuntu 18.04
+        buildImage: heroku/pack:18-build
+        runImage: heroku/pack:18
 ```
 
 Then run `kf stacks` again; the output lists the `heroku-18` V3 stack with build image `heroku/pack:18-build` and run image `heroku/pack:18`.
@@ -65,9 +73,17 @@ Use the Buildpack CLI `pack` (see its "Working with builders using `create-build
 
 Apps get a default stack if one is not supplied in their manifest: the first stack in the V2 or V3 stacks list. Unless overridden, a V2 stack is chosen for compatibility with Cloud Foundry. To force a V3 stack, set `spaceDefaultToV3Stack` in the `kfsystem` Custom Resource (it updates the corresponding field in the `config-defaults` ConfigMap):
 
-```text
+```bash
 kubectl edit kfsystem kfsystem
-spaceDefaultToV3Stack: "true"
+```
+
+Adapted (not in the official docs): the field is written under `spec.kf.config` as the boolean `true`, the form the V2 vs V3 buildpacks page uses (`spaceDefaultToV3Stack: false`), instead of the string `"true"`.
+
+```yaml
+spec:
+  kf:
+    config:
+      spaceDefaultToV3Stack: true
 ```
 
 ## Options / Props
@@ -108,8 +124,8 @@ Per-Space override: set `spec.buildConfig.defaultToV3Stack` to `true` or `false`
 ## Notes
 
 - Kf always produces a full, executable image as a result of its build process; Cloud Foundry produces parts of an executable image at build time and the rest at runtime. Kf follows the full-image model so images can be exported, run locally and inspected statically, for better security and auditing with tools like Binary Authorization, and for reproducible App deployments.
-- Source inconsistency: this page edits `spaceStacksV3: |` (a block scalar string) under `kubectl edit kfsystem kfsystem`, while the V2 vs V3 concepts page ([v2-vs-v3-buildpacks.md](./v2-vs-v3-buildpacks.md)) writes a YAML list under `spec.kf.config.spaceStacksV3`. Both are kept as the sources write them; check the field against your `kfsystem` resource.
-- The `kf stacks`, `kubectl edit` + key and `spaceDefaultToV3Stack` blocks are shown in the source as `bash` blocks that mix a command with its output or the edited content, so they are tagged `text` here. The long outputs of `kf space buildpack-docs`, `kf buildpacks` and `pack suggest-stacks` are omitted (`pack suggest-stacks` output was "as of this writing" in the source).
+- Corrected from the official docs: the source edits the `kfsystem` Custom Resource with `kubectl edit kfsystem kfsystem` followed by `spaceStacksV3: |` (a block scalar string, the form of a ConfigMap value) and `spaceDefaultToV3Stack: "true"` (a string), with no parent keys. The V2 vs V3 buildpacks page (https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/v2-vs-v3-buildpacks, retrieved 2026-11-30; see [v2-vs-v3-buildpacks.md](./v2-vs-v3-buildpacks.md)) writes the same `kfsystem` settings under `spec.kf.config`, with `spaceStacksV3` as a YAML list and `spaceDefaultToV3Stack: false` as a boolean. Both examples here follow that form; the `kfsystem` CRD schema itself was not inspected. The quoted `"true"` / `"false"` values in the Default stack resolution table describe the `config-defaults` ConfigMap, whose values are strings, and are kept.
+- The `kubectl edit` command and the edited content are written in one `bash` block in the source; they are split into a `bash` block and a `yaml` block. The `kf stacks` block mixes the command with its output, so it is tagged `text`. The long outputs of `kf space buildpack-docs`, `kf buildpacks` and `pack suggest-stacks` are omitted (`pack suggest-stacks` output was "as of this writing" in the source).
 - Third-party builder images (such as `heroku/pack:18-build`) run your source through code you do not control; the Kf security overview ([security-overview.md](./security-overview.md)) says "Assume that any credentials that you provide can be known by the authors and publishers of the buildpacks you use."
 - Next step in the source: deploy an application (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/deploying-an-app).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/customizing-buildpacks (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

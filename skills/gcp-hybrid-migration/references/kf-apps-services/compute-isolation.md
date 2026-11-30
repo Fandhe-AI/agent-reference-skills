@@ -91,6 +91,7 @@ kubectl patch kfsystem kfsystem --type='json' -p='[{"op": "replace", "path": "/s
 
 - Kf creates a Kubernetes pod to execute each Kf Build; `buildNodeSelectors` lets you, for example, run Build pods on nodes with SSD while App pods run on other nodes.
 - Corrected from the official docs: the source writes `-p='[{'op': 'replace', 'path': '/spec/kf/config/buildNodeSelectors', 'value': {<key>:<value>}}]'` and `'value': {"disktype":"ssd"}` with single quotes nested inside the single-quoted string, which is not valid JSON.
+- Source inconsistency: this page edits `spaceStacksV2` directly in the `config-defaults` ConfigMap (`kubectl -n kf edit configmaps config-defaults`), while the customizing buildpacks page (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/customizing-buildpacks, retrieved 2026-11-30) says "Modification of the buildpacks and stacks properties should be done at the `kfsystem` Custom Resource, the Kf operator automatically updates the `config-defaults` ConfigMap based on the values set at `kfsystem`." The step is kept as the source writes it; the stack `nodeSelector` is not shown as a `kfsystem` field in the sources.
 - Source inconsistency: the prose says to add the label `distype=ssd`, while the command in that step uses `disktype=ssd`.
 - The source links the Kf stacks CLI reference under the 2.10 path (`https://docs.cloud.google.com/migrate/kf/docs/2.10/cli/kf-stacks`).
 - Omitted: the repeated `kubectl label nodes nodeid disktype=ssd` block in the Build node selectors section (identical to the first command).
