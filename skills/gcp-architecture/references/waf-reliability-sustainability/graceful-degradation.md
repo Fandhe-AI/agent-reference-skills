@@ -37,6 +37,7 @@ This principle in the reliability pillar provides recommendations to design Goog
 
 ## Notes
 
+- Source inconsistency: the source contrasts load shedding with circuit-breaking, "where all traffic is dropped during an overload" (emphasis removed). Circuit breakers in Google Cloud apply per backend service and cap traffic, not drop all of it: the Cloud Service Mesh documentation (https://docs.cloud.google.com/service-mesh/docs/service-routing/advanced-traffic-management, retrieved 2026-11-30) describes `circuitBreakers` as setting "upper limits on the volume of connections and requests per connection to a backend service." Requests beyond those limits are rejected; requests within them are still served, and other backend services are not affected. Circuit breaking and load shedding can be used together. Circuit breakers are covered by gcp-load-balancing and gcp-networking (Cloud Service Mesh service routing).
 - Apigee is covered by `gcp-api-management` (planned).
 - Apigee overview: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/what-apigee
 - Source: https://docs.cloud.google.com/architecture/framework/reliability/graceful-degradation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

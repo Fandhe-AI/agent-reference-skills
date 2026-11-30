@@ -90,6 +90,7 @@ Consider organization policies to limit the Google Cloud locations and products 
 
 ## Notes
 
+- Source inconsistency: the source says to transition data "based on the age of data or based on access patterns by using Object Lifecycle Management". Object Lifecycle Management conditions in the Cloud Storage documentation (https://docs.cloud.google.com/storage/docs/lifecycle, retrieved 2026-11-30) include `age`, `createdBefore`, `daysSinceCustomTime`, `matchesStorageClass`, `numNewerVersions`, and size conditions, but none based on access. The Autoclass documentation (https://docs.cloud.google.com/storage/docs/autoclass, retrieved 2026-11-30) states that "The Autoclass feature automatically transitions objects in your bucket to appropriate storage classes based on each object's access pattern." Use Object Lifecycle Management for age-based transitions and Autoclass for access-based transitions. Cloud Storage is covered by gcp-storage.
 - Product-level setup belongs to `gcp-compute`, `gcp-gke`, `gcp-storage`, `gcp-bigquery`, `gcp-run`, `gcp-databases-relational`, and `gcp-foundation` (organization policies, quotas). VMware Engine is covered by `gcp-hybrid-migration` (planned).
 - The tables in Options / Props summarize the source's prose and definition lists; the source has no such tables.
 - Source: https://docs.cloud.google.com/architecture/framework/cost-optimization/optimize-resource-usage (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
