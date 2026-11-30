@@ -31,3 +31,9 @@
 | gcloud apihub plugins create | 2 commands (alpha, ga); apihub plugins create … | [apihub-plugins-create.md](./apihub-plugins-create.md) |
 | gcloud apihub plugins delete | 2 commands (alpha, ga); apihub plugins delete … | [apihub-plugins-delete.md](./apihub-plugins-delete.md) |
 | gcloud apihub plugins describe | 2 commands (alpha, ga); apihub plugins describe … | [apihub-plugins-describe.md](./apihub-plugins-describe.md) |
+| gcloud apihub plugins disable | 2 commands (alpha, ga); apihub plugins disable … | [apihub-plugins-disable.md](./apihub-plugins-disable.md) |
+| gcloud apihub plugins enable | 2 commands (alpha, ga); apihub plugins enable … | [apihub-plugins-enable.md](./apihub-plugins-enable.md) |
+| gcloud apihub plugins instances (part 1) | 11 commands (alpha, ga); apihub plugins instances create … | [apihub-plugins-instances-1.md](./apihub-plugins-instances-1.md) |
+| gcloud apihub plugins instances (part 2) | alpha apihub plugins instances update | [apihub-plugins-instances-2.md](./apihub-plugins-instances-2.md) |
+| gcloud apihub plugins list | 2 commands (alpha, ga); apihub plugins list … | [apihub-plugins-list.md](./apihub-plugins-list.md) |
+| gcloud apihub runtime-project-attachments | 10 commands (alpha, ga); apihub runtime-project-attachments create … | [apihub-runtime-project-attachments.md](./apihub-runtime-project-attachments.md) |
