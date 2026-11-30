@@ -43,7 +43,7 @@ Establishes a hybrid network architecture spanning multiple computing environmen
 
 ## Notes
 
-- VPC Service Controls belongs to `gcp-security`; VPC / Interconnect / Cloud NGFW to `gcp-networking`; Apigee to `gcp-api-management` (planned).
+- VPC Service Controls belongs to `gcp-security`; VPC / Interconnect / Cloud NGFW to `gcp-networking`; Apigee to `gcp-apigee` (planned).
 - Source inconsistency: the source says Cloud Next Generation Firewall Enterprise with IPS implements deep packet inspection "without changing the network design or routing"; the Cloud NGFW documentation (https://docs.cloud.google.com/firewall/docs/about-firewall-endpoints and https://docs.cloud.google.com/firewall/docs/about-intrusion-prevention, retrieved 2026-11-30) states that a firewall endpoint is zonal, that the endpoint and the protected workloads must be in the same zone (zones without an attached endpoint get no inspection), that intranode visibility for GKE is unsupported, and that inspecting egress traffic from serverless workloads is not supported. Plan a firewall endpoint in each zone that hosts protected workloads, and do not count on inspection of serverless egress or GKE intranode traffic. Cloud NGFW is covered by gcp-networking.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-secure-networking-patterns/meshed-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

@@ -123,7 +123,7 @@ Integrate AI incident response with broader organizational frameworks:
 - Source inconsistency: the source says "Use Model Monitoring on Gemini Enterprise Agent Platform to detect drift and skew for deployed models"; the Model Monitoring v2 documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/set-up-model-monitoring, retrieved 2026-11-30) states that Model Monitoring v2 is in Preview under the Pre-GA Offerings Terms and supports tabular models only. An implementer must not assume Model Monitoring v2 covers generative or other non-tabular models. Model Monitoring is covered by gcp-agent-platform-ml.
 - Explainable AI: Vertex Explainable AI is deprecated as of March 16, 2026, and access to it will no longer be available on or after March 16, 2027 (https://docs.cloud.google.com/vertex-ai/docs/explainable-ai/overview, retrieved 2026-11-30).
 - Model Armor, Security Command Center, VPC Service Controls, and IAP setup belong to `gcp-security-compliance` and `gcp-security`.
-- Apigee and API Gateway are covered by `gcp-api-management` (planned).
+- Apigee is covered by `gcp-apigee` (planned) and API Gateway by `gcp-api-management` (planned).
 
 ## Related
 

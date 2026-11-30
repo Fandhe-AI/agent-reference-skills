@@ -110,7 +110,7 @@ First part of the guide to choosing architectural components for agentic AI appl
 
 - Source: https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props other than the "Use case" tables summarize the source's prose; the source has no such tables.
-- Product setup of Agent Gateway, Agent Identity, Agent Registry and ADK belongs to the `gcp-agent-platform` skill; Model Armor, IAP and PAB to `gcp-security` / `gcp-security-compliance`; Apigee and API Gateway to `gcp-api-management` (planned).
+- Product setup of Agent Gateway, Agent Identity, Agent Registry and ADK belongs to the `gcp-agent-platform` skill; Model Armor, IAP and PAB to `gcp-security` / `gcp-security-compliance`; Apigee to `gcp-apigee` (planned) and API Gateway to `gcp-api-management` (planned).
 
 ## Related
 

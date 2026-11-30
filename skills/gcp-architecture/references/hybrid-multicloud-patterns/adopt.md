@@ -49,7 +49,7 @@ Common and proven approaches for migrating workloads to the cloud in a hybrid or
 
 ## Notes
 
-- Migration types are defined in Migrate to Google Cloud (https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started#types_of_migrations); Apigee and API gateway products belong to `gcp-api-management` (planned), Migrate to Google Cloud tooling to `gcp-hybrid-migration` (planned).
+- Migration types are defined in Migrate to Google Cloud (https://docs.cloud.google.com/architecture/migration-to-gcp-getting-started#types_of_migrations); API Gateway belongs to `gcp-api-management` (planned) and Apigee to `gcp-apigee` (planned), Migrate to Google Cloud tooling to `gcp-hybrid-migration` (planned).
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns/adopt (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
