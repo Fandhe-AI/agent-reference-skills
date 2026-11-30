@@ -12,8 +12,11 @@ How to view API Gateway APIs in API hub with the Google Cloud console or the API
 
 Uses the API hub List APIs API (`https://docs.cloud.google.com/apigee/docs/reference/apis/apihub/rest/v1/projects.locations.apis/list`). Adding the plugin instance filter lists only the API assets of the specified API Gateway plugin instance.
 
+Adapted (not in the official docs): the `filter` value is passed with `--get` and `--data-urlencode` instead of inside the URL, so its `"` and `=` characters are URL-encoded.
+
 ```bash
-curl 'https://apihub.googleapis.com/v1/projects/HUB_PROJECT_ID/locations/HUB_LOCATION/apis?filter=source_metadata.plugin_instance_action_source.plugin_instance="projects/HUB_PROJECT_ID/locations/HUB_LOCATION/plugins/PLUGIN_TYPE/instances/PLUGIN_INSTANCE_ID"' \
+curl --get 'https://apihub.googleapis.com/v1/projects/HUB_PROJECT_ID/locations/HUB_LOCATION/apis' \
+  --data-urlencode 'filter=source_metadata.plugin_instance_action_source.plugin_instance="projects/HUB_PROJECT_ID/locations/HUB_LOCATION/plugins/PLUGIN_TYPE/instances/PLUGIN_INSTANCE_ID"' \
   -X GET \
   -H "Authorization: Bearer $(gcloud auth print-access-token)"
 ```
@@ -114,6 +117,7 @@ curl 'https://apihub.googleapis.com/v1/projects/HUB_PROJECT_ID/locations/HUB_LOC
 - In the console, open the **APIs** page in API hub and select **Gateway: API Gateway** in the **Filter** drop-down. The source also shows the Console steps.
 - The source's field mapping table has an extra empty column in its separator row; it is shown here as three columns.
 - For other system and user-defined attributes, see Manage attributes in the API hub documentation (`https://docs.cloud.google.com/apigee/docs/apihub/manage-attributes`).
+- Adapted from the official docs: the source puts the filter in the URL as `apis?filter=source_metadata.plugin_instance_action_source.plugin_instance="projects/.../instances/PLUGIN_INSTANCE_ID"`, with unencoded `"` and `=` characters in the query string (RFC 3986 does not allow `"` in a URI); `curl --get --data-urlencode` encodes the value and appends it as the `filter` query parameter.
 - Source: https://docs.cloud.google.com/api-gateway/docs/api-hub-view-apis (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

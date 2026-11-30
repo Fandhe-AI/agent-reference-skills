@@ -46,6 +46,8 @@ paths:
 
 ### OpenAPI 3.x description (`openapi-appengine.yaml`)
 
+Adapted (not in the official docs): `pathTranslation` is changed from `APPEND_PATH_TO_ADDRESS` to `CONSTANT_ADDRESS`, because `APP_URL` is the full path of the called API (for example `https://myapp.an.r.appspot.com/hello`) and appending the request path would forward `/hello` to `/hello/hello`; the `200` response schema is moved under `content.application/json`, where OpenAPI 3.x defines it.
+
 ```yaml
 # openapi-appengine.yaml
 openapi: 3.0.4
@@ -60,7 +62,7 @@ x-google-api-management:
       address: APP_URL
       jwtAudience: IAP_CLIENT_ID
       deadline: 30.0
-      pathTranslation: APPEND_PATH_TO_ADDRESS
+      pathTranslation: CONSTANT_ADDRESS
       protocol: "http/1.1"
 # Apply the backend configuration by referencing it by name. Set at the root so this applies to all operations unless overridden.
 x-google-backend: appengine_backend
@@ -72,8 +74,10 @@ paths:
       responses:
         '200':
           description: A successful response
-          schema:
-            type: string
+          content:
+            application/json:
+              schema:
+                type: string
 ```
 
 ### Create the API config
@@ -152,7 +156,8 @@ My-AppEngineApp: Access denied for user gateway-1a2b3c@04d5e6f35FgdsT73dFrty-tp.
 ## Notes
 
 - Corrected from the official docs: the `api-configs create` example used `--openapi-spec=openapi2-appengine.yaml` while the page tells you to create `openapi-appengine.yaml`. The step text also says "Copy the contents of the following file into your `openapi-run.yaml` file", which is another file name in the source.
-- Suspected error left as written: the OpenAPI 3.x example puts `schema: type: string` directly under the `200` response (OpenAPI 3.x normally nests a schema under `content`); no verification source settles it, so it is kept as the source writes it.
+- Corrected from the official docs: the OpenAPI 3.x example had `pathTranslation: APPEND_PATH_TO_ADDRESS` with `address: APP_URL`, and the page defines `APP_URL` as "the actual URL of your App Engine service (the full path of the called API). For example, `https://myapp.an.r.appspot.com/hello`". With `APPEND_PATH_TO_ADDRESS`, "The target backend request path is computed by appending the original request path to the `address` URL"; with `CONSTANT_ADDRESS`, "The target request path is constant, as defined by the `address` URL" (https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#understand_path_translation, retrieved 2026-11-30). The OpenAPI 2.0 example sets `x-google-backend` on the operation, where `path_translation` defaults to `CONSTANT_ADDRESS`, so `CONSTANT_ADDRESS` makes the 3.x example forward requests to the same backend path as the 2.0 example.
+- Corrected from the official docs: the OpenAPI 3.x example put `schema: type: string` directly under the `200` response, which is the OpenAPI 2.0 form; it is nested under `content.application/json` as in the OpenAPI 3.x examples of the API key page (https://docs.cloud.google.com/api-gateway/docs/authenticate-api-keys, retrieved 2026-11-30).
 - Securing the app: App Engine must be protected with Identity-Aware Proxy (IAP); grant the `IAP-secured Web App User` role to the members who need access, and note the OAuth 2.0 `client_id` (**APIs & Services** > **Credentials**) as `IAP_CLIENT_ID`. After the access-denied test, grant access by configuring a service account with the correct permissions for the gateway.
 - The API config can take several minutes to propagate; a complex API config could take up to ten minutes. The `gateways create` command defines the external URL clients use.
 - The source also shows the Console steps for enabling services and tracking activity (the **API Gateway** page graphs and the **Logs Explorer** link on the API's **Details** tab), the `gcloud components update`, `gcloud config set project PROJECT_ID` and `api-configs describe` commands, and the App Engine quickstart link; they are omitted here.

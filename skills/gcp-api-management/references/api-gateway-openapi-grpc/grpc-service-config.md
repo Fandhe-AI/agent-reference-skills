@@ -101,6 +101,8 @@ usage:
 
 Example 2 (affecting a single method): require API key validation for all methods except `ListShelves`.
 
+Adapted (not in the official docs): the selector is written `endpoints.examples.bookstore.Bookstore.ListShelves`; the source writes `BookStore`, which does not match the `service Bookstore` defined in `bookstore.proto`.
+
 ```yaml
 usage:
   rules: # IMPORTANT: ONLY LAST MATCHING RULE IS APPLIED
@@ -108,7 +110,7 @@ usage:
   # while requiring an API key for the rest of the API.
   - selector: "*"
     allow_unregistered_calls: false
-  - selector: "endpoints.examples.bookstore.BookStore.ListShelves"
+  - selector: "endpoints.examples.bookstore.Bookstore.ListShelves"
     allow_unregistered_calls: true
 ```
 
@@ -139,6 +141,8 @@ quota:
 
 HTTP options can be set in the `proto` file with the options mechanism (annotations are defined in `annotations.proto`) instead of YAML. The block is shown in a `text` fence because the source mixes a proto annotation and its YAML equivalent in one block:
 
+Adapted (not in the official docs): the selector is written `endpoints.examples.bookstore.Bookstore.ListShelves`; the source writes `BookStore`, which does not match the `service Bookstore` defined in `bookstore.proto`.
+
 ```text
 rpc ListShelves(google.protobuf.Empty) returns (ListShelvesResponse) {
     option (google.api.http) = { get: "/v1/shelves" };
@@ -149,7 +153,7 @@ rpc ListShelves(google.protobuf.Empty) returns (ListShelvesResponse) {
 
 http:
   rules:
-  - selector: endpoints.examples.bookstore.BookStore.ListShelves
+  - selector: endpoints.examples.bookstore.Bookstore.ListShelves
     get: '/v1/shelves'
 ```
 
@@ -179,7 +183,7 @@ http:
 - If an option is given both as a proto annotation and in the service configuration YAML, the service configuration overrides the annotation. Use annotations when the option is invariant over all usages of the interface definition.
 - Corrected from the official docs: `name: *.apigateway.PROJECT_ID.cloud.goog` was quoted.
 - `allow_unregistered_calls: true` (Example 1 and the `ListShelves` rule in Example 2) means calls matching that selector need no API key.
-- Source inconsistency: Example 2 and the annotation example use the selector `endpoints.examples.bookstore.BookStore.ListShelves` (capital S in `BookStore`), while the proto in the same page defines `service Bookstore` and the quota example uses `endpoints.examples.bookstore.Bookstore.ListShelves`. Kept verbatim.
+- Corrected from the official docs: Example 2 and the annotation example used the selector `endpoints.examples.bookstore.BookStore.ListShelves` (capital S in `BookStore`), while the proto on the same page defines `service Bookstore` in `package endpoints.examples.bookstore` and the quota example uses `endpoints.examples.bookstore.Bookstore.ListShelves`. A selector is a qualified name defined in the service, so the `BookStore` form would not match `ListShelves`.
 - Quota caution (source): API Gateway applies `metrics` and `quota` to the entire API rather than to one API config. Any metric or limit that a new API config declares replaces the definition for the whole API; renaming or removing a metric makes any gateway still serving an earlier API config reject calls to its quota-enforced methods with the gRPC status code `Internal`. Quotas are described further in the Cloud Endpoints "Configuring quotas" page.
 - Source: https://docs.cloud.google.com/api-gateway/docs/grpc-service-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

@@ -17,8 +17,10 @@ gcloud iam service-accounts create SA_NAME \
   --display-name "SA_DISPLAY_NAME"
 ```
 
+Adapted (not in the official docs): the Service Account Token Creator role is granted on the service account itself instead of on the whole project, so the binding does not let the principal impersonate every service account in the project.
+
 ```bash
-gcloud projects add-iam-policy-binding PROJECT_ID \
+gcloud iam service-accounts add-iam-policy-binding SA_EMAIL_ADDRESS \
   --member serviceAccount:SA_EMAIL_ADDRESS \
   --role roles/iam.serviceAccountTokenCreator
 ```
@@ -166,7 +168,7 @@ curl --request POST \
 
 - Security rules in the source: add a `security` section at the top level of the file to apply to the entire API, or at the method level for a specific method; method-level settings override API-level settings. You can define multiple definitions, but each must have a different issuer.
 - Service account keys are a security risk if not managed correctly. The source says to choose a more secure alternative to service account keys whenever possible; if you must use a key you are responsible for its security (Best practices for managing service account keys). Service account key creation might be disabled for your organization (secure-by-default organization resources). A key acquired from an external source must be validated before use.
-- The `roles/iam.serviceAccountTokenCreator` binding in the sample is on the whole project (`gcloud projects add-iam-policy-binding PROJECT_ID`), as the source writes it. A project-level grant lets the principal impersonate every service account in the project; the IAM role page lists "Service Account" as the "Lowest-level resources where you can grant this role" (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14), so a grant on the single service account (`gcloud iam service-accounts add-iam-policy-binding SA_EMAIL_ADDRESS --member=... --role=roles/iam.serviceAccountTokenCreator`) is narrower.
+- Adapted from the official docs: the source grants `roles/iam.serviceAccountTokenCreator` on the whole project (`gcloud projects add-iam-policy-binding PROJECT_ID --member serviceAccount:SA_EMAIL_ADDRESS --role roles/iam.serviceAccountTokenCreator`). A project-level grant lets the principal impersonate every service account in the project; the IAM role page lists "Service Account" as the "Lowest-level resources where you can grant this role" (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14), so the binding is placed on the service account itself. The sample code signs the JWT locally with the private key file (`google.auth.crypt.RSASigner.from_service_account_file`), which does not use this role.
 - Source inconsistency: the sample `generate_jwt` comments say `x-google-audience` (singular); the configuration field is `x-google-audiences`.
 - Authorization header: API Gateway usually forwards all headers, but it overrides the original `Authorization` header when the backend address is specified by `x-google-backend` in the API config. API Gateway sends the authentication result in `X-Apigateway-Api-Userinfo` to the backend API (`base64url` encoded, contains the JWT payload); the source recommends using it instead of the original `Authorization` header.
 - The source recommends putting the token in the `Authorization: Bearer` header. Its curl sample is tagged `yaml` in the source; it is shown as `bash` here.
