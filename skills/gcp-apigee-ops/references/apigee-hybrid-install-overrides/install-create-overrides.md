@@ -355,6 +355,7 @@ logger:
 |---|---|
 | `PROJECT_ID-apigee-cassandra.json` | `apigee-datastore/` |
 | `PROJECT_ID-apigee-guardrails.json` | `apigee-operator/` |
+| `PROJECT_ID-apigee-logger.json` (when the logger is enabled) | `apigee-telemetry/` |
 | `PROJECT_ID-apigee-mart.json` | `apigee-org/` |
 | `PROJECT_ID-apigee-metrics.json` | `apigee-telemetry/` |
 | `PROJECT_ID-apigee-mint-task-scheduler.json` | `apigee-org/` |
@@ -362,7 +363,7 @@ logger:
 | `PROJECT_ID-apigee-synchronizer.json` | `apigee-env/` |
 | `PROJECT_ID-apigee-watcher.json` | `apigee-org/` |
 
-For Non-prod the single file `PROJECT_ID-apigee-non-prod.json` is used in `apigee-datastore/`, `apigee-operator/`, `apigee-org/` and `apigee-telemetry/`. Both `mart` and `connectAgent` use the `apigee-mart` service account.
+For Non-prod the single file `PROJECT_ID-apigee-non-prod.json` is used in `apigee-datastore/`, `apigee-operator/`, `apigee-telemetry/`, `apigee-org/` and `apigee-env/`. Both `mart` and `connectAgent` use the `apigee-mart` service account.
 
 ## Notes
 
@@ -381,7 +382,8 @@ For Non-prod the single file `PROJECT_ID-apigee-non-prod.json` is used in `apige
 - Corrected from the official docs: the property table says the certificate files "must be located in the `APIGEE_HELM_CHARTS_HOME/apigee-virtualhosts/certs` directory" with the example `certs/keystore.crt` / `certs/keystore.key`; Step 6 creates `$APIGEE_HELM_CHARTS_HOME/apigee-virtualhost/certs/` and the files `keystore_$ENV_GROUP.pem` / `keystore_$ENV_GROUP.key` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-tls-certificates, retrieved 2026-11-30; see install-create-tls-certificates.md in the `apigee-hybrid-install-config` category). The source's template examples write `certs/keystore.pem`.
 - Source inconsistency (not changed): the watcher comment points to `apigee-telemetry` while the table lists `PROJECT_ID-apigee-watcher.json` under `apigee-org/`.
 - Source inconsistency: the `<component>_WORKLOAD_IDENTITY_SECRET` defaults include `logger-workload-identity-secret`, while the WIF templates say "apigee-logger does not support Workload Identity Federation." (Known issue #341099433).
-- Source inconsistency: the Non-prod sentence below the JSON file table lists `apigee-datastore/`, `apigee-operator/`, `apigee-org/` and `apigee-telemetry/` and leaves out `apigee-env/`, while the Workload Identity Federation page puts `apigee-non-prod` into `apigee-env/` as well (see enable-workload-identity-federation.md in the `apigee-hybrid-identity-secrets` category).
+- Corrected from the official docs: the source's Non-prod chart directory list names `apigee-datastore/`, `apigee-operator/`, `apigee-org/` and `apigee-telemetry/` and leaves out `apigee-env/`, where the `envs[].serviceAccountPaths` of the same template point. The service account creation page creates the Non-prod file in `apigee-datastore` and copies it with `cp $APIGEE_HELM_CHARTS_HOME/apigee-datastore/SA_FILE_NAME` into `apigee-operator/`, `apigee-telemetry/`, `apigee-org/` and `apigee-env/` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-service-accounts, retrieved 2026-11-30), and the Workload Identity Federation page lists `apigee-non-prod` for "`apigee-operator/` `apigee-datastore/` `apigee-telemetry/` `apigee-org/` `apigee-env/`" (see enable-workload-identity-federation.md in the `apigee-hybrid-identity-secrets` category); `apigee-env/` is added.
+- Corrected from the official docs: the source's Production table has no row for the logger key file, although the JSON files template sets `logger.serviceAccountPath` with the comment "Provide the path relative to the apigee-F chart directory." (corrected to `apigee-telemetry`, see the `apigee-F` note) and its example uses `serviceAccountPath: "my-project-apigee-logger.json"` and the service account creation page writes `apigee-logger` with `--dir $APIGEE_HELM_CHARTS_HOME/apigee-telemetry` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-service-accounts, retrieved 2026-11-30); the row is added. The service accounts page says `apigee-logger` is "Only required for non-GKE cluster installations" (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about, retrieved 2026-11-30).
 - Omitted: the Example and Non-prod blocks of every authentication method (they repeat the same structure), the Non-prod WIF variants, the WIF files and WIF Vault variants beyond the excerpts above, and the sample credential configuration JSON inside the `AUDIENCE` row (the source's copy is malformed and cannot be repaired from the page alone).
 - This page is the final configuration step before enabling control plane access (Step 8). To protect the cluster and related Cloud services with a security perimeter, the source points to Google Cloud VPC Service Controls with Apigee and Apigee hybrid (`gcp-security` covers VPC Service Controls). The Configuration property reference page holds every property in detail.
 - Boundary: IAM service accounts and Workload Identity Federation in general belong to `gcp-foundation`; Cassandra and the Helm chart installation steps are covered by other categories of this skill.
