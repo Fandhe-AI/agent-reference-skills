@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/migrate/kf/docs/2.11/install#clean_up
 
 # Kf install clean up
 
-The clean-up steps of the Kf 2.11 install page. They remove all the components created in the "Create and prepare a new GKE cluster" section: the IAM policy bindings, the Google service account, the custom IAM role, the container image repository, Kf itself and, optionally, the GKE cluster.
+The [clean-up steps](https://docs.cloud.google.com/migrate/kf/docs/2.11/install#clean_up) of the Kf 2.11 install page ([install.md](./install.md)). They remove all the components created in the "Create and prepare a new GKE cluster" section: the IAM policy bindings, the Google service account, the custom IAM role, the container image repository, Kf itself and, optionally, the GKE cluster.
 
 ## Signature / Usage
 

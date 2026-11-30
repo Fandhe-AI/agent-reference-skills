@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/nfs-getting-st
 
 # Mounting NFS volumes with Kf (Kf 2.11, Preview)
 
-Kf supports mounting NFS volumes through `kf marketplace`. This is a Preview feature subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms: "Pre-GA products and features are available "as is" and might have limited support." Prerequisite: complete the NFS platform setup (the `nfs-platform-setup` page of the Kf 2.11 documentation).
+Kf supports mounting NFS volumes through `kf marketplace`. This is a Preview feature subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms: "Pre-GA products and features are available "as is" and might have limited support." Prerequisite: [Complete NFS platform setup](https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/nfs-platform-setup) (Kf 2.11 documentation).
 
 ## Signature / Usage
 

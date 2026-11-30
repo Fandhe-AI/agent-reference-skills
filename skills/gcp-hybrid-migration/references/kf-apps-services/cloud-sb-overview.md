@@ -45,7 +45,7 @@ kf create-service csb-google-postgres small spring-music-postgres-db -c '{"confi
 
 ## Notes
 
-- Kf Cloud Service Broker is not currently customizable, and the default Google Cloud Brokerpak is included. For an unsupported custom Brokerpak, the source points to the open source Cloud Service Broker Google Cloud installation guide.
+- Kf Cloud Service Broker is not currently customizable, and the default Google Cloud Brokerpak is included. For an unsupported custom Brokerpak, the source points to the [open source Cloud Service Broker Google Cloud installation guide](https://github.com/cloudfoundry/csb-brokerpak-gcp/blob/main/docs/installation.md).
 - The source also shows an architecture diagram.
 - Cloud SQL, Memorystore and Workload Identity belong to other skills (`gcp-databases-relational`, `gcp-databases-nosql`, `gcp-gke` / `gcp-foundation`); only their use by Kf Cloud Service Broker is described here.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/cloud-sb-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

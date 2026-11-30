@@ -76,7 +76,7 @@ kf delete-job test-job
 
 - Source inconsistency: the source says a Job's schedule is updated "by running `kf schedule-task` with a new schedule", while the schedule command everywhere else on the page is `kf schedule-job`.
 - `kf delete-job` forcefully deletes Tasks that are still running. To avoid interrupting them, first run `kf delete-job-schedule`, wait for all Tasks to complete, then run `kf delete-job`. Try it in a disposable Space first.
-- The App is pushed with `kf push test-app --task` from the `cloudfoundry-samples/test-app` repository as described on the run-task page.
+- The App is pushed with `kf push test-app --task` from the [`cloudfoundry-samples/test-app`](https://github.com/cloudfoundry-samples/test-app) repository as described in [run-task.md](./run-task.md).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/scheduling-tasks (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/task (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

@@ -46,7 +46,7 @@ To use the stack published by Heroku, edit the `kfsystem` Custom Resource and ad
 kubectl edit kfsystem kfsystem
 ```
 
-Adapted (not in the official docs): the stacks are written as a YAML list under `spec.kf.config`, the form the V2 vs V3 buildpacks page uses for the `kfsystem` resource, instead of the `spaceStacksV3: |` string.
+Adapted (not in the official docs): the stacks are written as a YAML list under `spec.kf.config`, the form the V2 vs V3 buildpacks page ([v2-vs-v3-buildpacks.md](./v2-vs-v3-buildpacks.md)) uses for the `kfsystem` resource, instead of the `spaceStacksV3: |` string.
 
 ```yaml
 spec:
@@ -67,7 +67,7 @@ Then run `kf stacks` again; the output lists the `heroku-18` V3 stack with build
 
 ### Create your own builder image
 
-Use the Buildpack CLI `pack` (see its "Working with builders using `create-builder`" documentation) to create your own builder image. After it is created, push it to a container registry and add it to the `kfsystem` Custom Resource.
+Use the [Buildpack CLI `pack`](https://buildpacks.io/docs/install-pack/) (see its [Working with builders using `create-builder`](https://buildpacks.io/docs/using-pack/working-with-builders/) documentation) to create your own builder image. After it is created, push it to a container registry and add it to the `kfsystem` Custom Resource.
 
 ### Set a default stack
 
@@ -77,7 +77,7 @@ Apps get a default stack if one is not supplied in their manifest: the first sta
 kubectl edit kfsystem kfsystem
 ```
 
-Adapted (not in the official docs): the field is written under `spec.kf.config` as the boolean `true`, the form the V2 vs V3 buildpacks page uses (`spaceDefaultToV3Stack: false`), instead of the string `"true"`.
+Adapted (not in the official docs): the field is written under `spec.kf.config` as the boolean `true`, the form the V2 vs V3 buildpacks page ([v2-vs-v3-buildpacks.md](./v2-vs-v3-buildpacks.md)) uses (`spaceDefaultToV3Stack: false`), instead of the string `"true"`.
 
 ```yaml
 spec:

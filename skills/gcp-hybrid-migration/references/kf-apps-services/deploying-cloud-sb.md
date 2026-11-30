@@ -250,7 +250,7 @@ gcloud iam service-accounts delete "csb-${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}
 - The broker manifest is `kf-csb.yaml` v1.1.0 from `gs://kf-releases/csb/v1.1.0/kf-csb.yaml`; the `sed` command replaces its `<GSA_NAME>`, `<INSTANCE_CONNECTION_NAME>` and `<DB_PORT>` placeholders.
 - Adapted from the official docs: the source edits the manifest in place with three `sed -i "s|...|...|g" /tmp/kf-csb.yaml` commands and applies `/tmp/kf-csb.yaml`. GNU `sed` accepts `-i` without a suffix, but the BSD `sed` of macOS takes the next argument as the backup suffix; the example runs one `sed -e ... -e ... -e ...` that writes `/tmp/kf-csb-configured.yaml` and applies that file.
 - The broker is registered with the in-cluster URL `http://csb-controller.kf-csb/` as the source writes it; the source does not say whether that traffic is encrypted. The Kf CA certificate setting for `https` broker URLs is on [customizing-features.md](./customizing-features.md).
-- Test the broker with the Spring Music guide (linked from the source).
+- Test the broker with the [Spring Music guide](https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/spring-music).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/deploying-cloud-sb (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

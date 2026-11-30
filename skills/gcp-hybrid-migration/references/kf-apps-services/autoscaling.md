@@ -63,7 +63,7 @@ kf disable-autoscaling app-name
 
 - Manual scaling with `kf scale` is disabled while autoscaling is enabled, to avoid conflicting targets.
 - Kf supports only one autoscaling rule per App.
-- The concepts page links the Kubernetes documentation for the HPA algorithm details.
+- The concepts page links the [Kubernetes documentation](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/#algorithm-details) for the HPA algorithm details.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/autoscaling (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/autoscaling (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). This twin has no code and is merged here.
 

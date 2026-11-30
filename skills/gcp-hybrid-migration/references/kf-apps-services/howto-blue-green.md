@@ -90,7 +90,7 @@ kf delete app-v1
 
 - Corrected from the official docs: the source writes `kf unmap-route app-v1 myspace.example.com --hostname my-app`, while the route in the same walkthrough is `my-space.example.com`.
 - Turn down the original App only after you are satisfied that quick rollbacks aren't needed. `kf delete app-v1` deletes the App and its route mappings; try the flow in a disposable Space first.
-- Multiple Apps sharing a Route split traffic between them, as described on the routes page.
+- Multiple Apps sharing a Route split traffic between them, as described in [routes-and-domains.md](./routes-and-domains.md).
 - Adapted from the official docs: the source writes these commands with a leading `$ ` shell prompt; the prompt is removed.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/howto-blue-green (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

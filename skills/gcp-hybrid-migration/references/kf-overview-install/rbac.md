@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/rbac
 
 # Configure RBAC in a Kf Space
 
-Steps to configure role-based access control (RBAC) in a Kf Space (Kf 2.11 documentation): grant IAM access to the cluster, manage Space membership as SpaceManager, develop apps as SpaceDeveloper, and verify permissions with impersonation flags. Follow the GKE RBAC guide first.
+Steps to configure role-based access control (RBAC) in a Kf Space (Kf 2.11 documentation): grant IAM access to the cluster, manage Space membership as SpaceManager, develop apps as SpaceDeveloper, and verify permissions with impersonation flags. Follow the [GKE RBAC guide](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/role-based-access-control) first (`gcp-gke`).
 
 ## Signature / Usage
 
@@ -124,7 +124,7 @@ kf set-space-role bob SpaceDeveloper --as TEST_USER --as-group manager-group@exa
 - The two generic `kf set-space-role` / `kf unset-space-role` forms and the `kf push ... -p [PATH_TO_APP_ROOT_DIRECTORY]` form are usage patterns with bracketed alternatives and placeholders, so they are in `text` fences.
 - `CLUSTER_PROJECT_ID` is the project that contains the cluster (the variable exported in [install.md](./install.md)); `MEMBER` takes the example values shown after the command.
 - The `kf logs` and `kf ssh` commands appear in the source as mangled inline code (`posix-terminal` text), so they are given inline.
-- Corrected from the official docs: `--role="container.clusterViewer"`. The gcloud 593.0.0 help for `gcloud projects add-iam-policy-binding` says of `--role`: "The role name is the complete path of a predefined role, such as roles/logging.viewer, or the role ID for a custom role", so the example uses `roles/container.clusterViewer`. The Kf concepts page also names IAM roles with the `roles/` prefix (for example `roles/container.viewer`).
+- Corrected from the official docs: `--role="container.clusterViewer"`. The gcloud 593.0.0 help for `gcloud projects add-iam-policy-binding` says of `--role`: "The role name is the complete path of a predefined role, such as roles/logging.viewer, or the role ID for a custom role", so the example uses `roles/container.clusterViewer`. The Kf concepts page ([role-based-access-control.md](./role-based-access-control.md)) also names IAM roles with the `roles/` prefix (for example `roles/container.viewer`).
 - Distance line: GKE RBAC and IAM are covered by `gcp-gke` and `gcp-foundation`.
 - Adapted from the official docs: the source's example members `user:test-user@gmail.com` and `serviceAccount:test123@example.domain.com` and the subject `sa-dev@example.domain.com` use domains that others can own; the examples use `example.com` and the service account form `SA_NAME@PROJECT_ID.iam.gserviceaccount.com`.
 - Source inconsistency: this page grants `roles/container.clusterViewer` ("at least the `container.clusters.get` IAM permission"), while the Kf RBAC concepts page (https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/role-based-access-control) lists `roles/container.viewer` for Kf end-users. Kubernetes Engine Cluster Viewer "Provides access to get and list GKE clusters."; Kubernetes Engine Viewer "Provides read-only access to resources within GKE clusters, such as nodes, pods, and GKE API objects." (https://docs.cloud.google.com/iam/docs/roles-permissions/container, `gcp-gke`). The text states both.

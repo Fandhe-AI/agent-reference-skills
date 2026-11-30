@@ -46,7 +46,7 @@ kubectl edit kfsystem kfsystem
 
 Add `nodeSelector` to the stack definition under `spec.kf.config.spaceStacksV2` (keep the other stacks in the list):
 
-Adapted (not in the official docs): the stack is written as a YAML list entry under `spec.kf.config.spaceStacksV2`, the form the V2 vs V3 buildpacks page uses for `kfsystem`, instead of the `spaceStacksV2: |` ConfigMap string; the `.....` lines and the irregular indentation are removed.
+Adapted (not in the official docs): the stack is written as a YAML list entry under `spec.kf.config.spaceStacksV2`, the form the V2 vs V3 buildpacks page ([v2-vs-v3-buildpacks.md](../kf-overview-install/v2-vs-v3-buildpacks.md)) uses for `kfsystem`, instead of the `spaceStacksV2: |` ConfigMap string; the `.....` lines and the irregular indentation are removed.
 
 ```yaml
 spec:
