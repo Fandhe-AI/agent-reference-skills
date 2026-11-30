@@ -10,6 +10,14 @@ Deploy the Apigee Remote Service for Envoy into an Istio service mesh in the sam
 
 ### Provision Apigee hybrid
 
+Run the CLI commands on this page from `$CLI_HOME`, where `./apigee-remote-service-cli` and the generated `./config.yaml` are:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+cd "${CLI_HOME}"
+```
+
 Adapted (not in the official docs): the source's `;echo $TOKEN` is removed so the access token is not printed to the terminal or captured in logs.
 
 ```bash
@@ -77,6 +85,8 @@ curl -i "${RUNTIME}/remote-token/certs"
 ```
 
 ### Create sample configuration files
+
+From `$CLI_HOME`:
 
 ```bash
 ./apigee-remote-service-cli samples create -c ./config.yaml --template istio-1.12
@@ -185,7 +195,7 @@ kubectl delete -f "${CLI_HOME}/samples/envoyfilter-sidecar.yaml"
 - The sample template used is `istio-1.12`, while the CLI supports Istio versions up to 1.24.
 - The `kubectl delete -f` uninstall commands remove the sample service, filter, adapter and provisioned configuration; try this in a disposable cluster first. The source also says to delete the **remote-service** and **remote-token** proxies from your Apigee environment(s) and remove unused API products or operations.
 - The API key is obtained as described in [operation.md](./operation.md). Distance line: Istio itself is not covered here; Apigee hybrid installation is covered by the Apigee hybrid pages of this skill.
-- Omitted blocks: the Secret and ServiceAccount parts of the sample `config.yaml` (base64 values are elided with `...` in the source; the sample was generated on 2020-11-20), `gcloud config list`, `gcloud config set project project-id` and `gcloud auth login` (point gcloud at the project of your hybrid organization and authenticate) and `cd $CLI_HOME`.
+- Omitted blocks: the Secret and ServiceAccount parts of the sample `config.yaml` (base64 values are elided with `...` in the source; the sample was generated on 2020-11-20), `gcloud config list`, `gcloud config set project project-id` and `gcloud auth login` (point gcloud at the project of your hybrid organization and authenticate).
 - The source also shows the example outputs (the JWKS JSON returned by `/remote-token/certs`, the `200 OK` header listing and the `403` response); they are omitted here.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/envoy-adapter/v2.0.x/example-hybrid (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

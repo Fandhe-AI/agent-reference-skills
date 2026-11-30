@@ -26,7 +26,7 @@ Adapted (not in the official docs): `--env prod` replaced by `--prod`, because t
 ./tools/create-service-account --prod --dir ./
 ```
 
-Then move each service account key into its corresponding chart directory (see the table below).
+Then move each service account key into its corresponding chart directory (see the table below). With `--non-prod`, copy the `apigee-non-prod` key into `apigee-datastore/` as well, because `backup:serviceAccountPath` is relative to that chart directory.
 
 ### Enable backup in overrides.yaml
 
@@ -82,6 +82,8 @@ Example:
 ```
 
 ### Apply and verify
+
+Run the `helm` commands from `$APIGEE_HELM_CHARTS_HOME`, the directory that holds the chart directories (the `create-service-account` step above runs in `apigee-operator/etc/`):
 
 ```bash
 helm upgrade datastore apigee-datastore/ \

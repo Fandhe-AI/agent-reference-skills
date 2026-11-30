@@ -92,6 +92,25 @@ gcloud iam workload-identity-pools create-cred-config \
 gcloud projects describe PROJECT_ID --format="value(projectNumber)"
 ```
 
+### Grant the Kubernetes service accounts access
+
+Grant the bindings before you change the hybrid configuration below and apply the charts, so that each component can impersonate its IAM service account as soon as it switches to the credential configuration. The Kubernetes service accounts already exist from the installation; map each one to its IAM service account with the table under Options / Props, and create one binding per row:
+
+```bash
+kubectl get sa -n APIGEE_NAMESPACE
+```
+
+Adapted (not in the official docs): this step is moved ahead of the configuration changes and the `helm upgrade` commands; the source runs it after them.
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding \
+  IAM_SA_NAME@PROJECT_ID.iam.gserviceaccount.com \
+    --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/MAPPED_SUBJECT" \
+    --role=roles/iam.workloadIdentityUser
+```
+
+`MAPPED_SUBJECT` is the Kubernetes service account from the ID token claim that you mapped to `google.subject`; for example, with `google.subject=assertions.sub` and a token that contains `"sub": "system:serviceaccount:default:my-kubernetes-serviceaccount"`, it is `system:serviceaccount:default:my-kubernetes-serviceaccount`. Use the project number in the member identifier; the project ID is not supported. If a Kubernetes service account in the table is not listed yet, bind it after the upgrade that creates it and check that component again.
+
 ### Configure Apigee hybrid
 
 Global overrides (`workloadIdentity.enabled` must be `false` to use Workload Identity Federation):
@@ -150,13 +169,15 @@ envs:
     synchronizer: synchronizer-workload-identity-secret
 ```
 
-Or in Vault (update the Vault SA key for each service account; then update the `apigee-operator` chart):
+Or in Vault (update the Vault SA key for each service account; then update the `apigee-operator` chart). The command reads the file from the current directory, so run it where the file is (for `apigee-synchronizer` in production, `apigee-env/` if you copied the files into the chart directories listed under Options / Props) or give its path:
 
 Adapted (not in the official docs): the file name is `apigee-synchronizer-credential-configuration.json` (without the leading dot), the name the credential configuration files are created with, and `;` is replaced by `&&` so Vault is updated only when the file was read.
 
 ```bash
 SAKEY="$(cat apigee-synchronizer-credential-configuration.json)" && kubectl -n APIGEE_NAMESPACE exec vault-0 -- vault kv patch secret/apigee/orgsakeys synchronizer="$SAKEY"
 ```
+
+### Apply the changes
 
 Apply the changes in this order: `apigee-operator` (if Vault keys changed, or if you changed the `guardrails` settings, which that chart reads), `apigee-datastore`, `apigee-telemetry`, `apigee-org`, then `apigee-env` per environment:
 
@@ -200,17 +221,17 @@ helm upgrade "${ENV_RELEASE_NAME}" apigee-env/ \
   -f overrides.yaml
 ```
 
-### Grant the Kubernetes service accounts access
+Check that each component reports the `running` state and that the Synchronizer logs show no authentication errors:
+
+Adapted (not in the official docs): the state checks are taken from the Helm chart installation page, the Synchronizer label selector from the Apigee troubleshooting playbook "No active runtime pods" and the `kubectl logs` form from the hybrid Synchronizer logs page.
 
 ```bash
-kubectl get sa -n APIGEE_NAMESPACE
-```
-
-```bash
-gcloud iam service-accounts add-iam-policy-binding \
-  IAM_SA_NAME@PROJECT_ID.iam.gserviceaccount.com \
-    --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/MAPPED_SUBJECT" \
-    --role=roles/iam.workloadIdentityUser
+kubectl -n APIGEE_NAMESPACE get apigeedatastore default
+kubectl -n APIGEE_NAMESPACE get apigeetelemetry apigee-telemetry
+kubectl -n APIGEE_NAMESPACE get apigeeorg
+kubectl -n APIGEE_NAMESPACE get apigeeenv
+kubectl -n APIGEE_NAMESPACE get pods -l app=apigee-synchronizer
+kubectl logs -n APIGEE_NAMESPACE SYNCHRONIZER_POD_NAME
 ```
 
 ## Options / Props
@@ -266,6 +287,7 @@ Non-production: `apigee-non-prod` goes into `apigee-operator/`, `apigee-datastor
 
 ## Notes
 
+- Adapted from the official docs: the source grants `roles/iam.workloadIdentityUser` to the Kubernetes service accounts after the `helm upgrade` step, which leaves the switched components unable to impersonate their IAM service accounts until the bindings exist; the grant section is moved before the configuration changes and the upgrades, and a check of the component states (from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts) and of the Synchronizer logs (selector from https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/deployment/no-active-runtime-pods-warning, `kubectl logs` form from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sync-logs; all retrieved 2026-11-30) is added after them. `SYNCHRONIZER_POD_NAME` is a name from the `get pods` output.
 - Adapted from the official docs: `gcloud iam workload-identity-pools create` and both `providers create-oidc` commands pass no `--project` in the source; `--project=PROJECT_ID` is added so they do not depend on the gcloud default project.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee hybrid v1.17 on AKS and EKS. On AKS, enable the OpenID Connect (OIDC) issuer first. If the cluster is deleted for any reason, the IAM provider must be recreated.

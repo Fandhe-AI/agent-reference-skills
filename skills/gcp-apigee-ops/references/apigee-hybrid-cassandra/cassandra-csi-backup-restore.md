@@ -94,7 +94,7 @@ In this example the timestamp is `20220803004907`.
 
 ### Migrate from non-CSI backup to CSI backup
 
-After generating a final non-CSI backup and changing the overrides to the CSI backup config, apply:
+After generating a final non-CSI backup and changing the overrides to the CSI backup config, apply from `$APIGEE_HELM_CHARTS_HOME`, the directory that holds the chart directories (the `create-service-account` step above runs in `apigee-operator/etc/`):
 
 ```bash
 helm upgrade datastore apigee-datastore/ \

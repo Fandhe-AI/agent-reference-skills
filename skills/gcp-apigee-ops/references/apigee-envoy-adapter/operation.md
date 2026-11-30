@@ -110,7 +110,7 @@ data:
       jwt_provider_key: https://apitest.mydomain.net/remote-token/token
 ```
 
-Apply the file with `kubectl apply -f $CLI_HOME/config.yaml`. Generate the sample Envoy configuration, then add the environment metadata to the `virtual_host` or `routes` section of `envoy-config.yaml`:
+Apply the file with `kubectl apply -f $CLI_HOME/config.yaml`. From `$CLI_HOME` (where `./config.yaml` is), generate the sample Envoy configuration, then add the environment metadata to the `virtual_host` or `routes` section of `envoy-config.yaml`:
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
