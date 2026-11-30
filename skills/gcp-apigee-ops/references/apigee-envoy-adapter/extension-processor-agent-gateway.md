@@ -198,6 +198,7 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/
 | Create and manage service extensions | Service Extensions Admin (`roles/networkservices.serviceExtensionsAdmin`) |
 | Create and manage authorization policies | Network Security Admin (`roles/networksecurity.admin`) |
 | Create and manage networking resources, including Private Service Connect endpoints and DNS | Compute Network Admin (`roles/compute.networkAdmin`) |
+| Create the private DNS zone and record set | DNS Administrator (`roles/dns.admin`) |
 
 ### Variables
 
@@ -218,6 +219,7 @@ curl -s -X POST -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/
 
 ## Notes
 
+- Corrected from the official docs: the source says Compute Network Admin (`roles/compute.networkAdmin`) covers "networking resources, including Private Service Connect endpoints and DNS", but that role does not include `dns.managedZones.create` or `dns.resourceRecordSets.create`, which `gcloud dns managed-zones create` and `gcloud dns record-sets create` need. The IAM roles reference lists them in DNS Administrator (`roles/dns.admin`) and DNS Editor (`roles/dns.editor`) (https://docs.cloud.google.com/iam/docs/roles-permissions/dns, retrieved 2026-11-14), so `roles/dns.admin` was added to the table.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Adapted from the official docs: the source's `gcloud compute network-attachments create`, `compute addresses create`, `compute forwarding-rules create` / `describe`, `dns managed-zones create`, `dns record-sets create`, `network-services agent-gateways export` / `import`, `service-extensions authz-extensions import` and `network-security authz-policies import` commands pass no `--project`; `--project="${PROJECT_ID}"` is added so that they act on the project named in `agent-gateway.yaml`, `authz-extension.yaml` and `authz-policy.yaml` (`projects/PROJECT_ID/...`).
 - Prerequisites: Google Cloud CLI (run `gcloud components update`); an Apigee instance provisioned; an Agent Gateway deployed in the same region as the Apigee instance with `governedAccessPath` set to `AGENT_TO_ANYWHERE`; a VPC and subnet that both the Agent Gateway and the Private Service Connect endpoint can use.

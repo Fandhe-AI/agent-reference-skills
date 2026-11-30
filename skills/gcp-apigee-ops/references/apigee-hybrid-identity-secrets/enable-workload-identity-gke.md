@@ -149,7 +149,27 @@ kubectl run --rm -it --image google/cloud-sdk:slim \
   -- gcloud auth list
 ```
 
-Only after the upgrades have completed and this check shows the Google service account, if upgrading from a previous install, clean up the secrets that contained service account private keys:
+`gcloud auth list` only shows the configured account; it does not prove that the Kubernetes service account can impersonate the Google service account. Also confirm that each Kubernetes service account whose key secret you will delete can obtain an access token (the token is discarded and only `OK` is printed). Change `serviceAccountName` and run it once for each of those Kubernetes service accounts:
+
+Adapted (not in the official docs): a token check run as the annotated Kubernetes service account, printing only `OK` on success; the source checks only `gcloud auth list`.
+
+```bash
+kubectl run --rm -i --image google/cloud-sdk:slim \
+  --namespace "${NAMESPACE}" workload-identity-token-test \
+  --overrides='{ "apiVersion": "v1", "spec": { "serviceAccountName": "apigee-cassandra-default" } }' \
+  -- sh -c 'gcloud auth print-access-token >/dev/null && echo OK'
+```
+
+Then check that the Synchronizer, which calls the Apigee control plane, is running and that its logs show no authentication errors:
+
+Adapted (not in the official docs): the label selector is taken from the Apigee troubleshooting playbook "No active runtime pods" and the `kubectl logs` form from the hybrid Synchronizer logs page, with this page's namespace; the source's own log command has a malformed selector.
+
+```bash
+kubectl -n "${NAMESPACE}" get pods -l app=apigee-synchronizer
+kubectl logs -n "${NAMESPACE}" SYNCHRONIZER_POD_NAME
+```
+
+Only after the upgrades have completed, the state checks above report `running`, and the token check prints `OK` for every Kubernetes service account whose key secret will be removed, and the Synchronizer logs show no authentication errors, if upgrading from a previous install, clean up the secrets that contained service account private keys:
 
 Adapted (not in the official docs): the source calls `k get secrets`, an undefined alias, inside a destructive command; replaced with `kubectl get secrets`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -197,12 +217,14 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 - Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee hybrid v1.17 on GKE only: "Workload Identity Federation for GKE is only available for hybrid installations on GKE."
-- Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory).
+- Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory); delete them only after the token check and component checks above succeed and `overrides.yaml` no longer references them through `serviceAccountPath` / `serviceAccountPaths`.
 - Apigee hybrid requires IAM service account impersonation (the `*.gsa` properties in `overrides.yaml`), even though granting roles directly to a Kubernetes ServiceAccount principal (`principal://`) is the recommended practice for Workload Identity Federation for GKE.
-- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, only after the upgrades complete and the Workload Identity check succeeds for each annotated Kubernetes service account you rely on, and try it in a disposable project first.
+- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, only after the upgrades complete, the components report `running`, and the token check prints `OK` for each annotated Kubernetes service account you rely on (`gcloud auth list` alone does not show that impersonation works), and try it in a disposable project first.
 - Corrected from the official docs: the source wrote `$(k get secrets -n $NAMESPACE ...)`.
 - Corrected from the official docs: the source lists the properties as `envs.gsa.runtime`, `envs.gsa.synchronizer` and `mintTaskscheduler.gsa`; the configuration property reference names them `envs[].gsa.runtime`, `envs[].gsa.synchronizer` and `mintTaskScheduler.gsa` (capital `S`), and the overrides templates write the block as `mintTaskScheduler:` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30).
 - Adapted from the official docs: the source shows the `helm upgrade` commands only with `--dry-run` (to print the binding commands) and never applies the charts; the real upgrades (`--atomic`, without `--dry-run`) and the `running` state checks were added from the Helm chart installation page (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), and the secret cleanup is gated on the Workload Identity check passing.
+- Adapted from the official docs: the Synchronizer check uses the selector `app=apigee-synchronizer` from https://docs.cloud.google.com/apigee/docs/api-platform/troubleshoot/playbooks/deployment/no-active-runtime-pods-warning and the `kubectl logs -n APIGEE_NAMESPACE <pod>` form from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sync-logs (both retrieved 2026-11-30). `SYNCHRONIZER_POD_NAME` is a name from the `get pods` output.
+- Adapted from the official docs: the token check (`gcloud auth print-access-token >/dev/null && echo OK`) was added and made a precondition of the secret cleanup, because `gcloud auth list` lists the configured account without obtaining a token through the Workload Identity binding. The token is not printed.
 - Adapted from the official docs: the source's `kubectl run ... -- gcloud auth list` check runs as the namespace's `default` Kubernetes service account, which is not annotated; `--overrides` with `serviceAccountName` (as on https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-install, retrieved 2026-11-30) makes it test an annotated account. `kubectl run --help` notes that the override "Requires that the object supply a valid apiVersion field", so `"apiVersion": "v1"` is included.
 - The Console page "Kubernetes: Workloads Overview" may show an error status for `apigee-cassandra-backup` and `apigee-cassandra-restore` until Cassandra backup and restore are configured.
 - Left out: the source's log check `kubectl logs -n $NAMESPACE -l app=apigee=synchronizer,env=$ENV_NAME,org=$ORG_NAME apigee-synchronizer` has a malformed label selector (`app=apigee=synchronizer`), so it is not reproduced here; check the Synchronizer pod logs with a valid selector.
