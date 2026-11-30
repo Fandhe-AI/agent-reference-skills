@@ -82,6 +82,7 @@ For Microsoft 365 or Azure customers whose on-premises Active Directory is conne
 
 ## Notes
 
+- Source inconsistency: the source says "Synchronize groups in addition to users" so IAM can use group memberships in Active Directory or Entra ID to control access; the IAM groups best practices (https://docs.cloud.google.com/iam/docs/groups-best-practices, retrieved 2026-11-30) state that external-IdP provisioning should be avoided for access groups (it causes delays of hours and divergence) and that only organizational and enforcement groups should be provisioned externally. Do not synchronize groups that grant IAM access without weighing that delay. Keep externally synchronized groups to organizational and enforcement groups and manage access groups with self-service tooling. IAM groups are covered by gcp-foundation.
 - Source: https://docs.cloud.google.com/architecture/identity/reference-architectures (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Distance: federation setup steps are in the federation pages of this category (`identity-federation`); product-level Cloud Identity / Workforce Identity Federation setup belongs to `gcp-foundation`.

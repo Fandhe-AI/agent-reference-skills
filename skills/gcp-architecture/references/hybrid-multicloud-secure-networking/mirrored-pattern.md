@@ -46,6 +46,7 @@ Replicates the design of an existing environment (or environments) to a new one.
 
 - In supported cloud regions, and when technically feasible, NVAs can be deployed without multiple VPC networks or appliance interfaces, using load balancing and policy-based routing (see the referenced blog "Deploy network virtual appliances (NVAs) without multiple VPCs").
 - Cloud NGFW, Cloud NAT, Secure Web Proxy, VPC peering, Private Service Connect belong to `gcp-networking`; Cloud Service Mesh and Apigee are outside this skill's product coverage (Apigee: `gcp-api-management` (planned)).
+- Source inconsistency: the source says Google APIs can be exposed with a Private Service Connect endpoint "within a VPC network"; the Private Service Connect documentation (https://docs.cloud.google.com/vpc/docs/about-accessing-google-apis-endpoints, retrieved 2026-11-30) states that a Private Service Connect endpoint for Google APIs is not accessible through VPC Network Peering. Create the endpoint in each VPC network whose workloads need it; do not expect peered VPC networks to reach it. Private Service Connect is covered by gcp-networking.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-secure-networking-patterns/mirrored-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

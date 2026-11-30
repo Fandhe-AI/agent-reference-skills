@@ -66,6 +66,8 @@ Cross-pattern recommendations for cloud identities, resource hierarchy, landing 
 ## Notes
 
 - Firewall, Cloud IDS, Network Intelligence Center, Private Service Connect, DNS and Interconnect product setup belongs to `gcp-networking`; Cloud Armor to `gcp-security`; load balancers to `gcp-load-balancing`.
+- Source inconsistency: the source says to use "geo-location objects" and "Threat Intelligence for firewall policy rules" in firewall policy; the Cloud NGFW documentation (https://docs.cloud.google.com/firewall/docs/ngfw_tiers, retrieved 2026-11-30) states that geolocation objects and Threat Intelligence lists are Cloud NGFW Standard tier features, billed at the Standard rate (or the highest tier used in a rule). Do not assume they are available or free without the Standard tier. Cloud NGFW is covered by gcp-networking.
+- Source inconsistency: the source says to use "service-account-based filtering over network-tag-based filtering"; the VPC firewall documentation (https://docs.cloud.google.com/firewall/docs/firewalls, retrieved 2026-11-30) states that service account rules apply to the GKE node, not the Pod, that GKE Workload Identity Federation service accounts cannot be used, and that network tags and service accounts cannot be mixed in one rule. Do not use service-account filtering for Pod-level control, and keep each rule to tags or service accounts. VPC firewall rules are covered by gcp-networking.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-secure-networking-patterns/general-best-practices (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

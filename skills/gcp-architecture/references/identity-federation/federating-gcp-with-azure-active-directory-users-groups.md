@@ -101,6 +101,7 @@ Decide which groups to provision (group assignments or scoping filters). Default
 
 ## Notes
 
+- Source inconsistency: the source says "we recommend that you synchronize groups from Microsoft Entra ID instead of managing them in Cloud Identity or Google Workspace" so IAM can use Entra ID group memberships; the IAM groups best practices (https://docs.cloud.google.com/iam/docs/groups-best-practices, retrieved 2026-11-30) state that external-IdP provisioning should be avoided for access groups (it causes delays of hours and divergence) and that only organizational and enforcement groups should be provisioned externally. Do not synchronize groups that grant IAM access without weighing that delay. Keep externally synchronized groups to organizational and enforcement groups and manage access groups with self-service tooling. IAM groups are covered by gcp-foundation.
 - Source: https://docs.cloud.google.com/architecture/identity/federating-gcp-with-azure-active-directory (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Page 2 of 2 of this source. Deleting a group in Entra ID, or disabling its provisioning, does not remove access in Google Cloud; follow the member-removal sequence above.
 - The source text contains the unresolved placeholder `cloudid_name_short` twice in the `Mail` attribute paragraph ("Cloud Identity or cloudid_name_short"); it is kept as written because the source does not resolve it.

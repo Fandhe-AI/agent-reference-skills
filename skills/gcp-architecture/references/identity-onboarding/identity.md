@@ -99,6 +99,7 @@ The right way to manage, enforce and audit access depends on the audience (corpo
 
 ## Notes
 
+- Source inconsistency: the source says Google Cloud lets you manage application identities by using Google Cloud service accounts and Kubernetes service accounts; the GKE documentation (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/workload-identity, retrieved 2026-11-30) states that with Workload Identity Federation for GKE you grant IAM roles directly to Kubernetes ServiceAccount principals, and that linking a Kubernetes ServiceAccount to an IAM service account is an alternative for target APIs with limitations. Prefer direct IAM grants to the Kubernetes ServiceAccount principal and do not assume a separate IAM service account is needed. Workload Identity Federation for GKE is covered by gcp-gke.
 - Source: https://docs.cloud.google.com/architecture/identity (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such table.
 - Distance: IAM, Cloud Identity product setup and IAP belong to the product skills `gcp-foundation` and `gcp-security`; this page is the architecture-level overview only.

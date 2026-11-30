@@ -21,7 +21,7 @@ Establishes a hybrid network architecture spanning multiple computing environmen
 - All environments should use an overlap-free RFC 1918 IP address space.
 - On the Google Cloud side, deploy workloads into a single or multiple shared VPCs or non-shared VPCs, aligned with the projects and resource hierarchy design.
 - The Google Cloud VPC network extends to other environments (on-premises or another cloud) through one of the hybrid and multicloud connectivity options.
-- Limit communications to the allowed source and destination IP addresses with any of, or a combination of: firewall rules or firewall policies; an NVA with next generation firewall (NGFW) inspection capabilities in the network path; Cloud Next Generation Firewall Enterprise with intrusion prevention service (IPS) for deep packet inspection without changing network design or routing.
+- Limit communications to the allowed source and destination IP addresses with any of, or a combination of: firewall rules or firewall policies; an NVA with next generation firewall (NGFW) inspection capabilities in the network path; Cloud Next Generation Firewall Enterprise with intrusion prevention service (IPS) for deep packet inspection without changing the network design or routing.
 
 ### Variations
 
@@ -44,6 +44,7 @@ Establishes a hybrid network architecture spanning multiple computing environmen
 ## Notes
 
 - VPC Service Controls belongs to `gcp-security`; VPC / Interconnect / Cloud NGFW to `gcp-networking`; Apigee to `gcp-api-management` (planned).
+- Source inconsistency: the source says Cloud Next Generation Firewall Enterprise with IPS implements deep packet inspection "without changing the network design or routing"; the Cloud NGFW documentation (https://docs.cloud.google.com/firewall/docs/about-firewall-endpoints and https://docs.cloud.google.com/firewall/docs/about-intrusion-prevention, retrieved 2026-11-30) states that a firewall endpoint is zonal, that the endpoint and the protected workloads must be in the same zone (zones without an attached endpoint get no inspection), that intranode visibility for GKE is unsupported, and that inspecting egress traffic from serverless workloads is not supported. Plan a firewall endpoint in each zone that hosts protected workloads, and do not count on inspection of serverless egress or GKE intranode traffic. Cloud NGFW is covered by gcp-networking.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-secure-networking-patterns/meshed-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

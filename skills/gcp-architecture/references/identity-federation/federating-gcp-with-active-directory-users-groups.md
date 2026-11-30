@@ -65,7 +65,7 @@ With a single domain, GCDS can synchronize all three types. In a multi-domain fo
 
 - Only one type of group; not confined to the account where defined; can include users from different accounts, be referenced and nested across accounts, and used across any Google Cloud organization.
 - Identified by email address (need not correspond to a mailbox, must use a domain registered for the account). Members are not implicitly allowed to list other members; querying membership generally requires explicit authorization.
-- Google Cloud uses a role-based access model: roles apply to all resources of a type within a scope, so there is little need to synchronize resource groups. Role and organization groups are as relevant as in Active Directory; synchronizing them keeps Active Directory the primary place for managing access.
+- Google Cloud uses a role-based access model: roles apply to all resources of a type within a scope, so there is little need to synchronize resource groups. Role and organization groups are as relevant as in Active Directory; synchronizing them helps maintain Active Directory as the primary place for managing access.
 - If resource groups are consistently domain local and role / organization groups global or universal, group type ensures only role and organization groups are synchronized. A single GCDS instance per multi-domain forest suffices if all role and organization groups are universal; otherwise one GCDS instance per domain.
 
 #### Map group identities
@@ -107,6 +107,7 @@ No single best mapping exists. The source gives two decision graphs: one to dete
 ## Notes
 
 - Source wording: in the section on mapping groups by email address, the source says "If one of the criteria is not met, you can still map UPNs to Cloud Identity or Google Workspace email addresses, with the following caveats"; the caveats that follow are about groups, and this page states them for groups.
+- Source inconsistency: the source says "Synchronizing role and organization groups helps maintain Active Directory as the primary place for managing access"; the IAM groups best practices (https://docs.cloud.google.com/iam/docs/groups-best-practices, retrieved 2026-11-30) state that external-IdP provisioning should be avoided for access groups (it causes delays of hours and divergence) and that only organizational and enforcement groups should be provisioned externally. Do not synchronize every role group as an access group by default. Keep externally synchronized groups to organizational and enforcement groups and manage access groups with self-service tooling. IAM groups are covered by gcp-foundation.
 - Source: https://docs.cloud.google.com/architecture/identity/federating-gcp-with-active-directory-introduction (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Page 2 of 2 of this source. The three PowerShell lines are copied verbatim from the source's indented / fenced blocks (language tag `powershell` added).
 - The tables in Options / Props summarize the source's prose; the source has no such tables.

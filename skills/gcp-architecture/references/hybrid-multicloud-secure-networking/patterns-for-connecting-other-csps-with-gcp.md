@@ -59,6 +59,7 @@ Helps decide how to connect Google Cloud with other cloud service providers (CSP
 
 - The source includes a decision flow chart image; its content is not stated in text and is not reproduced. The options differ in speed, availability, complexity, security and pricing, and "You should evaluate all options thoroughly according to your needs."
 - Cloud VPN, Interconnect, Cloud Router, Hybrid NAT and NCC product setup belongs to `gcp-networking`. Product-pair guidance for AWS / Azure to Google Cloud migrations will be covered by `gcp-hybrid-migration` (planned).
+- Source inconsistency: the source says, under Reliability and SLA, that Cloud VPN offers an SLA; the Cloud VPN documentation (https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview and https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/topologies, retrieved 2026-11-30) states that the SLA depends on the topology (HA VPN is 99.99% for most topologies with a few exceptions, Classic VPN is 99.9%), that an HA VPN gateway with only one active interface and one external IP address gets no availability SLA, and that the 99.99% SLA requires at least one tunnel on each HA VPN gateway interface. Configure tunnels on both interfaces and check the topology before quoting an SLA. Cloud VPN is covered by gcp-networking.
 - Source: https://docs.cloud.google.com/architecture/patterns-for-connecting-other-csps-with-gcp (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
