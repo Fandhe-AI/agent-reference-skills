@@ -25,21 +25,36 @@ Adapted (not in the official docs): added `<UseEffectiveCount>true</UseEffective
 </PromptTokenLimit>
 ```
 
-### LLMTokenQuota: 10,000 tokens per hour from an API product
+### LLMTokenQuota: enforce on request, count on response (API product)
 
-Add an `EnforceOnly` policy to the request flow to check whether the quota was exceeded, and a `CountOnly` policy to the response flow to count tokens used in the LLM response.
+Add an `EnforceOnly` policy to the request flow to check whether the quota was exceeded, and a `CountOnly` policy to the response flow to count tokens used in the LLM response. Both policies use the same `<SharedName>`, so they share one counter. The quota settings come from the API product through the VerifyAPIKey flow variables.
+
+Enforcing policy (request flow):
 
 ```xml
 <LLMTokenQuota name="Quota-Enforce-Only" type="rollingwindow">
+  <SharedName>common-counter</SharedName>
   <EnforceOnly>true</EnforceOnly>
-  <!-- The interval and time unit for the quota -->
-  <Interval ref="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.interval">1</Interval>
+<Interval ref="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.interval">1</Interval>
   <TimeUnit ref="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.timeunit">hour</TimeUnit>
-  <!-- The number of tokens allowed in the interval -->
-  <Allow count="10000" countRef="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.limit"/>
-  <!-- Specifies where to get the token usage from the LLM's response -->
-  <LLMTokenUsageSource>{jsonPath('$.usageMetadata.candidatesTokenCount',response.content,true)}</LLMTokenUsageSource>
-  <!-- Specifies where to get the model name from the LLM's response -->
+  <Allow count="200" countRef="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.limit"/>
+  <Distributed>true</Distributed>
+</LLMTokenQuota>
+```
+
+Counting policy (response flow):
+
+```xml
+<LLMTokenQuota name="LTQ-Count-Only" type="rollingwindow">
+  <SharedName>common-counter</SharedName>
+  <CountOnly>true</CountOnly>
+<Interval ref="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.interval">1</Interval>
+  <TimeUnit ref="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.timeunit">hour</TimeUnit>
+  <Allow count="200" countRef="verifyapikey.verify-api-key.apiproduct.developer.llmQuota.limit"/>
+  <Distributed>true</Distributed>
+  <LLMTokenUsageSource>
+    {jsonPath('$.usageMetadata.candidatesTokenCount',response.content,true)}
+  </LLMTokenUsageSource>
   <LLMModelSource>{jsonPath('$.model',response.content,true)}</LLMModelSource>
 </LLMTokenQuota>
 ```
@@ -53,6 +68,9 @@ Add an `EnforceOnly` policy to the request flow to check whether the quota was e
 | `<Rate>` | PromptTokenLimit | The rate at which to limit tokens. |
 | `<UserPromptSource>` | PromptTokenLimit | Where to get the user's prompt from the request. |
 | `<EnforceOnly>` | LLMTokenQuota | When `true`, rejects API calls once the token quota is exceeded. |
+| `<CountOnly>` | LLMTokenQuota | When `true`, counts the tokens in the response flow without returning an error when the quota is exceeded; needs `<SharedName>`, not with `<EnforceOnly>`. |
+| `<SharedName>` | LLMTokenQuota | LLMTokenQuota policies in an API proxy with the same value share one quota counter; required with `<EnforceOnly>` or `<CountOnly>`. |
+| `<Distributed>` | LLMTokenQuota | Determines whether Apigee uses one or more nodes to process requests. |
 | `<Interval>` | LLMTokenQuota | Time interval over which tokens from LLM responses are calculated; used with `<TimeUnit>` and `<Allow>`. |
 | `<TimeUnit>` | LLMTokenQuota | Time unit for `<Interval>`; valid values include `minute`, `hour`, `day`, or `month`. |
 | `<Allow>` | LLMTokenQuota | Number of tokens allowed in the `<Interval>`. |
@@ -78,6 +96,8 @@ Add an `EnforceOnly` policy to the request flow to check whether the quota was e
 - Source inconsistency: the tutorial "applies to **Apigee** , but not to **Apigee hybrid**"; the PromptTokenLimit and LLMTokenQuota policy references (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy and https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy, retrieved 2026-11-30) both say "This policy is supported on Apigee, and on Apigee hybrid **version 1.16.1 and later**."
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-ai-token-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the tutorial's PromptTokenLimit example has no `<UseEffectiveCount>` element, so it uses the default `false`. The PromptTokenLimit reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The example on this page adds `<UseEffectiveCount>true</UseEffectiveCount>`.
+- Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy ("Enforce Quota with API Product, Developer, and App" and "Count Quota Dynamic Variables using API Product, Developer, and App").
+- Corrected from the official docs: the tutorial shows a single `Quota-Enforce-Only` policy for the request flow with `<EnforceOnly>true</EnforceOnly>`, no `<SharedName>`, `<Allow count="10000" ...>`, and `<LLMTokenUsageSource>` / `<LLMModelSource>` read from `response.content`. The LLMTokenQuota reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy, retrieved 2026-11-30) says for `<EnforceOnly>`: "Place an LLMTokenQuota policy with this element set to `true` in the request flow of an API proxy to enforce a token limit without incrementing the quota counter. If this element is present, the `<SharedName>` must also be present and the `<CountOnly>` element must not be present.", for `<CountOnly>`: "Place an LLMTokenQuota policy with this element set to `true` in a step in the ProxyEndpoint response flow to track the number of tokens", and for `<SharedName>`: "All LLMTokenQuota policies in an API proxy with the same `<SharedName>` value share the same underlying quota counter." In the request flow there is no response yet, so this page uses the reference's enforcing and counting examples instead: the enforcing policy has no response-based sources (the `<LLMModelSource>` default is `{jsonPath('$.model',request.content,true)}`), and the token usage and model are read from `response.content` only in the counting policy. The reference examples use `count="200"` where the tutorial uses `count="10000"`. The reference says "If you specify both `count` and `countRef`, then `countRef` gets the priority. If `countRef` does not resolve at runtime, then the value of `count` is used.", so the limit normally comes from the API product's LLM quota settings, and `count` is only the fallback; set it to your own fallback limit (the tutorial's value is 10,000).
 
 ## Related
 
