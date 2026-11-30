@@ -59,9 +59,9 @@ skills/gcp-hybrid-migration/
     rest/                            # 機械生成: Discovery 由来のメソッド表（2 API）
       README.md
       migrationcenter/ vmmigration/
-    rest-schemas/                    # 機械生成: メッセージスキーマ（2 API）（分割投入中: 収録済みは migrationcenter）
+    rest-schemas/                    # 機械生成: メッセージスキーマ（2 API）
       README.md
-      migrationcenter/
+      migrationcenter/ vmmigration/
     iam/                             # 機械生成: IAM roles-permissions（5 ファイル）
       README.md
       applianceactivation.md cloudmigration.md gdchardwaremanagement.md
@@ -95,14 +95,12 @@ skills/gcp-hybrid-migration/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/migration/README.md` でグループを選ぶ
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は `migrationcenter` / `vmmigration`（分割投入中: メッセージ型は `references/rest-schemas/README.md` に載っている API（`migrationcenter`）だけが収録済み。未収録の API と、収録済みの API でもページに無い型は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く）。
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `migrationcenter` / `vmmigration`
 4. IAM ロール・権限 → `references/iam/README.md` から引く。Migrate to Virtual Machines のロールは `vmmigration`（現行）と `cloudmigration`（Velostrata 世代）の両方を確認する
 5. 旧名・別名で探されたとき → StratoZone は Migration Center、Velostrata は `cloudmigration`（Migrate to Virtual Machines 4.x 世代）、Migration Center の Collector は discovery client を引く
 6. AWS 関連 → 設計ガイドと検出は `aws-migration-ec2-eks-discovery`、AWS ソースの作成は同カテゴリの `create-an-aws-source`
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
-
-分割投入中: `references/rest-schemas/` は `migrationcenter` のみ収録済みで、`vmmigration` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
 
@@ -127,8 +125,6 @@ skills/gcp-hybrid-migration/
 | Amazon EC2 → Compute Engine、Amazon EKS → GKE の移行設計・AWS 資産の検出とインポート・AWS ソースの作成 | aws-migration-ec2-eks-discovery | [references/aws-migration-ec2-eks-discovery/README.md](references/aws-migration-ec2-eks-discovery/README.md) |
 | GDC connected の設置要件・ハードウェア発注（コンソール / Hardware Management API）・machines / zones / node pools・ワークロードのデプロイ | gdc-connected-order-deploy | [references/gdc-connected-order-deploy/README.md](references/gdc-connected-order-deploy/README.md) |
 | GDC connected の VM 作成と管理・VM Runtime・ディスクとイメージ・Windows VM のアクセス・ストレージ・GPU・Google Cloud サービスへの接続 | gdc-connected-vms-storage | [references/gdc-connected-vms-storage/README.md](references/gdc-connected-vms-storage/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/vmmigration`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
