@@ -152,14 +152,39 @@ envs:
 
 Or in Vault (update the Vault SA key for each service account; then update the `apigee-operator` chart):
 
+Adapted (not in the official docs): the file name is `apigee-synchronizer-credential-configuration.json` (without the leading dot), the name the credential configuration files are created with, and `;` is replaced by `&&` so Vault is updated only when the file was read.
+
 ```bash
-SAKEY=$(cat .apigee-synchronizer-credential-configuration.json); kubectl -n APIGEE_NAMESPACE exec vault-0 -- vault kv patch secret/apigee/orgsakeys synchronizer="$SAKEY"
+SAKEY="$(cat apigee-synchronizer-credential-configuration.json)" && kubectl -n APIGEE_NAMESPACE exec vault-0 -- vault kv patch secret/apigee/orgsakeys synchronizer="$SAKEY"
 ```
 
-Apply the changes in this order: `apigee-operator` (only if Vault keys changed), `apigee-datastore`, `apigee-telemetry`, `apigee-org`, then `apigee-env` per environment:
+Apply the changes in this order: `apigee-operator` (if Vault keys changed, or if you changed the `guardrails` settings, which that chart reads), `apigee-datastore`, `apigee-telemetry`, `apigee-org`, then `apigee-env` per environment:
 
 ```bash
 helm upgrade operator apigee-operator/ \
+  --namespace APIGEE_NAMESPACE \
+  --atomic \
+  -f overrides.yaml
+```
+
+```bash
+helm upgrade datastore apigee-datastore/ \
+  --namespace APIGEE_NAMESPACE \
+  --atomic \
+  -f overrides.yaml
+```
+
+```bash
+helm upgrade telemetry apigee-telemetry/ \
+  --namespace APIGEE_NAMESPACE \
+  --atomic \
+  -f overrides.yaml
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+helm upgrade "${ORG_NAME}" apigee-org/ \
   --namespace APIGEE_NAMESPACE \
   --atomic \
   -f overrides.yaml
@@ -251,7 +276,8 @@ Non-production: `apigee-non-prod` goes into `apigee-operator/`, `apigee-datastor
 - Apigee hybrid requires IAM service account impersonation (`--service-account`), although direct `principal://` role grants are the recommended practice for Workload Identity Federation in general.
 - Any or all components can use Workload Identity Federation (for example UDCA with it and Synchronizer with Google service accounts, or the reverse).
 - Source inconsistency: the source's embedded sample credential configuration JSON contains broken fragments (`"type": "external_account:,"`, a dangling `"service` line), so it is left out; take `audience` from a real generated file.
-- Source inconsistency: the Vault example uses `.apigee-synchronizer-credential-configuration.json` (leading dot) while the files are created as `apigee-synchronizer-credential-configuration.json`; kept verbatim, verify the file name.
+- The source upgrades `apigee-operator` only "If you updated the Vault service account keys"; the configuration property reference lists `apigee-operator` as the chart for `guardrails.serviceAccountPath` and `guardrails.serviceAccountRef` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), so upgrade it too when you change the `guardrails` credential.
+- Corrected from the official docs: the Vault example reads `.apigee-synchronizer-credential-configuration.json` (leading dot) while the files are created as `apigee-synchronizer-credential-configuration.json`, and joins the commands with `;`, so a failed `cat` would still run `vault kv patch` and overwrite `synchronizer` with an empty value. The example reads the created file name and uses `&&`.
 - Corrected from the official docs: the source's Kubernetes secrets example uses `envs[].serviceAccountRefs`; the configuration property reference defines only `envs[].serviceAccountSecretRefs.runtime` and `envs[].serviceAccountSecretRefs.synchronizer` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), the overrides page links those entries (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides), and [storing-sa-keys-in-k8s-secrets.md](./storing-sa-keys-in-k8s-secrets.md) uses `serviceAccountSecretRefs`.
 - Source inconsistency: the Kubernetes service account table above has no UDCA row, while the Helm install page's Workload Identity Federation steps map the org-scoped UDCA Kubernetes service account `apigee-udca-ORG_NAME-ORG_HASH_ID` to the `apigee-udca` IAM service account (see the `wif-other-platforms-org.md` page of the `apigee-hybrid-install-helm-charts` category).
 - The source also shows the Console steps for enabling the Security Token Service API, a Non-prod service account listing, and a command to check roles of custom-named service accounts.

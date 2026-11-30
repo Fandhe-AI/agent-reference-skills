@@ -43,8 +43,10 @@ helm upgrade ORG_NAME apigee-org/ \
 
 Cache key or env KVM key changed: update the environment.
 
+Adapted (not in the official docs): The Helm release name of the `apigee-env` chart is written `ENV_RELEASE_NAME`, separate from the environment name passed to `--set env`, as on the Helm chart installation page.
+
 ```bash
-helm upgrade ENV_NAME apigee-env/ \
+helm upgrade ENV_RELEASE_NAME apigee-env/ \
   --namespace apigee \
   --atomic \
   --set env=ENV_NAME \
@@ -53,8 +55,10 @@ helm upgrade ENV_NAME apigee-env/ \
 
 KMS key changed: update both the org (above) and the environment:
 
+Adapted (not in the official docs): The Helm release name of the `apigee-env` chart is written `ENV_RELEASE_NAME`, separate from the environment name passed to `--set env`, as on the Helm chart installation page.
+
 ```bash
-helm upgrade ENV_NAME apigee-env/ \
+helm upgrade ENV_RELEASE_NAME apigee-env/ \
   --namespace apigee \
   --set env=ENV_NAME \
   --atomic \
@@ -86,6 +90,7 @@ The source also shows per-org and per-environment overrides (`kmsEncryptionKey`,
 
 ## Notes
 
+- Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Applies to Apigee hybrid v1.17. The default keys are Base64-encoded, stored in the runtime plane as Kubernetes Secrets and used with AES-128 encryption; they are under your control and the hybrid management plane never knows them. They are applied to all new components.
 - Irreversible: "If you change the encryption keys after the runtime is created in your cluster, previously encrypted data can no longer work (it cannot be decrypted); only new data added after the change will be encrypted and function as expected. For this reason, Apigee hybrid does not support key rotation for these keys." Change keys only when you first install Apigee hybrid into a new cluster. Once runtime data is encrypted you cannot later change the keys.
 - Key format: each key must be a Base64-encoded string of exactly 16, 24 or 32 bytes (the AES key sizes 128, 192 and 256 bits).

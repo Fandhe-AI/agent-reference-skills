@@ -112,13 +112,15 @@ envs:
   encryptionKeySecretProviderClass: apigee-envencryptionkeys-spc
 ```
 
+Adapted (not in the official docs): the Helm release name `org` replaced by `ORG_NAME`, the release name the Helm chart installation page installs the `apigee-org` chart with.
+
 ```bash
-helm upgrade org apigee-org/ \
+helm upgrade ORG_NAME apigee-org/ \
   --namespace APIGEE_NAMESPACE \
   -f overrides.yaml
 ```
 
-Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator` then `apigee-redis`; env keys: `apigee-env` once per environment (`helm upgrade ENV_NAME apigee-env/ --namespace APIGEE_NAMESPACE --set env=ENV_NAME -f overrides.yaml`).
+Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator` then `apigee-redis`; env keys: `apigee-env` once per environment (`helm upgrade ENV_RELEASE_NAME apigee-env/ --namespace APIGEE_NAMESPACE --set env=ENV_NAME -f overrides.yaml`).
 
 ### Rollback (AX hash salt)
 
@@ -127,7 +129,7 @@ Upgrade order: AX hash salt and org keys: `apigee-org`; Redis: `apigee-operator`
 # axHashSaltSecretProviderClass: apigee-axhashsalt-spc
 ```
 
-Then upgrade the `org` chart again. Redis rollback upgrades `apigee-redis` then `apigee-operator`; encryption keys roll back env first (per environment), then org.
+Then upgrade the `apigee-org` chart (release `ORG_NAME`) again. Redis rollback upgrades `apigee-redis` then `apigee-operator`; encryption keys roll back env first (per environment), then org.
 
 ## Options / Props
 
@@ -151,6 +153,7 @@ Then upgrade the `org` chart again. Redis rollback upgrades `apigee-redis` then 
 
 ## Notes
 
+- Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee hybrid v1.17. Prerequisites: a Kubernetes Secrets Store CSI driver and the Vault CSI provider; supported versions are listed on the Apigee hybrid "supported platforms and versions" page (sections "Secret Store CSI driver" and "Vault").
 - Credential handling: the `contractEncryptionKey` value is the Base64 encoding of a key that is exactly 16, 24 or 32 bytes long (the AES key sizes), as the key encryption page requires (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/key-encryption); for example `head -c 32 /dev/random | openssl base64` produces a 32-byte key. Create the secrets in the Vault UI or API (the source's JSON examples use placeholders such as `AX_HASH_SALT_VALUE`); the Vault roles use `ttl=1m` and bind only the listed Kubernetes service accounts.
@@ -159,7 +162,7 @@ Then upgrade the `org` chart again. Redis rollback upgrades `apigee-redis` then 
 - Source inconsistency: the source says the `contractEncryptionKey` value "must be a base64 encoded string with a length of 16, 24, or 32 characters"; the key encryption page requires a Base64-encoded string of exactly 16, 24 or 32 bytes, and its example `head -c 32 /dev/random | openssl base64` encodes 32 random bytes into a 44-character string. The byte rule is used here. The source also links "Data encryption" for the key format to this same page.
 - The source also shows the Redis, org and env `SecretProviderClass` YAML, the other three policy files and Vault role commands, and the full rollback for Redis and encryption keys; they follow the AX hash salt pattern.
 - This page's source does not mention Valkey; its script and examples cover only `apigee-redis-default` / `apigee-redis-envoy-default` and `redis.auth.secretProviderClass`. The hybrid v1.17 upgrade page says: "If you set `redis.auth.secretProviderClass` to read the password from Vault, set `valkey.auth.secretProviderClass` to the same value. Then rewrite the `apigee-redis` Vault role with `vault write`. In `bound_service_account_names`, include the existing service account names and add `apigee-valkey-default` and `apigee-valkey-envoy-default`. The command replaces the whole list." (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade; see upgrade.md in the `apigee-hybrid-operations` category).
-- Source inconsistency: the upgrade and rollback commands here use the Helm release name `org` (`helm upgrade org apigee-org/`), while the Helm install page installs the organization chart as release `$ORG_NAME` and [key-encryption.md](./key-encryption.md) uses `helm upgrade ORG_NAME apigee-org/`. The commands are copied as the source writes them.
+- Corrected from the official docs: the source's upgrade and rollback commands use the Helm release name `org` (`helm upgrade org apigee-org/`); the Helm chart installation page installs the organization chart as release `$ORG_NAME` (`helm upgrade $ORG_NAME apigee-org/`, https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), and [key-encryption.md](./key-encryption.md) uses `helm upgrade ORG_NAME apigee-org/`, so `ORG_NAME` is used here.
 - Other Vault pages (Cassandra secrets, service account keys) are separate Apigee hybrid pages.
 - Distance: `gcp-security` covers Secret Manager and KMS.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/storing-secrets-in-vault (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

@@ -102,6 +102,24 @@ mintTaskScheduler:
 
 ### Apply
 
+Apply the charts in this order. `guardrails.serviceAccountRef` is read by the `apigee-operator` chart and `cassandra.backup.serviceAccountRef` by the `apigee-datastore` chart (configuration property reference), so upgrade `apigee-datastore` too if you set the Cassandra backup reference:
+
+Adapted (not in the official docs): the `apigee-operator` and `apigee-datastore` commands are taken from the Helm chart installation page (with this page's `OVERRIDES_FILE`); the source applies only `apigee-telemetry`, `apigee-org` and `apigee-env`.
+
+```bash
+helm upgrade operator apigee-operator/ \
+  --install \
+  --namespace APIGEE_NAMESPACE \
+  --atomic \
+  -f OVERRIDES_FILE
+
+helm upgrade datastore apigee-datastore/ \
+  --install \
+  --namespace APIGEE_NAMESPACE \
+  --atomic \
+  -f OVERRIDES_FILE
+```
+
 ```bash
 helm upgrade telemetry apigee-telemetry/ \
   --install \
@@ -124,7 +142,7 @@ helm upgrade ENV_RELEASE_NAME apigee-env/ \
   -f OVERRIDES_FILE
 ```
 
-Repeat the last command for each environment.
+Repeat the last command for each environment. Delete the local key files only after all of these upgrades have completed.
 
 ## Options / Props
 
@@ -147,10 +165,10 @@ Repeat the last command for each environment.
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee hybrid v1.17. Storing keys in Kubernetes secrets means you do not need to store them on the file system.
-- Credential handling: the service account key JSON files are private keys; the source does not say how to protect the downloaded files beyond moving them into secrets. Delete the local key files and restrict access to the secrets once they are created; the source says Workload Identity (see the GKE and AKS/EKS pages) avoids keys altogether.
+- Credential handling: the service account key JSON files are private keys; the source does not say how to protect the downloaded files beyond moving them into secrets. Delete the local key files only after every chart that referenced them has been upgraded to the secret references, and restrict access to the secrets; the source says Workload Identity (see the GKE and AKS/EKS pages) avoids keys altogether.
 - Corrected from the official docs: the source wrote `--env prod` for the production command and `--env non-prod` for the non-production command; the `create-service-account` reference has no `--env` flag (its flags are `--dir`, `--prod`, `--non-prod`, `--name`, `--skip-key-download`, `--help`, `--project-id`).
 - The source's `serviceAccountPath` properties are replaced by `serviceAccountRef` / `serviceAccountSecretRefs`.
-- Source inconsistency: the source's apply step upgrades `apigee-telemetry`, `apigee-org` and `apigee-env` while its lead-in names `apigee-operator` too; no `apigee-operator` command is given.
+- Adapted from the official docs: the source's apply step upgrades `apigee-telemetry`, `apigee-org` and `apigee-env`, while its lead-in names `apigee-operator` too and gives no command for it, and the overrides it changes include `guardrails.serviceAccountRef` (chart `apigee-operator`) and `cassandra.backup.serviceAccountRef` (chart `apigee-datastore`) according to the configuration property reference (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30). The `apigee-operator` and `apigee-datastore` commands from the Helm chart installation page (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30) were added before the others.
 - Try the procedure in a disposable project first; `helm upgrade --install` changes the running components.
 - The source also shows the `kubectl create secret` commands for each remaining account and the non-production `overrides.yaml` block.
 - Distance: `gcp-security` covers Secret Manager; `gcp-foundation` covers service accounts and keys in general.

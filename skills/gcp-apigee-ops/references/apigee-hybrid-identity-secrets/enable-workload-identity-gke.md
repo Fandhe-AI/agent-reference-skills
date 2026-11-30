@@ -75,10 +75,10 @@ helm upgrade datastore apigee-datastore/ \
   --dry-run=server
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the Helm release name of the `apigee-env` chart is written `ENV_RELEASE_NAME`, separate from the environment name passed to `--set env`, as on the Helm chart installation page.
 
 ```bash
-helm upgrade "${ENV_NAME}" apigee-env/ \
+helm upgrade ENV_RELEASE_NAME apigee-env/ \
   --namespace "${NAMESPACE}" \
   --set env="${ENV_NAME}" \
   -f OVERRIDES_FILE \
@@ -98,9 +98,9 @@ kubectl annotate serviceaccount apigee-cassandra-default \
       --namespace APIGEE_NAMESPACE
 ```
 
-Then apply the overrides to the charts, in this order, without `--dry-run`:
+Then apply the overrides to the charts, in this order, without `--dry-run`. `guardrails.gsa` is read by the `apigee-operator` chart; for fresh installs, see "Guardrails (fresh installs only)" below:
 
-Adapted (not in the official docs): the source shows these `helm upgrade` commands only with `--dry-run`, which applies nothing; they are shown here without it and with `--atomic`, as the Helm chart installation page applies each chart after its dry run (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), so that `gcp.workloadIdentity` and the `*.gsa` settings take effect before the key secrets are removed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the source shows these `helm upgrade` commands only with `--dry-run`, which applies nothing; they are shown here without it and with `--atomic`, as the Helm chart installation page applies each chart after its dry run (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), so that `gcp.workloadIdentity` and the `*.gsa` settings take effect before the key secrets are removed. The `apigee-env` release is written `ENV_RELEASE_NAME`, as on that page. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 helm upgrade datastore apigee-datastore/ \
@@ -118,7 +118,7 @@ helm upgrade "${ORG_NAME}" apigee-org/ \
   --atomic \
   -f OVERRIDES_FILE
 
-helm upgrade "${ENV_NAME}" apigee-env/ \
+helm upgrade ENV_RELEASE_NAME apigee-env/ \
   --namespace "${NAMESPACE}" \
   --atomic \
   --set env="${ENV_NAME}" \
@@ -186,12 +186,15 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 | `PROJECT_ID` | The ID of your Google Cloud project. |
 | `ORG_NAME` | The name of your Apigee organization. |
 | `ENV_NAME` | The name of the Apigee environment. |
+| `ENV_RELEASE_NAME` | The Helm release name of the `apigee-env` chart for the environment (usually the same as `ENV_NAME`). |
 | `NAMESPACE` | Your Apigee namespace (usually `apigee`). |
 | `CLUSTER_LOCATION` | The region or zone of your Kubernetes cluster, for example `us-west1`. |
 | `CLUSTER_NAME` | The name of your cluster. |
 
 ## Notes
 
+- Source inconsistency: the overrides set `gcp.workloadIdentity.enabled`, which the configuration property reference lists for the `apigee-operator`, `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env` charts (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), while the source's apply step for existing installs upgrades only `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env`; kept as the source writes it.
+- Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee hybrid v1.17 on GKE only: "Workload Identity Federation for GKE is only available for hybrid installations on GKE."
 - Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory).
