@@ -27,7 +27,44 @@ targets:
             Scope: https://www.googleapis.com/auth/cloud-platform
 ```
 
+Every stage's proxy calls the models with the runtime service account's token (and, from Stage 3, the OpenAI key in the KVM), so it must authenticate its callers before it is deployed; otherwise anyone who can reach the hostname can send billed requests. Each template on this page therefore includes a `verify-api-key.yaml` feature, in the same directory as the template, that requires a valid Apigee API key in the `x-api-key` header (the feature from configure-proxy-with-yaml-example.md):
+
+```yaml
+gateway: apigee
+schemaVersion: 1.0.0
+name: verify-api-key
+displayName: Verify API Key
+type: feature
+description: Requires a valid API key in the x-api-key request header.
+categories:
+- security
+defaultEndpoint:
+  name: default
+  flows:
+  - name: PreFlow
+    mode: Request
+    steps:
+    - name: VA-VerifyAPIKey
+policies:
+- name: VA-VerifyAPIKey
+  type: VerifyAPIKey
+  content:
+    VerifyAPIKey:
+      metadata:
+        name: VA-VerifyAPIKey
+        enabled: "true"
+        continueOnError: "false"
+      DisplayName: VA-VerifyAPIKey
+      APIKey:
+        metadata:
+          ref: request.header.x-api-key
+```
+
+Before you deploy, create an API product that includes the stage's proxy, register an app developer and a developer app with that product, and get the app's API key, as in configure-proxy-with-yaml-example.md. The source's own next steps name other options: "Implement federated JWT, OpenID Connect (OIDC), or Apigee API keys in front of the proxy".
+
 The Stage 1 template `01-hello-llm.yaml` composes the feature files (`llm-base.yaml` is the base skeleton with `BASE_PATH` default `/v1/chat/completions`; `llm-openai-format.yaml` extracts `$.model` and `$.messages[-1].content` into the `llm.model` and `llm.prompt` flow variables):
+
+Adapted (not in the official docs): `verify-api-key.yaml` added to the features.
 
 ```yaml
 gateway: apigee
@@ -35,6 +72,7 @@ schemaVersion: 1.0.0
 name: aft-demo-01-hello-llm
 features:
   - llm-base.yaml
+  - verify-api-key.yaml
   - llm-openai-format.yaml
   - target-vertex-gemini.yaml
 ```
@@ -57,8 +95,11 @@ gcloud beta apigee apis deploy REVISION \
   --service-account=SA_EMAIL
 ```
 
+Adapted (not in the official docs): added the `x-api-key` header.
+
 ```bash
 curl -X POST https://APIGEE_HOSTNAME/v1/chat/completions \
+  -H "x-api-key: API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model":"google/gemini-2.5-flash",
        "messages":[{"role":"user","content":"Explain how AI works in a few words"}]}'
@@ -114,7 +155,7 @@ policies:
           _text: "{jsonPath('$.choices[-1].message.content',response.content,true)}"
 ```
 
-The Stage 2 template adds one line (`llm-model-armor.yaml`) to the Stage 1 features and sets `BASE_PATH` to `/v1/chat/completions-stage2`.
+The Stage 2 template adds one line (`llm-model-armor.yaml`) to the Stage 1 features (on this page including `verify-api-key.yaml`, which the Stage 2 and Stage 3 templates keep) and sets `BASE_PATH` to `/v1/chat/completions-stage2`.
 
 ### Stage 3: cross-provider routing and semantic cache
 
@@ -145,12 +186,15 @@ The semantic cache runs `SemanticCacheLookup` in the request PreFlow and `Semant
 
 `llm-fallback.yaml` attaches a `DefaultFaultRule` to both targets. On a `4xx` or `5xx` status from the primary target, the fault rule sends a `ServiceCallout` with the same prompt to the other provider and returns that response; the client receives a normal `200` completion. The Stage 4 template adds one line to the Stage 3 template:
 
+Adapted (not in the official docs): `verify-api-key.yaml` added to the features.
+
 ```yaml
 gateway: apigee
 schemaVersion: 1.0.0
 name: aft-demo-04-add-fallback
 features:
   - llm-base.yaml
+  - verify-api-key.yaml
   - llm-openai-format.yaml
   - target-vertex-gemini.yaml
   - llm-model-armor.yaml
@@ -182,7 +226,7 @@ gcloud beta apigee apis deploy REVISION \
 
 ### Verify with a debug session
 
-Create an Apigee debug session against the deployed revision, then send a request that exercises the fallback. The source sends `"validity":600`; the Apigee API Discovery document gives the `validity` field (seconds the session stays valid after the control plane receives it) a range of 1 to 15 with a default of 10, the same range it gives `count`, so it may be a Discovery error. The request omits `validity` so that the default applies either way:
+Create an Apigee debug session against the deployed revision, then send a request that exercises the fallback (with the `x-api-key: API_KEY` header, as in the Stage 1 request above). The source sends `"validity":600`; the Apigee API Discovery document gives the `validity` field (seconds the session stays valid after the control plane receives it) a range of 1 to 15 with a default of 10, the same range it gives `count`, so it may be a Discovery error. The request omits `validity` so that the default applies either way:
 
 Adapted (not in the official docs): removed `"validity":600` from the request body.
 
@@ -213,6 +257,7 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth application-default print-a
 | Environment | A Comprehensive environment; Model Armor, `SemanticCacheLookup`, and `SemanticCachePopulate` policies deploy only in Comprehensive environments |
 | CLI | `gcloud` with Application Default Credentials (`gcloud auth application-default login`) |
 | Runtime service account roles | `roles/aiplatform.user`, `roles/modelarmor.user`, plus access to any provider-specific credentials |
+| Caller authentication | Before each deploy: an API product that includes the stage's proxy, a developer app with that product, and its API key (see configure-proxy-with-yaml-example.md) |
 | Stages 2, 3, 4 | A Model Armor template resource path, for example `projects/YOUR_PROJECT/locations/us-central1/templates/apigee-aft-demo-ma` |
 | Stages 3, 4 | An Apigee KVM named `openai-credentials` in the environment with an `api-key` entry holding a valid OpenAI API key; a deployed Vertex AI Vector Search index endpoint for the semantic cache |
 
@@ -225,6 +270,7 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth application-default print-a
 | `APIGEE_ENV` | Environment where the proxy is deployed |
 | `REVISION` | Revision number printed by the import command; in the debug session, the deployed revision of `aft-demo-04-add-fallback` |
 | `SA_EMAIL` | Email of the runtime service account from the prerequisites, for example `SA_NAME@PROJECT_ID.iam.gserviceaccount.com` |
+| `API_KEY` | API key of a developer app whose API product includes the stage's proxy |
 
 ### Fallback settings
 
@@ -237,12 +283,14 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth application-default print-a
 
 - Routing: all four stages accept the OpenAI Chat Completions request shape at `/v1/chat/completions[-stageN]`. Models with the `google/` prefix route to Gemini on Agent Platform; every other request routes to OpenAI. This inverted default keeps new OpenAI families (`o1-*`, `o3-*`, `chatgpt-*`) from silently missing a `gpt-*` prefix match.
 - `MA_TEMPLATE_PATH` defaults to the template `apigee-aft-demo-ma` in `us-central1`; override it in the template's `parameters` block to use your own Model Armor template (for example, per-tenant templates).
-- Expected trace for a `gpt-4o-mini` request through Stage 4: extract `llm.model` / `llm.prompt`, Model Armor filtering, semantic cache miss, the condition `llm.model StartsWith "google/"` evaluates to `false`, route to `openai-target`, non-`2xx` target error, `DefaultFaultRule` runs `AM-BuildVertexFallbackRequest`, `SC-FallbackToVertex`, `AM-CopyVertexFallbackResponse`, client receives HTTP `200` with a Gemini payload. The repository's `routing-diagnostic.sh` (`STAGE=4 ./routing-diagnostic.sh`) exercises five routing and fallback paths; the semantic cache short-circuits similar prompts, so each test prompt must be worded distinctly.
+- Expected trace for a `gpt-4o-mini` request through Stage 4 (with the `verify-api-key.yaml` feature on this page, the API key check comes first): extract `llm.model` / `llm.prompt`, Model Armor filtering, semantic cache miss, the condition `llm.model StartsWith "google/"` evaluates to `false`, route to `openai-target`, non-`2xx` target error, `DefaultFaultRule` runs `AM-BuildVertexFallbackRequest`, `SC-FallbackToVertex`, `AM-CopyVertexFallbackResponse`, client receives HTTP `200` with a Gemini payload. The repository's `routing-diagnostic.sh` (`STAGE=4 ./routing-diagnostic.sh`) exercises five routing and fallback paths; the semantic cache short-circuits similar prompts, so each test prompt must be worded distinctly.
 - The OpenAI API key is read from the KVM `openai-credentials` (`api-key` entry) in the examples; the source does not describe further protection of it. The debug-session command uses `gcloud auth application-default print-access-token`.
+- The source's sample test requests, final fallback `curl` and `routing-diagnostic.sh` send no `x-api-key` header, so with the `verify-api-key.yaml` feature on this page the VerifyAPIKey policy rejects them; add `-H "x-api-key: API_KEY"` to each request. The source does not show how to pass a header to `routing-diagnostic.sh`.
 - Omitted blocks (see the official page): `llm-base.yaml`, `llm-openai-format.yaml`, the Stage 2 and Stage 3 templates, the semantic cache policy excerpt, the abbreviated `llm-fallback.yaml`, the Stage 1/4 helper commands for the sample test requests and the final fallback `curl`. The semantic cache excerpt in the source includes a placeholder comment (`# ... (see the GitHub repository for the full definition)`).
 - Try this in a disposable project first: it provisions Model Armor, Vector Search, and billed LLM calls.
 - Renamed: Vertex AI is now Agent Platform (Gemini Enterprise Agent Platform), covered by `gcp-agent-platform` (see `gcp-services-index`), and `roles/aiplatform.user` is titled "Agent Platform User" on https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform (retrieved 2026-11-14): "Grants access to use all resource in Agent Platform." The "Vertex AI Vector Search" name in the prerequisites table is kept as in the source.
-- Inbound authentication: the Stage 1 to 4 proxies on this page check no API key, OAuth token or JWT from the caller; they call the models with the runtime service account's token and the OpenAI key from the KVM, so anyone who can reach the hostname can send billed requests. The source lists this only under next steps: "**Configure authentication**: Implement federated JWT, OpenID Connect (OIDC), or Apigee API keys in front of the proxy to enforce tenant-specific token quotas and provider access controls." For an API key check in a YAML proxy template, see the `./features/verify-api-key.yaml` feature in [configure-proxy-with-yaml-example.md](./configure-proxy-with-yaml-example.md).
+- Corrected from the official docs: the source's Stage 1 to 4 templates check no API key, OAuth token or JWT from the caller, while the proxies call the models with the runtime service account's token and the OpenAI key from the KVM, so anyone who can reach the hostname could send billed requests. The source lists authentication only under next steps: "**Configure authentication**: Implement federated JWT, OpenID Connect (OIDC), or Apigee API keys in front of the proxy to enforce tenant-specific token quotas and provider access controls." The OAuth introduction (https://docs.cloud.google.com/apigee/docs/api-platform/security/oauth/oauth-introduction, retrieved 2026-11-30) says: "API proxy developers are responsible for securing all API endpoints in Apigee using appropriate security policies." The templates on this page include the `verify-api-key.yaml` feature, and the test request sends `x-api-key`. The feature is listed right after `llm-base.yaml` so that the key check comes before prompt extraction, Model Armor and the model call; the source's YAML example (configure-proxy-with-yaml-example.md) lists `spike-arrest` before `verify-api-key` and says the compiled request PreFlow runs "rate limiting first, then the API key check", but no page states the order rule for every feature, so check the PreFlow order in the deployed revision.
+- Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/configure-proxy-with-yaml-example (the `features/verify-api-key.yaml` feature, retrieved 2026-11-30). On that page a request without the key "returns an authorization failure from the `VerifyAPIKey` policy". The API product needs an operation for the proxy; on that page the operation path `/` matches the proxy's base path, while `/**` matches only paths below it.
 - Corrected from the official docs: the debug-session request sends `"validity":600`; the Apigee API Discovery document describes `GoogleCloudApigeeV1DebugSession.validity` as "Optional. The length of time, in seconds, that this debug session is valid, starting from when it's received in the control plane. Min = 1, Max = 15, Default = 10." That range matches the one given for `count`, so it may be a Discovery error; the request omits `validity`, so the default applies either way.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-ai-gateway (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Distance line: Model Armor and Vector Search live under `gcp-security-compliance` and `gcp-agent-platform`; `gcp-apigee` covers only their use as Apigee policies.
@@ -252,3 +300,4 @@ curl -X POST -H "Authorization: Bearer $(gcloud auth application-default print-a
 
 - [configure-proxy-with-yaml.md](./configure-proxy-with-yaml.md)
 - [configure-proxy-with-yaml-example.md](./configure-proxy-with-yaml-example.md)
+- [verify-api-key-policy.md](../apigee-policies-oauth-api-keys/verify-api-key-policy.md)
