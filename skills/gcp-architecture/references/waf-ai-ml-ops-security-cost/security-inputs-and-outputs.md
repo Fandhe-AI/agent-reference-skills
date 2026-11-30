@@ -115,6 +115,7 @@ Integrate AI incident response with broader organizational frameworks:
 
 ## Notes
 
+- Source inconsistency: the source says "Maintain detailed logs for all of the prompts and responses for your model endpoints"; the same document also says "Don't log PII or confidential data in experiments or in different log servers." Prompts and responses can contain credentials, PII, and other confidential data entered by users. Before you write prompts and responses to Logging, remove or mask sensitive values and keep only the content and metadata that audit and misuse detection need. The Sensitive Data Protection documentation (https://docs.cloud.google.com/sensitive-data-protection/docs/deidentify-sensitive-data, retrieved 2026-11-30) states that "The API detects sensitive data such as personally identifiable information (PII), and then uses a de-identification transformation to mask, delete, or otherwise obscure the data." Sensitive Data Protection is covered by gcp-sdp-fraud-defense; Cloud Logging by gcp-observability.
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/security (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Split from the same source page as [security-goals-and-data.md](./security-goals-and-data.md); this page covers "Verify and protect inputs" and "Monitor, evaluate, and prepare to respond to outputs".
