@@ -26,31 +26,19 @@ cp /opt/bpagent/config/log_agent.example.yaml /opt/bpagent/config/log_agent.yaml
 
 At the bottom of `log_agent.yaml` enter the project and the JSON key file path. For agent host VMs created in Compute Engine, remove or comment out the `credentials_file` line.
 
+Adapted (not in the official docs): the backticks around `PROJECT_ID` and `JSON_KEY_FILE` in the values are removed.
+
 ```text
 ...
 - id: my_project_destination
-  project_id: `PROJECT_ID`
+  project_id: PROJECT_ID
   type: google_cloud_output
-  credentials_file: /opt/bpagent/config/destinations/google_cloud/`JSON_KEY_FILE`
+  credentials_file: /opt/bpagent/config/destinations/google_cloud/JSON_KEY_FILE
 ```
 
-To export ESXi host syslog messages to Cloud Logging, the source adds this entry to `/opt/bpagent/config/log_agent.yaml`.
+`PROJECT_ID` is the ID of the project where you want to output logs, and `JSON_KEY_FILE` the name of your service account private key file.
 
-```text
-- id: vmware-esxi-logs
-# A syslog address of the form `:`
-listen_address: 0.0.0.0:514
-# Enable TLS for the TCP listener
-enable_tls: false
-# File path for the X509 TLS certificate chain, only relevant if enable_tls is true
-certificate_file: /opt/cert
-# File path for the X509 TLS private key, only relevant if enable_tls is true
-private_key_file: /opt/key
-# whether or not to start parsing logs from `end` of file or `beginning`
-start_at: end
-type: vmware_vcenter
-output: my_project_destination
-```
+To export ESXi host syslog messages to Cloud Logging, the source adds an entry with `id: vmware-esxi-logs` to `/opt/bpagent/config/log_agent.yaml`; its keys are listed under "ESXi syslog input keys" below.
 
 ### Start and stop the agent
 
@@ -81,6 +69,19 @@ systemctl stop bpagent
 | `sdk_path` | `""` |
 | `ssl_config` | Not reproduced here (see Notes) |
 | `username` | `SOLUTION_USER_ACCOUNT` |
+
+### ESXi syslog input keys (`log_agent.yaml`)
+
+| Key | Value in the source example | Comment in the source example |
+|-----|-----------------------------|-------------------------------|
+| `id` | `vmware-esxi-logs` | — |
+| `listen_address` | `0.0.0.0:514` | A syslog address |
+| `enable_tls` | `false` | Enable TLS for the TCP listener |
+| `certificate_file` | `/opt/cert` | File path for the X509 TLS certificate chain, only relevant if enable_tls is true |
+| `private_key_file` | `/opt/key` | File path for the X509 TLS private key, only relevant if enable_tls is true |
+| `start_at` | `end` | whether or not to start parsing logs from `end` of file or `beginning` |
+| `type` | `vmware_vcenter` | — |
+| `output` | `my_project_destination` (the `id` of the destination entry above) | — |
 
 ### Agent host VM requirements
 
@@ -203,7 +204,7 @@ systemctl stop bpagent
 - Prerequisites: enable the Cloud Monitoring API; identify a solution user account and set a strong password; create the agent host VM. To obtain agent binaries and installation steps, contact Cloud Customer Care.
 - The service account needs the **Monitoring Admin** role for metrics and the **Logs Writer** role for logs. Monitoring Admin is broader than the agent needs for writing metrics; the source specifies it. For a VMware VM host, create a JSON key and copy it to `/opt/bpagent/config/destinations/google_cloud`; the same JSON key is used for metrics and logging. Protect the key file and the vCenter password in `vmware_vcenter.yaml` (plain text on the agent host). For Compute Engine hosts Google manages key rotation of the connected service account.
 - Left out: the source's `vmware_vcenter.yaml` listing. It sets `ssl_config: "No Verify"`, which turns off TLS certificate verification of the vCenter connection while the agent sends the solution user credentials, and the source gives no other `ssl_config` value. The listing is also shown flat (every key at the same indentation directly under `connection_info:`), so which keys belong under `connection_info` cannot be confirmed from the source; keep the structure of the example file installed in `/opt/bpagent/config/metrics/examples/`.
-- The ESXi listener example uses `enable_tls: false` on `0.0.0.0:514`, so syslog is received unencrypted from any source that can reach the port; the source does not add other controls. If you use port `514` for ESXi syslog, keep the target port on the agent `TCP/514` in the ESXi configuration. The `credentials_file` and ESXi entries are shown as the source writes them (indentation as in the source; the second block has no `...` header and is shown as a `text` fragment of `log_agent.yaml`).
+- The source's ESXi input uses `enable_tls: false` on `0.0.0.0:514`, so syslog is received unencrypted from any source that can reach the port; the source does not add other controls. If you use port `514` for ESXi syslog, keep the target port on the agent `TCP/514` in the ESXi configuration.
 - Caution (source): be aware of your service account key refresh intervals. If your private key expires, generate a new private key and update `log_agent.yaml` with any filename changes.
 - Cost: the standalone agent is at no additional cost, but collected metrics are charged at standard custom metric rates.
 - Agent host on a VMware VM can be cost efficient when you have unused capacity, but you manage key rotation yourself.
@@ -211,6 +212,8 @@ systemctl stop bpagent
 - Dashboard definitions are also stored in the GoogleCloudPlatform/monitoring-dashboard-samples repository on GitHub.
 - The source also shows the Console steps for creating the service account, key and dashboards.
 - Generic Cloud Monitoring and Cloud Logging content (alerting policies, Metrics Explorer, pricing) belongs to `gcp-observability`.
+- Corrected from the official docs: the destination entry wrote ``project_id: `PROJECT_ID` `` and ``credentials_file: /opt/bpagent/config/destinations/google_cloud/`JSON_KEY_FILE` ``; a value that starts with a backtick is not a valid YAML plain scalar, and a backtick in the path would be part of the file name, so the backticks are removed.
+- Left out: the source's ESXi syslog input listing. All its keys after `- id: vmware-esxi-logs` are at the indentation of the `-` itself, so the listing is not one list entry as written, and the source gives no other form of it; the keys and values are in the table "ESXi syslog input keys" instead. Follow the structure of the installed `log_agent.example.yaml`; which list the entry belongs to is not shown by the source. The source's comment for `listen_address` reads ``"A syslog address of the form `:`"`` (the address format is lost in the source).
 - Source: https://docs.cloud.google.com/vmware-engine/docs/environment/howto-cloud-monitoring-standalone (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

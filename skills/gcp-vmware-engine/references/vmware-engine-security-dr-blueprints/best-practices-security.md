@@ -72,6 +72,5 @@ gcloud vmware private-clouds logging-servers create \
 ## Related
 
 - [vsan-encryption.md](./vsan-encryption.md)
-- [vtpm.md](./vtpm.md)
 - [disaster-recovery-srm.md](./disaster-recovery-srm.md)
 - [gcve-advanced-network-security.md](./gcve-advanced-network-security.md)
