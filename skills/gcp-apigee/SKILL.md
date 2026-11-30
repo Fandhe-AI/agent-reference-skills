@@ -67,7 +67,7 @@ skills/gcp-apigee/
         apigee-1.md apigee-2.md apigee-3.md
     rest-schemas/                                 # 機械生成: メッセージスキーマ（349 件）
       README.md
-      apigee/  # 分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
+      apigee/
         README.md
         apigee-1.md apigee-2.md apigee-3.md
     iam/                                          # 機械生成: IAM roles-permissions
@@ -116,8 +116,6 @@ skills/gcp-apigee/
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
-分割投入中のカテゴリ（`rest-schemas/apigee`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。載っていないメッセージ型（`rest-schemas/`）は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く。
-
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
@@ -148,8 +146,6 @@ skills/gcp-apigee/
 | API モニタリング・analytics・カスタムレポート・アラート・fault codes・データのエクスポート・shadow API discovery | apigee-api-monitoring-analytics | [references/apigee-api-monitoring-analytics/README.md](references/apigee-api-monitoring-analytics/README.md) |
 | API products の作成・開発者とアプリの管理・API の公開・統合ポータル・monetization | apigee-publish-products-portal | [references/apigee-publish-products-portal/README.md](references/apigee-publish-products-portal/README.md) |
 | MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
-
-分割投入中。一部だけ収録済み: `rest-schemas/apigee`（2 / 3 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
