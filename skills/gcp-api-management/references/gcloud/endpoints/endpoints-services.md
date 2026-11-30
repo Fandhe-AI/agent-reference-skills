@@ -40,7 +40,7 @@ EXAMPLES
     To add an IAM policy binding with the role of
     'roles/servicemanagement.serviceConsumer' for the service account
     'my-iam-account@my-project.iam.gserviceaccount.com' on the service
-    'my-service', run:
+    'SERVICE_ID', run:
 
         $ gcloud endpoints services add-iam-policy-binding SERVICE_ID \
             --member='serviceAccount:my-iam-account@my-project.iam.gserviceaccount.com' --role='roles/servicemanagement.serviceConsumer' \
