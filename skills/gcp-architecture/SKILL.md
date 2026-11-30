@@ -20,7 +20,7 @@ Google Cloud (GCP) の Architecture Center（`docs.cloud.google.com/architecture
 - 移行（3 カテゴリ）: Migrate to Google Cloud の計画と実行、DB 移行とネットワーク
 - agentic AI（1 カテゴリ）: design pattern・構成要素の選択・multi-agent / multi-tenant の reference architecture
 
-手書きの 22 カテゴリが合計 213 ページ（全パート投入後の予定。本 PR の時点で収録済みは 10 カテゴリ・95 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。参照本文は英語（公式ドキュメントの原語）。
+手書きの 22 カテゴリが合計 213 ページ（全パート投入後の予定。本 PR の時点で収録済みは 14 カテゴリ・130 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。参照本文は英語（公式ドキュメントの原語）。
 
 **本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** コマンド・メソッド・ロールは各製品のスキルで引く（末尾の「他スキルとの使い分け」）。`samples/` と `scripts/` も無い。
 
@@ -61,6 +61,8 @@ skills/gcp-architecture/
   references/
     deployment-archetypes/                     # 10 ページ: 6 アーキタイプの比較と regional deployment on Compute Engine
       README.md
+    landing-zones/                             # 7 ページ: landing zone の設計判断
+      README.md
     enterprise-foundations-blueprint/          # 11 ページ: enterprise foundations blueprint の設計書（旧 security foundations blueprint）
       README.md
     hybrid-multicloud-patterns/                # 13 ページ: hybrid / multicloud の drivers・strategy・architecture patterns
@@ -76,6 +78,12 @@ skills/gcp-architecture/
     identity-onboarding/                       # 8 ページ: 認証の概要・reference architectures・SSO・onboarding 計画
       README.md
     identity-federation/                       # 9 ページ: federation のベストプラクティス・AD / Entra ID との federation
+      README.md
+    migrate-to-google-cloud-plan/              # 10 ページ: Migrate to Google Cloud の get started・assess・foundation・best practices・コスト
+      README.md
+    migrate-to-google-cloud-execute/           # 10 ページ: データ転送・デプロイ・最適化・AWS / Azure / リージョン間移行の get started
+      README.md
+    migration-databases-networks/              # 8 ページ: DB 移行の概念と原則・移行のためのネットワーク
       README.md
     agentic-ai-architecture/                   # 9 ページ: agentic AI の design pattern・構成要素・multi-agent / multi-tenant
       README.md
@@ -99,6 +107,7 @@ skills/gcp-architecture/
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | deployment archetype（zonal / regional / multi-regional / global / hybrid / multicloud）を比較して選びたい。regional deployment on Compute Engine の reference architecture を知りたい | deployment-archetypes | [references/deployment-archetypes/README.md](references/deployment-archetypes/README.md) |
+| landing zone の設計判断（identity onboarding・リソース階層・ネットワーク設計・認証情報と data exfiltration・監視・暗号化）を決めたい | landing-zones | [references/landing-zones/README.md](references/landing-zones/README.md) |
 | enterprise foundations blueprint（組織構造・認証認可・ネットワーク・detective / preventative controls・デプロイ方式・運用）の設計を調べたい。旧名 security foundations blueprint で探されたとき | enterprise-foundations-blueprint | [references/enterprise-foundations-blueprint/README.md](references/enterprise-foundations-blueprint/README.md) |
 | hybrid / multicloud の drivers・strategy・adoption と architecture patterns（tiered hybrid・partitioned multicloud・cloud bursting・business continuity 等）を調べたい | hybrid-multicloud-patterns | [references/hybrid-multicloud-patterns/README.md](references/hybrid-multicloud-patterns/README.md) |
 | hybrid / multicloud の secure networking patterns（mirrored・meshed・gated egress / ingress・handover）と他の CSP との接続（VPN・Interconnect）を調べたい | hybrid-multicloud-secure-networking | [references/hybrid-multicloud-secure-networking/README.md](references/hybrid-multicloud-secure-networking/README.md) |
@@ -107,9 +116,12 @@ skills/gcp-architecture/
 | infrastructure reliability（リージョン・ゾーン・SLA・aggregate availability・single-zone / multi-zone / multi-region の設計・容量とトラフィック）と scalable and resilient apps を調べたい | infrastructure-reliability | [references/infrastructure-reliability/README.md](references/infrastructure-reliability/README.md) |
 | Google の認証モデル・SSO（SAML）・Cloud Identity / Google Workspace のアカウントと組織の計画・onboarding 計画の選び方を調べたい | identity-onboarding | [references/identity-onboarding/README.md](references/identity-onboarding/README.md) |
 | identity federation のベストプラクティス（ID マッピング・lifecycle・SSO / MFA）、Active Directory / Microsoft Entra ID との federation、hybrid 環境での社員の認証パターンを調べたい | identity-federation | [references/identity-federation/README.md](references/identity-federation/README.md) |
+| Migrate to Google Cloud の進め方（assess / plan / deploy / optimize）・ワークロード評価・基盤の構築・計画の検証・移行コストの最小化を調べたい | migrate-to-google-cloud-plan | [references/migrate-to-google-cloud-plan/README.md](references/migrate-to-google-cloud-plan/README.md) |
+| 大規模データの転送・ワークロードのデプロイ方式・移行後の最適化・コンテナ化デプロイの自動化、AWS / Azure / リージョン間移行の get started を調べたい | migrate-to-google-cloud-execute | [references/migrate-to-google-cloud-execute/README.md](references/migrate-to-google-cloud-execute/README.md) |
+| DB 移行の概念と原則（CDC・replication・実行フェーズ・fallback）と、移行のためのネットワーク設計（hybrid / multicloud・application delivery・intra-cloud access）を調べたい | migration-databases-networks | [references/migration-databases-networks/README.md](references/migration-databases-networks/README.md) |
 | agentic AI の design pattern（single-agent / multi-agent・ReAct・human-in-the-loop）・構成要素（フレームワーク・メモリ・モデル・Agent Runtime）の選択、multi-agent / multi-tenant の reference architecture を調べたい | agentic-ai-architecture | [references/agentic-ai-architecture/README.md](references/agentic-ai-architecture/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `waf-overview-operations-cost-performance` / `waf-security` / `waf-reliability-sustainability` / `waf-ai-ml-ops-security-cost` / `waf-ai-ml-reliability-performance` / `waf-fsi-perspective` / `landing-zones` / `vpc-network-design` / `security-design-compliance` / `migrate-to-google-cloud-plan` / `migrate-to-google-cloud-execute` / `migration-databases-networks`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `waf-overview-operations-cost-performance` / `waf-security` / `waf-reliability-sustainability` / `waf-ai-ml-ops-security-cost` / `waf-ai-ml-reliability-performance` / `waf-fsi-perspective` / `vpc-network-design` / `security-design-compliance`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
