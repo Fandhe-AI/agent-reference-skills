@@ -53,7 +53,9 @@ Field descriptions are in the REST resource `Developer`.
 
 ### Register developer apps (`developerapps.json`)
 
-Registers the developer app `myapp` for `ahamilton@example.com` and associates `myproduct`. Field descriptions are in the REST resource `DeveloperApp`.
+Registers the developer app `myapp` for `ahamilton@example.com` and associates the `myapiproduct` API product defined above. Field descriptions are in the REST resource `DeveloperApp`.
+
+Adapted (not in the official docs): the `apiProducts` entry is changed from `myproduct` to `myapiproduct`, the API product defined in `products.json` above.
 
 ```json
 [
@@ -69,7 +71,7 @@ Registers the developer app `myapp` for `ahamilton@example.com` and associates `
     "callbackUrl": "",
     "keyExpiresIn": "",
     "apiProducts": [
-      "myproduct"
+      "myapiproduct"
     ]
   }
 ]
@@ -108,7 +110,7 @@ Position the cursor over the test bundle and click the export icon. If multiple 
 - The `products.json` example has `apiResources` `/`, `/*` and `/**`, which matches every path of the listed proxy.
 - The source also shows the Console / UI wizard click-paths and screenshots.
 - Distance line: API products, developers and apps in a real organization are covered by the API product pages of `gcp-apigee` and its machine-generated REST pages.
-- Source inconsistency: the source "defines the `myapiproduct` API product" but the developer app example "associates `myproduct`", so the app's `apiProducts` entry does not name the API product defined on this page (`myapiproduct`).
+- Corrected from the official docs: `"apiProducts": ["myproduct"]` in `developerapps.json`. The source "defines the `myapiproduct` API product" but the developer app example "associates `myproduct`", which is not defined in the bundle, so the app is associated with `myapiproduct` instead.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/local-development/vscode/build-test-resources (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

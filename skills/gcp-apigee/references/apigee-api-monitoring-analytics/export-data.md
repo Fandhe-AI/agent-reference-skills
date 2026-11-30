@@ -73,6 +73,8 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/analytics/datastores"
 
 POST to `/organizations/{org}/environments/{env}/analytics/exports`; the response has `state` `enqueued` and a `self` URL.
 
+Adapted (not in the official docs): `datastoreName` is changed to "My Cloud Storage datastore", the `displayName` of the datastore created above.
+
 ```bash
 curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/analytics/exports" \
   -X POST \
@@ -87,11 +89,13 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/ana
       "end": "2020-06-09"
     },
     "outputFormat": "json",
-    "datastoreName": "My Cloud Storage data repository"
+    "datastoreName": "My Cloud Storage datastore"
   }'
 ```
 
 ### Export to BigQuery (CSV)
+
+Adapted (not in the official docs): `datastoreName` is changed to "My BigQuery datastore", the `displayName` of the datastore created above.
 
 ```bash
 curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/analytics/exports" \
@@ -108,7 +112,7 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/ana
     },
     "outputFormat": "csv",
     "csvDelimiter": ",",
-    "datastoreName": "My BigQuery data repository"
+    "datastoreName": "My BigQuery datastore"
   }'
 ```
 
@@ -171,7 +175,7 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/analytics/datastores/
 - Quota: 500 calls per day per organization on the exports API; exceeding it returns HTTP 429. Exporting over 100 GBs to BigQuery may take up to 3 to 4 minutes.
 - `state` values: `enqueued`, `running`, `completed`, `failed`; `executionTime` is "0 seconds" when no data is exported.
 - Deleting a datastore is irreversible; try it in a disposable project first.
-- Source inconsistency: the export examples use `datastoreName` "My Cloud Storage data repository" / "My BigQuery data repository" while the datastores are created as "My Cloud Storage datastore" / "My BigQuery datastore"; the code is kept verbatim.
+- Corrected from the official docs: `"datastoreName": "My Cloud Storage data repository"` and `"datastoreName": "My BigQuery data repository"`. The datastores are created with `displayName` "My Cloud Storage datastore" / "My BigQuery datastore", and `datastoreName` is the "Name of the preconfigured datastore" (Apigee v1 Discovery document, `GoogleCloudApigeeV1ExportRequest`); the source's own request-body example also uses `"datastoreName": "My Cloud Storage datastore"`.
 - Source inconsistency: the source marks `outputFormat` as required, while the Apigee v1 Discovery document marks it optional (default `json`).
 - Omitted: datastore update (PUT), list/get datastore and list-exports calls and response examples, and the Console steps. `$TOKEN` is an OAuth 2.0 access token.
 - Distance: Cloud Storage and BigQuery themselves are covered by `gcp-storage` and `gcp-bigquery`.

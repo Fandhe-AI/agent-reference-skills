@@ -39,8 +39,10 @@ Example response for revision `1` of `helloworld` deployed in `test`:
 
 ### View deployment status (gcloud)
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud alpha apigee deployments describe --api=$API --environment=$ENV
+gcloud alpha apigee deployments describe --api="${API}" --environment="${ENV}"
 ```
 
 ```text
@@ -101,6 +103,7 @@ state: READY
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee and Apigee hybrid. In environments enabled for archive deployments, see manage-archive-deployments.md instead.
 - MPs (Message Processors) act independently and each can be in a different state (such as active or disabled): an eventually consistent deployment model.
 - Deploying does not make a proxy immediately available; it takes time to synchronize across the runtime plane.

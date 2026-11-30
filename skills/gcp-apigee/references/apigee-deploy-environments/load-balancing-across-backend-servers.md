@@ -41,8 +41,10 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/targ
   }'
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-curl https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/targetservers \
+curl "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/targetservers" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -281,6 +283,7 @@ Two-way (mutual) TLS:
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee and Apigee hybrid. Limit: 8,000 target servers per environment (see the Limits page).
 - In environments enabled for archive deployments, target servers cannot be managed with the Apigee UI, API or gcloud; use `targetservers.json` with Apigee in VS Code (see manage-archive-deployments.md).
 - Retries are triggered by I/O exceptions and HTTP time outs, not by HTTP error codes (`4xx`, `5xx`) unless listed in `<ServerUnhealthyResponse>`.

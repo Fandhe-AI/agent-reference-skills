@@ -24,8 +24,10 @@ The response is empty:
 
 ### Undeploy (gcloud)
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud alpha apigee apis undeploy $REV --api=$API --environment=$ENV
+gcloud alpha apigee apis undeploy "${REV}" --api="${API}" --environment="${ENV}"
 ```
 
 ```text
@@ -34,8 +36,10 @@ Using Apigee organization `my-org`
 
 ### Validate the undeployment (gcloud)
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud alpha apigee deployments list --api=$API --environment=$ENV
+gcloud alpha apigee deployments list --api="${API}" --environment="${ENV}"
 ```
 
 ```text
@@ -45,6 +49,7 @@ Listed 0 items.
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Apigee does not roll the revision back to the previously deployed revision. After undeploying, no revisions of the API proxy are deployed in the environment.
 - Undeploying stops the proxy serving traffic in that environment; try it in a disposable project first.
 - If you delete the API proxy it is no longer available to edit.

@@ -45,8 +45,10 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/deployments" \
 
 ### Deploy a revision (gcloud)
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud apigee apis deploy $REV --api=$API --environment=$ENV
+gcloud apigee apis deploy "${REV}" --api="${API}" --environment="${ENV}"
 ```
 
 ```text
@@ -105,6 +107,7 @@ Using Apigee organization `my-org`
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - If an existing revision is deployed, set the `override` query parameter (API) or `--override` flag (gcloud) to `true` so Apigee deploys the new revision fully before undeploying the existing one (zero-downtime deployment). The `--override` flag exists on the GA `gcloud apigee apis deploy` in gcloud 593.0.0.
 - Apigee restricts the number of deployment requests processed per second; many simultaneous requests may fail with timeout errors.
 - A deployment list does not include deployment status; see ui-deploy-overview.md.

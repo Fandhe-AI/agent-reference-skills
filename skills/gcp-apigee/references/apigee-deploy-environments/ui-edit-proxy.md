@@ -16,8 +16,10 @@ Issue a `POST` request to:
 https://apigee.googleapis.com/v1/organizations/$ORG/apis
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-export TOKEN=$(gcloud auth print-access-token)
+export TOKEN="$(gcloud auth print-access-token)"
 export ORG=ORGANIZATION_NAME
 curl "https://apigee.googleapis.com/v1/organizations/$ORG/apis?name=helloworld&action=import" \
   -X POST \
@@ -88,6 +90,7 @@ Example response:
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Applies to Apigee and Apigee hybrid. Changes cannot be deployed without creating a new revision.
 - UI steps: Apigee > Proxy development > API proxies, select the proxy, open the **Develop** tab (for example the **+** next to **Policies** to add a policy). The source also shows these Console steps.
 - The source describes the API edit with the same `apis` create method (`apis.create`) as proxy creation: importing a bundle for the existing name. See ui-create-proxy.md.

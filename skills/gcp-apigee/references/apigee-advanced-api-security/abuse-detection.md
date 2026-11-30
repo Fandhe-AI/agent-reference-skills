@@ -90,7 +90,7 @@ Risk level is based on characteristics such as the number of rules detected, the
 - When first enabling or re-enabling Advanced API Security there is a delay while events are clustered into incidents, then periodic delays. The Incident details attribute page can load slowly for high-traffic organizations.
 - Distance line: client IP resolution and Cloud Logging are Apigee administration and `gcp-observability` topics; the `(not set)` attribute value is explained in the Apigee analytics docs.
 - The source also shows Console steps for each view (Environment details, Incident details Overview, Detected traffic, Details view, Abuse Detail tab).
-- Adapted from the official docs: the original command was `curl https://apigee.googleapis.com/v1/organizations/ORG/environments/ENV/stats/x_forwarded_for_ip?select=avg\(total_response_time\)&timeRange=9/24/2018%2000:00~10/25/2018%2000:00&timeUnit=day \`; the URL is now quoted so `&` is not interpreted by the shell. The source's `timeRange` values are old example dates; adjust them to a recent range.
+- Corrected from the official docs: the original command was `curl https://apigee.googleapis.com/v1/organizations/ORG/environments/ENV/stats/x_forwarded_for_ip?select=avg\(total_response_time\)&timeRange=9/24/2018%2000:00~10/25/2018%2000:00&timeUnit=day \`; the URL is now quoted so `&` is not interpreted by the shell. The source's `timeRange` values are old example dates; adjust them to a recent range.
 - Source: https://docs.cloud.google.com/apigee/docs/api-security/abuse-detection (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/best-practices (retrieved 2026-11-30)
 

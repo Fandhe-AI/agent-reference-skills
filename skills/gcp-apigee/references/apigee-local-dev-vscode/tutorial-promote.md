@@ -42,8 +42,10 @@ In the Terminal tab:
 cd myapigeeworkspace
 ```
 
+Adapted (not in the official docs): the label value `052021.1` is changed to `052021-1`, because gcloud rejects `.` in label values.
+
 ```bash
-gcloud beta apigee archives deploy --environment=prod --labels=release=052021.1
+gcloud beta apigee archives deploy --environment=prod --labels=release=052021-1
 ```
 
 Example response:
@@ -55,8 +57,10 @@ Waiting for operation [$OPERATION_ID] to complete...⠹
 
 Check the operation, replacing `$OPERATION_ID` with the ID returned by the previous call:
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud beta apigee operations describe $OPERATION_ID
+gcloud beta apigee operations describe "${OPERATION_ID}"
 ```
 
 Example response (note that `state` is `IN_PROGRESS`):
@@ -91,15 +95,18 @@ Repeat the check until `state` is `FINISHED`, which indicates the archive deploy
 gcloud beta apigee archives list --environment=prod
 ```
 
+Adapted (not in the official docs): the label in the example output is changed to `release=052021-1` to match the deploy command above.
+
 ```text
 Using Apigee organization 'prod'
 ARCHIVE ID                        ENVIRONMENT   DEPLOYED AT           LABELS            OPERATION STATUS
-vrytwbhso558oil53m                prod          2021-04-20 21:20:53   release=052021.1  Deployed
+vrytwbhso558oil53m                prod          2021-04-20 21:20:53   release=052021-1  Deployed
 ```
 
 ## Notes
 
-- Caution: the gcloud 593.0.0 parser rejects the source's `--labels=release=052021.1` ("argument --labels: Bad value [052021.1]: Only hyphens (-), underscores (_), lowercase characters, and numbers are allowed."), so the deploy command fails as written even though the source's example response shows that label. Use a label value without `.`, such as `release=052021-1`.
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Corrected from the official docs: `--labels=release=052021.1` (and `release=052021.1` in the `archives list` output). The gcloud 593.0.0 parser rejects that value ("argument --labels: Bad value [052021.1]: Only hyphens (-), underscores (_), lowercase characters, and numbers are allowed."), so the command and the output use `release=052021-1`.
 - Preview: "This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the Service Specific Terms. Pre-GA features are available "as is" and might have limited support." (the source labels it "Preview --- Archive deployment").
 - `gcloud beta apigee archives deploy`, `gcloud beta apigee operations describe` and `gcloud beta apigee archives list` are beta commands; `--environment` and `--labels` exist in the gcloud 593.0.0 beta help.
 - Source inconsistency: the source's first example response says `Using Apigee organization dev`, the later ones say `'prod'`, and the `state: IN_PROGRESS` example shows `done: true`; they are kept as the source writes them.

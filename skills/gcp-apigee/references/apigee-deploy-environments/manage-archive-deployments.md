@@ -28,10 +28,10 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments" \
    }'
 ```
 
-Adapted (not in the official docs): replaced the trailing ` /` after the URL with the line continuation `\`.
+Adapted (not in the official docs): replaced the trailing ` /` after the URL with the line continuation `\`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-curl https://apigee.googleapis.com/v1/organizations/$ORG/operations/11b1ad1c-2371-473d-bcd4-f621f8d98ef7 \
+curl "https://apigee.googleapis.com/v1/organizations/${ORG}/operations/11b1ad1c-2371-473d-bcd4-f621f8d98ef7" \
    -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -45,16 +45,22 @@ gcloud beta apigee archives deploy \
     [--labels $KEY=$VALUE[,$KEY2=$VALUE2,$KEY3=$VALUE3,...]]
 ```
 
-```bash
-gcloud beta apigee archives deploy --environment=$ENV
-```
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud beta apigee archives deploy --environment=$ENV --source=/myarchive
+gcloud beta apigee archives deploy --environment="${ENV}"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud beta apigee archives deploy --environment=$ENV --labels=status=released,build=210315
+gcloud beta apigee archives deploy --environment="${ENV}" --source=/myarchive
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud beta apigee archives deploy --environment="${ENV}" --labels=status=released,build=210315
 ```
 
 ### Check status, list and describe
@@ -63,8 +69,10 @@ gcloud beta apigee archives deploy --environment=$ENV --labels=status=released,b
 gcloud alpha apigee operations describe b64c2665-b5ac-43cc-9e2d-232e8895c2ed
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud beta apigee archives list --environment=$ENV
+gcloud beta apigee archives list --environment="${ENV}"
 ```
 
 ```bash
@@ -72,18 +80,18 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/arch
   -H "Authorization: Bearer $TOKEN"
 ```
 
-Adapted (not in the official docs): the source writes `gcloud apigee archives describe`, but the `archives` group exists only in the beta and alpha tracks of gcloud 593.0.0; added `beta`.
+Adapted (not in the official docs): the source writes `gcloud apigee archives describe`, but the `archives` group exists only in the beta and alpha tracks of gcloud 593.0.0; added `beta`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud beta apigee archives describe pzfbs8uidbdv224joz --environment=$ENV
+gcloud beta apigee archives describe pzfbs8uidbdv224joz --environment="${ENV}"
 ```
 
 ### Update labels
 
-Adapted (not in the official docs): added `beta` (the `archives` group has no GA track).
+Adapted (not in the official docs): added `beta` (the `archives` group has no GA track). Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud beta apigee archives update pzfbs8uidbdv224joz --environment=$ENV \
+gcloud beta apigee archives update pzfbs8uidbdv224joz --environment="${ENV}" \
   --clear-labels --update-labels=status=released,build=210315,tier=1
 ```
 
@@ -107,12 +115,16 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/arch
 
 Undeploying an archive is not possible in this release; deploy an archive with no deployments defined, then delete the environment.
 
-```bash
-mkdir -p /$TEMP/archive/src/main/apigee/environments/$ENV
-```
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-touch /$TEMP/archive/src/main/apigee/environments/$ENV/deployments.json
+mkdir -p "/${TEMP}/archive/src/main/apigee/environments/${ENV}"
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+touch "/${TEMP}/archive/src/main/apigee/environments/${ENV}/deployments.json"
 ```
 
 ```json
@@ -121,12 +133,16 @@ touch /$TEMP/archive/src/main/apigee/environments/$ENV/deployments.json
 }
 ```
 
-```bash
-cd $TEMP/archive
-```
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud beta apigee archives deploy --environment=$ENV
+cd "${TEMP}/archive"
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud beta apigee archives deploy --environment="${ENV}"
 ```
 
 ## Options / Props
@@ -155,6 +171,7 @@ Only files in `src/main/apigee` with these extensions are zipped: `.jar`, `.java
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Preview (Pre-GA). Deploying needs Org Admin, viewing needs Org Admin or Read Only Admin.
 - The environment name must match the name of the local development environment. The deployment type cannot be changed after creation, and the provisioning wizard does not offer archive as a deployment type. Archive deployment prevents a subset of UI / API / gcloud actions in the environment.
 - Apigee will not guarantee retention of more than **50** previously deployed archives in an environment. Revisions not currently deployed are **deleted after 30 days**. Archive deployments cannot be viewed or managed in the Apigee UI.

@@ -62,10 +62,10 @@ curl https://INTERNAL_LOAD_BALANCER_IP/helloworld \
 
 Create an API product that includes `helloworld`, register a developer and an app, and copy the key. Then pass it in the `apikey` query parameter:
 
-Adapted (not in the official docs): the docs' sample key value is replaced with the placeholder `API_KEY`.
+Adapted (not in the official docs): the docs' sample key value is replaced with the placeholder `API_KEY`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-curl -v https://$PUBLIC_FACING_IP/helloworld?apikey=API_KEY
+curl -v "https://${PUBLIC_FACING_IP}/helloworld?apikey=API_KEY"
 ```
 
 The following response is returned:
@@ -101,7 +101,9 @@ The following response is returned:
 
 ## Notes
 
-- Adapted from the official docs: the original second command line reads `curl https://INTERNAL_LOAD_BALANCER_IP/helloworld /` followed by `-H "Host: ENV_GROUP_HOSTNAME"`; the original last call reads `apikey=ZQA5euYtNeJ7ZCGCJMpvd6F2BZOmxOzY` (a sample key).
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Corrected from the official docs: the original second command line reads `curl https://INTERNAL_LOAD_BALANCER_IP/helloworld /` followed by `-H "Host: ENV_GROUP_HOSTNAME"`; the `/` is not a line continuation, so the `-H` option would not belong to the `curl` command.
+- Adapted from the official docs: the original last call reads `apikey=ZQA5euYtNeJ7ZCGCJMpvd6F2BZOmxOzY` (a sample key), replaced with the placeholder `API_KEY`.
 - `gcloud beta apigee archives deploy` is a beta command; `--environment` and `--labels` exist in the gcloud 593.0.0 beta help.
 - Permissive: the API product in the tutorial uses `Access` set to `Public`.
 - Archive deployment is a Preview feature (see `overview.md`). The source shows the API product, developer and app creation as Google Cloud console steps; they are summarized in the table.
