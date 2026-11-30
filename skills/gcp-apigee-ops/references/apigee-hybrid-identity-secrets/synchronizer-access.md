@@ -39,10 +39,21 @@ curl -X POST -H "Authorization: Bearer $TOKEN" \
 
 ### Verify
 
+Use the same endpoint as the `setSyncAuthorization` call. No data residency:
+
 ```bash
 curl -X POST -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type:application/json" \
   "https://apigee.googleapis.com/v1/organizations/your_org_name:getSyncAuthorization" \
+   -d ''
+```
+
+Data residency:
+
+```bash
+curl -X POST -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type:application/json" \
+  "https://CONTROL_PLANE_LOCATION-apigee.googleapis.com/v1/organizations/your_org_name:getSyncAuthorization" \
    -d ''
 ```
 
@@ -73,7 +84,7 @@ Output:
 - The service account added must have the **Apigee Synchronizer Manager** role.
 - Overwrite risk (Discovery document, `apigee` v1): `getSyncAuthorization` returns an ETag; "If you don't pass the ETag in the call to `setSyncAuthorization`, then the existing authorization is overwritten indiscriminately." The source's request body passes `identities` only, so it replaces the existing list; read the current ETag first when other service accounts are authorized.
 - If you use Terraform, the source suggests the `google_apigee_sync_authorization` resource instead of calling the API.
-- Left out: the source's two filled-in `curl` examples (same requests with sample names). The `getSyncAuthorization` data-residency variant and the `-d ''` request body are as in the source.
+- Left out: the source's two filled-in `curl` examples (same requests with sample names). The `getSyncAuthorization` calls (with and without data residency) and their `-d ''` request body are as in the source.
 - Distance: the REST reference for `apigee` v1 organizations methods is machine generated in the `gcp-apigee` skill; `gcp-foundation` covers service account roles and keys in general.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/synchronizer-access (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
