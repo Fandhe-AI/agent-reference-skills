@@ -10,10 +10,13 @@ After discovery, the `mcdc` CLI exports the collected data to Migration Center f
 
 ### Set up authentication with a service account
 
-Create a service account:
+Create a service account in the project `PROJECT_ID` that the later commands use:
+
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the account is created in the project that the role binding and the key name.
 
 ```bash
 gcloud iam service-accounts create SA_NAME \
+    --project=PROJECT_ID \
     --description='SA_DESCRIPTION' \
     --display-name='SA_DISPLAY_NAME'
 ```
@@ -95,6 +98,7 @@ gcloud iam service-accounts keys delete KEY_ID --iam-account=SA_NAME@PROJECT_ID.
 - The source shows Linux and Windows forms of the export commands; only Linux is kept. On Windows, use `mcdc.exe`.
 - IAM in general (service accounts, role binding) is covered by the `gcp-foundation` skill.
 - Adapted from the official docs: the source creates a service account key for the export and says that without an expiration date "you must delete it manually", but it has no deletion step. The example lists and deletes the key with `gcloud iam service-accounts keys list` / `gcloud iam service-accounts keys delete KEY-ID --iam-account=IAM_ACCOUNT` (gcloud 593.0.0 help, `gcp-foundation`).
+- Adapted from the official docs: the source's `gcloud iam service-accounts create SA_NAME` has no `--project` and the page sets no default project, so the account would be created in the gcloud default project, while the role binding and the key use `SA_NAME@PROJECT_ID.iam.gserviceaccount.com`. The command passes `--project=PROJECT_ID`.
 - Source: https://docs.cloud.google.com/migration-center/docs/export-collected-data (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

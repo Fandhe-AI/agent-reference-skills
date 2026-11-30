@@ -10,11 +10,14 @@ Migrate to Virtual Machines (documentation version 5.0) imports a virtual disk i
 
 ### gcloud
 
+Adapted (not in the official docs): `--project=HOST_PROJECT_ID` is added so the resource is created in the host project named by `--target-project`.
+
 ```bash
 gcloud compute migration image-imports create IMAGE_NAME \
 --source-file=SOURCE_FILE \
 --location=REGION_ID \
---target-project=projects/HOST_PROJECT_ID/locations/global/targetProjects/TARGET_PROJECT
+--target-project=projects/HOST_PROJECT_ID/locations/global/targetProjects/TARGET_PROJECT \
+--project=HOST_PROJECT_ID
 ```
 
 ### REST: create the image import resource
@@ -128,6 +131,7 @@ gcloud kms keys add-iam-policy-binding KEY \
 - Corrected from the official docs: the source's REST field table types `dataDiskImageImport` as boolean ("Set to true to skip OS adaptation") and both `encryption` fields as string. The `vmmigration` v1 Discovery document (https://vmmigration.googleapis.com/$discovery/rest?version=v1, bundled with google-api-python-client v2.202.0) defines `DiskImageTargetDetails.dataDiskImageImport` as `DataDiskImageImport` ("Used when the image import is not using OS adaptation process.", with `guestOsFeatures`) and `DiskImageTargetDetails.encryption` / `ImageImport.encryption` as `Encryption` (with the required string `kmsKey`). The table uses those object types.
 - gcloud command: the source writes `gcloud compute migration image-imports create` and links the `gcloud migration vms image-imports` reference. `gcp-compute` holds the machine-generated `gcloud compute migration` pages and the Compute Engine `gcloud compute images import` (not part of Migrate to Virtual Machines).
 - Distance: `gcp-storage` holds Cloud Storage uploads; `gcp-security` holds Cloud KMS / CMEK.
+- Adapted from the official docs: the source's command has no `--project`, so the import resource would be created in the gcloud default project. The command passes `--project=HOST_PROJECT_ID`, as the gcloud 593.0.0 help example for `gcloud migration vms image-imports create` passes `--project=my-project` with `--target-project=projects/my-project/locations/global/targetProjects/my-target-project`.
 - Source: https://docs.cloud.google.com/migrate/virtual-machines/docs/5.0/migrate/image_import (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

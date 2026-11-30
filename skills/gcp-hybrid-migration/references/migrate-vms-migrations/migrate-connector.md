@@ -90,6 +90,8 @@ network:
 
 For a static IP:
 
+Adapted (not in the official docs): `addresses` (interface) and `nameservers.addresses` are written as YAML lists, as the Netplan reference defines them; the source writes both as plain scalars.
+
 ```yaml
 network:
   version: 2
@@ -97,14 +99,14 @@ network:
   ethernets:
     ens224:
      dhcp4: no
-     addresses: IP/CIDR
+     addresses: [IP/CIDR]
      gateway4: GW address
      link-local: []
      nameservers:
-       addresses: DNS servers
+       addresses: [DNS servers]
 ```
 
-`IP/CIDR`, `GW address` and `DNS servers` are the source's placeholders, written as plain scalars. Before you run `sudo netplan apply`, check the value forms (for example whether `addresses` takes a list, and whether your netplan version still accepts `gateway4`) against the Netplan configuration examples that the source links (https://netplan.readthedocs.io/en/stable/examples/); the form is not confirmed here.
+`IP/CIDR`, `GW address` and `DNS servers` are the source's placeholders; the two `addresses` values are YAML lists, one item per address. `gateway4` is kept as the source writes it, but the Netplan 1.2.2 reference marks it deprecated and points to default routes (`routes` with `to: default`); see Notes.
 
 ```bash
 sudo netplan apply
@@ -140,7 +142,8 @@ sudo netplan apply
 - Download the Migrate Connector OVA from https://storage.googleapis.com/vmmigration-public-artifacts/migrate-connector-2-8-2977.ova (checksum: https://storage.googleapis.com/vmmigration-public-artifacts/migrate-connector-2-8-2977.sha256). Verify the checksum before deploying.
 - Adapted from the official docs: the source's OVF Tool example deploys `migrate-connector-2-3-2077.ova` with `--prop:hostname="host name"` (a hostname with a space) and `--prop:public-keys="public keys1212121211"`, while its download link is `migrate-connector-2-8-2977.ova`; the example uses the downloadable file name and the placeholders `CONNECTOR_HOSTNAME` and `SSH_PUBLIC_KEY`. The `&lt` in the `route0` / `proxy` formats is kept as written.
 - Adapted from the official docs: the source lists the interfaces with `sudo ls /sys/class/net/ | grep ens`; `sudo` is removed because the directory is readable without root.
-- The static-IP netplan example is kept as the source writes it (`addresses: IP/CIDR`, `gateway4: GW address`, `addresses: DNS servers`); the netplan reference was not checked here, so the text points to the Netplan examples the source links instead of changing the YAML.
+- Corrected from the official docs: the source's static-IP example writes `addresses: IP/CIDR` and, under `nameservers`, `addresses: DNS servers` as plain scalars. The Netplan 1.2.2 reference (https://github.com/canonical/netplan/blob/e9dd90a96727bc6b7264c36526b39d1dacccc00f/doc/netplan-yaml.md, retrieved 2026-11-30) defines "**`addresses`** (sequence of scalars and mappings)" with the example "Simple: `addresses: [192.168.14.2/24, "2001:1::1/64"]`", and for `nameservers` says "`addresses:` is a list of IPv4 or IPv6 addresses", so the example writes them as lists (`addresses: [IP/CIDR]`, `addresses: [DNS servers]`).
+- Deprecated: `gateway4: GW address` is kept as the source writes it, but the same Netplan 1.2.2 reference lists "**`gateway4`**, **`gateway6`** (scalar)" as deprecated (`Deprecated, see [Default routes](#default-routes).`); its "Default routes" section uses `routes` entries with `to: default`.
 - vSphere UI install: Google API Address defaults to Public; choose Private or Restricted for Private Google Access and specify the VMware Engine management-plane DNS. HTTP Proxy: the Migrate Connector does not support proxy authentication, so don't specify credentials. The VM uses DHCP if networking properties are not set.
 - Private Google Access: on-premises hosts reach Google Cloud APIs through Cloud VPN or Cloud Interconnect using Private Google Access-specific domains and VIPs; configure DNS accordingly. VPC, VPN and Interconnect are covered by `gcp-networking`.
 - Registration: the connector VM contains the `m2vm` CLI. The access token is valid for 60 minutes. It can take several minutes for the connector to show as registered and for the new source to appear under the **Sources** tab. Registration applies the necessary roles to the service account automatically. CMEK: if omitted, Google-managed keys are used (key management is covered by `gcp-security`).
