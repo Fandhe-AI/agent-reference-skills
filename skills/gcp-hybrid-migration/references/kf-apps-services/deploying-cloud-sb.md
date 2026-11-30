@@ -20,22 +20,22 @@ export COMPUTE_REGION=us-central1
 
 ### Set up the database
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page.
 
 ```bash
-gcloud sql instances create "${INSTANCE_NAME}" --cpu=2 --memory=7680MB --require-ssl --region="${COMPUTE_REGION}"
+gcloud sql instances create "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}" --cpu=2 --memory=7680MB --require-ssl --region="${COMPUTE_REGION}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page.
 
 ```bash
-gcloud sql databases create servicebroker -i "${INSTANCE_NAME}"
+gcloud sql databases create servicebroker -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `--project="${CLUSTER_PROJECT_ID}"` is added, as in the other commands on this page.
 
 ```bash
-gcloud sql users create csbuser -i "${INSTANCE_NAME}" --password=csbpassword
+gcloud sql users create csbuser -i "${INSTANCE_NAME}" --project="${CLUSTER_PROJECT_ID}" --password=csbpassword
 ```
 
 ### Set up a Google Service Account
@@ -213,6 +213,7 @@ gcloud iam service-accounts delete "csb-${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Adapted from the official docs: the source creates the Cloud SQL instance, database and user (`gcloud sql instances create`, `gcloud sql databases create`, `gcloud sql users create`) without `--project`, while the service account, the IAM bindings, the instance connection name `${CLUSTER_PROJECT_ID}:${COMPUTE_REGION}:${INSTANCE_NAME}` in `kf-csb.yaml` and the cleanup `gcloud sql instances delete` all use `CLUSTER_PROJECT_ID`. Exporting `CLUSTER_PROJECT_ID` does not change the gcloud `core/project` property, so `--project="${CLUSTER_PROJECT_ID}"` is added to the three create commands.
 - Credentials: the source creates the database user `csbuser` with the sample password `csbpassword` and uses `password: password` for the broker API in `config.yml`, which is stored in the Kubernetes Secret `csb-secret` in namespace `kf-csb`. It says to set a secure password for the default `root` user of Cloud SQL for MySQL and to replace the default user and password if desired. Document the database name and user, which are used in later steps.
 - `roles/cloudsql.admin` and `roles/redis.admin` are admin roles granted at project level so the broker can provision instances; the source describes them as the roles required to provision Cloud SQL for MySQL and Memorystore.
 - The Workload Identity member is `${CLUSTER_PROJECT_ID}.svc.id.goog[kf-csb/csb-user]`.
