@@ -54,8 +54,10 @@ Google Cloud (GCP) への移行ツールとハイブリッド基盤のスキル�
 skills/gcp-hybrid-migration/
   SKILL.md
   references/
+    migration-center-overview-discovery/   # 9 ページ
     migration-center-import-assets/        # 9 ページ
     migration-center-assessment-tco/       # 8 ページ
+    migration-center-planning-estimates/   # 8 ページ
     migrate-vms-overview-sources/          # 10 ページ
     migrate-vms-migrations/                # 7 ページ
     migrate-vms-disks-images/              # 7 ページ
@@ -69,7 +71,7 @@ skills/gcp-hybrid-migration/
     gdc-connected-vms-storage/             # 7 ページ
 ```
 
-手書きの 15 カテゴリが合計 139 ページ（全パート投入後の予定。本 PR の時点で収録済みは 13 カテゴリ・122 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 15 カテゴリが合計 139 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/migration/` のコマンド数: 26（リリーストラック合算）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `migrationcenter` / `vmmigration`。各メソッドの `Versions` 行で版を確認する
@@ -89,8 +91,10 @@ skills/gcp-hybrid-migration/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Migration Center の概要・有効化・discovery client のセットアップと管理・`mcdc` CLI の要件と収集（guest discovery・IP スキャン）・サービス境界 | migration-center-overview-discovery | [references/migration-center-overview-discovery/README.md](references/migration-center-overview-discovery/README.md) |
 | Azure / VMware / データベースの検出・RVTools や CSV のインポート・サーバー追加・資産の表示・収集データのエクスポート | migration-center-import-assets | [references/migration-center-import-assets/README.md](references/migration-center-import-assets/README.md) |
 | オフラインアセスメント・TCO レポート・移行 preferences・Quick TCO Estimator・インサイト・ネットワーク依存関係レポート | migration-center-assessment-tco | [references/migration-center-assessment-tco/README.md](references/migration-center-assessment-tco/README.md) |
+| RaMP（インセンティブ・ワークロードタグ・移行計画）・コスト見積もり・アセスメントルール・DB 移行 preferences・discovery client のトラブルシュート・インポートエラー | migration-center-planning-estimates | [references/migration-center-planning-estimates/README.md](references/migration-center-planning-estimates/README.md) |
 | Migrate to VM 5.0 のアーキテクチャ・ライフサイクル・対応 OS・サービス有効化・ターゲットプロジェクト・Shared VPC・VMware / Azure ソース作成・CSV での移行作成 | migrate-vms-overview-sources | [references/migrate-vms-overview-sources/README.md](references/migrate-vms-overview-sources/README.md) |
 | VM / VM グループの移行（test-clone・cut-over）・進捗の詳細・VMware Engine ソース・Migrate Connector・OS adaptation とそのエラー | migrate-vms-migrations | [references/migrate-vms-migrations/README.md](references/migrate-vms-migrations/README.md) |
 | ディスクの移行・未接続ディスク・image import・machine image import・CMEK・トラブルシュート | migrate-vms-disks-images | [references/migrate-vms-disks-images/README.md](references/migrate-vms-disks-images/README.md) |
@@ -103,7 +107,7 @@ skills/gcp-hybrid-migration/
 | GDC connected の設置要件・ハードウェア発注（コンソール / Hardware Management API）・machines / zones / node pools・ワークロードのデプロイ | gdc-connected-order-deploy | [references/gdc-connected-order-deploy/README.md](references/gdc-connected-order-deploy/README.md) |
 | GDC connected の VM 作成と管理・VM Runtime・ディスクとイメージ・Windows VM のアクセス・ストレージ・GPU・Google Cloud サービスへの接続 | gdc-connected-vms-storage | [references/gdc-connected-vms-storage/README.md](references/gdc-connected-vms-storage/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `migration-center-overview-discovery` / `migration-center-planning-estimates`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -145,6 +149,6 @@ skills/gcp-hybrid-migration/
 - Migrate to Virtual Machines は 5.0 のドキュメント（`migrate/virtual-machines/docs/5.0`）、Kf は 2.11 系（operator v2.11.31）を収録
 - gcloud は 593.0.0 の help（グループ `migration`。2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリ（全パート投入後の予定。本 PR の時点では 13 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
