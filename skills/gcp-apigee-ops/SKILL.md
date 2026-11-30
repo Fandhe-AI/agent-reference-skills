@@ -61,9 +61,10 @@ skills/gcp-apigee-ops/
     apigee-apim-operator-kubernetes/ # 10 ページ
     apigee-envoy-adapter/            # 7 ページ
     apigee-debug-trace-antipatterns/ # 12 ページ
+    apigee-troubleshoot-playbooks/   # 9 ページ
 ```
 
-手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 15 カテゴリ・143 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
+手書きの 16 カテゴリが合計 152 ページ（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
 
 ## 探索手順
 
@@ -73,7 +74,7 @@ skills/gcp-apigee-ops/
 2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`）→ overrides（`apigee-hybrid-install-overrides`）→ Helm の手順（`apigee-hybrid-install-helm-charts`）→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`）→ 運用（`apigee-hybrid-operations` / `apigee-hybrid-cassandra` / `apigee-hybrid-logging-metrics`）
 3. IAM ロール・権限（Apigee Connect）→ `references/iam/apigeeconnect.md`（後続 PR で投入）。Apigee 本体のロールは `apigee-admin-instances-users/apigee-roles-and-iam-conditions.md`
 4. gcloud コマンド・REST のメソッド → 本スキルには無い。`gcp-apigee` を引く
-5. エラーや障害 → `apigee-troubleshoot-playbooks`（後続 PR で投入）、デバッグ → `apigee-debug-trace-antipatterns`
+5. エラーや障害 → `apigee-troubleshoot-playbooks`、デバッグ → `apigee-debug-trace-antipatterns`
 
 ## タスク → カテゴリ マッピング
 
@@ -94,8 +95,9 @@ skills/gcp-apigee-ops/
 | Apigee Operator for Kubernetes のインストール・ポリシー追加・API key / quota・トラブルシュート・アンインストール | apigee-apim-operator-kubernetes | [references/apigee-apim-operator-kubernetes/README.md](references/apigee-apim-operator-kubernetes/README.md) |
 | Apigee Adapter for Envoy のインストール・運用・トラブルシュート・extension processor | apigee-envoy-adapter | [references/apigee-envoy-adapter/README.md](references/apigee-envoy-adapter/README.md) |
 | Debug セッション・オフライン Debug・ヘルスチェック・antipatterns・Apigee の非推奨を調べたい | apigee-debug-trace-antipatterns | [references/apigee-debug-trace-antipatterns/README.md](references/apigee-debug-trace-antipatterns/README.md) |
+| 504 / 503 のエラー・DNS 解決のタイムアウト・hybrid の API 呼び出し失敗・PSC ターゲットの接続・message processor | apigee-troubleshoot-playbooks | [references/apigee-troubleshoot-playbooks/README.md](references/apigee-troubleshoot-playbooks/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -135,6 +137,6 @@ skills/gcp-apigee-ops/
 - 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 15 カテゴリ）は公式ガイド由来の手書き
+- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリは公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している
 - 新しい hybrid の版・機能は公式ドキュメントで確認する
