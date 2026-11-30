@@ -77,6 +77,7 @@ Encourage teams to develop architecture blueprints that include cost estimates f
 
 ## Notes
 
+- Source inconsistency: the source recommends tools "that provide real-time insights into cloud spending", such as the Cloud Billing dashboard. Cloud Billing cost data is not real time: The Cloud Billing documentation (https://docs.cloud.google.com/billing/docs/how-to/budgets, retrieved 2026-11-30) states that "After you create a budget, it may take several hours before receiving the first email or Pub/Sub notification. Additionally, there is a delay between your use of Google Cloud resources, and the usage costs reporting to Cloud Billing." The programmatic notifications documentation (https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications, retrieved 2026-11-30) states that "Budget notifications are sent to the Pub/Sub topic multiple times per day with the current status of your budget." Treat Cloud Billing reports and budget alerts as delayed views of spending. The same applies to the "Real-time resource usage costs" bullet above. Cloud Billing is covered by gcp-foundation.
 - Billing, budgets, and labels as resource-hierarchy features belong to the `gcp-foundation` skill.
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Source: https://docs.cloud.google.com/architecture/framework/cost-optimization/foster-culture-cost-awareness (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

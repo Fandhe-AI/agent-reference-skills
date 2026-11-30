@@ -72,6 +72,7 @@ Focus area: governance.
 
 ## Notes
 
+- Source inconsistency: the source says Cloud Billing budgets and alerts "provide real-time insights into cloud spending". The Cloud Billing documentation (https://docs.cloud.google.com/billing/docs/how-to/budgets, retrieved 2026-11-30) states that "After you create a budget, it may take several hours before receiving the first email or Pub/Sub notification. Additionally, there is a delay between your use of Google Cloud resources, and the usage costs reporting to Cloud Billing." The programmatic notifications documentation (https://docs.cloud.google.com/billing/docs/how-to/budgets-programmatic-notifications, retrieved 2026-11-30) states that "Budget notifications are sent to the Pub/Sub topic multiple times per day with the current status of your budget." Budget alerts are based on delayed cost data and do not stop spending; do not rely on them to detect a sudden spending spike immediately. The same caution applies to the "real-time insight and notification" wording in the budgeting bullet above. Budgets are covered by gcp-foundation.
 - Billing, budgets, and quotas setup belongs to the `gcp-foundation` skill; GKE autoscaling to `gcp-gke`; Compute Engine MIGs and discounts to `gcp-compute`; Cloud Run to `gcp-run`.
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Source: https://docs.cloud.google.com/architecture/framework/operational-excellence/manage-and-optimize-cloud-resources (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
