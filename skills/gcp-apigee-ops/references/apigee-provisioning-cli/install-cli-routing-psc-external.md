@@ -105,7 +105,7 @@ gcloud compute url-maps create URL_MAP_NAME \
     --global --project="${PROJECT_ID}"
 ```
 
-Create an SSL certificate resource (Google-managed, recommended, needs a domain; or self-managed with local PEM files):
+Create an SSL certificate resource (Google-managed, recommended, needs a domain; or self-managed with local PEM files). Use the environment group hostname (`ENV_GROUP_HOSTNAME`, set in install-cli-instance-environment.md) as `DOMAIN`, or use a self-managed certificate issued for that hostname: the domain list of an existing Google-managed certificate cannot be changed (google-managed-certs.md in `gcp-load-balancing`).
 
 Adapted (not in the official docs): `--global` is added so the certificate is created as a global resource for the global load balancer (without `--global` or `--region`, gcloud may prompt for a region). Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -142,6 +142,19 @@ gcloud compute forwarding-rules create FWD_RULE \
     --target-https-proxy=PROXY_NAME \
     --ports=443 \
     --global --project="${PROJECT_ID}"
+```
+
+Point your domain at the load balancer. The source gives this as an "Important step" in the managed instance group option: "Go to the site, DNS host, or ISP where your DNS records are managed, and make sure your domain's DNS record resolves to the IP address of the Google Cloud load balancer." Here that is the address returned by `gcloud compute addresses describe ADDRESS_NAME` above, and the record is for `DOMAIN`, the environment group hostname used for the certificate, so that the certificate, the DNS A record and the environment group hostname match; the test call in install-cli-deploy-sample-proxy.md sends requests to `https://ENV_GROUP_HOSTNAME/...`. A Google-managed certificate becomes `ACTIVE` only after it is attached to the target HTTPS proxy and the domain's DNS points to the load balancer, so check its status after the DNS change:
+
+Snippet taken from https://docs.cloud.google.com/apigee/docs/api-platform/get-started/install-cli (managed instance group option, Step 8d).
+
+Adapted (not in the official docs): the certificate name is `CERTIFICATE`, the name used on this page, instead of `$CERTIFICATE_NAME`, and `--project="${PROJECT_ID}"` is added, as on the other commands on this page.
+
+```bash
+gcloud compute ssl-certificates describe CERTIFICATE \
+ --global \
+ --format="get(name,managed.status, managed.Status)" \
+ --project="${PROJECT_ID}"
 ```
 
 ### Regional external load balancer
@@ -197,7 +210,7 @@ gcloud compute url-maps create URL_MAP_NAME \
   --project="${PROJECT_ID}"
 ```
 
-Self-managed SSL certificate (Google-managed certificates are not supported here), target HTTPS proxy, address and forwarding rule (the network tier must be `STANDARD`):
+Self-managed SSL certificate (Google-managed certificates are not supported here), target HTTPS proxy, address and forwarding rule (the network tier must be `STANDARD`). `LB_CERT` should be a certificate issued for the environment group hostname (`ENV_GROUP_HOSTNAME`):
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -245,6 +258,8 @@ gcloud compute forwarding-rules create FWD_RULE \
   --target-https-proxy-region="${RUNTIME_LOCATION}" --project="${PROJECT_ID}"
 ```
 
+Point your domain at the load balancer, as in the global variant: make sure the DNS record of the environment group hostname (`ENV_GROUP_HOSTNAME`) resolves to the regional address returned by `gcloud compute addresses describe ADDRESS_NAME` above. With `LB_CERT` issued for that hostname, clients calling `https://ENV_GROUP_HOSTNAME/...` can verify the certificate.
+
 ## Options / Props
 
 | Name | Description |
@@ -254,7 +269,7 @@ gcloud compute forwarding-rules create FWD_RULE \
 | `NETWORK_NAME` | Optional. Network in which the NEG or proxy-only subnet is created; if omitted, the `default` project network is used. If you specify `--network` for the NEG you must also specify `--subnet`. The regional forwarding rule uses the same network as the proxy-only subnet. |
 | `SUBNET_NAME` | NEG: subnet for private connectivity to the producer; it needs only one IP and only one PSC NEG is needed per region for Apigee. Regional variant: the name of the proxy-only subnet. |
 | `PROJECT_ID` | The project already associated with your Apigee organization, or a project in the `consumerAcceptList` given when the runtime instance was created. |
-| `DOMAIN` | Domain name of your load balancer (Google-managed certificate). |
+| `DOMAIN` | Domain name of your load balancer (Google-managed certificate). Use the environment group hostname (`ENV_GROUP_HOSTNAME`) and point its DNS A record at the load balancer address. |
 | `LB_CERT` / `LB_PRIVATE_KEY` | Paths to the PEM certificate and private key files of a self-managed certificate. |
 | `FWD_RULE` / `PROXY_NAME` / `URL_MAP_NAME` | Names of the forwarding rule, target HTTPS proxy and URL map. The URL map's default service (used when no host rule matches the requested hostname) is `BACKEND_SERVICE_NAME`. |
 
@@ -273,6 +288,7 @@ gcloud compute forwarding-rules create FWD_RULE \
 - Corrected from the official docs: in the global variant, `gcloud compute ssl-certificates create` (both forms) and `gcloud compute target-https-proxies create` have neither `--global` nor `--region`; the gcloud 593.0.0 help says of `--region` for both commands "If not specified, you might be prompted to select a region (interactive mode only)." `--global` is added.
 - Corrected from the official docs: the regional `EXTERNAL_MANAGED` forwarding rule has no `--network`; the gcloud 593.0.0 help for `gcloud compute forwarding-rules create` says of `--network` (for `--load-balancing-scheme=EXTERNAL_MANAGED (regional)`) "If this field is not specified, the default network is used." `--network=NETWORK_NAME`, the network of the proxy-only subnet, is added.
 - Corrected from the official docs: the URL map commands use `--default-service=DEFAULT_BACKEND_SERVICE_NAME`, a name never created on the page, although the source says "A URL map must reference a default backend service. Set the backend service you just created as the default."; `BACKEND_SERVICE_NAME` is used.
+- Adapted from the official docs: the source's PSC external options reserve a public address but give no DNS step; the step is taken from the source's managed instance group option ("**Important step:** Go to the site, DNS host, or ISP where your DNS records are managed, and make sure your domain's DNS record resolves to the IP address of the Google Cloud load balancer.", linking https://cloud.google.com/load-balancing/docs/ssl-certificates/google-managed-certs#update-dns) and added to both variants. The same option notes "You can create multiple DNS A records for your environment group hostnames that all point to the same load balancer IP address." The `ACTIVE` condition for a Google-managed certificate (attached to a target proxy and DNS pointing to the load balancer) is from https://docs.cloud.google.com/load-balancing/docs/ssl-certificates/google-managed-certs (retrieved 2026-11-17; google-managed-certs.md in `gcp-load-balancing`).
 - Distance lines: PSC and proxy-only subnets by `gcp-networking`; load balancers and certificates by `gcp-load-balancing`; Compute Engine commands by `gcp-compute`.
 
 ## Related

@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/get-started/insta
 
 # Provision Apigee with the CLI: encryption keys and organization
 
-Step 5 of the command-line provisioning with VPC peering. Before creating the organization you create Cloud KMS key rings and keys (a runtime database encryption key, and for data residency control plane and consumer data keys), grant the Apigee Service Agent access to them, then create the organization with the Apigee organizations API. This page applies to **Apigee**, but not to **Apigee hybrid**; Apigee Edge is documented separately.
+Step 5 of the command-line provisioning with VPC peering. Before creating the organization you create Cloud KMS key rings and keys (a runtime database encryption key; with data residency also an API consumer data encryption key, plus a control plane encryption key when the control plane location is `us` or `eu`), grant the Apigee Service Agent access to them, then create the organization with the Apigee organizations API. This page applies to **Apigee**, but not to **Apigee hybrid**; Apigee Edge is documented separately.
 
 ## Signature / Usage
 
@@ -96,9 +96,16 @@ Error the source describes (use the project number, not the project name, in the
 INVALID_ARGUMENT: Role roles/cloudkms.cryptokms.cryptoKeyEncrypterDecrypter is not supported for this resource.
 ```
 
-### Control plane and consumer data keys (data residency only)
+### Consumer data and control plane keys (data residency only)
 
-Only required if you selected `us (multiple regions in us)` or `eu (multiple regions in European Union)` as your control plane hosting jurisdiction; otherwise go straight to creating the organization.
+Without data residency, skip this subsection and go to creating the organization. With data residency, the keys depend on the control plane location:
+
+| Control plane location | Keys to create in this subsection | Organization request |
+|---|---|---|
+| `us (multiple regions in us)` or `eu (multiple regions in European Union)` | Control plane key and consumer data key (all commands below) | Data residency request with `controlPlaneEncryptionKeyName` and `apiConsumerDataEncryptionKeyName` |
+| Any other control plane location | Consumer data key only: skip the commands that use `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` / `CONTROL_PLANE_KEY_ID` | Data residency request without `controlPlaneEncryptionKeyName` |
+
+The source says this step "is only required if you selected `us (multiple regions in us)` or `eu (multiple regions in European Union)` as your control plane hosting jurisdiction"; that applies to the control plane key only, and the consumer data key is still created for other control plane locations (see Notes).
 
 ```bash
 CONTROL_PLANE_LOCATION=YOUR_CONTROL_PLANE_LOCATION
@@ -184,7 +191,7 @@ CONTROL_PLANE_KEY_ID=YOUR_CONTROL_PLANE_KEY_ID
 CONSUMER_DATA_KEY_ID=YOUR_CONSUMER_DATA_KEY_ID
 ```
 
-Grant the Apigee Service Agent access to both keys:
+Grant the Apigee Service Agent access to the keys (the control plane key only for `us` / `eu`):
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -227,7 +234,7 @@ curl "https://apigee.googleapis.com/v1/organizations?parent=projects/$PROJECT_ID
   }'
 ```
 
-Data residency (`REGIONAL_ENDPOINT` is the regional endpoint required to support data residency: `CONTROL_PLANE_LOCATION-apigee.googleapis.com` for data residency at rest only, or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` for advanced data residency, for example `us-apigee.googleapis.com` or `apigee.us.rep.googleapis.com`; see drz-concepts.md in the `apigee-provisioning` category):
+Data residency with control plane location `us` or `eu` (`REGIONAL_ENDPOINT` is the regional endpoint required to support data residency: `CONTROL_PLANE_LOCATION-apigee.googleapis.com` for data residency at rest only, or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` for advanced data residency, for example `us-apigee.googleapis.com` or `apigee.us.rep.googleapis.com`; see drz-concepts.md in the `apigee-provisioning` category):
 
 ```bash
 curl "https://REGIONAL_ENDPOINT/v1/organizations?parent=projects/$PROJECT_ID"  \
@@ -239,6 +246,26 @@ curl "https://REGIONAL_ENDPOINT/v1/organizations?parent=projects/$PROJECT_ID"  \
     "runtimeType":"CLOUD",
     "billingType":"'"$BILLING_TYPE"'",
     "controlPlaneEncryptionKeyName":"'"$CONTROL_PLANE_KEY_ID"'",
+    "apiConsumerDataLocation":"'"$CONSUMER_DATA_REGION"'",
+    "apiConsumerDataEncryptionKeyName":"'"$CONSUMER_DATA_KEY_ID"'",
+    "authorizedNetwork":"'"$NETWORK_NAME"'",
+    "runtimeDatabaseEncryptionKeyName":"'"$RUNTIMEDB_KEY_ID"'"
+  }'
+```
+
+Data residency with any other control plane location (no control plane key; same `REGIONAL_ENDPOINT` forms):
+
+Adapted (not in the official docs): the data residency request above without `controlPlaneEncryptionKeyName`, which the Apigee v1 Discovery document says is "Only used for the data residency region \"US\" or \"EU\"."; nothing else is changed.
+
+```bash
+curl "https://REGIONAL_ENDPOINT/v1/organizations?parent=projects/$PROJECT_ID"  \
+  -H "Authorization: Bearer $AUTH" \
+  -X POST \
+  -H "Content-Type:application/json" \
+  -d '{
+    "name":"'"$PROJECT_ID"'",
+    "runtimeType":"CLOUD",
+    "billingType":"'"$BILLING_TYPE"'",
     "apiConsumerDataLocation":"'"$CONSUMER_DATA_REGION"'",
     "apiConsumerDataEncryptionKeyName":"'"$CONSUMER_DATA_KEY_ID"'",
     "authorizedNetwork":"'"$NETWORK_NAME"'",
@@ -321,9 +348,9 @@ curl -H "Authorization: Bearer $AUTH" https://apigee.googleapis.com/v1/organizat
 | `billingType` | Billing type of the organization (`PAYG` or `SUBSCRIPTION`). |
 | `authorizedNetwork` | The peering network from the service networking step. Shared VPC format: `projects/HOST_PROJECT_ID/global/networks/NETWORK_NAME`, for example `projects/my-sharedvpc-host/global/networks/mynetwork`. |
 | `runtimeDatabaseEncryptionKeyName` | ID of the application encryption key created above, structured like a file path, for example `projects/PROJECT_ID/locations/YOUR_RUNTIMEDBKEY_LOCATION/keyRings/YOUR_DB_KEY_RING_NAME/cryptoKeys/YOUR_DB_KEY_NAME`. |
-| `controlPlaneEncryptionKeyName` | Data residency: your control plane key ID. |
+| `controlPlaneEncryptionKeyName` | Data residency with control plane location `us` or `eu` only: your control plane key ID. Omit it for other control plane locations. |
 | `apiConsumerDataLocation` | Data residency: a sub-region for internal resources; see Data residency regions for supported values. |
-| `apiConsumerDataEncryptionKeyName` | Data residency: your consumer data region key ID. |
+| `apiConsumerDataEncryptionKeyName` | Data residency (any control plane location): your consumer data region key ID. |
 
 ### Key variables
 
@@ -331,7 +358,7 @@ curl -H "Authorization: Bearer $AUTH" https://apigee.googleapis.com/v1/organizat
 |------|---------|
 | `RUNTIMEDBKEY_LOCATION` | Physical location of the runtime database key ring and key. It can be the same as `$RUNTIME_LOCATION` (a region); there may be a performance benefit if they match. For multi-region in the US the source recommends `us` if possible, otherwise `nam4`. |
 | `RUNTIMEDB_KEY_RING_NAME` | Key ring name, unique to your organization. A second or subsequent region cannot reuse another key ring's name. |
-| `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` | Key ring and key for control plane encryption. |
+| `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` | Key ring and key for control plane encryption (control plane location `us` or `eu` only). |
 | `CONSUMER_DATA_KEY_RING_NAME` / `CONSUMER_DATA_KEY_NAME` | Key ring and key for consumer data region encryption. |
 
 ## Notes
@@ -348,7 +375,7 @@ curl -H "Authorization: Bearer $AUTH" https://apigee.googleapis.com/v1/organizat
 - The Apigee v1 Discovery document describes the organization's `analyticsRegion` as "Required. DEPRECATED: This field will eventually be deprecated and replaced with a differently-named field. Primary Google Cloud region for analytics data storage."; the data residency request body omits it, as the source does.
 - Deprecated: the Apigee v1 Discovery document describes `caCertificate` as "Output only. Deprecated: Use `ca_certificates` instead." and `subscriptionType` as "Output only. DEPRECATED: This will eventually be replaced by BillingType."; the response example still shows both, as the source writes it.
 - The Apigee v1 Discovery document describes the organization's `name` as "Output only. Name of the Apigee organization."; the request body sends it, as the source writes it.
-- The Apigee v1 Discovery document says `controlPlaneEncryptionKeyName` is "Only used for the data residency region \"US\" or \"EU\"."; the cmek-concepts page of the `apigee-provisioning` category lists the error "Multi-region control plane key is not valid for this control plane instance. Specify only the \"apiConsumerDataEncryptionKeyName\" field." The data residency body above sends both keys, as the source writes it.
+- Corrected from the official docs: the source skips the whole control plane and consumer data key step unless the control plane location is `us` or `eu`, yet its data residency request always sends `apiConsumerDataEncryptionKeyName` with `$CONSUMER_DATA_KEY_ID`. The cmek-concepts page (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/cmek-concepts, retrieved 2026-11-30; cmek-concepts.md in the `apigee-provisioning` category) says of the control plane encryption key "Apigee uses this key only for those control plane locations" (the `us` and `europe` multi-regions), of the API consumer data encryption key "Apigee uses this key only with data residency", and lists the error "Multi-region control plane key is not valid for this control plane instance. Specify only the \"apiConsumerDataEncryptionKeyName\" field." for a control plane that exists only in a single region. The Apigee v1 Discovery document says `controlPlaneEncryptionKeyName` is "Only used for the data residency region \"US\" or \"EU\"." So for other control plane locations this page creates the consumer data key only and adds a request without `controlPlaneEncryptionKeyName`.
 - Corrected from the official docs: the source gives the Shared VPC format as `projects/HOST_PROJECT_ID/REGION/networks/NETWORK_NAME` (the Apigee v1 Discovery document likewise writes `projects/{host-project-id}/{region}/networks/{network-name}` for `authorizedNetwork`), but both give the example `projects/my-sharedvpc-host/global/networks/mynetwork`; VPC networks are global resources whose path is `projects/{project}/global/networks/{network}` (Compute Engine `compute.v1` Discovery document, `networks.get`), and the Shared VPC page uses `projects/$HOST_PROJECT/global/networks/$NETWORK` (https://docs.cloud.google.com/apigee/docs/api-platform/system-administration/shared-vpcs). `global` is shown.
 - Adapted from the official docs: the source defines `REGIONAL_ENDPOINT` only as "the regional endpoint required to support data residency"; the two host forms are taken from https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Distance lines: Cloud KMS and CMEK are covered by `gcp-security`; Apigee API proxy development by `gcp-apigee`; Terraform by `gcp-iac`.

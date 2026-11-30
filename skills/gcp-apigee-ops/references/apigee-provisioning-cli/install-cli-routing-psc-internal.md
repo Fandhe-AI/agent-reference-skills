@@ -165,6 +165,8 @@ gcloud compute forwarding-rules create FWD_RULE \
 --subnet="${SUBNET_NAME}"
 ```
 
+The source gives no DNS step for internal routing. Clients inside your VPC network can call the internal load balancer IP (`gcloud compute addresses describe ADDRESS_NAME` above) with the environment group hostname in the `Host` header, in the same way as TLS option #1 on accessing-internal-proxies.md in the `apigee-provisioning` category. For a certificate issued for the environment group hostname rather than the IP, that page uses curl's `--resolve` form with the hostname and the load balancer IP.
+
 ## Options / Props
 
 | Name | Description |
