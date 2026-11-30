@@ -36,12 +36,12 @@ These errors prevent you from uploading your infrastructure data.
 | Any column | Unexpected column | Unable to find column mapping for `COLUMN_NAME` | The cell is ignored. |
 | MachineId | Missing column | Missing field(s) which can uniquely identify the Asset | Every row shows the error message, and the row is not parsed. |
 | MachineId | Empty UUID | Missing field(s) which can uniquely identify the Asset | The row is not parsed. |
-| PrimaryMACAddress | None, `AA-BB-CC-DD-EE-FF` or `AA:BB:CC:DD:EE:FF` formats | Unexpected MAC address `INPUT_MAC`, want pattern "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$" | The cell is ignored. |
+| PrimaryMACAddress | Not in the `AA-BB-CC-DD-EE-FF` or `AA:BB:CC:DD:EE:FF` format (does not match the pattern in the message) | Unexpected MAC address `INPUT_MAC`, want pattern "^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$" | The cell is ignored. |
 | TotalDiskAllocatedGiB | Non float | Invalid syntax | The cell is ignored. |
 | TotalDiskAllocatedGiB | Negative float | Unexpected negative value `INPUT_VALUE` | The cell is ignored. |
 | TotalDiskUsedGiB | Non float | Invalid syntax | The cell is ignored. |
 | TotalDiskUsedGiB | Negative float | Unexpected negative value `INPUT_VALUE` | The cell is ignored. |
-| TotalDiskUsedGiB | Not higher than Allocated | "TotalDiskUsedGiB" is higher than "TotalDiskAllocatedGiB" | The cell is ignored. |
+| TotalDiskUsedGiB | Higher than Allocated | "TotalDiskUsedGiB" is higher than "TotalDiskAllocatedGiB" | The cell is ignored. |
 | AllocatedProcessorCoreCount | Non int | Invalid syntax | The cell is ignored. |
 | AllocatedProcessorCoreCount | Negative int | Unexpected negative value `INPUT_VALUE` | The cell is ignored. |
 | MemoryGiB | Non float | Invalid syntax | The cell is ignored. |
@@ -62,7 +62,7 @@ These errors prevent you from uploading your infrastructure data.
 | SizeInGib | Negative float | Unexpected negative value `INPUT_VALUE` | The cell is ignored. |
 | UsedInGib | Non float | Invalid syntax | The cell is ignored. |
 | UsedInGib | Negative float | Unexpected negative value `INPUT_VALUE` | The cell is ignored. |
-| UsedInGib | Not higher than Size | "UsedInGib" is higher than "SizeInGib" | The cell is ignored. |
+| UsedInGib | Higher than Size | "UsedInGib" is higher than "SizeInGib" | The cell is ignored. |
 
 ### perfInfo file
 
@@ -102,6 +102,8 @@ These errors prevent you from uploading your infrastructure data.
 ## Notes
 
 - Snippet taken from https://docs.cloud.google.com/migration-center/docs/import-data-tables (validate step of the REST import job flow, `v1alpha1`). In that guide, after validation you read the import job (`GET` on the same `importJobs/IMPORT_JOB_ID`): state `READY` lets you continue; otherwise fix the job or files (this might require deleting or uploading files). The REST API is also described by the `migrationcenter` `v1alpha1` Discovery document.
+- Corrected from the official docs: the source's error cases read "Not higher than Allocated" (TotalDiskUsedGiB) and "Not higher than Size" (UsedInGib), while their error messages are `"TotalDiskUsedGiB" is higher than "TotalDiskAllocatedGiB"` and `"UsedInGib" is higher than "SizeInGib"`, and the template columns are the total capacity and the used space of the disk (https://docs.cloud.google.com/migration-center/docs/import-data-tables). The error case is the used value being higher than the capacity, as the messages say.
+- Corrected from the official docs: the source's PrimaryMACAddress error case reads "None, `AA-BB-CC-DD-EE-FF` or `AA:BB:CC:DD:EE:FF` formats", which lists the formats that the message's pattern `^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$` accepts. The error case is a value that does not match that pattern. Not confirmed: whether an empty value (the source's "None") raises this error; the pattern does not match an empty string.
 - Source: https://docs.cloud.google.com/migration-center/docs/troubleshooting/file-import-errors (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
