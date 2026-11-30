@@ -24,7 +24,7 @@ YOUR_API_NAME.endpoints.YOUR_PROJECT_ID.cloud.goog
 
 ### Version an API before the first deployment
 
-Snippet taken from https://docs.cloud.google.com/endpoints/docs/openapi/versioning-an-api (the configuration source page has no `info.version` example).
+Snippet taken from https://docs.cloud.google.com/endpoints/docs/openapi/versioning-an-api (the configuration source page has no `info.version` example). The snippet shows a second major version; for the first deployment set `version` to `1.0` and `basePath` to `/v1`.
 
 ```yaml
 info:

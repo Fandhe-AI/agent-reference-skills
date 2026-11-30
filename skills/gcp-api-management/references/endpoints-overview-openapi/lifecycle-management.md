@@ -33,10 +33,10 @@ http://echo-api.endpoints.my-project.cloud.goog/v2/echo
 
 | Purpose | Example |
 |---|---|
-| Versioning the API | `my-api.endpoints.my‐project.cloud.goog/v1/echo` |
+| Versioning the API | `my-api.endpoints.my-project.cloud.goog/v1/echo` |
 | Development/test instances (each developer, own project) | `my-api.endpoints.dan-dev-project.cloud.goog/v1/echo` |
-| Staging | `my-api.endpoints.my‐project-staging.cloud.goog/v1/echo` |
-| Private alpha, own project (highest isolation) | `my-api.endpoints.my‐project-alpha.cloud.goog/v2alpha/echo` |
+| Staging | `my-api.endpoints.my-project-staging.cloud.goog/v1/echo` |
+| Private alpha, own project (highest isolation) | `my-api.endpoints.my-project-alpha.cloud.goog/v2alpha/echo` |
 | Private alpha, same project as a separate service (restrict access to alpha customers) | `my-api-alpha.endpoints.my-project.cloud.goog/v2alpha/echo` |
 | Open alpha (same service and project, changed path) | `my-api.endpoints.my-project.cloud.goog/v2alpha/echo` |
 
@@ -48,6 +48,7 @@ http://echo-api.endpoints.my-project.cloud.goog/v2/echo
 - Staging: use a separate Google Cloud project so that shared project quotas cannot cause a production outage (an errant `for` loop in staging, for example). Name it clearly, for example the production project name with `-staging` and optionally `-prod` on production projects. Service names must be unique on Google Cloud: keep separate configuration files for staging and production, or change the service name per deployment.
 - Planning a different environment may mean changing the API or service name, creating a different project, or changing the served path.
 - The source also links a Java multiple-versions sample.
+- Corrected from the official docs: the source writes three of the example host names (`my‐project`, `my‐project-staging`, `my‐project-alpha`) with the Unicode hyphen U+2010 instead of the ASCII hyphen-minus; host names allow only the ASCII hyphen, so the page uses `-`.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/lifecycle-management (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/planning-cloud-projects (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

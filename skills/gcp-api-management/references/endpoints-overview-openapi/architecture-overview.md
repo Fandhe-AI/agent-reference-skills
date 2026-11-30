@@ -14,8 +14,10 @@ ESP or ESPv2 obtains its service configuration from Service Management on startu
 
 Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/endpoints/configs/describe (gcloud 593.0.0 help)
 
+Adapted (not in the official docs): the configuration ID is written `2017-01-01r0` (lower-case `r`), the format that `gcloud endpoints configs list` returns.
+
 ```bash
-gcloud endpoints configs describe --service=my-service 2017-01-01R0
+gcloud endpoints configs describe --service=my-service 2017-01-01r0
 ```
 
 ## Options / Props
@@ -50,6 +52,7 @@ gcloud endpoints configs describe --service=my-service 2017-01-01R0
 - Request routing: ESP or ESPv2 creates a trace token for Cloud Trace, matches the path against the API surface, performs authentication for the method, validates a JWT with the signer's public key and its audience field, and calls the Service Control API to validate an API key. Service Control checks the key and that the project associated with the key has enabled the API; an invalid key or a project that has not enabled the API is rejected and logged. On success the request, with all original headers plus a JWT validation header where appropriate, is forwarded to the backend; the response is returned to the caller and final timing information is sent to Trace.
 - The sidecar architecture on Kubernetes (ESP as a side-car container in front of the API container, `my-api` at `my-api.com` backed by a Kubernetes service) is the same for ESPv2. The source shows diagrams for the architecture and for Kubernetes.
 - Distance line: Service Control and Service Management REST and IAM pages are in `gcp-foundation`; load balancing is in `gcp-load-balancing`; Cloud Trace is in `gcp-observability`.
+- Adapted from the official docs: the help example writes the configuration ID as `2017-01-01R0`; the configuration ID format on the service name and configuration ID page (https://docs.cloud.google.com/endpoints/docs/openapi/get-service-name-config-id, retrieved 2026-11-30) is a date stamp followed by a lower-case `r` and the revision number (for example `2017-02-13r0`), see [get-service-name-config-id.md](./get-service-name-config-id.md). Not verified whether the upper-case form is rejected.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/architecture-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/endpoints/configs/describe (gcloud 593.0.0 help; the source page has no code of its own).
 

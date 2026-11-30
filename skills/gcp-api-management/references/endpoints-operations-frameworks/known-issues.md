@@ -59,7 +59,7 @@ The source's table of current Endpoints feature deprecations (columns Feature, D
 
 - Deprecation policy: "After an Endpoints feature has been officially deprecated, the feature continues to be available for at least the period of time defined in the terms of service. After this period of time, the feature or service is scheduled for shutdown." The deprecation policy applies only to the features or services listed in it.
 - Only these features are shut down; Cloud Endpoints for OpenAPI and gRPC with ESP / ESPv2 and Endpoints Frameworks version 2 are not part of these deprecations.
-- Details pages: `/endpoints/docs/deprecations/frameworks-v1-app-engine-standard` and `/endpoints/docs/deprecations/endpoints-portal-deprecation` under https://docs.cloud.google.com.
+- Details pages: https://docs.cloud.google.com/endpoints/docs/deprecations/frameworks-v1-app-engine-standard and https://docs.cloud.google.com/endpoints/docs/deprecations/endpoints-portal-deprecation.
 - The source's Python library fix lists `rsa==4.5` for Python 2.7 only; Endpoints Frameworks supports only Python 2.7.x.
 - Runtime status: the published `gcp-run` page for the App Engine standard support schedule (https://docs.cloud.google.com/appengine/docs/standard/lifecycle/support-schedule) lists Python 2.7 (`python27`) as a first-generation runtime with End of support 2024-01-31, Deprecated 2026-01-31 and Decommissioned 2027-01-31, and says of runtimes past end of support: "you can no longer create or update apps on these runtimes".
 - Snippet shapes: the paths example is shown by the source as a rejected document, not a recommended one.

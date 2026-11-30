@@ -48,17 +48,17 @@ gcloud endpoints services describe SERVICE_NAME
 
 | Problem | Where to go |
 |---|---|
-| Error from `gcloud endpoints services deploy` | Troubleshooting Endpoints configuration deployment (`/endpoints/docs/openapi/troubleshoot-config-deployment`) |
-| Proxy deployment on App Engine flexible environment | `/endpoints/docs/openapi/troubleshoot-aeflex-deployment` |
-| Proxy deployment on Compute Engine | `/endpoints/docs/openapi/troubleshoot-gce-deployment` |
-| Proxy deployment on GKE | `/endpoints/docs/openapi/troubleshoot-gke-deployment` |
+| Error from `gcloud endpoints services deploy` | [troubleshoot-config-deployment.md](../endpoints-overview-openapi/troubleshoot-config-deployment.md) |
+| Proxy deployment on App Engine flexible environment | https://docs.cloud.google.com/endpoints/docs/openapi/troubleshoot-aeflex-deployment |
+| Proxy deployment on Compute Engine | https://docs.cloud.google.com/endpoints/docs/openapi/troubleshoot-gce-deployment |
+| Proxy deployment on GKE | https://docs.cloud.google.com/endpoints/docs/openapi/troubleshoot-gke-deployment (the gRPC version is [troubleshoot-gke-deployment.md](../endpoints-grpc/troubleshoot-gke-deployment.md)) |
 | Error response to a request | [troubleshoot-response-errors.md](./troubleshoot-response-errors.md) |
 
 ## Notes
 
 - In most cases `gcloud endpoints services deploy` enables the required services. It completes successfully without enabling them if you used a third-party application such as Terraform and didn't include these services, or if you deployed to an existing project in which these services were explicitly disabled.
 - To determine `ENDPOINTS_SERVICE_NAME`: after deploying, the **Endpoints** page in the Cloud console lists names under **Service name**. For OpenAPI it is the `host` field of your OpenAPI spec; for gRPC it is the `name` field of your gRPC Endpoints configuration.
-- The instance running ESP needs permissions to call Service Management and Service Control. See the Cloud Run ESPv2 tutorial (`/endpoints/docs/openapi/set-up-cloud-run-espv2#configure_esp`), the Compute Engine tutorial (`/endpoints/docs/openapi/get-started-compute-engine-docker#checking_required_permissions`) and the GKE tutorial (`/endpoints/docs/openapi/get-started-kubernetes-engine#checking_required_permissions`).
+- The instance running ESP needs permissions to call Service Management and Service Control. See the Cloud Run ESPv2 tutorial ([set-up-cloud-run-espv2.md](../endpoints-openapi-espv2-deploy/set-up-cloud-run-espv2.md)), the Compute Engine tutorial (https://docs.cloud.google.com/endpoints/docs/openapi/get-started-compute-engine-docker#checking_required_permissions) and the GKE tutorial (https://docs.cloud.google.com/endpoints/docs/openapi/get-started-kubernetes-engine#checking_required_permissions).
 - "Proxy OAuth fails yet requests pass": make sure there is a `security` section that has your OAuth definition in your OpenAPI document (see the Getting started sample on GitHub).
 - Debug output can include request and response information from the server; do not paste it into public places without review.
 - Distance line: Service Usage (`gcloud services`) is covered by the `gcp-foundation` skill.

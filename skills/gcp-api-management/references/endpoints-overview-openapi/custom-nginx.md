@@ -135,6 +135,8 @@ template:
         - containerPort: 8081
 ```
 
+The block above is only the Pod `template` part of the Deployment; `kubectl create -f` needs the complete file, so start from the sample `k8s/esp_echo_custom_config_gke.yaml` in `GoogleCloudPlatform/endpoints-samples` and change it as shown. The ESP container also mounts the `nginx-ssl` Secret (holding `nginx.crt` and `nginx.key` for the `443` listener), which must exist in the same namespace before you start the service; the source does not show how to create it.
+
 Start the service:
 
 ```bash

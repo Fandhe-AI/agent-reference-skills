@@ -16,6 +16,8 @@ If you don't see the method you are calling in the `paths` section of your OpenA
 x-google-allow: all
 ```
 
+With this flag, every call, with or without an API key or user authentication, passes through ESP to your API, so adding the missing method to `paths` is the safer fix.
+
 ### App Engine flexible `BAD_GATEWAY` (502) out of memory
 
 Look in `vm.syslog` for an entry like:

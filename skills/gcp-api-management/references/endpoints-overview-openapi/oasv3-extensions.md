@@ -12,9 +12,11 @@ Google-specific extensions to the OpenAPI specification 3.x that configure the g
 
 Only one server entry can use `x-google-endpoint`. The base path set on that server is used for the API; this sets `v1` as the base path:
 
+Adapted (not in the official docs): the host is written `API_NAME.endpoints.PROJECT_ID.cloud.goog`, the Endpoints `cloud.goog` service name form, instead of the source's `API_NAME.apigateway.PROJECT_ID.cloud.goog`.
+
 ```yaml
 servers:
-  - url: https://API_NAME.apigateway.PROJECT_ID.cloud.goog/v1
+  - url: https://API_NAME.endpoints.PROJECT_ID.cloud.goog/v1
     x-google-endpoint: {}
 ```
 
@@ -97,7 +99,8 @@ servers:
 ## Notes
 
 - Setting `allowCors` to `true` enables Cross-Origin Resource Sharing (CORS) for the backend.
-- Limitations of these extensions are in the OpenAPI 3.x limitations page of this category. The example in the source uses the `apigateway.PROJECT_ID.cloud.goog` host form, which is how the source writes it on this Endpoints page.
+- Limitations of these extensions are in the OpenAPI 3.x limitations page of this category.
+- Corrected from the official docs: the example writes the server URL as `https://API_NAME.apigateway.PROJECT_ID.cloud.goog/v1`. For Endpoints, the configuration page (https://docs.cloud.google.com/endpoints/docs/openapi/configure-endpoints, retrieved 2026-11-30) gives the `cloud.goog` service name as `YOUR_API_NAME.endpoints.YOUR_PROJECT_ID.cloud.goog` (see [configure-endpoints.md](./configure-endpoints.md)), and the OpenAPI 3.x limitations page uses `https://my-api.endpoints.my-project-id.cloud.goog`; the page uses the `endpoints` form.
 - The same extension set is also documented for API Gateway; see the API Gateway pages in `gcp-api-management` for that product.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/oasv3-extensions (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

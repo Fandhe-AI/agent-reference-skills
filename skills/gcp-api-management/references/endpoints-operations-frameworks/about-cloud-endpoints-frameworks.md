@@ -6,6 +6,8 @@ source: https://docs.cloud.google.com/endpoints/docs/frameworks/about-cloud-endp
 
 Cloud Endpoints Frameworks is a web framework for the App Engine standard Python 2.7 and Java 8 runtime environments. It provides tools and libraries to generate REST APIs and client libraries. You add metadata (annotations in Java, decorators in Python) that defines the API surface. Endpoints Frameworks has a built-in API gateway for API management instead of using ESP. This page also merges the comparison with the Extensible Service Proxy (ESP) and the Python-specific overview.
 
+The Python 2.7 and Java 8 runtimes are past end of support on App Engine standard (see the runtime status in the Notes); for a new API on App Engine standard, ESPv2 for OpenAPI is also supported (see [about-cloud-endpoints.md](../endpoints-overview-openapi/about-cloud-endpoints.md)).
+
 ## Signature / Usage
 
 Python decorators (the `@` lines) define the API surface:
@@ -53,7 +55,8 @@ def echo(self, request):
 
 ## Notes
 
-- Endpoints Frameworks is the only way to get API management functionality, such as monitoring, logging and API keys, on the App Engine standard environment. On Compute Engine, GKE, App Engine flexible or other environments, your services must run behind ESP.
+- Endpoints Frameworks is the API management built into the App Engine standard Python 2.7 and Java 8 runtimes. It is not the only option for App Engine standard: ESPv2 for OpenAPI supports App Engine standard (generations 1 and 2) by running on Cloud Run as a remote proxy in front of the backend (see [about-cloud-endpoints.md](../endpoints-overview-openapi/about-cloud-endpoints.md) and [architecture-overview.md](../endpoints-overview-openapi/architecture-overview.md)). For a new API, use ESPv2, because the Frameworks runtimes are past end of support (see the runtime status below). On App Engine flexible your services run behind ESP; on Compute Engine, GKE and other environments, behind ESP or ESPv2 (see the platform table in about-cloud-endpoints.md).
+- Source inconsistency: the source says "Endpoints Frameworks is the only way to get API management functionality, such as monitoring, logging, and API keys, on the App Engine standard environment." The Endpoints overview (https://docs.cloud.google.com/endpoints/docs/openapi/about-cloud-endpoints, retrieved 2026-11-30) lists "App Engine standard (ESPv2 only)", and the architecture overview (https://docs.cloud.google.com/endpoints/docs/openapi/architecture-overview, retrieved 2026-11-30) says the ESPv2 remote proxy mode "is used to support applications running on serverless platforms such as Cloud Run, Cloud Run functions, and App Engine for standard environments".
 - Request path with API management: request to the Endpoints Management module, check request to Service Control, which checks API key / authentication if configured; a rejected request is refused, a permitted one is forwarded to Endpoints Frameworks, which routes it to your backend code. Metrics appear on the **Endpoints Services** page.
 - You cannot call a Cloud Endpoints API directly from a push task queue or a cron job.
 - Python development process: write the API code (wrap classes and exposed methods, create `Message` classes), create a web server to serve the API, generate the OpenAPI configuration and deploy it, optionally test locally, deploy, generate client libraries, write the client.

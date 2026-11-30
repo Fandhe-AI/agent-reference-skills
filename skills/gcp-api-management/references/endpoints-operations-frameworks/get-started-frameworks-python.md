@@ -6,6 +6,8 @@ source: https://docs.cloud.google.com/endpoints/docs/frameworks/python/get-start
 
 Tutorial: configure, deploy and send requests to a sample API using Cloud Endpoints Frameworks for Python, which is integrated with the App Engine standard Python 2.7 runtime. Billable components: Endpoints and App Engine (see their pricing pages).
 
+Runtime status: Python 2.7 (`python27`) on App Engine standard reached end of support on 2024-01-31, is deprecated from 2026-01-31 and is decommissioned on 2027-01-31; the App Engine support schedule says of runtimes past end of support "you can no longer create or update apps on these runtimes", so `gcloud app deploy` of this Python 2.7 sample may not be possible. For a new API on App Engine standard, use ESPv2 for OpenAPI (see [about-cloud-endpoints.md](../endpoints-overview-openapi/about-cloud-endpoints.md)).
+
 ## Signature / Usage
 
 ### Set up
@@ -13,6 +15,8 @@ Tutorial: configure, deploy and send requests to a sample API using Cloud Endpoi
 ```bash
 gcloud components update
 ```
+
+Make sure the `app-engine-python` and `app-engine-python-extras` gcloud components are installed (the source's App Engine standard Python setup).
 
 ```bash
 gcloud auth login
