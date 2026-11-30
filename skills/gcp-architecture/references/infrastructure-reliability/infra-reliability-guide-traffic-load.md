@@ -67,6 +67,7 @@ Load balancing improves reliability by routing traffic only to available resourc
 
 ## Notes
 
+- Source inconsistency: the source says "For GKE clusters that you provision in the Autopilot mode, GKE automatically scales the nodes and workloads based on the traffic" (also summarized in the Autoscaling by service table); the GKE documentation states that in Autopilot Google manages nodes and node scaling and provisions compute resources from your manifests (https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview, retrieved 2026-11-30), while changing the number of Pod replicas with load is the role of the Horizontal Pod Autoscaler (https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler, retrieved 2026-11-30). A Deployment with a fixed replica count does not follow traffic in Autopilot; configure a HorizontalPodAutoscaler for the workload. GKE autoscaling is covered by gcp-gke.
 - Source: https://docs.cloud.google.com/architecture/infra-reliability-guide/traffic-load (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
 - Managed Service for Apache Spark was formerly Dataproc.

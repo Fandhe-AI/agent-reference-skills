@@ -71,10 +71,11 @@ Google Cloud relies on Google Sign-In and integrates with Workspace and Cloud Id
 | External SAML IdP / authoritative source | External | Authentication / identity lifecycle |
 | Organization / folder / project | Google Cloud | Resource hierarchy |
 | Service account | Google Cloud | Google-owned domain email; belongs to a project |
-| Kubernetes service account | Google Cloud (GKE) | Cluster-local |
+| Kubernetes service account | Google Cloud (GKE) | Authenticates calls to the cluster's Kubernetes API; cannot be used outside the cluster |
 
 ## Notes
 
+- Source inconsistency: the source says Kubernetes service accounts "are not recognized by any Google APIs" and that with Workload Identity "you can link a Kubernetes service account to a Google Cloud service account"; the GKE Workload Identity Federation documentation (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/workload-identity, retrieved 2026-11-30) states that with Workload Identity Federation for GKE you grant IAM roles directly to Kubernetes ServiceAccount principals (`principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/PROJECT_ID.svc.id.goog/subject/ns/NAMESPACE/sa/KSA_NAME`), and that linking a Kubernetes ServiceAccount to an IAM service account is an alternative for target APIs with limitations. Prefer direct IAM grants to the Kubernetes ServiceAccount principal; do not create an IAM service account and impersonation permissions only to reach Google APIs. Workload Identity Federation for GKE is covered by gcp-gke.
 - Source: https://docs.cloud.google.com/architecture/identity/overview-google-authentication (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Distance: IAM, resource hierarchy and Workforce Identity Federation product setup belong to `gcp-foundation`; GKE Workload Identity to `gcp-gke`.
