@@ -10,7 +10,7 @@ How to enable Workload Identity Federation for GKE for Apigee hybrid v1.17 so hy
 
 ### Prepare: overrides, gcloud project and cluster
 
-Required `overrides.yaml` setting for all installations (production installations also need `connectAgent.gsa`, `envs.gsa.runtime`, `envs.gsa.synchronizer`, `guardrails.gsa`, `logger.gsa`, `mart.gsa`, `metrics.gsa`, `watcher.gsa`, and `mintTaskscheduler.gsa` when using Monetization on v1.15.1 and later; non-production installations set `gcp.workloadIdentity.gsa`):
+Required `overrides.yaml` setting for all installations (production installations also need `connectAgent.gsa`, `envs[].gsa.runtime`, `envs[].gsa.synchronizer`, `guardrails.gsa`, `logger.gsa`, `mart.gsa`, `metrics.gsa`, `watcher.gsa`, and `mintTaskScheduler.gsa` when using Monetization on v1.15.1 and later; non-production installations set `gcp.workloadIdentity.gsa`):
 
 ```yaml
 gcp:
@@ -85,7 +85,7 @@ helm upgrade "${ENV_NAME}" apigee-env/ \
   --dry-run
 ```
 
-Sample of the printed commands (Cassandra):
+Run the `--dry-run` commands for all four charts (`apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env` for each environment), then run the printed commands. Sample of the printed commands (Cassandra):
 
 ```text
 gcloud iam service-accounts add-iam-policy-binding apigee-cassandra@PROJECT_ID.iam.gserviceaccount.com \
@@ -98,15 +98,58 @@ kubectl annotate serviceaccount apigee-cassandra-default \
       --namespace APIGEE_NAMESPACE
 ```
 
+Then apply the overrides to the charts, in this order, without `--dry-run`:
+
+Adapted (not in the official docs): the source shows these `helm upgrade` commands only with `--dry-run`, which applies nothing; they are shown here without it and with `--atomic`, as the Helm chart installation page applies each chart after its dry run (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), so that `gcp.workloadIdentity` and the `*.gsa` settings take effect before the key secrets are removed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+helm upgrade datastore apigee-datastore/ \
+  --namespace "${NAMESPACE}" \
+  --atomic \
+  -f OVERRIDES_FILE
+
+helm upgrade telemetry apigee-telemetry/ \
+  --namespace "${NAMESPACE}" \
+  --atomic \
+  -f OVERRIDES_FILE
+
+helm upgrade "${ORG_NAME}" apigee-org/ \
+  --namespace "${NAMESPACE}" \
+  --atomic \
+  -f OVERRIDES_FILE
+
+helm upgrade "${ENV_NAME}" apigee-env/ \
+  --namespace "${NAMESPACE}" \
+  --atomic \
+  --set env="${ENV_NAME}" \
+  -f OVERRIDES_FILE
+```
+
+Check that each component reports the `running` state:
+
+Adapted (not in the official docs): the state checks are taken from the Helm chart installation page (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts), with the namespace as `"${NAMESPACE}"`.
+
+```bash
+kubectl -n "${NAMESPACE}" get apigeedatastore default
+kubectl -n "${NAMESPACE}" get apigeetelemetry apigee-telemetry
+kubectl -n "${NAMESPACE}" get apigeeorg
+kubectl -n "${NAMESPACE}" get apigeeenv
+```
+
 ### Verify
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Run the test Pod as the Kubernetes service account you annotated (here `apigee-cassandra-default`, from the sample above). The output should list the bound Google service account (`GSA@PROJECT_ID.iam.gserviceaccount.com`) as the active account. Repeat the check with each other annotated Kubernetes service account you need to confirm:
+
+Adapted (not in the official docs): `--overrides` sets `serviceAccountName` so the test Pod runs as the annotated Kubernetes service account instead of the namespace's `default` service account (the same pattern as the Apigee APIM Operator install page). Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 kubectl run --rm -it --image google/cloud-sdk:slim \
-  --namespace "${NAMESPACE}" workload-identity-test\
+  --namespace "${NAMESPACE}" workload-identity-test \
+  --overrides='{ "apiVersion": "v1", "spec": { "serviceAccountName": "apigee-cassandra-default" } }' \
   -- gcloud auth list
 ```
+
+Only after the upgrades have completed and this check shows the Google service account, if upgrading from a previous install, clean up the secrets that contained service account private keys:
 
 Adapted (not in the official docs): the source calls `k get secrets`, an undefined alias, inside a destructive command; replaced with `kubectl get secrets`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -153,9 +196,11 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 - Applies to Apigee hybrid v1.17 on GKE only: "Workload Identity Federation for GKE is only available for hybrid installations on GKE."
 - Credential handling: with Workload Identity Federation for GKE you do not need to download service account private keys. Key files already downloaded can be deleted after enabling it (in most installations they reside in each component's chart directory).
 - Apigee hybrid requires IAM service account impersonation (the `*.gsa` properties in `overrides.yaml`), even though granting roles directly to a Kubernetes ServiceAccount principal (`principal://`) is the recommended practice for Workload Identity Federation for GKE.
-- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, and try it in a disposable project first.
+- Destructive: the `kubectl delete secrets` command removes every secret whose name matches `svc-account` in the namespace. Use it only when upgrading from a previous key-based install, only after the upgrades complete and the Workload Identity check succeeds for each annotated Kubernetes service account you rely on, and try it in a disposable project first.
 - Corrected from the official docs: the source wrote `$(k get secrets -n $NAMESPACE ...)`.
-- Source inconsistency: this page writes the property as `mintTaskscheduler.gsa`, as the source does; the overrides page writes the block as `mintTaskScheduler:` (capital `S`) in its templates (see install-create-overrides.md in the `apigee-hybrid-install-overrides` category).
+- Corrected from the official docs: the source lists the properties as `envs.gsa.runtime`, `envs.gsa.synchronizer` and `mintTaskscheduler.gsa`; the configuration property reference names them `envs[].gsa.runtime`, `envs[].gsa.synchronizer` and `mintTaskScheduler.gsa` (capital `S`), and the overrides templates write the block as `mintTaskScheduler:` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30).
+- Adapted from the official docs: the source shows the `helm upgrade` commands only with `--dry-run` (to print the binding commands) and never applies the charts; the real upgrades (`--atomic`, without `--dry-run`) and the `running` state checks were added from the Helm chart installation page (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30), and the secret cleanup is gated on the Workload Identity check passing.
+- Adapted from the official docs: the source's `kubectl run ... -- gcloud auth list` check runs as the namespace's `default` Kubernetes service account, which is not annotated; `--overrides` with `serviceAccountName` (as on https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-install, retrieved 2026-11-30) makes it test an annotated account. `kubectl run --help` notes that the override "Requires that the object supply a valid apiVersion field", so `"apiVersion": "v1"` is included.
 - The Console page "Kubernetes: Workloads Overview" may show an error status for `apigee-cassandra-backup` and `apigee-cassandra-restore` until Cassandra backup and restore are configured.
 - Left out: the source's log check `kubectl logs -n $NAMESPACE -l app=apigee=synchronizer,env=$ENV_NAME,org=$ORG_NAME apigee-synchronizer` has a malformed label selector (`app=apigee=synchronizer`), so it is not reproduced here; check the Synchronizer pod logs with a valid selector.
 - The source also shows zonal-cluster variants and node pool verification commands (`gcloud container node-pools describe`).

@@ -53,8 +53,10 @@ Verify that all pods and nodes are healthy:
 kubectl get pods -n APIGEE_NAMESPACE -l app=apigee-cassandra
 ```
 
+Adapted (not in the official docs): `--` added before the command and the JMX credentials passed, as in the source's later `nodetool status` check.
+
 ```bash
-kubectl -n APIGEE_NAMESPACE exec -it apigee-cassandra-default-0 nodetool status
+kubectl -n APIGEE_NAMESPACE exec -it apigee-cassandra-default-0 -- nodetool -u JMX_USER -pw JMX_PASSWORD status
 ```
 
 Set the new count (for example from 9 to 6):
@@ -94,6 +96,7 @@ The source lists `cassandra-data-apigee-cassandra-8`, `cassandra-data-apigee-cas
 ## Notes
 
 - Applies to Apigee hybrid v1.17.
+- Corrected from the official docs: the first health check is written `kubectl -n APIGEE_NAMESPACE exec -it apigee-cassandra-default-0 nodetool status`; current `kubectl` rejects a command without `--` ("exec [POD] [COMMAND] is not supported anymore. Use exec [POD] -- [COMMAND] instead", kubectl v1.33), so it uses the form of the source's later check, `-- nodetool -u JMX_USER -pw JMX_PASSWORD status`.
 - Horizontal: `replicaCount` must be a multiple of `3`; the default replication factor of all keyspaces is three, so scale replicas by a factor of three. Estimate proxy traffic, load test, and note that `replicaCount` can differ per region.
 - If you see `Error: UPGRADE FAILED: "datastore" has no deployed releases`, replace `upgrade` with `install` and run the command again.
 - Vertical: for production create at least two node pools, one stateful (Cassandra) and one stateless (runtime). The source recommends starting the Cassandra node pool with 8 CPU cores and 30 GB of memory; once the node pool is provisioned, these settings cannot be changed.

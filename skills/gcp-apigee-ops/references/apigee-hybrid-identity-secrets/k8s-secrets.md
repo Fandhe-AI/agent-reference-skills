@@ -70,7 +70,7 @@ A `credentials.properties` file in the secret holds `apikey=...`; read it with a
 
 - Applies to Apigee hybrid v1.17 only. The Kubernetes secret is environment scoped only; organization and proxy scoped secrets are not supported. The source describes it as an option alongside the key-value map (KVM) feature.
 - Timing: after creation it can take up to 90 seconds for the change to reach all clusters; message processors poll for secret changes every 30 seconds and update the cache when they detect one.
-- Updating: `kubectl` does not support updating Kubernetes secrets, so delete the existing secret and recreate it. Deleting the secret removes the data that running proxies read; try it in a disposable environment first.
+- Updating: the source says "`kubectl` does not support updating Kubernetes secrets" and has you delete the existing secret and recreate it. `kubectl` can update a secret in place: `kubectl edit --help` (kubectl v1.33) says the edit command "allows you to directly edit any API resource you can retrieve via the command-line tools". An in-place update avoids the gap between deletion and recreation; message processors pick up the change on their 30-second poll. Deleting the secret removes the data that running proxies read; try it in a disposable environment first.
 - Credential handling: the source's sample properties files hold example credentials (`username=admin`, `password=...`, an `apikey=...`); they are not reproduced here. Use your own values and keep them out of source control.
 - Corrected from the official docs: the source wrote `--from-file="filepath/cert-file.pem` (unbalanced quote).
 - The Assign Message policy is documented in `gcp-apigee` (policies).

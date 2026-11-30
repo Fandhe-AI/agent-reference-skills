@@ -86,7 +86,7 @@ skills/gcp-apigee-ops/
 - `gcp-apigee` — Apigee の開発側。gcloud・REST・API proxy・ポリシー等。本スキルは運用側で、機械生成は IAM `apigeeconnect` のみ
 - `gcp-api-management` — API 管理の隣接製品（API Gateway・API hub 等）。Apigee 本体は対象外
 - `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行系製品。Apigee hybrid の運用は本スキル
-- `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine
+- `gcp-vmware-engine` — Google Cloud VMware Engine
 - `gcp-networking` — VPC・Private Service Connect・Cloud NAT・Cloud DNS。本スキルは Apigee 側の設定のみ
 - `gcp-load-balancing` — Cloud Load Balancing・NEG・Cloud CDN。Apigee の外部ルーティングで使う MIG の LB は各手順の範囲のみ
 - `gcp-security` — Cloud KMS（CMEK）・VPC Service Controls・IAP・Cloud Armor

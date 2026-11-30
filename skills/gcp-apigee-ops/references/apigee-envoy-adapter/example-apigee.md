@@ -28,10 +28,10 @@ export AX_SERVICE_ACCOUNT=analytics_service_account  ## Optional
 
 Get an access token:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the source's `;echo $TOKEN` is removed so the access token is not printed to the terminal or captured in logs.
 
 ```bash
-TOKEN=$(gcloud auth print-access-token);echo "${TOKEN}"
+TOKEN=$(gcloud auth print-access-token)
 ```
 
 Provision (not upgrading). For Apigee hybrid, add `--namespace $NAMESPACE`:
@@ -152,6 +152,7 @@ curl -i http://localhost:8080/headers -H "HOST:httpbin.org" -H "x-api-key: $APIK
 - Analytics credentials: by default the adapter looks for default service account credentials in your Google Cloud project to send analytics data to Apigee. To use another service account, it must have the `apigee.analyticsAgent` role and its key is referenced in the provisioning command.
 - Upgrading: you must add `--force-proxy-install` to `provision`; this flag forces the Apigee proxy to be replaced with the latest proxy.
 - The Docker image runs as a non-root user; make sure it is granted read permission to the `config.yaml` file. The source says to use the latest version; the images shown are tagged `v2.0.3`.
+- Adapted from the official docs: the source runs `TOKEN=$(gcloud auth print-access-token);echo $TOKEN`; the `echo` is removed so the access token is not printed to the terminal or captured in logs.
 - The generated `config.yaml` contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect the file, so treat it as a credential. `TOKEN=$(gcloud auth print-access-token);echo $TOKEN` prints an access token to the terminal.
 - The test call must include the `HOST` header set to the remote service host that was set in the API product. Configure an API product and get an API key as described in [operation.md](./operation.md).
 - Uninstall: remove the adapter wherever it runs (natively or on Docker); delete the **remote-service** and **remote-token** proxies from your Apigee environment(s); remove unused API products or operations used by the Envoy adapter use cases. These deletions are irreversible; try them in a disposable project first.

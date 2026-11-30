@@ -39,8 +39,12 @@ apigee-cassandra-backup-1637176260-vj5cg          0/1     Completed   0         
 
 ### Check the backup logs
 
+Pass one backup pod name from the `kubectl get pods` output above as `BACKUP_POD_NAME`:
+
+Adapted (not in the official docs): the source passes `$(kubectl get pods -n APIGEE_NAMESPACE |grep apigee-cassandra-backup |awk '{print $1}')`, which expands to several pod names when more than one backup pod exists; one pod name is passed instead.
+
 ```bash
-kubectl logs  -n APIGEE_NAMESPACE $(kubectl get pods -n APIGEE_NAMESPACE |grep apigee-cassandra-backup |awk '{print $1}')
+kubectl logs -n APIGEE_NAMESPACE BACKUP_POD_NAME
 ```
 
 A successful backup produces output similar to:
@@ -88,6 +92,7 @@ kubectl logs -f apigee-cassandra-backup-1.6451.680-pff6s -n apigee
 
 - Applies to Apigee hybrid v1.17; the approach is the same for backups in Cloud Storage and on a remote server.
 - The backup job creates a `schema.cql` file, uploads it to your storage bucket, echoes the node to back up and uploads the data at the same time, and waits until all data is uploaded.
+- Corrected from the official docs: the source's log command passes `$(kubectl get pods -n APIGEE_NAMESPACE |grep apigee-cassandra-backup |awk '{print $1}')` to `kubectl logs`, which expands to several pod names when more than one backup pod is listed; a single `BACKUP_POD_NAME` is passed instead.
 - The source also shows a long sample log of a backup pod (snapshot and tarball file listings); it is omitted here.
 - Distance line: alerting on job failures with Cloud Monitoring is in `gcp-observability`.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/monitor-cassandra-backups (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

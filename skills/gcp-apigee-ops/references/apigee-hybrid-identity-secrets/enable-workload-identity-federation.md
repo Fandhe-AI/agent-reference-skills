@@ -140,10 +140,12 @@ Or as Kubernetes secrets:
 kubectl create secret -n APIGEE_NAMESPACE generic SECRET_NAME --from-file="client_secret.json=CREDENTIAL_CONFIGURATION_FILE"
 ```
 
+Adapted (not in the official docs): `serviceAccountRefs` replaced by `serviceAccountSecretRefs`, the environment property named in the configuration property reference.
+
 ```yaml
 envs:
 - name: ENVIRONMENT_NAME
-  serviceAccountRefs:
+  serviceAccountSecretRefs:
     runtime: runtime-workload-identity-secret
     synchronizer: synchronizer-workload-identity-secret
 ```
@@ -250,7 +252,7 @@ Non-production: `apigee-non-prod` goes into `apigee-operator/`, `apigee-datastor
 - Any or all components can use Workload Identity Federation (for example UDCA with it and Synchronizer with Google service accounts, or the reverse).
 - Source inconsistency: the source's embedded sample credential configuration JSON contains broken fragments (`"type": "external_account:,"`, a dangling `"service` line), so it is left out; take `audience` from a real generated file.
 - Source inconsistency: the Vault example uses `.apigee-synchronizer-credential-configuration.json` (leading dot) while the files are created as `apigee-synchronizer-credential-configuration.json`; kept verbatim, verify the file name.
-- Source inconsistency: the Kubernetes secrets example uses `envs[].serviceAccountRefs`, as the source writes it; the overrides page links the property reference entries `envs[].serviceAccountSecretRefs.synchronizer` and `envs[].serviceAccountSecretRefs.runtime` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides), and [storing-sa-keys-in-k8s-secrets.md](./storing-sa-keys-in-k8s-secrets.md) uses `serviceAccountSecretRefs`.
+- Corrected from the official docs: the source's Kubernetes secrets example uses `envs[].serviceAccountRefs`; the configuration property reference defines only `envs[].serviceAccountSecretRefs.runtime` and `envs[].serviceAccountSecretRefs.synchronizer` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), the overrides page links those entries (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides), and [storing-sa-keys-in-k8s-secrets.md](./storing-sa-keys-in-k8s-secrets.md) uses `serviceAccountSecretRefs`.
 - Source inconsistency: the Kubernetes service account table above has no UDCA row, while the Helm install page's Workload Identity Federation steps map the org-scoped UDCA Kubernetes service account `apigee-udca-ORG_NAME-ORG_HASH_ID` to the `apigee-udca` IAM service account (see the `wif-other-platforms-org.md` page of the `apigee-hybrid-install-helm-charts` category).
 - The source also shows the Console steps for enabling the Security Token Service API, a Non-prod service account listing, and a command to check roles of custom-named service accounts.
 - Corrected from the official docs: the source passes `--jwks-file="cluster-jwks.json"` to `gcloud iam workload-identity-pools providers create-oidc`; gcloud 593.0.0 rejects it ("unrecognized arguments: --jwks-file") and its help defines `--jwk-json-path=PATH_TO_FILE` ("Optional file containing jwk public keys"), so the example uses `--jwk-json-path`.

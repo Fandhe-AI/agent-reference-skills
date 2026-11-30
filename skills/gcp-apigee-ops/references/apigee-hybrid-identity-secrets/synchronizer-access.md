@@ -12,13 +12,11 @@ The Synchronizer in Apigee hybrid v1.17 polls the management plane and downloads
 
 Use the key of the "apigee-org-admin" service account (Apigee Org Admin role):
 
-```bash
-export GOOGLE_APPLICATION_CREDENTIALS=your_sa_credentials_file.json
-gcloud auth application-default print-access-token
-```
+Adapted (not in the official docs): the token is stored in `TOKEN` by command substitution instead of being printed and pasted into an `export` line.
 
 ```bash
-export TOKEN=ya29....Ts13inj3LrqMJlztwygtM
+export GOOGLE_APPLICATION_CREDENTIALS=your_sa_credentials_file.json
+export TOKEN="$(gcloud auth application-default print-access-token)"
 ```
 
 ### Set sync authorization (no data residency)
@@ -71,6 +69,7 @@ Output:
 
 - Applies to Apigee hybrid v1.17 only (the Apigee API reference says the method is available to Apigee hybrid only). Enable the Apigee API first (see the Enable APIs page).
 - Credential handling: the OAuth token is generated from a write-enabled Apigee Org Admin service account key JSON file; treat both the key file and `$TOKEN` as secrets and do not paste them into shared logs.
+- Adapted from the official docs: the source prints the token with `gcloud auth application-default print-access-token` and then has you copy it into `export TOKEN=ya29....Ts13inj3LrqMJlztwygtM`; the token is captured directly into `TOKEN` instead, so it is not printed to the terminal or captured in logs.
 - The service account added must have the **Apigee Synchronizer Manager** role.
 - Overwrite risk (Discovery document, `apigee` v1): `getSyncAuthorization` returns an ETag; "If you don't pass the ETag in the call to `setSyncAuthorization`, then the existing authorization is overwritten indiscriminately." The source's request body passes `identities` only, so it replaces the existing list; read the current ETag first when other service accounts are authorized.
 - If you use Terraform, the source suggests the `google_apigee_sync_authorization` resource instead of calling the API.

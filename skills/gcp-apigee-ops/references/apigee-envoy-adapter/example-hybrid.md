@@ -10,10 +10,10 @@ Deploy the Apigee Remote Service for Envoy into an Istio service mesh in the sam
 
 ### Provision Apigee hybrid
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the source's `;echo $TOKEN` is removed so the access token is not printed to the terminal or captured in logs.
 
 ```bash
-TOKEN=$(gcloud auth print-access-token);echo "${TOKEN}"
+TOKEN=$(gcloud auth print-access-token)
 ```
 
 ```bash
@@ -177,6 +177,7 @@ kubectl delete -f "${CLI_HOME}/samples/envoyfilter-sidecar.yaml"
 - Self-signed certificates: if your hybrid runtime installation is configured with self-signed TLS certificates for the virtual host, the source says you must use the `--insecure` flag with the `provision` command. This skips certificate verification for the provisioning call to the runtime; the source does not show the full command with the flag.
 - Not verified: the Apigee predefined roles page (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists no role named "API Creator" or "Deployer"; the role names in the Roles row are copied as the source writes them.
 - Upgrading: add `--force-proxy-install` to `provision`; it forces the Apigee proxy to be replaced with the latest proxy.
+- Adapted from the official docs: the source runs `TOKEN=$(gcloud auth print-access-token);echo $TOKEN`; the `echo` is removed so the access token is not printed to the terminal or captured in logs.
 - The command output is redirected to `config.yaml`, which contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect it, so treat it as a credential. `TOKEN=$(gcloud auth print-access-token);echo $TOKEN` prints an access token to the terminal.
 - The source applies the configuration to the cluster created in Step 1 of the Apigee hybrid `v1.14` install ("Create a cluster").
 - Deprecated: the "With ASM" step is kept as the source writes it. Anthos Service Mesh is now Cloud Service Mesh (see `gcp-gke`), and the Apigee hybrid release notes list "Support for customer-installed Anthos Service Mesh deprecated" for hybrid v1.9.0 (https://docs.cloud.google.com/apigee/docs/hybrid/release-notes, retrieved 2026-11-30).

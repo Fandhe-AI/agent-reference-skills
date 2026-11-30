@@ -89,7 +89,7 @@ NO_PROXY=127.0.0.1,localhost
 
 One adapter associated with one Apigee organization can service multiple environments. Set `tenant.env_name` to `"*"` in `config.yaml`:
 
-Adapted (not in the official docs): changed `env_name: "*""` to `env_name: "*"` (the source's extra quote makes the YAML invalid; the surrounding text says to set the value to `"*"`).
+Adapted (not in the official docs): changed `env_name: "*""` to `env_name: "*"` (the source's extra quote makes the YAML invalid; the surrounding text says to set the value to `"*"`), and `allow_unverified_ssl_cert: true` to `false` so the adapter verifies the TLS certificate of the Apigee runtime.
 
 ```yaml
 apiVersion: v1
@@ -103,7 +103,7 @@ data:
       remote_service_api: https://apitest.mydomain.net/remote-service
       org_name: my-org
       env_name: "*"
-      allow_unverified_ssl_cert: true
+      allow_unverified_ssl_cert: false
     analytics:
       collection_interval: 10s
     auth:
@@ -203,10 +203,11 @@ tenant:
 - Source inconsistency: the source tells you to open `$CLI_HOME/samples/apigee-envoy-adapter.yaml` but applies `$REMOTE_SERVICE_HOME/samples/apigee-envoy-adapter.yaml`; the commands are kept as written.
 - Corrected from the official docs: the source wrote `$REMOTE_SERVICE_HOME/apigee-remote-service-envoy --policy-secret '/new-mount_point_name` (no closing quote); the quote was added.
 - Corrected from the official docs: the source wrote `env_name: "*""` in the ConfigMap; it is now `env_name: "*"`.
+- Adapted from the official docs: the source's multi-environment ConfigMap sets `allow_unverified_ssl_cert: true`, which disables verification of the TLS certificate presented by the Apigee runtime; it is set to `false` here, as in the source's mTLS example. The source does not say how to make the adapter trust a self-signed runtime certificate; its `tenant.tls` example (see "mTLS between the adapter and the Apigee runtime") includes a `ca_file` setting.
 - Corrected from the official docs: the source's header-to-metadata example started with `    - name: envoy.filters.http.header_to_metadata` (one space deeper than the Lua example) followed by `     typed_config:`, which is invalid YAML; the extra space was removed.
 - All logging of `apigee-remote-service-envoy` is sent to stderr.
 - Suspected errors left as written: the token URLs differ across pages (`/remote-service/token` and `/remote-service/certs` in some samples, `/remote-token/token` and `/remote-token/certs` in others).
-- Multi-environment mode: if `env_name` in `config.yaml` is set to any value other than `"*"`, the adapter returns an error to Envoy and the request is denied when the adapter's `env_name` is not `"*"` or does not match the passed `apigee_environment` metadata. The example sets `allow_unverified_ssl_cert: true`, which disables verification of the TLS certificate presented by the Apigee runtime; the mTLS example shows `allow_unverified_ssl_cert: false`.
+- Multi-environment mode: if `env_name` in `config.yaml` is set to any value other than `"*"`, the adapter returns an error to Envoy and the request is denied when the adapter's `env_name` is not `"*"` or does not match the passed `apigee_environment` metadata.
 - Envoy messages such as "Audiences in Jwt are not allowed" or "Jwt issuer is not configured" come from requirements in your Envoy configuration that you may need to modify.
 - By default the `remote-token` API proxy is the identity provider (OAuth 2.0 client credentials grant). To use another identity provider, the source points to the Apigee Community article "Using your own Identity Provider with the Apigee Envoy Adapter".
 - The network proxy example embeds credentials in `HTTP_PROXY` / `HTTPS_PROXY` over plain `http://`; the proxy must be reachable from `apigee-remote-service-envoy`.
