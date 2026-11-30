@@ -19,6 +19,20 @@ gcloud auth application-default login
 gcloud container clusters create CLUSTER_NAME
 ```
 
+`kubectl` authenticates to GKE through `gke-gcloud-auth-plugin`. Check that the plugin is installed, and install it if the check fails (for gcloud CLI installs from apt or yum, see the `gcp-gke` skill for the package names):
+
+Adapted (not in the official docs): the plugin check and installation are added from the GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl).
+
+```bash
+gke-gcloud-auth-plugin --version
+```
+
+Adapted (not in the official docs): added from the same GKE page.
+
+```bash
+gcloud components install gke-gcloud-auth-plugin
+```
+
 ```bash
 gcloud container clusters get-credentials CLUSTER_NAME
 ```
@@ -112,6 +126,7 @@ curl http://localhost:8090/endpoints_status
 - Distance: GKE clusters and `gcloud container` are in `gcp-gke`.
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/troubleshoot-gke-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: after correcting `--service` in `deployment.yaml` for a Deployment that already exists, the source says to run `kubectl create -f deployment.yaml`; `kubectl create` does not update an existing resource, so the example uses `kubectl apply -f deployment.yaml`. kubectl v1.33.9 `kubectl apply --help` says "Apply a configuration to a resource by file name or stdin. The resource name must be specified. This resource will be created if it doesn't exist yet. To use 'apply', always create the resource initially with either 'apply' or 'create --save-config'." If the Deployment was first created with plain `kubectl create`, the last sentence of that help applies.
+- Adapted from the official docs: the source's steps for the `kubectl create` failure are `gcloud auth login` and `gcloud auth application-default login`, `gcloud container clusters create` and `gcloud container clusters get-credentials`; they do not include `gke-gcloud-auth-plugin`. The GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, retrieved 2026-11-16, as summarized in the `gcp-gke` skill) says that `kubectl` and other clients require `gke-gcloud-auth-plugin` and that the plugin is mandatory for Kubernetes 1.26 and later clients; Application Default Credentials alone do not set it up. The page adds the plugin check and installation (the `gcloud components install COMPONENT-IDS` syntax matches the gcloud 593.0.0 help).
 
 ## Related
 

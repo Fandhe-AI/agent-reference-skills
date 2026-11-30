@@ -10,7 +10,7 @@ Tutorial that configures and deploys a sample REST API (described with an OpenAP
 
 ### Install tools and create the cluster
 
-Update the gcloud CLI and Endpoints components, authorize gcloud, set the default project, install `kubectl`, and acquire Application Default Credentials (needed to authorize `kubectl`).
+Update the gcloud CLI and Endpoints components, authorize gcloud, set the default project, install `kubectl` and the `gke-gcloud-auth-plugin` that `kubectl` uses to authenticate to GKE, and acquire Application Default Credentials.
 
 ```bash
 gcloud components update
@@ -26,6 +26,20 @@ gcloud config set project YOUR_PROJECT_ID
 
 ```bash
 gcloud components install kubectl
+```
+
+`kubectl` authenticates to GKE through `gke-gcloud-auth-plugin`. Check that the plugin is installed, and install it if the check fails (for gcloud CLI installs from apt or yum, see the `gcp-gke` skill for the package names):
+
+Adapted (not in the official docs): the plugin check and installation are added from the GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl).
+
+```bash
+gke-gcloud-auth-plugin --version
+```
+
+Adapted (not in the official docs): added from the same GKE page.
+
+```bash
+gcloud components install gke-gcloud-auth-plugin
 ```
 
 ```bash
@@ -317,6 +331,26 @@ gcloud services enable ENDPOINTS_SERVICE_NAME
 
 For OpenAPI `ENDPOINTS_SERVICE_NAME` is the `host` value; for gRPC it is the `name` field of the gRPC Endpoints configuration.
 
+### Check the attached service account's permissions
+
+ESP and ESPv2 run as the attached service account (see Notes). Skip these grants only after checking that the attached service account holds the roles; otherwise add them. ESP and ESPv2 need the Service Controller role on the endpoint service configuration (not on the project):
+
+```bash
+gcloud endpoints services add-iam-policy-binding SERVICE_NAME \
+  --member serviceAccount:SERVICE_ACCOUNT_NAME@DEPLOY_PROJECT_ID.iam.gserviceaccount.com \
+  --role roles/servicemanagement.serviceController
+```
+
+They also need the Cloud Trace Agent role on the tracing project (`TRACING_PROJECT_ID`; in ESPv2 set with `--tracing_project_id`, default the deploying project):
+
+```bash
+gcloud projects add-iam-policy-binding TRACING_PROJECT_ID \
+  --member serviceAccount:SERVICE_ACCOUNT_NAME@DEPLOY_PROJECT_ID.iam.gserviceaccount.com \
+  --role roles/cloudtrace.agent
+```
+
+`SERVICE_NAME` is the endpoint service name and `SERVICE_ACCOUNT_NAME@DEPLOY_PROJECT_ID.iam.gserviceaccount.com` is the attached service account.
+
 ### Deploy the API backend and ESPv2
 
 Get cluster credentials for `kubectl` (replace `NAME` and `ZONE`):
@@ -453,9 +487,11 @@ x-google-endpoints:
 
 OpenAPI 3.x (top-level `servers.url` with `x-google-endpoint.target`):
 
+Adapted (not in the official docs): the `url` keeps the scheme (`https://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog`).
+
 ```yaml
 servers:
-  - url: "echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog"
+  - url: "https://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog"
     x-google-endpoint:
       target: "IP_ADDRESS"
 ```
@@ -508,13 +544,16 @@ With `target: "192.0.2.1"` the deploy creates an A-record resolving to that IP; 
 - Source inconsistency: the prose says to use the flag `--service_config_path`, while the example uses `--service_json_path`.
 - Adapted from the official docs: the source's download command is `curl -o "/tmp/service_config.json" -H ...` without `-f`; `-f` was added so an HTTP error response is not saved as the service config.
 - Source inconsistency: the DNS example in the source later refers to the A-record as `echo-api.endpoints.my-project-id.cloud.goog` while the example config uses `example-project-12345`. A separate source snippet for the OpenAPI 3.x `servers` object has `x-google-endpoint: {}` indented more deeply than `url`, which is not valid YAML; it is left out because the full OpenAPI 3.x document above already shows the `servers` object.
-- Permissions: ESP and ESPv2 run as the attached service account (the node service account on GKE, usually the Compute Engine default service account; with Workload Identity, the Google service account bound to the pod's Kubernetes service account). The source says the IAM role steps can be skipped if it is the Compute Engine default service account and the service configuration is in the same project, because that account "should have enough permissions"; skip them only after checking that the attached service account actually holds the roles (a default service account does not necessarily have them), and otherwise grant them, see `deploy-api-backend` and the IAM roles `roles/servicemanagement.serviceController` (on the endpoint service configuration) and `roles/cloudtrace.agent` (on the tracing project).
+- Permissions: ESP and ESPv2 run as the attached service account (the node service account on GKE, usually the Compute Engine default service account; with Workload Identity, the Google service account bound to the pod's Kubernetes service account). The source says the IAM role steps can be skipped if it is the Compute Engine default service account and the service configuration is in the same project, because that account "should have enough permissions"; skip them only after checking that the attached service account actually holds the roles (a default service account does not necessarily have them), and otherwise grant them with the commands under "Check the attached service account's permissions" (`roles/servicemanagement.serviceController` on the endpoint service configuration, `roles/cloudtrace.agent` on the tracing project).
 - The source note: for singular or smaller endpoint fleets use `--rollout_strategy=managed` with `SERVICE_NAME`; for large fleets, mount the service configuration.
 - Creating the GKE cluster and the Ingress external IP incur charges; use a disposable project and follow "Deleting an API and API instances" in the source to clean up.
 - Distance: GKE (clusters, Ingress, Workload Identity) is covered by `gcp-gke`; the `gcloud services` commands and Service Management / Service Control REST pages by `gcp-foundation`; DNS and Cloud DNS by `gcp-networking`.
 - Corrected from the official docs: in the OpenAPI 3.x document, `google_jwt` sets `x-google-auth.audiences` to a single string (`audiences: "echo.endpoints.sample.google.com"`); the OpenAPI 3.x extensions reference types `audiences` as `[string]` (https://docs.cloud.google.com/endpoints/docs/openapi/oasv3-extensions, retrieved 2026-11-30, see `oasv3-extensions.md`), and `google_id_token` in the same document uses a list, so it is written as a one-item list.
 - Corrected from the official docs: the `kubectl create configmap` example uses `--from-file=service_config.json:/tmp/service_config.json`. `kubectl create configmap --help` (kubectl v1.33.9) gives the form `[--from-file=[key=]source]`, and with `:` kubectl treats the whole value `service_config.json:/tmp/service_config.json` as one file path and fails to read it, so the key and path are separated with `=`.
 - Adapted from the official docs: the source creates the cluster before its "Installing and configuring required software" section (`gcloud auth login`, `gcloud config set project`); this page runs those commands first, so that `gcloud container clusters create` runs authorized and in the intended project.
+- Corrected from the official docs: the source says the Application Default Credentials user credentials "are needed to authorize `kubectl`". The GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, retrieved 2026-11-16, as summarized in the `gcp-gke` skill) says that `kubectl` and other clients require `gke-gcloud-auth-plugin` and that the plugin is mandatory for Kubernetes 1.26 and later clients; Application Default Credentials alone do not set it up. The page adds the plugin check and installation (the `gcloud components install COMPONENT-IDS` syntax matches the gcloud 593.0.0 help).
+- Corrected from the official docs: the OpenAPI 3.x DNS snippet writes `url: "echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog"` without a scheme, while the source's other OpenAPI 3.x examples write a full URL (`http://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog` in the sample document, `https://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog` in the configuration steps); without a scheme the value is not an absolute URL with a host. The page uses `https://` here, matching the HTTPS requests on this page (the full sample document above keeps the source's `http://`); keep the scheme of the `servers` entry in your own `openapi.yaml`.
+- Source inconsistency: the source says for the Service Controller role "The IAM role is on the endpoint service configuration, not on the project" and grants it with `gcloud endpoints services add-iam-policy-binding SERVICE_NAME`; the IAM role page for Service Management (https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement, retrieved 2026-11-14) lists, for Service Controller (`roles/servicemanagement.serviceController`), "Lowest-level resources where you can grant this role: - Project", and the OpenAPI Cloud Run tutorial (https://docs.cloud.google.com/endpoints/docs/openapi/set-up-cloud-run-espv2, retrieved 2026-11-30) grants it with `gcloud projects add-iam-policy-binding`. The page keeps the source's service-level command.
 
 ## Related
 

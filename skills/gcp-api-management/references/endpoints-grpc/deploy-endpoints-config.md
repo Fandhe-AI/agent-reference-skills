@@ -22,7 +22,19 @@ gcloud auth login
 gcloud auth application-default login
 ```
 
-The last command is needed only if you will deploy the API backend to Kubernetes or Kubernetes Engine; it acquires user credentials for Application Default Credentials, which authorize `kubectl`.
+The last command is needed only if you will deploy the API backend to Kubernetes or Kubernetes Engine; it acquires user credentials for Application Default Credentials. For GKE, `kubectl` also authenticates through `gke-gcloud-auth-plugin`. Check that the plugin is installed, and install it if the check fails (for gcloud CLI installs from apt or yum, see the `gcp-gke` skill for the package names):
+
+Adapted (not in the official docs): the plugin check and installation are added from the GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl).
+
+```bash
+gke-gcloud-auth-plugin --version
+```
+
+Adapted (not in the official docs): added from the same GKE page.
+
+```bash
+gcloud components install gke-gcloud-auth-plugin
+```
 
 ### Deploy the configuration
 
@@ -77,6 +89,7 @@ gcloud endpoints services deploy api_descriptor.pb api_config.yaml api_config_ht
 - The source also shows `gcloud config set project [YOUR-PROJECT-ID]`; that block is omitted because the square brackets are a shell glob and the equivalent `YOUR_PROJECT_ID` form is shown above.
 - Distance: Service Management / Service Control machine-generated REST and IAM pages are in `gcp-foundation`; the `gcloud endpoints services deploy` reference is in the machine-generated gcloud `endpoints` pages of this skill (https://docs.cloud.google.com/sdk/gcloud/reference/endpoints/services/deploy).
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/deploy-endpoints-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source runs `gcloud auth application-default login` to acquire user credentials for Application Default Credentials and says "The user credentials are needed to authorize `kubectl`." The GKE page "Install kubectl and configure cluster access" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, retrieved 2026-11-16, as summarized in the `gcp-gke` skill) says that `kubectl` and other clients require `gke-gcloud-auth-plugin` and that the plugin is mandatory for Kubernetes 1.26 and later clients; Application Default Credentials alone do not set it up. The page adds the plugin check and installation (the `gcloud components install COMPONENT-IDS` syntax matches the gcloud 593.0.0 help).
 
 ## Related
 

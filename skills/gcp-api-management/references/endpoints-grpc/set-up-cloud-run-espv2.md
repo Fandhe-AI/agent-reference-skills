@@ -102,6 +102,18 @@ gcloud run deploy CLOUD_RUN_SERVICE_NAME \
   --project ESPv2_PROJECT_ID
 ```
 
+Grant ESPv2 permission to call Service Management and Service Control. If the ESPv2 Cloud Run service was deployed without `--service-account`, it runs as the default compute service account; skip this step only after checking that the service account shown for the ESPv2 service on the Cloud Run page holds the role, and otherwise grant it to that account:
+
+Adapted (not in the official docs): the gRPC source has no such step; this grant is taken from the OpenAPI version of the same procedure (https://docs.cloud.google.com/endpoints/docs/openapi/set-up-cloud-run-espv2).
+
+```bash
+gcloud projects add-iam-policy-binding ESPv2_PROJECT_ID \
+       --member "serviceAccount:SERVICE_ACCOUNT" \
+       --role roles/servicemanagement.serviceController
+```
+
+Then allow ESPv2 to invoke the backend:
+
 ```bash
 gcloud run services add-iam-policy-binding BACKEND_SERVICE_NAME \
   --member "serviceAccount:ESPv2_PROJECT_NUMBER-compute@developer.gserviceaccount.com" \
@@ -128,6 +140,7 @@ python3 bookstore_client.py --host CLOUD_RUN_HOSTNAME --port 443 --use_tls true
 | `ESPv2_CLOUD_RUN_SERVICE_NAME` / `ESPv2_CLOUD_RUN_HOSTNAME` | Cloud Run service you reserved for ESPv2 and its hostname (for example `gateway-12345-uc.a.run.app`, no `https://`) |
 | `CLOUD_RUN_SERVICE_NAME` | in step 5, the same Cloud Run service name you used when you reserved the hostname in step 1 (`ESPv2_CLOUD_RUN_SERVICE_NAME`) |
 | `CLOUD_RUN_HOSTNAME` | the hostname component of the URL designated for the ESPv2 service on Cloud Run (the reserved `ESPv2_CLOUD_RUN_HOSTNAME`); used as `name` in `api_config.yaml`, in `gcloud services enable`, in the image tag and in the client `--host` |
+| `SERVICE_ACCOUNT` | service account shown for the ESPv2 service on the Cloud Run page (the default compute service account `ESPv2_PROJECT_NUMBER-compute@developer.gserviceaccount.com` if ESPv2 was deployed without `--service-account`) |
 | `CONFIG_ID` | service configuration ID created by `gcloud endpoints services deploy` |
 | `ESPv2_VERSION` | latest ESPv2 release, as used in the output image name |
 
@@ -155,6 +168,8 @@ python3 bookstore_client.py --host CLOUD_RUN_HOSTNAME --port 443 --use_tls true
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/set-up-cloud-run-espv2 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source runs `gcloud services enable CLOUD_RUN_HOSTNAME` in its API key section, before `gcloud endpoints services deploy`; the source's "Deploying the Endpoints configuration" section says `gcloud endpoints services deploy` "uses Service Management to create a managed service", so before the first deploy there is no service of that name to enable. The command is moved after the deploy.
 - Adapted from the official docs: the source passes `--project=ESPv2_PROJECT_ID` to `gcloud run deploy` but not to `gcloud endpoints services deploy`, `gcloud services enable` or `gcloud services list` (it asks you to confirm the default project with `gcloud config list project` instead); `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default. The page adds `--project=ESPv2_PROJECT_ID` to those commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
+- Adapted from the official docs: the gRPC source grants ESPv2 only `roles/run.invoker` on the backend. The OpenAPI version of the same procedure (https://docs.cloud.google.com/endpoints/docs/openapi/set-up-cloud-run-espv2, retrieved 2026-11-30) has a step "Grant ESPv2 permission to call Service Management and Service Control" that runs `gcloud projects add-iam-policy-binding ESPv2_PROJECT_ID` with `--role roles/servicemanagement.serviceController` for the service account of the ESPv2 Cloud Run instance, with the note "This step is not needed if ESPv2 Cloud Run instance is deployed without using the flag `--service-account`". The page adds the same step in the same form (a project-level binding in `ESPv2_PROJECT_ID`). The IAM page for Service Management (https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement, retrieved 2026-11-14) describes Service Controller (`roles/servicemanagement.serviceController`) as "Can check preconditions and report usage of a service during runtime" and lists Project as the lowest-level resource where it can be granted. A default service account does not necessarily hold the role, so the page checks the account before skipping the step.
+- Source inconsistency: this procedure grants `roles/servicemanagement.serviceController` on the project (`gcloud projects add-iam-policy-binding`), while the GKE tutorial (https://docs.cloud.google.com/endpoints/docs/openapi/get-started-kubernetes-engine-espv2, retrieved 2026-11-30) says "The IAM role is on the endpoint service configuration, not on the project" and uses `gcloud endpoints services add-iam-policy-binding SERVICE_NAME`; the IAM role page for Service Management (https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement, retrieved 2026-11-14) lists, for Service Controller (`roles/servicemanagement.serviceController`), "Lowest-level resources where you can grant this role: - Project". The page keeps the project-level binding of the OpenAPI Cloud Run source.
 
 ## Related
 
