@@ -537,7 +537,7 @@ DESCRIPTION
 
 EXAMPLES
     To describe a spec with the ID SPEC_ID for version VERSION_ID and API
-    my-api, run:
+    API_ID, run:
 
         $ gcloud apihub apis versions specs describe SPEC_ID \
             --version=VERSION_ID --api=API_ID --project=PROJECT_ID \

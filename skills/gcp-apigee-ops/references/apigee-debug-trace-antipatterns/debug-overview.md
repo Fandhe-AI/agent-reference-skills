@@ -6,7 +6,11 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/debug/trace-overv
 
 Debug is a tool for troubleshooting and monitoring API proxies running on Apigee. It shows the entire request/response flow of an API proxy, including all request/response parameters and the transformations applied to them at policy execution time. This page applies to **Apigee** and **Apigee hybrid** (Apigee Edge is documented separately). In previous versions of Apigee, the Debug tool was referred to as the Trace tool. The terms "debug data" and "debug session data" are used interchangeably.
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
+
+`TOKEN` in the commands on this page is your OAuth 2.0 access token; set it with `TOKEN="$(gcloud auth print-access-token)"`, which stores the token without printing it.
 
 ### Collection and transmission
 
@@ -56,6 +60,7 @@ curl "https://apigee.googleapis.com/v1/organizations/ORG/environments/ENV/apis/P
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Apigee hybrid v1.13.1: the new data pipeline is supported for newly created hybrid organizations with data residency enabled. For Hybrid 1.14 or later, the new data pipeline is the default for all Hybrid organizations regardless of whether data residency is enabled.
 - Debug data is not available in real time, because of the asynchronous nature of multiple pollings; there is a slight delay.
 - The source also shows a diagram of the hybrid debug architecture.

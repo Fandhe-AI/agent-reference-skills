@@ -29,7 +29,7 @@ The source notes that the type of `standard-rwo` is `pd-balanced`.
 
 ### Create an SSD StorageClass
 
-Save the following as `storageclass.yaml`. The name `apigee-sc` can be any name; the storage type is `pd-ssd`.
+Save the following as `storageclass.yaml`. The name `apigee-sc` can be any name; the storage type is `pd-ssd`. The provisioner `pd.csi.storage.gke.io` and the `pd-ssd` type are GKE (Compute Engine persistent disk) settings; on other platforms, such as Google Distributed Cloud on VMware, create an SSD-backed StorageClass with the storage driver of your platform instead of applying this file.
 
 ```yaml
 ---

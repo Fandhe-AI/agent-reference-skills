@@ -10,7 +10,7 @@ Risk assessment continuously evaluates API proxy configurations and calculates s
 
 ### Enable the add-on (needed for scores)
 
-Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/enable-security: the add-on is enabled with `setAddons`. If you add an environment after enabling Advanced API Security, you must run the enable command again before you can view scores for the new environment.
+Snippet taken from https://docs.cloud.google.com/apigee/docs/api-security/enable-security: the add-on is enabled with `setAddons`. If you add an environment after enabling Advanced API Security, you must run the enable command again before you can view scores for the new environment. The `integrationConfig` and `monetizationConfig` entries are the source's example of add-ons that are already enabled; read your current `addonsConfig` with `organizations.get` and send exactly those entries next to `apiSecurityConfig`, because the body fully replaces the add-ons configuration (an entry the organization does not have would be added).
 
 ```bash
 curl "https://apigee.googleapis.com/v1/organizations/ORG:setAddons" \

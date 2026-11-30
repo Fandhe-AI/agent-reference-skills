@@ -14,10 +14,12 @@ Select or create a Google Cloud project with billing enabled, note the project I
 
 ### Enable required services
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable apigateway.googleapis.com
-gcloud services enable servicemanagement.googleapis.com
-gcloud services enable servicecontrol.googleapis.com
+gcloud services enable apigateway.googleapis.com --project=PROJECT_ID
+gcloud services enable servicemanagement.googleapis.com --project=PROJECT_ID
+gcloud services enable servicecontrol.googleapis.com --project=PROJECT_ID
 ```
 
 ### Create an API config with gRPC
@@ -63,9 +65,11 @@ backend:
 Step 3. Replace `PROJECT_ID` in `name` with your project ID, and replace the `address` in `backend.rules` with the actual URL of the `python-grpc-bookstore-server` Cloud Run service (`HASH` is the unique hash generated when you created the service). Indentation matters: `name` must be at the same level as `type`.
 Step 4. Create the API config:
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
 gcloud api-gateway api-configs create CONFIG_ID \
---api=API_ID \
+--api=API_ID --project=PROJECT_ID \
 --grpc-files=api_descriptor.pb,api_config.yaml
 ```
 
@@ -79,10 +83,12 @@ gcloud api-gateway api-configs create grpc-config \
 
 ### Deploy an API gateway
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
 gcloud api-gateway gateways create GATEWAY_ID \
   --api=API_ID --api-config=CONFIG_ID \
-  --location=GCP_REGION
+  --location=GCP_REGION --project=PROJECT_ID
 ```
 
 For example:
@@ -95,9 +101,11 @@ gcloud api-gateway gateways create bookstore-grpc \
 
 View gateway details and note `defaultHostname`:
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
 gcloud api-gateway gateways describe GATEWAY_ID \
-  --location=GCP_REGION
+  --location=GCP_REGION --project=PROJECT_ID
 ```
 
 For example, a default hostname looks like:
@@ -171,6 +179,7 @@ python3 bookstore_client.py --host=my-gateway-a12bcd345e67f89g0h.uc.gateway.dev 
 - Container Registry: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown" (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr; see `gcp-devops`). Not verified: whether the sample image `gcr.io/endpointsv2/python-grpc-bookstore-server:2` is hosted on Artifact Registry. Images you build yourself go to Artifact Registry.
 - Distance line: deploying the Cloud Run backend is covered by `gcp-run`; enabling services by `gcp-foundation`.
 - Source: https://docs.cloud.google.com/api-gateway/docs/get-started-cloud-run-grpc (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source's examples pass `--project` (`--project=my-test-project`, `--project=my-project`) while its generic `gcloud services enable`, `gcloud api-gateway api-configs create`, `gateways create` and `gateways describe` commands do not; `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default. The page adds `--project=PROJECT_ID` to the generic commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
 
 ## Related
 

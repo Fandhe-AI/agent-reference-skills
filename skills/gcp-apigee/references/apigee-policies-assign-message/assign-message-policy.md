@@ -16,7 +16,9 @@ This overview page covers the full syntax, the default policy, the common attrib
 
 ### Syntax
 
-The source syntax block is copied as written, so it is a `text` fence: it contains `...` elisions, and a few tags in it do not match (see Notes).
+The source syntax block is a `text` fence because it contains `...` elisions and `--- or ---` separators.
+
+Adapted (not in the official docs): the mismatched closing tags in the `<GoogleIDToken>` / `<Audience>` and `<Version>` lines are corrected (see Notes).
 
 ```text
 <AssignMessage
@@ -129,8 +131,8 @@ The source syntax block is copied as written, so it is a `text` fence: it contai
 
     --- or ---
       <GoogleIDToken>
-        <Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>
-      </GoogleAccessToken>
+        <Audience ref='FLOW_VARIABLE_NAME'>TARGET_URL</Audience>
+      </GoogleIDToken>
     </Authentication>
     <FormParams>
       <FormParam name="FORMPARAM_NAME">FORMPARAM_VALUE</FormParam>
@@ -149,7 +151,7 @@ The source syntax block is copied as written, so it is a `text` fence: it contai
     </QueryParams>
     <StatusCode>HTTP_STATUS_CODE or {variable}</StatusCode>
     <Verb>[GET|POST|PUT|PATCH|DELETE|{variable}]</Verb>
-    <Version>[1.0|1.1|{variable}]</Verb>
+    <Version>[1.0|1.1|{variable}]</Version>
   </Set>
 
 </AssignMessage>
@@ -292,7 +294,7 @@ All child elements are optional. `<AssignMessage>` is required, type Complex obj
 ## Notes
 
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source inconsistency: the syntax block above is copied verbatim and contains tags that do not match, for example `<Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>` and `</GoogleAccessToken>` closing `<GoogleIDToken>`, and `<Version>[1.0|1.1|{variable}]</Verb>`. Use the per-element syntax blocks in the sibling pages as the reference for the correct nesting.
+- Corrected from the official docs: the source syntax block writes `<Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>`, closes `<GoogleIDToken>` with `</GoogleAccessToken>`, and writes `<Version>[1.0|1.1|{variable}]</Verb>`. The block uses `<Audience ref='FLOW_VARIABLE_NAME'>TARGET_URL</Audience>`, `</GoogleIDToken>` and `</Version>`; the source's `<Authentication>` section also writes the reference form as `<Audience ref='FLOW_VARIABLE_NAME'/>`.
 - The default policy template in the UI contains stubs for all operations (`<Properties/>`, `<Copy>`, `<Remove>`, `<Add>`, `<Set>`, `<AssignVariable>`, `<IgnoreUnresolvedVariables>`, `<AssignTo>`).
 - `<Remove>`d form parameters, headers and query parameters cannot be read after the policy flow completes unless their values were stored in variables (see the store-and-remove example).
 - The source also shows the AssignMessage examples for set / get variables and the ServiceCallout response header; they are covered in `assign-message-assign-variable.md` and `assign-message-assignto-custom-messages.md`. More examples are linked on GitHub (ApigeeSamples AssignMessage gist) and the policy `.xsd` schemas are in the `apigee/api-platform-samples` repository.

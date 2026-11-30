@@ -6,7 +6,11 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administra
 
 An instance is the runtime where your API project and related services are stored, and instances correspond to regions. Both Apigee (managed) and Apigee hybrid instances are displayed in the Apigee UI. This page applies to Apigee and Apigee hybrid ("View Apigee Edge documentation" is a separate product and is not covered). Hybrid instances are read-only in the UI: you create and manage them with the `helm` command-line tool.
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
+
+`AUTH` on this page holds the whole header, not only the token: the multi-region source page sets it with `export AUTH="Authorization: Bearer $(gcloud auth print-access-token)"`. The CLI installation pages in the `apigee-provisioning-cli` category set `AUTH` to the token alone, so set it again in this form before running these commands.
 
 ### Attach an environment to an instance (API)
 
@@ -63,6 +67,7 @@ curl -X POST -H "$AUTH" \
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - The instance creation operation is long-running and can take 20 minutes or more to complete.
 - Only one Apigee instance can be in a given Google Cloud region; deleting an instance removes it completely from its region. All environments must be attached to at least one instance for their proxies to function; deleting an instance removes the association for attached environments.

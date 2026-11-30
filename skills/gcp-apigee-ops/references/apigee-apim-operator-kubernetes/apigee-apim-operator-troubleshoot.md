@@ -8,6 +8,8 @@ How to check custom resource status, read GKE Gateway `ext-proc` and APIM Operat
 
 ## Signature / Usage
 
+`PROJECT_ID` is exported in apigee-apim-operator-install.md.
+
 ### Check custom resource status
 
 Every custom resource has a status object with `STATE` (values include `running` and `created`) and `ERRORMESSAGE`.

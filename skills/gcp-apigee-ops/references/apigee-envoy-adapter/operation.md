@@ -22,12 +22,12 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 JWT="$("${CLI_HOME}/apigee-remote-service-cli" token create -c config.yaml --id "${KEY}" --secret "${SECRET}")"
 ```
 
-Or with the standard OAuth token endpoint (the `Content-type` header is required). The response is written to `token-response.json`, which only you can read, instead of the terminal; the source does not show the response format. Set `JWT` from the token in that file without printing it, and delete the file when you no longer need it:
+Or with the standard OAuth token endpoint (the `Content-type` header is required). The response is written to a new file that only you can read (its path is in `TOKEN_RESPONSE_FILE`) instead of the terminal; the source does not show the response format. Set `JWT` from the token in that file without printing it, and delete the file when you no longer need it:
 
-Adapted (not in the official docs): the response is written to a file created with `umask 077` (`-o token-response.json`) instead of standard output.
+Adapted (not in the official docs): the response is written with `-o` to a new mode 600 file created by `mktemp`, whose path is kept in `TOKEN_RESPONSE_FILE`, instead of standard output.
 
 ```bash
-(umask 077 && curl https://org-env.apigee.net/remote-token/token -d '{"client_id":"myclientid","client_secret":"myclientsecret","grant_type":"client_credentials"}' -H "Content-type: application/json" -o token-response.json)
+TOKEN_RESPONSE_FILE="$(mktemp)" && curl https://org-env.apigee.net/remote-token/token -d '{"client_id":"myclientid","client_secret":"myclientsecret","grant_type":"client_credentials"}' -H "Content-type: application/json" -o "${TOKEN_RESPONSE_FILE}"
 ```
 
 Pass the token to Envoy in the Authorization header. `JWT` holds the token from either command above; do not reuse `TOKEN` from the example pages, which holds a Google OAuth access token:
@@ -212,7 +212,7 @@ tenant:
 ## Notes
 
 - Adapted from the official docs: the source sends the token to httpbin's `/headers` with `-i`, which prints the response; `/headers` returns the request headers it receives, which can include `Authorization: Bearer` with the token. Only the HTTP status is printed here (a successful status when Envoy accepts the token).
-- Adapted from the official docs: the source runs `apigee-remote-service-cli token create -c config.yaml --id $KEY --secret $SECRET` and the `curl https://org-env.apigee.net/remote-token/token ...` call, which both write the new token to standard output. The page stores the CLI output in `JWT` with command substitution and writes the `curl` response to a file created with `umask 077`, so the token is not shown on the terminal or kept in logs. The source shows neither output format.
+- Adapted from the official docs: the source runs `apigee-remote-service-cli token create -c config.yaml --id $KEY --secret $SECRET` and the `curl https://org-env.apigee.net/remote-token/token ...` call, which both write the new token to standard output. The page stores the CLI output in `JWT` with command substitution and writes the `curl` response to the file named by `TOKEN_RESPONSE_FILE`, so the token is not shown on the terminal or kept in logs. `mktemp` creates a new file that only the owner can read and write (mode 600); `umask 077` would not be enough, because it applies only when a file is created and `curl -o` keeps the mode of an existing file. The source shows neither output format.
 - Adapted from the official docs: the source runs `apigee-remote-service-cli` by its bare name; it is not on `PATH` after the download in getting-started.md, so the commands call `"${CLI_HOME}/apigee-remote-service-cli"`, as the other commands on this page do.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Source inconsistency: the source tells you to open `$CLI_HOME/samples/apigee-envoy-adapter.yaml` but applies `$REMOTE_SERVICE_HOME/samples/apigee-envoy-adapter.yaml`; the commands are kept as written.

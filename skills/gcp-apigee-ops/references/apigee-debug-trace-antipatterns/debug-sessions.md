@@ -6,7 +6,11 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/debug/trace
 
 How to create, filter, view, download and delete debug sessions with the Apigee UI and the Apigee API. This page applies to **Apigee** and **Apigee hybrid** (Apigee Edge is documented separately). The Debug tool is available in the Apigee UI; some debug actions can also be performed using the API.
 
+Data residency: send the Apigee API requests on this page to `https://REGIONAL_ENDPOINT/v1/...` instead of `https://apigee.googleapis.com/v1/...`, where `REGIONAL_ENDPOINT` is `CONTROL_PLANE_LOCATION-apigee.googleapis.com` (data residency at rest only) or `apigee.CONTROL_PLANE_LOCATION.rep.googleapis.com` (advanced data residency); see drz-concepts.md in the `apigee-provisioning` category.
+
 ## Signature / Usage
+
+`TOKEN` in the commands on this page is your OAuth 2.0 access token; set it with `TOKEN="$(gcloud auth print-access-token)"`, which stores the token without printing it.
 
 ### Create a debug session (API)
 
@@ -101,10 +105,15 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/api
 -H "Authorization: Bearer $TOKEN"
 ```
 
+The transaction JSON holds the captured messages, so it can contain the callers' API keys, tokens and payloads unless they are masked; the third call below writes it to a new file that only you can read (its path is in `TRANSACTION_FILE`) instead of printing it.
+
+Adapted (not in the official docs): the response is written with `-o` to a new mode 600 file created by `mktemp`, whose path is kept in `TRANSACTION_FILE`.
+
 ```bash
-curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/apis/helloworld/revisions/1/debugsessions/a423ac73-0902-4cfa-4242-87a353a84d87/data/myorg-test-ver-5qxdb-64" \
+TRANSACTION_FILE="$(mktemp)" && curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/apis/helloworld/revisions/1/debugsessions/a423ac73-0902-4cfa-4242-87a353a84d87/data/myorg-test-ver-5qxdb-64" \
 -X GET \
--H "Authorization: Bearer $TOKEN"
+-H "Authorization: Bearer $TOKEN" \
+-o "${TRANSACTION_FILE}"
 ```
 
 The first call returns a `sessions` list (`id`, `timestamp_ms`); the second returns an array of transaction IDs such as `myorg-test-ver-5qxdb-64`; the third returns the transaction JSON (an empty session returns `[]`).
@@ -192,7 +201,9 @@ curl "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/api
 
 ## Notes
 
+- Adapted from the official docs: the source shows only `apigee.googleapis.com`; organizations created with data residency use the regional endpoints given in https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
 - Debug captures message content. If payloads contain sensitive information, enable data masking (see `gcp-apigee` for data masking).
+- Adapted from the official docs: the source prints the transaction JSON of the third call to standard output; it is written here to the file named by `TRANSACTION_FILE`, because captured request headers and payloads can hold credentials. `mktemp` creates a new file that only the owner can read and write (mode 600); `umask 077` would not be enough, because it applies only when a file is created and `curl -o` keeps the mode of an existing file. Delete the file (`"${TRANSACTION_FILE}"`) when you no longer need it.
 - Deleting through the API removes ALL debug sessions and all their data for the revision; individual transactions or specific sessions cannot be deleted. Try it in a disposable project first.
 - The Debug session API does not indicate whether a session is active. Only sessions with at least one transaction appear in the list.
 - Metadata is NOT included when downloading transactions via the API; add it manually to load the transaction in Offline Debug. The API cannot return an entire session's data at once; use the UI download.

@@ -126,7 +126,7 @@ kubectl get cronjob -n APIGEE_NAMESPACE
 | `backup.enabled` | `true` enables scheduled backups. |
 | `backup.image.pullPolicy` | Set to `Always`. |
 | `backup.schedule` | A cron expression schedule. |
-| `cassandra.storage.storageclass` | A CSI snapshot-enabled storage class name (required). |
+| `cassandra.storage.storageclass` | A CSI snapshot-enabled storage class name (required). `standard-rwo` in the examples is a GKE storage class; on AWS or Azure use a snapshot-enabled class of your cluster. |
 | `cassandra.storage.capacity` | The capacity of the disk (required). |
 | `cloudProvider` | Set to `CSI` in both `backup` and `restore`. |
 | `restore.enabled` | `true` enables restore of the backup referenced by `snapshotTimestamp`. |

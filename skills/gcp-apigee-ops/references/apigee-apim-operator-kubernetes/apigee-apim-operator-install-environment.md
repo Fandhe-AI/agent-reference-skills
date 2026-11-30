@@ -8,6 +8,8 @@ Last part of the install page (applies to Apigee, but not to Apigee hybrid): if 
 
 ## Signature / Usage
 
+`APIGEE_ORG` is the organization name exported in apigee-apim-operator-install.md.
+
 ### Create the environment
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.

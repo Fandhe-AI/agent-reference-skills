@@ -12,7 +12,9 @@ Headers and parameters can hold multiple values; to add additional values use `<
 
 ### Syntax
 
-The source syntax block is copied as written, so it is a `text` fence (it has `...` elisions and mismatched tags; see Notes).
+The source syntax block is a `text` fence because it contains `...` elisions and `--- or ---` separators.
+
+Adapted (not in the official docs): the mismatched closing tags in the `<GoogleIDToken>` / `<Audience>` and `<Version>` lines are corrected (see Notes).
 
 ```text
 <AssignMessage
@@ -32,8 +34,8 @@ The source syntax block is copied as written, so it is a `text` fence (it has `.
 
     --- or ---
       <GoogleIDToken>
-        <Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>
-      </GoogleAccessToken>
+        <Audience ref='FLOW_VARIABLE_NAME'>TARGET_URL</Audience>
+      </GoogleIDToken>
     </Authentication>
     <FormParams>
       <FormParam name="FORMPARAM_NAME">FORMPARAM_VALUE</FormParam>
@@ -52,7 +54,7 @@ The source syntax block is copied as written, so it is a `text` fence (it has `.
     </QueryParams>
     <StatusCode>HTTP_STATUS_CODE or {variable}</StatusCode>
     <Verb>[GET|POST|PUT|PATCH|DELETE|{variable}]</Verb>
-    <Version>[1.0|1.1|{variable}]</Verb>
+    <Version>[1.0|1.1|{variable}]</Version>
   </Set>
 </AssignMessage>
 ```
@@ -285,7 +287,7 @@ With `<HeaderName>` and a static string, the generated bearer token is added, by
 ## Notes
 
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/assign-message-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source inconsistency: the syntax block is copied verbatim and contains mismatched tags (`<Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>`, `</GoogleAccessToken>` closing `<GoogleIDToken>`, `<Version>...</Verb>`). The `<Authentication>` examples above (access token, ID token, `<HeaderName>`) are the well-formed forms; the official `<HeaderName>` with variable reference, `GoogleAccessToken` Example 1 and the `<Authentication>` syntax block contain mismatched `<Scope>` / `<Scopes>` / `<GoogleAccessToken>` tags and were left out.
+- Corrected from the official docs: the source syntax block writes `<Audience ref='FLOW_VARIABLE_NAME>TARGET_URL</Scope>`, closes `<GoogleIDToken>` with `</GoogleAccessToken>`, and writes `<Version>[1.0|1.1|{variable}]</Verb>`; the block uses `<Audience ref='FLOW_VARIABLE_NAME'>TARGET_URL</Audience>`, `</GoogleIDToken>` and `</Version>`. The `<Authentication>` examples above (access token, ID token, `<HeaderName>`) are the well-formed forms; the official `<HeaderName>` with variable reference, `GoogleAccessToken` Example 1 and the `<Authentication>` syntax block contain mismatched `<Scope>` / `<Scopes>` / `<GoogleAccessToken>` tags and were left out.
 - Source inconsistency: the official `<Audience>` table lists `useTargetUrl` in the description but the syntax block does not show it as an attribute; no example of it is given in the source.
 - `<Authentication>` generates tokens for the proxy's calls to Google services and to services such as Cloud Functions and Cloud Run; the token endpoint, service account and deployment prerequisites are in the Apigee page "Using Google authentication" and are not reproduced here.
 - Do not include an XML prologue in a `<Payload>`; otherwise you get XML validation errors.

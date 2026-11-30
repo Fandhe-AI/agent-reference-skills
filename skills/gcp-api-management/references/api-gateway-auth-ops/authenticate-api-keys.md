@@ -10,14 +10,18 @@ An API key is a string that identifies a Google Cloud project for quota, billing
 
 ### Enable API key support for the managed service
 
+Adapted (not in the official docs): `--project=PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable MANAGED_SERVICE_NAME
+gcloud services enable MANAGED_SERVICE_NAME --project=PROJECT_ID
 ```
 
 `MANAGED_SERVICE_NAME` is the name of the managed service created when you deployed the API; it is the Managed Service property listed by `gcloud api-gateway apis describe`. For example:
 
+Adapted (not in the official docs): `--project=my-project` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable my-api-123abc456def1.apigateway.my-project.cloud.goog
+gcloud services enable my-api-123abc456def1.apigateway.my-project.cloud.goog --project=my-project
 ```
 
 ### Require an API key in the OpenAPI document (OpenAPI 2.0)
@@ -122,8 +126,18 @@ gcloud api-gateway api-configs create my-config-key \
 
 ### Call the API with a key
 
+With the OpenAPI 2.0 document (key in the `key` query parameter):
+
 ```text
 https://GATEWAY_URL/hello?key=API_KEY
+```
+
+With the OpenAPI 3.x document (key in the `x-api-key` header):
+
+Adapted (not in the official docs): the OpenAPI 3.x document above reads the key from the `x-api-key` header (`name: x-api-key`, `in: header`), so this request sends the key in that header; the source shows only the `?key=API_KEY` form.
+
+```bash
+curl -H 'x-api-key: API_KEY' https://GATEWAY_URL/hello
 ```
 
 ## Options / Props
@@ -145,7 +159,7 @@ https://GATEWAY_URL/hello?key=API_KEY
 
 - Security: unlike credentials that use short-lived tokens or signed requests, API keys are included as part of the API request. They are susceptible to man-in-the-middle attacks and are less secure than other authentication credentials. The source says you can use API keys in addition to one of the other supported forms of authentication, but does not recommend using only API keys when API calls contain sensitive data.
 - By default, API keys are unrestricted, which makes them vulnerable to unauthorized use. Add application restrictions and API restrictions whenever possible. If you use HTTP referrers (websites) as an application restriction, you must include a scheme: `https://example.com/*` is valid, `example.com/*` is not.
-- Source inconsistency: the OpenAPI 3.x sample defines the key as header `x-api-key`, but the sentence after it says the `securitySchemes` section requires "an API key passed as a query parameter named `key`". The sample block is kept verbatim.
+- Source inconsistency: the OpenAPI 3.x sample defines the key as header `x-api-key`, but the sentence after it says the `securitySchemes` section requires "an API key passed as a query parameter named `key`". The sample block is kept verbatim, and a header form of the call is added for the 3.x document.
 - Source inconsistency: the OpenAPI 2.0 sample's `info.title` is `API_ID optional-string`; the restriction procedure selects the API by the API title in the API config (for example `My Example Config`).
 - There may be a delay of up to 30 minutes or more between creating your API and the time it appears in the Library (Console path to enable the service).
 - A restriction should take effect momentarily after you save it in the Credentials page.
@@ -154,6 +168,7 @@ https://GATEWAY_URL/hello?key=API_KEY
 - Distance line: API key creation and restriction in general belong to `gcp-foundation`; the source links to Create an API key in the general authentication documentation.
 - Source: https://docs.cloud.google.com/api-gateway/docs/authenticate-api-keys (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: `pathTranslation: APPEND_PATH_TO_ADDRESS` in the OpenAPI 3.x example. With `APPEND_PATH_TO_ADDRESS` "the target backend request path is computed by appending the original request path to the `address` URL", while with `CONSTANT_ADDRESS` "the target request path is constant, as defined by the `address` URL" (https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#understand_path_translation, retrieved 2026-11-30); the `address` already ends in the function name `helloGET`, as in the OpenAPI 2.0 example, whose operation-level `x-google-backend` defaults to `CONSTANT_ADDRESS`.
+- Adapted from the official docs: the source passes `--project=PROJECT_ID` to `gcloud api-gateway api-configs create` and `gateways update` but not to `gcloud services enable`; `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default. The page adds `--project` to the `gcloud services enable` commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
 
 ## Related
 

@@ -16,22 +16,22 @@ kubectl get gateways.gateway.networking.k8s.io GATEWAY_NAME -o=jsonpath="{.statu
 
 ### AssignMessage (token injection)
 
-Adapted (not in the official docs): adds `-H "X-Request-Type: external"`, which the `OASValidation` policy in the `preflow` requires.
+Adapted (not in the official docs): adds `-H "X-Request-Type: external"`, which the `OASValidation` policy in the `preflow` requires, and `-s -o /dev/null -w '%{http_code}\n'`, which prints only the status code instead of the response body; a backend that echoes the request headers (as httpbin's `/get` does in the source) returns the API key and the injected token in it.
 
 ```bash
-curl http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY" -H "X-Request-Type: external"
+curl -s -o /dev/null -w '%{http_code}\n' http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY" -H "X-Request-Type: external"
 ```
 
 The source confirms the injection by reading the `Authorization: Bearer` header that `httpbin`'s `/get` echoes back in the response. That check is omitted here: it returns an access token of the `ApigeeGatewayPolicy` service account to the API caller.
 
 ### SpikeArrest
 
-Adapted (not in the official docs): adds `-H "X-Request-Type: external"`, which the `OASValidation` policy in the `preflow` requires; without it the requests fail OASValidation before SpikeArrest runs.
+Adapted (not in the official docs): adds `-H "X-Request-Type: external"`, which the `OASValidation` policy in the `preflow` requires; without it the requests fail OASValidation before SpikeArrest runs. Each response is passed through `jq -c '{fault}'`, which prints only the `fault` object (`null` for a request that passes), so request headers echoed by the backend, including the API key, are not printed.
 
 ```bash
 #!/bin/sh
 for i in $(seq 1 11); do
-    curl http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY" -H "X-Request-Type: external"
+    curl -s http://GATEWAY_IP_ADDRESS/get -H "Host: HOST_NAME" -H "x-api-key: API_KEY" -H "X-Request-Type: external" | jq -c '{fault}'
     sleep 1
 done
 ```
@@ -42,14 +42,17 @@ done
 
 ### JavaScript
 
+The policy sets three request headers, `First`, `Second` and `Sum`; the source checks them in the request headers that httpbin's `/get` echoes in its response body, so select only those three instead of printing the whole response, which also contains the API key:
+
+Adapted (not in the official docs): `-i` replaced by `-s` and a `jq` filter that prints only the `First`, `Second` and `Sum` request headers from the echoed `headers` object.
+
 ```bash
-curl http://GATEWAY_IP_ADDRESS/get \
+curl -s http://GATEWAY_IP_ADDRESS/get \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
-  -H "X-Request-Type: external" -i
+  -H "X-Request-Type: external" \
+  | jq '.headers | with_entries(select(.key | ascii_downcase | IN("first", "second", "sum")))'
 ```
-
-The policy sets three request headers, `First`, `Second` and `Sum`.
 
 ### OASValidation
 
@@ -68,58 +71,62 @@ curl "http://GATEWAY_IP_ADDRESS/get"  \
 
 A valid value succeeds:
 
+Adapted (not in the official docs): `-i` replaced by `-s -o /dev/null -w '%{http_code}\n'`, so a response body that echoes the request headers (as httpbin's `/get` does in the source) is not printed.
+
 ```bash
-curl "http://GATEWAY_IP_ADDRESS/get"  \
+curl -s -o /dev/null -w '%{http_code}\n' "http://GATEWAY_IP_ADDRESS/get"  \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
-  -H "X-Request-Type: external" -i
+  -H "X-Request-Type: external"
 ```
 
 ### ServiceCallout
 
 Open a debug session on the `global-ext-lb1-apim-policy` proxy in the environment created for the operator (filter: None (All transaction)), then send valid requests.
 
-Adapted (not in the official docs): the URL `GATEWAY_IP_ADDRESSget` is written `http://GATEWAY_IP_ADDRESS/get`, as in every other request on this page.
+Adapted (not in the official docs): the URL `GATEWAY_IP_ADDRESSget` is written `http://GATEWAY_IP_ADDRESS/get`, as in every other request on this page, and `-i` is replaced by `-s -o /dev/null -w '%{http_code}\n'`, so a response body that echoes the request headers (as httpbin's `/get` does in the source) is not printed (the debug session shows the transaction).
 
 ```bash
-curl "http://GATEWAY_IP_ADDRESS/get"  \
+curl -s -o /dev/null -w '%{http_code}\n' "http://GATEWAY_IP_ADDRESS/get"  \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
-  -H "X-Request-Type: external" -i
+  -H "X-Request-Type: external"
 ```
 
 ### KVM
 
-Use `curl -i` to see the response headers. First request:
+The source uses `curl -i` to see the response headers; the requests below print only the response headers (`-s -D - -o /dev/null`), because a response body that echoes the request headers (as httpbin's `/get` does in the source) contains the API key. First request:
 
-Adapted (not in the official docs): the header `KVM_NAME: next-value1` is sent as `mykvm: next-value1`, the request header that the `KVM` policy's `put` reads (`request.header.mykvm`), as in the second and third requests.
+Adapted (not in the official docs): the header `KVM_NAME: next-value1` is sent as `mykvm: next-value1`, the request header that the `KVM` policy's `put` reads (`request.header.mykvm`), as in the second and third requests. `-i` is replaced by `-s -D - -o /dev/null` in all three requests.
 
 ```bash
-curl -i "http://GATEWAY_IP_ADDRESS/get" \
+curl -s -D - -o /dev/null "http://GATEWAY_IP_ADDRESS/get" \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
   -H "X-Request-Type: external" \
-  -H "mykvm: next-value1" -i
+  -H "mykvm: next-value1"
 ```
 
 The response header `mykvm: initvalue` shows the initial value. Second request:
 
-Adapted (not in the official docs): the header text `-H "mykvm: next"X-Request-Type: external"` has unbalanced quotes; it is written `-H "X-Request-Type: external"`, as in the neighbouring requests.
+Adapted (not in the official docs): the header text `-H "mykvm: next"X-Request-Type: external"` has unbalanced quotes; it is written `-H "X-Request-Type: external"`, as in the neighbouring requests, and `-i` is replaced by `-s -D - -o /dev/null`.
 
 ```bash
-curl -i "http://GATEWAY_IP_ADDRESS/get" \
+curl -s -D - -o /dev/null "http://GATEWAY_IP_ADDRESS/get" \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
-  -H "X-Request-Type: external" -H "mykvm: next-value2" -i
+  -H "X-Request-Type: external" -H "mykvm: next-value2"
 ```
 
 The response shows `mykvm: next-value2`. Third request:
 
+Adapted (not in the official docs): `-i` replaced by `-s -D - -o /dev/null`.
+
 ```bash
-curl -i "http://GATEWAY_IP_ADDRESS/get" \
+curl -s -D - -o /dev/null "http://GATEWAY_IP_ADDRESS/get" \
   -H "Host: HOST_NAME" \
   -H "x-api-key: API_KEY" \
-  -H "X-Request-Type: external" -H "mykvm: next-value3" -i
+  -H "X-Request-Type: external" -H "mykvm: next-value3"
 ```
 
 The response still shows the value stored by the previous transaction (`mykvm: next-value2`).
@@ -135,6 +142,7 @@ The response still shows the value stored by the previous transaction (`mykvm: n
 
 ## Notes
 
+- Adapted from the official docs: in the source the backend is httpbin, whose `/get` echoes the request headers, including `x-api-key` and the token injected by AssignMessage, in its response body. The requests here print only the status code, only the response headers (KVM), or only allowlisted fields with `jq` (the SpikeArrest `fault` object, the JavaScript `First` / `Second` / `Sum` headers), instead of the whole response that the source prints with `curl` or `curl -i`.
 - Corrected from the official docs: the ServiceCallout request was `curl "GATEWAY_IP_ADDRESSget"`; the KVM second request was `-H "mykvm: next"X-Request-Type: external" -H "mykvm: next-value2" -i`.
 - Corrected from the official docs: the first KVM request sent `-H "KVM_NAME: next-value1"` ("`KVM_NAME` is the name of the KVM"); the source says the KVM policy "inserts the new value for `mykey` obtained from the request header `mykvm`", and the `KVM` resource puts `request.header.mykvm`.
 - Source inconsistency: the source's expected KVM responses are kept as written. After the second request (`mykvm: next-value2`) it says the response shows `mykvm: next-value2` because "the value of the `mykvm` header is updated to the value of the request header `mykvm`", while after the third request (`mykvm: next-value3`) it shows `mykvm: next-value2` and says "the value displayed in the response is the values stored in the previous transaction". By the second explanation, the second response would show `next-value1`, the value sent by the first request.
