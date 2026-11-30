@@ -90,7 +90,7 @@ skills/gcp-hybrid-migration/
 移行・ハイブリッド系の 5 スキルのファミリーで担当を分ける。
 
 - `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine の運用。Migrate to VM の VMware Engine ソース作成（`create-a-gcve-source`）と Migration Center の VMware Engine 向け preferences は本スキル、VMware Engine 本体は同スキル
-- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee` / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理・Apigee（ファミリーの同時分割。本スキルには含まない）
+- `gcp-api-management` / `gcp-apigee` / `gcp-apigee-ops` — API 管理・Apigee（ファミリーの同時分割。本スキルには含まない）
 - `gcp-databases-relational` — Database Migration Service・Cloud SQL・AlloyDB・Spanner。本スキルの Migration Center にある DB の検出と移行 preferences は検出・評価のみ
 - `gcp-compute` — Compute Engine・Batch・Bare Metal Solution・Cloud TPU・VM Manager・Oracle Database@Google Cloud。移行先の VM 側の運用
 - `gcp-gke` — GKE・Fleet・Config Sync・Cloud Service Mesh・Backup for GKE・GKE Multi-Cloud・Google Distributed Cloud（gkeonprem）。Migrate to Containers・Kf の移行先クラスタの運用
