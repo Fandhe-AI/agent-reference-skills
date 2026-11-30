@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - 概念（private cloud・Oracle ワークロードのサポート・node types（ve1 / ve2）・VMware コンポーネントのバージョン・権限モデル・セキュリティ・可用性・メンテナンス・VLAN / subnet・VPN gateway・移行とバックアップの選択肢）
 - private cloud の作成・管理（単一ノード、capacity allocations、autoscale、ネットワーク要件）
@@ -49,6 +49,11 @@ Google Cloud (GCP) の Google Cloud VMware Engine のスキル。収録範囲は
 skills/gcp-vmware-engine/
   SKILL.md
   references/
+    gcloud/                                 # 機械生成: gcloud 593.0.0 の help（vmware グループ）
+      README.md
+      vmware/  # 分割投入中（22 / 28 ページ。収録済みは README 掲載分のみ）
+        README.md
+        vmware-<group>.md
     vmware-engine-overview-concepts/        # 11 ページ
     vmware-engine-private-clouds/           # 6 ページ
     vmware-engine-private-cloud-operations/ # 9 ページ
@@ -70,15 +75,19 @@ skills/gcp-vmware-engine/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. VMware Engine か VMware solution（VCF）かが不明なとき → `vmware-solution-vcf/overview.md` の比較から入る
-3. 移行の計画・評価全般（Migration Center / Migrate to VMs）は本スキルの範囲外。VMware VM の HCX 移行手順だけが `vmware-engine-workloads-monitoring/` にある
+2. gcloud コマンド → `references/gcloud/vmware/README.md` で目的のグループ（`private-clouds` 配下は操作ごとに分かれる）を選ぶ
+3. VMware Engine か VMware solution（VCF）かが不明なとき → `vmware-solution-vcf/overview.md` の比較から入る
+4. 移行の計画・評価全般（Migration Center / Migrate to VMs）は本スキルの範囲外。VMware VM の HCX 移行手順だけが `vmware-engine-workloads-monitoring/` にある
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://vmwareengine.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://vmwareengine.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+
+分割投入中のカテゴリ（`gcloud/vmware`: 22 / 28 ページ）は、その README に載っているページだけが収録済み。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| `gcloud vmware` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | 概要・Oracle ワークロードのサポート・node types（ve1 / ve2）・ESXi / vCenter / vSAN / NSX / HCX のバージョン・権限モデル・責任分担・可用性・メンテナンス・VLAN / subnet・VPN gateway | vmware-engine-overview-concepts | [references/vmware-engine-overview-concepts/README.md](references/vmware-engine-overview-concepts/README.md) |
 | private cloud の作成・単一ノード・ノードやクラスタの追加削除・capacity allocations・autoscale・CIDR / ファイアウォールポート要件 | vmware-engine-private-clouds | [references/vmware-engine-private-clouds/README.md](references/vmware-engine-private-clouds/README.md) |
 | private cloud の削除と復元・stretched private cloud・solution user・vCenter / NSX Manager のアクセス・identity source・ve1 ハードウェアからの移行・Update center・既知の問題 | vmware-engine-private-cloud-operations | [references/vmware-engine-private-cloud-operations/README.md](references/vmware-engine-private-cloud-operations/README.md) |
@@ -88,7 +97,7 @@ skills/gcp-vmware-engine/
 | セキュリティのベストプラクティス・vSAN 暗号化（GMEK / CMEK / 外部 KMS）・vTPM・SRM / JetStream による DR・ブループリント・NGFW / DDoS / SSL オフロード | vmware-engine-security-dr-blueprints | [references/vmware-engine-security-dr-blueprints/README.md](references/vmware-engine-security-dr-blueprints/README.md) |
 | VMware solution（BYOL の VCF）の概要・アーキテクチャ・ノードネットワーク・容量管理・コンソール / Terraform デプロイ・VCF appliance 追加・既知の問題 | vmware-solution-vcf | [references/vmware-solution-vcf/README.md](references/vmware-solution-vcf/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。一部だけ収録済み: `gcloud/vmware`（22 / 28 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -129,6 +138,6 @@ skills/gcp-vmware-engine/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `vmware`、2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した場合、コードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・機能は公式 reference で確認する
