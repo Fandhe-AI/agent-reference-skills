@@ -46,10 +46,17 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 skills/gcp-api-management/
   SKILL.md
   references/
-    gcloud/                            # 機械生成: gcloud 593.0.0 の help（分割投入中: 収録済みは api-gateway / apihub）
+    gcloud/                            # 機械生成: gcloud 593.0.0 の help
       README.md
       api-gateway/                     # 4 ファイル（api-configs / apis / gateways / operations）
       apihub/                          # 35 ファイル
+      endpoints/                       # 4 ファイル（configs / operations / quota / services）
+    rest/                              # 機械生成: Discovery 由来のメソッド表（2 API）（分割投入中: 収録済みは apigateway）
+      README.md
+      apigateway/
+    iam/                               # 機械生成: IAM roles-permissions（5 ファイル）
+      README.md
+      apigateway.md apigeeregistry.md apihub.md endpoints.md servicebroker.md
     api-gateway-overview-deploy/       # 10 ページ
     api-gateway-openapi-grpc/          # 12 ページ
     api-gateway-auth-ops/              # 10 ページ
@@ -67,9 +74,9 @@ skills/gcp-api-management/
 
 手書きの 13 カテゴリが合計 141 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
-- `references/gcloud/` のコマンド数（リリーストラック合算、全グループ投入後の予定）: `api-gateway` 75（api-configs 15 / apis 24 / gateways 24 / operations 12）、`apihub` 168（alpha と GA）、`endpoints` 46（configs 6 / operations 9 / quota 4（alpha のみ）/ services 27）。`apihub` の長いコマンド群は `-1` / `-2`（`apis update`・`specs`・`deployments`・`plugins instances`）に分割されている。現時点で収録済みは `api-gateway` の 75 コマンド、`apihub` の 168 コマンド（`references/gcloud/README.md` の表示）で、ほかのグループは後続 PR で投入する
-- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は `apigateway`（v1 / v1beta）と `apihub`（v1）。`rest-schemas/apihub/` は `apihub-1.md` / `apihub-2.md` の 2 ファイル
-- `references/iam/`（後続 PR で投入） の件数: API Gateway 5 ロール、Apigee Registry 4 ロール、API Hub 10 ロール、Cloud Endpoints 1 ロール（service agent）、Open Service Broker for Google Cloud 2 ロール
+- `references/gcloud/` のコマンド数（リリーストラック合算）: `api-gateway` 75（api-configs 15 / apis 24 / gateways 24 / operations 12）、`apihub` 168（alpha と GA）、`endpoints` 46（configs 6 / operations 9 / quota 4（alpha のみ）/ services 27）。`apihub` の長いコマンド群は `-1` / `-2`（`apis update`・`specs`・`deployments`・`plugins instances`）に分割されている
+- `references/rest/` `references/rest-schemas/`（後続 PR で投入） は `apigateway`（v1 / v1beta）と `apihub`（v1）。`rest-schemas/apihub/` は `apihub-1.md` / `apihub-2.md` の 2 ファイル
+- `references/iam/` の件数: API Gateway 5 ロール、Apigee Registry 4 ロール、API Hub 10 ロール、Cloud Endpoints 1 ロール（service agent）、Open Service Broker for Google Cloud 2 ロール
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
@@ -79,19 +86,20 @@ skills/gcp-api-management/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/<group>/README.md`（`api-gateway` / `apihub` / `endpoints`）でコマンド群を選ぶ。GA・beta・alpha でコマンドが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`（後続 PR で投入）、メッセージ型 → `references/rest-schemas/<api>/README.md`（後続 PR で投入）。`<api>` は `apigateway` / `apihub`。Service Management / Service Control の REST は Discovery を収録していないため `service-infrastructure/` の手書きページを引く
-4. 旧名・別名で探されたとき → Apigee API hub は API hub、Endpoints の ESP の後継は ESPv2、Apigee Registry は IAM のみ
-5. Service Broker・Apigee Registry はガイド・gcloud・REST が無く、IAM のみ
+3. REST（メソッド・パス・パラメータ）→ `references/rest/README.md` の索引で収録済みの API を確認し、その `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は `apigateway` / `apihub`（分割投入中: REST メソッドは `references/rest/README.md` に載っている API（`apigateway`）だけが収録済み。未収録の API は、各 API の公式 REST リファレンスか、この節の末尾にある未投入の API の Discovery document を引く。収録済みの API でページに無い型は、その API の REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、公式 REST リファレンスを引く）。Service Management / Service Control の REST は Discovery を収録していないため `service-infrastructure/` の手書きページを引く
+4. IAM ロール・権限 → `references/iam/README.md` から引く。API Gateway・API hub・Endpoints の使い方側のロールは各手書きページ（`api-access-and-backend-security.md`・`iam-roles.md`・`control-api-access.md`）にもある
+5. 旧名・別名で探されたとき → Apigee API hub は API hub、Endpoints の ESP の後継は ESPv2、Apigee Registry は IAM のみ
+6. Service Broker・Apigee Registry はガイド・gcloud・REST が無く、IAM のみ
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://apihub.googleapis.com/$discovery/rest?version=v1 、https://apigateway.googleapis.com/$discovery/rest?version=v1 、https://apigateway.googleapis.com/$discovery/rest?version=v1beta ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
-
-分割投入中: `references/gcloud/` は `api-gateway` / `apihub` のみ収録済みで、`endpoints` は後続 PR で投入する。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。
+分割投入中: `references/rest/` は `apigateway` のみ収録済みで、`apihub` は後続 PR で投入する。メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。それまで未投入の API・グループは、各 API の公式 REST リファレンスと gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）を引く。未投入の API の Discovery document: https://apihub.googleapis.com/$discovery/rest?version=v1 。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
 | `gcloud api-gateway`（apis / api-configs / gateways / operations）・`gcloud apihub`・`gcloud endpoints` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| API Gateway・API hub の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
+| API Gateway・Apigee Registry・API Hub・Cloud Endpoints・Service Broker の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | API Gateway の概要・デプロイモデル・開発環境・API / API config / gateway の作成・クイックスタート・バックエンドの IAM・カスタムドメイン | api-gateway-overview-deploy | [references/api-gateway-overview-deploy/README.md](references/api-gateway-overview-deploy/README.md) |
 | API Gateway の OpenAPI 2.0 / 3.x 拡張（`x-google-*`）・制限・OpenAPI 3.x への移行・パステンプレート・バックエンドへのデータ受け渡し・gRPC・Endpoints の OpenAPI を載せる | api-gateway-openapi-grpc | [references/api-gateway-openapi-grpc/README.md](references/api-gateway-openapi-grpc/README.md) |
 | API Gateway の認証（API key・service account・JWT）・ロードバランサ（serverless NEG）・マルチリージョン・監視・ログ・トラブルシューティング | api-gateway-auth-ops | [references/api-gateway-auth-ops/README.md](references/api-gateway-auth-ops/README.md) |
@@ -106,7 +114,7 @@ skills/gcp-api-management/
 | API hub の plugin・plugin instance・curation・MCP proxy / tool / API・依存関係・insights・security score・observation | apihub-plugins-mcp-insights | [references/apihub-plugins-mcp-insights/README.md](references/apihub-plugins-mcp-insights/README.md) |
 | Service Management・Service Control・Service Consumer Management の API・サービス設定のデプロイと rollout・quota・telemetry・tenancy unit | service-infrastructure | [references/service-infrastructure/README.md](references/service-infrastructure/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud/endpoints` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas` / `rest/apihub`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -151,6 +159,6 @@ skills/gcp-api-management/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 13 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/` `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 13 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
