@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - 概念・プロビジョニングの概要（organization・environment・environment group・評価組織・Application Integration 連携）
 - API プロキシ開発（flows・route・flow hooks・shared flows・プロキシ間接続・ポリシーのアタッチ・resource files）
@@ -55,6 +55,13 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 skills/gcp-apigee/
   SKILL.md
   references/
+    gcloud/                                       # 機械生成: gcloud 593.0.0 の help（apigee グループ）
+      README.md
+      apigee/
+        README.md
+        apigee-apis.md apigee-applications.md apigee-archives.md
+        apigee-deployments.md apigee-developers.md apigee-environments.md
+        apigee-operations.md apigee-organizations.md apigee-products.md
     apigee-overview-concepts/                     # 12 ページ
     apigee-proxy-development/                     # 10 ページ
     apigee-flow-variables-faults/                 # 3 ページ
@@ -91,14 +98,16 @@ skills/gcp-apigee/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. ポリシー名（`Quota`・`SpikeArrest`・`OAuthV2` 等）で探すときは、ポリシー系 9 カテゴリ（`apigee-policies-*`）の README を引く
-3. 旧名・旧機能で探されたとき → Classic UI は Google Cloud コンソールの Apigee、`apigeectl` は Helm（`gcp-apigee-ops`）。上記「非推奨・終了」を参照
+3. gcloud コマンド → `references/gcloud/apigee/README.md` でグループを選ぶ。トラック（GA / beta / alpha）ごとに存在するコマンドが異なる
+4. 旧名・旧機能で探されたとき → Classic UI は Google Cloud コンソールの Apigee、`apigeectl` は Helm（`gcp-apigee-ops`）。上記「非推奨・終了」を参照
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://apigee.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていない REST メソッドはその API の Discovery document（https://apigee.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| `gcloud apigee` の apis / deployments / developers / environments / organizations / products 等のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
 | Apigee とは何か・基本概念・organization 構造・environment と environment group・プロビジョニングの概要と権限・評価組織・Application Integration 連携 | apigee-overview-concepts | [references/apigee-overview-concepts/README.md](references/apigee-overview-concepts/README.md) |
 | API プロキシの作成・flows・route・flow hooks・shared flows・プロキシ間の接続・ポリシーのアタッチと適用・resource files | apigee-proxy-development | [references/apigee-proxy-development/README.md](references/apigee-proxy-development/README.md) |
 | フロー変数と条件・フォールトハンドリング・ポリシーエラーの扱い | apigee-flow-variables-faults | [references/apigee-flow-variables-faults/README.md](references/apigee-flow-variables-faults/README.md) |
@@ -122,7 +131,7 @@ skills/gcp-apigee/
 | API products の作成・開発者とアプリの管理・API の公開・統合ポータル・monetization | apigee-publish-products-portal | [references/apigee-publish-products-portal/README.md](references/apigee-publish-products-portal/README.md) |
 | MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest` / `rest-schemas` / `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -163,7 +172,7 @@ skills/gcp-apigee/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリは公式ガイド由来の手書き
 - `gcloud apigee` は `archives` と `operations` が beta / alpha のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・ポリシー・機能は公式 reference で確認する
