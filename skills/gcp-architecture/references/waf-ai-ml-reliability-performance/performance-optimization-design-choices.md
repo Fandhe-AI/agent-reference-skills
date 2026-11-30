@@ -147,6 +147,7 @@ Resource optimization helps to accelerate training, iterate efficiently, improve
 
 ## Notes
 
+- Source inconsistency: the source says "With Google Cloud Hyperdisk ML, you can provision the required throughput and IOPS based on training needs"; the Compute Engine documentation (https://docs.cloud.google.com/compute/docs/disks/hyperdisk-performance, retrieved 2026-11-30) states that "you can provision throughput for Hyperdisk ML volumes, but not IOPS" and that "The IOPS-to-throughput rate for Hyperdisk ML is 16 IOPS per MiB/s of provisioned throughput". Provision only the throughput of a Hyperdisk ML volume; its IOPS follow from that throughput and cannot be set independently. The "Hyperdisk ML (provision throughput and IOPS ...)" wording in the storage-layer row above restates the source. Hyperdisk is covered by gcp-compute.
 - Product how-to belongs to `gcp-compute`, `gcp-gke`, `gcp-networking`, `gcp-storage`, `gcp-agent-platform`, and `gcp-agent-platform-ml`.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/performance-optimization (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
