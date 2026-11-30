@@ -32,7 +32,7 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 ## 重要な注意
 
 - **対象は Apigee と Apigee hybrid**。各ページは Apigee と Apigee hybrid の両方に適用される旨を書いている。Apigee Edge は別サイト（docs.apigee.com）の別ドキュメントで、本スキルには無い
-- **hybrid のインストール・運用・トラブルシュート・IAM・ネットワークは `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）**。本スキルは API プロキシ・ポリシー・セキュリティ機能・公開（API products / ポータル）の開発側
+- **hybrid のインストール・運用・トラブルシュート・IAM・ネットワークは `gcp-apigee-ops`**。本スキルは API プロキシ・ポリシー・セキュリティ機能・公開（API products / ポータル）の開発側
 - **Apigee のポリシー名と同名の別製品に注意**: Model Armor（`gcp-security-compliance`）や Vector Search（`gcp-agent-platform`）はポリシーから呼び出す対象で、製品本体の設定は各スキルが担当する
 - Apigee API（`apigee.googleapis.com`）の REST は `references/rest/apigee/`、IAM ロールは `references/iam/`（後続 PR で投入） で引く
 
@@ -102,9 +102,9 @@ skills/gcp-apigee/
 
 本スキルは Apigee と周辺の API 管理を扱う 5 スキルの 1 つで、次のように分担する。
 
-- `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Apigee hybrid のインストール・運用・トラブルシュート・IAM・ネットワーク、`apigeectl` から Helm への移行、debug / trace の運用
+- `gcp-apigee-ops` — Apigee hybrid のインストール・運用・トラブルシュート・IAM・ネットワーク、`apigeectl` から Helm への移行、debug / trace の運用
 - `gcp-api-management` — API Gateway・Cloud Endpoints・API hub（Apigee のデプロイ連携を含む API hub 側）
-- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行・VMware 系。Apigee の開発とは別面
+- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine` — 移行・VMware 系。Apigee の開発とは別面
 - `gcp-networking` / `gcp-load-balancing` — VPC・PSC・Application Load Balancer。Apigee Extension Processor が使う load balancer / traffic extension の製品側の設定は `gcp-load-balancing`
 - `gcp-security` — Cloud Armor・KMS・Secret Manager・IAP
 - `gcp-security-compliance` — Model Armor（Apigee のポリシーから呼び出す製品側の設定）・Security Command Center
