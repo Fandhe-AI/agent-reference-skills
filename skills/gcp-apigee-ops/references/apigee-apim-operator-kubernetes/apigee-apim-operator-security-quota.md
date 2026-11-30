@@ -6,6 +6,8 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes
 
 How to enable the default API key and Quota enforcement of the Apigee Operator for Kubernetes by defining an `APIProduct` and an `APIOperationSet`. This page applies to Apigee and Apigee hybrid (Apigee Edge is documented separately). It is required whether the traffic extension was created with an `APIMExtensionPolicy` or an `ApigeeBackendService`. The steps differ slightly between the two.
 
+Prerequisite: the source requires a traffic service extension for the Gateway before these steps. Create it with the official [Create an APIMExtensionPolicy](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-apimextension) page (it defines the `global-ext-lb1-apim-policy` resource referenced below, in `global-ext-lb1-apim-policy.yaml`) or [Create an ApigeeBackendService](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-apigeebackendservice) page; neither page is included in this skill.
+
 ## Signature / Usage
 
 ### Define the API product (with `APIMExtensionPolicy`)
@@ -37,13 +39,15 @@ kubectl -n apim apply -f api-product.yaml
 
 ### Define the API product (with `ApigeeBackendService`)
 
+Adapted (not in the official docs): `metadata.namespace` is `default` instead of `apim`, to match `kubectl -n default apply`, the `enforcementRefs` namespace and the `APIOperationSet` below, which references the `APIProduct` in `default`.
+
 ```yaml
 # api-product.yaml
 apiVersion: apim.googleapis.com/v1
 kind: APIProduct
 metadata:
   name: api-product
-  namespace: apim
+  namespace: default
 spec:
   approvalType: auto
   description: Http bin GET calls
@@ -182,7 +186,7 @@ curl http://GATEWAY_IP_ADDRESS/post -H "Host: HOST_NAME" -H "x-api-key: API_KEY"
 - API Analytics: in the Console, Analytics > API metrics, API Proxy Performance tab, choose the environment created for the operator.
 - Source inconsistency: this page's banner says it applies to Apigee and Apigee hybrid, while the overview page's Requirements say the operator "can't be used with Apigee hybrid at this time" and the install page's banner says it applies to Apigee "but not to Apigee hybrid" (see [apigee-apim-operator-overview.md](./apigee-apim-operator-overview.md)).
 - Source inconsistency: the testing setup says to add `api-product-1`, while the product defined above is `api-product`. The analytics step says the environment name begins with `apigee-ext-proc-enabled-env`, while the install page says `apim-enabled-dep-env`.
-- Source inconsistency: the `ApigeeBackendService` variant of `api-product.yaml` has `metadata.namespace: apim` but is applied with `kubectl -n default`; copied as written and reported as a suspected error (the `enforcementRefs` entry and the other `ApigeeBackendService` files use `default`).
+- Corrected from the official docs: the `ApigeeBackendService` variant of `api-product.yaml` had `metadata.namespace: apim` while it is applied with `kubectl -n default apply -f api-product.yaml`, its `enforcementRefs` entry uses `namespace: default`, and the `APIOperationSet` for `ApigeeBackendService` references `api-product` in `namespace: default`. The overview page also says that with the `ApigeeBackendService` you must "deploy all gateway resources in the `default` namespace".
 - The `APIProduct` has `access: private`; the quota in the example is 10 per minute. The source also shows the Console steps for creating the developer, app and credential, and an example 200 response.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-security-quota (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Distance: API products, developer apps and Analytics concepts belong to `gcp-apigee`.

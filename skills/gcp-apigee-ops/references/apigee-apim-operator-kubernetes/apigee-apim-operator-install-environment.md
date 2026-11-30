@@ -10,8 +10,10 @@ Last part of the install page (applies to Apigee, but not to Apigee hybrid): if 
 
 ### Create the environment
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-export TOKEN=$(gcloud auth print-access-token)
+export TOKEN="$(gcloud auth print-access-token)"
 ```
 
 For Subscription 2021 and 2024 organizations:
@@ -96,6 +98,7 @@ curl -X GET -H "Authorization: Bearer $TOKEN" \
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - The environment created here, or by the operator, is an Intermediate or Comprehensive environment, to support Extensible proxies. The feature cannot be used with Base environments.
 - Source inconsistency: this page names the generated environment prefix `apim-enabled-dep-env`; the security and quota page says it begins with `apigee-ext-proc-enabled-env`.
 - Both create bodies send `"state": "ACTIVE"` as the source writes them; the Apigee v1 Discovery document marks `GoogleCloudApigeeV1Environment.state` as read-only: "Output only. State of the environment. Values other than ACTIVE means the resource is not ready to use."

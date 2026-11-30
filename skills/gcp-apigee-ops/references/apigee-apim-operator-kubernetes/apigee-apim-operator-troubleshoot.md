@@ -83,9 +83,11 @@ Check the KSA annotation and the service account policy:
 kubectl describe serviceaccount apim-ksa -n NAMESPACE
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 gcloud iam service-accounts get-iam-policy \
-apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com
+"apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com"
 ```
 
 ```text
@@ -149,6 +151,7 @@ name: projects/my-project/locations/us-west1/lbTrafficExtensions/apim-extension-
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - `FailOpen: true` makes requests succeed when the extension callout fails, which lets unchecked traffic through; keep `failOpen: false`.
 - Source inconsistency: this page's banner says it applies to Apigee and Apigee hybrid, while the overview page's Requirements say the operator "can't be used with Apigee hybrid at this time" and the install page's banner says it applies to Apigee "but not to Apigee hybrid" (see [apigee-apim-operator-overview.md](./apigee-apim-operator-overview.md)).
 - In the source, the ServiceAccount describe output (name `apim-ksa`, namespace `apim`, annotation `iam.gke.io/gcp-service-account: apigee-apim-gsa@apigee-product-demo.iam.gserviceaccount.com`) is not in a code block; it is described, not fenced, here.

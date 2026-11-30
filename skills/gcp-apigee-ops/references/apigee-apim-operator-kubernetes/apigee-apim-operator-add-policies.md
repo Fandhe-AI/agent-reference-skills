@@ -12,19 +12,25 @@ How to add Apigee runtime policies and a Google token injection policy to the GK
 
 Needed only if you create Google tokens. Skip the first command if you already created `apigee-apim-gsa` during installation.
 
-```bash
-gcloud iam service-accounts create apigee-apim-gsa --project=$PROJECT_ID
-```
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
-  --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
+gcloud iam service-accounts create apigee-apim-gsa --project="${PROJECT_ID}"
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing; the role is bound on the `apigee-apim-gsa` service account with `gcloud iam service-accounts add-iam-policy-binding` instead of on the whole project, so it does not reach other service accounts in the project.
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding "apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --member "serviceAccount:apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
   --role "roles/iam.serviceAccountTokenCreator"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing; the role is bound on the `apigee-apim-gsa` service account with `gcloud iam service-accounts add-iam-policy-binding` instead of on the whole project, so it does not reach other service accounts in the project.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
-  --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
+gcloud iam service-accounts add-iam-policy-binding "apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --member "serviceAccount:apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
   --role "roles/iam.serviceAccountUser"
 ```
 
@@ -218,9 +224,12 @@ kubectl -n apim apply -f apigee-policies.yaml
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - All resources use `apiVersion: apim.googleapis.com/v1`.
 - Source inconsistency: this page's banner says it applies to Apigee and Apigee hybrid, while the overview page's Requirements say the operator "can't be used with Apigee hybrid at this time" and the install page's banner says it applies to Apigee "but not to Apigee hybrid" (see [apigee-apim-operator-overview.md](./apigee-apim-operator-overview.md)).
-- Google token injection uses either Google OAuth access tokens or OpenID Connect tokens to authenticate with Google services; the example requests a `googleAccessToken` with the `https://www.googleapis.com/auth/cloud-platform` scope, which is a broad scope. The service account needs `roles/iam.serviceAccountTokenCreator` and `roles/iam.serviceAccountUser`; the source grants them at project level.
+- Google token injection uses either Google OAuth access tokens or OpenID Connect tokens to authenticate with Google services; the example requests a `googleAccessToken` with the `https://www.googleapis.com/auth/cloud-platform` scope, which is a broad scope. The service account needs `roles/iam.serviceAccountTokenCreator` and `roles/iam.serviceAccountUser`.
+- Adapted from the official docs: the source grants `roles/iam.serviceAccountTokenCreator` and `roles/iam.serviceAccountUser` to `apigee-apim-gsa` with `gcloud projects add-iam-policy-binding $PROJECT_ID`. A project-level grant applies to every service account in the project (Service Account Token Creator contains `iam.serviceAccounts.getAccessToken`, `iam.serviceAccounts.signBlob` and `iam.serviceAccounts.signJwt`; Service Account User contains `iam.serviceAccounts.actAs`; the lowest-level resource for both is "Service Account", https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14). The commands above bind them on `apigee-apim-gsa` only, the service account named in `ApigeeGatewayPolicy.spec.serviceAccount` on [apigee-apim-operator-add-policies-template.md](./apigee-apim-operator-add-policies-template.md). If you name another service account there, bind the roles on that account instead.
+- The injected token is a token of that service account; the installation page grants it `roles/apigee.admin`, `roles/networkservices.serviceExtensionsAdmin`, `roles/compute.networkAdmin` and `roles/compute.loadBalancerAdmin`. The backend that receives the injected `Authorization` header must not return it to API callers: see the routing step on [apigee-apim-operator-add-policies-template.md](./apigee-apim-operator-add-policies-template.md).
 - The `ServiceCallout` example calls `https://httpbin.org/put` over HTTPS and accepts `1xx,2xx,3xx,400` as success codes; the KVM example sets `isEncrypted: false`.
 - Policy reference pages (SpikeArrest, JavaScript, GenerateJWT, KVM, OASValidation, ServiceCallout, OAuthv2, ResponseCache, VerifyAPIKey) are covered by `gcp-apigee`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-add-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

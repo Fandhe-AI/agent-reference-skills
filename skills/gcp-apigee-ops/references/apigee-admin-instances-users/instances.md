@@ -12,10 +12,12 @@ An instance is the runtime where your API project and related services are store
 
 The page attaches environments with the Instances attachment create API (or the UI: **Apigee > Management > Instances** > instance > **Edit** > **Environments (optional)** > **Save**). Each call attaches one environment.
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 curl -X POST -H "$AUTH" \
   -H "Content-Type: application/json" \
-  https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/instances/$NEW_INSTANCE_NAME/attachments \
+  "https://apigee.googleapis.com/v1/organizations/${PROJECT_ID}/instances/${NEW_INSTANCE_NAME}/attachments" \
   -d '{
     "environment":"ENVIRONMENT_NAME"
   }'
@@ -61,6 +63,7 @@ curl -X POST -H "$AUTH" \
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - The instance creation operation is long-running and can take 20 minutes or more to complete.
 - Only one Apigee instance can be in a given Google Cloud region; deleting an instance removes it completely from its region. All environments must be attached to at least one instance for their proxies to function; deleting an instance removes the association for attached environments.
 - Warning kept from the source: when you delete an instance, all data associated with that instance is lost and this step cannot be undone. With multiple instances (a multi-region installation) your data is lost only if you delete all of the instances. Before deleting the last instance, be sure to extract and back up any data you do not wish to lose.

@@ -12,38 +12,46 @@ Steps: check prerequisites and limits, define environment variables (`NEW_REGION
 
 ### Create a disk key ring, key and grant the Apigee Service Agent
 
-```bash
-gcloud kms keyrings create $DISK_KEY_RING_NAME \
-  --location $NEW_REGION_LOCATION \
-  --project $PROJECT_ID
-```
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud kms keys create $DISK_KEY_NAME --keyring $DISK_KEY_RING_NAME \
-  --location $NEW_REGION_LOCATION --purpose "encryption" --project $PROJECT_ID
+gcloud kms keyrings create "${DISK_KEY_RING_NAME}" \
+  --location "${NEW_REGION_LOCATION}" \
+  --project "${PROJECT_ID}"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud kms keys add-iam-policy-binding $DISK_KEY_NAME \
-  --location $NEW_REGION_LOCATION \
-  --keyring $DISK_KEY_RING_NAME \
-  --member serviceAccount:service-$PROJECT_NUMBER@gcp-sa-apigee.iam.gserviceaccount.com \
+gcloud kms keys create "${DISK_KEY_NAME}" --keyring "${DISK_KEY_RING_NAME}" \
+  --location "${NEW_REGION_LOCATION}" --purpose "encryption" --project "${PROJECT_ID}"
+```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud kms keys add-iam-policy-binding "${DISK_KEY_NAME}" \
+  --location "${NEW_REGION_LOCATION}" \
+  --keyring "${DISK_KEY_RING_NAME}" \
+  --member "serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-apigee.iam.gserviceaccount.com" \
   --role roles/cloudkms.cryptoKeyEncrypterDecrypter \
-  --project $PROJECT_ID
+  --project "${PROJECT_ID}"
 ```
 
 ### Reserve the /22 peering range
 
 The /28 range is created the same way with `--prefix-length=28` (used by Apigee for troubleshooting; cannot be customized or changed). Then list the peering ranges and update the peering with the new ranges plus the original ones.
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud compute addresses create $NEW_RANGE_NAME_22 \
+gcloud compute addresses create "${NEW_RANGE_NAME_22}" \
   --global \
   --prefix-length=22 \
   --description="Peering range for Apigee services" \
-  --network=$NETWORK_NAME \
+  --network="${NETWORK_NAME}" \
   --purpose=VPC_PEERING \
-  --project=$PROJECT_ID
+  --project="${PROJECT_ID}"
 ```
 
 ### Create the instance (with VPC peering)
@@ -71,10 +79,12 @@ curl -i -X GET -H "$AUTH" \
 
 ### Attach environments
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 curl -X POST -H "$AUTH" \
   -H "Content-Type: application/json" \
-  https://apigee.googleapis.com/v1/organizations/$PROJECT_ID/instances/$NEW_INSTANCE_NAME/attachments \
+  "https://apigee.googleapis.com/v1/organizations/${PROJECT_ID}/instances/${NEW_INSTANCE_NAME}/attachments" \
   -d '{
     "environment":"ENVIRONMENT_NAME"
   }'
@@ -82,35 +92,43 @@ curl -X POST -H "$AUTH" \
 
 ### Private Service Connect routing: NEG and backend service
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 gcloud compute network-endpoint-groups create NEG_NAME \
   --network-endpoint-type=private-service-connect \
   --psc-target-service=TARGET_SERVICE \
-  --region=$NEW_REGION_LOCATION \
+  --region="${NEW_REGION_LOCATION}" \
   --network=NETWORK_NAME \
   --subnet=SUBNET_NAME \
   --project=PROJECT_ID
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 gcloud compute backend-services add-backend BACKEND_SERVICE_NAME \
   --network-endpoint-group=NEG_NAME \
-  --network-endpoint-group-region=$NEW_REGION_LOCATION \
-  --global --project=$PROJECT_ID
+  --network-endpoint-group-region="${NEW_REGION_LOCATION}" \
+  --global --project="${PROJECT_ID}"
 ```
 
 ### MIG routing: instance group and backend service
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud compute instance-groups managed create $MIG_NAME \
-  --project $PROJECT_ID --base-instance-name apigee-mig \
-  --size 2 --template $MIG_NAME --region $NEW_REGION_LOCATION
+gcloud compute instance-groups managed create "${MIG_NAME}" \
+  --project "${PROJECT_ID}" --base-instance-name apigee-mig \
+  --size 2 --template "${MIG_NAME}" --region "${NEW_REGION_LOCATION}"
 ```
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud compute backend-services add-backend BACKEND_SERVICE_NAME \
-  --project $PROJECT_ID --instance-group $MIG_NAME \
-  --instance-group-region $NEW_REGION_LOCATION \
+  --project "${PROJECT_ID}" --instance-group "${MIG_NAME}" \
+  --instance-group-region "${NEW_REGION_LOCATION}" \
   --balancing-mode UTILIZATION --max-utilization 0.8 --global
 ```
 
@@ -131,12 +149,13 @@ gcloud compute backend-services add-backend BACKEND_SERVICE_NAME \
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Each region requires its own disk encryption key and, recommended, its own key ring. No new database encryption key is needed: all instances in an organization share it.
 - Attach existing environments to the new instance; do not define a new environment serving the same basepaths for the same hosts, or runtime calls may return `HTTP 503`. Attach one environment per call. Environments are already attached to their environment groups.
 - Do not use the `default` network except for testing; do not use an organization with a default network in production.
 - Removing a region: enable connection draining on the backend service, remove any Cloud DNS weighted round-robin routing for the region, detach the MIG backend, then delete the Apigee instance and its MIG. Deleting the instance without draining may fail in-flight traffic. This is destructive: try it in a disposable project first.
 - Pay-as-you-go: the minimum number of gateway nodes is set per environment but enforced per region (for example a minimum of 8 with 2 regions costs at least 16 nodes). See the Pay-as-you-go page for the node model.
-- Adapted from the official docs: the instance-creation body in the source reads `"ipRange":"IP_ADDRESS_1/28, IP_ADDRESS_2/22"  # OPTIONAL`; the `# OPTIONAL` marker was removed (`ipRange` is optional: if omitted, Apigee requests an available /22 and /28 block from Service Networking).
+- Corrected from the official docs: the instance-creation body in the source reads `"ipRange":"IP_ADDRESS_1/28, IP_ADDRESS_2/22"  # OPTIONAL`; the `# OPTIONAL` marker was removed (`ipRange` is optional: if omitted, Apigee requests an available /22 and /28 block from Service Networking).
 - Left out of this page: the variable block (the source writes `export NETWORK_NAME"=NETWORK_NAME"` with a misplaced quote), the `ORIGINAL_RANGE_NAME_*n*` peering update, the "without VPC peering" request (it uses `$INSTANCE_NAME` / `$RUNTIME_LOCATION`, which the page never defines), the /28 address, MIG template, autoscaling and named-port blocks are left out; see the source for them.
 - Distance: VPC peering, Private Service Connect and Cloud DNS belong to `gcp-networking`; Cloud Load Balancing, NEGs and backend services to `gcp-load-balancing`; Cloud KMS to `gcp-security`; Compute Engine MIGs to `gcp-compute`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/system-administration/multi-region (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

@@ -10,8 +10,10 @@ This page applies to Apigee and Apigee hybrid. Apigee Spaces provides identity-b
 
 Authenticate first:
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-export TOKEN=$(gcloud auth print-access-token)
+export TOKEN="$(gcloud auth print-access-token)"
 ```
 
 ### Create a Space
@@ -119,6 +121,7 @@ Deleting a Space that still has resources fails:
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Deleting a Space immediately removes Space members' access to the API proxies, shared flows and API products it owns and cannot be undone; delete or move its resources first. Try it in a disposable project first.
 - `setIamPolicy` creates a new policy that replaces the existing one; to remove a member of a group, remove them from the group and rerun `setIamPolicy`.
 - With the `resourcemanager.projects.setIamPolicy` permission, new UI members are automatically granted the **Apigee Space Console User** role at project level; otherwise a project administrator must grant it.

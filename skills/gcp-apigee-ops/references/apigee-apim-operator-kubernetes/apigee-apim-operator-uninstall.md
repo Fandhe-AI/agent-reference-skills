@@ -10,7 +10,7 @@ Remove the API management policies, then uninstall the operator Helm chart, then
 
 ### Remove the API management policies
 
-Delete every `yaml` Kubernetes resource applied to the cluster, in reverse order. If you followed the `APIMExtensionPolicy` and add-policies guides, delete the resources for these files in this order: `apigee-gateway-policy-withSA.yaml`, `new-admin-template.yaml`, `template-rule.yaml`, `apigee-policies.yaml`, `apim-policies.yaml`, `api-product.yaml`, `global-ext-lb1-apim-policy.yaml`.
+Delete every `yaml` Kubernetes resource applied to the cluster, in reverse order. If you followed the `APIMExtensionPolicy` and add-policies guides, delete the resources for these files in this order: `apigee-gateway-policy-withSA.yaml`, `new-admin-template.yaml`, `template-rule.yaml`, `apigee-policies.yaml`, `apim-policies.yaml`, `api-product.yaml`, `global-ext-lb1-apim-policy.yaml`. The last file comes from the official [Create an APIMExtensionPolicy](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-apimextension) page, which is not included in this skill. If you followed the routing step on [apigee-apim-operator-add-policies-template.md](./apigee-apim-operator-add-policies-template.md), `httproute.yaml` now points at your own backend.
 
 ```bash
 kubectl delete -f FILENAME

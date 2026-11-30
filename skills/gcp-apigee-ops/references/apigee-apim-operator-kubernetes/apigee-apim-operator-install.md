@@ -23,23 +23,29 @@ export APIGEE_ORG=APIGEE_ORG
 
 ### Enable required APIs
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud services list --project=$PROJECT_ID
+gcloud services list --project="${PROJECT_ID}"
 ```
 
 If the APIs are missing from the output, enable them:
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud services enable apigee.googleapis.com --project=$PROJECT_ID
-gcloud services enable compute.googleapis.com --project=$PROJECT_ID
-gcloud services enable networkservices.googleapis.com --project=$PROJECT_ID
-gcloud services enable container.googleapis.com --project=$PROJECT_ID
+gcloud services enable apigee.googleapis.com --project="${PROJECT_ID}"
+gcloud services enable compute.googleapis.com --project="${PROJECT_ID}"
+gcloud services enable networkservices.googleapis.com --project="${PROJECT_ID}"
+gcloud services enable container.googleapis.com --project="${PROJECT_ID}"
 ```
 
 ### Retrieve and configure credentials
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud container clusters get-credentials $CLUSTER_NAME --location=$REGION --project=$PROJECT_ID
+gcloud container clusters get-credentials "${CLUSTER_NAME}" --location="${REGION}" --project="${PROJECT_ID}"
 ```
 
 ```bash
@@ -48,33 +54,43 @@ gcloud iam service-accounts create apigee-apim-gsa
 
 Grant roles to the service account (Apigee Admin, service extension admin, networking admin, load balancer admin, and workload identity user):
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
     --role "roles/apigee.admin"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
     --role "roles/networkservices.serviceExtensionsAdmin"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
     --role "roles/compute.networkAdmin"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
+gcloud projects add-iam-policy-binding "${PROJECT_ID}" \
     --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
     --role "roles/compute.loadBalancerAdmin"
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing; `roles/iam.workloadIdentityUser` is bound on the `apigee-apim-gsa` service account with `gcloud iam service-accounts add-iam-policy-binding` instead of on the whole project, so it does not reach other service accounts in the project.
+
 ```bash
-gcloud projects add-iam-policy-binding $PROJECT_ID \
-    --member "serviceAccount:apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com" \
+gcloud iam service-accounts add-iam-policy-binding "apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
+    --member "serviceAccount:apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
     --role "roles/iam.workloadIdentityUser"
 ```
 
@@ -82,8 +98,10 @@ gcloud projects add-iam-policy-binding $PROJECT_ID \
 
 The Helm install creates a Kubernetes service account (KSA) named `apim-ksa` in the `apim` namespace, annotated to associate with the workload identity. Bind it to the Google service account:
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud iam service-accounts add-iam-policy-binding apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com --role roles/iam.workloadIdentityUser --member "serviceAccount:$PROJECT_ID.svc.id.goog[apim/apim-ksa]"
+gcloud iam service-accounts add-iam-policy-binding "apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" --role roles/iam.workloadIdentityUser --member "serviceAccount:$PROJECT_ID.svc.id.goog[apim/apim-ksa]"
 ```
 
 ### Install the CRDs and the operator
@@ -99,13 +117,15 @@ helm install apigee-apim-crds -n apim \
   --atomic
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
 helm install apigee-apim-operator -n apim \
   oci://us-docker.pkg.dev/apigee-release/apigee-k8s-tooling-helm-charts/apigee-apim-operator-helm \
   --version 1.1.2 \
-  --set projectId=$PROJECT_ID \
-  --set serviceAccount=apigee-apim-gsa@$PROJECT_ID.iam.gserviceaccount.com \
-  --set apigeeOrg=$PROJECT_ID \
+  --set projectId="${PROJECT_ID}" \
+  --set serviceAccount="apigee-apim-gsa@${PROJECT_ID}.iam.gserviceaccount.com" \
+  --set apigeeOrg="${PROJECT_ID}" \
   --set generateEnv=ENV_GENERATION_MODE \
   --atomic
 ```
@@ -124,8 +144,10 @@ kubectl describe serviceaccounts apim-ksa -n apim
 kubectl get pods -n apim
 ```
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
 ```bash
-gcloud config set project $PROJECT_ID
+gcloud config set project "${PROJECT_ID}"
 ```
 
 ```bash
@@ -170,9 +192,11 @@ Expected: `helm list` shows `apigee-apim-crds` and `apigee-apim-operator` as `de
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Workload identity changes can take a few minutes, "potentially 7 minutes or longer", to propagate.
 - The service account receives broad roles (`roles/apigee.admin`, `roles/networkservices.serviceExtensionsAdmin`, `roles/compute.networkAdmin`, `roles/compute.loadBalancerAdmin`); the source lists them as required for this setup. Use a disposable project to try it first.
-- The source also grants `roles/iam.workloadIdentityUser` at the project level (`gcloud projects add-iam-policy-binding`); a project-level grant applies to every service account in the project, and the role contains `iam.serviceAccounts.getAccessToken` and `iam.serviceAccounts.getOpenIdToken` (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14). The binding for the `apim-ksa` Kubernetes service account under "Create a workload identity" is made on `apigee-apim-gsa` only. The project-level command is copied as the source writes it.
+- Adapted from the official docs: the source grants `roles/iam.workloadIdentityUser` to `apigee-apim-gsa` at the project level (`gcloud projects add-iam-policy-binding $PROJECT_ID`). A project-level grant applies to every service account in the project, and the role contains `iam.serviceAccounts.getAccessToken` and `iam.serviceAccounts.getOpenIdToken` (https://docs.cloud.google.com/iam/docs/roles-permissions/iam, retrieved 2026-11-14). The command above binds it on `apigee-apim-gsa` only, the service account passed to the operator as `serviceAccount`; the source does not say which other service account the operator impersonates. The binding for the `apim-ksa` Kubernetes service account under "Create a workload identity" is also made on `apigee-apim-gsa` only.
+- Next step in the source: create a traffic service extension with the official [Create an APIMExtensionPolicy](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-apimextension) or [Create an ApigeeBackendService](https://docs.cloud.google.com/apigee/docs/api-platform/apigee-kubernetes/apigee-apim-operator-apigeebackendservice) page (neither is included in this skill), then enable security and quota on [apigee-apim-operator-security-quota.md](./apigee-apim-operator-security-quota.md).
 - If the operator pod is not `1/1 Running`, the source points to the troubleshooting page.
 - The source shows no `helm` flag other than `--version`, `--set` and `--atomic`; the chart version `1.1.2` is copied as written.
 - The source also shows the output examples of `helm list`, `kubectl describe` and `kubectl get pods`.
