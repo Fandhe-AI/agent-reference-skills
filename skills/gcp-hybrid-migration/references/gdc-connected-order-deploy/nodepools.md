@@ -29,7 +29,7 @@ gcloud edge-cloud container clusters node-pools create POOL_NAME \
 
 In the API, make a `POST` request to `projects.locations.clusters.nodePools.create`.
 
-Adapted (not in the official docs): the placeholders in the request body are quoted so the body is valid JSON, the trailing comma after `LABELS` is removed and `LABELS` is written as a key-value object; the request path adds the `projects/` and `/nodePools` segments of the method's path.
+Adapted (not in the official docs): the placeholders in the request body are quoted so the body is valid JSON, the trailing comma after `LABELS` is removed and `LABELS` is written as a key-value object; the node labels are sent as a key-value object in `nodeConfig.labels` instead of the string field `nodeLabels`; the request path adds the `projects/` and `/nodePools` segments of the method's path.
 
 ```text
 POST /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID
@@ -38,7 +38,9 @@ POST /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools?no
  "labels": { "LABEL_KEY": "LABEL_VALUE" },
  "nodeLocation": "ZONE_NAME",
  "nodeCount": NODE_COUNT,
- "nodeLabels": "NODE_LABELS",
+ "nodeConfig": {
+   "labels": { "NODE_LABEL_KEY": "NODE_LABEL_VALUE" }
+  },
  "machineFilter": "MACHINE_FILTER",
  "localDiskEncryption": {
    "kmsKey": "POOL_KMS_KEY"
@@ -129,7 +131,8 @@ DELETE /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/
 | `REGION` | Google Cloud region in which the target cluster for this node pool is hosted |
 | `ZONE_NAME` | The target Distributed Cloud connected zone; must be in the region specified in `REGION` |
 | `NODE_COUNT` | Number of nodes in the node pool |
-| `NODE_LABELS` | Comma-delimited list of key-value pairs that are labels for the individual nodes |
+| `NODE_LABELS` (CLI) | Comma-delimited list of key-value pairs that are labels for the individual nodes (`KEY=VALUE,...` for `--node-labels`) |
+| `NODE_LABEL_KEY`, `NODE_LABEL_VALUE` (API) | Key and value of a Kubernetes node label in the `nodeConfig.labels` object; add one entry per label |
 | `MACHINE_FILTER` (optional) | Filtering criteria (https://google.aip.dev/160) for machine selection; only matching machines may join the pool. For multi-rack clusters, selects the racks whose nodes make up the pool. If omitted in the API create request, all available nodes in the zone are added |
 | `POOL_KMS_KEY` (optional) | Full path of the Cloud KMS key, for example `projects/myProject/locations/us-west1-a/keyRings/myKeyRing/cryptoKeys/myGDCE-Key`; applies only if Distributed Cloud connected is integrated with Cloud KMS for CMEK of local storage |
 | `WORKER_NODE_STORAGE_SCHEMA` (optional) | Local storage schema for the worker nodes in the pool |
@@ -144,6 +147,7 @@ DELETE /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/
 - Corrected from the official docs: the request body shown for create and patch was `"name": POOL_NAME,` with unquoted placeholders and `"labels": { LABELS,\n  },` (invalid JSON, trailing comma); the create body here quotes the placeholders and uses a key-value object for `labels`.
 - Corrected from the official docs: the `POOL_KMS_KEY` example was `/projects/myProject/locations/us-west1-a/keyRings/myKeyRing/cryptoKeys/myGDCE-Key`; the Cloud KMS API defines a CryptoKey name without a leading slash (`^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$`), so the leading slash is removed, as `gcp-networking` (Distributed Cloud connected clusters) does. The location segment `us-west1-a` is kept as written in the source.
 - Corrected from the official docs: every request path on the source page starts `/v1/PROJECT_ID/locations/...` without `projects/`, and the create and patch requests are `POST|PATCH /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID` (no `/nodePools` segment; patch has no `nodePoolId`). In the `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/edgecontainer_v1_client.py`) the paths are `v1/projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/nodePools` (create with `nodePoolId` and `requestId`, list with `filter`, `orderBy`, `pageSize`, `pageToken`) and `.../nodePools/{nodePoolsId}` (get; delete with `requestId`; patch with `requestId` and `updateMask`); the requests above follow them (see also [machines.md](./machines.md) and [zones.md](./zones.md)).
+- Corrected from the official docs: the source's request body has `"nodeLabels": NODE_LABELS,` and describes `NODE_LABELS` as a comma-delimited list of key-value pairs. In the `edgecontainer` v1 messages generated into Google Cloud CLI 593.0.0 (`edgecontainer_v1_messages.py`), `NodePool` has no `nodeLabels` field; the Kubernetes node labels are `NodePool.nodeConfig.labels` (`NodeConfig.LabelsValue`, a map of string keys to string values), and the CLI's `node-pools create` sets `--node-labels` into `nodePool.nodeConfig.labels`. The body above uses that object.
 - The source also shows the PATCH request body, omitted here. The Console cannot create a standalone node pool.
 - Local storage schemas and CMEK integration are described on pages outside this category (Symcloud Storage, security). Clusters, networks and subnetworks are covered by `gcp-networking`; GKE and fleet by `gcp-gke`; KMS and CMEK by `gcp-security`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/nodepools (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

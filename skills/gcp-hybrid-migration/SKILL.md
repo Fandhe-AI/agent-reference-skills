@@ -89,7 +89,7 @@ skills/gcp-hybrid-migration/
 
 移行・ハイブリッド系の 5 スキルのファミリーで担当を分ける。
 
-- `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine の運用。Migrate to VM の VMware Engine ソース作成（`create-a-gcve-source`）と Migration Center の VMware Engine 向け preferences は本スキル、VMware Engine 本体は同スキル
+- `gcp-vmware-engine` — Google Cloud VMware Engine の運用。Migrate to VM の VMware Engine ソース作成（`create-a-gcve-source`）と Migration Center の VMware Engine 向け preferences は本スキル、VMware Engine 本体は同スキル
 - `gcp-api-management` / `gcp-apigee` / `gcp-apigee-ops` — API 管理・Apigee（ファミリーの同時分割。本スキルには含まない）
 - `gcp-databases-relational` — Database Migration Service・Cloud SQL・AlloyDB・Spanner。本スキルの Migration Center にある DB の検出と移行 preferences は検出・評価のみ
 - `gcp-compute` — Compute Engine・Batch・Bare Metal Solution・Cloud TPU・VM Manager・Oracle Database@Google Cloud。移行先の VM 側の運用
@@ -116,7 +116,7 @@ skills/gcp-hybrid-migration/
 - AWS の製品対の移行のうち Amazon S3・AWS Lambda・Amazon RDS / Aurora — 収録は EC2 と EKS のみ
 - `endpointsportal`（Cloud Endpoints Portal、2023-03-21 に終了）・`rapidmigrationassessment`（Rapid Migration Assessment API、2025-06-30 に終了）・`mps` 等、docs が無い、または終了済みの API
 - Database Migration Service — `gcp-databases-relational`
-- Google Cloud VMware Engine 本体 — `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）
+- Google Cloud VMware Engine 本体 — `gcp-vmware-engine`
 - 料金・クォータ・SLA・release notes
 
 ## 鮮度・ライセンス・既知の制約

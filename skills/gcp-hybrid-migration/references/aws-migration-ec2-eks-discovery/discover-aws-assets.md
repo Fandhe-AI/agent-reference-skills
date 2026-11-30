@@ -12,6 +12,8 @@ Run an inventory discovery on an AWS account with the Migration Center discovery
 
 Create an AWS IAM policy with these permissions (read-only inventory actions on all resources) and attach it to the IAM user, or run from AWS CloudShell with your existing credentials.
 
+Adapted (not in the official docs): `apigateway:GetRestApis` and `apigateway:GetTags` are replaced with the IAM action `apigateway:GET`, `ecr:GetEncryptionConfiguration` (not an IAM action) is removed, and the seven Amazon EFS actions use the service prefix `elasticfilesystem:` instead of `efs:`; the other actions are as the source writes them.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -19,8 +21,7 @@ Create an AWS IAM policy with these permissions (read-only inventory actions on 
     {
       "Effect": "Allow",
       "Action": [
-        "apigateway:GetRestApis",
-        "apigateway:GetTags",
+        "apigateway:GET",
         "appsync:ListGraphqlApis",
         "appsync:ListTagsForResource",
         "athena:GetWorkGroup",
@@ -49,7 +50,6 @@ Create an AWS IAM policy with these permissions (read-only inventory actions on 
         "ec2:DescribeVolumes",
         "ec2:DescribeVpcs",
         "ecr:DescribeRepositories",
-        "ecr:GetEncryptionConfiguration",
         "ecr:ListTagsForResource",
         "ecs:DescribeClusters",
         "ecs:DescribeContainerInstances",
@@ -59,13 +59,13 @@ Create an AWS IAM policy with these permissions (read-only inventory actions on 
         "ecs:ListContainerInstances",
         "ecs:ListServices",
         "ecs:ListTasks",
-        "efs:DescribeAccessPoints",
-        "efs:DescribeBackupPolicy",
-        "efs:DescribeFileSystems",
-        "efs:DescribeLifecycleConfiguration",
-        "efs:DescribeMountTargets",
-        "efs:DescribeReplicationConfigurations",
-        "efs:ListTagsForResource",
+        "elasticfilesystem:DescribeAccessPoints",
+        "elasticfilesystem:DescribeBackupPolicy",
+        "elasticfilesystem:DescribeFileSystems",
+        "elasticfilesystem:DescribeLifecycleConfiguration",
+        "elasticfilesystem:DescribeMountTargets",
+        "elasticfilesystem:DescribeReplicationConfigurations",
+        "elasticfilesystem:ListTagsForResource",
         "eks:DescribeCluster",
         "eks:DescribeFargateProfile",
         "eks:DescribeNodegroup",
@@ -186,6 +186,11 @@ Then export the collected data to Migration Center to view the assets.
 ## Notes
 
 - The data collected per asset type is the same table as in [aws-import-data.md](./aws-import-data.md).
+- Corrected from the official docs: the source lists the Amazon EFS actions as `efs:DescribeAccessPoints`, `efs:DescribeBackupPolicy`, `efs:DescribeFileSystems`, `efs:DescribeLifecycleConfiguration`, `efs:DescribeMountTargets`, `efs:DescribeReplicationConfigurations` and `efs:ListTagsForResource`. The Amazon EFS API model (API version 2015-02-01) bundled with AWS CLI 2.34.38 states the required permissions with the prefix `elasticfilesystem:` (for example "This operation requires permissions for the elasticfilesystem:DescribeFileSystems action"), and names `elasticfilesystem:DescribeAccessPoints`, `elasticfilesystem:DescribeFileSystems`, `elasticfilesystem:DescribeLifecycleConfiguration` and `elasticfilesystem:DescribeMountTargets` for the operations of the same names; for `ListTagsForResource` it states that the operation "requires permissions for the elasticfilesystem:DescribeAccessPoints action", which the policy already includes. The action names `DescribeBackupPolicy`, `DescribeReplicationConfigurations` and `ListTagsForResource` are kept from the source with the corrected prefix; that model does not name an IAM action for them.
+- Corrected from the official docs: the source lists `apigateway:GetRestApis` and `apigateway:GetTags`. In the Service Authorization Reference for Amazon API Gateway Management (service prefix `apigateway`), the API operations `GetRestApis` and `GetTags` both map to the IAM action `apigateway:GET` ("Grants permission to read a particular resource", access level Read); the policy above lists `apigateway:GET` once in their place. With `"Resource": "*"`, `apigateway:GET` allows reading every API Gateway resource in the account; to narrow it, put it in a separate statement whose `Resource` lists the resource types the reference defines for these operations, such as `arn:${Partition}:apigateway:${Region}::/restapis`, `arn:${Partition}:apigateway:${Region}::/restapis/${RestApiId}` and `arn:${Partition}:apigateway:${Region}::/tags/${UrlEncodedResourceARN}`.
+- Corrected from the official docs: the source lists `ecr:GetEncryptionConfiguration`. The Service Authorization Reference for Amazon Elastic Container Registry (service prefix `ecr`) defines no such action and no `GetEncryptionConfiguration` API operation, so the line is removed. A repository's `encryptionConfiguration` is part of the `Repository` object that `DescribeRepositories` returns (Amazon ECR API model, API version 2015-09-21, in AWS CLI 2.34.38), and `ecr:DescribeRepositories` is in the policy.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonapigatewaymanagement.html (retrieved 2026-11-30)
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonelasticcontainerregistry.html (retrieved 2026-11-30)
 - Permissive: the policy grants read-only Describe / List / Get actions with `"Resource": "*"` across the AWS account.
 - Adapted from the official docs: the source's access-key command is `./mcdc discover aws --access-key-id AWS_ACCESS_KEY_ID --secret-access-key AWS_ACCESS_KEY --services AWS_SERVICE_NAMES --region AWS_REGION`, which puts the secret access key on the command line, where it can land in shell history and process listings. The example leaves out both key flags; the collection tutorial (https://docs.cloud.google.com/migrate/containers/docs/mcdc-aws-collection-tutorial, retrieved 2026-11-30) says "The `mcdc` CLI prompts you for your access key ID and secret access key" for `./mcdc discover aws -r REGION`. Store the access key ID and access key only as needed, and use the AWS CloudShell route when possible.
 - Corrected from the official docs: the discover commands were `./mcdc discover aws --host-config \ ` followed by `[--services AWS_SERVICE_NAMES] \ ` and `[--region AWS_REGION]`.
