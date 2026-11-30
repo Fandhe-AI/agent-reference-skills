@@ -92,10 +92,12 @@ A more privileged member can test another member's permissions with `--as` and `
 kf push APP_NAME --as bob
 ```
 
-Verify a group (`manager-group@example.com`) has permission to assign permission to other members:
+Verify a group (`manager-group@example.com`) has permission to assign permission to other members, impersonating a test user (`TEST_USER`) together with the group:
+
+Adapted (not in the official docs): `--as TEST_USER` is added; impersonating a group also requires a user to impersonate.
 
 ```bash
-kf set-space-role bob SpaceDeveloper --as-group manager-group@example.com
+kf set-space-role bob SpaceDeveloper --as TEST_USER --as-group manager-group@example.com
 ```
 
 ## Options / Props
@@ -108,6 +110,7 @@ kf set-space-role bob SpaceDeveloper --as-group manager-group@example.com
 
 ## Notes
 
+- Corrected from the official docs: the source verifies the group with `kf set-space-role bob SpaceDeveloper --as-group manager-group@example.com`, without `--as`. In Kubernetes client impersonation a group is impersonated together with a user: kubectl v1.33.9 describes `--as` as "Username to impersonate for the operation" and `--as-group` as "Group to impersonate for the operation, this flag can be repeated to specify multiple groups", and with `--as-group` alone it stops before contacting the API server with "requesting uid, groups or user-extra for ... without impersonating a user". The example adds `--as TEST_USER`; the operation is then checked with the permissions of that user and the group. The `kf` CLI itself was not run.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - The two generic `kf set-space-role` / `kf unset-space-role` forms and the `kf push ... -p [PATH_TO_APP_ROOT_DIRECTORY]` form are usage patterns with bracketed alternatives and placeholders, so they are in `text` fences; the explicit role argument shown in the examples (`SpaceDeveloper`) is not part of the generic `set-space-role` pattern in the source.
 - The `kf logs` and `kf ssh` commands appear in the source as mangled inline code (`posix-terminal` text), so they are given inline.
