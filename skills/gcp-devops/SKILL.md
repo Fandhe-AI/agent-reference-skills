@@ -239,7 +239,8 @@ skills/gcp-devops/
 - `gcp-iac` — Infrastructure Manager・Terraform・Config Connector。Application Design Center は Terraform を生成するが、Terraform 自体はこちら。本スキルは Application Design Center の Terraform のインポート（`application-design-center`）
 - `gcp-bigquery` — BigQuery
 - `gcp-agent-platform` — Agent Platform
-- `gcp-api-management`（予定）— Apigee・API Gateway
+- `gcp-api-management` — API Gateway・Cloud Endpoints・API hub
+- `gcp-apigee` / `gcp-apigee-ops` — Apigee（API プロキシ・ポリシー / provisioning・hybrid の運用）
 - `github-docs` — GitHub Actions 自体。GitHub Actions から Google Cloud への認証は `gcp-foundation` の Workload Identity Federation
 - `docker` — Dockerfile・Docker Engine。本スキルは Artifact Registry への push / pull と Cloud Build のコンテナ ビルド
 - `cloudflare-wrangler` — Workers Builds・Wrangler によるデプロイは Cloudflare のもので、Cloud Build ではない

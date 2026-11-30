@@ -199,7 +199,8 @@ skills/gcp-messaging-workflows/
 - `gcp-data-pipelines` — Dataflow・Composer・Orchestration Pipelines。`gcloud orchestration-pipelines` は本スキルに無い
 - `gcp-devops` — Cloud Build の trigger・Artifact Registry
 - `gcp-iac` — Terraform
-- `gcp-api-management`（予定）— Apigee・API Gateway
+- `gcp-api-management` — API Gateway・Cloud Endpoints・API hub
+- `gcp-apigee` / `gcp-apigee-ops` — Apigee（API プロキシ・ポリシー / provisioning・hybrid の運用）
 - `gcp-agent-platform` — Agent Platform
 - `cloudflare-stateful` — Cloudflare Queues / Workflows / Durable Objects。本スキルは Google Cloud の Pub/Sub / Workflows
 - `upstash` — QStash / Redis

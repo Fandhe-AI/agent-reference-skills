@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 
 ## Signature / Usage
 
-Owner skill: `gcp-devops` (status: 収録済み). gcloud groups: `app-lifecycle-manager`, `app-optimize`, `apphub`, `artifacts`, `builds`, `deploy`, `design-center`, `developer-connect`, `software-delivery-trust`, `source`, `source-manager`, `workload-manager`.
+Owner skill: `gcp-devops` (status: 収録済み). gcloud groups: `app-lifecycle-manager`, `app-optimize`, `apphub`, `artifacts`, `builds`, `deploy`, `design-center`, `developer-connect`, `device-run`, `software-delivery-trust`, `source`, `source-manager`, `workload-manager`.
 
 | Product | REST service (Discovery) | Overview | gcloud group | IAM role prefix | Roles | Former name | Lifecycle | Docs | Status |
 |---|---|---|---|---|---|---|---|---|---|
