@@ -61,7 +61,7 @@ Deploy existing frontend application components to the public cloud while keepin
 
 ## Notes
 
-- The patterns for connecting the tiers are in the secure networking category (gated egress, mirrored pattern); API Gateway is covered by `gcp-api-management` (planned) and Apigee by `gcp-apigee` (planned), Cloud Run / GKE / Cloud SQL / Cloud Load Balancing by `gcp-run` / `gcp-gke` / `gcp-databases-relational` / `gcp-load-balancing`.
+- The patterns for connecting the tiers are in the secure networking category (gated egress, mirrored pattern); API Gateway is covered by `gcp-api-management` and Apigee by `gcp-apigee` (API proxies and policies) and `gcp-apigee-ops` (provisioning, networking and Apigee hybrid), Cloud Run / GKE / Cloud SQL / Cloud Load Balancing by `gcp-run` / `gcp-gke` / `gcp-databases-relational` / `gcp-load-balancing`.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/tiered-hybrid-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

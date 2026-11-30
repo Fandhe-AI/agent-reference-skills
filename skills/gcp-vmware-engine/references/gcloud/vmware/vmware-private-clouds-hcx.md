@@ -125,7 +125,7 @@ DESCRIPTION
 
 EXAMPLES
     To describe a HCX activation key called key1 in private cloud
-    my-private-cloud in zone us-west2-a, run:
+    PRIVATE_CLOUD_ID in zone us-west2-a, run:
 
         $ gcloud vmware private-clouds hcx activationkeys describe key1 \
             --location=us-west2-a --project=PROJECT_ID \

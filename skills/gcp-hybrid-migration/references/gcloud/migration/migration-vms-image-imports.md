@@ -43,7 +43,7 @@ DESCRIPTION
 
 EXAMPLES
     To import my-ubuntu22.04.vmdk from my-images-bucket to TARGET_PROJECT_ID in
-    us-central1, create my-image-import resource in my-project in us-central1.
+    us-central1, create my-image-import resource in PROJECT_ID in us-central1.
     Run:
 
         $ gcloud migration vms image-imports create my-image-import \

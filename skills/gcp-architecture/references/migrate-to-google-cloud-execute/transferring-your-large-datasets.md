@@ -157,7 +157,7 @@ For advanced network-level optimization or ongoing data transfer workflows, see 
 ## Notes
 
 - Baseline security: online transfers with `gcloud storage` use HTTPS, data is encrypted in transit, and all data in Cloud Storage is by default encrypted at rest. With Transfer Appliance, security keys that you control can help protect your data. Engage your security team to ensure the plan meets company and regulatory requirements.
-- Product setup (Storage Transfer Service, Transfer Appliance, Cloud Storage) belongs to the `gcp-storage` skill; migration products are planned for `gcp-hybrid-migration` (planned).
+- Product setup (Storage Transfer Service, Transfer Appliance, Cloud Storage) belongs to the `gcp-storage` skill; migration products belong to `gcp-hybrid-migration`.
 - Source inconsistency: the source says "Data is protected with keys managed by the customer" for Transfer Appliance; the Transfer Appliance documentation (https://docs.cloud.google.com/transfer-appliance/docs/4.0/security-and-encryption, retrieved 2026-11-30) states that the key encryption key can be either a customer-managed key or a Google-owned and managed key, and that no encryption is applied by Google between your devices and the appliance. Do not assume customer-managed keys by default, and do not assume protection on the network path between your devices and the appliance; choose the key option explicitly and secure that network and physical access yourself. Transfer Appliance is covered by gcp-storage.
 - Source: https://docs.cloud.google.com/architecture/migration-to-google-cloud-transferring-your-large-datasets (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

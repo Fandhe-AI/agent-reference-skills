@@ -8,7 +8,7 @@ source:
 
 ## Signature / Usage
 
-Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version (look the type name up in the `schemas` section of the pinned Discovery document of that version, linked on the `Generated from` line in Notes), a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
+Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the `Versions` line shows which API versions define the method (preferred: v1). The URL and parameters shown for a method come from the first version on its `Versions` line; a request or response type marked with a version, such as `Type` (v1), applies to that version and links to the definition of that version, a type marked with several versions, such as `Type` (v1, v1beta1), has one definition for those versions, a type marked "same fields in ..." has one definition for those versions, but the types it references differ by version, and an unmarked type is the same in every listed version, including the types it references. For the URL and parameters of another version, see the pinned Discovery document of that version linked on the `Generated from` line in Notes.
 
 ### `vmmigration.projects.locations.get`
 
@@ -177,7 +177,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://vmmigration.googleapis.com/v1/{+parent}/sources`
 - Creates a new Source in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Source` (v1), `Source` (v1alpha1); Response: `Operation`
+- Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.datacenterConnectors.create`
@@ -290,7 +290,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+source}:fetchInventory`
 - List remote source's inventory of VMs. The remote source is the onprem vCenter (remote in the sense it's not in Compute Engine). The inventory describes the list of existing VMs in that source. Note that this operation lists the VMs on the remote source, as opposed to listing the MigratingVms resources in the vmmigration service.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `FetchInventoryResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`FetchInventoryResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#fetchinventoryresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.fetchStorageInventory`
 
@@ -306,7 +306,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets details of a single Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `Source` (v1), `Source` (v1alpha1)
+- Request: —; Response: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.list`
 
@@ -314,7 +314,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/sources`
 - Lists Sources in a given project and location.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListSourcesResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListSourcesResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listsourcesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.migratingVms.cloneJobs.cancel`
 
@@ -330,7 +330,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://vmmigration.googleapis.com/v1/{+parent}/cloneJobs`
 - Initiates a Clone of a specific migrating VM.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CloneJob` (v1), `CloneJob` (v1alpha1); Response: `Operation`
+- Request: [`CloneJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob), [`CloneJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.migratingVms.cloneJobs.get`
@@ -339,7 +339,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets details of a single CloneJob.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `CloneJob` (v1), `CloneJob` (v1alpha1)
+- Request: —; Response: [`CloneJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob), [`CloneJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#clonejob-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.migratingVms.cloneJobs.list`
 
@@ -347,7 +347,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/cloneJobs`
 - Lists the CloneJobs of a migrating VM. Only 25 most recent CloneJobs are listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListCloneJobsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListCloneJobsResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listclonejobsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.migratingVms.create`
 
@@ -355,7 +355,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://vmmigration.googleapis.com/v1/{+parent}/migratingVms`
 - Creates a new MigratingVm in a given Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `MigratingVm` (v1), `MigratingVm` (v1alpha1); Response: `Operation`
+- Request: [`MigratingVm` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm), [`MigratingVm` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `computeEngineVmDefaults`, `targetDefaults` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.migratingVms.cutoverJobs.cancel`
@@ -372,7 +372,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://vmmigration.googleapis.com/v1/{+parent}/cutoverJobs`
 - Initiates a Cutover of a specific migrating VM. The returned LRO is completed when the cutover job resource is created and the job is initiated.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `CutoverJob` (v1), `CutoverJob` (v1alpha1); Response: `Operation`
+- Request: [`CutoverJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob), [`CutoverJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `computeEngineVmDetails`, `progress`, `targetDetails` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.migratingVms.cutoverJobs.get`
@@ -381,7 +381,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets details of a single CutoverJob.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `CutoverJob` (v1), `CutoverJob` (v1alpha1)
+- Request: —; Response: [`CutoverJob` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob), [`CutoverJob` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#cutoverjob-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.migratingVms.cutoverJobs.list`
 
@@ -389,7 +389,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/cutoverJobs`
 - Lists the CutoverJobs of a migrating VM. Only 25 most recent CutoverJobs are listed.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListCutoverJobsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListCutoverJobsResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listcutoverjobsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.migratingVms.delete`
 
@@ -421,7 +421,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets details of a single MigratingVm.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `MigratingVm` (v1), `MigratingVm` (v1alpha1)
+- Request: —; Response: [`MigratingVm` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm), [`MigratingVm` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.migratingVms.list`
 
@@ -429,7 +429,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/migratingVms`
 - Lists MigratingVms in a given Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListMigratingVmsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListMigratingVmsResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listmigratingvmsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.migratingVms.patch`
 
@@ -437,7 +437,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `PATCH https://vmmigration.googleapis.com/v1/{+name}`
 - Updates the parameters of a single MigratingVm.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `MigratingVm` (v1), `MigratingVm` (v1alpha1); Response: `Operation`
+- Request: [`MigratingVm` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm), [`MigratingVm` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#migratingvm-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `computeEngineVmDefaults`, `targetDefaults` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.migratingVms.pauseMigration`
@@ -454,7 +454,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets details of a single ReplicationCycle.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ReplicationCycle` (v1), `ReplicationCycle` (v1alpha1)
+- Request: —; Response: [`ReplicationCycle` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#replicationcycle), [`ReplicationCycle` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#replicationcycle-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.migratingVms.replicationCycles.list`
 
@@ -462,7 +462,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/replicationCycles`
 - Lists ReplicationCycles in a given MigratingVM.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListReplicationCyclesResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListReplicationCyclesResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listreplicationcyclesresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.sources.migratingVms.resumeMigration`
 
@@ -486,7 +486,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `PATCH https://vmmigration.googleapis.com/v1/{+name}`
 - Updates the parameters of a single Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `Source` (v1), `Source` (v1alpha1); Response: `Operation`
+- Request: [`Source` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#source), [`Source` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#source-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `error` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.utilizationReports.create`
@@ -495,7 +495,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `POST https://vmmigration.googleapis.com/v1/{+parent}/utilizationReports`
 - Creates a new UtilizationReport.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: `UtilizationReport` (v1), `UtilizationReport` (v1alpha1); Response: `Operation`
+- Request: [`UtilizationReport` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport), [`UtilizationReport` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport-v1alpha1); Response: `Operation`
 - Request body fields that not every version has (Discovery documents): `vmsCount` (v1alpha1 only). Send only the fields of the version you call.
 
 ### `vmmigration.projects.locations.sources.utilizationReports.delete`
@@ -512,7 +512,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+name}`
 - Gets a single Utilization Report.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `UtilizationReport` (v1), `UtilizationReport` (v1alpha1)
+- Request: —; Response: [`UtilizationReport` (v1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport), [`UtilizationReport` (v1alpha1)](../../rest-schemas/vmmigration/vmmigration-1.md#utilizationreport-v1alpha1)
 
 ### `vmmigration.projects.locations.sources.utilizationReports.list`
 
@@ -520,7 +520,7 @@ Base URL: `https://vmmigration.googleapis.com`. Methods are listed by `id`; the 
 - `GET https://vmmigration.googleapis.com/v1/{+parent}/utilizationReports`
 - Lists Utilization Reports of the given Source.
 - Scopes: `https://www.googleapis.com/auth/cloud-platform`
-- Request: —; Response: `ListUtilizationReportsResponse` (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
+- Request: —; Response: [`ListUtilizationReportsResponse`](../../rest-schemas/vmmigration/vmmigration-1.md#listutilizationreportsresponse) (same fields in v1, v1alpha1; types it references differ by version, so follow the definition of the version you call in the `schemas` of that version's pinned Discovery document (linked in Notes))
 
 ### `vmmigration.projects.locations.targetProjects.create`
 
@@ -808,7 +808,7 @@ Authorization: Bearer ACCESS_TOKEN
 | `filter` | query | string | no | Optional. The filter request (according to AIP-160). |
 | `orderBy` | query | string | no | Optional. Ordering of the result list. |
 | `pageSize` | query | integer (int32) | no | Optional. The maximum number of disk migration jobs to return. The service may return fewer than this value. If unspecified, at most 500 disk migration jobs will be returned. The maximum value is 1000; values above 1000 will be coerced to 1000. |
-| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListDiskMigrationJobs` call. Provide this to retrieve the subsequent page. When paginating, all parameters provided to `ListDiskMigrationJobs` except `page_size` must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListDiskMigrationJobsResponse`); pass its value as `pageToken`. |
+| `pageToken` | query | string | no | Optional. A page token, received from a previous `ListDiskMigrationJobs` call. Provide this to retrieve the subsequent page. When paginating, all parameters provided to `ListDiskMigrationJobs` except `page_size` must match the call that provided the page token. In the REST JSON response the field is `nextPageToken` (`ListDiskMigrationJobsResponse`); pass its value as `pageToken`. `page_size` in the description is the `pageSize` parameter. |
 
 ### `vmmigration.projects.locations.sources.diskMigrationJobs.patch` parameters
 
@@ -1089,7 +1089,7 @@ Authorization: Bearer ACCESS_TOKEN
 
 - Generated from the Discovery document(s) v1, v1alpha1 of `vmmigration` (retrieved 2026-11-14; byte-identical to `googleapiclient/discovery_cache/documents/vmmigration.<version>.json` in google-api-python-client v2.202.0, commit `ff24987`, use these pinned files for type lookups: v1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1.json, v1alpha1 (revision 20260521) https://github.com/googleapis/google-api-python-client/blob/ff2498706a01b02e92e687e892d14c84772c5107/googleapiclient/discovery_cache/documents/vmmigration.v1alpha1.json). Resources on this page: projects.
 - The Required column is `yes` for path variables and required parameters, and `conditional` when the description says "Required if ..." (mutually exclusive alternatives), when a `parent.child` parameter is required only inside an optional parent message or one branch of a oneof, or when the description says that some requests must specify it (for example, `options.requestedPolicyVersion` must be 3 to get a policy with conditional role bindings). Path variables are `yes` unless a note below names an alternative route without them.
-- Message schemas (the request and response types named above) are defined in the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
+- Message schemas (the request and response types named above) are listed under `references/rest-schemas/vmmigration/`; they are the `schemas` section of the pinned Discovery documents linked on the `Generated from` line.
 - Corrected from the Discovery document: the description of `vmmigration.projects.locations.imageImports.create` is "Creates a new ImageImport in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `vmmigration.projects.locations.imageImports.imageImportJobs.list` is "Lists ImageImportJobs in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+/imageImports/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.
 - Corrected from the Discovery document: the description of `vmmigration.projects.locations.imageImports.list` is "Lists ImageImports in a given project.", but the path pattern of `parent` is `^projects/[^/]+/locations/[^/]+$`, so a call covers only that parent; the summary of this method on this page names that parent.

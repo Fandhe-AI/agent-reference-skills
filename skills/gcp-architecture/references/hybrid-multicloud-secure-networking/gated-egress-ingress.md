@@ -66,7 +66,7 @@ The gated egress and gated ingress patterns can be combined with other approache
 
 ## Notes
 
-- Private Service Connect, Cloud NAT, VPC peering belong to `gcp-networking`; VPC Service Controls to `gcp-security`; Cloud Load Balancing hybrid NEGs to `gcp-load-balancing`; Apigee to `gcp-apigee` (planned).
+- Private Service Connect, Cloud NAT, VPC peering belong to `gcp-networking`; VPC Service Controls to `gcp-security`; Cloud Load Balancing hybrid NEGs to `gcp-load-balancing`; Apigee to `gcp-apigee` (API proxies and policies) and `gcp-apigee-ops` (provisioning, networking and Apigee hybrid).
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-secure-networking-patterns/gated-egress-ingress (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -109,7 +109,7 @@ Understand how processes that prepare and maintain production work. Gather infor
 - Source: https://docs.cloud.google.com/architecture/migration-to-gcp-assessing-and-discovering-your-workloads (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Enterprise Foundations Blueprint: "The enterprise foundations blueprint (formerly known as the security foundations blueprint)" (https://docs.cloud.google.com/architecture/blueprints/security-foundations, retrieved 2026-11-30). The URL path still uses security-foundations.
 - The Terraform starting points table in Options / Props summarizes the source's prose; the source has no such table. The example inventory tables are the source's.
-- Product setup of Migration Center asset discovery belongs to `gcp-hybrid-migration` (planned); the blueprint's Terraform code to gcp-iac.
+- Product setup of Migration Center asset discovery belongs to `gcp-hybrid-migration`; the blueprint's Terraform code to gcp-iac.
 
 ## Related
 

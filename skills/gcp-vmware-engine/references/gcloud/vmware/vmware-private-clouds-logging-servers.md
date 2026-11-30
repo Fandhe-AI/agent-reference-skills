@@ -231,7 +231,7 @@ DESCRIPTION
 
 EXAMPLES
     To describe a logging-server called LOGGING_SERVER_ID in private cloud
-    my-private-cloud and zone us-west2-a, run:
+    PRIVATE_CLOUD_ID and zone us-west2-a, run:
 
         $ gcloud vmware private-clouds logging-servers describe \
             LOGGING_SERVER_ID --location=us-west2-a --project=PROJECT_ID \

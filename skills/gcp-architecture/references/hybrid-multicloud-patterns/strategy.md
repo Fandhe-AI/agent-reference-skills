@@ -106,7 +106,7 @@ Starting from the identified applications and required cloud workloads:
 
 ## Notes
 
-- Migration Center and the fit assessment tool are covered by `gcp-hybrid-migration` (planned); the Migrate to Google Cloud guides are in this skill's `migrate-to-google-cloud-*` categories; Cloud Monitoring by `gcp-observability`; landing zone design by other pages of this skill's landing zone category.
+- Migration Center and the fit assessment tool are covered by `gcp-hybrid-migration`; the Migrate to Google Cloud guides are in this skill's `migrate-to-google-cloud-*` categories; Cloud Monitoring by `gcp-observability`; landing zone design by other pages of this skill's landing zone category.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns/strategy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

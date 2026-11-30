@@ -69,7 +69,7 @@ How to calculate total cost of ownership, choose a migration strategy and tools,
 - Source: https://docs.cloud.google.com/architecture/migration-to-gcp-assessing-and-discovering-your-workloads (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - The Y (writing and reading) and data-access microservice strategies are described in the series document "Transfer your large datasets", which belongs to the migrate-to-google-cloud-execute category.
-- Migrate for Compute Engine and migration tooling belong to `gcp-hybrid-migration` (planned); the price calculator is a Google Cloud pricing page, not copied here.
+- Migrate for Compute Engine and migration tooling belong to `gcp-hybrid-migration`; the price calculator is a Google Cloud pricing page, not copied here.
 
 ## Related
 

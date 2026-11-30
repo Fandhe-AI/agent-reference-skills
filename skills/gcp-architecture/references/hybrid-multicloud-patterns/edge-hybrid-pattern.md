@@ -43,7 +43,7 @@ In an edge hybrid architecture the internet link "isn't involved in time or busi
 
 ## Notes
 
-- Network Connectivity Center and SD-WAN connectivity belong to `gcp-networking`; Google Distributed Cloud / GKE to `gcp-gke`; Apigee to `gcp-apigee` (planned).
+- Network Connectivity Center and SD-WAN connectivity belong to `gcp-networking`; Google Distributed Cloud connected to `gcp-hybrid-migration` (its `edgecontainer` gcloud / REST / IAM to `gcp-networking`); GKE and Google Distributed Cloud (software only) to `gcp-gke`; Apigee to `gcp-apigee` (API proxies and policies) and `gcp-apigee-ops` (provisioning, networking and Apigee hybrid).
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/edge-hybrid-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
