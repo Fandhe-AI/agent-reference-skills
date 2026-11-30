@@ -60,6 +60,16 @@ CERTIFICATE_NAME=CERTIFICATE_NAME
 DOMAIN_HOSTNAME=DOMAIN_HOSTNAME
 ```
 
+The backend service below uses the health check `hc-apigee-envoy-443` and the managed instance group `${MIG_NAME}` with the named port `https`. This page does not reproduce the source's commands for the instance template, the managed instance group and its named port, so create them first as the source describes. The source creates the health check with:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud compute health-checks create https hc-apigee-envoy-443 \
+--project "${PROJECT_ID}" --port 443 --global \
+--request-path /healthz/ingress
+```
+
 Create the HTTP/2 backend service (gRPC traffic) and attach the MIG.
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
@@ -132,7 +142,7 @@ gcloud compute backend-services add-backend YOUR_BACKEND_2 \
 - A new revision is created in the Develop tab with Save > Save as New Revision. A proxy can be exported as an XML bundle (Download API proxies).
 - No target proxies: useful for Apigee-managed data (KVM, cache), mock APIs, OAuthV2 token issuance and testing policy behavior.
 - The OpenAPI fragment ends with `...` in the source (the fragment is truncated).
-- Omitted from the source: Console steps, and these `gcloud compute` blocks: instance template, managed instance group, autoscaling, named port, managed SSL certificate (create and describe), health check, first (HTTP/1) backend service and its add-backend, URL map validate and import, target HTTPS proxy, address and forwarding rule, firewall rule, and the existing-load-balancer variants. The source's URL map YAML (both copies) lost its indentation in the Markdown twin and is not valid YAML, so it was left out and not reconstructed.
+- Omitted from the source: Console steps, and these `gcloud compute` blocks: instance template, managed instance group, autoscaling, named port, managed SSL certificate (create and describe), first (HTTP/1) backend service and its add-backend, URL map validate and import, target HTTPS proxy, address and forwarding rule, firewall rule, and the existing-load-balancer variants. The source's URL map YAML (both copies) lost its indentation in the Markdown twin and is not valid YAML, so it was left out and not reconstructed.
 - Source inconsistencies left as written in the source: the target HTTPS proxy command references the URL map `apigee-envoy-proxy-map` while the URL map import creates `apigee-http1-http2`; the existing-load-balancer variants use `-project` with a single dash. Flags checked against the gcloud 593.0.0 help for `gcloud compute backend-services create` and `gcloud compute backend-services add-backend` (`--project` is a gcloud-wide flag; see `gcp-compute`).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/build-simple-api-proxy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

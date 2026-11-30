@@ -6,7 +6,7 @@ source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policie
 
 The Quota policy keeps counters of the requests an API proxy receives and rejects calls once the allotted count is reached for the interval (minute, hour, day, week, or month) or until the counter is reset with the ResetQuota policy. This page applies to **Apigee** and **Apigee hybrid** (Apigee Edge is documented separately). Quota is an *Extensible policy*: using it might have cost or utilization implications depending on your Apigee license, and it can be used only in intermediate and comprehensive environment types.
 
-Quotas apply to individual API proxies and are not distributed among API proxies. Quota counters are scoped to the API proxy that contains the policy; Quota policies with the same name in different proxies keep separate counters. Use SpikeArrest, not Quota, to shield against traffic spikes.
+Quotas defined in a Quota policy apply to individual API proxies and are not distributed among API proxies; an API product quota with `quotaCounterScope` set to `PRODUCT` is the exception, where the product-level limits act as one global counter for all operations (see Notes). Quota counters are scoped to the API proxy that contains the policy; Quota policies with the same name in different proxies keep separate counters. Use SpikeArrest, not Quota, to shield against traffic spikes.
 
 ## Signature / Usage
 
@@ -35,9 +35,13 @@ Quotas apply to individual API proxies and are not distributed among API proxies
 
 ### Separate counters with Identifier
 
+The source takes the identifier from the request header `clientId`, so a client gets a fresh counter by sending another value. The example below uses the app's consumer key, set by a VerifyAPIKey policy named `verify-api-key` that runs before this policy.
+
+Adapted (not in the official docs): `<Identifier ref="request.header.clientId"/>` replaced with `<Identifier ref="verifyapikey.verify-api-key.client_id"/>`.
+
 ```xml
 <Quota name="QuotaPolicy" type="calendar">
-  <Identifier ref="request.header.clientId"/>
+  <Identifier ref="verifyapikey.verify-api-key.client_id"/>
   <StartTime>2021-02-18 10:00:00</StartTime>
   <Interval>5</Interval>
   <TimeUnit>hour</TimeUnit>
@@ -47,12 +51,16 @@ Quotas apply to individual API proxies and are not distributed among API proxies
 
 ### Class-based limits
 
+The source takes the class from the request header `developer_segment`, so a client could ask for the `platinum` limit. The example below reads it from the custom developer attribute `segment`, set by a VerifyAPIKey policy named `verify-api-key` that runs before this policy.
+
+Adapted (not in the official docs): `<Class ref="request.header.developer_segment">` replaced with `<Class ref="verifyapikey.verify-api-key.developer.segment">`.
+
 ```xml
 <Quota name="QuotaPolicy">
   <Interval>1</Interval>
   <TimeUnit>day</TimeUnit>
   <Allow>
-    <Class ref="request.header.developer_segment">
+    <Class ref="verifyapikey.verify-api-key.developer.segment">
       <Allow class="platinum" count="10000"/>
       <Allow class="silver" count="1000" />
     </Class>
@@ -103,9 +111,9 @@ Custom attributes on the developer:
 
 ### Shared counters (enforce on request, count on response)
 
-Attach a Quota with `<EnforceOnly>` to the request flow, an ExtractVariables policy to the response flow, and a second Quota with `<CountOnly>` and `<MessageWeight>` to the response flow. Both use the same `<SharedName>`.
+Attach a Quota with `<EnforceOnly>` to the request flow, an ExtractVariables policy to the response flow, and a second Quota with `<CountOnly>` and `<MessageWeight>` to the response flow. Both use the same `<SharedName>`. The ExtractVariables policy reads the token count from the LLM response, so the request must be forwarded to a target endpoint (here `default`, pointing at the LLM).
 
-Adapted (not in the official docs): the second, empty `<Response/>` in `<PreFlow>` is removed.
+Adapted (not in the official docs): the second, empty `<Response/>` in `<PreFlow>` is removed; `<RouteRule name="noroute"/>` replaced with a route rule to the target endpoint `default`.
 
 ```xml
 <ProxyEndpoint name="default">
@@ -132,7 +140,9 @@ Adapted (not in the official docs): the second, empty `<Response/>` in `<PreFlow
   <HTTPProxyConnection>
     <BasePath>/quota-shared-name</BasePath>
   </HTTPProxyConnection>
-  <RouteRule name="noroute"/>
+  <RouteRule name="default">
+    <TargetEndpoint>default</TargetEndpoint>
+  </RouteRule>
 </ProxyEndpoint>
 ```
 
@@ -260,7 +270,7 @@ Adapted (not in the official docs): the outer condition names `QuotaPolicy`, the
 | `<Allow>` (child of `<Class>`) | n/a | Optional | Complex | Attributes `class` (counter name, Required) and `count` (limit, Required). |
 | `<Interval>` | n/a | Required | Integer | Number of time units; attribute `ref` (flow variable, takes precedence; if unresolved the value is used). |
 | `<TimeUnit>` | n/a | Required | String | `minute`, `hour`, `day`, `week`, `month`, or `year`; attribute `ref`. `second` is supported only when `<Distributed>` is `false`. |
-| `<StartTime>` | n/a | Optional (Required when `type` is `calendar`) | ISO 8601 string | When the counter begins counting; GMT. If omitted, the quota period starts on the first day of the current month by default. |
+| `<StartTime>` | n/a | Optional (Required when `type` is `calendar`) | ISO 8601 string | When the counter begins counting; GMT. Use it only with `type="calendar"` (other types fail deployment with `StartTimeNotSupported`). The source marks it required for `calendar`, and also says that if it is omitted the quota period starts on the first day of the current month by default (see Notes). |
 | `<Distributed>` | false | Optional | Boolean | `true` keeps a central counter synchronized across nodes (across availability zones and regions). |
 | `<Synchronous>` | false | Optional | Boolean | `true` updates the distributed counter at the time the quota is checked. May reduce throughput and could cause some transactions to fail. |
 | `<AsynchronousConfiguration>` | n/a | Optional | Complex | Ignored when `<Synchronous>` is `true`. Children `<SyncIntervalInSeconds>` and `<SyncMessageCount>`. |
@@ -340,8 +350,11 @@ Adapted (not in the official docs): the outer condition names `QuotaPolicy`, the
 - Distance: API products and developer apps are covered in other categories of `gcp-apigee`; LLM token quotas use the LLMTokenQuota policy.
 - Corrected from the official docs: the `stepName` text names "a `ValidateToken` policy operation of the OAuthv2 policy" (the OAuthV2 reference, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauthv2-policy retrieved 2026-11-30, describes `ValidateToken` as "Reinstates or "approves" an access token that was previously revoked."), while the source's API product setup steps require "an OAuthv2 policy with a VerifyAccessToken operation in the request flow". The `stepName` row names an OAuthV2 policy with the `VerifyAccessToken` operation.
 - Corrected from the official docs: the shared-counter ProxyEndpoint sample in the source has a second, empty `<Response/>` in `<PreFlow>` after the `<Response>` block that attaches `EV-Token-Count` and `Quota-Count-Only`; a flow has one request and one response section, so the empty duplicate is removed.
-- The shared-counter sample's `<RouteRule name="noroute"/>` names no target, which is a null route, where "the request message does not need to be forwarded to a `TargetEndpoint`" (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-routes, retrieved 2026-11-30). Treat it as an illustration of policy placement rather than a complete endpoint.
+- Corrected from the official docs: the shared-counter sample uses `<RouteRule name="noroute"/>`, which names no target and is a null route, where "the request message does not need to be forwarded to a `TargetEndpoint`" (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-routes, retrieved 2026-11-30). The same section says to "extract the `totalTokenCount` value from the response received from the LLM target" (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/quota-policy), which needs a forwarded request, so the sample routes to the target endpoint `default`.
 - Corrected from the official docs: the fault rule's outer condition `ratelimit.Quota-1.failed=true` names no policy on this page; it now uses `ratelimit.QuotaPolicy.failed=true` for the first sample's policy. Replace it with the name of the Quota policy you handle; the step's fault name `QuotaViolation` is in the runtime errors table. The fault variables table keeps the source's example name `QT-QuotaPolicy`.
+- Corrected from the official docs: the Identifier sample uses `<Identifier ref="request.header.clientId"/>` and the class sample `<Class ref="request.header.developer_segment">`. Request headers are set by the client, which could then pick a new counter or the `platinum` class. The samples use `verifyapikey.verify-api-key.client_id` (the form the source uses in its Quota examples) and the custom developer attribute `verifyapikey.verify-api-key.developer.segment` (the VerifyAPIKey reference, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy, retrieved 2026-11-30, lists `developer.{custom_attrib_name}`). `developer.id` is not used: the VerifyAPIKey reference says not to use it for a Quota identifier because it is not guaranteed to stay the same.
+- Corrected from the official docs: the source says "Quotas apply to individual API proxies and are not distributed among API proxies" (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/quota-policy). The Apigee API Discovery document describes `quotaCounterScope` `PRODUCT` on `GoogleCloudApigeeV1ApiProduct` as "the limits set at product level will be used as a global counter for quota evaluation by all the operations"; the sentence is qualified for that case.
+- Source inconsistency: for `<StartTime>` the source says "Optional (Required when `type` is set to `calendar`)" and also "If you omit the `<StartTime>` element ..., the quota period will start on the first day of the current month, by default." (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/quota-policy); its deployment errors include `StartTimeNotSupported` for types other than `calendar`. The `<StartTime>` row states both.
 
 ## Related
 

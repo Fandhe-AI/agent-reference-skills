@@ -8,6 +8,16 @@ Resources are the files (JavaScript, Java JARs, XSLT, schemas and more) that imp
 
 ## Signature / Usage
 
+Set the organization, the environment and an access token once; every command on this page uses them (the source mixes `$ORG` / `$ENV` with the literal `myorg`, `my-organization` and `test`).
+
+Adapted (not in the official docs): the variable assignments are not in the source; the token command is the one used in ui-edit-proxy.md.
+
+```bash
+export ORG=ORGANIZATION_NAME
+export ENV=ENVIRONMENT_NAME
+export TOKEN="$(gcloud auth print-access-token)"
+```
+
 ### Upload a Java resource to an environment
 
 Adapted (not in the official docs): changed `http://` to `https://`, replaced the `\  -X` (backslash followed by spaces, which is not a line continuation) with a line continuation, and replaced `{jar_file}` with the placeholder `JAR_FILE`.
@@ -22,10 +32,10 @@ curl "https://apigee.googleapis.com/v1/organizations/$ORG/environments/$ENV/reso
 
 ### Create an environment resource from a file
 
-Adapted (not in the official docs): quoted the URL (the unquoted `&` would background the command) and added the missing line continuation.
+Adapted (not in the official docs): quoted the URL (the unquoted `&` would background the command), added the missing line continuation, and replaced `myorg` / `test` with `${ORG}` / `${ENV}`.
 
 ```bash
-curl -X POST "https://apigee.googleapis.com/v1/organizations/myorg/environments/test/resourcefiles?name=pathSetter.js&type=jsc" \
+curl -X POST "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/resourcefiles?name=pathSetter.js&type=jsc" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-type:multipart/form-data" \
   -F file=@pathSetter.js
@@ -42,28 +52,28 @@ Response:
 
 ### List environment resources
 
-Adapted (not in the official docs): added the missing line continuation.
+Adapted (not in the official docs): `myorg` / `test` replaced with `${ORG}` / `${ENV}` and the URL quoted; added the missing line continuation.
 
 ```bash
-curl -X GET https://apigee.googleapis.com/v1/organizations/myorg/environments/test/resourcefiles \
+curl -X GET "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/resourcefiles" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 ### View the contents of a resource
 
-Adapted (not in the official docs): added the missing line continuation.
+Adapted (not in the official docs): `myorg` / `test` replaced with `${ORG}` / `${ENV}` and the URL quoted; added the missing line continuation.
 
 ```bash
-curl -X GET https://apigee.googleapis.com/v1/organizations/myorg/environments/test/resourcefiles/jsc/pathSetter.js \
+curl -X GET "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/resourcefiles/jsc/pathSetter.js" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
 ### Update an environment resource
 
-Adapted (not in the official docs): added the missing line continuation.
+Adapted (not in the official docs): `myorg` / `test` replaced with `${ORG}` / `${ENV}` and the URL quoted; added the missing line continuation.
 
 ```bash
-curl -X PUT https://apigee.googleapis.com/v1/organizations/myorg/environments/test/resourcefiles/jsc/pathSetter.js \
+curl -X PUT "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/resourcefiles/jsc/pathSetter.js" \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-type:multipart/form-data" \
   -F file=@pathSetter.js
@@ -71,8 +81,10 @@ curl -X PUT https://apigee.googleapis.com/v1/organizations/myorg/environments/te
 
 ### Delete an environment resource
 
+Adapted (not in the official docs): `my-organization` / `test` replaced with `${ORG}` / `${ENV}` and the URL quoted.
+
 ```bash
-curl -X DELETE https://apigee.googleapis.com/v1/organizations/my-organization/environments/test/resourcefiles/jsc/pathSetter.js \
+curl -X DELETE "https://apigee.googleapis.com/v1/organizations/${ORG}/environments/${ENV}/resourcefiles/jsc/pathSetter.js" \
   -H "Authorization: Bearer $TOKEN"
 ```
 
@@ -147,6 +159,7 @@ Adapted (not in the official docs): changed the closing tag `<PostFlow>` to `</P
 - Deleting a resource is destructive: try it in a disposable environment first.
 - The `-d` create and update variants (`-H "Content-type:application/octet-stream" -d 'request.headers["RequestPath"] = context.getVariable("proxy.basepath");'`), the listing response and the UI steps for proxy-level and environment-level resources are in the source but omitted here.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/resource-files (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source uses `$ORG`, `$ENV` and `$TOKEN` without setting them, then the literal organization `myorg` (create, list, view, update) and `my-organization` (delete) with the environment `test`. The page sets `ORG`, `ENV` and `TOKEN` once and uses `${ORG}` / `${ENV}` in every command.
 
 ## Related
 

@@ -8,6 +8,8 @@ The ResetQuota policy dynamically modifies the remaining number of requests allo
 
 ## Signature / Usage
 
+ResetQuota gives requests back to a counter, so attach it only to a flow that an authorized administrator calls (for example behind a `<Condition>` that checks a verified token or scope), never to a flow that any client can reach. The source's samples read the target policy name, the change, the identifier and the class from request headers, which the caller sets; the samples below read them from flow variables (`quotapolicy`, `allowquota`, `clientId`, `identifier`, `classIdentifier`) that an earlier policy in the proxy must set from server-side data.
+
 ### Reset the default counter
 
 ```xml
@@ -32,11 +34,13 @@ The target Quota policy used:
 
 ### Use a reference
 
+Adapted (not in the official docs): `request.header.quotapolicy` and `request.header.allowquota` replaced with the flow variables `quotapolicy` and `allowquota`.
+
 ```xml
 <ResetQuota name="resetQuota">
-   <Quota ref="request.header.quotapolicy">
+   <Quota ref="quotapolicy">
       <Identifier name="_default">
-         <Allow ref="request.header.allowquota" />
+         <Allow ref="allowquota" />
       </Identifier>
    </Quota>
 </ResetQuota>
@@ -44,10 +48,14 @@ The target Quota policy used:
 
 ### Specify the identifier
 
+The target Quota policy counts per app with the consumer key set by a VerifyAPIKey policy named `verify-api-key`; the flow variable `clientId` holds the consumer key of the app whose counter is reset.
+
+Adapted (not in the official docs): `<Identifier ref="request.header.clientId">` replaced with `<Identifier ref="clientId">`.
+
 ```xml
 <ResetQuota name="resetQuota">
    <Quota name="QuotaPolicy">
-      <Identifier ref="request.header.clientId">
+      <Identifier ref="clientId">
          <Allow>100</Allow>
       </Identifier>
    </Quota>
@@ -56,9 +64,11 @@ The target Quota policy used:
 
 The matching target Quota policy:
 
+Adapted (not in the official docs): `<Identifier ref="request.header.clientId"/>` replaced with `<Identifier ref="verifyapikey.verify-api-key.client_id"/>`.
+
 ```xml
 <Quota name="QuotaPolicy">
-  <Identifier ref="request.header.clientId"/>
+  <Identifier ref="verifyapikey.verify-api-key.client_id"/>
   <Interval>5</Interval>
   <TimeUnit>hour</TimeUnit>
   <Allow count="100"/>
@@ -67,12 +77,14 @@ The matching target Quota policy:
 
 ### Element reference
 
+Adapted (not in the official docs): `request.header.quotapolicy`, `request.header.identifier` and `request.header.classIdentifier` replaced with the flow variables `quotapolicy`, `identifier` and `classIdentifier`.
+
 ```xml
 <ResetQuota async="false" continueOnError="false" enabled="true" name="Reset-Quota-1">
    <DisplayName>Reset Quota 1</DisplayName>
-   <Quota name="quotaName" ref="request.header.quotapolicy">
-      <Identifier name="identifierName" ref="request.header.identifier">
-         <Class ref="request.header.classIdentifier" />
+   <Quota name="quotaName" ref="quotapolicy">
+      <Identifier name="identifierName" ref="identifier">
+         <Class ref="classIdentifier" />
          <Allow>100</Allow>
       </Identifier>
    </Quota>
@@ -121,6 +133,7 @@ The matching target Quota policy:
 - In the first sample the `<Allow>` value decreases the current quota count (100 more requests for the target policy); the change is discarded when the target Quota policy resets.
 - If the target Quota policy specifies `<Identifier>`, give the same value to the `<Identifier>` of ResetQuota to update that counter.
 - Policy schemas: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy
+- Corrected from the official docs: the samples read `<Quota ref>`, `<Allow ref>`, `<Identifier ref>` and `<Class ref>` from request headers (`request.header.quotapolicy`, `request.header.allowquota`, `request.header.clientId`, `request.header.identifier`, `request.header.classIdentifier`; https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/reset-quota-policy). A caller sets its own headers, so it could pick any Quota policy and add requests to its own counter. The samples use flow variables that an earlier policy sets from server-side data, and the target Quota policy counts per app with `verifyapikey.verify-api-key.client_id` (see quota-policy.md).
 
 ## Related
 

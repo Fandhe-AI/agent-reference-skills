@@ -77,7 +77,7 @@ Conditional flows mapped to those resources use the `proxy.pathsuffix` flow vari
 |---|---|
 | Executed flows | Only one conditional flow is executed per segment: the first flow whose condition evaluates to `true` |
 | Operators | `\|\|` (OR) and `&&` (AND) |
-| Precedence (as written in the source) | By default, `\|\|` has higher precedence than `&&`; ` A && B \|\| C && D` is evaluated as `A && (B \|\| C) && D` |
+| Precedence | The two official pages disagree (see Notes): this page says `\|\|` has higher precedence than `&&`, so ` A && B \|\| C && D` is evaluated as `A && (B \|\| C) && D`; the conditions reference says Java operator precedence is used, where `&&` binds tighter than `\|\|` (`(A && B) \|\| (C && D)`). Always write the parentheses so the grouping does not depend on either rule. |
 | `request.verb` | Flow variable used in Example 1 |
 | `proxy.pathsuffix` | Flow variable holding the suffix portion of the URL used to access the API proxy (Example 2) |
 
@@ -88,7 +88,7 @@ Conditional flows mapped to those resources use the `proxy.pathsuffix` flow vari
 - Source inconsistency: the UI steps say "If you don't want to include a path condition, simply enter **/** in the **Path** field, as shown below. This will be matched for any request." The generated `<Condition>` is shown only as an image. The `MatchesPath` description (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-variables-and-conditions#matchespath, retrieved 2026-11-30) matches a path element by element ("The single asterisk matches one path element. The double asterisk matches one or many path elements."), so a condition `(proxy.pathsuffix MatchesPath "/")` does not match a suffix with path elements such as `/animals/cats`. Check the `<Condition>` that the UI writes in the text editor; for a flow on every `GET` request, use a verb-only condition as in Example 1.
 - With the Quota example, requests of other types do not contribute to the maximum number of requests in the Quota policy.
 - The `ProxyEndpoint` fences are shown as `text` because the source blocks contain `...` elisions; the URL fences are not XML.
-- The precedence statement (`||` above `&&`) is kept as the source writes it.
+- Source inconsistency: this page says "by default, the `||` operator has higher precedence than the `&&` operator" (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-configurations, retrieved 2026-11-30), while the conditions reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/conditions-reference, retrieved 2026-11-30) says that Java precedence (https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html) is used for operators; in Java, `&&` has higher precedence than `||`. The Precedence row states both and recommends explicit parentheses. See conditions-reference.md.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-configurations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

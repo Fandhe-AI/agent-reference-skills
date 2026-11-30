@@ -16,6 +16,12 @@ export LOCATION=REGION
 export RUNTIME_HOSTNAME=RUNTIME_HOSTNAME
 ```
 
+Set `RUNTIME_HOSTNAME` to a hostname of the environment group that routes requests to your Apigee instance, not to the instance's IP address: the instance's HTTPS endpoint uses a self-signed certificate, so `curl https://IP_ADDRESS/...` fails certificate verification. Do not work around this with `curl -k`. Also set the template name used in the policy XML below:
+
+```bash
+export TEMPLATE_NAME=TEMPLATE_NAME
+```
+
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
@@ -62,27 +68,29 @@ gcloud iam service-accounts create ma-client \
   --display-name="ma-client"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing, and the `SERVICE_ACCOUNT_NAME` placeholder is replaced with `ma-client`, the service account created above.
 
 ```bash
 gcloud projects add-iam-policy-binding "${PROJECT}" \
-  --member="serviceAccount:SERVICE_ACCOUNT_NAME@$PROJECT.iam.gserviceaccount.com" \
+  --member="serviceAccount:ma-client@${PROJECT}.iam.gserviceaccount.com" \
   --role="roles/modelarmor.user"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing, and the `SERVICE_ACCOUNT_NAME` placeholder is replaced with `ma-client`, the service account created above.
 
 ```bash
 gcloud projects add-iam-policy-binding "${PROJECT}" \
-  --member="serviceAccount:SERVICE_ACCOUNT_NAME@$PROJECT.iam.gserviceaccount.com" \
+  --member="serviceAccount:ma-client@${PROJECT}.iam.gserviceaccount.com" \
   --role="roles/modelarmor.viewer"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Grant the user who deploys the proxy (the deployer) the Service Account User role on the `ma-client` service account only, so that the deployer has `iam.serviceAccounts.actAs` on it. Replace `DEPLOYER_EMAIL` with the deployer's email address.
+
+Adapted (not in the official docs): the source grants `roles/iam.serviceAccountUser` to the service account itself at project level (`gcloud projects add-iam-policy-binding`); this command grants it to the deployer on the one service account.
 
 ```bash
-gcloud projects add-iam-policy-binding "${PROJECT}" \
-  --member="serviceAccount:SERVICE_ACCOUNT_NAME@$PROJECT.iam.gserviceaccount.com" \
+gcloud iam service-accounts add-iam-policy-binding "ma-client@${PROJECT}.iam.gserviceaccount.com" \
+  --member="user:DEPLOYER_EMAIL" \
   --role="roles/iam.serviceAccountUser"
 ```
 
@@ -102,12 +110,16 @@ Add under `<HTTPTargetConnection>`:
 
 ### SanitizeUserPrompt with default parameters
 
+The policy XML is not expanded by a shell: replace `PROJECT_ID`, `LOCATION` and `TEMPLATE_NAME` in `<TemplateName>` with your values (for example `projects/my-project/locations/us-central1/templates/my-ma-template`), or use flow variables in `{...}` form as in the regional example below.
+
+Adapted (not in the official docs): the policy is named `sanitize-prompt` (display name `Sanitize-Prompt-sample`) instead of `sanitize-response`, which the source also gives the SanitizeModelResponse policy in the same proxy, and `<TemplateName>` uses placeholders instead of the shell variables `$PROJECT`, `$LOCATION` and `$TEMPLATE_NAME`.
+
 ```xml
-<SanitizeUserPrompt async="false" continueOnError="false" enabled="true" name="sanitize-response">
+<SanitizeUserPrompt async="false" continueOnError="false" enabled="true" name="sanitize-prompt">
   <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
-  <DisplayName>Sanitize-Response-sample</DisplayName>
+  <DisplayName>Sanitize-Prompt-sample</DisplayName>
   <ModelArmor>
-    <TemplateName>projects/$PROJECT/locations/$LOCATION/templates/$TEMPLATE_NAME</TemplateName>
+    <TemplateName>projects/PROJECT_ID/locations/LOCATION/templates/TEMPLATE_NAME</TemplateName>
   </ModelArmor>
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
 </SanitizeUserPrompt>
@@ -115,12 +127,14 @@ Add under `<HTTPTargetConnection>`:
 
 ### Disable a policy (`enabled="false"`)
 
+Adapted (not in the official docs): `<TemplateName>` uses placeholders instead of the shell variables `$PROJECT`, `$LOCATION` and `$TEMPLATE_NAME`.
+
 ```xml
 <SanitizeModelResponse async="false" continueOnError="false" enabled="false" name="sanitize-response">
   <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
   <DisplayName>Sanitize-Response-sample</DisplayName>
   <ModelArmor>
-    <TemplateName>projects/$PROJECT/locations/$LOCATION/templates/$TEMPLATE_NAME</TemplateName>
+    <TemplateName>projects/PROJECT_ID/locations/LOCATION/templates/TEMPLATE_NAME</TemplateName>
   </ModelArmor>
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
   <LLMResponseSource>{jsonPath('$.candidates[-1].content.parts[-1].text',response.content,true)}</LLMResponseSource>
@@ -129,12 +143,14 @@ Add under `<HTTPTargetConnection>`:
 
 ### Regional templates across Apigee instances (`{system.region.name}`)
 
+Adapted (not in the official docs): `<TemplateName>` uses the placeholders `PROJECT_ID` and `TEMPLATE_NAME` instead of the shell variables `$PROJECT` and `$TEMPLATE_NAME`; `{system.region.name}` is a flow variable and is kept.
+
 ```xml
 <SanitizeModelResponse async="false" continueOnError="false" enabled="true" name="sanitize-response">
   <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
   <DisplayName>Sanitize-Response-sample</DisplayName>
   <ModelArmor>
-    <TemplateName>projects/$PROJECT/locations/{system.region.name}/templates/$TEMPLATE_NAME</TemplateName>
+    <TemplateName>projects/PROJECT_ID/locations/{system.region.name}/templates/TEMPLATE_NAME</TemplateName>
   </ModelArmor>
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
   <LLMResponseSource>{jsonPath('$.candidates[-1].content.parts[-1].text',response.content,true)}</LLMResponseSource>
@@ -142,6 +158,8 @@ Add under `<HTTPTargetConnection>`:
 ```
 
 ### Extract a variable from the Model Armor response (PostFlow)
+
+Adapted (not in the official docs): `<Source>` changed from `SanitizeUserPrompt.sanitize-response.response.content` to the `SanitizeUserPrompt.POLICY_NAME.responseFromModelArmor` flow variable of the SanitizeUserPrompt policy `sanitize-prompt`, and the JSONPath reads the `sdp` key of the `filterResults` map instead of `filterResults[1]`.
 
 ```xml
 <ExtractVariables enabled="true" continueOnError="false" async="false" name="ExtractFieldFromMaResponse">
@@ -151,16 +169,16 @@ Add under `<HTTPTargetConnection>`:
   <VariablePrefix>sdp</VariablePrefix>
   <JSONPayload>
     <Variable type="string" name="info_type">
-      <JSONPath>$.sanitizationResult.filterResults[1].sdpFilterResult.inspectResult.findings[0].infoType</JSONPath>
+      <JSONPath>$.sanitizationResult.filterResults.sdp.sdpFilterResult.inspectResult.findings[0].infoType</JSONPath>
     </Variable>
   </JSONPayload>
-  <Source>SanitizeUserPrompt.sanitize-response.response.content</Source>
+  <Source>SanitizeUserPrompt.sanitize-prompt.responseFromModelArmor</Source>
 </ExtractVariables>
 ```
 
 ### Custom error code with RaiseFault (response PostFlow)
 
-Adapted (not in the official docs): `contentType` changed from `application/json` to `application/xml` to match the XML payload.
+Adapted (not in the official docs): `contentType` changed from `application/json` to `application/xml` to match the XML payload, and `sanitizationMetadata.errorCode` / `sanitizationMetadata.errorMessage` are given the `SanitizeUserPrompt.sanitize-prompt.` prefix of the SanitizeUserPrompt policy.
 
 ```xml
 <RaiseFault name="ModelArmorTemplateErrorCodeHandler">
@@ -170,8 +188,8 @@ Adapted (not in the official docs): `contentType` changed from `application/json
           <Payload contentType="application/xml">
               <ErrorResponse>
                   <Error>
-                      <Status>{sanitizationMetadata.errorCode}</Status>
-                      <Message>{sanitizationMetadata.errorMessage}</Message>
+                      <Status>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorCode}</Status>
+                      <Message>{SanitizeUserPrompt.sanitize-prompt.sanitizationMetadata.errorMessage}</Message>
                   </Error>
               </ErrorResponse>
           </Payload>
@@ -217,13 +235,13 @@ Expected response shape (the source shows the same shape for all three tests, wi
 
 ## Options / Props
 
-### Required roles on the deploying service account
+### Roles for the proxy's service account and the deployer
 
-| Role | ID |
-|---|---|
-| Model Armor User | `roles/modelarmor.user` |
-| Model Armor Viewer | `roles/modelarmor.viewer` |
-| Service Account User | `roles/iam.serviceAccountUser` |
+| Role | ID | Granted to |
+|---|---|---|
+| Model Armor User | `roles/modelarmor.user` | The service account (`ma-client`), on the project |
+| Model Armor Viewer | `roles/modelarmor.viewer` | The service account (`ma-client`), on the project |
+| Service Account User | `roles/iam.serviceAccountUser` | The deployer, on the `ma-client` service account only (the source grants it to the service account on the project) |
 
 ### Elements edited in the tutorial
 
@@ -231,7 +249,7 @@ Expected response shape (the source shows the same shape for all three tests, wi
 |---|---|---|
 | SanitizeUserPrompt, SanitizeModelResponse | `<UserPromptSource>` | `{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}` |
 | SanitizeModelResponse | `<LLMResponseSource>` | `{jsonPath('$.candidates[-1].content.parts[-1].text',response.content,true)}` |
-| both | `<TemplateName>` | `projects/my-project/locations/us-central1/templates/my-ma-template` (project ID, location and template name) |
+| both | `<TemplateName>` | `projects/my-project/locations/us-central1/templates/my-ma-template` (project ID, location and template name; written as `projects/PROJECT_ID/locations/LOCATION/templates/TEMPLATE_NAME` on this page) |
 
 ### Test prompts
 
@@ -253,17 +271,26 @@ Expected response shape (the source shows the same shape for all three tests, wi
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Template name rules: letters, digits or hyphens; at most 63 characters; no spaces; must not start with a hyphen. The template in the tutorial enables all available filters. `RUNTIME_HOSTNAME` is described in the source as the IP address of your Apigee instance.
+- Template name rules: letters, digits or hyphens; at most 63 characters; no spaces; must not start with a hyphen. The template in the tutorial enables all available filters.
 - Corrected from the official docs: the source writes the create command without `\` continuations (flags on separate lines) and the curl URL as `"https://$RUNTIME_HOSTNAME/API_PROXY_NAME -H ...` with no closing quote.
 - Flags checked against the gcloud 593.0.0 help for `model-armor templates create` and `model-armor templates describe`.
 - `LOW_AND_ABOVE` is kept as the source writes it. The `gcloud model-armor templates create` help (gcloud 593.0.0) lists the choices `high`, `low-and-above` and `medium-and-above`; gcloud lower-cases a choice value and maps `_` to `-` before matching, so `LOW_AND_ABOVE` is accepted as `low-and-above`. The create command above was checked with the parser of the bundled gcloud 593.0.0 (no API call) and parses; an invalid value such as `BOGUS_VALUE` is rejected with `Invalid choice: 'bogus-value'`. The same parser also checks the values inside `--rai-settings-filters`: `"confidenceLevel": "MEDIUM_AND_ABOVE"` parses, while `"BOGUS_VALUE"` there and `"filterType":"BOGUS_TYPE"` are rejected (`Invalid choice: bogus-type. Valid choices are: [dangerous, harassment, hate-speech, rai-filter-type-unspecified, sexually-explicit].`). The published `gcp-security-compliance` page uses the same upper-case form for this flag (`--pi-and-jailbreak-filter-settings-confidence-level=HIGH`).
 - Left out because broken and not repairable from the twin alone: the `"templateMetadata"` JSON snippet (unbalanced nested braces and a trailing comma) used to set `customPromptSafetyErrorCode` 1099 and `customPromptSafetyErrorMessage` "Prompt not allowed". Also left out: the Console steps for creating the proxy from the Proxy with Model Armor template, editing and deploying (service account, Intermediate or Comprehensive environment, revision 1), the malicious-URI and prompt-injection curl commands and responses (same shape as the RAI test), and the target URL for `gemini-2.0-flash-001:generateContent`.
 - SanitizeUserPrompt attaches to the proxy endpoint `default` RequestPreFlow and SanitizeModelResponse to the target endpoint `default` Response PreFlow. For SSE `EventFlow`, set `<ContinuousScan>` to `true` to check the whole stream, or leave it `false` (default) to check each event; with `true`, SDP de-identified (redacted) text is not delivered and there is no limit on total response tokens.
 - Limitations: Model Armor is not available in all regions; token limits per filter can reduce accuracy; `.pdf` and other file types are not supported as prompt input; the policies use LLM APIs, which can add latency in the 100s of milliseconds. In Apigee hybrid, support is limited to installations on Google Cloud Platform.
-- The `RaiseFault` example uses status 401 and reason phrase "Invalid API Key" verbatim; the disable example is a copy of the response policy with `enabled="false"`. The service account granted `roles/iam.serviceAccountUser` at project level can act as service accounts in the project; try this in a disposable project first.
+- The `RaiseFault` example uses status 401 and reason phrase "Invalid API Key" verbatim; the disable example is a copy of the response policy with `enabled="false"`.
 - Model Armor itself (templates, filters, quotas) belongs to `gcp-security-compliance`; IAM basics to `gcp-foundation`.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/using-model-armor-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Policy reference: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy
 - Corrected from the official docs: the source's RaiseFault example sets `<Payload contentType="application/json">` but the payload is XML (`<ErrorResponse><Error>...`). The RaiseFault policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/raise-fault-policy, retrieved 2026-11-30) says for `contentType`: "If contentType is specified, its value is assigned to the `Content-Type` header." It sets the header only and does not convert the payload, so the example on this page uses `application/xml`.
+- Corrected from the official docs: the source's ExtractVariables example reads `<Source>SanitizeUserPrompt.sanitize-response.response.content</Source>` with `<IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>`, but no policy sets that variable. The SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) lists `SanitizeUserPrompt.POLICY_NAME.responseFromModelArmor` ("Specifies the json response from Model Armor."), so the example reads `SanitizeUserPrompt.sanitize-prompt.responseFromModelArmor` (`sanitize-prompt` is the name this page gives the SanitizeUserPrompt policy; see the next Corrected line about the policy names). To read the result of the SanitizeModelResponse check instead, use `SanitizeModelResponse.POLICY_NAME.responseFromModelArmor` (here `SanitizeModelResponse.sanitize-response.responseFromModelArmor`) from the SanitizeModelResponse policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy, retrieved 2026-11-30), which "When `<ContinuousScan>` is set to `true`, contains the most recent response."
+- Corrected from the official docs: the source's JSONPath is `$.sanitizationResult.filterResults[1].sdpFilterResult.inspectResult.findings[0].infoType`. The Model Armor `SanitizationResult` reference (https://docs.cloud.google.com/model-armor/reference/rest/v1/SanitizationResult, retrieved 2026-11-30) types `filterResults` as `map (key: string, value: object (FilterResult))` and says: "Results for all filters where the key is the filter name - either of "csam", "malicious_uris", "rai", "pi_and_jailbreak", "sdp"." It is an object keyed by filter name, not an array, so the index `[1]` does not select a filter result. The example reads the Sensitive Data Protection result (`sdpFilterResult.inspectResult.findings[0].infoType`, with `<VariablePrefix>sdp</VariablePrefix>`), so the path uses the `sdp` key: `$.sanitizationResult.filterResults.sdp.sdpFilterResult.inspectResult.findings[0].infoType`. The same reference lists `findings[]` under `SdpInspectResult` and `infoType` ("Name of Sensitive Data Protection info type for this finding.") under `SdpFinding`.
+- Corrected from the official docs: the source's RaiseFault example reads `{sanitizationMetadata.errorCode}` and `{sanitizationMetadata.errorMessage}` with no policy namespace, and nothing sets those variables (`<IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>` leaves them empty). The policy references define `SanitizeUserPrompt.POLICY_NAME.sanitizationMetadata.errorCode` / `.errorMessage` (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy) and `SanitizeModelResponse.POLICY_NAME.sanitizationMetadata.errorCode` / `.errorMessage` (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-llm-response-policy), both described as "Custom overridden Error code if present in Model Armor response." (retrieved 2026-11-30). The source's step adds `customPromptSafetyErrorCode` and `customPromptSafetyErrorMessage` to the template metadata, which apply to the prompt check, so the example uses the SanitizeUserPrompt policy `sanitize-prompt`; for the response check use the `SanitizeModelResponse.` names with the name of your SanitizeModelResponse policy.
+- The source attaches this RaiseFault policy to the response PostFlow. The fault-handling guide (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/fault-handling, retrieved 2026-11-30) says: "When an API proxy encounters an error, regardless of how it occurs, it exits the normal flow pipeline, enters an error state, and returns an error message to the client app. Once the API proxy enters the error state, it cannot return processing back to the normal flow pipeline." With `continueOnError="false"` (as in the SanitizeUserPrompt example above), a prompt that matches the template raises a fault in the request flow (the test responses in the source return `"errorcode": "steps.sanitize.user.prompt.FilterMatched"`), so a response PostFlow step does not run for that request; the tutorial does not show where to read the variables in that case (fault rules are described in [fault-handling.md](../apigee-flow-variables-faults/fault-handling.md)).
+- Corrected from the official docs: "Assign the IAM `Service Account User` role to the service account" with `gcloud projects add-iam-policy-binding $PROJECT --member="serviceAccount:SERVICE_ACCOUNT_NAME@$PROJECT.iam.gserviceaccount.com" --role="roles/iam.serviceAccountUser"` — this lets the service account act as every service account in the project, and the permission that deployment needs belongs to the deployer. The Apigee Google authentication overview (https://docs.cloud.google.com/apigee/docs/api-platform/security/google-auth/overview, retrieved 2026-11-30) says: "Give the user who will do the deployment (the deployer) the `iam.serviceAccounts.actAs` permission on the service account." The page grants `roles/iam.serviceAccountUser` to the deployer on `ma-client` only. The command was checked with the parser of the bundled gcloud 593.0.0 (no API call).
+- Adapted from the official docs: the source's role bindings use `SERVICE_ACCOUNT_NAME` and say "Replace `SERVICE_ACCOUNT_NAME` with the name of the service account created in the previous step."; the commands on this page use `ma-client`, the name in the source's create example.
+- Corrected from the official docs: "`RUNTIME_HOSTNAME` is the IP address of your Apigee instance." — the Apigee feature summary (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/apigee-feature-summary, retrieved 2026-11-30) says "Each instance exposes an HTTPS endpoint via self-signed certificate.", so `curl https://IP_ADDRESS/...` fails certificate verification. The Apigee MCP quickstart (https://docs.cloud.google.com/apigee/docs/api-platform/apigee-mcp/apigee-mcp-quickstart, retrieved 2026-11-30) defines the same variable as "the hostname of your Apigee runtime"; the page uses an environment group hostname.
+- Corrected from the official docs: the policy XML in the source writes `<TemplateName>projects/$PROJECT/locations/$LOCATION/templates/$TEMPLATE_NAME</TemplateName>`. The shell does not process policy XML; the source's own edit step says "Change the value of the **<TemplateName>** element to reflect your Google Cloud project ID and the name and location of your template.", and the SanitizeUserPrompt policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/sanitize-user-prompt-policy, retrieved 2026-11-30) templates it with flow variables (`projects/{organization.name}/locations/{system.region.name}/templates/{id}`). The page uses placeholders to replace. The `export TEMPLATE_NAME=TEMPLATE_NAME` line is from the source ("Save the template name as an environment variable").
+- Corrected from the official docs: the source names both the SanitizeUserPrompt policy and the SanitizeModelResponse policy `sanitize-response`, and the proxy attaches both. A step refers to a policy by name; the shared flow bundle configuration reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/shared-flow-bundle-configuration-reference, retrieved 2026-11-30) says of a step's `<Name>`: "This element's value should be the same as the item's unique identifier, such as a policy's name attribute value." The page names the SanitizeUserPrompt policy `sanitize-prompt`, as in the SanitizeUserPrompt policy reference's fault variable example (`SanitizeUserPrompt.sanitize-prompt.failed = true`), and keeps `sanitize-response` for SanitizeModelResponse.
 
 ## Related
 

@@ -10,10 +10,12 @@ Policies are modules that implement a specific management function (security, ra
 
 ### Verify Quota enforcement
 
-Set a quota (for example one request per minute), then send more requests than the limit to a URL such as the following (the base path configured in the ProxyEndpoint is `/weather`):
+Set a quota (for example one request per minute), then send more requests than the limit to a URL such as the following (the base path configured in the ProxyEndpoint is `/weather`; `ENV_GROUP_HOSTNAME` is a hostname of the environment group that contains the environment where the proxy is deployed):
+
+Adapted (not in the official docs): `http://ORG_NAME-test.apigee.net` replaced with `https://ENV_GROUP_HOSTNAME`.
 
 ```text
-http://ORG_NAME-test.apigee.net/weather/forecastrss?w=12797282
+https://ENV_GROUP_HOSTNAME/weather/forecastrss?w=12797282
 ```
 
 After more than one request within a minute, the response indicates the Quota policy is enforced:
@@ -55,6 +57,7 @@ After more than one request within a minute, the response indicates the Quota po
 - The fault carries a `faultstring` and an `errorcode`; implement fault handling (see Handling faults) to customize the message for an app that exceeded its `Quota`.
 - Policy schemas are available in the API Platform samples on GitHub.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/develop/policy-attachment-and-enforcement (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's URL is `http://ORG_NAME-test.apigee.net/weather/forecastrss?w=12797282`, an Apigee Edge style host over plain HTTP. In Apigee and Apigee hybrid, requests reach a proxy through the hostnames of an environment group (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/environmentgroups-working-with, retrieved 2026-11-30), so the URL uses `https://ENV_GROUP_HOSTNAME`.
 
 ## Related
 

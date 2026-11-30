@@ -29,16 +29,15 @@ Use Quota to enforce business contracts or SLAs with developers and partners; us
 
 ### Default policy added in the UI
 
-The UI adds the policy with `<UseEffectiveCount>false</UseEffectiveCount>`; for Apigee and for Apigee hybrid organizations running production workloads, set it to `true`.
+The UI adds the policy with `<UseEffectiveCount>false</UseEffectiveCount>`; for Apigee and for Apigee hybrid organizations running production workloads, set it to `true`. The UI default keys the limit on a request header and takes the weight from another request header; a client sets both, so it can change the identifier or send a weight of `0` to avoid the limit. The example below instead groups requests by the app's consumer key, which a VerifyAPIKey policy named `verify-api-key` (run before this policy) sets in `verifyapikey.verify-api-key.client_id`, and leaves out `<MessageWeight>` (each request counts as 1).
 
-Adapted (not in the official docs): `<UseEffectiveCount>` changed from `false` to `true`.
+Adapted (not in the official docs): `<UseEffectiveCount>` changed from `false` to `true`; `<Identifier ref="request.header.some-header-name"/>` replaced with `<Identifier ref="verifyapikey.verify-api-key.client_id"/>` and `<MessageWeight ref="request.header.weight"/>` removed.
 
 ```xml
 <SpikeArrest async="false" continueOnError="false" enabled="true" name="Spike-Arrest-1">
   <DisplayName>Spike Arrest-1</DisplayName>
   <Properties/>
-  <Identifier ref="request.header.some-header-name"/>
-  <MessageWeight ref="request.header.weight"/>
+  <Identifier ref="verifyapikey.verify-api-key.client_id"/>
   <Rate>30ps</Rate>
   <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
@@ -75,11 +74,15 @@ Smoothing example (`<UseEffectiveCount>false</UseEffectiveCount>`). The source s
 </SpikeArrest>
 ```
 
-### Rate from a request flow variable
+### Rate from a flow variable
+
+The source reads the rate from the request header `runtime_rate`, so the client chooses its own limit. The example below reads it from the custom attribute `spike_rate` of the API product, which a VerifyAPIKey policy named `verify-api-key` (run before this policy) sets in `verifyapikey.verify-api-key.apiproduct.spike_rate`; `30ps` applies when the variable is not set.
+
+Adapted (not in the official docs): `<SpikeArrest name="SA-From-Inbound-Header-1">` and `<Rate ref="request.header.runtime_rate" />` replaced with `<SpikeArrest name="SA-From-Product-Attribute-1">` and `<Rate ref="verifyapikey.verify-api-key.apiproduct.spike_rate">30ps</Rate>`.
 
 ```xml
-<SpikeArrest name="SA-From-Inbound-Header-1">
-  <Rate ref="request.header.runtime_rate" />
+<SpikeArrest name="SA-From-Product-Attribute-1">
+  <Rate ref="verifyapikey.verify-api-key.apiproduct.spike_rate">30ps</Rate>
   <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
@@ -98,11 +101,12 @@ Adapted (not in the official docs): the closing tag `</Rate/>` was corrected to 
 
 ### Sliding-window algorithm
 
+Adapted (not in the official docs): `<MessageWeight ref="request.header.weight" />` removed, because a client could send a weight of `0` in the header.
+
 ```xml
 <SpikeArrest name="Spike-Arrest-1">
   <Rate>12pm</Rate>
   <Identifier ref="client_id" />
-  <MessageWeight ref="request.header.weight" />
   <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
@@ -209,6 +213,8 @@ Adapted (not in the official docs): the `<` in the second `<Condition>` was esca
 - Policy schemas: https://github.com/apigee/api-platform-samples/tree/master/schemas/policy
 - Distance: the Quota policy is for per-client consumption limits over longer periods.
 - Corrected from the official docs: the source's default policy example sets `<UseEffectiveCount>false</UseEffectiveCount>`, while the same page says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The default policy example on this page uses `true`; the smoothing example (`SA-Static-5ps`) keeps `false` and is limited to Apigee hybrid organizations that do not run production workloads.
+- Corrected from the official docs: the default policy example uses `<Identifier ref="request.header.some-header-name"/>` and `<MessageWeight ref="request.header.weight"/>`, and the sliding-window example uses `<MessageWeight ref="request.header.weight" />`. Request headers are set by the client, so the limit could be bypassed with a new identifier or a weight of `0`. The `<Identifier>` row of this page says the element groups requests "for example per developer ID or from VerifyAPIKey variables"; the VerifyAPIKey reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy, retrieved 2026-11-30) lists `client_id` under the prefix `verifyapikey.{policy_name}`. The examples use `verifyapikey.verify-api-key.client_id` and drop the header weight.
+- Corrected from the official docs: the example "Rate from a request flow variable" reads `<Rate ref="request.header.runtime_rate" />`, which lets the client set its own rate. The example reads the rate from the API product custom attribute `verifyapikey.verify-api-key.apiproduct.spike_rate` (the VerifyAPIKey reference, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy, lists `apiproduct.{custom_attrib_name}`), with `30ps` as the value used when the variable is not set (see the `<Rate>` row).
 
 ## Related
 

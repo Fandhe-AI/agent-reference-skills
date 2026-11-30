@@ -28,12 +28,16 @@ PromptTokenLimit is for operational traffic management (sudden spikes in token u
 
 This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (limiting within a single replica). The source says `false` is not supported for any Apigee organization or for Apigee hybrid organizations running production workloads, so this example applies only to Apigee hybrid organizations that do not run production workloads; elsewhere use `true` as in the distributed example.
 
+The source keys the limit on `request.url`, so a client gets a new counter by changing the path or query string. This example and the next one key it on the app's consumer key, set by a VerifyAPIKey policy named `verify-api-key` that runs before this policy.
+
+Adapted (not in the official docs): `<Identifier ref="request.url"/>` replaced with `<Identifier ref="verifyapikey.verify-api-key.client_id"/>`.
+
 ```xml
 <PromptTokenLimit continueOnError="false" enabled="true" name="PTL-limitTokens-1">
   <DisplayName></DisplayName>
   <Properties/>
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
-  <Identifier ref="request.url"/>
+  <Identifier ref="verifyapikey.verify-api-key.client_id"/>
   <Rate>1pm</Rate>
   <UseEffectiveCount>false</UseEffectiveCount>
 </PromptTokenLimit>
@@ -41,12 +45,14 @@ This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (limiting withi
 
 ### Distributed limiting (sliding window)
 
+Adapted (not in the official docs): `<Identifier ref="request.url"/>` replaced with `<Identifier ref="verifyapikey.verify-api-key.client_id"/>`.
+
 ```xml
 <PromptTokenLimit continueOnError="false" enabled="true" name="PTL-limitTokens-1">
   <DisplayName></DisplayName>
   <Properties/>
   <UserPromptSource>{jsonPath('$.contents[-1].parts[-1].text',request.content,true)}</UserPromptSource>
-  <Identifier ref="request.url"/>
+  <Identifier ref="verifyapikey.verify-api-key.client_id"/>
   <Rate>1pm</Rate>
   <UseEffectiveCount>true</UseEffectiveCount>
 </PromptTokenLimit>
@@ -175,6 +181,7 @@ This example uses `<UseEffectiveCount>false</UseEffectiveCount>` (smoothing). Th
 - Policy schemas (`.xsd`) are available at https://github.com/apigee/api-platform-samples/tree/master/schemas/policy. See also https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/llm-token-quota-policy, https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, https://docs.cloud.google.com/apigee/docs/api-platform/develop/rate-limiting and https://docs.cloud.google.com/apigee/docs/api-platform/develop/comparing-quota-and-spike-arrest-policies.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the source's examples for a single replica, context window size limiting per request and the `5ps` rate use `<UseEffectiveCount>false</UseEffectiveCount>`, while the same page (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The examples are kept as the source writes them, and the text before each limits it to Apigee hybrid organizations that do not run production workloads.
+- Corrected from the official docs: the single-replica and distributed examples use `<Identifier ref="request.url"/>` (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/prompt-token-limit-policy). The request URL is chosen by the client, so a different path or query string starts a new counter. The `<Identifier>` row says it groups requests per client; the examples use the consumer key `verifyapikey.verify-api-key.client_id` from a VerifyAPIKey policy (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/verify-api-key-policy, retrieved 2026-11-30).
 
 ## Related
 

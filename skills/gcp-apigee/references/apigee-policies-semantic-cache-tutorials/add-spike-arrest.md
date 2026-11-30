@@ -10,23 +10,21 @@ Tutorial that adds the SpikeArrest policy to an existing API proxy to guard the 
 
 ### Default policy XML
 
-The policy created in the Develop tab (default name prefix `SA-`) looks like this. The default has no `<UseEffectiveCount>` element (default `false`, smoothing), which is not supported for Apigee organizations or for Apigee hybrid organizations running production workloads; the example below adds `<UseEffectiveCount>true</UseEffectiveCount>`.
+The policy created in the Develop tab (default name prefix `SA-`) looks like this. The default has no `<UseEffectiveCount>` element (default `false`, smoothing), which is not supported for Apigee organizations or for Apigee hybrid organizations running production workloads; the example below adds `<UseEffectiveCount>true</UseEffectiveCount>`. The default also keys the limit on a request header and takes the weight from another request header, which the client sets; the example below leaves out `<Identifier>` and `<MessageWeight>`, so one rate applies to all requests into the proxy, which is what protects the backend from a spike.
 
-Adapted (not in the official docs): added `<UseEffectiveCount>true</UseEffectiveCount>`.
+Adapted (not in the official docs): added `<UseEffectiveCount>true</UseEffectiveCount>`; removed `<Identifier ref="request.header.some-header-name"/>` and `<MessageWeight ref="request.header.weight"/>`.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <SpikeArrest continueOnError="false" enabled="true" name="SA-">
     <DisplayName>SA-</DisplayName>
     <Properties/>
-    <Identifier ref="request.header.some-header-name"/>
-    <MessageWeight ref="request.header.weight"/>
     <Rate>30ps</Rate>
     <UseEffectiveCount>true</UseEffectiveCount>
 </SpikeArrest>
 ```
 
-Change the `<Rate>` element to `1pm` (roughly two requests allowed every 60 seconds in the cloud) to see the policy act. Rates are an integer per minute (`pm`) or per second (`ps`).
+Change the `<Rate>` element to `1pm` to see the policy act: with `<UseEffectiveCount>true</UseEffectiveCount>` the count is synchronized across message processors in the region, so about one request per minute is allowed. Rates are an integer per minute (`pm`) or per second (`ps`).
 
 ## Notes
 
@@ -37,6 +35,8 @@ Change the `<Rate>` element to `1pm` (roughly two requests allowed every 60 seco
 - Source inconsistency: the tutorial says "The behavior of SpikeArrest involves a smoothing algorithm across multiple message processors", and its default policy XML has no `<UseEffectiveCount>` element (default `false`, smoothing); the SpikeArrest policy reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says for `<UseEffectiveCount>` "Although the default value is `false`, Apigee organizations should set this element to `true`." and "Rate smoothing is not supported for Apigee organizations.", and the Quota / SpikeArrest comparison page (https://docs.cloud.google.com/apigee/docs/api-platform/develop/comparing-quota-and-spike-arrest-policies, retrieved 2026-11-30) says "Smoothing is not coordinated across Message Processors." See [spike-arrest-policy.md](../apigee-policies-quota-spike-arrest/spike-arrest-policy.md).
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/tutorials/add-spike-arrest (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Policy reference: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy
 - Corrected from the official docs: the tutorial's default policy XML has no `<UseEffectiveCount>` element, so it uses the default `false`. The SpikeArrest reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says "Although the default value is `false`, Apigee organizations should set this element to `true`." and "The use of `<UseEffectiveCount>` with a value or `false` is not supported for *any* Apigee organizations or for Apigee hybrid organizations running production workloads." The example on this page adds `<UseEffectiveCount>true</UseEffectiveCount>`.
+- Corrected from the official docs: the default policy XML keys the limit on `request.header.some-header-name` and weights it by `request.header.weight`. A client sets both headers, so it could send a new identifier or a weight of `0` to avoid the limit. The SpikeArrest reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy, retrieved 2026-11-30) says that if `<Identifier>` is empty, "one rate limit is enforced for all requests into the API proxy"; the example leaves out both elements.
+- Corrected from the official docs: the tutorial says `1pm` allows "roughly two requests allowed every 60 seconds in the cloud", which describes the per-message-processor smoothing of `<UseEffectiveCount>false</UseEffectiveCount>`. The SpikeArrest reference describes `true` as distributed in a region with counts synchronized across message processors, so the body describes the `true` case used by the example.
 
 ## Related
 
