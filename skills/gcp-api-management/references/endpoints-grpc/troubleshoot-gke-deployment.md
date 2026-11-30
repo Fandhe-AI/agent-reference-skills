@@ -99,7 +99,7 @@ curl http://localhost:8090/endpoints_status
 ## Notes
 
 - Service name check: the `--service` value in `deployment.yaml` must match the host name in the `name` property of `api_config.yaml`.
-- Destructive: deleting the service with `gcloud endpoints services delete` takes 30 days for the service to be deleted from Google Cloud, and you cannot reuse the service name during this time. Within those 30 days the service can be restored with `gcloud endpoints services undelete` (see [restore-managed-service.md](../endpoints-operations-frameworks/restore-managed-service.md)). Try this in a disposable project first.
+- Destructive: deleting the service with `gcloud endpoints services delete` takes 30 days for the service to be deleted from Google Cloud, and you cannot reuse the service name during this time. Within those 30 days the service can be restored with `gcloud endpoints services undelete` (see [restore-managed-service.md](https://docs.cloud.google.com/endpoints/docs/openapi/restore-managed-service)). Try this in a disposable project first.
 - Suspected error left as written: the source writes the service configuration file as `service.jso` and the directory as `etc/nginx/endpoints/` (no leading slash).
 - Suspected error left as written: `kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` is written without `--` before the command, as in the source; no verification source here settles whether current `kubectl` accepts it.
 - The status page step also requires installing `curl` in the container; the source links https://curl.haxx.se/download.html.
