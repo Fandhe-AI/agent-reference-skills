@@ -57,6 +57,8 @@ securityDefinitions:
 
 ### Require an API key in the OpenAPI document (OpenAPI 3.x)
 
+Adapted (not in the official docs): `pathTranslation` changed from `APPEND_PATH_TO_ADDRESS` to `CONSTANT_ADDRESS`, because `address` is the full URL of the `helloGET` function and appending the request path would send `/hello` to `/helloGET/hello`.
+
 ```yaml
 # openapi-functions.yaml
 openapi: 3.0.4
@@ -69,7 +71,7 @@ x-google-api-management:
   backends:
     functions_backend:
       address: https://GATEWAY_LOCATION-PROJECT_ID.cloudfunctions.net/helloGET
-      pathTranslation: APPEND_PATH_TO_ADDRESS
+      pathTranslation: CONSTANT_ADDRESS
       protocol: "http/1.1"
 # Apply the backend configuration by referencing it by name. Set at the root so this applies to all operations unless overridden.
 x-google-backend: functions_backend
@@ -132,7 +134,7 @@ https://GATEWAY_URL/hello?key=API_KEY
 | Sample definition name | `api_key` | `google_api_key` |
 | Sample key location | `name: "key"`, `in: "query"` | `name: x-api-key`, `in: header` |
 | `security` entry in the sample | `security:` with `- api_key: []` on the `get` operation of `/hello` | `security:` at the root with `- google_api_key: []` |
-| Backend declaration in sample | `x-google-backend` with `address` on the operation | `x-google-api-management.backends.<name>` with `address`, `pathTranslation: APPEND_PATH_TO_ADDRESS`, `protocol: "http/1.1"`, referenced by `x-google-backend: functions_backend` |
+| Backend declaration in sample | `x-google-backend` with `address` on the operation | `x-google-api-management.backends.<name>` with `address`, `pathTranslation: CONSTANT_ADDRESS` (see Notes), `protocol: "http/1.1"`, referenced by `x-google-backend: functions_backend` |
 
 | Restriction type | Meaning |
 |---|---|
@@ -151,6 +153,7 @@ https://GATEWAY_URL/hello?key=API_KEY
 - The source also shows an `openapi.yaml` sample (OpenAPI 2.0 `swagger: '2.0'` and OpenAPI 3.x `openapi: 3.0.4`, each with `info.title: My Example Config` and a trailing `...`) to show where the API title for the API restriction comes from, and an example `gcloud api-gateway gateways update my-gateway --api=my-api --api-config=my-config-key --location=us-central1 --project=my-project`; they are omitted.
 - Distance line: API key creation and restriction in general belong to `gcp-foundation`; the source links to Create an API key in the general authentication documentation.
 - Source: https://docs.cloud.google.com/api-gateway/docs/authenticate-api-keys (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: `pathTranslation: APPEND_PATH_TO_ADDRESS` in the OpenAPI 3.x example. With `APPEND_PATH_TO_ADDRESS` "the target backend request path is computed by appending the original request path to the `address` URL", while with `CONSTANT_ADDRESS` "the target request path is constant, as defined by the `address` URL" (https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#understand_path_translation, retrieved 2026-11-30); the `address` already ends in the function name `helloGET`, as in the OpenAPI 2.0 example, whose operation-level `x-google-backend` defaults to `CONSTANT_ADDRESS`.
 
 ## Related
 

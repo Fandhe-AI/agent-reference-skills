@@ -43,11 +43,13 @@ paths:
 
 References a backend defined in `x-google-api-management.backends`; the value is a string matching a backend name. You must set it for API Gateway. Define it at the top level, or on an individual operation to override the top-level backend.
 
+Adapted (not in the official docs): added the `https://` scheme to `address`, because the backend address must be a URL whose scheme is `http` or `https` (`https` for serverless backends).
+
 ```yaml
 x-google-api-management:
   backends:
     my-backend:
-      address: myapp.run.app
+      address: https://myapp.run.app
 x-google-backend: my-backend
 ```
 
@@ -207,7 +209,8 @@ Boolean form: `true` opts the operation in; `false` opts it out, overriding a gl
 - MCP and Model Routing cannot be used together in the same API configuration: if `x-google-api-management.mcp` is set, no operation can define `x-google-model-router`.
 - `x-google-model-router` and `x-google-mcp-tool` are supported only in OpenAPI 3.x, not OpenAPI 2.0 (Swagger), and only at operation level. `x-google-model-router` is only for operations using `POST`; you cannot specify both `x-google-model-router` and `x-google-backend` on the same operation, nor mix model-routing and non-model-routing operations across paths in one specification.
 - `x-google-allow` is not supported in OpenAPI 3.x (see the OpenAPI 3.x limitations page).
-- Source inconsistency: the page says "You must set either `jwtAudience` or `disableAuth`" for `Backends`, while the `jwtAudience` description says the audience is created from `address` by default; the `x-google-backend` example sets `address: myapp.run.app` without a scheme and without either field. The examples are kept verbatim.
+- Source inconsistency: the page says "You must set either `jwtAudience` or `disableAuth`" for `Backends`, while the `jwtAudience` description says the audience is created from `address` by default; the `x-google-backend` example sets neither field. The example keeps the source's fields as written.
+- Corrected from the official docs: `address: myapp.run.app`. The `address` field is "the URL of the backend", and the OpenAPI 2.0 extension reference (https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#address, retrieved 2026-11-30) says "The address's scheme must be either `http` or `https`" and, for remote (serverless) backends, "the scheme portion should be `https`".
 - `x-google-mcp-tool` and the MCP settings are described as Public Preview limitations on the OpenAPI 3.x limitations page.
 - `disableAuth: true` means no instance ID token is attached, so the backend must authenticate callers itself.
 - The model router example is shown in a `text` fence because its source block contains `...` in `address`.

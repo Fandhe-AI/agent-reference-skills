@@ -41,7 +41,7 @@ paths:
 
 ### OpenAPI 3.x basic structure
 
-Adapted (not in the official docs): added the missing colon after `BACKEND_NAME` so the backend map is valid YAML (the OpenAPI 3.x extensions page writes backends as `my-backend:`).
+Adapted (not in the official docs): added the missing colon after `BACKEND_NAME` so the backend map is valid YAML (the OpenAPI 3.x extensions page writes backends as `my-backend:`). `pathTranslation` is also changed from `APPEND_PATH_TO_ADDRESS` to `CONSTANT_ADDRESS`, because `address` is the full URL of the `airportNameGET` function and appending the request path would send `/airportName` to `/airportNameGET/airportName`.
 
 ```yaml
 openapi: 3.0.4
@@ -53,7 +53,7 @@ x-google-api-management:
   backends:
     BACKEND_NAME:
       address: https://BACKEND_URL/airportNameGET
-      pathTranslation: APPEND_PATH_TO_ADDRESS
+      pathTranslation: CONSTANT_ADDRESS
       protocol: "http/1.1"
 x-google-backend: BACKEND_NAME
 paths:
@@ -103,6 +103,7 @@ paths:
 - Corrected from the official docs: the OpenAPI 3.x example wrote `backends:` followed by `BACKEND_NAME` without a colon; the colon was added.
 - Benefits of OpenAPI named by the source: generate reference documentation, generate client libraries in dozens of languages, generate server stubs, and use projects to verify conformance and generate samples. The source also lists tools that can generate an OpenAPI document (Jersey, Spring, a Maven plugin, OpenAPI.Tools).
 - Source: https://docs.cloud.google.com/api-gateway/docs/openapi-overview (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: `pathTranslation: APPEND_PATH_TO_ADDRESS` in the OpenAPI 3.x example. With `APPEND_PATH_TO_ADDRESS` "the target backend request path is computed by appending the original request path to the `address` URL", while with `CONSTANT_ADDRESS` "the target request path is constant, as defined by the `address` URL" (https://docs.cloud.google.com/api-gateway/docs/oasv2-extensions#understand_path_translation, retrieved 2026-11-30); the `address` already ends in the function path `/airportNameGET`.
 
 ## Related
 

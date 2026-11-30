@@ -34,7 +34,7 @@ updateTime: '2025-03-25T02:51:52.674308428Z'
 gcloud api-gateway api-configs describe CONFIG_ID --api=API_ID --project=PROJECT_ID --view=FULL
 ```
 
-The `openapiDocuments` section holds the base64-encoded document:
+The `openapiDocuments` section holds the base64url-encoded document:
 
 ```text
 createTime: '2024-02-16T21:11:36.293169474Z'
@@ -54,8 +54,10 @@ updateTime: '2024-02-16T21:13:45.626771120Z'
 
 Replace `IyBvc...` with the actual `contents` value from the previous step. The source block contains `...`, so it is shown in a `text` fence:
 
+Adapted (not in the official docs): added `tr '_-' '/+'` before `base64 -d`, because the `contents` value is base64url-encoded and `base64 -d` cannot read the `_` and `-` characters (the troubleshooting page decodes it the same way).
+
 ```text
-echo 'IyBvc...' | base64 -d
+echo 'IyBvc...' | tr '_-' '/+' | base64 -d
 ```
 
 The output is your OpenAPI 2.0 document:
@@ -112,8 +114,8 @@ Field names and types from the OpenAPI 2.0 and OpenAPI 3.x extension pages; remo
 ## Notes
 
 - The source shows the output blocks as indented examples; the `apiConfig` output is the path you pass (full resource path) to `gateways update --api-config`.
-- The API config document `contents` is base64-encoded and may contain your backend addresses and security scheme settings; handle decoded output accordingly.
-- Source inconsistency: the source says "To decode the base64-encoded OpenAPI document content" and uses `base64 -d`; the API Gateway troubleshooting page (https://docs.cloud.google.com/api-gateway/docs/troubleshoot) says the `contents` "field is base64url encoded, which `base64 --decode` can't read" and pipes it through `tr '_-' '/+'` before `base64 --decode` (see [troubleshoot.md](../api-gateway-auth-ops/troubleshoot.md)).
+- The API config document `contents` is base64url-encoded and may contain your backend addresses and security scheme settings; handle decoded output accordingly.
+- Corrected from the official docs: `echo 'IyBvc...' | base64 -d`. The source says "To decode the base64-encoded OpenAPI document content", but the API Gateway troubleshooting page (https://docs.cloud.google.com/api-gateway/docs/troubleshoot, retrieved 2026-11-30) says the `contents` "field is base64url encoded, which `base64 --decode` can't read" and pipes it through `tr '_-' '/+'` before `base64 --decode` (see [troubleshoot.md](../api-gateway-auth-ops/troubleshoot.md)).
 - Try this migration in a disposable project or against a test gateway first: updating the gateway switches its traffic to the new API config.
 - Update the Google Cloud CLI before creating an OpenAPI 3.x API config (see the OpenAPI overview page).
 - The conversion table's two endpoint examples are written as one-line inline code in the source table and are kept inline here, not turned into fences.
