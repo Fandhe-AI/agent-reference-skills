@@ -106,6 +106,7 @@ For FS workloads migrating to the cloud "is merely the initial step". Ongoing en
 
 ## Notes
 
+- SLI and SLO pairing: the source's payment processing latency row pairs an SLI of "Average response time in milliseconds for transaction confirmation, measured over a rolling 5-minute window" with an SLO of "Ensure that 99.5% of payment transactions are processed within 400 milliseconds over a rolling 30-day window." An average cannot show what share of transactions finished within 400 ms, so that SLI cannot evaluate that SLO. Collect either counts of transactions within 400 ms and of all transactions, or a latency distribution. The Cloud Monitoring documentation (https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/api/api-structures, retrieved 2026-11-30) describes a `DistributionCut` SLI in which "The good-service value is the count of items that fall into the histogram buckets in a specified range, and the total is the count of all values in the distribution." Cloud Monitoring SLOs are covered by gcp-observability.
 - Source: https://docs.cloud.google.com/architecture/framework/perspectives/fsi/operational-excellence (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The SLI / SLO / SLA values above are the source's examples for a payment platform.
 - Regulation names (GDPR, DORA, CCPA) are listed in the source as examples.

@@ -59,6 +59,7 @@ Adopt FinOps to establish a collaborative environment where everyone is empowere
 
 ## Notes
 
+- Source inconsistency: the source lists "time to detect (TTD)" among DORA metrics. The DORA metrics guide (https://dora.dev/guides/dora-metrics/, retrieved 2026-11-30) states that "DORA has identified five software delivery performance metrics": change lead time, deployment frequency, failed deployment recovery time, change fail rate, and deployment rework rate. Time to detect is not one of them; track it as an operational (incident response) metric, separate from software delivery performance. The source's "time to restore (TTR)" corresponds to the earlier MTTR key, which DORA replaced with failed deployment recovery time ("the move from MTTR to Failed Deployment Recovery Time"). The "DORA metrics (CFR, TTD, TTR)" row in the table above restates the source.
 - Cloud SQL belongs to the `gcp-databases-relational` skill; GKE Autopilot to `gcp-gke`; Managed Service for Apache Spark to `gcp-data-pipelines`; Cloud Run to `gcp-run`.
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Source: https://docs.cloud.google.com/architecture/framework/cost-optimization/align-cloud-spending-business-value (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
