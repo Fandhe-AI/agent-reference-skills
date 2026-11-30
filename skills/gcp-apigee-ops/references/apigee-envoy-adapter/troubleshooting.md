@@ -56,10 +56,10 @@ kubectl exec "${WORKLOAD_POD}" -c istio-proxy -- curl -v "https://${SERVICE}/hea
 
 Access the service from the gateway (or a frontend sidecar):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the path is `/headers`, the endpoint the other checks on this page call.
 
 ```bash
-kubectl -n istio-system exec "${GATEWAY_POD}" -- curl -v "http://${SERVICE}/header"
+kubectl -n istio-system exec "${GATEWAY_POD}" -- curl -v "http://${SERVICE}/headers"
 ```
 
 Or, if Istio mTLS is enabled:
@@ -130,7 +130,7 @@ Eliminated: [helloworld2 doesn't match path: /hello]
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Source inconsistency: the first gateway check calls `http://$SERVICE/header` while the mTLS variant calls `https://$SERVICE/headers`; the source's command is kept as written (the workload's endpoint in the other examples is `/headers`).
+- Corrected from the official docs: the first gateway check called `http://$SERVICE/header`, while the mTLS variant and the workload checks call `/headers`; a request to `/header` would fail on a healthy path and be mistaken for a routing fault, so `/headers` is used.
 - The `--insecure` flag in the mTLS commands makes `curl` skip verification of the server certificate; use them only for in-cluster diagnostics as the source does.
 - The management API reference for the API product check is `https://docs.cloud.google.com/apigee/docs/reference/apis/apigee/rest/v1/organizations.apiproducts/get`.
 - For the Envoy `ext_authz` filter and `failure_mode_allow`, the source links Envoy's External Authorization documentation (v1.15.0 API). For JWT debugging see [operation.md](./operation.md).
