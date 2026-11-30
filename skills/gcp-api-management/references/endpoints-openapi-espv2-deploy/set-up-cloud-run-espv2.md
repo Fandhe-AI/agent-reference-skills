@@ -160,23 +160,31 @@ Service Configuration [2019-02-01r0] uploaded for service [gateway-12345-uc.a.ru
 
 If you use an API key (step 3), enable API key support for the service (`ESPv2_CLOUD_RUN_HOSTNAME` is the hostname used in the `host` field; it is the same service as `ENDPOINTS_SERVICE_NAME` below, so enabling it once is enough):
 
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME
+gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME --project=ESPv2_PROJECT_ID
 ```
 
 The service name is the `host` value. The config ID is a date stamp plus a revision number (incremented when deployed again on the same day). If `gcloud services list` does not show them, enable the required services and the Endpoints service:
 
-```bash
-gcloud services list
-```
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
 
 ```bash
-gcloud services enable servicemanagement.googleapis.com
-gcloud services enable servicecontrol.googleapis.com
+gcloud services list --project=ESPv2_PROJECT_ID
 ```
 
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud services enable ENDPOINTS_SERVICE_NAME
+gcloud services enable servicemanagement.googleapis.com --project=ESPv2_PROJECT_ID
+gcloud services enable servicecontrol.googleapis.com --project=ESPv2_PROJECT_ID
+```
+
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
+```bash
+gcloud services enable ENDPOINTS_SERVICE_NAME --project=ESPv2_PROJECT_ID
 ```
 
 ### 5. Build a new ESPv2 image (required)
@@ -278,6 +286,7 @@ curl --request GET \
 - Distance: Cloud Run itself (`gcloud run`, IAM invoker settings, ingress) is covered by `gcp-run`; IAM in general by `gcp-foundation`; API keys by `gcp-security` / `gcp-foundation`. The REST/IAM pages for Service Management and Service Control are in `gcp-foundation`.
 - OpenAPI `x-google-*` extension details are in the Endpoints "Configuring Endpoints" reference (https://docs.cloud.google.com/endpoints/docs/openapi/configure-endpoints); ESPv2 flags are in https://docs.cloud.google.com/endpoints/docs/openapi/specify-esp-v2-startup-options.
 - Corrected from the official docs: the source runs `gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME` in its API key section, before `gcloud endpoints services deploy`; the source's "Deploying the Endpoints configuration" section says `gcloud endpoints services deploy` "uses Service Management to create a managed service", so before the first deploy there is no service of that name to enable. The command is moved after the deploy in step 4.
+- Adapted from the official docs: the source passes `--project=ESPv2_PROJECT_ID` to `gcloud run deploy` and `gcloud endpoints services deploy` but not to `gcloud services list` / `gcloud services enable`; `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default. The page adds `--project=ESPv2_PROJECT_ID` to those commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
 
 ## Related
 

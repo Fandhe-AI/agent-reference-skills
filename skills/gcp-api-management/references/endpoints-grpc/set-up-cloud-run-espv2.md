@@ -54,8 +54,10 @@ backend:
 
 ### 3. Deploy the configuration
 
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
 ```bash
-gcloud endpoints services deploy api_descriptor.pb api_config.yaml
+gcloud endpoints services deploy api_descriptor.pb api_config.yaml --project=ESPv2_PROJECT_ID
 ```
 
 ```text
@@ -64,12 +66,16 @@ Service Configuration [CONFIG_ID] uploaded for service [bookstore.endpoints.exam
 
 Then enable the service (this enables API key support; `CLOUD_RUN_HOSTNAME` is the `name` in `api_config.yaml`):
 
-```bash
-gcloud services enable CLOUD_RUN_HOSTNAME
-```
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
 
 ```bash
-gcloud services list
+gcloud services enable CLOUD_RUN_HOSTNAME --project=ESPv2_PROJECT_ID
+```
+
+Adapted (not in the official docs): `--project=ESPv2_PROJECT_ID` is added so the command runs in the same project as the other commands of this procedure.
+
+```bash
+gcloud services list --project=ESPv2_PROJECT_ID
 ```
 
 ### 4. Build the service config into a new ESPv2 image
@@ -148,6 +154,7 @@ python3 bookstore_client.py --host CLOUD_RUN_HOSTNAME --port 443 --use_tls true
 - Distance: Cloud Run itself is in `gcp-run`; the Service Management API is in `gcp-foundation`.
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/set-up-cloud-run-espv2 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the source runs `gcloud services enable CLOUD_RUN_HOSTNAME` in its API key section, before `gcloud endpoints services deploy`; the source's "Deploying the Endpoints configuration" section says `gcloud endpoints services deploy` "uses Service Management to create a managed service", so before the first deploy there is no service of that name to enable. The command is moved after the deploy.
+- Adapted from the official docs: the source passes `--project=ESPv2_PROJECT_ID` to `gcloud run deploy` but not to `gcloud endpoints services deploy`, `gcloud services enable` or `gcloud services list` (it asks you to confirm the default project with `gcloud config list project` instead); `--project` applies only to the command it is given on and does not change the gcloud default project, so a command without it runs in whatever project is the default. The page adds `--project=ESPv2_PROJECT_ID` to those commands (`--project` is a gcloud-wide flag; checked with gcloud 593.0.0).
 
 ## Related
 

@@ -93,7 +93,16 @@ docker run \
     --backend=YOUR_API_CONTAINER_NAME:8080
 ```
 
-To pin a configuration ID, add `--version` and either remove `--rollout_strategy=managed` or set `--rollout_strategy` to `fixed`, then run `docker run` again. To unpin, remove `--version`, add `--rollout_strategy=managed` and restart ESP.
+To pin a configuration ID, add `--version` and either remove `--rollout_strategy=managed` or set `--rollout_strategy` to `fixed`. To unpin, remove `--version` and add `--rollout_strategy=managed`. After either change, replace the existing `esp` container: stop and remove it first.
+
+Adapted (not in the official docs): the source only says to issue `docker run` again; the container named `esp` already exists, so stop and remove that container first (this deletes only the `esp` container, not the backend container or the image). Run it as a user that can use Docker (prefix `sudo` only if your environment requires it).
+
+```bash
+docker stop esp
+docker rm esp
+```
+
+Then run the ESP `docker run` command above again with the changed arguments.
 
 ### GKE
 
@@ -143,6 +152,7 @@ To pin a configuration ID add `--version` and either remove `--rollout_strategy=
 - Distance: App Engine and Cloud Run are in `gcp-run`; Compute Engine in `gcp-compute`; GKE in `gcp-gke`; Artifact Registry and Cloud Build in `gcp-devops`.
 - Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
 - Corrected from the official docs: the source starts the Deployment with `kubectl create -f deployment.yaml` and, after pinning or unpinning the configuration ID (`--version` / `--rollout_strategy`), says to run `kubectl create -f deployment.yaml` again; `kubectl create` creates a resource and does not update one that already exists, so the page uses `kubectl apply -f deployment.yaml` for the first start and for both changes. kubectl v1.33.9 `kubectl apply --help` says "Apply a configuration to a resource by file name or stdin. The resource name must be specified. This resource will be created if it doesn't exist yet. To use 'apply', always create the resource initially with either 'apply' or 'create --save-config'."
+- Adapted from the official docs: after pinning or unpinning the configuration ID on Docker, the source says to issue the `docker run` command again ("Issue the `docker run` command to restart ESP" for unpinning); Docker 29.9.3 `docker run --help` describes the command as "Create and run a new container from an image", so running `docker run --name=esp` again creates a second container with the same name, which fails while the container named `esp` exists, so the page stops and removes the `esp` container (`docker stop esp`, `docker rm esp`) before running `docker run` with the new arguments.
 
 ## Related
 
