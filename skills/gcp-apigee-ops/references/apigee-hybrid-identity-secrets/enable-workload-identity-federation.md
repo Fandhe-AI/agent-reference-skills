@@ -8,6 +8,8 @@ How to let Apigee hybrid v1.17 on **AKS** and **EKS** impersonate Google service
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
 ### Configure the cluster
 
 ```bash
@@ -109,7 +111,7 @@ gcloud iam service-accounts add-iam-policy-binding \
     --role=roles/iam.workloadIdentityUser
 ```
 
-`MAPPED_SUBJECT` is the Kubernetes service account from the ID token claim that you mapped to `google.subject`; for example, with `google.subject=assertions.sub` and a token that contains `"sub": "system:serviceaccount:default:my-kubernetes-serviceaccount"`, it is `system:serviceaccount:default:my-kubernetes-serviceaccount`. Use the project number in the member identifier; the project ID is not supported. If a Kubernetes service account in the table is not listed yet, bind it after the upgrade that creates it and check that component again.
+`MAPPED_SUBJECT` is the Kubernetes service account from the ID token claim that you mapped to `google.subject`; for example, with `google.subject=assertion.sub` and a token that contains `"sub": "system:serviceaccount:default:my-kubernetes-serviceaccount"`, it is `system:serviceaccount:default:my-kubernetes-serviceaccount`. Use the project number in the member identifier; the project ID is not supported. If a Kubernetes service account in the table is not listed yet, bind it after the upgrade that creates it and check that component again.
 
 ### Configure Apigee hybrid
 
@@ -179,7 +181,7 @@ SAKEY="$(cat apigee-synchronizer-credential-configuration.json)" && kubectl -n A
 
 ### Apply the changes
 
-Apply the changes in this order: `apigee-operator` (if Vault keys changed, or if you changed the `guardrails` settings, which that chart reads), `apigee-datastore`, `apigee-telemetry`, `apigee-org`, then `apigee-env` per environment:
+Apply the changes in this order: `apigee-operator` (if Vault keys changed, or if you changed the `guardrails` settings, which that chart reads), `apigee-datastore`, `apigee-telemetry`, `apigee-org`, then `apigee-env` per environment. Before running the commands, set `ORG_NAME` to your organization name (the release name of the `apigee-org` chart) and, for each environment, `ENV_NAME` to the environment name and `ENV_RELEASE_NAME` to the Helm release name of its `apigee-env` chart; these are the full names, not the 15-character prefixes used in the Kubernetes service account names below:
 
 ```bash
 helm upgrade operator apigee-operator/ \
@@ -274,7 +276,9 @@ Non-production: `apigee-non-prod` goes into `apigee-operator/`, `apigee-datastor
 | `apigee-cassandra-backup-sa` (if enabled) | `apigee-cassandra` |
 | `apigee-cassandra-restore-sa` (if enabled) | `apigee-cassandra` |
 
-`ORG_NAME` and `ENV_NAME` are the first 15 characters of the names; `ORG_HASH_ID` is a unique hash of the full organization name; `ENV_HASH_ID` is a unique hash of the organization and environment names. Repeat the grant for each environment.
+The source's table has no UDCA row; the Helm install pages of this skill bind an org-scoped UDCA Kubernetes service account to the `apigee-udca` IAM service account (see the `apigee-hybrid-install-helm-charts` category). If UDCA uses Workload Identity Federation, find its Kubernetes service accounts in the `kubectl get sa` output above and bind them the same way.
+
+In this table, `ORG_NAME` and `ENV_NAME` are the first 15 characters of the names; `ORG_HASH_ID` is a unique hash of the full organization name; `ENV_HASH_ID` is a unique hash of the organization and environment names. Repeat the grant for each environment.
 
 ### Overrides properties
 

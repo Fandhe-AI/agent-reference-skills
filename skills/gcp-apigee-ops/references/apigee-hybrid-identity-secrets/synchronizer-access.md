@@ -19,6 +19,10 @@ export GOOGLE_APPLICATION_CREDENTIALS=your_sa_credentials_file.json
 export TOKEN="$(gcloud auth application-default print-access-token)"
 ```
 
+### Read the current authorization first
+
+`setSyncAuthorization` replaces the whole `identities` list. Run the `getSyncAuthorization` call under "Verify" below first. If it returns identities, put them in the `identities` array together with the new service account and add the returned `etag` to the request body, for example `{"identities":["serviceAccount:EXISTING_SERVICE_ACCOUNT","serviceAccount:SYNCHRONIZER_MANAGER_SERVICE_ACCOUNT_NAME"],"etag":"ETAG"}`; the bodies below are for an organization with no authorized identities yet.
+
 ### Set sync authorization (no data residency)
 
 ```bash

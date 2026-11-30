@@ -21,7 +21,7 @@ httpbin-gateway      *         default     3s
 
 ### Find where the route is failing
 
-Work outward from the target. First, verify you can access the workload from the sidecar:
+Work outward from the target. Set `WORKLOAD_POD` to the name of the target workload's pod and `GATEWAY_POD` to the name of the gateway pod in `istio-system` (the source uses both without defining them). First, verify you can access the workload from the sidecar:
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -80,10 +80,12 @@ curl http://localhost/hello -H "x-api-key: wwTcvmHvQ7Dui2qwj43GlKJAOwmo"
 
 ### Valid API key fails: check the Remote Service logs
 
-Start the Remote Service with logging at the `debug` level:
+Start the Remote Service with logging at the `debug` level (`REMOTE_SERVICE_HOME` is set in getting-started.md):
+
+Adapted (not in the official docs): the binary is called by its path under `${REMOTE_SERVICE_HOME}` (set in getting-started.md), because it is not on `PATH`.
 
 ```bash
-apigee-remote-service-envoy -l debug
+"${REMOTE_SERVICE_HOME}/apigee-remote-service-envoy" -l debug
 ```
 
 Attempt to access your target and look for lines like these in the logs:
@@ -129,6 +131,7 @@ Eliminated: [helloworld2 doesn't match path: /hello]
 
 ## Notes
 
+- Adapted from the official docs: the source runs `apigee-remote-service-envoy -l debug` by the bare binary name; it is not on `PATH` after the download in getting-started.md, so the command calls `"${REMOTE_SERVICE_HOME}/apigee-remote-service-envoy"`.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Corrected from the official docs: the first gateway check called `http://$SERVICE/header`, while the mTLS variant and the workload checks call `/headers`; a request to `/header` would fail on a healthy path and be mistaken for a routing fault, so `/headers` is used.
 - The `--insecure` flag in the mTLS commands makes `curl` skip verification of the server certificate; use them only for in-cluster diagnostics as the source does.

@@ -10,7 +10,7 @@ How to store Apigee hybrid v1.17 Google service account keys in Kubernetes secre
 
 ### Before you begin
 
-Optional environment variables: `$APIGEE_HELM_CHARTS_HOME` and `$PROJECT_ID`.
+The commands below expand `$APIGEE_HELM_CHARTS_HOME` and `$PROJECT_ID`, so set both first (the source calls them optional): `APIGEE_HELM_CHARTS_HOME` is the Helm charts directory (set in the Download the Helm charts step; see the `apigee-hybrid-install-config` category) and `PROJECT_ID` is your Google Cloud project ID.
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 

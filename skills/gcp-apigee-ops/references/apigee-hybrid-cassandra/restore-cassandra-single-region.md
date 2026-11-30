@@ -8,7 +8,11 @@ Restore Apigee hybrid v1.17 Cassandra from a Cloud Storage backup (or CSI snapsh
 
 ## Signature / Usage
 
-### Update the restore details in overrides.yaml
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
+### Update the restore details in overrides-restore.yaml
+
+Copy your `overrides.yaml` to `overrides-restore.yaml` and add the restore details there; the backup step below edits and applies the same file.
 
 ```text
 namespace: YOUR_RESTORE_NAMESPACE # Use the same namespace as in your original cluster.
@@ -79,6 +83,7 @@ helm upgrade datastore apigee-datastore/ \
 
 ## Notes
 
+- The source puts the restore details in `overrides.yaml` but later removes them from, and applies, `overrides-restore.yaml`; this page uses `overrides-restore.yaml` in both steps.
 - Applies to Apigee hybrid v1.17, single region.
 - Destructive / irreversible: to reach a clean state you decommission the existing hybrid region and the Cassandra cluster is rebuilt from the backup; data after the last backup is lost. Try the procedure in a disposable project first.
 - To preserve an existing setup for troubleshooting and root cause analysis (RCA), delete all `org` and `env` components except the Apigee controller, keep that cluster (it holds the existing Cassandra datastore), create a new Kubernetes cluster and restore Cassandra there.

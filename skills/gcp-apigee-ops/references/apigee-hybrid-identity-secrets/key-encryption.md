@@ -8,6 +8,10 @@ By default Apigee hybrid v1.17 stores cache, contract key, key management system
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
+`apigee` in the commands on this page is the default Apigee namespace; replace it if you installed Apigee hybrid in another namespace.
+
 ### Replace the default keys
 
 Copy this stanza into the overrides file and set Base64-encoded keys (see "Create an encoded key" below):

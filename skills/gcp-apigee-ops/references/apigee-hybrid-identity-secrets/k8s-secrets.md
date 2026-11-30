@@ -8,6 +8,8 @@ How to store sensitive data (TLS certificates and keys, property files) in an en
 
 ## Signature / Usage
 
+`apigee` in the commands on this page is the default Apigee namespace; replace it if you installed Apigee hybrid in another namespace.
+
 ### Create the secret
 
 Adapted (not in the official docs): the source's third `--from-file` argument opens a double quote that is never closed (`"filepath/cert-file.pem`); the stray quote is removed so the shell command is valid.
@@ -19,6 +21,8 @@ kubectl -n namespace create secret generic org-env-policy-secret \
   --from-file=filepath/cert-file.pem
 ```
 
+Example with the files in one directory (set `policy_secrets_path` to that directory; the source does not set it):
+
 ```bash
 kubectl -n apigee create secret generic myorg-test-policy-secret \
   --from-file="$policy_secrets_path"/credential.properties \
@@ -29,7 +33,7 @@ kubectl -n apigee create secret generic myorg-test-policy-secret \
 
 ### Read the secret in a flow variable
 
-A `credentials.properties` file in the secret holds `apikey=...`; read it with an Assign Message policy:
+A `credential.properties` file in the secret holds `apikey=...`; read it with an Assign Message policy:
 
 ```xml
 <AssignMessage name="assignvariable-2">

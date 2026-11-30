@@ -8,6 +8,8 @@ How to scale Cassandra horizontally (`cassandra.replicaCount`), vertically (new 
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
 ### Scale horizontally
 
 Ensure the `apigee-data` node pool has capacity, set `cassandra.replicaCount` (a multiple of `3`) in the overrides file, and apply:
@@ -91,7 +93,7 @@ Verify the PersistentVolumeClaims of the remaining nodes:
 kubectl get pvc -n APIGEE_NAMESPACE
 ```
 
-The source lists `cassandra-data-apigee-cassandra-8`, `cassandra-data-apigee-cassandra-7` and `cassandra-data-apigee-cassandra-6` as the PVC names that should no longer appear after scaling from 9 to 6.
+After scaling from 9 to 6, `cassandra-data-apigee-cassandra-default-8`, `cassandra-data-apigee-cassandra-default-7` and `cassandra-data-apigee-cassandra-default-6` should no longer appear.
 
 ## Notes
 
@@ -103,7 +105,7 @@ The source lists `cassandra-data-apigee-cassandra-8`, `cassandra-data-apigee-cas
 - Destructive (CAUTION in the source): "Scaling down cassandra clusters is more invasive than scaling up. Please proceed with caution when scaling down". If any node other than the nodes to be decommissioned is unhealthy, do not proceed; always scale by a factor of three nodes. The general process ends with deleting the persistent volume claim or volume, depending on your cluster configuration. Try it in a disposable project first.
 - After scaling down, remaining Cassandra nodes should be no more than 75% full. Example from the source: 6 nodes about 50% full cannot go to 3 nodes; 9 nodes about 50% full can go to 6.
 - The source also shows sample outputs for the pod, `nodetool status` and PVC listings; omitted here.
-- Suspected error left as written: the PVC names in the final list (`cassandra-data-apigee-cassandra-8`) differ from the `cassandra-data-apigee-cassandra-default-N` names shown by `kubectl get pvc`.
+- Corrected from the official docs: the source lists `cassandra-data-apigee-cassandra-8`, `-7` and `-6` as the PVCs that should no longer appear, but its own `kubectl get pvc` output names them `cassandra-data-apigee-cassandra-default-N`; the names include `default` here.
 - Pass the JMX password to `nodetool` as the source writes it (`-pw JMX_PASSWORD`); the source does not describe how to protect it.
 - Distance line: GKE production cluster requirements and node pools are in `gcp-gke`.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-scaling (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

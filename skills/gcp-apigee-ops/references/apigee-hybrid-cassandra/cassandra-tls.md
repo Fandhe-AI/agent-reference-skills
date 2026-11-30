@@ -8,6 +8,8 @@ In Apigee hybrid v1.17, TLS is enabled by default for communication between Cass
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
 ### Change the default passwords in the overrides file
 
 ```yaml
@@ -77,8 +79,10 @@ helm upgrade datastore apigee-datastore/ \
 
 ### Check the Cassandra logs
 
+Adapted (not in the official docs): the pod name is `apigee-cassandra-default-2` instead of `apigee-cassandra-2`.
+
 ```bash
-kubectl logs apigee-cassandra-2 -n APIGEE_NAMESPACE -f
+kubectl logs apigee-cassandra-default-2 -n APIGEE_NAMESPACE -f
 ```
 
 ```text
@@ -103,10 +107,11 @@ INFO  00:44:36 Listening for thrift clients...
 
 - Applies to Apigee hybrid v1.17.
 - Security: default passwords are provided and can be viewed in `values.yaml`; as a best practice change them. The example uses `NEW_PASSWORD` placeholders; never commit real passwords. The Secret option keeps credentials out of the overrides file; Secret data is only Base64-encoded, not encrypted.
-- You can only change these defaults at the time of initial setup. Password rotation or change after hybrid setup is not possible (per the source; the source also links to a separate procedure for rotating Cassandra credentials). All usernames must be lowercase with no special characters.
+- The defaults set with this overrides procedure can only be changed at the time of initial setup (the source says "Password rotation or change after hybrid setup is not possible"); to change Cassandra credentials later, use the separate procedure for rotating Cassandra credentials that the source links. All usernames must be lowercase with no special characters.
 - Certificate Authority (CA) rotation is not supported. A server certificate generated with a passphrase is not supported.
 - The default `cassandra` user is used by the `apigee-cassandra-user-setup` job during initial installation, instance upgrades and provisioning of a new instance in region expansion; its password is changed after initial use, so the new password must be known to use the account. No other component uses it.
 - If you are rotating Cassandra credentials with the separate rotation procedure, skip applying the datastore chart at the Secret step and continue with that process.
+- Corrected from the official docs: the source checks the logs of `apigee-cassandra-2`; Cassandra pods are named `apigee-cassandra-default-N` (as in the source's cassandra-scaling page), so the command uses `apigee-cassandra-default-2`.
 - If you see `Error: UPGRADE FAILED: "datastore" has no deployed releases`, replace `upgrade` with `install` and run the command again.
 - Distance line: Vault-backed Cassandra secrets are in the identity and secrets category of this skill; Secret Manager and KMS are in `gcp-security`.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-tls (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

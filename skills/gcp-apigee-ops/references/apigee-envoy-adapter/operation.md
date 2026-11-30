@@ -12,12 +12,12 @@ How to obtain an API key for calls proxied through Apigee Adapter for Envoy, use
 
 JWT verification and authentication is handled by Envoy using its JWT Authentication Filter. Once authenticated, the Envoy `ext-authz` filter sends the request headers and JWT to `apigee-remote-service-envoy`, which matches the JWT's `api_product_list` and `scope` claims against Apigee API products.
 
-Create a token with the CLI:
+Create a token with the CLI (the source uses `KEY` and `SECRET` without defining them; set them to the values for `--id` and `--secret` first. `CLI_HOME` is set in getting-started.md):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the CLI is called by its path under `${CLI_HOME}`, because it is not on `PATH`.
 
 ```bash
-apigee-remote-service-cli token create -c config.yaml --id "${KEY}" --secret "${SECRET}"
+"${CLI_HOME}/apigee-remote-service-cli" token create -c config.yaml --id "${KEY}" --secret "${SECRET}"
 ```
 
 Or with the standard OAuth token endpoint (the `Content-type` header is required):
@@ -26,13 +26,15 @@ Or with the standard OAuth token endpoint (the `Content-type` header is required
 curl https://org-env.apigee.net/remote-token/token -d '{"client_id":"myclientid","client_secret":"myclientsecret","grant_type":"client_credentials"}' -H "Content-type: application/json"
 ```
 
-Pass the token to Envoy in the Authorization header:
+Pass the token to Envoy in the Authorization header. Set `JWT` to the token from either command above; do not reuse `TOKEN` from the example pages, which holds a Google OAuth access token:
+
+Adapted (not in the official docs): the bearer token variable is `JWT` instead of `TOKEN`, so a Google access token set earlier is not sent through Envoy to the target.
 
 ```bash
-curl localhost:8080/httpbin/headers -i -H "Authorization:Bearer $TOKEN"
+curl localhost:8080/httpbin/headers -i -H "Authorization:Bearer ${JWT}"
 ```
 
-If Envoy rejects the token with `Jwks remote fetch has failed`, check that the `remote_jwks` URI in the Envoy configuration is valid and reachable by Envoy and that the certificates were set when you installed the Apigee proxy. A GET on the URI should return valid JSON:
+If Envoy rejects the token with `Jwks remote fetch has failed`, check that the `remote_jwks` URI in the Envoy configuration is valid and reachable by Envoy and that the certificates were set when you installed the Apigee proxy. A GET on the URI should return valid JSON. The source uses `/remote-service/certs` here, while the hybrid example checks `/remote-token/certs`; call the `remote_jwks` URI from your own Envoy configuration:
 
 ```bash
 curl https://myorg-eval-test.apigee.net/remote-service/certs
@@ -40,27 +42,29 @@ curl https://myorg-eval-test.apigee.net/remote-service/certs
 
 Inspect a token:
 
+Adapted (not in the official docs): the CLI is called by its path under `${CLI_HOME}`, because it is not on `PATH`.
+
 ```bash
-apigee-remote-service-cli -c config.yaml token inspect -f path/to/file
+"${CLI_HOME}/apigee-remote-service-cli" -c config.yaml token inspect -f path/to/file
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the CLI is called by its path under `${CLI_HOME}`, because it is not on `PATH`, and the token variable is `JWT` (see above).
 
 ```bash
-apigee-remote-service-cli -c config.yaml token inspect <<< "${TOKEN}"
+"${CLI_HOME}/apigee-remote-service-cli" -c config.yaml token inspect <<< "${JWT}"
 ```
 
 ### Change the policy secret mount point
 
-The Kubernetes Secret with the credentials the adapter uses to authenticate with the remote service proxy has a configurable volume mount point; the default is `/policy-secret`.
+The Kubernetes Secret with the credentials the adapter uses to authenticate with the remote service proxy has a configurable volume mount point; the default is `/policy-secret`. `REMOTE_SERVICE_HOME` is set in getting-started.md.
 
-Adapted (not in the official docs): added the missing closing single quote after the mount point name (the source's command leaves the quote unbalanced). Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the mount point is the source's "For example" value `/my-mount-point` (the same value as the `mountPath` below) instead of `/new-mount_point_name`, and the missing closing single quote is added (the source's command leaves the quote unbalanced). Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-"${REMOTE_SERVICE_HOME}/apigee-remote-service-envoy" --policy-secret '/new-mount_point_name'
+"${REMOTE_SERVICE_HOME}/apigee-remote-service-envoy" --policy-secret '/my-mount-point'
 ```
 
-Then change the mount point in `$CLI_HOME/samples/apigee-envoy-adapter.yaml`:
+Then change the mount point in `$CLI_HOME/samples/apigee-envoy-adapter.yaml` to the same name:
 
 ```yaml
 volumeMounts:
@@ -84,6 +88,8 @@ HTTP_PROXY=http://[user]:[pass]@[proxy_ip]:[proxy_port]
 HTTPS_PROXY=http://[user]:[pass]@[proxy_ip]:[proxy_port]
 NO_PROXY=127.0.0.1,localhost
 ```
+
+These `http://` proxy URLs carry the proxy user name and password unencrypted to the proxy; use them only on a trusted network, and set them from a secret store rather than typing real credentials into shell history.
 
 ### Multi-environment (multi-tenant) support
 
@@ -110,7 +116,9 @@ data:
       jwt_provider_key: https://apitest.mydomain.net/remote-token/token
 ```
 
-Apply the file with `kubectl apply -f $CLI_HOME/config.yaml`. From `$CLI_HOME` (where `./config.yaml` is), generate the sample Envoy configuration, then add the environment metadata to the `virtual_host` or `routes` section of `envoy-config.yaml`:
+The source puts `allow_unverified_ssl_cert` directly under `tenant` in this ConfigMap and under `tenant.tls` in the mTLS example below; neither page says which level the adapter reads.
+
+Apply the file with `kubectl apply -f "${CLI_HOME}/config.yaml"`. From `$CLI_HOME` (where `./config.yaml` is), generate the sample Envoy configuration, then add the environment metadata to the `virtual_host` or `routes` section of `envoy-config.yaml`:
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -199,11 +207,14 @@ tenant:
 
 ## Notes
 
+- Adapted from the official docs: the source runs `apigee-remote-service-cli` by its bare name; it is not on `PATH` after the download in getting-started.md, so the commands call `"${CLI_HOME}/apigee-remote-service-cli"`, as the other commands on this page do.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Source inconsistency: the source tells you to open `$CLI_HOME/samples/apigee-envoy-adapter.yaml` but applies `$REMOTE_SERVICE_HOME/samples/apigee-envoy-adapter.yaml`; the commands are kept as written.
-- Corrected from the official docs: the source wrote `$REMOTE_SERVICE_HOME/apigee-remote-service-envoy --policy-secret '/new-mount_point_name` (no closing quote); the quote was added.
+- Corrected from the official docs: the source wrote `$REMOTE_SERVICE_HOME/apigee-remote-service-envoy --policy-secret '/new-mount_point_name` (no closing quote) and its "For example" command `--policy-secret '/my-mount-point` (same unbalanced quote); the command uses `/my-mount-point`, the value of the `mountPath` entry, with the quote closed.
+- Adapted from the official docs: the source passes `$TOKEN` as the bearer token and to `token inspect`; the example pages set `TOKEN` to a Google OAuth access token, so the commands use `JWT` for the adapter token.
+- Source inconsistency: `allow_unverified_ssl_cert` is directly under `tenant` in the source's multi-environment ConfigMap and under `tenant.tls` in its mTLS example.
 - Corrected from the official docs: the source wrote `env_name: "*""` in the ConfigMap; it is now `env_name: "*"`.
-- Adapted from the official docs: the source's multi-environment ConfigMap sets `allow_unverified_ssl_cert: true`, which disables verification of the TLS certificate presented by the Apigee runtime; it is set to `false` here, as in the source's mTLS example. The source does not say how to make the adapter trust a self-signed runtime certificate; its `tenant.tls` example (see "mTLS between the adapter and the Apigee runtime") includes a `ca_file` setting.
+- Adapted from the official docs: the source's multi-environment ConfigMap sets `allow_unverified_ssl_cert: true`, which disables verification of the TLS certificate presented by the Apigee runtime; it is set to `false` here (the value the source's mTLS example uses, where the key sits under `tenant.tls`). The source does not say how to make the adapter trust a self-signed runtime certificate; its `tenant.tls` example (see "mTLS between the adapter and the Apigee runtime") includes a `ca_file` setting.
 - Corrected from the official docs: the source's header-to-metadata example started with `    - name: envoy.filters.http.header_to_metadata` (one space deeper than the Lua example) followed by `     typed_config:`, which is invalid YAML; the extra space was removed.
 - All logging of `apigee-remote-service-envoy` is sent to stderr.
 - Suspected errors left as written: the token URLs differ across pages (`/remote-service/token` and `/remote-service/certs` in some samples, `/remote-token/token` and `/remote-token/certs` in others).
@@ -211,8 +222,8 @@ tenant:
 - Envoy messages such as "Audiences in Jwt are not allowed" or "Jwt issuer is not configured" come from requirements in your Envoy configuration that you may need to modify.
 - By default the `remote-token` API proxy is the identity provider (OAuth 2.0 client credentials grant). To use another identity provider, the source points to the Apigee Community article "Using your own Identity Provider with the Apigee Envoy Adapter".
 - The network proxy example embeds credentials in `HTTP_PROXY` / `HTTPS_PROXY` over plain `http://`; the proxy must be reachable from `apigee-remote-service-envoy`.
-- Omitted blocks: the `kubectl apply -f $REMOTE_SERVICE_HOME/samples/apigee-envoy-adapter.yaml` step after changing the mount point (see the source inconsistency above) and the example with `--policy-secret '/my-mount-point` (same unbalanced quote).
-- The `mountPath: /my-mount-point` entry in the YAML above continues the source's omitted "For example" command (`--policy-secret '/my-mount-point`), not the `/new-mount_point_name` command shown here; the source's step 3 says "Change the mount point name to the new name", so the `mountPath` value is the name passed to `--policy-secret`.
+- Omitted blocks: the `kubectl apply -f $REMOTE_SERVICE_HOME/samples/apigee-envoy-adapter.yaml` step after changing the mount point (see the source inconsistency above).
+- The source's step 3 says "Change the mount point name to the new name", so the `mountPath` value is the name passed to `--policy-secret`.
 - The source also shows a longer `envoy-config.yaml` example with several routes, each sending traffic to a specific environment (`/test` to `apigee_environment: test`, `/prod` to `apigee_environment: prod`), the Apigee UI click-paths for each step, and the second `samples create` example; the pattern is the one shown above.
 - Data capture is similar to the Apigee Data Capture policy; it needs a Data Collector REST resource and the Apigee `organizations.datacollectors` API.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/envoy-adapter/v2.0.x/operation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

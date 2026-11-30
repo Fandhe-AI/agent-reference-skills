@@ -39,7 +39,7 @@ export TOKEN="$(gcloud auth print-access-token)"
 
 ### Configure the Apigee extension processor
 
-Set `EXTPROC_ENV`, `EXTPROC_ENVGROUP` and `PROXY_NAME` (see the variables table). Create the environment (property `apigee-service-extension-enabled` set to `true`), attach it to the instance, create an environment group whose hostname is `$EXTPROC_HOST` and deploy a no-target extension processor proxy by following the extension processor quickstart. Then list the deployments and note the `revision` of the entry whose `apiProxy` is `$PROXY_NAME`:
+Set `EXTPROC_ENV`, `EXTPROC_ENVGROUP` and `PROXY_NAME` (see the variables table). Create the environment (property `apigee-service-extension-enabled` set to `true`), attach it to the instance, create an environment group whose hostname is `$EXTPROC_HOST` and deploy a no-target extension processor proxy by following the extension processor quickstart. Then list the deployments and set `REVISION` to the `revision` of the entry whose `apiProxy` is `$PROXY_NAME`:
 
 ```bash
 curl -s -H "Authorization: Bearer $TOKEN" \
@@ -52,6 +52,8 @@ curl -s -H "Authorization: Bearer $TOKEN" \
 curl -s -H "Authorization: Bearer $TOKEN" \
   "https://apigee.googleapis.com/v1/organizations/$ORG_NAME/instances"
 ```
+
+Set `SERVICE_ATTACHMENT` to the `serviceAttachment` value of the instance in your region from this response.
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also adds `--project="${PROJECT_ID}"` to the gcloud commands, because the commands otherwise use the gcloud default project while the resource names in this procedure use `PROJECT_ID`.
 

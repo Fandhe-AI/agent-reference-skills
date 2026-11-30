@@ -8,6 +8,8 @@ How to keep the AX Hash Salt, Redis password and encryption keys of Apigee hybri
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
 First create the four secrets in Vault at the paths and with the keys listed under Options / Props (the source does this in the Vault UI or API; see Notes). The `SecretProviderClass` objects below read those paths and keys.
 
 ### Create Vault policies and roles
@@ -27,7 +29,7 @@ Then write the policy (shown for the AX hash salt; the source repeats it for eac
 vault policy write apigee-axhashsalt-auth axhashsalt-auth-policy.txt
 ```
 
-Script that lists the encoded Kubernetes service account names to bind (`generate-encoded-sas.sh`):
+Script that lists the encoded Kubernetes service account names to bind (`generate-encoded-sas.sh`; set `APIGEE_ORG` to your organization name and `APIGEE_ENV_LIST` to a comma-separated list of environment names before you run it):
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 

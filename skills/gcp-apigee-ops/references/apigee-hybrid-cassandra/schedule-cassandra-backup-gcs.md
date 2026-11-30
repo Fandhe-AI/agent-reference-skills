@@ -46,39 +46,23 @@ cassandra:
     ...
 ```
 
-Example:
+Example (only the `cassandra.backup` block; keep the rest of your existing overrides unchanged):
+
+Adapted (not in the official docs): the source's example also sets `cassandra.storage` and `cassandra.auth` (with sample passwords) and `nodeSelector`; those lines are removed, because this step adds `backup` to an existing installation.
 
 ```text
   ...
 
   cassandra:
-    storage:
-      type: gcepd
-      capacity: 50Gi
-      gcepd:
-        replicationType: regional-pd
-    auth:
-      default:
-        password: "abc123"
-      admin:
-        password: "abc234"
-      ddl:
-        password: "abc345"
-      dml:
-        password: "abc456"
-    nodeSelector:
-      key: cloud.google.com/gke-nodepool
-      value: apigee-data
+    ...
     backup:
       enabled: true
       serviceAccountPath: "my-cassandra-backup-sa.json"
       dbStorageBucket: "myname-cassandra-backup"
       schedule: "45 23 * * 6"
       cloudProvider: "GCP"
-      
 
-
-    ... 
+    ...
 ```
 
 ### Apply and verify
@@ -138,7 +122,8 @@ kubectl create job -n APIGEE_NAMESPACE --from=cronjob/apigee-cassandra-backup BA
 - Applying the backup configuration to an existing cluster restarts the Cassandra pods one after another (rolling restart) from last to first. Avoid scheduling a backup shortly after applying the configuration: if the backup starts before the nodes restart, the first backup fails and subsequent backups pass.
 - Apigee recommends a bucket data retention policy of 15 days.
 - Starting in hybrid version 1.13 the bucket name does not need the `gs://` prefix; per the source, "Support for this prefix has been deprecated and will be removed in future releases."
-- Security: the service account key JSON contains a private key and the service account has `roles/storage.objectAdmin`. Protect the file. The example overrides contain sample passwords (`abc123`, ...) that are illustrative only.
+- Adapted from the official docs: the source's "Example" overrides also contain a `storage` block (`gcepd`, `regional-pd`), an `auth` block with sample passwords and a `nodeSelector`. They are left out: the cassandra-csi-backup-restore page says not to add a `cassandra.storage` section later to enable backups if the initial installation had none (it can cause an upgrade failure), and the cassandra-tls page says the default passwords can only be set at initial setup.
+- Security: the service account key JSON contains a private key and the service account has `roles/storage.objectAdmin`. Protect the file.
 - Corrected from the official docs: the source wrote `./tools/create-service-account --env non-prod --dir ./` and `./tools/create-service-account --env prod --dir ./`; the `create-service-account` reference has no `--env` flag (its flags are `--dir`, `--prod`, `--non-prod`, `--name`, `--skip-key-download`, `--help`, `--project-id`).
 - The `apigee-non-prod` account is not limited to `roles/storage.objectAdmin`: the hybrid service accounts page says `--non-prod` "creates a single service account named `apigee-non-prod` with all IAM roles for all hybrid components, suitable for demo and test environments, but not for production environments" (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/sa-about), so its key file carries all those roles. The `create-service-account` reference says that `--prod apigee-cassandra` creates only the `apigee-cassandra` account, whose role is `roles/storage.objectAdmin` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account).
 - If you see `Error: UPGRADE FAILED: "datastore" has no deployed releases`, replace `upgrade` with `install`.

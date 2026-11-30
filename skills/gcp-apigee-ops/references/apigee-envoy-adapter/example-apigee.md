@@ -10,7 +10,7 @@ Install and run Envoy and the Apigee Remote Service locally (not inside a Kubern
 
 ### Provision Apigee
 
-Provisioning deploys the API proxies used for adapter operations, sets up a certificate on Apigee and generates the credentials the remote service uses to connect to Apigee. Go to the CLI directory and set the variables used by the provisioning command:
+Provisioning deploys the API proxies used for adapter operations, sets up a certificate on Apigee and generates the credentials the remote service uses to connect to Apigee. Go to the CLI directory (`CLI_HOME`; it and `REMOTE_SERVICE_HOME` are set in getting-started.md) and set the variables used by the provisioning command:
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
 
@@ -102,7 +102,7 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 "${CLI_HOME}/apigee-remote-service-cli" samples create --template TEMPLATE -c ./config.yaml
 ```
 
-The command creates `./samples/envoy-config.yaml`. Run Envoy with it (the sample is for the `httpbin.org` service):
+The command creates `./samples/envoy-config.yaml`. Download an Envoy binary (https://www.getenvoy.io/) or build it (https://www.envoyproxy.io/docs/envoy/latest/start/building), then run Envoy with the sample configuration (the sample is for the `httpbin.org` service):
 
 ```bash
 envoy -c ./samples/envoy-config.yaml
@@ -146,14 +146,14 @@ curl -i http://localhost:8080/headers -H "HOST:httpbin.org" -H "x-api-key: $APIK
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- Prerequisites: the Remote Service and CLI downloaded as in [getting-started.md](./getting-started.md); the Google Cloud SDK (`gcloud`) and `kubectl` installed.
+- Prerequisites: the Remote Service and CLI downloaded as in [getting-started.md](./getting-started.md); the Google Cloud SDK (`gcloud`) and `kubectl` installed; for the native Envoy run, an Envoy binary.
 - Roles: if you are not an owner of the Google Cloud project associated with the Apigee organization, your user account needs either the **Apigee Organization Admin** role, or both the **API Creator** and **Deployer** roles.
 - Not verified: the Apigee predefined roles page (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists no role named "API Creator" or "Deployer"; the role names are copied as the source writes them.
 - Analytics credentials: by default the adapter looks for default service account credentials in your Google Cloud project to send analytics data to Apigee. To use another service account, it must have the `apigee.analyticsAgent` role and its key is referenced in the provisioning command.
 - Upgrading: you must add `--force-proxy-install` to `provision`; this flag forces the Apigee proxy to be replaced with the latest proxy.
 - The Docker image runs as a non-root user; make sure it is granted read permission to the `config.yaml` file. The source says to use the latest version; the images shown are tagged `v2.0.3`.
 - Adapted from the official docs: the source runs `TOKEN=$(gcloud auth print-access-token);echo $TOKEN`; the `echo` is removed so the access token is not printed to the terminal or captured in logs.
-- The generated `config.yaml` contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect the file, so treat it as a credential. `TOKEN=$(gcloud auth print-access-token);echo $TOKEN` prints an access token to the terminal.
+- The generated `config.yaml` contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect the file, so treat it as a credential.
 - The test call must include the `HOST` header set to the remote service host that was set in the API product. Configure an API product and get an API key as described in [operation.md](./operation.md).
 - Uninstall: remove the adapter wherever it runs (natively or on Docker); delete the **remote-service** and **remote-token** proxies from your Apigee environment(s); remove unused API products or operations used by the Envoy adapter use cases. These deletions are irreversible; try them in a disposable project first.
 - The source links Step 1 of the Apigee hybrid `v1.14` install ("Create a cluster") as the place the hybrid cluster was created.

@@ -8,6 +8,8 @@ Required and recommended Cassandra settings for an Apigee hybrid v1.17 productio
 
 ## Signature / Usage
 
+Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
+
 ### Storage and heap settings
 
 Add the following to your overrides file and apply it. All Cassandra storage settings in the overrides file are per pod.
@@ -27,9 +29,13 @@ cassandra:
   heapNewSize: 1200M
 ```
 
+The source names the size key both `cassandra.storage.storageSize` (in its recommendations) and `capacity` (in this example); the cassandra-csi-backup-restore page documents `cassandra.storage.capacity`. Check the configuration property reference for your version before you set it.
+
+Adapted (not in the official docs): the namespace is the `NAMESPACE` placeholder instead of the literal `apigee`, as in the checks of this procedure.
+
 ```bash
 helm upgrade datastore apigee-datastore/ \
---namespace apigee \
+--namespace NAMESPACE \
 --atomic \
 -f OVERRIDES_FILE.yaml
 ```
@@ -70,7 +76,7 @@ kubectl get sts -n NAMESPACE apigee-cassandra-default -o=jsonpath='{.spec.templa
 |---|---|---|
 | `replicaCount` | must be a multiple of `3` | Estimate proxy traffic, load test and predict CPU utilization. Can differ per region and can be expanded later in the overrides file. |
 | `storageclass` | must be an SSD StorageClass (production) | Set only if the cluster default is not SSD. Cannot be changed once the cluster and StorageClass are created. |
-| `storageSize` | at least `500Gi` | Default of `cassandra.storage.storageSize` is `10Gi`, which is insufficient for production. |
+| `storage.capacity` (the source also writes `storageSize`) | at least `500Gi` | The source gives the default of `cassandra.storage.storageSize` as `10Gi`, which is insufficient for production. |
 | `cassandra.resources.requests.cpu` | at least 7 CPUs per pod | Consider traffic volume and the CPU / memory demands of your proxies. |
 | `cassandra.resources.requests.memory` | at least `15Gi` per pod | Gibibytes. |
 | `maxHeapSize` | `8192M` | Maximum memory heap for Cassandra processes; specified in megabytes, not mebibytes. |
@@ -80,6 +86,7 @@ kubectl get sts -n NAMESPACE apigee-cassandra-default -o=jsonpath='{.spec.templa
 
 - Applies to Apigee hybrid v1.17.
 - High availability: Cassandra needs three availability zones in production. If one zone goes down, the remaining zones keep responding; if two or more zones go down, Cassandra cannot respond until at least two zones are online. Apigee recommends bringing zones back online within three hours to minimize the risk of missing data updates.
+- Adapted from the official docs: the source applies the chart with `--namespace apigee` while its checks use the `NAMESPACE` placeholder; the apply step uses `NAMESPACE` too.
 - If you see `Error: UPGRADE FAILED: "datastore" has no deployed releases`, replace `upgrade` with `install` and run the command again.
 - SSD: the hybrid runtime only supports dynamically created persistent volumes for Cassandra; local SSD drives are not supported. Persistent volumes provisioned on network-attached storage (NAS) systems should not be used. See cassandra-config.md to change the default StorageClass.
 - Recommended: configure a daily backup schedule. In the event of a multi-regional Cassandra issue after a misconfiguration, Google will not be able to restore the runtime data, which results in permanent data loss. Monitor backup sizes and frequency and get notified when the backup pipeline fails.
