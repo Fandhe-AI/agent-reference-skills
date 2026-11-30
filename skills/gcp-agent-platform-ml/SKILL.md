@@ -136,7 +136,7 @@ skills/gcp-agent-platform-ml/
 - `gcp-agent-platform` — Agent Platform の生成 AI 側（Gemini・Gen AI SDK・Model Garden・生成モデルの tuning・Gen AI evaluation service・Agent Runtime・RAG Engine・Vector Search）と、online inference の基本（endpoint の種類の選択・API によるデプロイ・オンライン推論）・Model Registry と ML Diagnostics の基本。さらに**機械生成の `aiplatform` の REST（ML 運用側のメソッドを含む）・gcloud `ai` / `ai-platform`・IAM `aiplatform`** をすべて保持する。本スキルは ML 運用側の手書きガイドと `notebooks` / `colaboratory` / `colab` / `workbench` の機械生成を担当し、重複して収録しない
 - `gcp-ai-apis` — Speech-to-Text・Text-to-Speech・Translation・Vision・Video Intelligence・Natural Language・Document AI・Vertex AI Vision（現 Agent Platform Vision）
 - `gcp-dialogflow` — Dialogflow（CX / ES）・Agent Assist
-- `gcp-architecture`（予定）— アーキテクチャ ガイド
+- `gcp-architecture` — アーキテクチャ ガイド
 - `gcp-bigquery` — BigQuery と BigQuery ML
 - `gcp-data-pipelines` — Dataflow・Managed Service for Apache Spark（旧 Dataproc）・Managed Airflow・Datastream
 - `gcp-gke` — GKE（オープンソースの Ray on GKE を含む）

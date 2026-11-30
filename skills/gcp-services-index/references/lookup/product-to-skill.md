@@ -69,6 +69,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Certificate Manager | `gcp-security` | `certificatemanager` |
 | Chrome Enterprise Premium | `gcp-security` | `beyondcorp` |
 | Client Auth Config | `gcp-foundation` | `clientauthconfig` |
+| Cloud Architecture Center (design guides) | `gcp-architecture` | — |
 | Cloud Asset Inventory | `gcp-foundation` | `cloudasset` |
 | Cloud Autoscaling | `gcp-compute` | `autoscaling` |
 | Cloud Billing | `gcp-foundation` | `billing` |
@@ -167,6 +168,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Distributed Cloud Edge Network | `gcp-networking` | `edgenetwork` |
 | Document AI | `gcp-ai-apis` | `clouddocumentai` |
 | Duet AI in Google Cloud (now Gemini for Google Cloud) | `gcp-agent-platform` | `cloudaicompanion` |
+| Enterprise foundations blueprint (formerly security foundations blueprint) | `gcp-architecture` | — |
 | Enterprise Knowledge Graph | 対象外 | `enterpriseknowledgegraph` |
 | Enterprise Purchasing API | `gcp-foundation` | `enterprisepurchasing` |
 | Error Reporting | `gcp-observability` | `errorreporting` |
@@ -217,6 +219,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | GKE Multi-Cloud | `gcp-gke` | `gkemulticloud` |
 | Google Analytics | 対象外 | `firebaseanalytics` |
 | Google Cloud | `gcp-foundation` | `cloud` |
+| Google Cloud Architecture Framework (now Well-Architected Framework) | `gcp-architecture` | — |
 | Google Cloud Contact Center as a Service | `gcp-gemini-enterprise-cx` | `contactcenteraiplatform` |
 | Google Cloud Fraud Defense | `gcp-sdp-fraud-defense` | `recaptchaenterprise` |
 | Google Cloud Lakehouse (formerly BigLake) | `gcp-bigquery` | `biglake` |
@@ -227,6 +230,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Cloud Observability | `gcp-observability` | `observability` |
 | Google Cloud Support | `gcp-foundation` | `cloudsupport` |
 | Google Cloud VMware Engine | `gcp-hybrid-migration` | `vmwareengine` |
+| Google Cloud Well-Architected Framework (formerly Architecture Framework) | `gcp-architecture` | — |
 | Google Distributed Cloud | `gcp-gke` | `gkeonprem` |
 | Google Earth | 対象外 | `earth` |
 | Google Earth Engine | 対象外 | `earthengine` |
@@ -318,6 +322,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Secured Landing Zone | `gcp-security-compliance` | `securedlandingzone` |
 | Security Center Management API | `gcp-security-compliance` | `securitycentermanagement` |
 | Security Command Center | `gcp-security-compliance` | `securitycenter` |
+| Security foundations blueprint (now enterprise foundations blueprint) | `gcp-architecture` | — |
 | Security Posture API | `gcp-security-compliance` | `securityposture` |
 | Sensitive Data Protection | `gcp-sdp-fraud-defense` | `dlp` |
 | Serverless Integrations | `gcp-run` | `runapps` |
@@ -370,6 +375,7 @@ grep -i "<product>" references/lookup/product-to-skill.md
 ## Notes
 
 - 329 IAM service ids as of 2026-11-14.
+- `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) that have no IAM service.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14)
 
 ## Related

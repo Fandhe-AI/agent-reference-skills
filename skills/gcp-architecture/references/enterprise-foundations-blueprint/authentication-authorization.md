@@ -79,6 +79,7 @@ How to use Cloud Identity to manage the identities that employees use to access 
 
 ## Notes
 
+- Source inconsistency: the source says super admin accounts "bypass the organization's SSO settings and authenticate directly to Cloud Identity"; the federation best practices page (https://docs.cloud.google.com/architecture/identity/best-practices-for-federating, retrieved 2026-11-30) states that super admins "are never redirected to an external IdP and are prompted for a password instead" for service provider-initiated single sign-on, but that if single sign-on has been enabled for the account, "all users of that account are allowed to use IdP-initiated single sign-on, including super admins." If you do not plan IdP-initiated SSO for super admins, assign a dedicated organizational unit with an SSO profile that disables SSO; otherwise enforce post-SSO verification and 2-Step Verification for them (see identity-federation/best-practices-for-federating-sso-mfa.md in this skill).
 - Workforce Identity Federation, IAM, and Cloud Identity product setup belong to the `gcp-foundation` skill.
 - Source: https://docs.cloud.google.com/architecture/blueprints/security-foundations/authentication-authorization (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

@@ -50,7 +50,7 @@ In the regional archetype, instances of the application run in two or more zones
 
 ## Notes
 
-- Data residency example: the requirement in the source's example is data centers "located physically within the country", and the source links the list of Google Cloud locations in Europe (https://cloud.google.com/about/locations#europe). A region elsewhere in Europe does not meet a requirement to keep data within one country; to meet the example requirement, the region must be located in that country (editorial clarification of the source's example).
+- Source inconsistency: the source's data residency example requires data centers "located physically within the country", but it links the list of Google Cloud locations in Europe (https://cloud.google.com/about/locations#europe). A region elsewhere in Europe does not meet a requirement to keep data within one country; to meet the example requirement, the region must be located in that country.
 - Source: https://docs.cloud.google.com/architecture/deployment-archetypes/regional (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - DNS routing policies: https://docs.cloud.google.com/dns/docs/policies-overview#routing_policies (product setup belongs to gcp-networking).
 
