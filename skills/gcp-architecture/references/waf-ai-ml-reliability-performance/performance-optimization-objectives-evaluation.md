@@ -59,6 +59,7 @@ To ensure reproducibility and scalability, you must automate the evaluation proc
 
 ## Notes
 
+- Model Monitoring scope: the Model Monitoring documentation (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/model-monitoring/overview, retrieved 2026-11-30) states that "Model Monitoring lets you run monitoring jobs as needed or on a regular schedule to track the quality of your tabular models" and that "Model Monitoring v2 is in Preview" (v1 is generally available). Do not assume that Model Monitoring v2 is generally available or that it covers non-tabular or generative models; for generative AI, use the Gen AI evaluation service and Cloud Monitoring metrics. Model Monitoring is covered by gcp-agent-platform-ml.
 - Product how-to belongs to `gcp-agent-platform` and `gcp-agent-platform-ml` (evaluation, Experiments, Model Monitoring) and `gcp-observability`; the source has a trailing Contributors list, not distilled.
 - This document was distilled from one official page and split into four pages along its H2 sections.
 - The tables in Options / Props summarize the source's prose; the source has no such tables.
