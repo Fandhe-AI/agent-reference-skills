@@ -385,3 +385,10 @@ For Non-prod the single file `PROJECT_ID-apigee-non-prod.json` is used in `apige
 - Omitted: the Example and Non-prod blocks of every authentication method (they repeat the same structure), the Non-prod WIF variants, the WIF files and WIF Vault variants beyond the excerpts above, and the sample credential configuration JSON inside the `AUDIENCE` row (the source's copy is malformed and cannot be repaired from the page alone).
 - This page is the final configuration step before enabling control plane access (Step 8). To protect the cluster and related Cloud services with a security perimeter, the source points to Google Cloud VPC Service Controls with Apigee and Apigee hybrid (`gcp-security` covers VPC Service Controls). The Configuration property reference page holds every property in detail.
 - Boundary: IAM service accounts and Workload Identity Federation in general belong to `gcp-foundation`; Cassandra and the Helm chart installation steps are covered by other categories of this skill.
+
+## Related
+
+- [install-download-charts.md](../apigee-hybrid-install-config/install-download-charts.md)
+- [create-service-account.md](../apigee-hybrid-install-config/create-service-account.md)
+- [install-create-tls-certificates.md](../apigee-hybrid-install-config/install-create-tls-certificates.md)
+- [install-helm-charts.md](../apigee-hybrid-install-helm-charts/install-helm-charts.md)

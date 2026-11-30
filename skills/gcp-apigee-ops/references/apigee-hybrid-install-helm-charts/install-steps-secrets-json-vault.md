@@ -367,7 +367,7 @@ my-project-myenvgroup-000-321dcba                            running   2m30s
 | --- | --- |
 | `ENV_RELEASE_NAME` | Name used to keep track of installation and upgrades of the `apigee-env` chart. Must be unique from the other Helm release names in your installation. Usually the same as `ENV_NAME`. If your environment has the same name as your environment group, use different release names, for example `dev-env-release` and `dev-envgroup-release`. |
 | `ENV_GROUP_RELEASE_NAME` | Name used to keep track of installation and upgrades of the `apigee-virtualhosts` chart. Must be unique from the other Helm release names. Usually the same as `ENV_GROUP`. If your environment group has the same name as an environment, use different release names, for example `dev-envgroup-release` and `dev-env-release`. |
-| `ENV_GROUP` | Must be unique within the `apigee` namespace. For example, if you have a `prod` env and envgroup, set this name to `prod-envgroup`. The later env group name should still be `prod`. |
+| `ENV_GROUP` | The name of the environment group, passed to `--set envgroup`: the same name as the environment group in the management plane and in `virtualhosts[].name` in the overrides file. Keep the real name (for example `prod`) even when an environment has the same name; make the Helm release names differ with `ENV_GROUP_RELEASE_NAME` and `ENV_RELEASE_NAME` instead (see Notes). |
 
 ## Notes
 
@@ -382,6 +382,7 @@ my-project-myenvgroup-000-321dcba                            running   2m30s
 - Source inconsistency: the source names the `apigee-virtualhost/` chart in the commands and "the `apigee-virtualhosts` chart" in the release-name explanation.
 - Try this in a disposable cluster first; the commands install cluster-wide operator components (elevated cluster permissions).
 - Output samples are examples from the source; `my-project`, `my-env` and the ages are illustrative.
+- Source inconsistency: the source's note says "`ENV_GROUP` must be unique within the `apigee` namespace. For example, if you have a `prod` env and envgroup, you should set this name to `prod-envgroup`. The later env group name should still be `prod`." The commands pass `ENV_GROUP` to `--set envgroup`, which selects the environment group by name, so `prod-envgroup` would select a group that does not exist. The same page says that the name that must be unique is the Helm release name: "if your environment group has the same name as an environment in your installation, you must use different release names for the environment group and environment, for example `dev-envgroup-release` and `dev-env-release`" (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). This page keeps `ENV_GROUP` as the environment group name and changes `ENV_GROUP_RELEASE_NAME`.
 
 ## Related
 
