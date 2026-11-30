@@ -58,6 +58,8 @@ When enabled, `VMRuntime.Status.Ready` is `true`; when disabled, the `VMRuntime`
 
 ### Create a VM and specify the CPU and memory
 
+Adapted (not in the official docs): `spec.osType`, which the `VirtualMachine` specification table on the virtual-machines page marks as Required, is added as `OS_TYPE` (`Linux` or `Windows`).
+
 ```yaml
 apiVersion: vm.cluster.gke.io/v1
 kind: VirtualMachine
@@ -65,6 +67,7 @@ metadata:
   name: VM_NAME
   namespace: NAMESPACE
 spec:
+  osType: OS_TYPE
   compute:
     cpu:
       vcpus: VCPU_NUMBER
@@ -131,6 +134,8 @@ kubectl get virtualmachinetype VM_TYPE_NAME
 
 Use it from a `VirtualMachine` through `virtualMachineTypeName` in `compute`:
 
+Adapted (not in the official docs): `spec.osType`, which the `VirtualMachine` specification table on the virtual-machines page marks as Required, is added as `OS_TYPE` (`Linux` or `Windows`).
+
 ```yaml
 apiVersion: vm.cluster.gke.io/v1
 kind: VirtualMachine
@@ -138,6 +143,7 @@ metadata:
   name: VM_NAME
   namespace: NAMESPACE
 spec:
+  osType: OS_TYPE
   compute:
     virtualMachineTypeName: VM_TYPE_NAME
   interfaces:
@@ -177,9 +183,10 @@ kubectl get vm VM_NAME -n NAMESPACE -o jsonpath='{.spec.compute.virtualMachineTy
 ## Notes
 
 - Don't enable or disable VM Runtime on GDC by directly modifying the `VMRuntime` custom resource with `kubectl`: Google-managed lifecycle hooks overwrite those changes. Use the Google Cloud console or the Distributed Cloud Edge Container API.
-- Source inconsistency: the `PATCH` host is `edgecontainer.googleapis.com`, while the source links the `projects.locations.clusters` method to `https://docs.cloud.google.com/cluster-director/docs/reference/rest/v1/projects.locations.clusters`. There is no local Discovery document for this API, so the body is kept as the source writes it.
+- Source inconsistency: the `PATCH` host is `edgecontainer.googleapis.com`, while the source links the `projects.locations.clusters` method to `https://docs.cloud.google.com/cluster-director/docs/reference/rest/v1/projects.locations.clusters`. The `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/`) has `edgecontainer.projects.locations.clusters.patch` at `v1/projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}` with the query parameters `requestId` and `updateMask`, and the field `SystemAddonsConfig.vmServiceConfig.vmmEnabled`, matching the request above.
 - Source inconsistency: the predefined `example-machinetype` writes `capacity: 4G`, while the `VirtualMachine` examples in [virtual-machines.md](./virtual-machines.md) write `Gi` quantities (`8Gi`, `4Gi`), and the source states the `MEMORY_SIZE` range as "between 1 Mi and 1 Ti". Kept as written.
 - Disabling VM Runtime on GDC changes the cluster's system add-ons configuration; try it in a disposable cluster first.
+- Corrected from the official docs: the two `VirtualMachine` examples have no `spec.osType`, which the `VirtualMachine` specification table (https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines, retrieved 2026-11-30) marks as Required with the supported values `Linux` and `Windows`; the examples add `osType: OS_TYPE`.
 - The boot disk (`VM_BOOT_NAME-boot-dv` in the example) must already exist; see [virtual-machines-disks-images.md](./virtual-machines-disks-images.md). `L2_NETWORK_NAME` is the L2 network the `eth0` interface connects to.
 - The source also shows the Console steps, a note that VM Runtime on GDC does not force you to modernize VM workloads (you can later migrate them to containers), and links to view console logs and to the verified guest operating systems.
 - Deprecated: the Management row names Policy Controller as the source writes it, but "Policy Controller is deprecated as of November 12, 2026, and reaches end of support on December 31, 2027. In version 1.39 and later, Google Kubernetes Engine (GKE) clusters don't support Policy Controller." (https://docs.cloud.google.com/kubernetes-engine/docs/deprecations/policy-controller, retrieved 2026-11-16; see `gcp-gke`).

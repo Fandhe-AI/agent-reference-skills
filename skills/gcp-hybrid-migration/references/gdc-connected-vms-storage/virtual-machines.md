@@ -12,14 +12,18 @@ How to install `virtctl`, create a `VirtualMachine` (from a bootable disk image 
 
 Install `virtctl` as a `kubectl` plugin:
 
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The binary is installed in the user's own `${HOME}/.local/bin` (added to `PATH`, where `kubectl` finds plugins) instead of `/usr/local/bin` with `sudo mv`, `sudo ln -s` and `sudo chmod a+x`.
+
 ```bash
 export VERSION=v1.3.1-anthos1.35-gke.39
-gcloud storage cp gs://anthos-baremetal-release/virtctl/${VERSION}/linux-amd64/virtctl ./virtctl
-sudo mv ./virtctl /usr/local/bin/virtctl
-cd /usr/local/bin
-sudo ln -s virtctl kubectl-virt
-sudo chmod a+x virtctl
+gcloud storage cp "gs://anthos-baremetal-release/virtctl/${VERSION}/linux-amd64/virtctl" ./virtctl
+mkdir -p "${HOME}/.local/bin"
+mv ./virtctl "${HOME}/.local/bin/virtctl"
+cd "${HOME}/.local/bin"
+ln -s virtctl kubectl-virt
+chmod u+x virtctl
 cd -
+export PATH="${HOME}/.local/bin:${PATH}"
 ```
 
 Verify that the plugin is installed; the output lists `kubectl-virt`:
@@ -62,11 +66,14 @@ spec:
 
 `cloud-init` user data for Linux VMs can be a plain-text string, a base64-encoded string, or a reference to a Kubernetes Secret. The source says the examples are generic and must be tested; apply the configuration to a test VM before production.
 
+Adapted (not in the official docs): `metadata.namespace`, `spec.interfaces` and `spec.disks`, which the `VirtualMachine` specification table below marks as Required, are added with the placeholders of the bootable-disk example above, so the manifest can be applied on its own.
+
 ```yaml
 apiVersion: vm.cluster.gke.io/v1
 kind: VirtualMachine
 metadata:
   name: VM_NAME
+  namespace: NAMESPACE
 spec:
   compute:
     cpu:
@@ -74,6 +81,12 @@ spec:
     memory:
       capacity: 4Gi
   osType: Linux
+  interfaces:
+    - name: eth0
+      networkName: NETWORK_NAME
+  disks:
+    - virtualMachineDiskName: DISK_NAME
+      boot: true
   cloudInit:
     noCloud:
       userData: |
@@ -124,11 +137,12 @@ If `cloud-init` fails, check `/var/log/cloud-init.log` and `/var/log/cloud-init-
 
 ## Notes
 
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Resource allocation is constrained by the hardware profile of the deployment (for example G1 or G2 hardware); a single VM cannot be larger than the physical Distributed Cloud connected machine it runs on.
 - To modify a VM, delete it and re-create it with the updated configuration. Deleting a VM (Console: **DELETE** and confirm the VM name) is destructive; try it in a disposable project or cluster first.
 - `osType: Linux/Windows` is a placeholder; set exactly one of `Linux` or `Windows`. `ipAddresses` is optional when the L2 network supports external DHCP. `kubectl get priorityclass` lists the supported priority classes; if `priorityClassName` is omitted the VM gets the default lowest priority value.
-- Source inconsistency: the `cloud-init` example has no `metadata.namespace`, `spec.interfaces` or `spec.disks`, while the `VirtualMachine` specification table on the same source page marks all three as Required. Both are kept as the source writes them; add the namespace, interfaces and boot disk before you apply the manifest.
-- The `virtctl` download is a binary copied from a Cloud Storage bucket and moved with `sudo` into `/usr/local/bin`; the source gives no checksum step.
+- Corrected from the official docs: the `cloud-init` example has no `metadata.namespace`, `spec.interfaces` or `spec.disks`, while the `VirtualMachine` specification table on the same source page marks all three as Required; the example above adds them (`NAMESPACE`, `NETWORK_NAME`, `DISK_NAME` as in the bootable-disk example). `DISK_NAME` is a boot disk you create first (see [virtual-machines-disks-images.md](./virtual-machines-disks-images.md)).
+- Adapted from the official docs: the source installs `virtctl` with `sudo mv ./virtctl /usr/local/bin/virtctl`, `cd /usr/local/bin`, `sudo ln -s virtctl kubectl-virt` and `sudo chmod a+x virtctl`; the example above installs it without `sudo` in `${HOME}/.local/bin` and puts that directory on `PATH` for the current shell (add the `export PATH=...` line to your shell profile to keep it). The download is a binary copied from a Cloud Storage bucket; the source gives no checksum step.
 - Networking: virtual networking, subnetworks and VLANs are configured as described on the Distributed Cloud connected networking pages, covered by `gcp-networking`. For a VM with a GPU, add the `gpu` section described in [gpu.md](./gpu.md).
 - The source also shows the Console steps (**Create**, **Create with YAML**, start / stop, status tabs **Details** / **Events** / **YAML**, delete). Windows ISO installs and VM access are on [virtual-machines-windows-access.md](./virtual-machines-windows-access.md).
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

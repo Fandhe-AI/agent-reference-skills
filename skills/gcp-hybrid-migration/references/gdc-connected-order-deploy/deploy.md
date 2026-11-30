@@ -115,20 +115,25 @@ spec:
 
 ### Configure the runtime class and priority of a Pod
 
+Adapted (not in the official docs): the Pod and container name `myPod` is written `my-pod` (Kubernetes names must be lowercase) and the image `myPodImage` is written as the placeholder `POD_IMAGE`.
+
 ```yaml
 apiVersion: v1
 kind: Pod
 metadata:
-  name: myPod
+  name: my-pod
 spec:
   runtimeClassName: gvisor
   containers:
-  - name: myPod
-    image: myPodImage
+  - name: my-pod
+    image: POD_IMAGE
   restartPolicy: OnFailure
 ```
 
+Adapted (not in the official docs): `apiVersion: scheduling.k8s.io/v1` is added; the source's `PriorityClass` has no `apiVersion`.
+
 ```yaml
+apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
   name: high-priority-class
@@ -137,16 +142,18 @@ globalDefault: false
 description: "High priority class for user workloads."
 ```
 
+Adapted (not in the official docs): the Pod and container name `myPod` is written `my-pod` and the image `myPodImage` is written as the placeholder `POD_IMAGE`, as above.
+
 ```yaml
 apiVersion: v1
 kind: Pod
 metadata:
-  name: myPod
+  name: my-pod
 spec:
   priorityClassName: high-priority-class
   containers:
-  - name: myPod
-    image: myPodImage 
+  - name: my-pod
+    image: POD_IMAGE
   restartPolicy: OnFailure
 ```
 
@@ -161,10 +168,12 @@ egressFrom:
     - accessLevel: "*"
 ```
 
+Adapted (not in the official docs): the source's example project number `280968151686` is written as the placeholder `MACHINE_PROJECT_NUMBER` (the project number of the machine Google Cloud project, which this rule covers).
+
 ```yaml
 egressTo:
  resources:
- - "projects/280968151686"
+ - "projects/MACHINE_PROJECT_NUMBER"
  operations:
    - serviceName: "edgecontainer.googleapis.com"
      methodSelectors:
@@ -173,18 +182,22 @@ egressTo:
 
 Ingress rule for identities outside the perimeter calling the Edge Container API:
 
+Adapted (not in the official docs): the source's example identity `serviceAccount:testuser@kubernetesedge-e2e-testing.iam.gserviceaccount.com` is written as the placeholder `SERVICE_ACCOUNT_EMAIL` (a service account you own).
+
 ```yaml
 ingressFrom:
    sources:
      - accessLevel: '*'
    identities:
-     - serviceAccount:testuser@kubernetesedge-e2e-testing.iam.gserviceaccount.com
+     - serviceAccount:SERVICE_ACCOUNT_EMAIL
 ```
+
+Adapted (not in the official docs): `resources: "*"` (any resource inside the perimeter) is written `projects/PROJECT_NUMBER`, the number of a project inside the perimeter that the identity must reach (for example the cluster's project).
 
 ```yaml
 ingressTo:
  resources:
- - "*"
+ - "projects/PROJECT_NUMBER"
  operations:
    - serviceName: "edgecontainer.googleapis.com"
      methodSelectors:
@@ -193,11 +206,13 @@ ingressTo:
 
 Ingress rule for workloads to reach the Connect API and the Security Token Service API:
 
+Adapted (not in the official docs): the source's example access level `accessPolicies/100637171436/accessLevels/fwi` is written as the placeholders `POLICY_ID` and `ACCESS_LEVEL_NAME` (an access level in your own access policy).
+
 ```yaml
 - ingressFrom:
    identityType: ANY_IDENTITY
    sources:
-     - accessLevel: "accessPolicies/100637171436/accessLevels/fwi"
+     - accessLevel: "accessPolicies/POLICY_ID/accessLevels/ACCESS_LEVEL_NAME"
 ```
 
 ```yaml
@@ -214,6 +229,16 @@ ingressTo:
 ```
 
 ## Options / Props
+
+### Placeholders
+
+| Placeholder | Meaning |
+|---|---|
+| `POD_IMAGE` | The container image of the Pod (written `myPodImage` in the source). |
+| `MACHINE_PROJECT_NUMBER` | The project number of the machine Google Cloud project outside the perimeter (written `280968151686` in the source). |
+| `SERVICE_ACCOUNT_EMAIL` | The email of a service account you own that calls the Edge Container API from outside the perimeter. |
+| `PROJECT_NUMBER` | The number of a project inside the perimeter that the identity must reach. |
+| `POLICY_ID` / `ACCESS_LEVEL_NAME` | The ID of your access policy and the name of an access level in it (written `100637171436` and `fwi` in the source). |
 
 ### Workload limitations
 
@@ -251,8 +276,9 @@ ingressTo:
 - Not verified: the `--default-container-runtime` flag named in the Runtime and priority table is not in the gcloud 593.0.0 SYNOPSIS of the GA `gcloud edge-cloud container clusters create` / `update` commands; `gcp-networking` (Distributed Cloud connected clusters) records this and corrects its cluster commands accordingly.
 - Corrected from the official docs: the manifests were shown as `metadata:\nname: nginx` / `spec:\nreplicas: 1` and `ports:` nested under `selector:` (dedented, not valid Kubernetes), and step 4 repeated `kubectl apply -f nginx-deployment.yaml`; the fixed manifests and apply commands are above.
 - Left out: the `NodeSystemConfigUpdate` manifest (the source shows it with `kubeletConfig`, `nodeName`, `osConfig` and `sysctls` dedented out of `spec`; the correct nesting cannot be repaired from the page itself). Its source values are `cpuManagerPolicy: Static`, `topologyManagerPolicy: SingleNumaNode`, `hugePagesConfig` (`ONE_GB: 2`, `TWO_MB: 0`), `isolatedCpusPerSocket` (`"0": 40`, `"1": 40`) and `sysctls.nodeLevel` (`net.core.rmem_max` and `net.core.wmem_max`, both `"8388608"`); apply it from the official page.
-- Suspected errors left as written: the `PriorityClass` example has no `apiVersion`, and the Pod examples use mixed-case names (`myPod`, `myPodImage`).
-- VPC Service Controls: the egress rule uses `identityType: ANY_SERVICE_ACCOUNT` with `accessLevel: "*"` and the ingress rules use `accessLevel: '*'`, `resources: "*"` and `identityType: ANY_IDENTITY`; these open the Edge Container, Connect and Security Token Service APIs to any matching identity or access level, so scope them to your own identities and access levels. The service account `testuser@kubernetesedge-e2e-testing.iam.gserviceaccount.com`, project `projects/280968151686` and access policy `accessPolicies/100637171436` are the source's example values. VPC Service Controls itself is covered by `gcp-security`.
+- Corrected from the official docs: the `PriorityClass` example has no `apiVersion` (`PriorityClass` is in the `scheduling.k8s.io/v1` API group), and the Pod examples name the Pod and container `myPod` (Kubernetes object and container names must be lowercase RFC 1123 names) with the image `myPodImage`; the examples above use `apiVersion: scheduling.k8s.io/v1`, `my-pod` and `POD_IMAGE`.
+- VPC Service Controls: the egress rule uses `identityType: ANY_SERVICE_ACCOUNT` with `accessLevel: "*"` and the ingress rules use `accessLevel: '*'`, `resources: "*"` (Connect and Security Token Service rule) and `identityType: ANY_IDENTITY`; these open the Edge Container, Connect and Security Token Service APIs to any matching identity or access level, so scope them to your own identities and access levels. VPC Service Controls itself is covered by `gcp-security`.
+- Adapted from the official docs: the source's example values `serviceAccount:testuser@kubernetesedge-e2e-testing.iam.gserviceaccount.com`, `projects/280968151686` and `accessPolicies/100637171436/accessLevels/fwi` are replaced by the placeholders `SERVICE_ACCOUNT_EMAIL`, `MACHINE_PROJECT_NUMBER`, `POLICY_ID` and `ACCESS_LEVEL_NAME`, and the Edge Container ingress rule's `resources: "*"` by `projects/PROJECT_NUMBER`, so a copied rule does not admit an identity or project you do not own. Ingress `resources` take `projects/PROJECT_NUMBER`, `folders/FOLDER_NUMBER`, `organizations/ORGANIZATION_NUMBER` or `"*"` for any resource inside the perimeter (ingress and egress rules reference, https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules, retrieved 2026-11-18, which the source page links).
 - The source shows each `ingressFrom` and `ingressTo` stanza in its own block; they are fragments of one ingress policy. The Access Context Manager API states that "For an ingress policy to match, both the `ingress_from` and `ingress_to` stanzas must be matched", so put both stanzas in the same `ingressPolicies` list item.
 - Workloads created by this guide expose services on a LoadBalancer IP (MetalLB); try the steps on a non-production cluster first.
 - Distributed Cloud connected clusters, networks and subnetworks are covered by `gcp-networking`; GKE and fleet packages by `gcp-gke`.

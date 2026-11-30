@@ -33,12 +33,20 @@ Google Cloud (GCP) への移行ツールとハイブリッド基盤のスキル�
 
 ## 非推奨・終了（原文のまま、範囲を限る）
 
-出典は `data/lifecycle.json` の各エントリと該当ページの Notes。取得 2026-11-30。いずれも機能単位で、製品全体の終了ではない。
+出典は各項目の `Source:` に挙げた公式ページ（取得日は各行に記載）と該当ページの Notes。いずれも機能単位で、製品全体の終了ではない。
 
 - **StratoZone と Migration Center discovery client v5**: 「StratoZone reached end of sale on July 30, 2024, and was shut down on September 30, 2024.」「Migration Center discovery client v5 reached end of sale on July 30, 2024, and was shut down on June 30, 2025.」。移行先は Migration Center。release notes は「The Migration Center discovery client v5 and the Rapid Migration Assessment API were shut down on June 30, 2025」と書く。Migration Center 自体は継続
+  - Source: https://docs.cloud.google.com/migration-center/docs/deprecations (retrieved 2026-11-30)
+  - Source: https://docs.cloud.google.com/migration-center/docs/deprecations/stratozone-deprecation (retrieved 2026-11-30)
+  - Source: https://docs.cloud.google.com/migration-center/docs/release-notes (retrieved 2026-11-30)
 - **Migrate to Virtual Machines 4.x（`cloudmigration`）**: 製品の終了告知は確認できていない。per-version のサポート表のみで、IAM ロールは Beta。Migrate to Containers の release notes（v1.15.0）は「The use of migration sources based on Migrate to Virtual Machines v4 is no longer supported.」と書く
+  - Source: https://docs.cloud.google.com/migrate/virtual-machines/support/lifecycle (retrieved 2026-11-30)
+  - Source: https://docs.cloud.google.com/migrate/containers/docs/release-notes (retrieved 2026-11-30)
+  - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/cloudmigration (retrieved 2026-11-14)
 - **GDC connected の旧ラックハードウェア（Config 1 / Config 2）**: release notes 2025-02-21「has reached end-of-sale and can no longer be ordered」、2026-02-03「has been deprecated」。「Google continues to support your existing legacy rack deployments until the end of your contract term.」。GDC connected servers と refreshed rack は継続。docs からラックの記述は削除済み
+  - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/release-notes (retrieved 2026-11-30)
 - **Appliance Activation（`applianceactivation`）**: IAM ページのみ。ロールはすべて Beta。ライフサイクルの告知は確認していない
+  - Source: https://docs.cloud.google.com/iam/docs/roles-permissions/applianceactivation (retrieved 2026-11-14)
 
 ## ディレクトリ構成
 
@@ -82,7 +90,7 @@ skills/gcp-hybrid-migration/
 移行・ハイブリッド系の 5 スキルのファミリーで担当を分ける。
 
 - `gcp-vmware-engine`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — Google Cloud VMware Engine の運用。Migrate to VM の VMware Engine ソース作成（`create-a-gcve-source`）と Migration Center の VMware Engine 向け preferences は本スキル、VMware Engine 本体は同スキル
-- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理・Apigee（ファミリーの同時分割。本スキルには含まない）
+- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee` / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理・Apigee（ファミリーの同時分割。本スキルには含まない）
 - `gcp-databases-relational` — Database Migration Service・Cloud SQL・AlloyDB・Spanner。本スキルの Migration Center にある DB の検出と移行 preferences は検出・評価のみ
 - `gcp-compute` — Compute Engine・Batch・Bare Metal Solution・Cloud TPU・VM Manager・Oracle Database@Google Cloud。移行先の VM 側の運用
 - `gcp-gke` — GKE・Fleet・Config Sync・Cloud Service Mesh・Backup for GKE・GKE Multi-Cloud・Google Distributed Cloud（gkeonprem）。Migrate to Containers・Kf の移行先クラスタの運用

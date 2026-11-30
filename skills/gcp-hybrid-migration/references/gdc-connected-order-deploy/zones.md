@@ -19,10 +19,12 @@ gcloud edge-cloud container zones list \
     --project=PROJECT_ID
 ```
 
-Replace `PROJECT_ID` with the target project ID. In the API, make a `GET` request to `projects.locations.list` (`FILTER`, `PAGE_SIZE`, `SORT_BY` and `PAGE_TOKEN` as on [machines.md](./machines.md)):
+Replace `PROJECT_ID` with the target project ID. In the API, make a `GET` request to `projects.locations.list` (`FILTER`, `PAGE_SIZE` and `PAGE_TOKEN` as on [machines.md](./machines.md)):
+
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path, and `orderBy=SORT_BY` is removed because this method has no `orderBy` parameter.
 
 ```text
-GET /v1/PROJECT_ID/locations?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN
+GET /v1/projects/PROJECT_ID/locations?filter=FILTER&pageSize=PAGE_SIZE&pageToken=PAGE_TOKEN
 ```
 
 ### Initialize the network configuration of a zone
@@ -35,10 +37,12 @@ gcloud edge-cloud networking zones init ZONE_NAME \
     --location=REGION
 ```
 
-`ZONE_NAME` is the zone name and `REGION` is the Google Cloud region in which the zone is created. In the API, make a `POST` request to `projects.locations.zones.initialize`:
+`ZONE_NAME` is the zone name and `REGION` is the Google Cloud region in which the zone is created. In the API, make a `POST` request to `projects.locations.zones.initialize` of the Distributed Cloud Edge Network API:
+
+Adapted (not in the official docs): the custom verb `:init` is written `:initialize`, the verb of the method's path.
 
 ```text
-POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:init
+POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:initialize
 ```
 
 ### Get information about a zone
@@ -52,8 +56,10 @@ gcloud edge-cloud container zones describe ZONE_NAME \
 
 In the API, make a `GET` request to `projects.locations.get`:
 
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path.
+
 ```text
-GET /v1/PROJECT_ID/locations/REGION
+GET /v1/projects/PROJECT_ID/locations/REGION
 ```
 
 ## Options / Props
@@ -84,7 +90,7 @@ GET /v1/PROJECT_ID/locations/REGION
 - The cluster-level commands for maintenance windows and upgrades are in the clusters guide, covered by `gcp-networking`.
 - The init command is run once and changes the zone network; try it in a disposable project first. Zone networks, subnetworks and clusters are covered by `gcp-networking`; GKE and fleet by `gcp-gke`.
 - The `edge-cloud container zones` and `edge-cloud networking zones init` commands carry no deprecation note in the gcloud 593.0.0 machine-generated pages.
-- Source inconsistency: the list and get request paths are written `GET /v1/PROJECT_ID/locations?...` and `GET /v1/PROJECT_ID/locations/REGION`, without the `projects/` segment that the method names (`projects.locations.list` / `.get`) imply, while the init request on the same page is `POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:init`. Kept as written; no local Discovery document exists for the Edge Container API to settle it (the same pattern is on [machines.md](./machines.md) and [nodepools.md](./nodepools.md)).
+- Corrected from the official docs: the list and get request paths are written `GET /v1/PROJECT_ID/locations?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN` and `GET /v1/PROJECT_ID/locations/REGION`, and the init request `POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:init`. In the `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/edgecontainer_v1_client.py`) `projects.locations.list` is `v1/projects/{projectsId}/locations` (query parameters `extraLocationTypes`, `filter`, `pageSize`, `pageToken`; no `orderBy`) and `projects.locations.get` is `v1/projects/{projectsId}/locations/{locationsId}`; in the `edgenetwork` v1 client of the same release (`generated_clients/apis/edgenetwork/v1/edgenetwork_v1_client.py`) `edgenetwork.projects.locations.zones.initialize` is `POST v1/projects/{projectsId}/locations/{locationsId}/zones/{zonesId}:initialize`. The requests above follow them (the same correction is on [machines.md](./machines.md) and [nodepools.md](./nodepools.md)).
 - The source also shows the Console steps for listing and getting zones (**Edge Zones** page).
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/zones (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/availability (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

@@ -20,8 +20,10 @@ gcloud edge-cloud container machines list \
 
 Replace `PROJECT_ID` with the target project ID and `REGION` with the Google Cloud region in which the zone has been created. In the API, make a `GET` request to `projects.locations.machines.list`:
 
+Adapted (not in the official docs): the request path adds the `projects/` segment and the `/machines` collection of the method's path.
+
 ```text
-GET /v1/PROJECT_ID/locations/REGION?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN
+GET /v1/projects/PROJECT_ID/locations/REGION/machines?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN
 ```
 
 | Placeholder | Description |
@@ -41,8 +43,10 @@ gcloud edge-cloud container machines describe MACHINE_ID \
 
 `MACHINE_ID` is the ID of the target machine resource. In the API, make a `GET` request to `projects.locations.machines.get` (`MACHINE_NAME` is the name of the target machine resource):
 
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path.
+
 ```text
-GET /v1/PROJECT_ID/locations/REGION/machines/MACHINE_NAME
+GET /v1/projects/PROJECT_ID/locations/REGION/machines/MACHINE_NAME
 ```
 
 ## Options / Props
@@ -74,7 +78,7 @@ GET /v1/PROJECT_ID/locations/REGION/machines/MACHINE_NAME
 - Access: Google recommends Connect gateway as the primary cluster access method (it uses IAM); local credentials can be configured for local administration. Configure Kubernetes RBAC to grant access to other administrators or developers.
 - Storage: to enable persistent storage, apply your Symcloud Storage license obtained from Google Cloud Marketplace; you only apply the license, Google manages the storage operator and pools. Warning: "Do not manually upgrade or modify the Google-managed operator for Symcloud Storage. Doing so renders Symcloud Storage inoperable."
 - The `edge-cloud container machines` commands carry no deprecation note in the gcloud 593.0.0 machine-generated pages. For legacy rack hardware (end of sale), see the note on [order.md](./order.md).
-- Source inconsistency: the source writes the request paths as `GET /v1/PROJECT_ID/locations/REGION?filter=...` (list) and `GET /v1/PROJECT_ID/locations/REGION/machines/MACHINE_NAME` (get), without the `projects/` segment that the method names (`projects.locations.machines.list` / `.get`) imply; the zones page writes `POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:init`. The list path also has no `/machines` collection segment. Kept as written; no local Discovery document exists for the Edge Container API to settle it (the same pattern is on [nodepools.md](./nodepools.md) and [zones.md](./zones.md)).
+- Corrected from the official docs: the source writes the request paths as `GET /v1/PROJECT_ID/locations/REGION?filter=...` (list, also without the `/machines` collection) and `GET /v1/PROJECT_ID/locations/REGION/machines/MACHINE_NAME` (get). In the `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/edgecontainer_v1_client.py`) the paths are `v1/projects/{projectsId}/locations/{locationsId}/machines` (list, query parameters `filter`, `orderBy`, `pageSize`, `pageToken`) and `v1/projects/{projectsId}/locations/{locationsId}/machines/{machinesId}` (get); the requests above follow them (the same correction is on [nodepools.md](./nodepools.md) and [zones.md](./zones.md)).
 - The source also shows the Console steps (**Edge Zones** page, then click the zone and the machine).
 - Clusters, networks and subnetworks of Distributed Cloud connected are covered by `gcp-networking`, including the `gcloud edge-cloud container clusters create` reference; GKE and fleet by `gcp-gke`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/machines (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

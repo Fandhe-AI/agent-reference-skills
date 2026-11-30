@@ -73,11 +73,7 @@ chmod +x mcdc_collect_aws_guest_ssh.sh
 ./mcdc_collect_aws_guest_ssh.sh --region REGION
 ```
 
-Flags named `-a` or `--ssh-arg` are passed to SSH. To disable strict host key authentication:
-
-```bash
-./mcdc_collect_aws_guest_ssh.sh --region REGION -a '-o StrictHostKeyChecking=no'
-```
+Flags named `-a` or `--ssh-arg` are passed to SSH (see the proxy example below).
 
 For one VM.
 
@@ -115,10 +111,11 @@ Identify all VMs, upload the guest collection script to each (Linux and Windows 
 ## Notes
 
 - Source inconsistency: the source says "Any flag named `-a` or `--ssh-arg` is passed directly to SSH" and "All other flags are passed directly to `aws ssh describe-instances`"; the AWS CLI command for instances is `aws ec2 describe-instances` (linked from the same page).
-- `-o StrictHostKeyChecking=no` turns off host key verification, which opens the SSH connection to man-in-the-middle attacks. Opening inbound rules in security groups widens access; revert them.
+- Adapted from the official docs: the source also shows `./mcdc_collect_aws_guest_ssh.sh --region REGION -a '-o StrictHostKeyChecking=no'` to disable strict host key checking. It is not reproduced as a command because it accepts unverified host keys, which opens the SSH connection to man-in-the-middle attacks; keep host key checking on and add the instances' host keys to `known_hosts` through a channel you trust. Opening inbound rules in security groups widens access; revert them.
 - Secrets: `mcdc` prompts for the access key ID and secret access key; do not paste them into scripts.
-- Corrected from the official docs: `curl -O "…" ` (no `-f`), `PATH=$PATH:`pwd``, and `./mcdc_collect_aws_guest_ssm.sh --region REGION --instance-ids VM_ID` in the SSH section.
-- Corrected from the official docs: `curl -O https://raw.githubusercontent.com/GoogleCloudPlatform/migrate-to-containers/main/scripts/mcdc/mcdc_collect_aws_guest_ssm.sh` / `chmod +x mcdc_collect_aws_guest_ssm.sh` and the same pair for `mcdc_collect_aws_guest_ssh.sh` run the scripts straight after download; the examples add a `less ./<script>.sh` step so you read each script before running it. The scripts come from the `main` branch, which can change; the source names no tag or commit.
+- Corrected from the official docs: the SSH section calls `./mcdc_collect_aws_guest_ssm.sh --region REGION --instance-ids VM_ID` (the Session Manager script).
+- Adapted from the official docs: `curl -O "…"` (no `-f`) and `` PATH=$PATH:`pwd` `` are written `curl -fO "…"` and `PATH="$PATH:$(pwd)"`.
+- Adapted from the official docs: `curl -O https://raw.githubusercontent.com/GoogleCloudPlatform/migrate-to-containers/main/scripts/mcdc/mcdc_collect_aws_guest_ssm.sh` / `chmod +x mcdc_collect_aws_guest_ssm.sh` and the same pair for `mcdc_collect_aws_guest_ssh.sh` run the scripts straight after download; the examples add a `less ./<script>.sh` step so you read each script before running it. The scripts come from the `main` branch, which can change; the source names no tag or commit.
 - The source also shows the `ssh MACHINE_IP` connection step.
 - Distance line: `gcp-compute` holds Compute Engine; the guest collection scripts live in the Migrate to Containers repository.
 - Source: https://docs.cloud.google.com/migrate/containers/docs/mcdc-aws-collection-tutorial (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

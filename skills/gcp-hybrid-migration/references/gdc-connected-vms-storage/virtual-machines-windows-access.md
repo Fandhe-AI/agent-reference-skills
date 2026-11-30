@@ -113,7 +113,7 @@ kubectl virt vnc windows-vm
 
 ### Obtain access credentials for Linux VMs
 
-Enable the Linux guest environment access management for the VM.
+Enable the Linux guest environment access management for the VM. The block below is a fragment of the VM's manifest: add `spec.guestEnvironment.accessManagement` to an existing `VirtualMachine` (with its `apiVersion`, `compute`, `interfaces` and `disks`) rather than applying it on its own.
 
 Adapted (not in the official docs): the `//` comment after `guestEnvironment:` was changed to `#`; the source writes `guestEnvironment: // enabled by default; disable with guestEnvironment: {}`, which YAML reads as a text value with a nested mapping under it.
 
@@ -200,7 +200,7 @@ kubectl get vmi VM_NAME -n NAMESPACE -o jsonpath='{.status.interfaces[*].ipAddre
 - Copy the drivers ISO from a verified source: the source recommends keeping a verified copy of the `virtio` drivers ISO in an internal repository or prestaged in Cloud Storage for repeatable builds.
 - The Windows VM is attached to an L2 network and is directly reachable from outside the cluster by its assigned IP address (the source uses `10.223.237.10` as an example) on port 3389. The source says to ensure that the L2 internal IP address is reachable from your client machine through your corporate firewall and routing rules; RDP exposure outside the cluster is therefore controlled by those rules.
 - `PATH_TO_KEY` in the SSH command is the path to the private key that corresponds to the generated public key; the access request carries only the public key.
-- Corrected from the official docs: the guest environment block is quoted as `guestEnvironment: // enabled by default; disable with guestEnvironment: {}`. The block has no `apiVersion`, as in the source.
+- Corrected from the official docs: the guest environment block is quoted as `guestEnvironment: // enabled by default; disable with guestEnvironment: {}`. The block has no `apiVersion`, `spec.compute`, `spec.interfaces` or `spec.disks`, as in the source; it shows only the fields to add to an existing VM manifest.
 - `VirtualMachineAccessRequest` uses `apiVersion: vm.cluster.gke.io/v1alpha1` in the source.
 - The source also shows the Console steps for VMs. Subnetwork creation and the Edge Network API are covered by `gcp-networking`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/virtual-machines (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

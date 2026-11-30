@@ -74,9 +74,11 @@ kubectl -n dns-system edit celldns cell-dns
 
 A dedicated DNS server for the service is deployed on the cluster; the source recommends forwarding queries for the service subdomain to it. Get the cluster subdomain:
 
+Adapted (not in the official docs): the command substitution that passes the namespace to `-n` is double-quoted to prevent word splitting and globbing.
+
 ```bash
 CLUSTER_SUBDOMAIN=$(kubectl get configmap -n \
-    $(kubectl get clusters -A -o jsonpath="{.items[0].metadata.namespace}") \
+    "$(kubectl get clusters -A -o jsonpath="{.items[0].metadata.namespace}")" \
     dns-prefix -o jsonpath="{.data.dnsPrefix}")
 DELEGATED_SUBDOMAIN=$(kubectl get celldns -n dns-system cell-dns -o \
   jsonpath="{.spec.delegatedSubdomain}")
@@ -90,15 +92,22 @@ Get the VIP of the on-cluster DNS server:
 DNS_EXT_IP=$(kubectl -n dns-system get service gpc-coredns-external-tcp -o "jsonpath={.status.loadBalancer.ingress[0].ip}")
 ```
 
-Forward queries for `${CLUSTER_FQDN?}` to that VIP. For `dnsmasq`, add to `/etc/dnsmasq.conf`:
+Forward queries for `${CLUSTER_FQDN?}` to that VIP. For `dnsmasq`, print the line with the two values filled in, in the same shell, and add the output to `/etc/dnsmasq.conf`:
 
-```text
+Adapted (not in the official docs): the configuration line is printed by a shell heredoc so that `${CLUSTER_FQDN?}` and `${DNS_EXT_IP?}` are expanded; `dnsmasq` does not expand shell variables in its configuration file.
+
+```bash
+cat <<EOF
 server=/${CLUSTER_FQDN?}/${DNS_EXT_IP?}
+EOF
 ```
 
-For CoreDNS, add to the Corefile:
+For CoreDNS, print the server block the same way and add the output to the Corefile:
 
-```text
+Adapted (not in the official docs): the server block is printed by a shell heredoc so that `${CLUSTER_FQDN?}` and `${DNS_EXT_IP?}` are expanded; a Corefile does not take shell parameter expansions such as `${DNS_EXT_IP?}`.
+
+```bash
+cat <<EOF
 ${CLUSTER_FQDN?}:53 {
   errors
   cache 30
@@ -106,6 +115,7 @@ ${CLUSTER_FQDN?}:53 {
     max_concurrent 1000
   }
 }
+EOF
 ```
 
 Test resolution and check the `ANSWER SECTION`:
@@ -196,6 +206,8 @@ spec:
 - `gcloud container hub memberships get-credentials` is the form the source uses; the `container fleet` command group has the same command (covered by `gcp-gke`).
 - Distance lines: GKE and fleet features are covered by `gcp-gke`; Distributed Cloud connected networking by `gcp-networking`; Cloud Logging and Monitoring by `gcp-observability`; Cloud KMS by `gcp-security`; Config Sync and Fleet Packages by `gcp-gke`.
 - The source also shows sample trust bundle ConfigMap output.
+- Corrected from the official docs: the `dnsmasq` line `server=/${CLUSTER_FQDN?}/${DNS_EXT_IP?}` and the CoreDNS block `${CLUSTER_FQDN?}:53 { ... forward . ${DNS_EXT_IP?} ... }` are given as file content with shell parameter expansions (`${VAR?}`) that neither `dnsmasq` nor CoreDNS expands from your shell; the examples print them through `cat <<EOF` in the shell that set `CLUSTER_FQDN` and `DNS_EXT_IP`, and you add the printed text to the file.
+- Adapted from the official docs: `-n $(kubectl get clusters -A -o jsonpath="{.items[0].metadata.namespace}")` is written with the command substitution double-quoted.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/services (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the `get-credentials` block is indented by one leading space in the source; the space is removed.
 

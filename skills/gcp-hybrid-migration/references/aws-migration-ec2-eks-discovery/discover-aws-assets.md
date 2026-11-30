@@ -134,12 +134,12 @@ Adapted (not in the official docs): removed the stray spaces after the line-cont
 ./mcdc discover aws --host-config --services AWS_SERVICE_NAMES --region AWS_REGION
 ```
 
-With an AWS access key (create a dedicated IAM user, attach the policy, then create an access key):
+With an AWS access key (create a dedicated IAM user, attach the policy, then create an access key), run the command without the key flags and enter the access key ID and secret access key when `mcdc` prompts for them:
 
-Adapted (not in the official docs): same continuation and bracket fix as above.
+Adapted (not in the official docs): same continuation and bracket fix as above; `--access-key-id AWS_ACCESS_KEY_ID --secret-access-key AWS_ACCESS_KEY` are left out so the secret access key is entered at the prompt instead of on the command line (as in the collection tutorial's `./mcdc discover aws -r REGION`).
 
 ```bash
-./mcdc discover aws --access-key-id AWS_ACCESS_KEY_ID --secret-access-key AWS_ACCESS_KEY --services AWS_SERVICE_NAMES --region AWS_REGION
+./mcdc discover aws --services AWS_SERVICE_NAMES --region AWS_REGION
 ```
 
 Review the collected data, optionally for one type:
@@ -162,7 +162,7 @@ Then export the collected data to Migration Center to view the assets.
 |------|-------------|
 | `AWS_SERVICE_NAMES` | Comma-separated asset types. Supported: `alb`, `apigateway`, `appsync`, `athena`, `autoscaling`, `batch`, `cloudfront`, `db` (RDS), `dynamodb`, `ebs`, `ecr`, `ecs`, `efs`, `eip`, `eks`, `elasticache`, `elb`, `emr`, `eni`, `firehose`, `glue`, `internetgateway`, `kinesis`, `lambda`, `natgateway`, `redshift`, `route53`, `s3`, `sns`, `vm` (EC2), `vpc`. If omitted, all supported types are discovered. |
 | `AWS_REGION` | Optional AWS region of your assets. If omitted, assets from all enabled AWS regions are discovered. |
-| `AWS_ACCESS_KEY_ID` / `AWS_ACCESS_KEY` | Access key ID and access key of the IAM user you created. |
+| Access key ID / secret access key (prompt) | Access key ID and secret access key of the IAM user you created; the source also passes them as `--access-key-id AWS_ACCESS_KEY_ID` and `--secret-access-key AWS_ACCESS_KEY`. |
 | `--asset-types` (`discover ls`) | Only `db` (RDS) and `vm` (EC2) are supported. |
 
 ### Supported services
@@ -187,7 +187,7 @@ Then export the collected data to Migration Center to view the assets.
 
 - The data collected per asset type is the same table as in [aws-import-data.md](./aws-import-data.md).
 - Permissive: the policy grants read-only Describe / List / Get actions with `"Resource": "*"` across the AWS account.
-- Secret: the source passes the secret access key as a command-line argument; it can land in shell history. The CLI prompts for the key when it is not given (see the collection tutorial). Store the access key ID and access key only as needed, and use the AWS CloudShell route when possible.
+- Adapted from the official docs: the source's access-key command is `./mcdc discover aws --access-key-id AWS_ACCESS_KEY_ID --secret-access-key AWS_ACCESS_KEY --services AWS_SERVICE_NAMES --region AWS_REGION`, which puts the secret access key on the command line, where it can land in shell history and process listings. The example leaves out both key flags; the collection tutorial (https://docs.cloud.google.com/migrate/containers/docs/mcdc-aws-collection-tutorial, retrieved 2026-11-30) says "The `mcdc` CLI prompts you for your access key ID and secret access key" for `./mcdc discover aws -r REGION`. Store the access key ID and access key only as needed, and use the AWS CloudShell route when possible.
 - Corrected from the official docs: the discover commands were `./mcdc discover aws --host-config \ ` followed by `[--services AWS_SERVICE_NAMES] \ ` and `[--region AWS_REGION]`.
 - The source also shows Windows forms of every command (`mcdc.exe` instead of `./mcdc`), the example command output, and AWS console steps.
 - Source: https://docs.cloud.google.com/migration-center/docs/discover-aws-assets (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

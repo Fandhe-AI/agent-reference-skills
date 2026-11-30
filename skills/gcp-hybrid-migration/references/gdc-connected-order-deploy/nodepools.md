@@ -29,10 +29,10 @@ gcloud edge-cloud container clusters node-pools create POOL_NAME \
 
 In the API, make a `POST` request to `projects.locations.clusters.nodePools.create`.
 
-Adapted (not in the official docs): the placeholders in the request body are quoted so the body is valid JSON, the trailing comma after `LABELS` is removed and `LABELS` is written as a key-value object.
+Adapted (not in the official docs): the placeholders in the request body are quoted so the body is valid JSON, the trailing comma after `LABELS` is removed and `LABELS` is written as a key-value object; the request path adds the `projects/` and `/nodePools` segments of the method's path.
 
 ```text
-POST /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID
+POST /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID
 {
  "name": "POOL_NAME",
  "labels": { "LABEL_KEY": "LABEL_VALUE" },
@@ -59,8 +59,10 @@ gcloud edge-cloud container clusters node-pools list \
 
 API: `GET` request to `projects.locations.clusters.nodePools.list`:
 
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path.
+
 ```text
-GET /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN
+GET /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools?filter=FILTER&pageSize=PAGE_SIZE&orderBy=SORT_BY&pageToken=PAGE_TOKEN
 ```
 
 ### Get information about a node pool
@@ -76,8 +78,10 @@ gcloud edge-cloud container clusters node-pools describe POOL_NAME \
 
 API: `GET` request to `projects.locations.clusters.nodePools.get`:
 
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path.
+
 ```text
-GET /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME
+GET /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME
 ```
 
 ### Modify a node pool
@@ -94,7 +98,7 @@ gcloud edge-cloud container clusters node-pools update POOL_NAME \
     --local-disk-kms-key=POOL_KMS_KEY
 ```
 
-To revert a node pool to a Google-owned and Google-managed encryption key, use the `--use-google-managed-key` flag. API: `PATCH` request to `projects.locations.clusters.nodePools.patch` (same body shape as create, with `kmsKey` as `KMS_KEY`).
+To revert a node pool to a Google-owned and Google-managed encryption key, use the `--use-google-managed-key` flag. API: `PATCH` request to `projects.locations.clusters.nodePools.patch` on `/v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME` (query parameters `updateMask` and `requestId`; same body shape as create, with `kmsKey` as `KMS_KEY`).
 
 ### Delete a node pool
 
@@ -109,8 +113,10 @@ gcloud edge-cloud container clusters node-pools delete POOL_NAME \
 
 API: `DELETE` request to `projects.locations.clusters.nodePools.delete`:
 
+Adapted (not in the official docs): the request path adds the `projects/` segment of the method's path.
+
 ```text
-DELETE /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME?requestId=REQUEST_ID
+DELETE /v1/projects/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME?requestId=REQUEST_ID
 ```
 
 ## Options / Props
@@ -136,9 +142,8 @@ DELETE /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME/nodePools/POOL_NAME
 - Deleting a node pool is destructive: try it in a disposable project first. Distributed Cloud connected hardware cannot be added or removed from a zone once deployed (see [requirements.md](./requirements.md)).
 - The `node-pools` commands carry no deprecation note in the gcloud 593.0.0 machine-generated pages; the gcloud help lists `--node-count` and `--node-location` as required for `create`, and `--use-google-managed-key` for `update`.
 - Corrected from the official docs: the request body shown for create and patch was `"name": POOL_NAME,` with unquoted placeholders and `"labels": { LABELS,\n  },` (invalid JSON, trailing comma); the create body here quotes the placeholders and uses a key-value object for `labels`.
-- Suspected error left as written: the source shows the create and patch request lines as `POST|PATCH /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID` (no `/nodePools` segment, unlike list / get / delete). No local Discovery document exists for this API to settle it.
 - Corrected from the official docs: the `POOL_KMS_KEY` example was `/projects/myProject/locations/us-west1-a/keyRings/myKeyRing/cryptoKeys/myGDCE-Key`; the Cloud KMS API defines a CryptoKey name without a leading slash (`^projects/[^/]+/locations/[^/]+/keyRings/[^/]+/cryptoKeys/[^/]+$`), so the leading slash is removed, as `gcp-networking` (Distributed Cloud connected clusters) does. The location segment `us-west1-a` is kept as written in the source.
-- Source inconsistency: all request paths on this page start `/v1/PROJECT_ID/locations/...`, without the `projects/` segment that the method names (`projects.locations.clusters.nodePools.*`) imply; the zones page writes `POST /v1/projects/PROJECT_ID/locations/REGION/zones/ZONE_NAME:init`. Kept as written (see also [machines.md](./machines.md) and [zones.md](./zones.md)).
+- Corrected from the official docs: every request path on the source page starts `/v1/PROJECT_ID/locations/...` without `projects/`, and the create and patch requests are `POST|PATCH /v1/PROJECT_ID/locations/REGION/clusters/CLUSTER_NAME?nodePoolId=NODEPOOL_ID&requestId=REQUEST_ID` (no `/nodePools` segment; patch has no `nodePoolId`). In the `edgecontainer` v1 client generated into Google Cloud CLI 593.0.0 (`generated_clients/apis/edgecontainer/v1/edgecontainer_v1_client.py`) the paths are `v1/projects/{projectsId}/locations/{locationsId}/clusters/{clustersId}/nodePools` (create with `nodePoolId` and `requestId`, list with `filter`, `orderBy`, `pageSize`, `pageToken`) and `.../nodePools/{nodePoolsId}` (get; delete with `requestId`; patch with `requestId` and `updateMask`); the requests above follow them (see also [machines.md](./machines.md) and [zones.md](./zones.md)).
 - The source also shows the PATCH request body, omitted here. The Console cannot create a standalone node pool.
 - Local storage schemas and CMEK integration are described on pages outside this category (Symcloud Storage, security). Clusters, networks and subnetworks are covered by `gcp-networking`; GKE and fleet by `gcp-gke`; KMS and CMEK by `gcp-security`.
 - Source: https://docs.cloud.google.com/distributed-cloud/connected/latest/docs/nodepools (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
