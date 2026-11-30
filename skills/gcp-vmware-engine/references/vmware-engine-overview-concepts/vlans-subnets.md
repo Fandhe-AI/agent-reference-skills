@@ -10,9 +10,11 @@ VMware Engine uses a VMware Engine network to connect one or more private clouds
 
 ### Set the CIDR range of a service subnet
 
+Adapted (not in the official docs): `--location=us-west1` is written `--location=us-west1-a`, the zone named in the help's own description of the example.
+
 ```bash
 gcloud vmware private-clouds subnets update my-subnet \
-    --private-cloud=my-private-cloud --location=us-west1 \
+    --private-cloud=my-private-cloud --location=us-west1-a \
     --project=my-project --ip-cidr-range=10.0.0.0/24
 ```
 
@@ -67,7 +69,8 @@ The default MTU on the HCX uplink profile is 1440 bytes.
 ## Notes
 
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-vlans-subnets (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/private-clouds/subnets/update (gcloud 593.0.0 help). Only `--ip-cidr-range` can be updated, and the command is synchronous.
+- Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/private-clouds/subnets/update (gcloud 593.0.0 help).
+- Corrected from the official docs: the help example passes `--location=us-west1` (a region) although its description says the private cloud is in "project my-project and zone us-west1-a"; a private cloud is located in a zone (Discovery `privateClouds.subnets.patch`: "For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud/subnets/my-subnet`"), so the example uses `us-west1-a`. Only `--ip-cidr-range` can be updated, and the command is synchronous.
 - The source also shows a diagram and Console steps for distributed port groups.
 - Changing a service subnet CIDR can interrupt connected VMs: try it in a disposable private cloud first.
 - Distance: VPC network peering, Cloud VPN and Cloud Interconnect are in `gcp-networking`. Networking requirements: https://docs.cloud.google.com/vmware-engine/docs/quickstart-networking-requirements.

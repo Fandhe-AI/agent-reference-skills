@@ -10,8 +10,11 @@ Connecting an on-premises network to a standard or stretched private cloud uses 
 
 The VPC-to-VMware Engine step for a standard network is VPC Network Peering:
 
+Adapted (not in the official docs): `--location=global` is added to name the location explicitly (the gcloud 593.0.0 help defaults it to `global`).
+
 ```bash
 gcloud vmware network-peerings create NETWORK_PEERING_ID \
+  --location=global \
   --description="DESCRIPTION" \
   --peer-network-type=STANDARD \
   --peer-network=VPC_NETWORK_ID \
@@ -38,6 +41,7 @@ gcloud vmware network-peerings create NETWORK_PEERING_ID \
 - Point-to-site VPN (source page `howto-vpn-connect`): requires an existing point-to-site VPN gateway. You need a VPN client (for example OpenVPN GUI on Windows, Viscosity on macOS) and a connection profile (VPN configuration file) downloaded from the gateway. In Viscosity: Add > Import connection > From file, select the `.ovpn` file for the protocol, connect from the Viscosity menu. A point-to-site connection resolves DNS names of the first private cloud you create; for other private clouds, edit the connection Networking tab: Servers = the private cloud DNS server IPs (comma or space separated), Domains = `gve.goog`, and select Ignore DNS settings sent by VPN server. To connect to your first private cloud again, remove these settings. For site-to-site use Cloud VPN or Cloud Interconnect instead.
 - Generic Cloud VPN / Cloud Interconnect / VPC content belongs to `gcp-networking`; point-to-site VPN gateways are described in this skill's overview category.
 - Snippet taken from https://docs.cloud.google.com/vmware-engine/docs/networking/peer-vpc-network
+- Adapted from the official docs: the `gcloud vmware network-peerings create` example had no `--location`; the gcloud 593.0.0 help defaults the location to `global` ("set location as 'global' (default)"), and `--location=global` is written out to name it explicitly. VPC network peerings are global resources (`networkPeerings` under `locations/global` in the Discovery document).
 - Source: https://docs.cloud.google.com/vmware-engine/docs/networking/howto-connect-to-onpremises and https://docs.cloud.google.com/vmware-engine/docs/networking/howto-vpn-connect (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

@@ -45,8 +45,11 @@ gcloud vmware network-policies update NETWORK_POLICY_ID \
 
 ### Delete
 
+Adapted (not in the official docs): `--location=LOCATION` is added; without it the gcloud 593.0.0 help reads the location from the property `compute/region`.
+
 ```bash
-gcloud vmware network-policies delete NETWORK_POLICY_ID
+gcloud vmware network-policies delete NETWORK_POLICY_ID \
+  --location=LOCATION
 ```
 
 ```text
@@ -73,6 +76,7 @@ DELETE https://vmwareengine.googleapis.com/v1/projects/PROJECT_ID/locations/LOCA
 - Corrected from the official docs: the source wrote `[--external-ip-access] \` / `[--internet-access]` with brackets and omitted the comma after the `vmwareEngineNetwork` value; the REST create body was `"internetAccess": INTERNET_ACCESS,` / `"externalIp": EXTERNAL_IP,` / `"vmwareEngineNetwork": "projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/NETWORK_ID"`.
 - Source inconsistency: the source says "`INTERNET_ACCESS`: whether VMWare workloads can access the internet; set this to `true` or `false`" (and the same for `EXTERNAL_IP`); in the Discovery document (`vmwareengine` v1) `NetworkPolicy.internetAccess` and `NetworkPolicy.externalIp` are `NetworkService` objects whose `enabled` field is the boolean ("True if the service is enabled; false otherwise."), so the body above wraps the placeholders as `{"enabled": INTERNET_ACCESS}` / `{"enabled": EXTERNAL_IP}`, as in `workload-internet-access.md` (vmware-engine-dns-internet-nfs category); the placeholders are still set to `true` or `false`.
 - Source inconsistency: the source uses one `LOCATION` for the policy path and the network path and says "`LOCATION`: the location of this network policy; this must match the VMware Engine network". The Discovery document (`vmwareengine` v1, `networkPolicies.create`) describes `parent` as "The resource name of the location (region) to create the new network policy in", the gcloud help (`gcloud vmware network-policies create`, gcloud 593.0.0) says "Only one network policy applies to a VMware Engine network per region", and the create-network page (https://docs.cloud.google.com/vmware-engine/docs/networking/howto-create-vmware-engine-network, retrieved 2026-11-30) says the network location is "either `global` for standard networks or the region for legacy networks". The REST body above therefore references the standard network as `projects/PROJECT_ID/locations/global/vmwareEngineNetworks/NETWORK_ID` and keeps `LOCATION` (a region) for the policy. For a legacy network, the network path is `projects/PROJECT_ID/locations/LOCATION/vmwareEngineNetworks/LOCATION-default` (the form given for legacy networks by `PrivateConnection.vmwareEngineNetwork` in the same Discovery document).
+- Adapted from the official docs: the delete example was `gcloud vmware network-policies delete NETWORK_POLICY_ID`; the gcloud 593.0.0 help takes the policy as `(NETWORK_POLICY : --location=LOCATION)` and otherwise reads the location from the property `compute/region`, so `--location=LOCATION` (the policy's region, as in the create and update examples) is added.
 - Left out: the API edit block, which the source labels "make a `PATCH` request" but shows as `POST ...networkPolicies?networkPolicyId=NETWORK_POLICY_ID`; it cannot be repaired from the twin itself. The Console steps are omitted.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/networking/network-policies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

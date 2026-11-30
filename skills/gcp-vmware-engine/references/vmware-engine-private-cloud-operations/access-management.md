@@ -10,7 +10,7 @@ Get connection URLs and sign-in credentials for the vCenter Server and NSX Manag
 
 ### Get connection details
 
-`REGION` is the region of the private cloud; for a stretched private cloud, specify the zone for the private cloud.
+`REGION` is the location of the private cloud: its zone (for example `us-central1-a`) for a standard private cloud, or its region for a stretched private cloud.
 
 Adapted (not in the official docs): the source passes `--private-cloud=PRIVATE_CLOUD_ID`; gcloud 593.0.0 `private-clouds describe` takes the private cloud as the positional `PRIVATE_CLOUD` and rejects `--private-cloud` as an unrecognized argument.
 
@@ -87,6 +87,7 @@ curl -X POST -H "Authorization: Bearer TOKEN" -H "Content-Type: application/json
 
 ## Notes
 
+- Source inconsistency: the source says "`REGION`: the region of the private cloud. If this is stretched private cloud, specify the zone for this private cloud". The Discovery document (`vmwareengine` v1) gives a zone as the location of a private cloud (`privateClouds.get`: "For example: `projects/my-project/locations/us-central1-a/privateClouds/my-cloud`"), the gcloud 593.0.0 help for `gcloud vmware private-clouds describe` reads the location from the property `compute/zone` when `--location` is omitted, and the stretched private cloud page (https://docs.cloud.google.com/vmware-engine/docs/private-clouds/howto-create-stretched-private-cloud, retrieved 2026-11-30) creates the stretched private cloud with `--location="REGION"`. The description above therefore gives the zone for a standard private cloud and the region for a stretched private cloud; the placeholder keeps the source's name `REGION`.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-platform/howto-access-management (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - If you change the password that VMware Engine generates for vCenter Server or NSX Manager, the change is not reflected in the Google Cloud console.
 - Resetting credentials changes how users sign in: try it in a disposable private cloud first. Credentials are secrets; do not paste them into shared logs.

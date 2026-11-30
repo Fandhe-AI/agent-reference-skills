@@ -10,8 +10,10 @@ A private cloud is a collection of vSphere clusters created from dedicated isola
 
 ### List node types
 
+Adapted (not in the official docs): `--location=us-central1` is written `--location=us-central1-a` (a zone, as in the Discovery document's location example for node types).
+
 ```bash
-gcloud vmware node-types list --location=us-central1 \
+gcloud vmware node-types list --location=us-central1-a \
     --project=my-project
 ```
 
@@ -117,6 +119,7 @@ A cluster can have a mix of HCI and storage-only node types from the same node f
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-node-types (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/vmware-engine/docs/concepts-storage-only-nodes (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Snippet taken from https://docs.cloud.google.com/sdk/gcloud/reference/vmware/node-types/list (gcloud 593.0.0 help)
+- Adapted from the official docs: the help example passes `--location=us-central1` (a region). The Discovery document (`vmwareengine` v1, `nodeTypes.list`) gives a zone as the location ("For example: `projects/my-project/locations/us-central1-a`"), and the gcloud 593.0.0 help reads the location from the property `compute/zone` when `--location` is omitted, so the example uses the zone `us-central1-a`.
 - Source inconsistency: the storage-only nodes page says "You can query for the tag `storage_only_node` in vCenter" and later says to query the "storage-only" tag "to find all ESXi hosts"; both tag names are kept as written.
 - To create a new cluster of a different node family in an existing private cloud, contact Cloud Customer Care.
 - The source also shows no Console steps for these topics; links go to the how-to pages (`howto-use-storage-only-nodes`, `cud`).

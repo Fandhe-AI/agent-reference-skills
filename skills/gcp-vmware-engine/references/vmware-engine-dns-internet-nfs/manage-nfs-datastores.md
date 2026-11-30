@@ -150,6 +150,12 @@ gcloud vmware datastores delete DATASTORE_ID \
 
 ## Options / Props
 
+### Location
+
+| Placeholder | Description |
+|-------------|-------------|
+| `LOCATION` | The source uses one `LOCATION` per request: the location of the operation, of the Datastore, of the Filestore instance or NetApp Volumes volume (which must be the same as the Datastore location), and in the mount and unmount examples "The location of the resources." (Datastore, private cloud and subnet). The NFS volume and the VMware Engine cluster must be in the same region; for a stretched private cloud, only regional Datastores are supported |
+
 ### Mount configuration fields
 
 | Field | Description |
@@ -189,6 +195,7 @@ gcloud vmware datastores delete DATASTORE_ID \
 
 ## Notes
 
+- Source inconsistency: the gcloud 593.0.0 help for `gcloud vmware datastores create` creates a Datastore "in us-west2-a" (a zone) with `--location=us-west2-a` and reads the location from the property `compute/zone` when `--location` is omitted, while the Discovery document (`vmwareengine` v1) gives a region in its examples (`Datastore.name`: "For example: `projects/my-project/locations/us-central1/datastores/datastore`"; `DatastoreMountConfig.datastore` and `DatastoreNetwork.subnet` also use `us-central1`). The NFS Datastores overview (https://docs.cloud.google.com/vmware-engine/docs/vmware-ecosystem/concepts-nfs-datastores-overview, retrieved 2026-11-30) says "For stretched private clouds, only regional Datastores are supported." The examples keep the source's single `LOCATION`; whether a Datastore for a standard (zonal) private cloud is created in the zone or in the region is not stated in the source.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/vmware-ecosystem/howto-manage-nfs-datastores (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Deleting a Datastore removes only the Datastore resource from VMware Engine; the underlying Filestore instance or Google Cloud NetApp Volumes volume is not deleted.
 - Terraform unmount: remove the `datastore_mount_config` block from the `google_vmwareengine_cluster` resource; Terraform unmounts on the next apply. For the management cluster, import it as a separate `google_vmwareengine_cluster` resource first (the source's example is tagged `bash` in the twin and is left out here).

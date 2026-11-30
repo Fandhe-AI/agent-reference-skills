@@ -85,7 +85,7 @@ skills/gcp-vmware-engine/
 本スキルを含む 5 スキルの分割で担当を分ける。
 
 - `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 移行全般（Migration Center・Migrate to Virtual Machines 等）。VMware Engine への HCX 移行手順の一部だけ本スキル
-- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理系（本スキルとは無関係）
+- `gcp-api-management`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-apigee` / `gcp-apigee-ops`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — API 管理系（本スキルとは無関係）
 - `gcp-networking` — VPC・Cloud DNS・Cloud VPN・Cloud Interconnect・Cloud NAT・Private Service Connect。本スキルは VMware Engine 側の設定のみ
 - `gcp-load-balancing` — Cloud Load Balancing。本スキルの NEG・ロードバランサ併用は各ガイドの範囲のみ
 - `gcp-security` — Cloud KMS・VPC Service Controls・Cloud Armor。vSAN 暗号化の CMEK や VPC Service Controls は本スキルのガイドの範囲のみ
