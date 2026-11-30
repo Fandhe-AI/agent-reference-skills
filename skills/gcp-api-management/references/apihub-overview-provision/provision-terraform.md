@@ -1,0 +1,198 @@
+---
+source: https://docs.cloud.google.com/apigee/docs/apihub/provision-terraform
+---
+
+# Provision API hub using Terraform
+
+Provision API hub with a Terraform configuration in Cloud Shell or a local shell: project, API enablement, host project registration, service identity, role grants, optional CMEK access and the API hub instance. Applies to **Apigee** and **Apigee hybrid**.
+
+## Signature / Usage
+
+### Grant roles to your user account
+
+Run once for each required role.
+
+```bash
+gcloud projects add-iam-policy-binding PROJECT_ID --member="user:USER_IDENTIFIER" --role=ROLE
+```
+
+Adapted (not in the official docs): the source puts a no-break space (U+00A0) after `cloudresourcemanager.googleapis.com`; it is replaced with a regular space so the shell passes two service names.
+
+```bash
+gcloud services enable cloudresourcemanager.googleapis.com  iam.googleapis.com
+```
+
+### Terraform configuration (`main.tf`)
+
+Project and a 60-second wait:
+
+```hcl
+resource "google_project" "project" {
+  name       = "PROJECT_NAME"
+  project_id = "PROJECT_ID"
+  org_id     = "ORG_ID"
+  billing_account = "BILLING_ACCOUNT"
+  deletion_policy = "DELETE"
+}
+resource "time_sleep" "wait_60_seconds" {
+  create_duration = "60s"
+  depends_on = [google_project.project]
+}
+```
+
+Enable the API hub API:
+
+Adapted (not in the official docs): the attribute reference `google_project.project.PROJECT_ID` is written `google_project.project.project_id`, the attribute the project block above defines.
+
+```hcl
+resource "google_project_service" "apihub_service" {
+  project = google_project.project.project_id
+  service = "apihub.googleapis.com"
+  depends_on = [time_sleep.wait_60_seconds]
+}
+```
+
+Register the host project:
+
+Adapted (not in the official docs): `google_project.project.PROJECT_ID` is written `google_project.project.project_id` (both places).
+
+```hcl
+resource "google_apihub_host_project_registration" "apihub_host_project"{
+  project = google_project.project.project_id
+  location = "HOST_PROJECT_LOCATION"
+  host_project_registration_id = google_project.project.project_id
+  gcp_project = "projects/${google_project.project.project_id}"
+          
+  depends_on = [google_project_service.apihub_service]
+}
+```
+
+Service identity:
+
+Adapted (not in the official docs): `google_project.project.PROJECT_ID` is written `google_project.project.project_id`.
+
+```hcl
+resource "google_project_service_identity" "apihub_service_identity" {
+  project  = google_project.project.project_id
+  service  = "apihub.googleapis.com"
+}
+```
+
+Grant `apihub.admin` and `apihub.runtimeProjectServiceAgent` to the service identity:
+
+```hcl
+resource "google_project_iam_member" "apihub_service_identity_permission" {
+  for_each = toset([
+    "roles/apihub.admin",
+    "roles/apihub.runtimeProjectServiceAgent"
+  ])
+  role    = each.key
+  member  = "serviceAccount:${google_project_service_identity.apihub_service_identity.email}"
+  depends_on = [google_project_service_identity.apihub_service_identity]
+}
+```
+
+Optional (CMEK): enable Cloud KMS and grant key access.
+
+Adapted (not in the official docs): `google_project.project.PROJECT_ID` is written `google_project.project.project_id`.
+
+```hcl
+resource "google_project_service" "kms_service" {
+  project = google_project.project.project_id
+  service = "cloudkms.googleapis.com"
+  depends_on = [time_sleep.wait_60_seconds]
+}
+```
+
+Adapted (not in the official docs): `google_project.project.PROJECT_ID` is written `google_project.project.project_id`.
+
+```hcl
+resource "google_project_iam_member" "apihub_service_identity_cmek_permission" {
+  project    = google_project.project.project_id
+  role       = "roles/cloudkms.cryptoKeyEncrypterDecrypter"
+  member     = "serviceAccount:${google_project_service_identity.apihub_service_identity.email}"
+  depends_on = [google_project_service_identity.apihub_service_identity]
+}
+```
+
+Instance with the default GMEK:
+
+```hcl
+resource "google_apihub_api_hub_instance" "apihub-instance-without-search"{
+  location = "HUB_LOCATION"
+  config {
+      disable_search = SEMANTIC_SEARCH_BOOLEAN
+  }
+}
+```
+
+Instance with CMEK:
+
+```hcl
+resource "google_apihub_api_hub_instance" "apihub-instance-search"{
+  project = "PROJECT_ID"
+  api_hub_instance_id = "API_HUB_INSTANCE_ID"
+  description = "DESCRIPTION"
+  location = "LOCATION"
+  config {
+      encryption_type = "CMEK"
+      cmek_key_name = "projects/PROJECT_ID/locations/HUB_LOCATION/keyRings/KEY_RING_ID/cryptoKeys/KEY_ID"
+      disable_search = SEMANTIC_SEARCH_BOOLEAN
+      vertex_location = "VERTEX_AI_LOCATION"
+  }
+}
+```
+
+### Deploy the configuration
+
+```bash
+terraform init
+```
+
+```bash
+terraform plan
+```
+
+```bash
+terraform apply
+```
+
+## Options / Props
+
+### Required roles for your user account
+
+| Role |
+|---|
+| `roles/serviceusage.serviceUsageAdmin` |
+| `roles/serviceusage.serviceUsageViewer` |
+| `roles/cloudkms.admin` |
+| `roles/apihub.provisioningAdmin` |
+| `roles/resourcemanager.projectIamAdmin` |
+
+### Placeholders
+
+| Name | Description |
+|---|---|
+| `ORG_ID` | The ID of the Apigee organization (as the source words it). |
+| `HOST_PROJECT_LOCATION`, `HUB_LOCATION` | The location of the host project / API hub instance; the instance location must equal the host project location. |
+| `SEMANTIC_SEARCH_BOOLEAN` | `false` to enable semantic search, `true` otherwise. |
+| `VERTEX_AI_LOCATION` | Location of the Vertex AI instance where search data is stored (see https://docs.cloud.google.com/generative-ai-app-builder/docs/locations). |
+
+## Notes
+
+- The source also shows Cloud Shell and local-shell setup (`gcloud init`, installing Terraform) and the file-creation step (`mkdir terraform && cd terraform && cat > main.tf`, then `Ctrl+D`); these are omitted here.
+- Corrected from the official docs: the source writes `google_project.project.PROJECT_ID` in references; the source's own `google_project` block defines `project_id`, so the references are written `google_project.project.project_id`.
+- Source inconsistency: the `google_project_iam_member "apihub_service_identity_permission"` block and the GMEK `google_apihub_api_hub_instance "apihub-instance-without-search"` block set no `project` attribute, while the sibling `apihub_service_identity_cmek_permission` block sets `project    = google_project.project.PROJECT_ID` (written `google_project.project.project_id` here) and the CMEK instance block sets `project = "PROJECT_ID"`. The configuration creates its own project and the source shows no provider-level default project. Not verified: whether the provider resolves the project for the two blocks without `project`; setting `project = google_project.project.project_id` on them matches the sibling blocks.
+- Irreversible: the source's `google_project` block sets `deletion_policy = "DELETE"`, so destroying the configuration deletes the project. Try it in a disposable project first.
+- Irreversible: with CMEK, if the key is disabled or unavailable for more than 7 days, all data in the API hub instance is permanently deleted and the instance becomes unrecoverable.
+- Permissive: the configuration grants `roles/apihub.admin` and `roles/apihub.runtimeProjectServiceAgent` to the API hub service identity, and `roles/cloudkms.cryptoKeyEncrypterDecrypter` at project level to it for CMEK.
+- After a recent deprovisioning wait 7 days before provisioning again in the same project (the Apigee organization stays soft-deleted for 7 days). Enabling the API hub API also enables the Apigee API; API hub provisioning creates an Apigee organization if none exists, with no pricing or billing implications.
+- The project must not have the `Google Cloud Platform - Resource Location Restriction` organization policy constraint; see `provision-cli.md`. Terraform on Google Cloud itself belongs to `gcp-iac`.
+- Source: https://docs.cloud.google.com/apigee/docs/apihub/provision-terraform (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the `gcloud services enable` command has a no-break space (U+00A0) and a space between `cloudresourcemanager.googleapis.com` and `iam.googleapis.com`; the shell does not split on U+00A0, so the first argument would be the service name followed by U+00A0.
+
+## Related
+
+- [provision-cli.md](./provision-cli.md)
+- [deprovision.md](./deprovision.md)
+- [iam-roles.md](./iam-roles.md)
