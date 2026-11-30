@@ -55,14 +55,18 @@ Google Cloud (GCP) の Apigee（Apigee と Apigee hybrid）の開発側のスキ
 skills/gcp-apigee/
   SKILL.md
   references/
+    apigee-overview-concepts/                     # 12 ページ
     apigee-flow-variables-faults/                 # 3 ページ
     apigee-deploy-environments/                   # 8 ページ
     apigee-local-dev-vscode/                      # 11 ページ
+    apigee-policies-ai-llm/                       # 3 ページ
+    apigee-policies-assign-message/               # 6 ページ
     apigee-advanced-api-security/                 # 6 ページ
     apigee-api-monitoring-analytics/              # 7 ページ
+    apigee-mcp-service-extensions/                # 5 ページ
 ```
 
-手書きの 22 カテゴリが合計 151 ページ（全パート投入後の予定。本 PR の時点で収録済みは 5 カテゴリ・35 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 22 カテゴリが合計 151 ページ（全パート投入後の予定。本 PR の時点で収録済みは 9 カテゴリ・61 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/apigee/` のコマンド数（リリーストラック合算）: 9 グループ 75 コマンド（`apis` 18 / `applications` 6 / `archives` 10 / `deployments` 6 / `developers` 6 / `environments` 5 / `operations` 4 / `organizations` 5 / `products` 15）。`archives` と `operations` は beta / alpha のみ
 - `references/rest/apigee/` は `apigee` API の 3 分割（`hybrid`・`organizations`・`projects` リソース）、`references/rest-schemas/apigee/` は 133 + 151 + 65 のスキーマ
@@ -73,7 +77,7 @@ skills/gcp-apigee/
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. ポリシー名（`Quota`・`SpikeArrest`・`OAuthV2` 等）で探すときは、ポリシー系 9 カテゴリ（`apigee-policies-*`（後続 PR で投入））の README を引く
+2. ポリシー名（`Quota`・`SpikeArrest`・`OAuthV2` 等）で探すときは、ポリシー系 9 カテゴリ（`apigee-policies-*`）の README を引く
 3. 旧名・旧機能で探されたとき → Classic UI は Google Cloud コンソールの Apigee、`apigeectl` は Helm（`gcp-apigee-ops`）。上記「非推奨・終了」を参照
 
 未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://apigee.googleapis.com/$discovery/rest?version=v1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
@@ -82,13 +86,17 @@ skills/gcp-apigee/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Apigee とは何か・基本概念・organization 構造・environment と environment group・プロビジョニングの概要と権限・評価組織・Application Integration 連携 | apigee-overview-concepts | [references/apigee-overview-concepts/README.md](references/apigee-overview-concepts/README.md) |
 | フロー変数と条件・フォールトハンドリング・ポリシーエラーの扱い | apigee-flow-variables-faults | [references/apigee-flow-variables-faults/README.md](references/apigee-flow-variables-faults/README.md) |
 | UI でのプロキシの作成・編集・デプロイ・undeploy・archive deployment・環境・バックエンドの負荷分散 | apigee-deploy-environments | [references/apigee-deploy-environments/README.md](references/apigee-deploy-environments/README.md) |
 | Apigee in VS Code でのプロキシ・shared flow 開発・emulator・テスト・デプロイ・promote | apigee-local-dev-vscode | [references/apigee-local-dev-vscode/README.md](references/apigee-local-dev-vscode/README.md) |
+| LLMTokenQuota・SanitizeUserPrompt・SanitizeLLMResponse（Model Armor 連携）ポリシー | apigee-policies-ai-llm | [references/apigee-policies-ai-llm/README.md](references/apigee-policies-ai-llm/README.md) |
+| AssignMessage ポリシー（Set / Add / Copy / Remove / AssignVariable / AssignTo・エラー） | apigee-policies-assign-message | [references/apigee-policies-assign-message/README.md](references/apigee-policies-assign-message/README.md) |
 | Advanced API Security の有効化・security scores・abuse detection・security actions・ベストプラクティス | apigee-advanced-api-security | [references/apigee-advanced-api-security/README.md](references/apigee-advanced-api-security/README.md) |
 | API モニタリング・analytics・カスタムレポート・アラート・fault codes・データのエクスポート・shadow API discovery | apigee-api-monitoring-analytics | [references/apigee-api-monitoring-analytics/README.md](references/apigee-api-monitoring-analytics/README.md) |
+| MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `apigee-overview-concepts` / `apigee-proxy-development` / `apigee-yaml-proxy-ai-gateway` / `apigee-policies-quota-spike-arrest` / `apigee-policies-cache-kvm` / `apigee-policies-mediation` / `apigee-policies-oauth-api-keys` / `apigee-policies-jwt-threat-protection` / `apigee-policies-extension-callout` / `apigee-policies-ai-llm` / `apigee-policies-semantic-cache-tutorials` / `apigee-policies-assign-message` / `apigee-reference-proxy-config` / `apigee-reference-javascript-message-template` / `apigee-security-oauth-keys` / `apigee-publish-products-portal` / `apigee-mcp-service-extensions`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `apigee-proxy-development` / `apigee-yaml-proxy-ai-gateway` / `apigee-policies-quota-spike-arrest` / `apigee-policies-cache-kvm` / `apigee-policies-mediation` / `apigee-policies-oauth-api-keys` / `apigee-policies-jwt-threat-protection` / `apigee-policies-extension-callout` / `apigee-policies-semantic-cache-tutorials` / `apigee-reference-proxy-config` / `apigee-reference-javascript-message-template` / `apigee-security-oauth-keys` / `apigee-publish-products-portal`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -129,7 +137,7 @@ skills/gcp-apigee/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリ（全パート投入後の予定。本 PR の時点では 5 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリ（全パート投入後の予定。本 PR の時点では 9 カテゴリ）は公式ガイド由来の手書き
 - `gcloud apigee` は `archives` と `operations` が beta / alpha のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・ポリシー・機能は公式 reference で確認する

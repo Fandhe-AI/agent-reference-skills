@@ -279,7 +279,7 @@ Policy 1 (request flow) creates three variables; policy 2 (request flow, after p
 - Policies #1 and #2 must be attached to the request flow with #1 before #2; policy #3 is attached to the response flow. The source's test step (a `curl -vL` request to a sample proxy URL, optionally piped through `xmllint --format -`) was left out.
 - `<AssignVariable>` of `target.url` is described with `<Set>`/`<Path>` in `assign-message-set.md`.
 - Deprecated: the property set example uses `<AssignMessage async="false" ...>`; the source's attribute table says of `async`: "This attribute is deprecated."
-- Sensitive data: the three-policy example stores the literal value `42` in a variable named `myAppSecret` and returns it to the client in the response payload (`<secret>{secret}</secret>`). Do not put real secrets in `<Value>` or return them in payloads; keep them in an encrypted KVM and read them with the `private.` prefix (see [key-value-map-operations-policy.md](../apigee-policies-cache-kvm/key-value-map-operations-policy.md)).
+- Sensitive data: the three-policy example stores the literal value `42` in a variable named `myAppSecret` and returns it to the client in the response payload (`<secret>{secret}</secret>`). Do not put real secrets in `<Value>` or return them in payloads; keep them in an encrypted KVM and read them with the `private.` prefix (see [key-value-map-operations-policy.md](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/key-value-map-operations-policy)).
 
 ## Related
 
