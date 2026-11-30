@@ -936,7 +936,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `appGroupApps` | `array<GoogleCloudApigeeV1AppGroupApp>` | List of AppGroup apps and their credentials. |
-| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter). |
 
 ### `GoogleCloudApigeeV1ListAppGroupSubscriptionsResponse` fields
 
@@ -950,7 +950,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `appGroups` | `array<GoogleCloudApigeeV1AppGroup>` | List of AppGroups. |
-| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter). |
 | `totalSize` | integer (int32) | Total count of AppGroups. |
 
 ### `GoogleCloudApigeeV1ListAppsResponse` fields
@@ -958,7 +958,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `app` | `array<GoogleCloudApigeeV1App>` | — |
-| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter). |
 | `totalSize` | integer (int32) | Total count of Apps. |
 
 ### `GoogleCloudApigeeV1ListArchiveDeploymentsResponse` fields
@@ -1084,7 +1084,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `keyValueEntries` | `array<GoogleCloudApigeeV1KeyValueEntry>` | One or more key value map keys and values. |
-| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. |
+| `nextPageToken` | string | Token that can be sent as `next_page_token` to retrieve the next page. If this field is omitted, there are no subsequent pages. In REST, pass the value as the `pageToken` parameter of the next request to the same method (`next_page_token` in the description is the proto name of this response field, not a request parameter). |
 
 ### `GoogleCloudApigeeV1ListNatAddressesResponse` fields
 
