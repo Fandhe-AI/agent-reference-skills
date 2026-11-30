@@ -22,3 +22,12 @@
 | gcloud apihub curations | 10 commands (alpha, ga); apihub curations create … | [apihub-curations.md](./apihub-curations.md) |
 | gcloud apihub dependencies | 10 commands (alpha, ga); apihub dependencies create … | [apihub-dependencies.md](./apihub-dependencies.md) |
 | gcloud apihub deployments (part 1) | 4 commands (ga); apihub deployments create … | [apihub-deployments-1.md](./apihub-deployments-1.md) |
+| gcloud apihub deployments (part 2) | 6 commands (alpha, ga); apihub deployments update … | [apihub-deployments-2.md](./apihub-deployments-2.md) |
+| gcloud apihub discovered-api-observations | 8 commands (alpha, ga); apihub discovered-api-observations describe … | [apihub-discovered-api-observations.md](./apihub-discovered-api-observations.md) |
+| gcloud apihub external-apis | 10 commands (alpha, ga); apihub external-apis create … | [apihub-external-apis.md](./apihub-external-apis.md) |
+| gcloud apihub host-project-registrations | 6 commands (alpha, ga); apihub host-project-registrations create … | [apihub-host-project-registrations.md](./apihub-host-project-registrations.md) |
+| gcloud apihub locations | 2 commands (alpha, ga); apihub locations configure-and-deploy-server … | [apihub-locations.md](./apihub-locations.md) |
+| gcloud apihub operations | 10 commands (alpha, ga); apihub operations cancel … | [apihub-operations.md](./apihub-operations.md) |
+| gcloud apihub plugins create | 2 commands (alpha, ga); apihub plugins create … | [apihub-plugins-create.md](./apihub-plugins-create.md) |
+| gcloud apihub plugins delete | 2 commands (alpha, ga); apihub plugins delete … | [apihub-plugins-delete.md](./apihub-plugins-delete.md) |
+| gcloud apihub plugins describe | 2 commands (alpha, ga); apihub plugins describe … | [apihub-plugins-describe.md](./apihub-plugins-describe.md) |
