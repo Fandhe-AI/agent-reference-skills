@@ -8,19 +8,9 @@ Tutorial that configures and deploys a sample REST API (described with an OpenAP
 
 ## Signature / Usage
 
-### Create the cluster and install tools
+### Install tools and create the cluster
 
-The cluster needs an IP alias to use container native load balancing.
-
-```bash
-gcloud container clusters create espv2-demo-cluster \
-    --enable-ip-alias \
-    --create-subnetwork="" \
-    --network=default \
-    --zone=us-central1-a
-```
-
-Update the gcloud CLI and Endpoints components, authorize gcloud, set the default project, install `kubectl`, and acquire Application Default Credentials (needed to authorize `kubectl`). Note the cluster name and zone for `kubectl` authentication.
+Update the gcloud CLI and Endpoints components, authorize gcloud, set the default project, install `kubectl`, and acquire Application Default Credentials (needed to authorize `kubectl`).
 
 ```bash
 gcloud components update
@@ -41,6 +31,18 @@ gcloud components install kubectl
 ```bash
 gcloud auth application-default login
 ```
+
+Then create the cluster. The cluster needs an IP alias to use container native load balancing.
+
+```bash
+gcloud container clusters create espv2-demo-cluster \
+    --enable-ip-alias \
+    --create-subnetwork="" \
+    --network=default \
+    --zone=us-central1-a
+```
+
+Note the cluster name and zone for `kubectl` authentication.
 
 ### Get the sample code
 
@@ -413,17 +415,21 @@ kubectl apply -f python-deployment.yaml
 kubectl get ingress
 ```
 
+The requests below send the API key. The source's sample serves only plain HTTP on port 80 (`http://IP_ADDRESS:80/...`), which sends the key unencrypted; this page sends them over HTTPS, so configure SSL for the API first: the source's "Configuring SSL" section points to "Enabling SSL for Endpoints" (https://docs.cloud.google.com/endpoints/docs/openapi/enabling-ssl), and the OpenAPI 2.0 sample's comment says to uncomment its `# - "https"` line under `schemes` if you configure SSL for this API.
+
 Note the `EXTERNAL-IP` value (it can take a few minutes). Create an API key on the Credentials page of the same project (Console), then:
 
 ```bash
 export ENDPOINTS_KEY=AIza...
 ```
 
+Adapted (not in the official docs): `http://IP_ADDRESS:80` is changed to `https://IP_ADDRESS` so the API key is not sent unencrypted.
+
 ```bash
 curl --request POST \
    --header "content-type:application/json" \
    --data '{"message":"hello world"}' \
-   "http://IP_ADDRESS:80/echo?key=${ENDPOINTS_KEY}"
+   "https://IP_ADDRESS/echo?key=${ENDPOINTS_KEY}"
 ```
 
 The API echoes back the message:
@@ -460,11 +466,13 @@ Redeploy, then call the FQDN:
 gcloud endpoints services deploy openapi.yaml
 ```
 
+Adapted (not in the official docs): `http://...:80` is changed to `https://` so the API key is not sent unencrypted.
+
 ```bash
 curl --request POST \
     --header "content-type:application/json" \
     --data '{"message":"hello world"}' \
-    "http://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog:80/echo?key=${ENDPOINTS_KEY}"
+    "https://echo-api.endpoints.YOUR_PROJECT_ID.cloud.goog/echo?key=${ENDPOINTS_KEY}"
 ```
 
 With `target: "192.0.2.1"` the deploy creates an A-record resolving to that IP; propagation can take a few minutes.
@@ -495,7 +503,7 @@ With `target: "192.0.2.1"` the deploy creates an A-record resolving to that IP; 
 
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/get-started-kubernetes-engine-espv2 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The source also shows the Console steps for the API key, the PowerShell and Postman variants, and the Java / PHP / Ruby / NodeJS / Go clone steps and per-language `kubectl apply` commands.
-- Plain `http://` and port 80 are used in the sample (`schemes: http`, `http://IP_ADDRESS:80/...`), so the API key is sent unencrypted; the source points to "Enabling SSL for Endpoints" for DNS and SSL. The OpenAPI 2.0 sample's `# - "https"` line is for when you configure SSL.
+- Adapted from the official docs: the source's sample uses plain `http://` and port 80 (`schemes: http`, `http://IP_ADDRESS:80/...`), so the API key would be sent unencrypted; the request examples here use `https://` and assume SSL is configured as described in "Enabling SSL for Endpoints" (linked from the source). The OpenAPI 2.0 sample's `# - "https"` line is for when you configure SSL.
 - The sample OpenAPI documents require an API key on every operation; the two `/auth/info/*` operations also require a Google JWT or Google ID token with the issuer, `jwks_uri` and audiences shown.
 - Source inconsistency: the prose says to use the flag `--service_config_path`, while the example uses `--service_json_path`.
 - Adapted from the official docs: the source's download command is `curl -o "/tmp/service_config.json" -H ...` without `-f`; `-f` was added so an HTTP error response is not saved as the service config.
@@ -506,6 +514,7 @@ With `target: "192.0.2.1"` the deploy creates an A-record resolving to that IP; 
 - Distance: GKE (clusters, Ingress, Workload Identity) is covered by `gcp-gke`; the `gcloud services` commands and Service Management / Service Control REST pages by `gcp-foundation`; DNS and Cloud DNS by `gcp-networking`.
 - Corrected from the official docs: in the OpenAPI 3.x document, `google_jwt` sets `x-google-auth.audiences` to a single string (`audiences: "echo.endpoints.sample.google.com"`); the OpenAPI 3.x extensions reference types `audiences` as `[string]` (https://docs.cloud.google.com/endpoints/docs/openapi/oasv3-extensions, retrieved 2026-11-30, see `oasv3-extensions.md`), and `google_id_token` in the same document uses a list, so it is written as a one-item list.
 - Corrected from the official docs: the `kubectl create configmap` example uses `--from-file=service_config.json:/tmp/service_config.json`. `kubectl create configmap --help` (kubectl v1.33.9) gives the form `[--from-file=[key=]source]`, and with `:` kubectl treats the whole value `service_config.json:/tmp/service_config.json` as one file path and fails to read it, so the key and path are separated with `=`.
+- Adapted from the official docs: the source creates the cluster before its "Installing and configuring required software" section (`gcloud auth login`, `gcloud config set project`); this page runs those commands first, so that `gcloud container clusters create` runs authorized and in the intended project.
 
 ## Related
 

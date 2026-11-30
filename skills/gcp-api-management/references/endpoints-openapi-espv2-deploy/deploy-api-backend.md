@@ -111,11 +111,13 @@ containers:
   ]
 ```
 
+Adapted (not in the official docs): `kubectl apply -f` instead of `kubectl create -f`, so that the same command also updates the Deployment after the changes below.
+
 ```bash
-kubectl create -f deployment.yaml
+kubectl apply -f deployment.yaml
 ```
 
-To pin a configuration ID add `--version` and either remove `--rollout_strategy=managed` or set `--rollout_strategy` to `fixed`; to unpin remove `--version`, add `--rollout_strategy=managed`, and start the service again with `kubectl create -f deployment.yaml`.
+To pin a configuration ID add `--version` and either remove `--rollout_strategy=managed` or set `--rollout_strategy` to `fixed`; to unpin remove `--version` and add `--rollout_strategy=managed`. After either change, update the running Deployment with `kubectl apply -f deployment.yaml`.
 
 ## Options / Props
 
@@ -140,6 +142,7 @@ To pin a configuration ID add `--version` and either remove `--rollout_strategy=
 - Deploying to App Engine flexible, Compute Engine and GKE creates billable resources; try this in a disposable project.
 - Distance: App Engine and Cloud Run are in `gcp-run`; Compute Engine in `gcp-compute`; GKE in `gcp-gke`; Artifact Registry and Cloud Build in `gcp-devops`.
 - Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
+- Corrected from the official docs: the source starts the Deployment with `kubectl create -f deployment.yaml` and, after pinning or unpinning the configuration ID (`--version` / `--rollout_strategy`), says to run `kubectl create -f deployment.yaml` again; `kubectl create` creates a resource and does not update one that already exists, so the page uses `kubectl apply -f deployment.yaml` for the first start and for both changes. kubectl v1.33.9 `kubectl apply --help` says "Apply a configuration to a resource by file name or stdin. The resource name must be specified. This resource will be created if it doesn't exist yet. To use 'apply', always create the resource initially with either 'apply' or 'create --save-config'."
 
 ## Related
 

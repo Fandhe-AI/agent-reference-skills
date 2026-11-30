@@ -100,8 +100,10 @@ Add an empty `security` directive in the method's definition (OpenAPI 2.0 shown;
 
 Supply the key in a query parameter named `key`. `ENDPOINTS_HOST` and `ENDPOINTS_KEY` are environment variables containing your API hostname and API key.
 
+Adapted (not in the official docs): `https://` is added before `${ENDPOINTS_HOST}`.
+
 ```bash
-curl "${ENDPOINTS_HOST}/echo?key=${ENDPOINTS_KEY}"
+curl "https://${ENDPOINTS_HOST}/echo?key=${ENDPOINTS_KEY}"
 ```
 
 ## Options / Props
@@ -136,6 +138,7 @@ curl "${ENDPOINTS_HOST}/echo?key=${ENDPOINTS_KEY}"
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/restricting-api-access-with-api-keys (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/when-why-api-key (retrieved 2026-11-30; CC BY 4.0, merged: API keys vs authentication)
 - Distance: API key creation and restrictions (Google Cloud authentication) are covered by `gcp-foundation`.
+- Adapted from the official docs: the request that sends the API key uses `https://${ENDPOINTS_HOST}`. `ENDPOINTS_HOST` is the API host name without a scheme, so the URL is written with `https://`; with a bare host name curl uses plain HTTP and the credential would be sent unencrypted.
 
 ## Related
 

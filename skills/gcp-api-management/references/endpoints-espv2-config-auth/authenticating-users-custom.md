@@ -71,18 +71,18 @@ For OpenAPI 3.x use `x-google-auth` with `jwksUri` set to the same values.
 
 ### Make an authenticated call
 
-Adapted (not in the official docs): the `<var>TOKEN</var>` / `<var>ENDPOINTS_HOST</var>` markup (read by the shell as redirections) is replaced by `${TOKEN}` / `${ENDPOINTS_HOST}`.
+Adapted (not in the official docs): the `<var>TOKEN</var>` / `<var>ENDPOINTS_HOST</var>` markup (read by the shell as redirections) is replaced by `${TOKEN}` / `${ENDPOINTS_HOST}`, and `https://` is added before the host.
 
 ```bash
-curl -H "Authorization: Bearer ${TOKEN}" "${ENDPOINTS_HOST}/echo"
+curl -H "Authorization: Bearer ${TOKEN}" "https://${ENDPOINTS_HOST}/echo"
 ```
 
 If you cannot use the header, put the token in the `access_token` query parameter:
 
-Adapted (not in the official docs): the `<var>...</var>` markup is replaced by `${ENDPOINTS_HOST}` / `${TOKEN}`.
+Adapted (not in the official docs): the `<var>...</var>` markup is replaced by `${ENDPOINTS_HOST}` / `${TOKEN}`, and `https://` is added before the host.
 
 ```bash
-curl "${ENDPOINTS_HOST}/echo?access_token=${TOKEN}"
+curl "https://${ENDPOINTS_HOST}/echo?access_token=${TOKEN}"
 ```
 
 ## Options / Props
@@ -118,6 +118,7 @@ The authorization header in the client request must contain these JWT claims.
 - Omitted: the "Before you begin" requirement to add client authentication code following the provider's documentation; `ESPv2` JWKS fetch flags are on the startup options page.
 - Corrected from the official docs: `curl -H "Authorization: Bearer <var>TOKEN</var>" "<var>ENDPOINTS_HOST</var>/echo"` and `curl "<var>ENDPOINTS_HOST</var>/echo?access_token=<var>TOKEN</var>"`.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/authenticating-users-custom (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the requests that send the token use `https://${ENDPOINTS_HOST}`. `ENDPOINTS_HOST` is the API host name without a scheme, so the URL is written with `https://`; with a bare host name curl uses plain HTTP and the credential would be sent unencrypted.
 
 ## Related
 

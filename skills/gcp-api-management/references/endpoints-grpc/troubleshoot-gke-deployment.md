@@ -54,8 +54,10 @@ containers:
   ]
 ```
 
+Adapted (not in the official docs): `kubectl apply -f` instead of `kubectl create -f`, because the Deployment already exists and only its `--service` argument changes.
+
 ```bash
-kubectl create -f deployment.yaml
+kubectl apply -f deployment.yaml
 ```
 
 If the incorrect name is in `api_config.yaml`, delete the service, correct the `name` property and redeploy:
@@ -93,8 +95,8 @@ curl http://localhost:8090/endpoints_status
 
 | Item | Detail |
 |------|--------|
-| `etc/nginx/endpoints/nginx.conf` | the `nginx` config file with ESP directives |
-| `etc/nginx/endpoints/service.jso` | the service configuration file (spelled `service.jso` in the source) |
+| `/etc/nginx/endpoints/nginx.conf` | the `nginx` config file with ESP directives |
+| `/etc/nginx/endpoints/service.json` | the service configuration file |
 | `localhost:8090/endpoints_status` | status page; `rolloutId` is the service configuration ID that ESP is using when `rollout_strategy` is `managed` |
 | Missing metrics and logs | check that all required services are enabled and all required permissions are granted (see the Kubernetes Engine getting-started page) |
 
@@ -102,13 +104,14 @@ curl http://localhost:8090/endpoints_status
 
 - Service name check: the `--service` value in `deployment.yaml` must match the host name in the `name` property of `api_config.yaml`.
 - Destructive: deleting the service with `gcloud endpoints services delete` takes 30 days for the service to be deleted from Google Cloud, and you cannot reuse the service name during this time. Within those 30 days the service can be restored with `gcloud endpoints services undelete` (see [restore-managed-service.md](https://docs.cloud.google.com/endpoints/docs/openapi/restore-managed-service)). Try this in a disposable project first.
-- Suspected error left as written: the source writes the service configuration file as `service.jso` and the directory as `etc/nginx/endpoints/` (no leading slash).
+- Corrected from the official docs: the source writes the service configuration file as `service.jso` and the directory as `etc/nginx/endpoints/` (no leading slash). The ESP custom nginx page (https://docs.cloud.google.com/endpoints/docs/openapi/custom-nginx, retrieved 2026-11-30) gives the paths as `/etc/nginx/endpoints/nginx.conf` and `/etc/nginx/endpoints/service.json` ("it has to be /etc/nginx/endpoints/service.json exactly"), so the table uses those paths.
 - Corrected from the official docs: the source writes `kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` without `--`. kubectl v1.33.9 rejects it ("exec [POD] [COMMAND] is not supported anymore. Use exec [POD] -- [COMMAND] instead"), and its help gives `kubectl exec (POD | TYPE/NAME) [-c CONTAINER] [flags] -- COMMAND [args...]`.
 - The status page step also requires installing `curl` in the container; the source links https://curl.haxx.se/download.html.
 - The source shows ESP (container `gcr.io/endpoints-release/endpoints-runtime:1`), not ESPv2.
 - Not shown: the Console cluster-creation option and the duplicate `kubectl exec` block for the status page.
 - Distance: GKE clusters and `gcloud container` are in `gcp-gke`.
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/troubleshoot-gke-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: after correcting `--service` in `deployment.yaml` for a Deployment that already exists, the source says to run `kubectl create -f deployment.yaml`; `kubectl create` does not update an existing resource, so the example uses `kubectl apply -f deployment.yaml`. kubectl v1.33.9 `kubectl apply --help` says "Apply a configuration to a resource by file name or stdin. The resource name must be specified. This resource will be created if it doesn't exist yet. To use 'apply', always create the resource initially with either 'apply' or 'create --save-config'." If the Deployment was first created with plain `kubectl create`, the last sentence of that help applies.
 
 ## Related
 

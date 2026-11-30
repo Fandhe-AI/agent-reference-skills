@@ -55,15 +55,17 @@ backend:
 ### 3. Deploy the configuration
 
 ```bash
-gcloud services enable CLOUD_RUN_HOSTNAME
-```
-
-```bash
 gcloud endpoints services deploy api_descriptor.pb api_config.yaml
 ```
 
 ```text
 Service Configuration [CONFIG_ID] uploaded for service [bookstore.endpoints.example-project.cloud.goog]
+```
+
+Then enable the service (this enables API key support; `CLOUD_RUN_HOSTNAME` is the `name` in `api_config.yaml`):
+
+```bash
+gcloud services enable CLOUD_RUN_HOSTNAME
 ```
 
 ```bash
@@ -118,6 +120,8 @@ python3 bookstore_client.py --host CLOUD_RUN_HOSTNAME --port 443 --use_tls true
 | `BACKEND_PROJECT_ID` | project where the backend gRPC Cloud Run service is deployed |
 | `BACKEND_SERVICE_NAME` / `BACKEND_HOST_NAME` | name and Cloud Run host name of the backend service (sample image `gcr.io/endpointsv2/python-grpc-bookstore-server:2`; service name `python-grpc-bookstore-server`) |
 | `ESPv2_CLOUD_RUN_SERVICE_NAME` / `ESPv2_CLOUD_RUN_HOSTNAME` | Cloud Run service you reserved for ESPv2 and its hostname (for example `gateway-12345-uc.a.run.app`, no `https://`) |
+| `CLOUD_RUN_SERVICE_NAME` | in step 5, the same Cloud Run service name you used when you reserved the hostname in step 1 (`ESPv2_CLOUD_RUN_SERVICE_NAME`) |
+| `CLOUD_RUN_HOSTNAME` | the hostname component of the URL designated for the ESPv2 service on Cloud Run (the reserved `ESPv2_CLOUD_RUN_HOSTNAME`); used as `name` in `api_config.yaml`, in `gcloud services enable`, in the image tag and in the client `--host` |
 | `CONFIG_ID` | service configuration ID created by `gcloud endpoints services deploy` |
 | `ESPv2_VERSION` | latest ESPv2 release, as used in the output image name |
 
@@ -143,6 +147,7 @@ python3 bookstore_client.py --host CLOUD_RUN_HOSTNAME --port 443 --use_tls true
 - Not shown: the Console steps, `gcloud auth login` and `gcloud config set run/region us-central1`, the `usage` rule snippets for API keys, the example `gcloud_build_image` call with real values and its example image name, the client code (Python / Java / Go / Node.js) that passes `x-api-key`, the git clone and virtualenv steps. The Python client block in the source is a truncated `def run(` signature and is omitted.
 - Distance: Cloud Run itself is in `gcp-run`; the Service Management API is in `gcp-foundation`.
 - Source: https://docs.cloud.google.com/endpoints/docs/grpc/set-up-cloud-run-espv2 (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source runs `gcloud services enable CLOUD_RUN_HOSTNAME` in its API key section, before `gcloud endpoints services deploy`; the source's "Deploying the Endpoints configuration" section says `gcloud endpoints services deploy` "uses Service Management to create a managed service", so before the first deploy there is no service of that name to enable. The command is moved after the deploy.
 
 ## Related
 

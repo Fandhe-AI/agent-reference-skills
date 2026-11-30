@@ -91,10 +91,10 @@ args: [
 
 ### Call the service over HTTP
 
-Adapted (not in the official docs): quoted the URL that contains `?`, because zsh treats an unquoted `?` as a glob pattern.
+Adapted (not in the official docs): quoted the URL that contains `?`, because zsh treats an unquoted `?` as a glob pattern, and `http://` is changed to `https://` because the request sends the API key; this needs ESP with SSL (`--ssl_port` above).
 
 ```bash
-curl -d '{"theme":"Music"}' "http://${ESP_IP}/v1/shelves?key=${KEY}"
+curl -d '{"theme":"Music"}' "https://${ESP_IP}/v1/shelves?key=${KEY}"
 ```
 
 ## Options / Props
@@ -125,7 +125,7 @@ curl -d '{"theme":"Music"}' "http://${ESP_IP}/v1/shelves?key=${KEY}"
 - Do not add a mapping for `POST` on `GRPC_SERVICE_FULL_NAME/METHOD_NAME` in `google.api.http` or in `http.rules`; this results in a "duplicate http pattern" error.
 - `gcloud endpoints services deploy` supports only one proto descriptor file, and it must be the first file in the arguments. For multiple gRPC services in different proto files, combine them into one descriptor with `protoc`.
 - Every field provided in a request message must contain a valid value: `mygateway.dev?book_id=0` is valid, `mygateway.dev?book_id=` is not and must be removed or given an integer. If the output is binary, you might be hitting the HTTP2 port.
-- The `create` example sends the API key as a query parameter over plain `http://`; the source says to use `https://` when SSL is used. `CreateShelf` requires an API key.
+- Adapted from the official docs: the `create` example sends the API key as a query parameter; the source writes it with `http://` and says to use the same URL with `https://` if you're using SSL. The example uses `https://` so the key is not sent unencrypted, which needs SSL on ESP (the source links "Enabling SSL", https://docs.cloud.google.com/endpoints/docs/grpc/enabling-ssl). `CreateShelf` requires an API key.
 - Corrected from the official docs: the placeholder `GOOGLEAPIS_DIR=<your-local-googleapis-folder>`.
 - Recommended design: resource-oriented APIs with standard methods `List`, `Get`, `Create`, `Update`, `Delete`; custom methods are not as straightforward to map. The fragments with `...` are verbatim from the source.
 - Not shown: the `List` mapping block, the `Create` mapping blocks (`post` with `body: "shelf"` and the wildcard `body: "*"` variant), the `GetBook` multi-capture block, the `--http_port` / `--http2_port` args block and the GET response sample.

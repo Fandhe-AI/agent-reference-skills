@@ -44,18 +44,22 @@ containers:
 
 Use the `ESPv2_ARGS` environment variable, set in the `gcloud run deploy` command with the `--set-env-vars` option. In this example, `--enable_debug` is the ESPv2 configuration flag.
 
+Adapted (not in the official docs): the image tag is `ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID`, the name that `gcloud_build_image` uploads.
+
 ```bash
 gcloud run deploy CLOUD_RUN_SERVICE_NAME \
-  --image="gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:CLOUD_RUN_HOSTNAME-CONFIG_ID" \
+  --image="gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID" \
   --set-env-vars=ESPv2_ARGS=--enable_debug
 ```
 
 To set multiple arguments in `ESPv2_ARGS`, specify a custom delimiter and use it to separate the arguments. Do not use a comma as a delimiter. Place the custom delimiter at the start of the variable, surrounded by carets. The following example uses `++` as the delimiter:
 
+Adapted (not in the official docs): the image tag is `ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID`, the name that `gcloud_build_image` uploads, and `--cors_allow_origin` is `https://example.com` (an origin with a scheme) instead of `your_host.com`.
+
 ```bash
 gcloud run deploy CLOUD_RUN_SERVICE_NAME \
-  --image="gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:CLOUD_RUN_HOSTNAME-CONFIG_ID" \
-  --set-env-vars=ESPv2_ARGS=^++^--cors_preset=basic++--cors_allow_origin=your_host.com
+  --image="gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID" \
+  --set-env-vars=ESPv2_ARGS=^++^--cors_preset=basic++--cors_allow_origin=https://example.com
 ```
 
 If the flag you are setting contains commas (for example `--cors_allow_methods=PUT,POST,GET`), you must set `ESPv2_ARGS` in the `gcloud_build_image` script (download it from the esp-v2 GitHub repository, edit the `ENV ESPv2_ARGS` line with a custom delimiter, then run the script to build the image).
@@ -260,6 +264,8 @@ Configure ESPv2 to fetch remote JWKS with retries.
 - Container Registry: "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." The `gcr.io/ESP_PROJECT_ID/...` image path works only through a `gcr.io` repository in Artifact Registry; "`gcr.io` URLs hosted on Artifact Registry, including Google-owned images with `gcr.io` URLs, are not affected by the shutdown" (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr; see `gcp-devops`).
 - Distance: Cloud Run is covered by `gcp-run`; ESPv2 service-config flags belong to this skill.
 - Adapted from the official docs: the `docker` commands are written without the source's `sudo` prefix; run them as a user that can use Docker.
+- Corrected from the official docs: the source's Cloud Run examples use the image `gcr.io/ESP_PROJECT_ID/endpoints-runtime-serverless:CLOUD_RUN_HOSTNAME-CONFIG_ID`, but `gcloud_build_image` uploads `gcr.io/ESPv2_PROJECT_ID/endpoints-runtime-serverless:ESPv2_VERSION-ESPv2_CLOUD_RUN_HOSTNAME-CONFIG_ID` (Set up Cloud Run with ESPv2, https://docs.cloud.google.com/endpoints/docs/openapi/set-up-cloud-run-espv2, retrieved 2026-11-30), so the examples use the tag `ESPv2_VERSION-CLOUD_RUN_HOSTNAME-CONFIG_ID`. Use the image name that the script printed when it uploaded the image.
+- Corrected from the official docs: the source's example sets `--cors_allow_origin=your_host.com`. `Access-Control-Allow-Origin` holds an origin with a scheme (the flag table's own example is `--cors_allow_origin=http://example.com`), and a browser sends `Origin: https://your_host.com`, which does not match `your_host.com`; the example uses `https://example.com`.
 
 ## Related
 

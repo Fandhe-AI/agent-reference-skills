@@ -99,13 +99,7 @@ paths:
 
 ### 3. Optional: require an API key
 
-Enable API key support for the service (`ESPv2_CLOUD_RUN_HOSTNAME` is the hostname used in the `host` field):
-
-```bash
-gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME
-```
-
-Add the `api_key` security scheme under `securityDefinitions`:
+API key support is enabled for the service after the configuration is deployed (step 4). Add the `api_key` security scheme under `securityDefinitions`:
 
 ```yaml
 swagger: '2.0'
@@ -145,7 +139,7 @@ security:
   - api_key: []
 ```
 
-To protect specific methods only, add an empty top-level `security: []` and then `security: - api_key: []` on the methods to protect (the source also shows a `/shelves` path example). Redeploy the configuration after editing. Clients pass the key in the `key` query parameter:
+To protect specific methods only, add an empty top-level `security: []` and then `security: - api_key: []` on the methods to protect (the source also shows a `/shelves` path example). Redeploy the configuration after editing. Once the configuration is deployed (step 4) and ESPv2 is running (step 6), clients pass the key in the `key` query parameter:
 
 Adapted (not in the official docs): the source sends `curl "${ESPv2_CLOUD_RUN_HOSTNAME}/echo?key=${API_KEY}"`; `https://` is added and the path is `/hello`, the path this page's OpenAPI document defines.
 
@@ -162,6 +156,12 @@ gcloud endpoints services deploy openapi-run.yaml \
 
 ```text
 Service Configuration [2019-02-01r0] uploaded for service [gateway-12345-uc.a.run.app]
+```
+
+If you use an API key (step 3), enable API key support for the service (`ESPv2_CLOUD_RUN_HOSTNAME` is the hostname used in the `host` field; it is the same service as `ENDPOINTS_SERVICE_NAME` below, so enabling it once is enough):
+
+```bash
+gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME
 ```
 
 The service name is the `host` value. The config ID is a date stamp plus a revision number (incremented when deployed again on the same day). If `gcloud services list` does not show them, enable the required services and the Endpoints service:
@@ -277,6 +277,7 @@ curl --request GET \
 - The `gcloud_build_image` script is downloaded from the `esp-v2` GitHub repository; inspect it before running.
 - Distance: Cloud Run itself (`gcloud run`, IAM invoker settings, ingress) is covered by `gcp-run`; IAM in general by `gcp-foundation`; API keys by `gcp-security` / `gcp-foundation`. The REST/IAM pages for Service Management and Service Control are in `gcp-foundation`.
 - OpenAPI `x-google-*` extension details are in the Endpoints "Configuring Endpoints" reference (https://docs.cloud.google.com/endpoints/docs/openapi/configure-endpoints); ESPv2 flags are in https://docs.cloud.google.com/endpoints/docs/openapi/specify-esp-v2-startup-options.
+- Corrected from the official docs: the source runs `gcloud services enable ESPv2_CLOUD_RUN_HOSTNAME` in its API key section, before `gcloud endpoints services deploy`; the source's "Deploying the Endpoints configuration" section says `gcloud endpoints services deploy` "uses Service Management to create a managed service", so before the first deploy there is no service of that name to enable. The command is moved after the deploy in step 4.
 
 ## Related
 

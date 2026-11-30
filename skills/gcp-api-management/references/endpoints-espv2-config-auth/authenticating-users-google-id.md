@@ -57,18 +57,18 @@ security:
 
 For security reasons put the token in the `Authorization:Bearer` header. Replace `ENDPOINTS_HOST` and `TOKEN` with your API hostname and authentication token.
 
-Adapted (not in the official docs): the `<var>TOKEN</var>` / `<var>ENDPOINTS_HOST</var>` markup (read by the shell as redirections) is replaced by `${TOKEN}` / `${ENDPOINTS_HOST}`, the form used by the other examples of this documentation.
+Adapted (not in the official docs): the `<var>TOKEN</var>` / `<var>ENDPOINTS_HOST</var>` markup (read by the shell as redirections) is replaced by `${TOKEN}` / `${ENDPOINTS_HOST}`, the form used by the other examples of this documentation, and `https://` is added before the host.
 
 ```bash
-curl -H "Authorization: Bearer ${TOKEN}" "${ENDPOINTS_HOST}/echo"
+curl -H "Authorization: Bearer ${TOKEN}" "https://${ENDPOINTS_HOST}/echo"
 ```
 
 If you cannot use the header, put the token in a query parameter called `access_token`:
 
-Adapted (not in the official docs): the `<var>...</var>` markup is replaced by `${ENDPOINTS_HOST}` / `${TOKEN}`.
+Adapted (not in the official docs): the `<var>...</var>` markup is replaced by `${ENDPOINTS_HOST}` / `${TOKEN}`, and `https://` is added before the host.
 
 ```bash
-curl "${ENDPOINTS_HOST}/echo?access_token=${TOKEN}"
+curl "https://${ENDPOINTS_HOST}/echo?access_token=${TOKEN}"
 ```
 
 ## Options / Props
@@ -104,6 +104,7 @@ The authorization header in the client request must contain these JWT claims.
 - Omitted: the Console steps; the "Before you begin" requirement to add client sign-in code with a Google Account.
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/authenticating-users-google-id (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: `curl -H "Authorization: Bearer <var>TOKEN</var>" "<var>ENDPOINTS_HOST</var>/echo"` and `curl "<var>ENDPOINTS_HOST</var>/echo?access_token=<var>TOKEN</var>"`.
+- Adapted from the official docs: the requests that send the token use `https://${ENDPOINTS_HOST}`. `ENDPOINTS_HOST` is the API host name without a scheme, so the URL is written with `https://`; with a bare host name curl uses plain HTTP and the credential would be sent unencrypted.
 
 ## Related
 

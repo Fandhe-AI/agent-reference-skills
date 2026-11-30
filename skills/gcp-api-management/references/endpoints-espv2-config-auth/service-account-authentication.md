@@ -132,10 +132,12 @@ def make_jwt_request(signed_jwt, url="https://your-endpoint.com"):
 
 For security reasons put the token in the `Authorization: Bearer` header:
 
+Adapted (not in the official docs): `https://` is added before `${ENDPOINTS_HOST}`.
+
 ```bash
 curl --request POST \
   --header "Authorization: Bearer ${TOKEN}" \
-  "${ENDPOINTS_HOST}/echo"
+  "https://${ENDPOINTS_HOST}/echo"
 ```
 
 ## Options / Props
@@ -170,6 +172,7 @@ curl --request POST \
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/service-account-authentication (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source: https://docs.cloud.google.com/endpoints/docs/openapi/authentication-method (retrieved 2026-11-30; CC BY 4.0, merged: authentication methods overview)
 - Distance: service accounts, keys and IAM in general are covered by `gcp-foundation`.
+- Adapted from the official docs: the request that sends the token uses `https://${ENDPOINTS_HOST}` (the Python example above also uses an `https://` URL). `ENDPOINTS_HOST` is the API host name without a scheme, so the URL is written with `https://`; with a bare host name curl uses plain HTTP and the credential would be sent unencrypted.
 
 ## Related
 
