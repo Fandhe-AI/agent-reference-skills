@@ -48,6 +48,7 @@ Part of the series on networking and security architectures for enterprises migr
 
 ## Notes
 
+- Source inconsistency: the source says you can create services "called on-prem-service and other-cloud-service and add hybrid connectivity network endpoint groups (NEGs) that have endpoints 10.1.0.1:80 and 10.2.0.1:80", listing the services and endpoints in the same order, but then says that a request to "the on-prem-service service" is directed "to the 10.2.0.1:80 endpoint". The source does not state which NEG belongs to which service. Do not copy the address pairing from this example: attach to each Cloud Service Mesh service the hybrid connectivity NEG whose endpoints are in the matching environment (the on-premises NEG to on-prem-service, the other-cloud NEG to other-cloud-service), and check that requests to each service reach that NEG. Cloud Service Mesh is covered by gcp-gke and hybrid connectivity NEGs by gcp-load-balancing.
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Product setup belongs to `gcp-networking` (Interconnect, NCC, Cloud Router, Private Service Connect), `gcp-gke` (Cloud Service Mesh) and `gcp-security` (CA Service, Cloud HSM, VPC Service Controls).
 - Source: https://docs.cloud.google.com/architecture/network-hybrid-multicloud (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
