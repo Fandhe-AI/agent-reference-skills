@@ -147,6 +147,8 @@ gcloud container clusters get-credentials "${CLUSTER_NAME}" \
     --zone="${CLUSTER_LOCATION}"
 ```
 
+`kubectl` needs `gke-gcloud-auth-plugin` to use the GKE credentials: check with `gke-gcloud-auth-plugin --version` and install it with `gcloud components install gke-gcloud-auth-plugin` (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`).
+
 ### Create an Artifact Registry repository
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
@@ -200,6 +202,7 @@ gcloud artifacts repositories add-iam-policy-binding "${CLUSTER_NAME}" \
 - `--scopes cloud-platform` gives the node access scope for all Google Cloud APIs; the permissions actually granted are those of the node service account `${CLUSTER_NAME}-sa`.
 - Run this in a disposable project first: the steps create billable GKE nodes, a service account, IAM bindings and an Artifact Registry repository.
 - Distance line: GKE itself is covered by `gcp-gke`; Artifact Registry by `gcp-devops`; Workload Identity Federation for GKE and IAM by `gcp-foundation`.
+- Adapted from the official docs: the source does not mention `gke-gcloud-auth-plugin`; the GKE cluster access page says "`kubectl` and other clients require `gke-gcloud-auth-plugin`" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`), so the prerequisite is added next to `get-credentials`.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/install (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Deprecated: the gcloud 593.0.0 help for `gcloud container clusters create` marks `--enable-stackdriver-kubernetes` (used in the cluster creation example as the source writes it) as deprecated: "The --enable-stackdriver-kubernetes flag is deprecated and will be removed in an upcoming release. Please use --logging and --monitoring instead." The flag still parses in 593.0.0.
 

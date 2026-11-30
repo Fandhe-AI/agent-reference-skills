@@ -20,6 +20,8 @@ gcloud container clusters get-credentials CLUSTER_NAME \
   --zone=CLUSTER_LOCATION
 ```
 
+`kubectl` needs `gke-gcloud-auth-plugin` to use the GKE credentials: check with `gke-gcloud-auth-plugin --version` and install it with `gcloud components install gke-gcloud-auth-plugin` (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`).
+
 ### Prepare a space
 
 ```bash
@@ -63,6 +65,7 @@ kf delete-space test-space
 
 ## Notes
 
+- Adapted from the official docs: the source does not mention `gke-gcloud-auth-plugin`; the GKE cluster access page says "`kubectl` and other clients require `gke-gcloud-auth-plugin`" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`), so the prerequisite is added next to `get-credentials`.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/quickstart (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The source also shows a screenshot of a successful app push.
 - `kf delete-space` removes the space; try the quickstart in a disposable project and cluster first.

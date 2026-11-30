@@ -18,6 +18,8 @@ gcloud container clusters get-credentials CLUSTER_NAME \
  --project CLUSTER_PROJECT_ID
 ```
 
+`kubectl` needs `gke-gcloud-auth-plugin` to use the GKE credentials: check with `gke-gcloud-auth-plugin --version` and install it with `gcloud components install gke-gcloud-auth-plugin` (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`).
+
 Run `kf debug` and validate that the Kf CLI and Kf server versions match. The CLI version is listed under `Kf Client`; the Kf server version is listed under `kf["app.kubernetes.io/version"]`:
 
 ```text
@@ -62,7 +64,7 @@ Upgrade Tekton:
 kubectl apply -f "https://storage.googleapis.com/tekton-releases/pipeline/previous/v0.68.0/release.yaml"
 ```
 
-Upgrade to Cloud Service Mesh v1.23.3-asm.1+config1 by following the Cloud Service Mesh upgrade guide (https://docs.cloud.google.com/service-mesh/v1.11/docs/unified-install/upgrade).
+Upgrade to Cloud Service Mesh v1.23.3-asm.1+config1 by following the Cloud Service Mesh upgrade guide (https://docs.cloud.google.com/service-mesh/v1.11/docs/unified-install/upgrade). The link uses the `service-mesh/v1.11/` documentation path as the source writes it, while the target version is v1.23.3; the GKE install page links the install guide without a version in the path (https://docs.cloud.google.com/service-mesh/docs/unified-install/install, see [install-kf-and-dependencies.md](./install-kf-and-dependencies.md)).
 
 Upgrade or install Config Connector. When upgrading from Kf v2.11, follow the "Install Config Connector" step in [install-kf-and-dependencies.md](./install-kf-and-dependencies.md). When upgrading from Kf v2.7, download the Config Connector Operator bundle (https://storage.googleapis.com/configconnector-operator/1.129.2/release-bundle.tar.gz; keep a copy, you need it to uninstall Config Connector), then:
 
@@ -107,6 +109,8 @@ If it fails with `Error: environment failed checks`, follow the `doctor` output 
 - Irreversible: "This operation starts immediately, and is not reversible." Try the upgrade on a non-production cluster first.
 - The `kf debug` example output in the source shows `Kf Client: v2.11.30` before the upgrade and `v2.11.31` after.
 - Adapted from the official docs: the source installs the CLI with `sudo mv /tmp/kf /usr/local/bin/kf` (for all users); the example moves it without `sudo` into `${HOME}/.local/bin` and puts that directory on `PATH` for the current shell (add the `export PATH=...` line to your shell profile to keep it).
+- Source inconsistency: the Cloud Service Mesh upgrade link uses the `service-mesh/v1.11/` path while the target version is v1.23.3; the GKE install page (https://docs.cloud.google.com/migrate/kf/docs/2.11/install) links https://docs.cloud.google.com/service-mesh/docs/unified-install/install. The link is kept as the source writes it; a current-path upgrade URL is not confirmed here.
+- Adapted from the official docs: the source does not mention `gke-gcloud-auth-plugin`; the GKE cluster access page says "`kubectl` and other clients require `gke-gcloud-auth-plugin`" (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl, `gcp-gke`), so the prerequisite is added next to `get-credentials`.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/upgrade (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

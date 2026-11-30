@@ -10,7 +10,7 @@ With Kf (version 2.11 documentation), you can migrate your Cloud Foundry apps to
 
 ### Start with the quickstart
 
-The quickstart installs Kf and deploys a simple test Cloud Foundry app, which introduces the basic steps you perform for most app deployments. Its central command is `kf push`:
+The source of this page says the quickstart installs Kf and deploys a simple test Cloud Foundry app; the quickstart itself runs on an existing Kf cluster and asks you to complete the Kf installation first, so install Kf ([install.md](./install.md)), then use the quickstart ([quickstart.md](./quickstart.md)). It introduces the basic steps you perform for most app deployments. Its central command is `kf push`:
 
 ```bash
 kf push test-app
@@ -27,6 +27,7 @@ kf push test-app
 
 - Snippet taken from https://docs.cloud.google.com/migrate/kf/docs/2.11/quickstart (the page itself has no code block).
 - The source also links an introductory video with a brief demo of deploying a Cloud Foundry workload to Kf (https://www.youtube.com/watch?v=ZdCZFSfpE7o).
+- Source inconsistency: the source says "Use the quickstart to install Kf and deploy a simple test Cloud Foundry app", while the quickstart (https://docs.cloud.google.com/migrate/kf/docs/2.11/quickstart) deploys the app "on an existing Kf cluster" after the Kf installation (see [quickstart.md](./quickstart.md)). The text states both and follows the quickstart.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

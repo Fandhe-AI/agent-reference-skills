@@ -10,7 +10,7 @@ Starter examples for the buildpacks Kf supports (Kf 2.11 documentation): Java, P
 
 ### Java (v2) buildpack
 
-Use spring initializr (https://start.spring.io/) to create a Java 8 maven project with a spring web dependency and JAR packaging. Download it, extract it, and generate a JAR:
+Use spring initializr (https://start.spring.io/) to create a Java 8 maven project with a spring web dependency and JAR packaging, and set the artifact name to `helloworld` (the JAR path below, `target/helloworld-0.0.1-SNAPSHOT.jar`, assumes it). Download it, extract it, and generate a JAR:
 
 ```bash
 ./mvnw package
@@ -101,6 +101,7 @@ kf push staticsite --buildpack staticfile_buildpack
 
 - Corrected from the official docs: the source shows `kf push python --buildpack python\_buildpack` and `kf push staticsite --buildpack staticfile\_buildpack`; the backslashes are Markdown escapes, and buildpack names elsewhere in the Kf docs are `python_buildpack` and `staticfile_buildpack`.
 - The source shows the three Python files as `cat` listings (`cat Procfile`, `cat requirements.txt`, `cat server.py`) with their contents; the contents are given here without the `cat` lines.
+- Adapted from the official docs: the source pushes `target/helloworld-0.0.1-SNAPSHOT.jar` without naming the project's artifact; the text says to set the artifact name to `helloworld`, or adjust the JAR path to the name `./mvnw package` writes under `target/`.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/buildpacks-getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

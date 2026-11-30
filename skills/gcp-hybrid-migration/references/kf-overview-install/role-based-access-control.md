@@ -51,6 +51,8 @@ Each predefined role can be bound to a subject within a Kubernetes Namespace man
 | Platform administrators | `roles/container.admin` | Install, upgrade and delete Kf; create and delete cluster-scoped Kf objects such as Spaces or ClusterServiceBrokers |
 | Kf end-users | `roles/container.viewer` | Authenticate to a cluster with limited permissions that can be expanded using Kf roles |
 
+The Kf RBAC steps page grants Kf users `roles/container.clusterViewer` instead, the role with `container.clusters.get` and no read access to resources within the cluster ([rbac.md](./rbac.md)).
+
 ### Cloud Foundry roles and the closest Kf / IAM role
 
 | Cloud Foundry role | Closest equivalent |
@@ -70,6 +72,7 @@ Each predefined role can be bound to a subject within a Kubernetes Namespace man
 - Corrected from the official docs: the source says "**Admin read-only** users in Cloud Foundry can access all Cloud Foundry API endpoints. The role is most similar to the `roles/container.admin` IAM role." Kubernetes Engine Admin (`roles/container.admin`) is the role this page gives platform administrators to install, upgrade and delete Kf, so it would give read-only users write and delete access. Kubernetes Engine Viewer (`roles/container.viewer`, "Provides read-only access to resources within GKE clusters, such as nodes, pods, and GKE API objects.") has no `container.secrets.*` permission and no create, update or delete permission other than `container.tokenReviews.create` (https://docs.cloud.google.com/iam/docs/roles-permissions/container, retrieved 2026-11-14), so no predefined read-only role covers all endpoints including Secrets; the source makes the same point for UAA Global auditor ("There is no equivalent IAM role, but you can create a custom role with similar permissions").
 - Policy rules of each predefined role: the Kf roles reference (https://docs.cloud.google.com/migrate/kf/docs/2.11/reference/kubernetes-roles).
 - Distance line: GKE IAM roles and RBAC in general are covered by `gcp-gke` and `gcp-foundation`.
+- Source inconsistency: this page lists `roles/container.viewer` for Kf end-users, while the RBAC steps page (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/rbac) grants `roles/container.clusterViewer` ("at least the `container.clusters.get` IAM permission"). Kubernetes Engine Cluster Viewer "Provides access to get and list GKE clusters."; Kubernetes Engine Viewer "Provides read-only access to resources within GKE clusters, such as nodes, pods, and GKE API objects." (https://docs.cloud.google.com/iam/docs/roles-permissions/container, `gcp-gke`). The text states both.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/role-based-access-control (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

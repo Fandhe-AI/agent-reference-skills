@@ -20,7 +20,9 @@ gcloud projects add-iam-policy-binding "${CLUSTER_PROJECT_ID}" \
   --member="${MEMBER}"
 ```
 
-Example `MEMBER` values: `user:test-user@gmail.com`, `group:admins@example.com`, `serviceAccount:test123@example.domain.com`.
+Example `MEMBER` values: `user:test-user@example.com`, `group:admins@example.com`, `serviceAccount:test123@PROJECT_ID.iam.gserviceaccount.com`.
+
+The Kf RBAC concepts page lists `roles/container.viewer` for Kf end-users instead ([role-based-access-control.md](./role-based-access-control.md)). `roles/container.clusterViewer` has only `container.clusters.connect`, `container.clusters.get`, `container.clusters.list` and project read permissions, while `roles/container.viewer` also gives read-only access to resources within GKE clusters (`gcp-gke`); the Kf roles then grant access in each Space.
 
 ### Manage Space membership as SpaceManager
 
@@ -56,8 +58,10 @@ kf set-space-role alice@example.com SpaceDeveloper
 kf set-space-role devs@example.com SpaceDeveloper -t Group
 ```
 
+Adapted (not in the official docs): `sa-dev@example.domain.com` is changed to `sa-dev@example.com`.
+
 ```bash
-kf set-space-role sa-dev@example.domain.com SpaceDeveloper -t ServiceAccount
+kf set-space-role sa-dev@example.com SpaceDeveloper -t ServiceAccount
 ```
 
 ### App development as SpaceDeveloper
@@ -122,6 +126,8 @@ kf set-space-role bob SpaceDeveloper --as TEST_USER --as-group manager-group@exa
 - The `kf logs` and `kf ssh` commands appear in the source as mangled inline code (`posix-terminal` text), so they are given inline.
 - Corrected from the official docs: `--role="container.clusterViewer"`. The gcloud 593.0.0 help for `gcloud projects add-iam-policy-binding` says of `--role`: "The role name is the complete path of a predefined role, such as roles/logging.viewer, or the role ID for a custom role", so the example uses `roles/container.clusterViewer`. The Kf concepts page also names IAM roles with the `roles/` prefix (for example `roles/container.viewer`).
 - Distance line: GKE RBAC and IAM are covered by `gcp-gke` and `gcp-foundation`.
+- Adapted from the official docs: the source's example members `user:test-user@gmail.com` and `serviceAccount:test123@example.domain.com` and the subject `sa-dev@example.domain.com` use domains that others can own; the examples use `example.com` and the service account form `SA_NAME@PROJECT_ID.iam.gserviceaccount.com`.
+- Source inconsistency: this page grants `roles/container.clusterViewer` ("at least the `container.clusters.get` IAM permission"), while the Kf RBAC concepts page (https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/role-based-access-control) lists `roles/container.viewer` for Kf end-users. Kubernetes Engine Cluster Viewer "Provides access to get and list GKE clusters."; Kubernetes Engine Viewer "Provides read-only access to resources within GKE clusters, such as nodes, pods, and GKE API objects." (https://docs.cloud.google.com/iam/docs/roles-permissions/container, `gcp-gke`). The text states both.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/rbac (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

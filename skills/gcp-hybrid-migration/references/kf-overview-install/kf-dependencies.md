@@ -14,6 +14,8 @@ Kf (2.11 documentation) requires Kubernetes and several other OSS projects. Some
 - Cloud Service Mesh
 - Tekton Pipelines
 
+On GKE, the install page also lists Config Connector as required starting with Kf v2.4.0 ([install.md](./install.md)); the Google Distributed Cloud install does not use it ([outside-gcp-install.md](./outside-gcp-install.md)).
+
 ### Get CRD details
 
 Kf supports the `kubectl` subcommand `explain`, which lists the fields in Kf CRDs so you can create Kf objects by automation instead of by the CLI. It is designed to be used with Config Management to automate creation and management of resources such as Spaces across many clusters. This example examines the `space` kind in the `spaces` CRD:
@@ -134,6 +136,7 @@ The `appdevexperience-operator` service account has the same set of permissions 
 - Source inconsistency: the source's reason for "Can modify `services`" reads "Kf reconcilers need to modify pods for functionalities such as building/pushing Apps and route binding"; it names pods where the row is about services. The table above states the functionality only.
 - Third-party library source code and licenses are in the `/third_party` directory of any Kf container image; `kf third-party-licenses` prints the licenses for the CLI version you downloaded.
 - Distance line: GKE and Cloud Service Mesh are covered by `gcp-gke`.
+- Source inconsistency: the source lists GKE, Cloud Service Mesh and Tekton Pipelines, while the install page (https://docs.cloud.google.com/migrate/kf/docs/2.11/install) says "Config Connector is required starting with Kf v2.4.0." on GKE. The text states both.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/kf-dependencies (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

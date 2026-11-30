@@ -43,6 +43,8 @@ kf create-route myspace example.com --hostname myapp # myapp.example.com
 
 `map-route` creates the Route if it doesn't exist yet.
 
+The source of this page writes `--host` and `--path mypath` for `kf map-route`, `kf unmap-route` and `kf delete-route`, while `kf create-route` above uses `--hostname` and `--path /mypath`, and the blue-green page uses `kf map-route ... --hostname` ([howto-blue-green.md](./howto-blue-green.md)). The Kf CLI reference was not checked here; confirm the flag names with `kf map-route --help` before you run the commands.
+
 Adapted (not in the official docs): The `$ ` shell-prompt prefixes are removed so the commands can be pasted as they are.
 
 ```bash
@@ -89,7 +91,7 @@ applications:
 - Routes that share the same host and domain must be in the same Space.
 - Declaring Routes in the manifest only creates new Routes; it does not delete Routes created manually or by a previous push.
 - Deleting a Route stops traffic from being routed to all Apps listening on the Route. Try route deletion in a disposable Space first.
-- Source inconsistency: this page uses `--hostname` with `kf create-route` but `--host` with `kf map-route`, `kf unmap-route` and `kf delete-route`; the blue-green page uses `--hostname` with `kf map-route`. The commands are kept as the source writes them.
+- Source inconsistency: this page uses `--hostname` and `--path /mypath` with `kf create-route` but `--host` and `--path mypath` with `kf map-route`, `kf unmap-route` and `kf delete-route`; the blue-green page (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/howto-blue-green) uses `--hostname` with `kf map-route`. The commands are kept as the source writes them, and the text states the difference.
 - Adapted from the official docs: the source writes these commands with a leading `$ ` shell prompt; the prompt is removed.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/routes-and-domains (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

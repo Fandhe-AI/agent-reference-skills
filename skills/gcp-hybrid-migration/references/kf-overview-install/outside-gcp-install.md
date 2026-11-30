@@ -12,7 +12,7 @@ Install Kf 2.11 and its dependencies on an on-premises cluster created as part o
 
 Export these in your terminal or Cloud Shell; after you disconnect and reconnect, set them again.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `DOCKER_SERVER` is set to the Artifact Registry host `${COMPUTE_REGION}-docker.pkg.dev` instead of `YOUR_DOCKER_SERVER_URL` (see Notes).
 
 ```bash
 export PROJECT_ID=YOUR_PROJECT_ID
@@ -26,49 +26,47 @@ export MACHINE_TYPE=e2-standard-4
 export NETWORK=default
 export CLUSTER_PROJECT_ID=YOUR_PROJECT_ID
 export CLUSTER_NAME=kf-cluster
-export DOCKER_SERVER=YOUR_DOCKER_SERVER_URL
+export DOCKER_SERVER="${COMPUTE_REGION}-docker.pkg.dev"
 export SA_NAME="${CLUSTER_NAME}-sa"
 export SA_EMAIL="${SA_NAME}@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com"
 ```
 
+`DOCKER_SERVER` must be the registry host of `CONTAINER_REGISTRY` (set below to `${COMPUTE_REGION}-docker.pkg.dev/${CLUSTER_PROJECT_ID}/${CLUSTER_NAME}`), because the Docker credentials secret is created for that server. Not confirmed: whether Kf needs the host with an `https://` prefix; the source only writes `YOUR_DOCKER_SERVER_URL`.
+
 ### Set up the service account
 
-Create the Google Cloud service account (GSA) and service account key that the builds use to read and write the container registry. This step differs if you use a different container registry, because it could obtain registry credentials in a different way.
+Create the Google Cloud service account (GSA) that the builds use to read and write the container registry, and an Artifact Registry repository that it can write to; its key is created in the secret step below. This step differs if you use a different container registry, because it could obtain registry credentials in a different way.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. The description `gcr.io admin for ${CLUSTER_NAME}` is changed to `Artifact Registry writer for ${CLUSTER_NAME}`.
 
 ```bash
 gcloud beta iam service-accounts create "${SA_NAME}" \
     --project="${CLUSTER_PROJECT_ID}" \
-    --description="gcr.io admin for ${CLUSTER_NAME}" \
+    --description="Artifact Registry writer for ${CLUSTER_NAME}" \
     --display-name="${CLUSTER_NAME}"
 ```
 
-Assign the `storage.admin` role required to read and write the Container Registry:
+Create an Artifact Registry Docker repository and grant the service account Artifact Registry Writer on that repository, as the GKE install does ([install.md](./install.md)):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
-
-```bash
-gcloud projects add-iam-policy-binding "${CLUSTER_PROJECT_ID}" \
-    --member="serviceAccount:${SA_NAME}@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
-    --role="roles/storage.admin"
-```
-
-Create the service account key (the key is held in the shell variable `key_json`; the temporary directory is removed):
-
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the repository and the repository-level `roles/artifactregistry.writer` binding replace the project-wide `roles/storage.admin` binding for Container Registry (see Notes).
 
 ```bash
-temp_dir="$(mktemp -d)"
-key_path="${temp_dir}/key.json"
-gcloud iam service-accounts keys create --iam-account "${SA_EMAIL}" "${key_path}"
-key_json="$(cat "${key_path}")"
-rm -rf "${temp_dir}"
+gcloud artifacts repositories create "${CLUSTER_NAME}" \
+  --project="${CLUSTER_PROJECT_ID}" \
+  --repository-format=docker \
+  --location="${COMPUTE_REGION}"
+gcloud artifacts repositories add-iam-policy-binding "${CLUSTER_NAME}" \
+  --project="${CLUSTER_PROJECT_ID}" \
+  --location="${COMPUTE_REGION}" \
+  --member="serviceAccount:${SA_EMAIL}" \
+  --role='roles/artifactregistry.writer'
 ```
 
 ### Install software dependencies
 
 Install Cloud Service Mesh v1.23.3-asm.1+config1 by following the install guide (https://docs.cloud.google.com/service-mesh/v1.11/docs/unified-install/install). After installing it, create an ingress gateway using the gateway install guide (https://docs.cloud.google.com/service-mesh/v1.11/docs/unified-install/install#install_gateways). On Google Distributed Cloud, set the `loadBalancerIP` to an IP allocated to the cluster as described in "Configure external IP addresses for Google Distributed Cloud" (https://docs.cloud.google.com/service-mesh/v1.11/docs/unified-install/external-ip-load-balance).
+
+These three links use the `service-mesh/v1.11/` documentation path as the source writes them, while the version to install is v1.23.3; the GKE install page links the install guide without a version in the path (https://docs.cloud.google.com/service-mesh/docs/unified-install/install, see [install-kf-and-dependencies.md](./install-kf-and-dependencies.md)).
 
 Install Tekton:
 
@@ -100,12 +98,12 @@ kubectl apply -f "https://storage.googleapis.com/kf-releases/v2.11.31/kfsystem.y
 
 ### Create a Kubernetes secret for Docker credentials
 
-Create a Kubernetes secret in the Kf namespace for the Docker credentials created above, then patch it to the `subresource-apiserver` deployment for source uploads. First enable the Kf operator with Container Registry as the container registry (the command uses `gcr.io/${CLUSTER_PROJECT_ID}`; you can use your own custom registry by modifying the command):
+Create a Kubernetes secret in the Kf namespace with the Docker credentials of the service account, then patch it to the `subresource-apiserver` deployment for source uploads. First enable the Kf operator with the Artifact Registry repository created above as the container registry (you can use your own custom registry by modifying the command):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. `CONTAINER_REGISTRY` is the Artifact Registry repository instead of `gcr.io/${CLUSTER_PROJECT_ID}`.
 
 ```bash
-export CONTAINER_REGISTRY="gcr.io/${CLUSTER_PROJECT_ID}"
+export CONTAINER_REGISTRY="${COMPUTE_REGION}-docker.pkg.dev/${CLUSTER_PROJECT_ID}/${CLUSTER_NAME}"
 kubectl patch kfsystem kfsystem \
   --type='json' \
   -p="[{'op': 'replace', 'path': '/spec/kf', 'value': {'enabled': true, 'config': {'spaceContainerRegistry':'${CONTAINER_REGISTRY}'}}}]"
@@ -117,15 +115,21 @@ Verify the `kf` namespace has been created by the Kf operator (this might take a
 kubectl get namespace kf
 ```
 
-Create the Kubernetes secret for Docker registries:
+Create the service account key and the Kubernetes secret for Docker registries from it. The key stays in a temporary directory and never appears on a command line; `jq` builds the `.dockerconfigjson` file from the key file (`--rawfile` is needed, checked with jq 1.7.1), and the directory is removed afterwards:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the key is created in this step instead of in "Set up the service account", and the secret is created from a `.dockerconfigjson` file with `--from-file` instead of passing the key with `--docker-password="${key_json}"` (see Notes).
 
 ```bash
 export secret_name="kf-gcr-key-${RANDOM}"
+temp_dir="$(mktemp -d)"
+key_path="${temp_dir}/key.json"
+gcloud iam service-accounts keys create --iam-account "${SA_EMAIL}" "${key_path}"
+jq -n --arg server "${DOCKER_SERVER}" --rawfile key "${key_path}" \
+  '($key | rtrimstr("\n")) as $pw | {auths: {($server): {username: "_json_key", password: $pw, auth: ("_json_key:" + $pw | @base64)}}}' \
+  > "${temp_dir}/config.json"
 kubectl -n kf create secret docker-registry "${secret_name}" \
-   --docker-username=_json_key --docker-server "${DOCKER_SERVER}" \
-   --docker-password="${key_json}"
+   --from-file=.dockerconfigjson="${temp_dir}/config.json"
+rm -rf "${temp_dir}"
 ```
 
 Update the Kf operator to specify the secret containing the Docker credentials:
@@ -167,10 +171,11 @@ kf doctor --retries=20
 ## Notes
 
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
-- The source uses `gcr.io` / Container Registry in its commands and describes the Docker server as `YOUR_DOCKER_SERVER_URL`; keep your own registry address there. The source also shows a Windows PowerShell variant of the environment variables (omitted).
-- Credentials: the service account key is written to a temporary directory, read into the shell variable `key_json`, and the directory is removed with `rm -rf`; the key then lives in a Kubernetes secret (`docker-registry`, user `_json_key`). Treat the secret and the key like any service account key; the source does not describe rotation.
-- Permissive: `roles/storage.admin` is granted on the whole project to the Kf service account.
-- Deprecated: the steps use Container Registry and `gcr.io/${CLUSTER_PROJECT_ID}` as the source writes them, but "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr.md.txt). The successor is Artifact Registry (`gcp-devops`); the source notes that you can use your own registry by modifying the command.
+- Adapted from the official docs: the source pushes to Container Registry. It describes the service account as `gcr.io admin for ${CLUSTER_NAME}`, grants it `roles/storage.admin` on the whole project (`gcloud projects add-iam-policy-binding "${CLUSTER_PROJECT_ID}" --member="serviceAccount:${SA_NAME}@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" --role="roles/storage.admin"`), sets `export CONTAINER_REGISTRY="gcr.io/${CLUSTER_PROJECT_ID}"` and leaves the Docker server as `export DOCKER_SERVER=YOUR_DOCKER_SERVER_URL`. Container Registry is shut down (see the Deprecated note below), and Storage Admin (`roles/storage.admin`) carries no `artifactregistry.*` permission (see [security-overview.md](./security-overview.md)). The example creates an Artifact Registry repository and grants Artifact Registry Writer (`roles/artifactregistry.writer`) on that repository only, as the GKE install does ([install.md](./install.md)), and points `CONTAINER_REGISTRY` and `DOCKER_SERVER` at it. The source also shows a Windows PowerShell variant of the environment variables (omitted).
+- Adapted from the official docs: the source creates the key in "Set up the service account" with `key_json="$(cat "${key_path}")"` and `rm -rf "${temp_dir}"`, then runs `kubectl -n kf create secret docker-registry "${secret_name}" --docker-username=_json_key --docker-server "${DOCKER_SERVER}" --docker-password="${key_json}"`, which puts the whole key on the command line of `kubectl`, where other users of the host can see it in the process list. The example builds the same `.dockerconfigjson` with `jq` from the key file and passes the file with `--from-file=.dockerconfigjson=...`; `kubectl create secret docker-registry --help` (v1.33.9) says "For this command, the key should always be .dockerconfigjson.", and with a test key the decoded `.dockerconfigjson` of both forms was identical (`kubectl --dry-run=client -o json`, kubectl v1.33.9, jq 1.7.1). The user `_json_key` is the Artifact Registry key type "for the JSON key as provided" (https://docs.cloud.google.com/artifact-registry/docs/docker/authentication, `gcp-devops`).
+- Credentials: the key then lives in a Kubernetes secret (`docker-registry`, user `_json_key`). Treat the secret like any service account key; the source does not describe rotation.
+- Deprecated: the source writes the steps for Container Registry and `gcr.io/${CLUSTER_PROJECT_ID}`, but "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr). The successor is Artifact Registry (`gcp-devops`), which the example uses; the source notes that you can use your own registry by modifying the command.
+- Source inconsistency: the Cloud Service Mesh install, gateway and external IP links use the `service-mesh/v1.11/` path while the version to install is v1.23.3; the GKE install page (https://docs.cloud.google.com/migrate/kf/docs/2.11/install) links https://docs.cloud.google.com/service-mesh/docs/unified-install/install. The links are kept as the source writes them; the text states the difference.
 - Review the access permissions of Kf components in [kf-dependencies.md](./kf-dependencies.md).
 - Corrected from the official docs: the source writes the Docker credentials patch as `kubectl patch kfsystem kfsystem --type='json' -p="[{'op': 'replace', 'path': '/spec/kf', 'value': {'config': {'secrets':{'build':{'imagePushSecrets':'${secret_name}'}}}}}]"`, which replaces the whole `/spec/kf` value with a document that contains only `config.secrets.build` and so removes the `enabled: true` and `spaceContainerRegistry` set by the previous patch. The example uses a JSON merge patch, which keeps the other members of `spec.kf` and creates `secrets` when it does not exist yet (after the previous patch `spec.kf.config` has no `secrets`, so a JSON Patch `add` to the child path `/spec/kf/config/secrets/build` fails with "doc is missing path"). Checked offline with kubectl v1.33.9 (`kubectl patch -f ... --local`); `kubectl patch --help` lists the patch types "one of [json merge strategic]" and says "Strategic merge patch is not supported for custom resources." A merge patch must be strict JSON (double-quoted keys and strings); kubectl v1.33.9 rejected the single-quoted form with "Invalid JSON Patch".
 - The first `kubectl patch` (enable Kf) replaces the whole `/spec/kf` value as the source writes it; it is the initial setup of the `kfsystem` resource applied just before. To change one setting later, patch only that member (see [customizing-features.md](../kf-apps-services/customizing-features.md)) instead of rerunning it.

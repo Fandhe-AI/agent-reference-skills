@@ -16,6 +16,8 @@ The alias for `kf create-user-provided-service` is `kf cups`. A service can be c
 kf cups my-db -p '{"username":"admin", "password":"test123", "some-int-val": 1, "some-bool": true}' -t "comma, separated, tags"
 ```
 
+The credentials here are the source's sample values. For real credentials, put the JSON in a file and pass its path to `-p` (the source says `-p` also loads the JSON from a file path), so the password does not stay in your shell history or on the command line; the same applies to `kf uups` below.
+
 Deliver the credentials to one or more Apps with `kf bind-service`. For an App with the bound service `my-db`, `VCAP_SERVICES` contains:
 
 ```json

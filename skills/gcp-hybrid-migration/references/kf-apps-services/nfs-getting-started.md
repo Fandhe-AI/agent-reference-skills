@@ -36,8 +36,10 @@ filestore-nfs       volume    nfs               existing  6s     True   <nil>
 
 ### Bind the instance to an App
 
+Adapted (not in the official docs): `SERVICE-NAME` is changed to `SERVICE-INSTANCE-NAME`, the instance name used in the create step.
+
 ```bash
-kf bind-service YOUR-APP-NAME SERVICE-NAME -c '{"uid":"2000","gid":"2000","mount":"MOUNT-PATH","readonly":true}'
+kf bind-service YOUR-APP-NAME SERVICE-INSTANCE-NAME -c '{"uid":"2000","gid":"2000","mount":"MOUNT-PATH","readonly":true}'
 ```
 
 ```text
@@ -119,6 +121,7 @@ kf vcap-services *YOUR-APP-NAME*
 - Your App automatically restarts when the NFS binding changes.
 - The bind example in the source mounts read-only (`"readonly":true`); omitting it gives a read-write mount.
 - The `kf vcap-services` example output block is kept as written in the source, including the asterisks around `YOUR-APP-NAME` in the command line.
+- Adapted from the official docs: the source binds `SERVICE-NAME` after creating the instance as `SERVICE-INSTANCE-NAME`; the example uses `SERVICE-INSTANCE-NAME` in both steps.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/nfs-getting-started (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

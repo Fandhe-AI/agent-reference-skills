@@ -28,6 +28,8 @@ The Stack configuration is updated by editing the `kfsystem` Custom Resource:
 kubectl edit kfsystem kfsystem
 ```
 
+The examples show only the entries they add. In `kubectl edit`, the list you save is the whole list, so keep the stacks and buildpacks that are already in `spaceStacksV3`, `spaceBuildpacksV2` and `spaceStacksV2` (for example `org.cloudfoundry.stacks.cflinuxfs3`, as [customizing-buildpacks.md](./customizing-buildpacks.md) does) and add the new entries to them.
+
 This example sets the Google Cloud buildpacks as a V3 Stack:
 
 ```yaml
@@ -72,8 +74,10 @@ kf push myapp --stack kf-v2-to-v3-shim
 
 Option 2: wrap a custom V2 buildpack as a V3 buildpack (it can then be used anywhere V3 buildpacks are available, for example to create a builder):
 
+Adapted (not in the official docs): the image `gcr.io/your-project/v2-go-buildpack` is replaced by an Artifact Registry path (`LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY/IMAGE`).
+
 ```bash
-kf wrap-v2-buildpack gcr.io/your-project/v2-go-buildpack https://github.com/cloudfoundry/go-buildpack --publish
+kf wrap-v2-buildpack LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY/v2-go-buildpack https://github.com/cloudfoundry/go-buildpack --publish
 ```
 
 ## Options / Props
@@ -111,6 +115,8 @@ kf wrap-v2-buildpack gcr.io/your-project/v2-go-buildpack https://github.com/clou
 - `kf wrap-v2-buildpack` uses the `go`, `git`, `pack` and `unzip` CLIs transparently; the source recommends Cloud Shell Editor so each is on the path with the correct version.
 - Known issues (features that do not yet work with Kf): private container registries for V3 builder images; V3 caching; V2 buildpacks that require git credentials.
 - The source also shows the full `kf stacks` output table (V2 `cflinuxfs3`; V3 `kf-v2-to-v3-shim`, `google`, `org.cloudfoundry.stacks.cflinuxfs3`), omitted here. The YAML examples are shown as indented blocks in the source and are reproduced dedented.
+- Adapted from the official docs: the source publishes the wrapped buildpack with `kf wrap-v2-buildpack gcr.io/your-project/v2-go-buildpack https://github.com/cloudfoundry/go-buildpack --publish`, but "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr). A `gcr.io` path works only through an Artifact Registry gcr.io repository (Artifact Registry Create-on-push Writer: "Create gcr.io repositories when you push to `gcr.io` URLs.", https://docs.cloud.google.com/artifact-registry/docs/access-control, `gcp-devops`). The example uses the Artifact Registry Docker path `LOCATION-docker.pkg.dev/PROJECT-ID/REPOSITORY/IMAGE` (https://docs.cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling, `gcp-devops`). Not confirmed: the `kf wrap-v2-buildpack` CLI reference was not checked; the command is otherwise the source's.
+- Adapted from the official docs: the source shows the `spaceStacksV3`, `spaceBuildpacksV2` and `spaceStacksV2` examples without saying that the saved list replaces the existing one; the text says to keep the existing entries, as the customizing buildpacks example keeps `org.cloudfoundry.stacks.cflinuxfs3` (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/customizing-buildpacks).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/concepts/v2-vs-v3-buildpacks (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
