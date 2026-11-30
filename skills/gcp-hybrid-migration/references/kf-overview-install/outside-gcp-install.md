@@ -130,10 +130,12 @@ kubectl -n kf create secret docker-registry "${secret_name}" \
 
 Update the Kf operator to specify the secret containing the Docker credentials:
 
+Adapted (not in the official docs): a JSON merge patch (`--type='merge'`) sets only `spec.kf.config.secrets.build.imagePushSecrets`, instead of a JSON Patch `replace` of the whole `/spec/kf`, so the `enabled` and `spaceContainerRegistry` values set above are kept.
+
 ```bash
 kubectl patch kfsystem kfsystem \
-  --type='json' \
-  -p="[{'op': 'replace', 'path': '/spec/kf', 'value': {'config': {'secrets':{'build':{'imagePushSecrets':'${secret_name}'}}}}}]"
+  --type='merge' \
+  -p="{\"spec\":{\"kf\":{\"config\":{\"secrets\":{\"build\":{\"imagePushSecrets\":\"${secret_name}\"}}}}}}"
 ```
 
 ### Validate the installation
@@ -170,7 +172,8 @@ kf doctor --retries=20
 - Permissive: `roles/storage.admin` is granted on the whole project to the Kf service account.
 - Deprecated: the steps use Container Registry and `gcr.io/${CLUSTER_PROJECT_ID}` as the source writes them, but "Container Registry is deprecated. Effective March 18, 2025, Container Registry is shut down and writing images to Container Registry is unavailable." (https://docs.cloud.google.com/artifact-registry/docs/transition/transition-from-gcr.md.txt). The successor is Artifact Registry (`gcp-devops`); the source notes that you can use your own registry by modifying the command.
 - Review the access permissions of Kf components in [kf-dependencies.md](./kf-dependencies.md).
-- The second `kubectl patch` replaces the whole `/spec/kf` value with a document that contains only `config.secrets.build`; the source does not restate `enabled` or `spaceContainerRegistry` there. Kept verbatim; verify the `kfsystem` resource afterwards.
+- Corrected from the official docs: the source writes the Docker credentials patch as `kubectl patch kfsystem kfsystem --type='json' -p="[{'op': 'replace', 'path': '/spec/kf', 'value': {'config': {'secrets':{'build':{'imagePushSecrets':'${secret_name}'}}}}}]"`, which replaces the whole `/spec/kf` value with a document that contains only `config.secrets.build` and so removes the `enabled: true` and `spaceContainerRegistry` set by the previous patch. The example uses a JSON merge patch, which keeps the other members of `spec.kf` and creates `secrets` when it does not exist yet (after the previous patch `spec.kf.config` has no `secrets`, so a JSON Patch `add` to the child path `/spec/kf/config/secrets/build` fails with "doc is missing path"). Checked offline with kubectl v1.33.9 (`kubectl patch -f ... --local`); `kubectl patch --help` lists the patch types "one of [json merge strategic]" and says "Strategic merge patch is not supported for custom resources." A merge patch must be strict JSON (double-quoted keys and strings); kubectl v1.33.9 rejected the single-quoted form with "Invalid JSON Patch".
+- The first `kubectl patch` (enable Kf) replaces the whole `/spec/kf` value as the source writes it; it is the initial setup of the `kfsystem` resource applied just before. To change one setting later, patch only that member (see [customizing-features.md](../kf-apps-services/customizing-features.md)) instead of rerunning it.
 - Distance line: Google Distributed Cloud software (VMware / bare metal clusters) is covered by `gcp-gke`; Cloud Service Mesh by `gcp-gke`.
 - Adapted from the official docs: the source installs the CLI with `sudo mv /tmp/kf /usr/local/bin/kf` (for all users); the example moves it without `sudo` into `${HOME}/.local/bin` and puts that directory on `PATH` for the current shell (add the `export PATH=...` line to your shell profile to keep it).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/outside-gcp-install (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)

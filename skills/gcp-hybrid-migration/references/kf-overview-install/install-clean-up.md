@@ -60,6 +60,7 @@ gcloud container clusters delete "${CLUSTER_NAME}" --zone "${CLUSTER_LOCATION}"
 - Destructive: these commands delete the service account, its IAM bindings, the Artifact Registry repository with its images, Kf and (optionally) the whole cluster. Try them in a disposable project first.
 - Source inconsistency: the IAM binding removal lists `roles/iam.serviceAccountAdmin`, but the install steps grant `projects/${CLUSTER_PROJECT_ID}/roles/serviceAccountUpdater`, `roles/monitoring.metricWriter` and `roles/logging.logWriter`; the source's clean-up removes only `roles/monitoring.metricWriter` of those. Kept as written.
 - The uninstall patch contains `'enabled': false, }` with a trailing comma exactly as the source writes it; kept verbatim.
+- The uninstall patch replaces the whole `/spec/kf` value with `enabled: false`, so the `config` settings (container registry, secrets) are removed with it; set them again when you reinstall.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/install#clean_up (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
