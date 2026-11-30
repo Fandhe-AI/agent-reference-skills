@@ -9,7 +9,7 @@ user-invocable: false
 
 Google Cloud (GCP) への移行ツールとハイブリッド基盤のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
+分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後。gcloud のグループ単位の未投入分もそこに載せる）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
 - Migration Center（discovery client・`mcdc` CLI による検出と収集、資産のインポート、アセスメント・TCO レポート、コスト見積もり、RaMP）
 - Migrate to Virtual Machines 5.0（VMware / Azure / AWS / VMware Engine ソース、VM と VM グループの移行、ディスク移行、image import / machine image import、CMEK、OS adaptation）
@@ -54,8 +54,21 @@ Google Cloud (GCP) への移行ツールとハイブリッド基盤のスキル�
 skills/gcp-hybrid-migration/
   SKILL.md
   references/
+    gcloud/                          # 機械生成: gcloud 593.0.0 の help（migration グループ）
+      README.md
+      migration/                     # 4 ファイル（migration-vms-<group>.md）
+        README.md
+    rest/                            # 機械生成: Discovery 由来のメソッド表（2 API）
+      README.md
+      migrationcenter/ vmmigration/
+    iam/                             # 機械生成: IAM roles-permissions（5 ファイル）
+      README.md
+      applianceactivation.md cloudmigration.md gdchardwaremanagement.md
+      migrationcenter.md vmmigration.md
+    migration-center-overview-discovery/   # 9 ページ
     migration-center-import-assets/        # 9 ページ
     migration-center-assessment-tco/       # 8 ページ
+    migration-center-planning-estimates/   # 8 ページ
     migrate-vms-overview-sources/          # 10 ページ
     migrate-vms-migrations/                # 7 ページ
     migrate-vms-disks-images/              # 7 ページ
@@ -69,28 +82,36 @@ skills/gcp-hybrid-migration/
     gdc-connected-vms-storage/             # 7 ページ
 ```
 
-手書きの 15 カテゴリが合計 139 ページ（全パート投入後の予定。本 PR の時点で収録済みは 13 カテゴリ・122 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 15 カテゴリが合計 139 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/migration/` のコマンド数: 26（リリーストラック合算）
-- `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `migrationcenter` / `vmmigration`。各メソッドの `Versions` 行で版を確認する
-- `references/iam/`（後続 PR で投入） は `applianceactivation`・`cloudmigration`・`gdchardwaremanagement`・`migrationcenter`・`vmmigration` のロールと権限
+- `references/rest/` `references/rest-schemas/`（後続 PR で投入） の API（2）: `migrationcenter` / `vmmigration`。各メソッドの `Versions` 行で版を確認する
+- `references/iam/` は `applianceactivation`・`cloudmigration`・`gdchardwaremanagement`・`migrationcenter`・`vmmigration` のロールと権限
 
 ## 探索手順
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
-2. 旧名・別名で探されたとき → StratoZone は Migration Center、Velostrata は `cloudmigration`（Migrate to Virtual Machines 4.x 世代）、Migration Center の Collector は discovery client を引く
-3. AWS 関連 → 設計ガイドと検出は `aws-migration-ec2-eks-discovery`、AWS ソースの作成は同カテゴリの `create-an-aws-source`
+2. gcloud コマンド → `references/gcloud/migration/README.md` でグループを選ぶ
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → 各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas`（メッセージ型のページは後続 PR で投入）。`<api>` は `migrationcenter` / `vmmigration`
+4. IAM ロール・権限 → `references/iam/README.md` から引く。Migrate to Virtual Machines のロールは `vmmigration`（現行）と `cloudmigration`（Velostrata 世代）の両方を確認する
+5. 旧名・別名で探されたとき → StratoZone は Migration Center、Velostrata は `cloudmigration`（Migrate to Virtual Machines 4.x 世代）、Migration Center の Collector は discovery client を引く
+6. AWS 関連 → 設計ガイドと検出は `aws-migration-ec2-eks-discovery`、AWS ソースの作成は同カテゴリの `create-an-aws-source`
 
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。載っていないコマンドは gcloud の公式リファレンス（https://docs.cloud.google.com/sdk/gcloud/reference ）、載っていない REST メソッドはその API の Discovery document（https://vmmigration.googleapis.com/$discovery/rest?version=v1 、https://vmmigration.googleapis.com/$discovery/rest?version=v1alpha1 、https://migrationcenter.googleapis.com/$discovery/rest?version=v1 、https://migrationcenter.googleapis.com/$discovery/rest?version=v1alpha1 ）、載っていないロールは IAM の公式リファレンス（https://docs.cloud.google.com/iam/docs/roles-permissions ）を引く。
+分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| `gcloud migration vms` のコマンドとフラグを調べたい | gcloud | [references/gcloud/README.md](references/gcloud/README.md) |
+| Migration Center / Migrate to VM の REST メソッド・パスを調べたい | rest | [references/rest/README.md](references/rest/README.md) |
+| Migration Center・Migrate to VM・GDC Hardware Management・Appliance Activation の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
+| Migration Center の概要・有効化・discovery client のセットアップと管理・`mcdc` CLI の要件と収集（guest discovery・IP スキャン）・サービス境界 | migration-center-overview-discovery | [references/migration-center-overview-discovery/README.md](references/migration-center-overview-discovery/README.md) |
 | Azure / VMware / データベースの検出・RVTools や CSV のインポート・サーバー追加・資産の表示・収集データのエクスポート | migration-center-import-assets | [references/migration-center-import-assets/README.md](references/migration-center-import-assets/README.md) |
 | オフラインアセスメント・TCO レポート・移行 preferences・Quick TCO Estimator・インサイト・ネットワーク依存関係レポート | migration-center-assessment-tco | [references/migration-center-assessment-tco/README.md](references/migration-center-assessment-tco/README.md) |
+| RaMP（インセンティブ・ワークロードタグ・移行計画）・コスト見積もり・アセスメントルール・DB 移行 preferences・discovery client のトラブルシュート・インポートエラー | migration-center-planning-estimates | [references/migration-center-planning-estimates/README.md](references/migration-center-planning-estimates/README.md) |
 | Migrate to VM 5.0 のアーキテクチャ・ライフサイクル・対応 OS・サービス有効化・ターゲットプロジェクト・Shared VPC・VMware / Azure ソース作成・CSV での移行作成 | migrate-vms-overview-sources | [references/migrate-vms-overview-sources/README.md](references/migrate-vms-overview-sources/README.md) |
 | VM / VM グループの移行（test-clone・cut-over）・進捗の詳細・VMware Engine ソース・Migrate Connector・OS adaptation とそのエラー | migrate-vms-migrations | [references/migrate-vms-migrations/README.md](references/migrate-vms-migrations/README.md) |
 | ディスクの移行・未接続ディスク・image import・machine image import・CMEK・トラブルシュート | migrate-vms-disks-images | [references/migrate-vms-disks-images/README.md](references/migrate-vms-disks-images/README.md) |
@@ -103,7 +124,7 @@ skills/gcp-hybrid-migration/
 | GDC connected の設置要件・ハードウェア発注（コンソール / Hardware Management API）・machines / zones / node pools・ワークロードのデプロイ | gdc-connected-order-deploy | [references/gdc-connected-order-deploy/README.md](references/gdc-connected-order-deploy/README.md) |
 | GDC connected の VM 作成と管理・VM Runtime・ディスクとイメージ・Windows VM のアクセス・ストレージ・GPU・Google Cloud サービスへの接続 | gdc-connected-vms-storage | [references/gdc-connected-vms-storage/README.md](references/gdc-connected-vms-storage/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `migration-center-overview-discovery` / `migration-center-planning-estimates`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -145,6 +166,6 @@ skills/gcp-hybrid-migration/
 - Migrate to Virtual Machines は 5.0 のドキュメント（`migrate/virtual-machines/docs/5.0`）、Kf は 2.11 系（operator v2.11.31）を収録
 - gcloud は 593.0.0 の help（グループ `migration`。2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリ（全パート投入後の予定。本 PR の時点では 13 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/` `references/rest/` `references/rest-schemas/`（後続 PR で投入） `references/iam/` は機械生成。他の 15 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
