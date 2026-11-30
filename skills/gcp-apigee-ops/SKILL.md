@@ -9,8 +9,6 @@ user-invocable: false
 
 Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲と機械生成の層は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
-
 - プロビジョニング（Console の one-click / 手順型、gcloud 版、CLI 手順 Step 1〜9、Terraform の概要、CMEK、データレジデンシー、トラブルシュート）
 - 管理（インスタンス、複数リージョン、メンテナンス、client IP 解決、ingress access ログ、Spaces、ユーザーとロール、IAM Conditions）
 - セキュリティ・ネットワーク・IAM（IAM ベースのアクセス制御、Google 認証、暗号化キー、VPC Service Controls、データマスキング、PSC、Shared VPC、NAT IP、ターゲットへの TLS）
@@ -46,6 +44,9 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 skills/gcp-apigee-ops/
   SKILL.md
   references/
+    iam/                             # 機械生成: IAM roles-permissions（apigeeconnect の 1 ファイル）
+      README.md
+      apigeeconnect.md
     apigee-provisioning/             # 12 ページ
     apigee-provisioning-cli/         # 8 ページ
     apigee-admin-instances-users/    # 8 ページ
@@ -72,14 +73,17 @@ skills/gcp-apigee-ops/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. hybrid の作業は流れ順に引く: 概要・前提（`apigee-hybrid-overview-install`）→ overrides（`apigee-hybrid-install-overrides`）→ Helm の手順（`apigee-hybrid-install-helm-charts`）→ 環境・TLS・サービスアカウント（`apigee-hybrid-install-config`）→ 運用（`apigee-hybrid-operations` / `apigee-hybrid-cassandra` / `apigee-hybrid-logging-metrics`）
-3. IAM ロール・権限（Apigee Connect）→ `references/iam/apigeeconnect.md`（後続 PR で投入）。Apigee 本体のロールは `apigee-admin-instances-users/apigee-roles-and-iam-conditions.md`
+3. IAM ロール・権限（Apigee Connect）→ `references/iam/apigeeconnect.md`。Apigee 本体のロールは `apigee-admin-instances-users/apigee-roles-and-iam-conditions.md`
 4. gcloud コマンド・REST のメソッド → 本スキルには無い。`gcp-apigee` を引く
 5. エラーや障害 → `apigee-troubleshoot-playbooks`、デバッグ → `apigee-debug-trace-antipatterns`
+
+`samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Apigee Connect の IAM ロール・権限を調べたい | iam | [references/iam/README.md](references/iam/README.md) |
 | one-click プロビジョニング・Console の手順・CMEK・データレジデンシー・Terraform・gcloud の使い始め・内部 proxy の呼び出し | apigee-provisioning | [references/apigee-provisioning/README.md](references/apigee-provisioning/README.md) |
 | CLI による Apigee のプロビジョニング（環境変数・API 有効化・peering・組織・インスタンス・環境グループ・MIG / PSC ルーティング・サンプル proxy） | apigee-provisioning-cli | [references/apigee-provisioning-cli/README.md](references/apigee-provisioning-cli/README.md) |
 | インスタンス・複数リージョン・メンテナンス・client IP・ingress access ログ・Spaces・ユーザー / ロール・IAM Conditions | apigee-admin-instances-users | [references/apigee-admin-instances-users/README.md](references/apigee-admin-instances-users/README.md) |
@@ -96,8 +100,6 @@ skills/gcp-apigee-ops/
 | Apigee Adapter for Envoy のインストール・運用・トラブルシュート・extension processor | apigee-envoy-adapter | [references/apigee-envoy-adapter/README.md](references/apigee-envoy-adapter/README.md) |
 | Debug セッション・オフライン Debug・ヘルスチェック・antipatterns・Apigee の非推奨を調べたい | apigee-debug-trace-antipatterns | [references/apigee-debug-trace-antipatterns/README.md](references/apigee-debug-trace-antipatterns/README.md) |
 | 504 / 503 のエラー・DNS 解決のタイムアウト・hybrid の API 呼び出し失敗・PSC ターゲットの接続・message processor | apigee-troubleshoot-playbooks | [references/apigee-troubleshoot-playbooks/README.md](references/apigee-troubleshoot-playbooks/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -137,6 +139,6 @@ skills/gcp-apigee-ops/
 - 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリは公式ガイド由来の手書き
+- `references/iam/` は機械生成。他の 16 カテゴリは公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している
 - 新しい hybrid の版・機能は公式ドキュメントで確認する
