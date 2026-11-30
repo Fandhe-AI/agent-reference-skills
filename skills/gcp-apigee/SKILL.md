@@ -64,7 +64,7 @@ skills/gcp-apigee/
         apigee-operations.md apigee-organizations.md apigee-products.md
     rest/                                         # 機械生成: Discovery 由来のメソッド表
       README.md
-      apigee/  # 分割投入中（2 / 3 ページ。収録済みは README 掲載分のみ）
+      apigee/
         README.md
         apigee-1.md apigee-2.md apigee-3.md
     iam/                                          # 機械生成: IAM roles-permissions
@@ -111,8 +111,6 @@ skills/gcp-apigee/
 5. IAM ロール・権限 → `references/iam/README.md`。ロールと権限索引が 3 ファイルに分かれるため全部を grep する
 6. 旧名・旧機能で探されたとき → Classic UI は Google Cloud コンソールの Apigee、`apigeectl` は Helm（`gcp-apigee-ops`）。上記「非推奨・終了」を参照
 
-分割投入中のカテゴリ（`rest/apigee`: 2 / 3 ページ）は、その README に載っているページだけが収録済み。載っていない REST メソッドはその API の Discovery document（https://apigee.googleapis.com/$discovery/rest?version=v1 ）を引く。
-
 分割投入中: メッセージ型のページ（`rest-schemas/`）も後続 PR で投入するため、それまで REST ページに名前だけ出る型は、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` か、各 API の公式 REST リファレンスで引く。
 
 ## タスク → カテゴリ マッピング
@@ -145,7 +143,7 @@ skills/gcp-apigee/
 | API products の作成・開発者とアプリの管理・API の公開・統合ポータル・monetization | apigee-publish-products-portal | [references/apigee-publish-products-portal/README.md](references/apigee-publish-products-portal/README.md) |
 | MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。一部だけ収録済み: `rest/apigee`（2 / 3 ページ）。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
