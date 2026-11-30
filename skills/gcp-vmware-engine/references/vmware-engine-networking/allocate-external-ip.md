@@ -37,9 +37,13 @@ gcloud vmware private-clouds external-addresses list \
   --location=ZONE
 ```
 
+Adapted (not in the official docs): added `--private-cloud` and `--location`, which identify the parent private cloud as in the create, list and delete examples.
+
 ```bash
 gcloud vmware private-clouds external-addresses update EXTERNAL_ADDRESS_NAME \
-  --internal-ip=IP_ADDRESS
+  --internal-ip=IP_ADDRESS \
+  --private-cloud=PRIVATE_CLOUD_ID \
+  --location=ZONE
 ```
 
 ```bash
@@ -69,6 +73,7 @@ gcloud vmware private-clouds external-addresses delete EXTERNAL_ADDRESS_NAME \
 - Outbound traffic from the external IP is allowed; set up rules to control it in NSX Manager.
 - Permissive: assigning an external IP to a VM or management appliance makes it reachable from the internet once an external access rule allows it.
 - Corrected from the official docs: the source wrote `?EXTERNAL_ADDRESS_NAME=EXTERNAL_ADDRESS_NAME`; replaced with the Discovery query parameter `externalAddressId`. The source also shows Console steps and the API list, edit (`PATCH ... ?update_mask=internal_ip`) and delete requests; omitted. Deleting: try it in a disposable project first.
+- Adapted from the official docs: the update example was `gcloud vmware private-clouds external-addresses update EXTERNAL_ADDRESS_NAME --internal-ip=IP_ADDRESS`; the gcloud 593.0.0 help takes the parent as `(EXTERNAL_ADDRESS : --location=LOCATION --private-cloud=PRIVATE_CLOUD)` and otherwise reads it from gcloud properties, so `--private-cloud` and `--location` are added to name the target explicitly.
 - Source: https://docs.cloud.google.com/vmware-engine/docs/networking/howto-allocate-external-ip (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
