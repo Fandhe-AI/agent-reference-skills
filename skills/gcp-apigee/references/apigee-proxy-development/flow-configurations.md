@@ -84,7 +84,8 @@ Conditional flows mapped to those resources use the `proxy.pathsuffix` flow vari
 ## Notes
 
 - Parenthesize expressions to change the operator precedence.
-- UI steps (Develop tab > Proxy endpoints > default > add conditional flow with Path and verb; entering `/` in Path matches any request; then attach a Quota policy to `Flow-1` so that it is enforced for `GET` requests only) are in the source; the Console steps are omitted here.
+- UI steps (Develop tab > Proxy endpoints > default > add conditional flow with Path and verb; then attach a Quota policy to `Flow-1` so that it is enforced for `GET` requests only) are in the source; the Console steps are omitted here.
+- Source inconsistency: the UI steps say "If you don't want to include a path condition, simply enter **/** in the **Path** field, as shown below. This will be matched for any request." The generated `<Condition>` is shown only as an image. The `MatchesPath` description (https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/flow-variables-and-conditions#matchespath, retrieved 2026-11-30) matches a path element by element ("The single asterisk matches one path element. The double asterisk matches one or many path elements."), so a condition `(proxy.pathsuffix MatchesPath "/")` does not match a suffix with path elements such as `/animals/cats`. Check the `<Condition>` that the UI writes in the text editor; for a flow on every `GET` request, use a verb-only condition as in Example 1.
 - With the Quota example, requests of other types do not contribute to the maximum number of requests in the Quota policy.
 - The `ProxyEndpoint` fences are shown as `text` because the source blocks contain `...` elisions; the URL fences are not XML.
 - The precedence statement (`||` above `&&`) is kept as the source writes it.
