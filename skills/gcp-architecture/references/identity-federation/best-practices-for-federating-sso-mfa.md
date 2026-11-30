@@ -56,6 +56,7 @@ SSO improves user experience, but compromised credentials then have a wider impa
 
 ## Notes
 
+- Source inconsistency: this source says to "keep the default setting to use `google.com` as the issuer and configure your external IdP to specify `google.com` as the audience in SAML assertions"; the source page https://docs.cloud.google.com/architecture/identity/single-sign-on gives `google.com` (or `google.com/a/DOMAIN`) as the Entity ID only for the legacy SAML profile, and for SAML profiles requires the "Unique entity ID of your SAML profile" (`https://accounts.google.com/samlrp/metadata?rpid=ID` or `https://accounts.google.com/samlrp/ID`, depending on the creation date). Apply the `google.com` issuer / audience recommendation, and the Issuer / audience row in Options / Props, to the legacy SAML profile only; for a SAML profile configure the IdP with the unique entity ID and ACS URL shown for that profile.
 - Source: https://docs.cloud.google.com/architecture/identity/best-practices-for-federating (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The table in Options / Props summarizes the source's prose; the source has no such table.
 - Page 4 of 4 of this source. Default Google service session length is 14 days as stated by the source.

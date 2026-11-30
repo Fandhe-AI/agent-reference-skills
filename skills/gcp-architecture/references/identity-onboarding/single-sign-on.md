@@ -121,6 +121,7 @@ In SAML 2.0 HTTP Redirect binding, the IdP and service provider don't communicat
 
 ## Notes
 
+- Example values: the example request and assertion use the values that the source's own configuration table lists for the legacy SAML profile (audience and issuer `google.com`, ACS URL under `https://www.google.com/a/`); for SAML profiles the same table requires the unique entity ID and ACS URL of the profile (`https://accounts.google.com/samlrp/...`). Do not copy `google.com` as the audience into an IdP configured for a SAML profile.
 - Source: https://docs.cloud.google.com/architecture/identity/single-sign-on (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the source says "Google does not support this flow" for IdP-initiated sign-on; the source page https://docs.cloud.google.com/architecture/identity/best-practices-for-federating (retrieved 2026-11-30) says that when single sign-on is enabled for a Cloud Identity or Google Workspace account, "all users of that account are allowed to use IdP-initiated single sign-on, including super admins", and describes mitigations for super admins. Do not assume IdP-initiated sign-on is unavailable; decide explicitly whether to allow it for super admins and apply the mitigations in best-practices-for-federating-sso-mfa.md. Cloud Identity is covered by gcp-foundation.
 - Depending on the IdP, some settings may use different names or not be configurable at all.
