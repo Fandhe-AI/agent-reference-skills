@@ -52,9 +52,9 @@ skills/gcp-api-management/
     rest/                              # 機械生成: Discovery 由来のメソッド表（2 API）
       README.md
       apigateway/ apihub/
-    rest-schemas/                      # 機械生成: メッセージスキーマ（2 API）（分割投入中: 収録済みは apigateway）
+    rest-schemas/                      # 機械生成: メッセージスキーマ（2 API）
       README.md
-      apigateway/
+      apigateway/ apihub/
     iam/                               # 機械生成: IAM roles-permissions（5 ファイル）
       README.md
       apigateway.md apigeeregistry.md apihub.md endpoints.md servicebroker.md
@@ -87,12 +87,10 @@ skills/gcp-api-management/
 
 1. 概念・手順 → 下記マッピング表でカテゴリを選び、その README.md から個別ページを特定して Read する
 2. gcloud コマンド → `references/gcloud/<group>/README.md`（`api-gateway` / `apihub` / `endpoints`）でコマンド群を選ぶ。GA・beta・alpha でコマンドが異なる
-3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/README.md` の索引で収録済みの API を確認し、その `references/rest-schemas/<api>/README.md`。`<api>` は `apigateway` / `apihub`（分割投入中: メッセージ型は `references/rest-schemas/README.md` に載っている API（`apigateway`）だけが収録済み。未収録の API と、収録済みの API でもページに無い型は、各 API の公式 REST リファレンスか、各 REST ページの Notes の `Generated from` の行にある commit 固定の Discovery document の `schemas` を引く）。Service Management / Service Control の REST は Discovery を収録していないため `service-infrastructure/` の手書きページを引く
+3. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は `apigateway` / `apihub`。Service Management / Service Control の REST は Discovery を収録していないため `service-infrastructure/` の手書きページを引く
 4. IAM ロール・権限 → `references/iam/README.md` から引く。API Gateway・API hub・Endpoints の使い方側のロールは各手書きページ（`api-access-and-backend-security.md`・`iam-roles.md`・`control-api-access.md`）にもある
 5. 旧名・別名で探されたとき → Apigee API hub は API hub、Endpoints の ESP の後継は ESPv2、Apigee Registry は IAM のみ
 6. Service Broker・Apigee Registry はガイド・gcloud・REST が無く、IAM のみ
-
-分割投入中: `references/rest-schemas/` は `apigateway` のみ収録済みで、`apihub` は後続 PR で投入する。
 
 ## タスク → カテゴリ マッピング
 
@@ -115,8 +113,6 @@ skills/gcp-api-management/
 | API hub の API・version・spec・operation・deployment の管理・spec の検証（linter）・spec boost・attribute・タグ | apihub-apis-specs-attributes | [references/apihub-apis-specs-attributes/README.md](references/apihub-apis-specs-attributes/README.md) |
 | API hub の plugin・plugin instance・curation・MCP proxy / tool / API・依存関係・insights・security score・observation | apihub-plugins-mcp-insights | [references/apihub-plugins-mcp-insights/README.md](references/apihub-plugins-mcp-insights/README.md) |
 | Service Management・Service Control・Service Consumer Management の API・サービス設定のデプロイと rollout・quota・telemetry・tenancy unit | service-infrastructure | [references/service-infrastructure/README.md](references/service-infrastructure/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `rest-schemas/apihub`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
