@@ -54,6 +54,9 @@ Google Cloud (GCP) への移行ツールとハイブリッド基盤のスキル�
 skills/gcp-hybrid-migration/
   SKILL.md
   references/
+    migrate-containers-overview-assessment/ # 11 ページ
+    migrate-containers-migration-plans/    # 7 ページ
+    migrate-containers-cli-runtime-deploy/ # 9 ページ
     kf-overview-install/                   # 15 ページ
     kf-apps-services/                      # 19 ページ
     aws-migration-ec2-eks-discovery/       # 6 ページ
@@ -61,7 +64,7 @@ skills/gcp-hybrid-migration/
     gdc-connected-vms-storage/             # 7 ページ
 ```
 
-手書きの 15 カテゴリが合計 139 ページ（全パート投入後の予定。本 PR の時点で収録済みは 5 カテゴリ・54 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 15 カテゴリが合計 139 ページ（全パート投入後の予定。本 PR の時点で収録済みは 8 カテゴリ・81 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/migration/` のコマンド数: 26（リリーストラック合算）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） の API（2）: `migrationcenter` / `vmmigration`。各メソッドの `Versions` 行で版を確認する
@@ -81,13 +84,16 @@ skills/gcp-hybrid-migration/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Migrate to Containers の概要・計画・`mcdc` VMware アセスメント・Windows 検出ツール・`m2c` の準備 / copy / analyze / generate / migrate-data・Linux コンテナのデプロイ | migrate-containers-overview-assessment | [references/migrate-containers-overview-assessment/README.md](references/migrate-containers-overview-assessment/README.md) |
+| migration plan のカスタマイズ（Linux / Tomcat / Windows IIS / WebSphere / WordPress）・Windows コンテナのビルドとクラスタ準備 | migrate-containers-migration-plans | [references/migrate-containers-migration-plans/README.md](references/migrate-containers-migration-plans/README.md) |
+| `m2c` CLI リファレンス（Linux / Windows）・enhanced runtime・`services-config.yaml`・GKE Autopilot / Cloud Run へのデプロイ・blocklist・イメージ更新・外部ボリューム | migrate-containers-cli-runtime-deploy | [references/migrate-containers-cli-runtime-deploy/README.md](references/migrate-containers-cli-runtime-deploy/README.md) |
 | Kf の概要・クイックスタート・GKE クラスタへのインストール / アップグレード・Kf CLI・依存関係・RBAC・buildpacks | kf-overview-install | [references/kf-overview-install/README.md](references/kf-overview-install/README.md) |
 | `kf push`・manifest・routes と custom domain・autoscaling・サービス（user-provided / managed / Cloud Service Broker）・Tasks・ログ・blue-green・NFS | kf-apps-services | [references/kf-apps-services/README.md](references/kf-apps-services/README.md) |
 | Amazon EC2 → Compute Engine、Amazon EKS → GKE の移行設計・AWS 資産の検出とインポート・AWS ソースの作成 | aws-migration-ec2-eks-discovery | [references/aws-migration-ec2-eks-discovery/README.md](references/aws-migration-ec2-eks-discovery/README.md) |
 | GDC connected の設置要件・ハードウェア発注（コンソール / Hardware Management API）・machines / zones / node pools・ワークロードのデプロイ | gdc-connected-order-deploy | [references/gdc-connected-order-deploy/README.md](references/gdc-connected-order-deploy/README.md) |
 | GDC connected の VM 作成と管理・VM Runtime・ディスクとイメージ・Windows VM のアクセス・ストレージ・GPU・Google Cloud サービスへの接続 | gdc-connected-vms-storage | [references/gdc-connected-vms-storage/README.md](references/gdc-connected-vms-storage/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `migration-center-overview-discovery` / `migration-center-import-assets` / `migration-center-assessment-tco` / `migration-center-planning-estimates` / `migrate-vms-overview-sources` / `migrate-vms-migrations` / `migrate-vms-disks-images` / `migrate-containers-overview-assessment` / `migrate-containers-migration-plans` / `migrate-containers-cli-runtime-deploy`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `migration-center-overview-discovery` / `migration-center-import-assets` / `migration-center-assessment-tco` / `migration-center-planning-estimates` / `migrate-vms-overview-sources` / `migrate-vms-migrations` / `migrate-vms-disks-images`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -129,6 +135,6 @@ skills/gcp-hybrid-migration/
 - Migrate to Virtual Machines は 5.0 のドキュメント（`migrate/virtual-machines/docs/5.0`）、Kf は 2.11 系（operator v2.11.31）を収録
 - gcloud は 593.0.0 の help（グループ `migration`。2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリ（全パート投入後の予定。本 PR の時点では 5 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 15 カテゴリ（全パート投入後の予定。本 PR の時点では 8 カテゴリ）は公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
