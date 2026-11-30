@@ -59,6 +59,11 @@ skills/gcp-apigee/
     apigee-flow-variables-faults/                 # 3 ページ
     apigee-deploy-environments/                   # 8 ページ
     apigee-local-dev-vscode/                      # 11 ページ
+    apigee-policies-cache-kvm/                    # 5 ページ
+    apigee-policies-mediation/                    # 3 ページ
+    apigee-policies-oauth-api-keys/               # 3 ページ
+    apigee-policies-jwt-threat-protection/        # 6 ページ
+    apigee-policies-extension-callout/            # 5 ページ
     apigee-policies-ai-llm/                       # 3 ページ
     apigee-policies-assign-message/               # 6 ページ
     apigee-advanced-api-security/                 # 6 ページ
@@ -66,7 +71,7 @@ skills/gcp-apigee/
     apigee-mcp-service-extensions/                # 5 ページ
 ```
 
-手書きの 22 カテゴリが合計 151 ページ（全パート投入後の予定。本 PR の時点で収録済みは 9 カテゴリ・61 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 22 カテゴリが合計 151 ページ（全パート投入後の予定。本 PR の時点で収録済みは 14 カテゴリ・83 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/apigee/` のコマンド数（リリーストラック合算）: 9 グループ 75 コマンド（`apis` 18 / `applications` 6 / `archives` 10 / `deployments` 6 / `developers` 6 / `environments` 5 / `operations` 4 / `organizations` 5 / `products` 15）。`archives` と `operations` は beta / alpha のみ
 - `references/rest/apigee/` は `apigee` API の 3 分割（`hybrid`・`organizations`・`projects` リソース）、`references/rest-schemas/apigee/` は 133 + 151 + 65 のスキーマ
@@ -90,13 +95,18 @@ skills/gcp-apigee/
 | フロー変数と条件・フォールトハンドリング・ポリシーエラーの扱い | apigee-flow-variables-faults | [references/apigee-flow-variables-faults/README.md](references/apigee-flow-variables-faults/README.md) |
 | UI でのプロキシの作成・編集・デプロイ・undeploy・archive deployment・環境・バックエンドの負荷分散 | apigee-deploy-environments | [references/apigee-deploy-environments/README.md](references/apigee-deploy-environments/README.md) |
 | Apigee in VS Code でのプロキシ・shared flow 開発・emulator・テスト・デプロイ・promote | apigee-local-dev-vscode | [references/apigee-local-dev-vscode/README.md](references/apigee-local-dev-vscode/README.md) |
+| ResponseCache・PopulateCache・LookupCache・KeyValueMapOperations・キャッシュキー | apigee-policies-cache-kvm | [references/apigee-policies-cache-kvm/README.md](references/apigee-policies-cache-kvm/README.md) |
+| ExtractVariables・JSON to XML・RaiseFault | apigee-policies-mediation | [references/apigee-policies-mediation/README.md](references/apigee-policies-mediation/README.md) |
+| OAuthV2・VerifyAPIKey・BasicAuthentication ポリシー | apigee-policies-oauth-api-keys | [references/apigee-policies-oauth-api-keys/README.md](references/apigee-policies-oauth-api-keys/README.md) |
+| JWT の検証・デコード・JSON threat protection・VerifyIAM・AssertCondition | apigee-policies-jwt-threat-protection | [references/apigee-policies-jwt-threat-protection/README.md](references/apigee-policies-jwt-threat-protection/README.md) |
+| JavaScript・Java callout・Python script・ServiceCallout・FlowCallout ポリシー | apigee-policies-extension-callout | [references/apigee-policies-extension-callout/README.md](references/apigee-policies-extension-callout/README.md) |
 | LLMTokenQuota・SanitizeUserPrompt・SanitizeLLMResponse（Model Armor 連携）ポリシー | apigee-policies-ai-llm | [references/apigee-policies-ai-llm/README.md](references/apigee-policies-ai-llm/README.md) |
 | AssignMessage ポリシー（Set / Add / Copy / Remove / AssignVariable / AssignTo・エラー） | apigee-policies-assign-message | [references/apigee-policies-assign-message/README.md](references/apigee-policies-assign-message/README.md) |
 | Advanced API Security の有効化・security scores・abuse detection・security actions・ベストプラクティス | apigee-advanced-api-security | [references/apigee-advanced-api-security/README.md](references/apigee-advanced-api-security/README.md) |
 | API モニタリング・analytics・カスタムレポート・アラート・fault codes・データのエクスポート・shadow API discovery | apigee-api-monitoring-analytics | [references/apigee-api-monitoring-analytics/README.md](references/apigee-api-monitoring-analytics/README.md) |
 | MCP（Model Context Protocol）の Apigee 経由での公開・ツールアクセス管理・Extension Processor（Application Load Balancer との連携） | apigee-mcp-service-extensions | [references/apigee-mcp-service-extensions/README.md](references/apigee-mcp-service-extensions/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `apigee-proxy-development` / `apigee-yaml-proxy-ai-gateway` / `apigee-policies-quota-spike-arrest` / `apigee-policies-cache-kvm` / `apigee-policies-mediation` / `apigee-policies-oauth-api-keys` / `apigee-policies-jwt-threat-protection` / `apigee-policies-extension-callout` / `apigee-policies-semantic-cache-tutorials` / `apigee-reference-proxy-config` / `apigee-reference-javascript-message-template` / `apigee-security-oauth-keys` / `apigee-publish-products-portal`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `apigee-proxy-development` / `apigee-yaml-proxy-ai-gateway` / `apigee-policies-quota-spike-arrest` / `apigee-policies-semantic-cache-tutorials` / `apigee-reference-proxy-config` / `apigee-reference-javascript-message-template` / `apigee-security-oauth-keys` / `apigee-publish-products-portal`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -104,7 +114,7 @@ skills/gcp-apigee/
 
 - `gcp-apigee-ops` — Apigee hybrid のインストール・運用・トラブルシュート・IAM・ネットワーク、`apigeectl` から Helm への移行、debug / trace の運用
 - `gcp-api-management` — API Gateway・Cloud Endpoints・API hub（Apigee のデプロイ連携を含む API hub 側）
-- `gcp-hybrid-migration`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） / `gcp-vmware-engine` — 移行・VMware 系。Apigee の開発とは別面
+- `gcp-hybrid-migration` / `gcp-vmware-engine` — 移行・VMware 系。Apigee の開発とは別面
 - `gcp-networking` / `gcp-load-balancing` — VPC・PSC・Application Load Balancer。Apigee Extension Processor が使う load balancer / traffic extension の製品側の設定は `gcp-load-balancing`
 - `gcp-security` — Cloud Armor・KMS・Secret Manager・IAP
 - `gcp-security-compliance` — Model Armor（Apigee のポリシーから呼び出す製品側の設定）・Security Command Center
@@ -137,7 +147,7 @@ skills/gcp-apigee/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin。個別ページの Notes の retrieved 日付で確認する）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリ（全パート投入後の予定。本 PR の時点では 9 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 22 カテゴリ（全パート投入後の予定。本 PR の時点では 14 カテゴリ）は公式ガイド由来の手書き
 - `gcloud apigee` は `archives` と `operations` が beta / alpha のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・ポリシー・機能は公式 reference で確認する
