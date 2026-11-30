@@ -32,6 +32,8 @@ APIGEE_HELM_CHARTS_HOME/
 
 `create-service-account` is not on your `PATH`; call it by its location in the charts tree above. `APIGEE_HELM_CHARTS_HOME` must be set to the Helm charts directory first (the Download the Helm charts step sets it with `export APIGEE_HELM_CHARTS_HOME="${PWD}"`; see the `apigee-hybrid-install-config` category).
 
+`PATH_TO_apigee-org_CHART_DIR` is the `apigee-org` chart directory, that is `${APIGEE_HELM_CHARTS_HOME}/apigee-org`; the key file is written there so that `serviceAccountPath` below can name it relative to that chart.
+
 Production:
 
 Adapted (not in the official docs): `--env prod --profile apigee-mart` replaced by `--prod apigee-mart`, because the `create-service-account` reference documents no `--env` or `--profile` flag and creates a single production service account from the name passed to `--prod`. The bare `create-service-account` is replaced by its path under `${APIGEE_HELM_CHARTS_HOME}`.
@@ -54,19 +56,23 @@ Adapted (not in the official docs): `--env non-prod` replaced by `--non-prod` an
 
 ### Reference the key in `overrides.yaml` (production)
 
-Adapted (not in the official docs): the key path is `PATH_TO_apigee-org_CHART_DIR/PROJECT_ID-apigee-mart.json`, the file the `create-service-account` command above downloads, instead of `path_to_apigee-mart.json`.
+`serviceAccountPath` is relative to the `apigee-org` chart directory, so give only the file name of the key that `create-service-account` wrote into that directory with `--dir` (or `service-accounts/FILE_NAME.json` if you put it in a subdirectory). Do not include the chart directory itself.
+
+Adapted (not in the official docs): the key path is `PROJECT_ID-apigee-mart.json`, the file the `create-service-account` command above downloads into the `apigee-org` chart directory, instead of `path_to_apigee-mart.json`.
 
 ```yaml
 connectAgent:
-  serviceAccountPath: PATH_TO_apigee-org_CHART_DIR/PROJECT_ID-apigee-mart.json
+  serviceAccountPath: PROJECT_ID-apigee-mart.json
 
 mart:
-  serviceAccountPath: PATH_TO_apigee-org_CHART_DIR/PROJECT_ID-apigee-mart.json
+  serviceAccountPath: PROJECT_ID-apigee-mart.json
 ```
 
-For non-production use `PATH_TO_apigee-org_CHART_DIR/PROJECT_ID-apigee-non-prod.json` in both properties.
+For non-production use `PROJECT_ID-apigee-non-prod.json` in both properties.
 
 ### Apply
+
+Run the command from `${APIGEE_HELM_CHARTS_HOME}`, because `apigee-org/` is relative to the Helm charts directory.
 
 ```bash
 helm upgrade ORG_NAME apigee-org/ \
@@ -84,8 +90,8 @@ helm upgrade ORG_NAME apigee-org/ \
 
 | Overrides property | Value |
 |---|---|
-| `connectAgent.serviceAccountPath` | Path to the MART key file |
-| `mart.serviceAccountPath` | Path to the MART key file |
+| `connectAgent.serviceAccountPath` | Path to the MART key file, relative to the `apigee-org` chart directory |
+| `mart.serviceAccountPath` | Path to the MART key file, relative to the `apigee-org` chart directory |
 
 ## Notes
 
@@ -99,6 +105,7 @@ helm upgrade ORG_NAME apigee-org/ \
 - Corrected from the official docs: the source also passes `--profile apigee-mart`, which is not in the `create-service-account` flag table either. That reference says a single production service account is named after the name passed to `--prod` ("`--prod apigee-cassandra` creates a service account named `apigee-cassandra`"), and that `--non-prod` "creates a single service account with all the IAM roles bound to it" named `apigee-non-prod` (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account). The production command therefore uses `--prod apigee-mart`, and the non-production command drops `--profile`.
 - Corrected from the official docs: the source names the key files `apigee-mart.json` and `apigee-non-prod.json` (and uses `path_to_apigee-mart.json` in the overrides), but the `create-service-account` reference lists the files it downloads as `PROJECT_ID-apigee-mart.json` (production) and `PROJECT_ID-apigee-non-prod.json` (non-production) (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/create-service-account, retrieved 2026-11-30); the table and overrides use those names.
 - Left out: the source's example block that begins with a `...` line and shows `serviceAccountPath: /apigee/hybrid/helm-charts/apigee-org/apigee-mart.json`.
+- Source inconsistency: that example gives an absolute path that includes the chart directory, while the overrides page says "Provide the names with the path relative to the chart directory" and comments `mart.serviceAccountPath` with "Provide the path relative to the apigee-org chart directory." (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides, retrieved 2026-11-30). This page follows the relative-path rule.
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/mart-service-account (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

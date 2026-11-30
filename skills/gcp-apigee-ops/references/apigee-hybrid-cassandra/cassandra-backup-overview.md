@@ -24,6 +24,8 @@ cassandra:
     ...
 ```
 
+`SA_JSON_FILE_PATH` is the path to the backup service account key file, relative to the `apigee-datastore` chart directory (for example `myproject-apigee-cassandra.json`), as the backup scheduling page (schedule-cassandra-backup-gcs.md) requires.
+
 ## Options / Props
 
 ### Backup methods
@@ -44,6 +46,7 @@ cassandra:
 
 ## Notes
 
+- The chart-relative rule for `serviceAccountPath` comes from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/schedule-cassandra-backup-gcs (retrieved 2026-11-30): "The path must be relative to the apigee-datastore chart directory."
 - Applies to Apigee hybrid v1.17.
 - Components other than Cassandra (MART, Controller and Watcher, Istio, Runtime / Sync / UDCA, Telemetry, Cert manager, Redis) are stateless; reinstalling them with the existing overrides is sufficient during recovery.
 - Do not store backups on a Kubernetes node inside the hybrid cluster (nodes can be autoscaled, the host filesystem deleted, instances terminated). Use a network volume mount on a highly available server.

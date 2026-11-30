@@ -30,8 +30,12 @@ defaults:
 
 ### Create an encoded key
 
+The command stores the key in `ENCRYPTION_KEY` instead of printing it, so the key does not appear on the terminal or in logs. Write the value into the overrides file without printing it (for example, let the shell expand `${ENCRYPTION_KEY}` when it writes the file), and keep the overrides file readable only by you, because it then holds the key. Run the command again for each key you need.
+
+Adapted (not in the official docs): the key is stored in `ENCRYPTION_KEY` with command substitution instead of being printed.
+
 ```bash
-head -c 32 /dev/random | openssl base64
+ENCRYPTION_KEY="$(head -c 32 /dev/random | openssl base64)"
 ```
 
 ### Apply the key changes
@@ -94,6 +98,7 @@ The source also shows per-org and per-environment overrides (`kmsEncryptionKey`,
 
 ## Notes
 
+- Adapted from the official docs: the source creates the key with `head -c 32 /dev/random | openssl base64`, which prints the key to standard output; the page stores it in `ENCRYPTION_KEY` with command substitution so the key is not shown on the terminal or kept in logs.
 - Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.
 - Applies to Apigee hybrid v1.17. The default keys are Base64-encoded, stored in the runtime plane as Kubernetes Secrets and used with AES-128 encryption; they are under your control and the hybrid management plane never knows them. They are applied to all new components.
 - Irreversible: "If you change the encryption keys after the runtime is created in your cluster, previously encrypted data can no longer work (it cannot be decrypted); only new data added after the change will be encrypted and function as expected. For this reason, Apigee hybrid does not support key rotation for these keys." Change keys only when you first install Apigee hybrid into a new cluster. Once runtime data is encrypted you cannot later change the keys.

@@ -10,6 +10,8 @@ How to enable Workload Identity Federation for GKE for Apigee hybrid v1.17 so hy
 
 Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HELM_CHARTS_HOME`, set when you downloaded the charts; see the `apigee-hybrid-install-config` category), because the chart paths such as `apigee-datastore/` are relative to it.
 
+The commands on this page expand the shell variables `PROJECT_ID`, `ORG_NAME`, `ENV_NAME`, `NAMESPACE`, `CLUSTER_NAME` and `CLUSTER_LOCATION` (see the table in Options / Props), so export them before you run the commands.
+
 ### Prepare: overrides, gcloud project and cluster
 
 Required `overrides.yaml` setting for all installations (production installations also need `connectAgent.gsa`, `envs[].gsa.runtime`, `envs[].gsa.synchronizer`, `guardrails.gsa`, `logger.gsa`, `mart.gsa`, `metrics.gsa`, `watcher.gsa`, and `mintTaskScheduler.gsa` when using Monetization on v1.15.1 and later; non-production installations set `gcp.workloadIdentity.gsa`):
