@@ -4,13 +4,30 @@ source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-char
 
 # Install the Apigee hybrid charts with WIF for GKE: datastore and telemetry
 
-This page applies to **Apigee hybrid v1.17** installations that use Workload Identity Federation (WIF) for GKE. It covers the charts whose steps differ from the Kubernetes Secrets / JSON / Vault variant: datastore (Cassandra backup bindings) and telemetry (logger and metrics bindings). In these charts the order is: dry run, set up the service account bindings printed in the **NOTES** section of the dry-run output, install the chart, (datastore only) annotate the Kubernetes service account that the chart created, verify. Run the commands from `APIGEE_HELM_CHARTS_HOME`.
+This page applies to **Apigee hybrid v1.17** installations that use Workload Identity Federation (WIF) for GKE. It covers the charts whose steps differ from the Kubernetes Secrets / JSON / Vault variant: datastore (Cassandra backup bindings) and telemetry (logger and metrics bindings). For a fresh install, step 1 first binds the guardrails Google service account (GSA) to its Kubernetes service account (KSA), before the operator install. In the datastore and telemetry charts the order is: dry run, set up the service account bindings printed in the **NOTES** section of the dry-run output, install the chart, (datastore only) annotate the Kubernetes service account that the chart created, verify. Run the commands from `APIGEE_HELM_CHARTS_HOME`.
 
 ## Signature / Usage
 
 ### 1. Install Apigee Operator/Controller
 
-Unchanged: the same four commands (dry run, install, `helm ls -n APIGEE_NAMESPACE`, `kubectl -n APIGEE_NAMESPACE get deploy apigee-controller-manager`) as in step 1 of the Kubernetes Secrets page. This step requires elevated cluster permissions.
+Fresh installs only: before the operator install, bind the guardrails GSA to the KSA `apigee-operator-guardrails-sa`. Get the email address of the guardrails GSA and use it for `GSA_EMAIL`; the `guardrails` stanza of `overrides.yaml` must hold the same address (`guardrails.gsa`, see install-create-overrides.md in the `apigee-hybrid-install-overrides` category).
+
+Adapted (not in the official docs): the install page has no guardrails binding step; this list command is taken from the Workload Identity Federation for GKE page, and the shell variable expansion is double-quoted.
+
+```bash
+gcloud iam service-accounts list --project "${PROJECT_ID}" --filter "apigee"
+```
+
+Adapted (not in the official docs): the install page has no guardrails binding step; this binding is added unchanged from the Workload Identity Federation for GKE page, which runs it before the operator `helm upgrade`.
+
+```bash
+gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
+  --role roles/iam.workloadIdentityUser \
+  --member "serviceAccount:PROJECT_ID.svc.id.goog[APIGEE_NAMESPACE/apigee-operator-guardrails-sa]" \
+  --project PROJECT_ID
+```
+
+Then run the same four commands (dry run, install, `helm ls -n APIGEE_NAMESPACE`, `kubectl -n APIGEE_NAMESPACE get deploy apigee-controller-manager`) as in step 1 of the Kubernetes Secrets page. This step requires elevated cluster permissions.
 
 ### 2. Install Apigee datastore
 
@@ -208,6 +225,7 @@ Redis (`apigee-redis/`) and ingress manager (`apigee-ingress-manager/`) are unch
 
 | Chart | Kubernetes service account (KSA) | Google service account placeholder (Production) | Google service account placeholder (Non-prod) |
 | --- | --- | --- | --- |
+| operator (fresh installs) | `apigee-operator-guardrails-sa` | `GSA_EMAIL` (for example `apigee-guardrails@myproject.iam.gserviceaccount.com`) | `GSA_EMAIL` (the source shows no Non-prod variant) |
 | datastore | `apigee-cassandra-default` | `CASSANDRA_SERVICE_ACCOUNT_EMAIL` | `NON_PROD_SERVICE_ACCOUNT_EMAIL` |
 | telemetry | `apigee-logger-apigee-telemetry` | `LOGGER_SERVICE_ACCOUNT_EMAIL` | `apigee-non-prod@my-project.iam.gserviceaccount.com` in the source's Non-prod `NOTES:` example (no template shown) |
 | telemetry | `apigee-metrics-sa` | `METRICS_SERVICE_ACCOUNT_EMAIL` | `NON_PROD_SERVICE_ACCOUNT_EMAIL` |
@@ -216,6 +234,7 @@ Redis (`apigee-redis/`) and ingress manager (`apigee-ingress-manager/`) are unch
 
 - Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Corrected from the official docs: the source's WIF for GKE tab installs the `apigee-operator` chart without a guardrails binding. The Workload Identity Federation for GKE page says "Guardrails are intended for fresh installs of Apigee hybrid.", "To configure your installation with Workload Identity Federation for GKE to use guardrails during installation, you need to manually set up the binding before running the `helm upgrade` command." and "When you run the `helm upgrade` command for the `apigee-operator` chart, the chart will create a guardrails pod to test if the required APIs are enabled for your project. If any required APIs are not enabled, the pod will fail and the installation will stop." (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke, retrieved 2026-11-30), so step 1 adds that page's list command and binding (and the `guardrails.gsa` requirement of its `guardrails` stanza) before the operator install. The list command's `${PROJECT_ID}` is double-quoted.
 - The source says "There should be two commands" for the datastore (one `gcloud ... add-iam-policy-binding` and one `kubectl annotate`) and "two commands" for telemetry (the Logger and Metrics bindings).
 - Adapted from the official docs: the command templates wrote the namespace literally as `apigee` in `[apigee/...]` while the Helm commands use `APIGEE_NAMESPACE`; the templates use `[APIGEE_NAMESPACE/...]` as the Workload Identity Federation for GKE page does ("`serviceAccount:PROJECT_ID.svc.id.goog[APIGEE_NAMESPACE/apigee-cassandra-default]`", https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke, retrieved 2026-11-30). The `NOTES:` sample outputs keep `apigee`, as printed for the default namespace.
 - Adapted from the official docs: the source lists the `kubectl annotate serviceaccount apigee-cassandra-default` commands before `helm upgrade datastore ... --install`. The Workload Identity Federation for GKE page says "`apigee-cassandra-default` is the name of the Kubernetes service account for the Cassandra pods created by the `apigee-datastore` chart" (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/enable-workload-identity-gke), and `kubectl annotate` fails when the object does not exist, so the page runs the annotation after the install. Whether the Cassandra backup job must be restarted to pick up the annotation is not stated by the source.
