@@ -1,0 +1,68 @@
+---
+source: https://docs.cloud.google.com/migrate/kf/docs/2.11/install#clean_up
+---
+
+# Kf install clean up
+
+The clean-up steps of the Kf 2.11 install page. They remove all the components created in the "Create and prepare a new GKE cluster" section: the Google service account, IAM policy bindings, the container image repository, Kf itself and, optionally, the GKE cluster.
+
+## Signature / Usage
+
+Delete the Google service account:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud iam service-accounts delete "${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com"
+```
+
+Delete IAM policy bindings:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud projects remove-iam-policy-binding "${CLUSTER_PROJECT_ID}" \
+    --member="serviceAccount:${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
+    --role="roles/iam.serviceAccountAdmin"
+gcloud projects remove-iam-policy-binding "${CLUSTER_PROJECT_ID}" \
+    --member="serviceAccount:${CLUSTER_NAME}-sa@${CLUSTER_PROJECT_ID}.iam.gserviceaccount.com" \
+    --role="roles/monitoring.metricWriter"
+```
+
+Delete the container image repository:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud artifacts repositories delete "${CLUSTER_NAME}" \
+  --location="${COMPUTE_REGION}"
+```
+
+Uninstall Kf:
+
+```bash
+kubectl patch kfsystem kfsystem \
+  --type='json' \
+  -p="[{'op': 'replace', 'path': '/spec/kf', 'value': {'enabled': false, }}]"
+```
+
+(Optional) Delete the GKE cluster:
+
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+
+```bash
+gcloud container clusters delete "${CLUSTER_NAME}" --zone "${CLUSTER_LOCATION}"
+```
+
+## Notes
+
+- Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
+- Destructive: these commands delete the service account, its IAM bindings, the Artifact Registry repository with its images, Kf and (optionally) the whole cluster. Try them in a disposable project first.
+- Source inconsistency: the IAM binding removal lists `roles/iam.serviceAccountAdmin`, but the install steps grant `projects/${CLUSTER_PROJECT_ID}/roles/serviceAccountUpdater`, `roles/monitoring.metricWriter` and `roles/logging.logWriter`; the source's clean-up removes only `roles/monitoring.metricWriter` of those. Kept as written.
+- The uninstall patch contains `'enabled': false, }` with a trailing comma exactly as the source writes it; kept verbatim.
+- Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/install#clean_up (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [install.md](./install.md)
+- [install-kf-and-dependencies.md](./install-kf-and-dependencies.md)
