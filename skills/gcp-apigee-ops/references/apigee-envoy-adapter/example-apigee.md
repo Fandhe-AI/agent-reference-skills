@@ -36,20 +36,24 @@ TOKEN=$(gcloud auth print-access-token)
 
 Provision (not upgrading). For Apigee hybrid, add `--namespace $NAMESPACE`:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the output is written to a new mode 600 file created by `mktemp` (`CONFIG_TMP`) and then renamed to `config.yaml`, so `config.yaml` is mode 600 even if it already existed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
+CONFIG_TMP="$(mktemp ./config.yaml.XXXXXX)" && \
 ./apigee-remote-service-cli provision --organization "${ORG}" --environment "${ENV}" \
-     --runtime "${RUNTIME}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > config.yaml
+     --runtime "${RUNTIME}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > "${CONFIG_TMP}" && \
+mv -f "${CONFIG_TMP}" config.yaml
 ```
 
 Provision when upgrading an existing adapter (adds `--force-proxy-install`, which replaces the Apigee proxy with the latest proxy). For Apigee hybrid, add `--namespace $NAMESPACE`:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the output is written to a new mode 600 file created by `mktemp` (`CONFIG_TMP`) and then renamed to `config.yaml`, so `config.yaml` is mode 600 even if it already existed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
+CONFIG_TMP="$(mktemp ./config.yaml.XXXXXX)" && \
 ./apigee-remote-service-cli provision --force-proxy-install --organization "${ORG}" --environment "${ENV}" \
-     --runtime "${RUNTIME}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > config.yaml
+     --runtime "${RUNTIME}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > "${CONFIG_TMP}" && \
+mv -f "${CONFIG_TMP}" config.yaml
 ```
 
 The generated `config.yaml` begins with this ConfigMap (the source's sample), followed by two Secrets (policy secret and analytics secret) and a ServiceAccount. For Apigee hybrid, apply it to the cluster where Apigee hybrid is installed.
@@ -82,7 +86,7 @@ Adapted (not in the official docs): Shell variable expansions are double-quoted 
 "${REMOTE_SERVICE_HOME}/apigee-remote-service-envoy" -c config_file_path/config.yaml
 ```
 
-On Docker, with the local `config.yaml` mounted as `/config.yaml`:
+On Docker, with the local `config.yaml` mounted as `/config.yaml`. The image runs as a non-root user and the provision commands above create `config.yaml` with mode 600, so give the user the container runs as read access to the file first:
 
 ```bash
 docker run -v ./config.yaml:/config.yaml google/apigee-envoy-adapter:v2.0.3
@@ -154,9 +158,9 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/headers -H "HOST:
 - Not verified: the Apigee predefined roles page (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists no role named "API Creator" or "Deployer"; the role names are copied as the source writes them.
 - Analytics credentials: by default the adapter looks for default service account credentials in your Google Cloud project to send analytics data to Apigee. To use another service account, it must have the `apigee.analyticsAgent` role and its key is referenced in the provisioning command.
 - Upgrading: you must add `--force-proxy-install` to `provision`; this flag forces the Apigee proxy to be replaced with the latest proxy.
-- The Docker image runs as a non-root user; make sure it is granted read permission to the `config.yaml` file. The source says to use the latest version; the images shown are tagged `v2.0.3`.
+- The Docker image runs as a non-root user; make sure it is granted read permission to the `config.yaml` file (the file is mode 600 and readable only by its owner, so grant read access to the user the container runs as). The source says to use the latest version; the images shown are tagged `v2.0.3`.
 - Adapted from the official docs: the source runs `TOKEN=$(gcloud auth print-access-token);echo $TOKEN`; the `echo` is removed so the access token is not printed to the terminal or captured in logs.
-- The generated `config.yaml` contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect the file, so treat it as a credential.
+- The generated `config.yaml` contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect the file, so treat it as a credential. The commands write the output to a new file created by `mktemp` in the current directory and rename it to `config.yaml`: `mktemp` creates a new file that only the owner can read and write (mode 600), and the rename keeps that mode, whereas `> config.yaml` (or `umask 077`) keeps the mode of an existing `config.yaml`.
 - The test call must include the `HOST` header set to the remote service host that was set in the API product. Configure an API product and get an API key as described in [operation.md](./operation.md).
 - Uninstall: remove the adapter wherever it runs (natively or on Docker); delete the **remote-service** and **remote-token** proxies from your Apigee environment(s); remove unused API products or operations used by the Envoy adapter use cases. These deletions are irreversible; try them in a disposable project first.
 - The source links Step 1 of the Apigee hybrid `v1.14` install ("Create a cluster") as the place the hybrid cluster was created.

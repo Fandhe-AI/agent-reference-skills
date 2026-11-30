@@ -34,20 +34,24 @@ export AX_SERVICE_ACCOUNT=analytics_service_account  ## Optional
 
 Provision (not upgrading):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the output is written to a new mode 600 file created by `mktemp` (`CONFIG_TMP`) and then renamed to `config.yaml`, so `config.yaml` is mode 600 even if it already existed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
+CONFIG_TMP="$(mktemp ./config.yaml.XXXXXX)" && \
 ./apigee-remote-service-cli provision --organization "${ORG}" --environment "${ENV}" \
-     --runtime "${RUNTIME}" --namespace "${NAMESPACE}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > config.yaml
+     --runtime "${RUNTIME}" --namespace "${NAMESPACE}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > "${CONFIG_TMP}" && \
+mv -f "${CONFIG_TMP}" config.yaml
 ```
 
 Provision when upgrading an existing adapter:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the output is written to a new mode 600 file created by `mktemp` (`CONFIG_TMP`) and then renamed to `config.yaml`, so `config.yaml` is mode 600 even if it already existed. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
+CONFIG_TMP="$(mktemp ./config.yaml.XXXXXX)" && \
 ./apigee-remote-service-cli provision --force-proxy-install --organization "${ORG}" --environment "${ENV}" \
-     --runtime "${RUNTIME}" --namespace "${NAMESPACE}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > config.yaml
+     --runtime "${RUNTIME}" --namespace "${NAMESPACE}" --analytics-sa "${AX_SERVICE_ACCOUNT}" --token "${TOKEN}" > "${CONFIG_TMP}" && \
+mv -f "${CONFIG_TMP}" config.yaml
 ```
 
 The generated `config.yaml` begins with this ConfigMap (the source's sample; the file is followed by the Secrets and ServiceAccount described below):
@@ -191,7 +195,7 @@ kubectl delete -f "${CLI_HOME}/samples/envoyfilter-sidecar.yaml"
 - Not verified: the Apigee predefined roles page (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists no role named "API Creator" or "Deployer"; the role names in the Roles row are copied as the source writes them.
 - Upgrading: add `--force-proxy-install` to `provision`; it forces the Apigee proxy to be replaced with the latest proxy.
 - Adapted from the official docs: the source runs `TOKEN=$(gcloud auth print-access-token);echo $TOKEN`; the `echo` is removed so the access token is not printed to the terminal or captured in logs.
-- The command output is redirected to `config.yaml`, which contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect it, so treat it as a credential.
+- The command output is redirected to `config.yaml`, which contains Kubernetes Secret manifests (`remote-service.key`, `client_secret.json`); the source does not say how to protect it, so treat it as a credential. The commands write the output to a new file created by `mktemp` in the current directory and rename it to `config.yaml`: `mktemp` creates a new file that only the owner can read and write (mode 600), and the rename keeps that mode, whereas `> config.yaml` (or `umask 077`) keeps the mode of an existing `config.yaml`.
 - The source applies the configuration to the cluster created in Step 1 of the Apigee hybrid `v1.14` install ("Create a cluster").
 - Deprecated: the "With ASM" step is kept as the source writes it. Anthos Service Mesh is now Cloud Service Mesh (see `gcp-gke`), and the Apigee hybrid release notes list "Support for customer-installed Anthos Service Mesh deprecated" for hybrid v1.9.0 (https://docs.cloud.google.com/apigee/docs/hybrid/release-notes, retrieved 2026-11-30).
 - Istio injection in the `default` namespace is required for the sidecar deployment; all instructions assume the `default` namespace.
