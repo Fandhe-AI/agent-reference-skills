@@ -10,3 +10,10 @@
 | gcloud apihub apis list | 2 commands (alpha, ga); apihub apis list … | [apihub-apis-list.md](./apihub-apis-list.md) |
 | gcloud apihub apis update (part 1) | apihub apis update | [apihub-apis-update-1.md](./apihub-apis-update-1.md) |
 | gcloud apihub apis update (part 2) | alpha apihub apis update | [apihub-apis-update-2.md](./apihub-apis-update-2.md) |
+| gcloud apihub apis versions create | 2 commands (alpha, ga); apihub apis versions create … | [apihub-apis-versions-create.md](./apihub-apis-versions-create.md) |
+| gcloud apihub apis versions delete | 2 commands (alpha, ga); apihub apis versions delete … | [apihub-apis-versions-delete.md](./apihub-apis-versions-delete.md) |
+| gcloud apihub apis versions describe | 2 commands (alpha, ga); apihub apis versions describe … | [apihub-apis-versions-describe.md](./apihub-apis-versions-describe.md) |
+| gcloud apihub apis versions list | 2 commands (alpha, ga); apihub apis versions list … | [apihub-apis-versions-list.md](./apihub-apis-versions-list.md) |
+| gcloud apihub apis versions operations | 10 commands (alpha, ga); apihub apis versions operations create … | [apihub-apis-versions-operations.md](./apihub-apis-versions-operations.md) |
+| gcloud apihub apis versions specs (part 1) | 6 commands (ga); apihub apis versions specs create … | [apihub-apis-versions-specs-1.md](./apihub-apis-versions-specs-1.md) |
+| gcloud apihub apis versions specs (part 2) | 8 commands (alpha, ga); apihub apis versions specs update … | [apihub-apis-versions-specs-2.md](./apihub-apis-versions-specs-2.md) |
