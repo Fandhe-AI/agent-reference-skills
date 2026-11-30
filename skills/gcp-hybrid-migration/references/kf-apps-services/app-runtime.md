@@ -101,7 +101,7 @@ A JSON object containing metadata about the App.
 | `name` | `string` | The `binding_name` if it exists; otherwise the `instance_name`. |
 | `label` | `string` | The name of the service offering. |
 | `tags` | `string[]` | Strings an app can use to identify a service instance. |
-| `plan` | `string[]` | The service plan selected when the service instance was created. |
+| `plan` | `string` | The service plan selected when the service instance was created. |
 | `credentials` | `object` | The service-specific credentials needed to access the service instance. |
 
 ### VCAP_APPLICATION fields
@@ -123,7 +123,7 @@ A JSON object containing metadata about the App.
 - Use the `tags` field to discover services in your App rather than filtering by plan or label, so implementations and providers can be swapped per environment.
 - `credentials` is often an object with string keys and values, but the values are allowed to be any type (Open Service Broker API spec).
 - Fields in Cloud Foundry's `VCAP_APPLICATION` not supported in Kf: CF-specific and deprecated fields (`cf_api`, `host`, `users`), plus `application_version` (identical to `version`), `organization_id`, `organization_name`, `space_id`, `start` (identical to `started_at`), `started_at_timestamp` (identical to `state_timestamp`).
-- Source inconsistency: the schematic `VCAPService` block writes `"plan": string,`, while the field table writes `` | `plan` | `string[]` | The service plan selected when the service instance was created. ``. Both are kept as the source writes them; a single plan name is a string.
+- Corrected from the official docs: the source's field table gives `plan` the type `string[]`. The schematic `VCAPService` block on the same page writes `"plan": string,`, and the `kf vcap-services` output on the NFS page (https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/nfs-getting-started, retrieved 2026-11-30; see [nfs-getting-started.md](./nfs-getting-started.md)) shows `"plan": "existing"`, a single string, so the table uses `string`.
 - The `VCAPServices` and `VCAPService` blocks in the source are schematic (`[...]`, type names instead of values), so they are in `text` fences.
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/app-runtime (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 

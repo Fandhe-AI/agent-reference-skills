@@ -119,7 +119,7 @@ Fields marked with a dagger are unique to Kf.
 | `memory` | `quantity` | The amount of RAM for the app. Defaults to 1GiB. |
 | `cpu` † | `quantity` | The amount of CPU for the application. Defaults to 100m (1/10th of a CPU). |
 | `instances` | `int` | The number of instances to run. Defaults to 1. |
-| `routes` | `object` | A list of routes the app should listen on (see Route fields). |
+| `routes` | `object[]` | A list of routes the app should listen on (see Route fields). |
 | `no-route` | `boolean` | If true, the application will not be routable. |
 | `random-route` | `boolean` | If true, the app gets a random route. |
 | `timeout` | `int` | Seconds to wait for the app to become healthy. |
@@ -128,7 +128,7 @@ Fields marked with a dagger are unique to Kf.
 | `command` | `string` | The command that starts the app; passed to the container entrypoint if supplied. |
 | `entrypoint` † | `string` | Overrides the app container's entrypoint. |
 | `args` † | `string[]` | Overrides the arguments of the app container. |
-| `ports` † | `object` | Ports to expose on the container. The first entry is the default port. |
+| `ports` † | `object[]` | Ports to expose on the container. The first entry is the default port. |
 | `metadata` | `object` | Additional tags for applications and their underlying resources. |
 
 ### Docker fields
@@ -171,6 +171,7 @@ Fields marked with a dagger are unique to Kf.
 - Kf's metadata overrides custom metadata for certain resources so that routing and logging keep working.
 - Kf doesn't currently support TCP port-based routing. Use a Kubernetes LoadBalancer to expose a TCP port to the Internet. Ports are available on the cluster internal App address `<app-name>.<space>`.
 - Known differences from Cloud Foundry manifests: Kf does not support deprecated CF manifest fields (all root-level fields other than `applications`, and routing fields); `docker.username` (v2 manifest field) is not supported; Kf does not auto-detect ports for Docker containers.
+- Corrected from the official docs: the source's field table gives `routes` and `ports` the type `object`, while their descriptions say "A list of routes" and "A list of ports" and the manifest examples on this page write both as YAML lists (`- route: ...`, `- port: 8080`). The table uses `object[]` (a list of Route / Port objects).
 - Source: https://docs.cloud.google.com/migrate/kf/docs/2.11/how-to/manifest (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
