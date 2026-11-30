@@ -35,7 +35,7 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 
 - **Endpoints Frameworks v1（App Engine standard 環境）**: 「Cloud Endpoints Frameworks v1 (App Engine standard environment) \| August 2, 2017 \| September 3, 2018」（deprecated / shut down）。範囲は Frameworks v1 のみで、Cloud Endpoints（OpenAPI / gRPC と ESP / ESPv2）と Endpoints Frameworks v2 は継続（`endpoints-operations-frameworks/known-issues.md`（後続 PR で投入））
 - **Cloud Endpoints Portal**: 「Cloud Endpoints Portal was deprecated as an API documentation tool for Cloud Endpoints on March 21, 2022.」で 2023-03-21 に shut down。ガイドは持たず、`control-api-access.md` の Notes に出る
-- **API hub（機能単位）**: 「The Vertex AI Extensions feature is no longer supported in API hub as of **September 8, 2025**.」、Apigee・Apigee hybrid plugin の pull-based ingestion は「no longer supported ... as of **July 31, 2025**」（既存の plugin は 2025-08 から push-based へ自動移行）。Apigee proxy deployment の属性も deprecated。API hub 本体は継続（`apihub-overview-provision/plugins.md`（後続 PR で投入） ほか）
+- **API hub（機能単位）**: 「The Vertex AI Extensions feature is no longer supported in API hub as of **September 8, 2025**.」、Apigee・Apigee hybrid plugin の pull-based ingestion は「no longer supported ... as of **July 31, 2025**」（既存の plugin は 2025-08 から push-based へ自動移行）。Apigee proxy deployment の属性も deprecated。API hub 本体は継続（`apihub-overview-provision/plugins.md` ほか）
 - **Open Service Broker for Google Cloud（`servicebroker`）**: lifecycle の記録は deprecated で、日付は無し。SAP のガイドが「The Cloud Service Broker (`cloud-service-broker`) replaced the Open Service Broker for Google Cloud (`gcp-service-broker`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）) as the service broker for Cloud Foundry.」と書く。IAM ページのみ収録
 - **Apigee Registry（`apigeeregistry`）**: ロールは Preview（Beta）で、廃止の告知は確認できていない（lifecycle の status は unconfirmed）。IAM ページのみ収録
 - **周辺の終了**: Container Registry は 2025-03-18 に shut down（`about-cloud-endpoints.md` の Notes。`gcr.io` の Artifact Registry 上のホストは影響なしと原文にある。担当は `gcp-devops`）。Endpoints Frameworks が使う App Engine standard の Python 2.7 / Java 8 は、`gcp-run` の support schedule で End of support 2024-01-31 / Deprecated 2026-01-31 / Decommissioned 2027-01-31（Frameworks の各ページの Notes）
@@ -46,12 +46,15 @@ Google Cloud (GCP) の API 管理（Apigee 本体を除く）のスキル。収�
 skills/gcp-api-management/
   SKILL.md
   references/
+    api-gateway-overview-deploy/       # 10 ページ
     api-gateway-openapi-grpc/          # 12 ページ
     api-gateway-auth-ops/              # 10 ページ
     api-gateway-mcp-streaming-api-hub/ # 10 ページ
+    apihub-overview-provision/         # 14 ページ
+    apihub-apis-specs-attributes/      # 9 ページ
 ```
 
-手書きの 13 カテゴリが合計 141 ページ（全パート投入後の予定。本 PR の時点で収録済みは 3 カテゴリ・32 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 13 カテゴリが合計 141 ページ（全パート投入後の予定。本 PR の時点で収録済みは 6 カテゴリ・65 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/`（後続 PR で投入） のコマンド数（リリーストラック合算）: `api-gateway` 75（api-configs 15 / apis 24 / gateways 24 / operations 12）、`apihub` 168（alpha と GA）、`endpoints` 46（configs 6 / operations 9 / quota 4（alpha のみ）/ services 27）。`apihub` の長いコマンド群は `-1` / `-2`（`apis update`・`specs`・`deployments`・`plugins instances`）に分割されている
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は `apigateway`（v1 / v1beta）と `apihub`（v1）。`rest-schemas/apihub/` は `apihub-1.md` / `apihub-2.md` の 2 ファイル
@@ -73,11 +76,14 @@ skills/gcp-api-management/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| API Gateway の概要・デプロイモデル・開発環境・API / API config / gateway の作成・クイックスタート・バックエンドの IAM・カスタムドメイン | api-gateway-overview-deploy | [references/api-gateway-overview-deploy/README.md](references/api-gateway-overview-deploy/README.md) |
 | API Gateway の OpenAPI 2.0 / 3.x 拡張（`x-google-*`）・制限・OpenAPI 3.x への移行・パステンプレート・バックエンドへのデータ受け渡し・gRPC・Endpoints の OpenAPI を載せる | api-gateway-openapi-grpc | [references/api-gateway-openapi-grpc/README.md](references/api-gateway-openapi-grpc/README.md) |
 | API Gateway の認証（API key・service account・JWT）・ロードバランサ（serverless NEG）・マルチリージョン・監視・ログ・トラブルシューティング | api-gateway-auth-ops | [references/api-gateway-auth-ops/README.md](references/api-gateway-auth-ops/README.md) |
 | API Gateway の MCP・model routing・streaming・監査ログ・API hub 連携・App Engine バックエンド | api-gateway-mcp-streaming-api-hub | [references/api-gateway-mcp-streaming-api-hub/README.md](references/api-gateway-mcp-streaming-api-hub/README.md) |
+| API hub の概要・リソースの概念・プロビジョニング（CLI / Terraform / CMEK）・IAM・VPC Service Controls・プロジェクトの関連付け・検索・plugin・attribute | apihub-overview-provision | [references/apihub-overview-provision/README.md](references/apihub-overview-provision/README.md) |
+| API hub の API・version・spec・operation・deployment の管理・spec の検証（linter）・spec boost・attribute・タグ | apihub-apis-specs-attributes | [references/apihub-apis-specs-attributes/README.md](references/apihub-apis-specs-attributes/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `api-gateway-overview-deploy` / `endpoints-overview-openapi` / `endpoints-openapi-espv2-deploy` / `endpoints-espv2-config-auth` / `endpoints-grpc` / `endpoints-operations-frameworks` / `apihub-overview-provision` / `apihub-apis-specs-attributes` / `apihub-plugins-mcp-insights` / `service-infrastructure`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `gcloud` / `rest` / `rest-schemas` / `iam` / `endpoints-overview-openapi` / `endpoints-openapi-espv2-deploy` / `endpoints-espv2-config-auth` / `endpoints-grpc` / `endpoints-operations-frameworks` / `apihub-plugins-mcp-insights` / `service-infrastructure`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -122,6 +128,6 @@ skills/gcp-api-management/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（2026-11-30 生成。グループ `api-gateway` / `apihub` / `endpoints`。`apihub` は GA と alpha）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 13 カテゴリ（全パート投入後の予定。本 PR の時点では 3 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 13 カテゴリ（全パート投入後の予定。本 PR の時点では 6 カテゴリ）は公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す。公式のプレースホルダー（`PROJECT_ID` 等）は原文のまま残している
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・モデル・機能は公式 reference で確認する
