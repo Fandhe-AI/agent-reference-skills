@@ -78,7 +78,8 @@ Assumes revision 16 of proxy `weatherapi` in organization `mycompany`, environme
 ## Notes
 
 - In ResponseCache, one configuration defines the key for both caching and retrieval. In PopulateCache and LookupCache, each policy must have identical `<CacheKey>` elements so a retrieved value matches the one stored.
-- The ResponseCache policy can optionally append values from the response Accept header to the key.
+- The ResponseCache policy can optionally append values of the `Accept`, `Accept-Encoding`, `Accept-Language` and `Accept-Charset` request headers to the key (`<UseAcceptHeader>`).
+- Source inconsistency: this page says the ResponseCache policy can append "values from the response Accept header", while the `<UseAcceptHeader>` element reference (https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/response-cache-policy#UseAcceptHeader, retrieved 2026-11-30) says "Apigee uses the `Accept`, `Accept-Encoding`, `Accept-Language` and `Accept-Charset` request headers when calculating the cache key." The note above follows the element reference.
 - A shared scope or prefix lets one InvalidateCache policy call invalidate every value sharing that prefix.
 - `request.querystring` inserts the whole parameter string literally; if parameter order varies between requests (`param1=value1&param2=value2` vs `param2=value2&param1=value1`) the keys differ.
 - `<Scope>` values range from broad to narrow (`Global` to `Exclusive`); `Exclusive` is the default and has minimal risk of namespace collisions.

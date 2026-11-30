@@ -142,6 +142,7 @@ Error code prefix: N/A. The policy throws no runtime errors; fault variables and
 - The source also shows a video, antipattern and best-practice links, and per-error "Fix" links (their link text is empty in the twin); the example request URLs are omitted.
 - Distance: the general purpose PopulateCache / LookupCache / InvalidateCache policies are on separate pages; this policy is for backend responses.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/response-cache-policy (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Source inconsistency: the `<UseAcceptHeader>` element reference and the cache-key section say the cache key is appended with values from "response Accept headers", while the same element reference says "Apigee uses the `Accept`, `Accept-Encoding`, `Accept-Language` and `Accept-Charset` request headers when calculating the cache key." The table above follows the request-header sentence.
 
 ## Related
 
