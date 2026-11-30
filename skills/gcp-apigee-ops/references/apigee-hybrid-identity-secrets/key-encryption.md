@@ -14,6 +14,8 @@ Run the `helm` commands on this page from your Helm charts directory (`APIGEE_HE
 
 ### Replace the default keys
 
+Replace the default keys only when you first install Apigee hybrid into a new cluster: the source says "If you want to change the default encryption keys, do so when you initially install Apigee hybrid into a new cluster", because data encrypted with the old keys can no longer be decrypted after a change (see Notes). On a running installation, keep the keys in use; when you move them to another store such as Vault, copy the existing values unchanged (storing-secrets-in-vault.md).
+
 Copy this stanza into the overrides file and set Base64-encoded keys (see "Create an encoded key" below):
 
 ```yaml

@@ -142,11 +142,13 @@ kubectl apply -f "${CLI_HOME}/samples/envoyfilter-sidecar.yaml"
 
 ### Test the installation
 
-From the `curl` shell, call the service again without a key (rejected with `403 Forbidden`), then with a key:
+From the `curl` shell, call the service again without a key (rejected with `403 Forbidden`), then with a key (expect `200`; httpbin's `/headers` echoes the request headers, including the key, so only the status code is printed):
+
+Adapted (not in the official docs): `-i` replaced by `-s -o /dev/null -w '%{http_code}\n'`, so the response that echoes the `x-api-key` header is not printed.
 
 ```bash
 export APIKEY=YOUR_API_KEY
-curl -i httpbin.default.svc.cluster.local/headers -H "x-api-key: $APIKEY"
+curl -s -o /dev/null -w '%{http_code}\n' httpbin.default.svc.cluster.local/headers -H "x-api-key: $APIKEY"
 ```
 
 ### Uninstall
@@ -183,6 +185,7 @@ kubectl delete -f "${CLI_HOME}/samples/envoyfilter-sidecar.yaml"
 
 ## Notes
 
+- Adapted from the official docs: the source calls httpbin's `/headers` with the API key and `-i`, which prints the response; `/headers` returns the request headers, and the source's sample output shows the key in `X-Api-Key` and `X-Apigee-Clientid`. Only the HTTP status is printed here.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Self-signed certificates: if your hybrid runtime installation is configured with self-signed TLS certificates for the virtual host, the source says you must use the `--insecure` flag with the `provision` command. This skips certificate verification for the provisioning call to the runtime; the source does not show the full command with the flag.
 - Not verified: the Apigee predefined roles page (https://docs.cloud.google.com/iam/docs/roles-permissions/apigee, retrieved 2026-11-14) lists no role named "API Creator" or "Deployer"; the role names in the Roles row are copied as the source writes them.

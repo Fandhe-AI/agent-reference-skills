@@ -32,10 +32,10 @@ Adapted (not in the official docs): the response is written to a file created wi
 
 Pass the token to Envoy in the Authorization header. `JWT` holds the token from either command above; do not reuse `TOKEN` from the example pages, which holds a Google OAuth access token:
 
-Adapted (not in the official docs): the bearer token variable is `JWT` instead of `TOKEN`, so a Google access token set earlier is not sent through Envoy to the target.
+Adapted (not in the official docs): the bearer token variable is `JWT` instead of `TOKEN`, so a Google access token set earlier is not sent through Envoy to the target, and `-i` is replaced by `-s -o /dev/null -w '%{http_code}\n'`, because httpbin's `/headers` returns the request headers it receives, which can include the `Authorization` header with the token.
 
 ```bash
-curl localhost:8080/httpbin/headers -i -H "Authorization:Bearer ${JWT}"
+curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/httpbin/headers -H "Authorization:Bearer ${JWT}"
 ```
 
 If Envoy rejects the token with `Jwks remote fetch has failed`, check that the `remote_jwks` URI in the Envoy configuration is valid and reachable by Envoy and that the certificates were set when you installed the Apigee proxy. A GET on the URI should return valid JSON. The source uses `/remote-service/certs` here, while the hybrid example checks `/remote-token/certs`; call the `remote_jwks` URI from your own Envoy configuration:
@@ -211,6 +211,7 @@ tenant:
 
 ## Notes
 
+- Adapted from the official docs: the source sends the token to httpbin's `/headers` with `-i`, which prints the response; `/headers` returns the request headers it receives, which can include `Authorization: Bearer` with the token. Only the HTTP status is printed here (a successful status when Envoy accepts the token).
 - Adapted from the official docs: the source runs `apigee-remote-service-cli token create -c config.yaml --id $KEY --secret $SECRET` and the `curl https://org-env.apigee.net/remote-token/token ...` call, which both write the new token to standard output. The page stores the CLI output in `JWT` with command substitution and writes the `curl` response to a file created with `umask 077`, so the token is not shown on the terminal or kept in logs. The source shows neither output format.
 - Adapted from the official docs: the source runs `apigee-remote-service-cli` by its bare name; it is not on `PATH` after the download in getting-started.md, so the commands call `"${CLI_HOME}/apigee-remote-service-cli"`, as the other commands on this page do.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).

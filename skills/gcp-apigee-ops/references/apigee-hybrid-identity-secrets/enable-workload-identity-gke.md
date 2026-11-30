@@ -70,23 +70,25 @@ gcloud container node-pools update NODE_POOL_NAME \
 
 For `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env`, a `helm upgrade` with `--dry-run` (or `--dry-run=server`) prints the `gcloud iam service-accounts add-iam-policy-binding` and `kubectl annotate serviceaccount` commands under `NOTES:`. Run those commands.
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, `--hide-secret` is added to the `helm upgrade` dry run, so the Kubernetes Secrets that the chart renders are not printed.
 
 ```bash
 helm upgrade datastore apigee-datastore/ \
   --namespace "${NAMESPACE}" \
   -f OVERRIDES_FILE \
-  --dry-run=server
+  --dry-run=server \
+  --hide-secret
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the Helm release name of the `apigee-env` chart is written `ENV_RELEASE_NAME`, separate from the environment name passed to `--set env`, as on the Helm chart installation page.
+Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing. Also, the Helm release name of the `apigee-env` chart is written `ENV_RELEASE_NAME`, separate from the environment name passed to `--set env`, as on the Helm chart installation page. Also, `--hide-secret` is added to the `helm upgrade` dry run, so the Kubernetes Secrets that the chart renders are not printed.
 
 ```bash
 helm upgrade ENV_RELEASE_NAME apigee-env/ \
   --namespace "${NAMESPACE}" \
   --set env="${ENV_NAME}" \
   -f OVERRIDES_FILE \
-  --dry-run
+  --dry-run \
+  --hide-secret
 ```
 
 Run the `--dry-run` commands for all four charts (`apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env` for each environment), then run the printed commands. Sample of the printed commands (Cassandra):
@@ -222,6 +224,7 @@ gcloud iam service-accounts add-iam-policy-binding GSA_EMAIL \
 
 ## Notes
 
+- Adapted from the official docs: `--hide-secret` is added to the `helm upgrade --dry-run` commands. The Helm v3 `helm upgrade` reference says "The --dry-run flag will output all generated chart manifests, including Secrets which can contain sensitive values. To hide Kubernetes Secrets use the --hide-secret flag." and lists "--hide-secret  hide Kubernetes Secrets when also using the --dry-run flag" (https://github.com/helm/helm-www/blob/894e9827b5f52e0a547c6f754317cb9304f85bbe/versioned_docs/version-3/helm/helm_upgrade.md, retrieved 2026-11-30).
 - Adapted from the official docs: the source's apply step upgrades only `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env`, although its own Guardrails section binds the GSA "before running `helm upgrade` for the `apigee-operator` chart"; `helm upgrade operator apigee-operator/` (from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30) is added first.
 - Source inconsistency: the overrides set `gcp.workloadIdentity.enabled`, which the configuration property reference lists for the `apigee-operator`, `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env` charts (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref, retrieved 2026-11-30), while the source's apply step for existing installs upgrades only `apigee-datastore`, `apigee-telemetry`, `apigee-org` and `apigee-env`; kept as the source writes it.
 - Adapted from the official docs: the `apigee-env` release is written `ENV_RELEASE_NAME` instead of `ENV_NAME`. `ENV_RELEASE_NAME` is the Helm release name you installed the environment chart with; the Helm chart installation page says it is usually the same as `ENV_NAME`, but it must differ from the environment group's release name when an environment and an environment group share a name (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-helm-charts, retrieved 2026-11-30). `--set env=` still takes the environment name.

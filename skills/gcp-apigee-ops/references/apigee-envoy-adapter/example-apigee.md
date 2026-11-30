@@ -116,11 +116,13 @@ Without an API key the call is rejected with `403 Forbidden`:
 curl -i http://localhost:8080/headers -H "HOST:httpbin.org"
 ```
 
-With the key (200 status and a list of headers, including the `X-Apigee-*` headers the adapter adds):
+With the key the call returns `200`. In the source the response is a list of headers, including the `X-Apigee-*` headers the adapter adds; httpbin's `/headers` echoes the request headers, so that body also contains the API key. The command below prints only the status code. The sample configuration is for the public `httpbin.org` service, so the API key is also sent to that third-party host: use the key of a test app created for this check, and revoke it or delete the app afterwards.
+
+Adapted (not in the official docs): `-i` replaced by `-s -o /dev/null -w '%{http_code}\n'`, so the response that echoes the `x-api-key` header is not printed.
 
 ```bash
 export APIKEY=YOUR_API_KEY
-curl -i http://localhost:8080/headers -H "HOST:httpbin.org" -H "x-api-key: $APIKEY"
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/headers -H "HOST:httpbin.org" -H "x-api-key: $APIKEY"
 ```
 
 ## Options / Props
@@ -145,6 +147,7 @@ curl -i http://localhost:8080/headers -H "HOST:httpbin.org" -H "x-api-key: $APIK
 
 ## Notes
 
+- Adapted from the official docs: the source calls httpbin's `/headers` with the API key and `-i`, which prints the response; `/headers` returns the request headers, and the source's sample output shows the key in `X-Api-Key` and `X-Apigee-Clientid`. Only the HTTP status is printed here. Because the target is the public `httpbin.org`, a test key that is revoked after the check is used.
 - Adapted from the official docs: unquoted shell variable expansions in the commands are double-quoted (`"${VAR}"`).
 - Prerequisites: the Remote Service and CLI downloaded as in [getting-started.md](./getting-started.md); the Google Cloud SDK (`gcloud`) and `kubectl` installed; for the native Envoy run, an Envoy binary.
 - Roles: if you are not an owner of the Google Cloud project associated with the Apigee organization, your user account needs either the **Apigee Organization Admin** role, or both the **API Creator** and **Deployer** roles.
