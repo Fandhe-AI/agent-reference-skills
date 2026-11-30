@@ -46,7 +46,10 @@ Google Cloud (GCP) の Apigee 運用側のスキル。収録範囲は次のと�
 skills/gcp-apigee-ops/
   SKILL.md
   references/
+    apigee-provisioning/             # 12 ページ
+    apigee-provisioning-cli/         # 8 ページ
     apigee-admin-instances-users/    # 8 ページ
+    apigee-security-networking-iam/  # 10 ページ
     apigee-hybrid-overview-install/  # 9 ページ
     apigee-hybrid-install-overrides/ # 1 ページ
     apigee-hybrid-install-helm-charts/ # 8 ページ
@@ -60,7 +63,7 @@ skills/gcp-apigee-ops/
     apigee-debug-trace-antipatterns/ # 12 ページ
 ```
 
-手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 12 カテゴリ・113 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
+手書きの 16 カテゴリが合計 152 ページ（全パート投入後の予定。本 PR の時点で収録済みは 15 カテゴリ・143 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ直下の `README.md` は索引表。`gcloud/` `rest/` `rest-schemas/` は本スキルに無い。
 
 ## 探索手順
 
@@ -76,7 +79,10 @@ skills/gcp-apigee-ops/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| one-click プロビジョニング・Console の手順・CMEK・データレジデンシー・Terraform・gcloud の使い始め・内部 proxy の呼び出し | apigee-provisioning | [references/apigee-provisioning/README.md](references/apigee-provisioning/README.md) |
+| CLI による Apigee のプロビジョニング（環境変数・API 有効化・peering・組織・インスタンス・環境グループ・MIG / PSC ルーティング・サンプル proxy） | apigee-provisioning-cli | [references/apigee-provisioning-cli/README.md](references/apigee-provisioning-cli/README.md) |
 | インスタンス・複数リージョン・メンテナンス・client IP・ingress access ログ・Spaces・ユーザー / ロール・IAM Conditions | apigee-admin-instances-users | [references/apigee-admin-instances-users/README.md](references/apigee-admin-instances-users/README.md) |
+| IAM 制御・Google 認証・CMEK・VPC Service Controls・データマスキング・PSC・Shared VPC・NAT IP・TLS | apigee-security-networking-iam | [references/apigee-security-networking-iam/README.md](references/apigee-security-networking-iam/README.md) |
 | hybrid のアーキテクチャ・対応プラットフォーム・前提条件・クラスタ作成・namespace・cert-manager・CRD | apigee-hybrid-overview-install | [references/apigee-hybrid-overview-install/README.md](references/apigee-hybrid-overview-install/README.md) |
 | hybrid の overrides ファイル（認証方式別テンプレート） | apigee-hybrid-install-overrides | [references/apigee-hybrid-install-overrides/README.md](references/apigee-hybrid-install-overrides/README.md) |
 | hybrid の Helm インストール手順・WIF（GKE / 他プラットフォーム）での chart 設定 | apigee-hybrid-install-helm-charts | [references/apigee-hybrid-install-helm-charts/README.md](references/apigee-hybrid-install-helm-charts/README.md) |
@@ -89,7 +95,7 @@ skills/gcp-apigee-ops/
 | Apigee Adapter for Envoy のインストール・運用・トラブルシュート・extension processor | apigee-envoy-adapter | [references/apigee-envoy-adapter/README.md](references/apigee-envoy-adapter/README.md) |
 | Debug セッション・オフライン Debug・ヘルスチェック・antipatterns・Apigee の非推奨を調べたい | apigee-debug-trace-antipatterns | [references/apigee-debug-trace-antipatterns/README.md](references/apigee-debug-trace-antipatterns/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-provisioning` / `apigee-provisioning-cli` / `apigee-security-networking-iam` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `iam` / `apigee-troubleshoot-playbooks`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -107,7 +113,7 @@ skills/gcp-apigee-ops/
 - `gcp-gke` — GKE・Fleet・Google Distributed Cloud。hybrid のクラスタ作成は各ページの範囲のみ
 - `gcp-run` — Cloud Run・Cloud Tasks 等
 - `gcp-devops` — Cloud Build・Artifact Registry（hybrid の Helm chart の取得元）
-- `gcp-iac` — Terraform on Google Cloud・Infrastructure Manager。Apigee の Terraform の概要は `apigee-provisioning/terraform-overview.md`（後続 PR で投入）
+- `gcp-iac` — Terraform on Google Cloud・Infrastructure Manager。Apigee の Terraform の概要は `apigee-provisioning/terraform-overview.md`
 - `gcp-databases-relational` — Cloud SQL・AlloyDB・Spanner（hybrid の Cassandra とは別）
 - `gcp-observability` — Cloud Logging・Cloud Monitoring・Managed Service for Prometheus。hybrid のログ・メトリクスの設定は本スキル
 - `gcp-architecture` — 設計ガイド
@@ -129,6 +135,6 @@ skills/gcp-apigee-ops/
 - 取得日: 2026-11-30（手書きガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いページは取得日で pin。hybrid は v1.17 の URL）、2026-11-14（IAM roles-permissions の `apigeeconnect`）
 - gcloud 593.0.0 と Discovery document（`google-api-python-client` v2.202.0、commit `ff24987`）は `gcp-apigee` 側で使用。本スキルに gcloud・REST の生成ページは無い
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 12 カテゴリ）は公式ガイド由来の手書き
+- `references/iam/`（後続 PR で投入） は機械生成。他の 16 カテゴリ（全パート投入後の予定。本 PR の時点では 15 カテゴリ）は公式ガイド由来の手書き
 - 公式ページ間の記述の食い違い（`apigeectl` の非推奨時期、Classic UI の終了日と取得日の前後関係）は本文を原文どおりに残し、各ページの `## Notes` に `Source inconsistency:` として記している
 - 新しい hybrid の版・機能は公式ドキュメントで確認する
