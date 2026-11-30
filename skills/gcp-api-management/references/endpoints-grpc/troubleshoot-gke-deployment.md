@@ -1,0 +1,114 @@
+---
+source: https://docs.cloud.google.com/endpoints/docs/grpc/troubleshoot-gke-deployment
+---
+
+# Troubleshooting Endpoints deployments on GKE and Kubernetes (gRPC)
+
+Troubleshooting techniques for Endpoints deployments on Google Kubernetes Engine (GKE) and Kubernetes: a failed `kubectl create -f gke.yaml`, missing metrics and logs, reading Extensible Service Proxy (ESP) logs, a service name mismatch (`Fetching service config failed`), checking the ESP configuration files, and the Endpoints status page.
+
+## Signature / Usage
+
+### Failed in `kubectl create -f gke.yaml`
+
+```bash
+gcloud auth login
+gcloud auth application-default login
+```
+
+```bash
+gcloud container clusters create CLUSTER_NAME
+```
+
+```bash
+gcloud container clusters get-credentials CLUSTER_NAME
+```
+
+### Access ESP logs
+
+```text
+kubectl get pod
+
+NAME                       READY     STATUS    RESTARTS   AGE
+esp-echo-174578890-x09gl   2/2       Running   2          21s
+```
+
+```bash
+kubectl logs POD_NAME -c CONTAINER_NAME
+```
+
+```bash
+kubectl logs esp-echo-174578890-x09gl -c esp
+```
+
+### Verify the service name (`Fetching service config failed`)
+
+```yaml
+containers:
+- name: esp
+  image: gcr.io/endpoints-release/endpoints-runtime:1
+  args: [
+    "--http_port=8081",
+    "--backend=127.0.0.1:8080",
+    "--service=SERVICE_NAME",
+    "--rollout_strategy=managed"
+  ]
+```
+
+```bash
+kubectl create -f deployment.yaml
+```
+
+If the incorrect name is in `api_config.yaml`, delete the service, correct the `name` property and redeploy:
+
+```bash
+gcloud endpoints services delete SERVICE_NAME
+```
+
+```bash
+gcloud endpoints services deploy api_descriptor.pb api_config.yaml api_config_http.yaml
+```
+
+### Check configuration files and the status page
+
+```bash
+kubectl exec -ti -c CONTAINER_NAME POD_NAME bash
+```
+
+```bash
+curl http://localhost:8090/endpoints_status
+```
+
+```text
+"serviceConfigRollouts": {
+    "rolloutId": "2017-08-09r27",
+    "percentages": {
+         "2017-08-09r26": "100"
+    }
+}
+```
+
+## Options / Props
+
+| Item | Detail |
+|------|--------|
+| `etc/nginx/endpoints/nginx.conf` | the `nginx` config file with ESP directives |
+| `etc/nginx/endpoints/service.jso` | the service configuration file (spelled `service.jso` in the source) |
+| `localhost:8090/endpoints_status` | status page; `rolloutId` is the service configuration ID that ESP is using when `rollout_strategy` is `managed` |
+| Missing metrics and logs | check that all required services are enabled and all required permissions are granted (see the Kubernetes Engine getting-started page) |
+
+## Notes
+
+- Service name check: the `--service` value in `deployment.yaml` must match the host name in the `name` property of `api_config.yaml`.
+- Destructive: deleting the service with `gcloud endpoints services delete` takes 30 days for the service to be deleted from Google Cloud, and you cannot reuse the service name during this time. Within those 30 days the service can be restored with `gcloud endpoints services undelete` (see [restore-managed-service.md](../endpoints-operations-frameworks/restore-managed-service.md)). Try this in a disposable project first.
+- Suspected error left as written: the source writes the service configuration file as `service.jso` and the directory as `etc/nginx/endpoints/` (no leading slash).
+- Suspected error left as written: `kubectl exec -ti -c CONTAINER_NAME POD_NAME bash` is written without `--` before the command, as in the source; no verification source here settles whether current `kubectl` accepts it.
+- The status page step also requires installing `curl` in the container; the source links https://curl.haxx.se/download.html.
+- The source shows ESP (container `gcr.io/endpoints-release/endpoints-runtime:1`), not ESPv2.
+- Not shown: the Console cluster-creation option and the duplicate `kubectl exec` block for the status page.
+- Distance: GKE clusters and `gcloud container` are in `gcp-gke`.
+- Source: https://docs.cloud.google.com/endpoints/docs/grpc/troubleshoot-gke-deployment (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+
+## Related
+
+- [deploy-endpoints-config.md](./deploy-endpoints-config.md)
+- [configure-endpoints.md](./configure-endpoints.md)
