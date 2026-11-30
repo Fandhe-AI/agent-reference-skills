@@ -55,11 +55,11 @@ skills/gcp-vmware-engine/
     vmware-engine-networking/               # 9 ページ
     vmware-engine-dns-internet-nfs/         # 6 ページ
     vmware-engine-workloads-monitoring/     # 10 ページ
-    vmware-engine-security-dr-blueprints/   # 8 ページ
+    vmware-engine-security-dr-blueprints/   # 6 ページ
     vmware-solution-vcf/                    # 8 ページ
 ```
 
-手書きの 8 カテゴリが合計 67 ページ（全パート投入後の予定。本 PR の時点で収録済みは 8 カテゴリ・65 ページで、残りは後続 PR で投入）（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
+手書きの 8 カテゴリが合計 65 ページ（各カテゴリに README.md あり）。各カテゴリ・API 直下の `README.md` は索引表。
 
 - `references/gcloud/vmware/` は `gcloud vmware` の 88 コマンド（リリーストラック合算）。ファイルは `vmware-<group>.md`（announcements / datastores / dns-bind-permission / locations / network-peerings / network-policies / networks / node-types / operations / private-clouds-* / private-connections）
 - `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） は `vmwareengine` API の 1 本
@@ -129,6 +129,6 @@ skills/gcp-vmware-engine/
 - 取得日: 2026-11-30（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（IAM roles-permissions）
 - gcloud は 593.0.0 の help（グループ `vmware`、2026-11-30 生成）、REST は `google-api-python-client` v2.202.0 同梱の Discovery document（commit `ff24987`）
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリ（全パート投入後の予定。本 PR の時点では 8 カテゴリ）は公式ガイド由来の手書き
+- `references/gcloud/`（後続 PR で投入） `references/rest/`（後続 PR で投入） `references/rest-schemas/`（後続 PR で投入） `references/iam/`（後続 PR で投入） は機械生成。他の 8 カテゴリは公式ガイド由来の手書き
 - 一部の公式の例は安全性・正しさのために修正した場合、コードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に元の記述を残す
 - Discovery の説明文の誤りは REST ページの Notes で訂正している。新しいメソッド・機能は公式 reference で確認する
