@@ -161,24 +161,27 @@ gcloud compute ssl-certificates describe CERTIFICATE \
 
 Create a proxy-only subnet (one time only per Google Cloud project for any Envoy-based regional load balancer):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the proxy-only subnet is named `PROXY_ONLY_SUBNET_NAME` instead of `SUBNET_NAME`, so that `SUBNET_NAME` names the NEG subnet in both variants. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-gcloud compute networks subnets create SUBNET_NAME \
+gcloud compute networks subnets create PROXY_ONLY_SUBNET_NAME \
       --purpose=REGIONAL_MANAGED_PROXY --role=ACTIVE \
       --region="${RUNTIME_LOCATION}" --network=NETWORK_NAME \
       --range=100.0.0.0/24 --project="${PROJECT_ID}"
 ```
 
-Get the service attachment (same request as above), then create the NEG:
+Get the service attachment (same request as above), then create the NEG in the same network as the proxy-only subnet and the forwarding rule (`NETWORK_NAME`), with `SUBNET_NAME`, a subnet of that network in `RUNTIME_LOCATION` other than the proxy-only subnet:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): `--network=NETWORK_NAME` and `--subnet=SUBNET_NAME` are added, as in the global variant's NEG command. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud compute network-endpoint-groups create NEG_NAME \
     --network-endpoint-type=private-service-connect \
     --psc-target-service=TARGET_SERVICE \
-    --region="${RUNTIME_LOCATION}" --project="${PROJECT_ID}"
+    --region="${RUNTIME_LOCATION}" \
+    --network=NETWORK_NAME \
+    --subnet=SUBNET_NAME \
+    --project="${PROJECT_ID}"
 ```
 
 Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
@@ -266,8 +269,9 @@ Point your domain at the load balancer, as in the global variant: make sure the 
 |------|-------------|
 | `NEG_NAME` | Name for the network endpoint group. |
 | `TARGET_SERVICE` | The service attachment to connect to; use the `serviceAttachment` value returned by the instance request, for example `projects/bfac7497a40c32a12p-tp/regions/us-west1/serviceAttachments/apigee-us-west1-crw7`. |
-| `NETWORK_NAME` | Optional. Network in which the NEG or proxy-only subnet is created; if omitted, the `default` project network is used. If you specify `--network` for the NEG you must also specify `--subnet`. The regional forwarding rule uses the same network as the proxy-only subnet. |
-| `SUBNET_NAME` | NEG: subnet for private connectivity to the producer; it needs only one IP and only one PSC NEG is needed per region for Apigee. Regional variant: the name of the proxy-only subnet. |
+| `NETWORK_NAME` | Optional. Network in which the NEG or proxy-only subnet is created; if omitted, the `default` project network is used. If you specify `--network` for the NEG you must also specify `--subnet`. In the regional variant the NEG, the proxy-only subnet and the forwarding rule use the same network. |
+| `SUBNET_NAME` | NEG subnet (both variants): subnet for private connectivity to the producer; it needs only one IP and only one PSC NEG is needed per region for Apigee. In the regional variant it is a subnet of `NETWORK_NAME` in `RUNTIME_LOCATION`, not the proxy-only subnet (whose addresses are reserved for the load balancer's Envoy proxies). |
+| `PROXY_ONLY_SUBNET_NAME` | Regional variant: the name of the proxy-only subnet (`SUBNET_NAME` in the source). |
 | `PROJECT_ID` | The project already associated with your Apigee organization, or a project in the `consumerAcceptList` given when the runtime instance was created. |
 | `DOMAIN` | Domain name of your load balancer (Google-managed certificate). Use the environment group hostname (`ENV_GROUP_HOSTNAME`) and point its DNS A record at the load balancer address. |
 | `LB_CERT` / `LB_PRIVATE_KEY` | Paths to the PEM certificate and private key files of a self-managed certificate. |
@@ -282,7 +286,7 @@ Point your domain at the load balancer, as in the global variant: make sure the 
 - Restrictions: the global external HTTP(S) load balancer (classic) is not supported for this configuration; limits apply to the number of projects that can connect to an Apigee instance through PSC and to PSC NEG connections per project; if a project is removed from `consumerAcceptList`, existing PSC NEGs in it keep working but new NEGs are rejected, so delete existing NEGs or recreate the Apigee instance (which recreates the service attachment).
 - In the global variant the PSC NEG is regional while all other load balancing components are global. Using Google-managed certificates is recommended because Google Cloud obtains, manages and renews them.
 - Source inconsistency: the regional external LB self-managed certificate note reads "Google-managed certificates are not supported by the internal regional load balancer", copied from the internal section; it appears in the regional external section of the source.
-- Source inconsistency: the global NEG command uses `--network` / `--subnet` placeholders (`NETWORK_NAME` / `SUBNET_NAME`) while the regional NEG command shows neither; copied as written.
+- Adapted from the official docs: the source's global NEG command passes `--network=NETWORK_NAME` / `--subnet=SUBNET_NAME`, while its regional NEG command passes neither, although its regional proxy-only subnet and (on this page) forwarding rule use `NETWORK_NAME`. The regional NEG command adds both flags so the NEG is in the load balancer's network. The source's global-variant `NETWORK_NAME` description says: "(Optional) Name of the network in which the NEG is created. If you omit this parameter, the `default` project network is used." The gcloud 593.0.0 help for `gcloud compute network-endpoint-groups create` says of both flags: "For Private Service Connect NEGs, you can optionally specify --network and --subnet if --psc-target-service points to a published service." (the first paragraph of the same `--network` help also says the field "cannot be set for NEGs with networkEndpointType set to SERVERLESS or PRIVATE_SERVICE_CONNECT"; the source's global variant and the later paragraph both pass it for a PSC NEG, and gcloud 593.0.0 parses the command). `SUBNET_NAME` is not the proxy-only subnet: the proxy-only subnets page (https://docs.cloud.google.com/load-balancing/docs/proxy-only-subnets, retrieved 2026-11-17; see `gcp-load-balancing`) describes a proxy-only subnet as a pool of IP addresses reserved exclusively for the Envoy proxies of Envoy-based load balancers. The source's regional proxy-only subnet placeholder `SUBNET_NAME` is renamed `PROXY_ONLY_SUBNET_NAME`, so that `SUBNET_NAME` is the NEG subnet in both variants.
 - Omitted from the source: repeated instance responses, the data residency variants of the instance request (differ only by host: `https://REGIONAL_ENDPOINT`) and Console steps. Flags checked against the gcloud 593.0.0 help for `gcloud compute network-endpoint-groups create`, `gcloud compute networks subnets create`, `gcloud compute addresses create`, `gcloud compute addresses describe`, `gcloud compute backend-services create`, `gcloud compute backend-services add-backend`, `gcloud compute url-maps create`, `gcloud compute ssl-certificates create`, `gcloud compute target-https-proxies create` and `gcloud compute forwarding-rules create`.
 - Corrected from the official docs: the regional variant's `add-backend` command passes no `--network-endpoint-group-region`, and the global variant passes `--network-endpoint-group-region=REGION`. The gcloud 593.0.0 help says of that flag: "Region of the network endpoint group to add to the backend service. If not specified, you might be prompted to select a region (interactive mode only)." Both commands pass `"${RUNTIME_LOCATION}"`, the region the NEG is created in.
 - Corrected from the official docs: in the global variant, `gcloud compute ssl-certificates create` (both forms) and `gcloud compute target-https-proxies create` have neither `--global` nor `--region`; the gcloud 593.0.0 help says of `--region` for both commands "If not specified, you might be prompted to select a region (interactive mode only)." `--global` is added.
