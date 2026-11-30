@@ -70,6 +70,7 @@ When creating projects through the project factory module of the automation pipe
 
 - IAM recommender, Active Assist, VPC Service Controls, and OS Login product setup belong to `gcp-foundation`, `gcp-security`, and `gcp-compute`.
 - An exception to `iam.disableServiceAccountKeyCreation` allows service account keys (persistent credentials) to be created where it is granted; the source says to allow it only with additional compensating controls such as best practices for managing service account keys, and to modify the constraint "as narrowly as possible".
+- Source inconsistency: the source says OS Login uses managed Google Cloud services to enforce "two-step verification"; the OS Login documentation (https://docs.cloud.google.com/compute/docs/oslogin/set-up-oslogin, retrieved 2026-11-30) states that two-step verification is enforced only when both `enable-oslogin` and `enable-oslogin-2fa` metadata keys are set to `TRUE`, and that it is not enforced on service account users. Set `enable-oslogin-2fa` explicitly and do not count on it for service accounts. OS Login is covered by gcp-compute.
 - Source: https://docs.cloud.google.com/architecture/blueprints/security-foundations/operation-best-practices (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

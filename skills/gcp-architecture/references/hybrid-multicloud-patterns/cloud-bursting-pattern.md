@@ -54,6 +54,7 @@ The pattern applies to interactive and batch workloads; for interactive workload
 ## Notes
 
 - Cloud Load Balancing hybrid NEGs belong to `gcp-load-balancing`; Cloud DNS, Cloud Interconnect to `gcp-networking`; Spot VMs to `gcp-compute`.
+- Source inconsistency: the source says the hybrid connectivity NEG backend has "several additional benefits, such as taking advantage of Google Cloud Armor DDoS protection capabilities, WAF, and caching content at the cloud edge using Cloud CDN"; the Cloud Load Balancing documentation (https://docs.cloud.google.com/load-balancing/docs/negs/hybrid-neg-concepts, retrieved 2026-11-30) lists Cloud Armor and Cloud CDN among the uses of hybrid NEGs for public clients through an external Application Load Balancer (global or classic), while hybrid NEGs are also supported on internal Application Load Balancers and on proxy Network Load Balancers. Choose an external Application Load Balancer when the design depends on Cloud Armor or Cloud CDN, and do not assume every hybrid NEG deployment has them. Load balancing is covered by gcp-load-balancing.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/cloud-bursting-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

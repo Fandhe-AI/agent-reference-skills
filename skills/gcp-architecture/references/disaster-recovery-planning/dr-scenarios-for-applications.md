@@ -91,6 +91,7 @@ Fourth part of the DR series. Frames application DR scenarios as cold, warm and 
 
 ## Notes
 
+- Source inconsistency: the source says "Create reservations to assure capacity for your web server and application servers as needed"; the Compute Engine documentation (https://docs.cloud.google.com/compute/docs/instances/reservations-overview, retrieved 2026-11-30) states that a reservation is billed at the on-demand rate for as long as it exists, whether or not VMs use it. Budget for the standing cost of reservations in a warm standby and delete reservations that are no longer needed. Reservations are covered by gcp-compute.
 - Source: https://docs.cloud.google.com/architecture/dr-scenarios-for-applications (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Deployment Manager: "Support for Google Cloud Deployment Manager was discontinued on April 1, 2026." and "After June 30, 2027, you won't be able to use the Deployment Manager service" (https://docs.cloud.google.com/deployment-manager/docs/deprecations, retrieved 2026-11-30); Infrastructure Manager and Terraform are covered by gcp-iac.
 - The source names Deployment Manager as the template tool in its cold and warm on-premises examples; the page is copied as written.

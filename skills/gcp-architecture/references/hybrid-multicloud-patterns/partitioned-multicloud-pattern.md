@@ -52,6 +52,7 @@ Perform a detailed feasibility assessment of each potential benefit, considering
 ## Notes
 
 - Cross-Cloud Interconnect, CDN Interconnect and Cloud Interconnect belong to `gcp-networking`; GKE Multi-Cloud to `gcp-gke`; Apigee to `gcp-api-management` (planned).
+- GKE Multi-Cloud: GKE on AWS (https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs/aws/deprecations/deprecation-announcement) and GKE on Azure (https://docs.cloud.google.com/kubernetes-engine/multi-cloud/docs/azure/deprecations/deprecation-announcement) will no longer be supported on March 17, 2027, with maintenance mode from March 17, 2025 and APIs disabled at the end of support; to keep using Google Cloud features, those pages point to GKE attached clusters (retrieved 2026-11-30). Plan a migration instead of adopting GKE on AWS or GKE on Azure for this pattern. GKE Multi-Cloud is covered by gcp-gke.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/partitioned-multicloud-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

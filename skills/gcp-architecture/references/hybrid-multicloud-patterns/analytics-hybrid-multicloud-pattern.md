@@ -38,6 +38,7 @@ Capitalizes on the split between transactional and analytics workloads: transact
 ## Notes
 
 - Data movement products and pipelines belong to `gcp-data-pipelines` / `gcp-bigquery` / `gcp-messaging-workflows` / `gcp-storage`; the handover and gated egress networking patterns are in the secure networking category of this skill.
+- Name: the source says "BigLake"; the Lakehouse documentation (https://docs.cloud.google.com/lakehouse/docs/introduction, retrieved 2026-11-30) states that Google Cloud's Lakehouse was formerly named BigLake, and that API, gcloud group and IAM names keep `biglake`. Look for Lakehouse in current documentation, and keep `biglake` in commands and API names. Lakehouse is covered by gcp-bigquery.
 - Source: https://docs.cloud.google.com/architecture/hybrid-multicloud-patterns-and-practices/analytics-hybrid-multicloud-pattern (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
