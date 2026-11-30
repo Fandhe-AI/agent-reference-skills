@@ -8,7 +8,7 @@ How to use the Service Management API to roll out a service configuration gradua
 
 ## Signature / Usage
 
-Updating the configuration of a production service is risky. You can deploy multiple configuration versions and define how they are used at runtime by calling `services.rollouts.create`. At most **5** service configurations can be rolled out at a time. Before running the examples, complete the setup in the Service Management getting-started page.
+Updating the configuration of a production service is risky. You can deploy multiple configuration versions and define how they are used at runtime by calling `services.rollouts.create`. At most **5** service configurations can be rolled out at a time. Before running the examples, complete the setup in the Service Management getting-started page; `gcurl` is the alias defined there.
 
 The examples assume `endpointsapis.appspot.com` currently uses service configuration `old` and you want to move to `new`.
 

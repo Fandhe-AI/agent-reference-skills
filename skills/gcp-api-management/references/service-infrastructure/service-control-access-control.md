@@ -32,39 +32,72 @@ Affects all service consumers of the managed service. The example uses the `gcur
 alias gcurl='curl -H "Authorization: Bearer $(gcloud auth print-access-token)" -H "Content-Type: application/json"'
 ```
 
-The source warns that this example replaces all existing service-level IAM policies: to grant the new role in addition to existing settings, include all existing policies in the request body.
+The source's example sends a policy that contains only the new binding, and the source warns that it replaces all existing service-level IAM policies: to grant the new role in addition to existing settings, include all existing policies in the request body. The steps below do that by reading the current policy first.
 
-Adapted (not in the official docs): the request body is valid JSON (quoted keys, `members` as an array).
+Adapted (not in the official docs): read the current policy with `getIamPolicy` and save it, instead of writing a new policy that contains only this binding; `-f` makes `curl` fail without writing an error response into the file.
 
 ```bash
-gcurl -d '{
-  "policy": {
-    "bindings": [ {
-      "role": "roles/servicemanagement.serviceController",
-      "members": ["serviceAccount:SERVICE_ACCOUNT"]
-    } ]
-  }
-}' https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME:setIamPolicy
+gcurl -f -d '{}' https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME:getIamPolicy > service-policy.json
+```
+
+Edit `service-policy.json`: keep every existing binding and the `etag`, and add this binding to `bindings` (create the `bindings` list if the policy has none):
+
+Adapted (not in the official docs): the binding from the source's request body, as valid JSON.
+
+```json
+{
+  "role": "roles/servicemanagement.serviceController",
+  "members": ["serviceAccount:SERVICE_ACCOUNT"]
+}
+```
+
+Then write the edited policy back. Keeping the `etag` from `getIamPolicy` ensures that the change is applied to the same version of the policy you read:
+
+Adapted (not in the official docs): the request sends the edited policy read with `getIamPolicy`.
+
+```bash
+gcurl -d "{\"policy\": $(cat service-policy.json)}" https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME:setIamPolicy
 ```
 
 ### Grant a role at the service consumer level
 
-The request to the Service Control API must contain at least one valid service consumer project ID. The source warns that this example replaces all existing consumer project level IAM policies.
+The request to the Service Control API must contain at least one valid service consumer project ID. The source's example sends a policy that contains only the new binding, and the source warns that it replaces all existing consumer project level IAM policies. The steps below keep the existing bindings in the same way.
 
-Adapted (not in the official docs): the request body is valid JSON (quoted keys, `members` as an array).
+Adapted (not in the official docs): read the current policy with `getIamPolicy` and save it, instead of writing a new policy that contains only this binding; `-f` makes `curl` fail without writing an error response into the file.
 
 ```bash
-gcurl -d '{
-  "policy": {
-    "bindings": [ {
-      "role": "roles/servicemanagement.serviceController",
-      "members": ["serviceAccount:SERVICE_ACCOUNT"]
-    } ]
-  }
-}' https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME/consumers/CONSUMER_PROJECT_NUMBER:setIamPolicy
+gcurl -f -d '{}' https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME/consumers/CONSUMER_PROJECT_NUMBER:getIamPolicy > consumer-policy.json
+```
+
+Edit `consumer-policy.json`: keep every existing binding and the `etag`, and add this binding to `bindings` (create the `bindings` list if the policy has none):
+
+Adapted (not in the official docs): the binding from the source's request body, as valid JSON.
+
+```json
+{
+  "role": "roles/servicemanagement.serviceController",
+  "members": ["serviceAccount:SERVICE_ACCOUNT"]
+}
+```
+
+Then write the edited policy back. Keeping the `etag` from `getIamPolicy` ensures that the change is applied to the same version of the policy you read:
+
+Adapted (not in the official docs): the request sends the edited policy read with `getIamPolicy`.
+
+```bash
+gcurl -d "{\"policy\": $(cat consumer-policy.json)}" https://servicemanagement.googleapis.com/v1/services/YOUR_SERVICE_NAME/consumers/CONSUMER_PROJECT_NUMBER:setIamPolicy
 ```
 
 ## Options / Props
+
+### Placeholders
+
+| Name | Meaning |
+|---|---|
+| `PRODUCER_PROJECT_ID` | the service producer project that owns the managed service |
+| `SERVICE_ACCOUNT` / `USER_ACCOUNT` | the service account / user account that calls the Service Control API |
+| `YOUR_SERVICE_NAME` | the managed service name |
+| `CONSUMER_PROJECT_NUMBER` | the project number of a service consumer project |
 
 ### Required permission per method
 
@@ -94,7 +127,7 @@ gcurl -d '{
 
 - The roles `roles/servicemanagement.serviceController`, `roles/owner` and `roles/editor` include these permissions. The source recommends `roles/servicemanagement.serviceController` to run managed services; the narrower role is better for security than `roles/owner` / `roles/editor`.
 - The source highly recommends only one managed service per service producer project for security and isolation: if the producer project runs out of Service Control API request quota, multiple managed services would be impacted.
-- Each `setIamPolicy` example overwrites the existing policy at that level; read the policy first (`getIamPolicy`) and merge before writing.
+- Adapted from the official docs: the source sends `setIamPolicy` with a policy that contains only the new binding and warns that it replaces all existing policies at that level. The Discovery document for Service Management API v1 describes `setIamPolicy` as "Sets the access control policy on the specified resource. Replaces any existing policy." and says of `Policy.etag`: "An `etag` is returned in the response to `getIamPolicy`, and systems are expected to put that etag in the request to `setIamPolicy` to ensure that their change will be applied to the same version of the policy." The page therefore reads the policy with `getIamPolicy`, adds the binding and writes the whole policy back with its `etag`.
 - Corrected from the official docs: the bodies were written as `-d "{ 'policy': { 'bindings': [ { role: '...', members: 'serviceAccount:SERVICE_ACCOUNT' } ] } }"` (unquoted keys, single quotes, a string where the IAM `members` field is a list).
 - Source inconsistency: the source grants `roles/servicemanagement.serviceController` at the managed service level and the service consumer level; the IAM role page for Service Management (https://docs.cloud.google.com/iam/docs/roles-permissions/servicemanagement, retrieved 2026-11-14) lists, for Service Controller (`roles/servicemanagement.serviceController`), "Lowest-level resources where you can grant this role: - Project".
 - The source links the Cloud Auth Guide for authentication.

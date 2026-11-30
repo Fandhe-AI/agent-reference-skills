@@ -8,7 +8,7 @@ How to poll the long-running operation resources returned by Service Infrastruct
 
 ## Signature / Usage
 
-Repeatedly invoke `operations.get` with a recommended 10 seconds backoff until the operation is done:
+Repeatedly invoke `operations.get` with a recommended 10 seconds backoff until the operation is done. `gcurl` is the alias defined in the Service Management getting-started page; replace the example operation name with the `name` of the operation you received:
 
 ```bash
 # This is an example of getting a pending `Operation` resource.

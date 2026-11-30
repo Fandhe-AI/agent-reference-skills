@@ -79,6 +79,7 @@ gcurl -d "{
 - `consumerId` is written `project:library-consumer` here and `projects/library-consumer` in the metrics and logs pages, as in the source.
 - Boundary: the generated Service Control REST / IAM pages are covered by `gcp-foundation`; Cloud Billing product documentation is outside this skill.
 - File name: `billing-metrics-reporting.md` corresponds to the twin `reporting-billing-metrics`.
+- `date +%FT%T%:z` uses GNU `date` syntax (`%:z`); the macOS `date` prints a literal `:z` instead of the UTC offset, so the timestamp is invalid there; use GNU `date` (for example `gdate`).
 - Source: https://docs.cloud.google.com/service-infrastructure/docs/reporting-billing-metrics (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Adapted from the official docs: the source writes the shell commands with a leading `$ ` prompt; the prompt is removed so each block can be copied and run as is (no output lines are mixed into these blocks).
 

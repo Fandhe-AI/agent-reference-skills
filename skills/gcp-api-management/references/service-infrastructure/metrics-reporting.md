@@ -63,7 +63,7 @@ Push the configuration with the manage-config and rollout steps; this configures
 
 ### Report metrics
 
-After the configuration push finishes, call `services.report`. The example uses `gcurl` (see the Service Control getting-started page).
+After the configuration push finishes, call `services.report`. The example uses `gcurl` (see the Service Control getting-started page). Send the call to the service whose configuration you pushed: replace `endpointsapis.appspot.com` in the URL and the `library.appspot.com` names in the configuration with your own service name (see the Notes).
 
 Adapted (not in the official docs): valid double-quoted JSON, with `$(date ...)` replacing the backticks inside single-quoted values.
 

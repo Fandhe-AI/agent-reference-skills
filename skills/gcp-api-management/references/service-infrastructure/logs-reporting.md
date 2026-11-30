@@ -46,7 +46,7 @@ Push the configuration with the manage-config and rollout steps; this configures
 
 ### Report log entries
 
-After the configuration push finishes, call `services.report`. The example uses `gcurl` (see the Service Control getting-started page).
+After the configuration push finishes, call `services.report`. The example uses `gcurl` (see the Service Control getting-started page). Send the call to the service whose configuration you pushed: replace `endpointsapis.appspot.com` in the URL and the `library.appspot.com` names in the configuration with your own service name (see the Notes).
 
 Adapted (not in the official docs): valid double-quoted JSON, with `$(date ...)` replacing the backticks inside single-quoted values.
 
@@ -89,6 +89,7 @@ gcurl -d "{
 - Source inconsistency: the configuration defines the monitored resource `library.appspot.com/Branch`, while the `services.report` call goes to `services/endpointsapis.appspot.com`; the billing-metrics page (https://docs.cloud.google.com/service-infrastructure/docs/reporting-billing-metrics, see [billing-metrics-reporting.md](./billing-metrics-reporting.md)) uses `library.appspot.com` for the resource and `services/library.appspot.com:report`. Not verified: whether the Service Control API accepts the mixed names.
 - File name: `logs-reporting.md` corresponds to the twin `reporting-logs`.
 - Boundary: Cloud Logging itself is covered by `gcp-observability`; the generated Service Control pages are covered by `gcp-foundation`.
+- `date +%FT%T%:z` uses GNU `date` syntax (`%:z`); the macOS `date` prints a literal `:z` instead of the UTC offset, so the timestamp is invalid there; use GNU `date` (for example `gdate`).
 - Source: https://docs.cloud.google.com/service-infrastructure/docs/reporting-logs (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
