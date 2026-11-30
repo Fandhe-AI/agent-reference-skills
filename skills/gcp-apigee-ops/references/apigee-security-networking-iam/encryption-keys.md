@@ -26,9 +26,11 @@ gcloud kms keys list --keyring KEY_RING_NAME --location KEY_RING_LOCATION --proj
 
 Control plane (with data residency, one key ring for the control plane and one for the consumer data region):
 
+Adapted (not in the official docs): the Cloud KMS location placeholder is `CONTROL_PLANE_KEY_LOCATION` (`us` for the `us` control plane location, `europe` for `eu`) instead of `CONTROL_PLANE_LOCATION`.
+
 ```bash
 gcloud kms keyrings create CONTROL_PLANE_KEY_RING_NAME \
---location CONTROL_PLANE_LOCATION \
+--location CONTROL_PLANE_KEY_LOCATION \
 --project PROJECT_ID
 ```
 
@@ -56,10 +58,12 @@ gcloud kms keyrings create RUNTIMEDISK_KEY_RING_NAME \
 
 ### Create keys
 
+Adapted (not in the official docs): the Cloud KMS location placeholder is `CONTROL_PLANE_KEY_LOCATION` (`us` for the `us` control plane location, `europe` for `eu`) instead of `CONTROL_PLANE_LOCATION`.
+
 ```bash
 gcloud kms keys create CONTROL_PLANE_KEY_NAME \
 --keyring CONTROL_PLANE_KEY_RING_NAME \
---location CONTROL_PLANE_LOCATION \
+--location CONTROL_PLANE_KEY_LOCATION \
 --purpose "encryption" \
 --project PROJECT_ID
 ```
@@ -126,6 +130,7 @@ projects/PROJECT_ID/locations/RUNTIMEDB_KEY_LOCATION/keyRings/RUNTIMEDB_KEY_RING
 | Key ring | All keys must be in a key ring; the key ring name must be unique to your organization |
 | Purpose | `encryption` on the command line; Symmetric encrypt/decrypt in the Console |
 | Location | Cannot be changed once set |
+| Control plane key location (`CONTROL_PLANE_KEY_LOCATION`) | Cloud KMS multi-region `us` for the `us` control plane location, `europe` for `eu` |
 
 ## Notes
 
@@ -136,6 +141,7 @@ projects/PROJECT_ID/locations/RUNTIMEDB_KEY_LOCATION/keyRings/RUNTIMEDB_KEY_RING
 - Blocks left out: the key ring / key verification commands (`gcloud kms keyrings list`, `describe`, `get-iam-policy`, `keys describe`) whose `--location` value is empty in the source, the repeated disk and consumer data variants of the grant and list commands, and the sample `gcloud` output. The source also shows the Console steps.
 - Source: https://docs.cloud.google.com/apigee/docs/api-platform/security/encryption-keys (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - With data residency, the API consumer data encryption key is used with any control plane location, but the control plane encryption key only when the control plane location is `us` or `eu`: the cmek-concepts page (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/cmek-concepts, retrieved 2026-11-30) says of the control plane key "Apigee uses this key only for those control plane locations" (the `us` and `europe` multi-regions), and the Apigee v1 Discovery document says `controlPlaneEncryptionKeyName` is "Only used for the data residency region \"US\" or \"EU\"." See install-cli-organization.md in the `apigee-provisioning-cli` category.
+- Corrected from the official docs: the source's control plane key ring and key commands pass `CONTROL_PLANE_LOCATION`, which it describes as "the physical location at which Apigee control plane data will be stored", as the Cloud KMS `--location`. The cmek-concepts page (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/cmek-concepts, retrieved 2026-11-30) gives the key location as "The `us` multi-region if the control plane location is the United States (US), or the `europe` multi-region if the control plane location is the European Union (EU)", so the KMS commands use `CONTROL_PLANE_KEY_LOCATION`.
 - Cloud KMS, CMEK and Cloud EKM in general are owned by `gcp-security`.
 - The error text `INVALID_ARGUMENT: Role roles/cloudkms.cryptokms.cryptoKeyEncrypterDecrypter is not supported for this resource.` is quoted as the source writes it; the role granted is `roles/cloudkms.cryptoKeyEncrypterDecrypter`.
 

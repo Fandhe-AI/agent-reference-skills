@@ -103,13 +103,26 @@ Without data residency, skip this subsection and go to creating the organization
 | Control plane location | Keys to create in this subsection | Organization request |
 |---|---|---|
 | `us (multiple regions in us)` or `eu (multiple regions in European Union)` | Control plane key and consumer data key (all commands below) | Data residency request with `controlPlaneEncryptionKeyName` and `apiConsumerDataEncryptionKeyName` |
-| Any other control plane location | Consumer data key only: skip the commands that use `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` / `CONTROL_PLANE_KEY_ID` | Data residency request without `controlPlaneEncryptionKeyName` |
+| Any other control plane location | Consumer data key only: skip the commands that use `CONTROL_PLANE_KEY_LOCATION` / `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` / `CONTROL_PLANE_KEY_ID` | Data residency request without `controlPlaneEncryptionKeyName` |
 
 The source says this step "is only required if you selected `us (multiple regions in us)` or `eu (multiple regions in European Union)` as your control plane hosting jurisdiction"; that applies to the control plane key only, and the consumer data key is still created for other control plane locations (see Notes).
 
 ```bash
 CONTROL_PLANE_LOCATION=YOUR_CONTROL_PLANE_LOCATION
 CONSUMER_DATA_REGION=YOUR_CONSUMER_DATA_REGION
+```
+
+`CONTROL_PLANE_LOCATION` is the Apigee control plane location (also used in `REGIONAL_ENDPOINT`). The Cloud KMS location of the control plane key is a separate value: cmek-concepts.md in the `apigee-provisioning` category gives "The `us` multi-region if the control plane location is the United States (US), or the `europe` multi-region if the control plane location is the European Union (EU)".
+
+| `CONTROL_PLANE_LOCATION` (Apigee) | `CONTROL_PLANE_KEY_LOCATION` (Cloud KMS) |
+|---|---|
+| `us` | `us` |
+| `eu` | `europe` |
+
+Adapted (not in the official docs): a separate variable for the Cloud KMS location of the control plane key.
+
+```bash
+CONTROL_PLANE_KEY_LOCATION=YOUR_CONTROL_PLANE_KEY_LOCATION
 ```
 
 ```bash
@@ -119,11 +132,11 @@ CONSUMER_DATA_KEY_RING_NAME=YOUR_CONSUMER_DATA_KEY_RING_NAME
 CONSUMER_DATA_KEY_NAME=YOUR_CONSUMER_DATA_REGION_KEY_NAME
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the Cloud KMS location is `CONTROL_PLANE_KEY_LOCATION` (`us` or `europe`) instead of `CONTROL_PLANE_LOCATION` (`us` or `eu`), because the Cloud KMS multi-region for the EU control plane is `europe`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud kms keyrings create "${CONTROL_PLANE_KEY_RING_NAME}" \
-  --location "${CONTROL_PLANE_LOCATION}" \
+  --location "${CONTROL_PLANE_KEY_LOCATION}" \
   --project "${PROJECT_ID}"
 ```
 
@@ -135,12 +148,12 @@ gcloud kms keyrings create "${CONSUMER_DATA_KEY_RING_NAME}" \
   --project "${PROJECT_ID}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the Cloud KMS location is `CONTROL_PLANE_KEY_LOCATION` (`us` or `europe`) instead of `CONTROL_PLANE_LOCATION` (`us` or `eu`), because the Cloud KMS multi-region for the EU control plane is `europe`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud kms keys create "${CONTROL_PLANE_KEY_NAME}" \
   --keyring "${CONTROL_PLANE_KEY_RING_NAME}" \
-  --location "${CONTROL_PLANE_LOCATION}" \
+  --location "${CONTROL_PLANE_KEY_LOCATION}" \
   --purpose "encryption" \
   --project "${PROJECT_ID}"
 ```
@@ -155,11 +168,11 @@ gcloud kms keys create "${CONSUMER_DATA_KEY_NAME}" \
   --project "${PROJECT_ID}"
 ```
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the Cloud KMS location is `CONTROL_PLANE_KEY_LOCATION` (`us` or `europe`) instead of `CONTROL_PLANE_LOCATION` (`us` or `eu`), because the Cloud KMS multi-region for the EU control plane is `europe`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud kms keys list \
---location="${CONTROL_PLANE_LOCATION}" \
+--location="${CONTROL_PLANE_KEY_LOCATION}" \
 --keyring="${CONTROL_PLANE_KEY_RING_NAME}" \
 --project="${PROJECT_ID}"
 ```
@@ -175,8 +188,10 @@ gcloud kms keys list \
 
 Key ID syntax:
 
+Adapted (not in the official docs): the location segment is `CONTROL_PLANE_KEY_LOCATION`, the Cloud KMS location of the control plane key, instead of `CONTROL_PLANE_LOCATION`.
+
 ```text
-projects/PROJECT_ID/locations/CONTROL_PLANE_LOCATION/keyRings/CONTROL_PLANE_KEY_RING_NAME/cryptoKeys/CONTROL_PLANE_KEY_NAME
+projects/PROJECT_ID/locations/CONTROL_PLANE_KEY_LOCATION/keyRings/CONTROL_PLANE_KEY_RING_NAME/cryptoKeys/CONTROL_PLANE_KEY_NAME
 ```
 
 ```text
@@ -193,11 +208,11 @@ CONSUMER_DATA_KEY_ID=YOUR_CONSUMER_DATA_KEY_ID
 
 Grant the Apigee Service Agent access to the keys (the control plane key only for `us` / `eu`):
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): the Cloud KMS location is `CONTROL_PLANE_KEY_LOCATION` (`us` or `europe`) instead of `CONTROL_PLANE_LOCATION` (`us` or `eu`), because the Cloud KMS multi-region for the EU control plane is `europe`. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
 gcloud kms keys add-iam-policy-binding "${CONTROL_PLANE_KEY_NAME}" \
-  --location "${CONTROL_PLANE_LOCATION}" \
+  --location "${CONTROL_PLANE_KEY_LOCATION}" \
   --keyring "${CONTROL_PLANE_KEY_RING_NAME}" \
   --member "serviceAccount:service-$PROJECT_NUMBER@gcp-sa-apigee.iam.gserviceaccount.com" \
   --role roles/cloudkms.cryptoKeyEncrypterDecrypter \
@@ -359,6 +374,7 @@ curl -H "Authorization: Bearer $AUTH" https://apigee.googleapis.com/v1/organizat
 | `RUNTIMEDBKEY_LOCATION` | Physical location of the runtime database key ring and key. It can be the same as `$RUNTIME_LOCATION` (a region); there may be a performance benefit if they match. For multi-region in the US the source recommends `us` if possible, otherwise `nam4`. |
 | `RUNTIMEDB_KEY_RING_NAME` | Key ring name, unique to your organization. A second or subsequent region cannot reuse another key ring's name. |
 | `CONTROL_PLANE_KEY_RING_NAME` / `CONTROL_PLANE_KEY_NAME` | Key ring and key for control plane encryption (control plane location `us` or `eu` only). |
+| `CONTROL_PLANE_KEY_LOCATION` | Cloud KMS location of the control plane key ring and key: `us` for the `us` control plane location, `europe` for `eu`. |
 | `CONSUMER_DATA_KEY_RING_NAME` / `CONSUMER_DATA_KEY_NAME` | Key ring and key for consumer data region encryption. |
 
 ## Notes
@@ -378,6 +394,7 @@ curl -H "Authorization: Bearer $AUTH" https://apigee.googleapis.com/v1/organizat
 - Corrected from the official docs: the source skips the whole control plane and consumer data key step unless the control plane location is `us` or `eu`, yet its data residency request always sends `apiConsumerDataEncryptionKeyName` with `$CONSUMER_DATA_KEY_ID`. The cmek-concepts page (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/cmek-concepts, retrieved 2026-11-30; cmek-concepts.md in the `apigee-provisioning` category) says of the control plane encryption key "Apigee uses this key only for those control plane locations" (the `us` and `europe` multi-regions), of the API consumer data encryption key "Apigee uses this key only with data residency", and lists the error "Multi-region control plane key is not valid for this control plane instance. Specify only the \"apiConsumerDataEncryptionKeyName\" field." for a control plane that exists only in a single region. The Apigee v1 Discovery document says `controlPlaneEncryptionKeyName` is "Only used for the data residency region \"US\" or \"EU\"." So for other control plane locations this page creates the consumer data key only and adds a request without `controlPlaneEncryptionKeyName`.
 - Corrected from the official docs: the source gives the Shared VPC format as `projects/HOST_PROJECT_ID/REGION/networks/NETWORK_NAME` (the Apigee v1 Discovery document likewise writes `projects/{host-project-id}/{region}/networks/{network-name}` for `authorizedNetwork`), but both give the example `projects/my-sharedvpc-host/global/networks/mynetwork`; VPC networks are global resources whose path is `projects/{project}/global/networks/{network}` (Compute Engine `compute.v1` Discovery document, `networks.get`), and the Shared VPC page uses `projects/$HOST_PROJECT/global/networks/$NETWORK` (https://docs.cloud.google.com/apigee/docs/api-platform/system-administration/shared-vpcs). `global` is shown.
 - Adapted from the official docs: the source defines `REGIONAL_ENDPOINT` only as "the regional endpoint required to support data residency"; the two host forms are taken from https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-concepts (retrieved 2026-11-30).
+- Corrected from the official docs: the source passes `$CONTROL_PLANE_LOCATION` as the Cloud KMS `--location` of the control plane key ring and key, and as the location in the key ID. The source names the control plane locations `us (multiple regions in us)` and `eu (multiple regions in European Union)`, while the cmek-concepts page (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/cmek-concepts, retrieved 2026-11-30) gives the key location as "The `us` multi-region if the control plane location is the United States (US), or the `europe` multi-region if the control plane location is the European Union (EU)", and drz-provision (https://docs.cloud.google.com/apigee/docs/api-platform/get-started/drz-provision, retrieved 2026-11-30) says "For Control plane encryption key, set to one of the following multi-region keys: `us` or `europe`." The KMS commands therefore use a separate `CONTROL_PLANE_KEY_LOCATION`; `CONTROL_PLANE_LOCATION` stays for the Apigee regional endpoint.
 - Distance lines: Cloud KMS and CMEK are covered by `gcp-security`; Apigee API proxy development by `gcp-apigee`; Terraform by `gcp-iac`.
 - The error text `INVALID_ARGUMENT: Role roles/cloudkms.cryptokms.cryptoKeyEncrypterDecrypter is not supported for this resource.` is quoted as the source writes it; the role granted is `roles/cloudkms.cryptoKeyEncrypterDecrypter`.
 
