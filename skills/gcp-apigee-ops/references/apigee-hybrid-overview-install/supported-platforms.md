@@ -125,4 +125,4 @@ If you are on an unsupported version of Apigee hybrid, then you must upgrade to 
 - [what-is-hybrid.md](./what-is-hybrid.md)
 - [prerequisites.md](./prerequisites.md)
 - [install-cert-manager.md](./install-cert-manager.md)
-- Upgrading Apigee hybrid (official): https://docs.cloud.google.com/apigee/docs/hybrid/latest/upgrade
+- Upgrading Apigee hybrid (official): https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/upgrade

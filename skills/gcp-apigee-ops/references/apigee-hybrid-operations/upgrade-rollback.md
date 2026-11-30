@@ -68,12 +68,12 @@ Make sure the `ApigeeRedis` resource is running (the state must be `running`):
 kubectl -n APIGEE_NAMESPACE get apigeeredis default
 ```
 
-In a new directory, pull the version 1.17.3 charts:
+In a new directory, pull the version 1.17.3 charts. `PREVIOUS_CHARTS_DIR` is a new, empty directory at a path outside the directory with your current charts; `mkdir` without `-p` stops if it already exists:
 
-Adapted (not in the official docs): Shell variable expansions are double-quoted to prevent word splitting and globbing.
+Adapted (not in the official docs): `mkdir` without `-p`, so that the pulls do not unpack into an existing directory. Also, shell variable expansions are double-quoted to prevent word splitting and globbing.
 
 ```bash
-mkdir -p PREVIOUS_CHARTS_DIR
+mkdir PREVIOUS_CHARTS_DIR
 cd PREVIOUS_CHARTS_DIR
 export CHART_REPO=oci://us-docker.pkg.dev/apigee-release/apigee-hybrid-helm-charts
 export CHART_VERSION=1.17.3
@@ -86,6 +86,15 @@ helm pull "${CHART_REPO}/apigee-redis" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-telemetry" --version "${CHART_VERSION}" --untar
 helm pull "${CHART_REPO}/apigee-virtualhost" --version "${CHART_VERSION}" --untar
 ```
+
+Before you revert any chart, copy these files from the directory with your current charts to the same relative paths in `PREVIOUS_CHARTS_DIR`, as in "Carry over your files to the new charts directory" in upgrade.md. The overrides refer to some of them with paths relative to a chart directory:
+
+| File | Location in the directory with your current charts |
+|------|-----------------------------------------------------|
+| Overrides file (`PREVIOUS_OVERRIDES_FILE`) | The overrides file that you used for version 1.17.3; this is not necessarily the current overrides file, which can already contain changes for a later version such as the `valkey` block |
+| TLS certificate and key files (`.crt`, `.key`, `.pem`) | `apigee-virtualhost/` (the `certs/` directory that install-create-tls-certificates.md in the `apigee-hybrid-install-config` category creates) |
+| Service account key files, or credential configuration files with Workload Identity Federation | The chart directories listed for each file in install-create-overrides.md in the `apigee-hybrid-install-overrides` category |
+| Any other file that your overrides refer to with a path relative to a chart directory | The same chart directory |
 
 Revert the organization (after reverting each environment group and each environment the same way):
 
@@ -114,7 +123,7 @@ helm uninstall valkey --namespace APIGEE_NAMESPACE
 
 | Item | Description |
 |------|-------------|
-| `PREVIOUS_CHARTS_DIR` | A new directory for the version 1.17.3 charts; run the following commands from it. |
+| `PREVIOUS_CHARTS_DIR` | A new, empty directory for the version 1.17.3 charts, outside the directory with your current charts; copy your overrides, TLS and service account files into it and run the following commands from it. |
 | `PREVIOUS_OVERRIDES_FILE` | The overrides file that you used for version 1.17.3. |
 | `1.16_OVERRIDES_FILE` | The overrides file of the previous version (1.16.x). |
 
@@ -128,6 +137,7 @@ helm uninstall valkey --namespace APIGEE_NAMESPACE
 - Moving the runtime back to `ApigeeRedis` resets the rate-limit counters to zero; while the runtime pods restart, old and new pods keep separate counters.
 - 1.17.4 to 1.17.3: if the `ApigeeRedis` state is not `running`, do not continue and contact Google Cloud Customer Care. If your Apigee namespace is not `apigee`, edit `apigee-operator/etc/crds/default/kustomization.yaml` and replace the `namespace` value. Order: revert each environment group, each environment and the organization first; after the organization is reverted it no longer names the `ApigeeValkey` resource, the operator moves the runtime back to `ApigeeRedis` and the runtime pods restart. Each runtime pod must list the init container `apigee-redis-envoy-readiness`; wait until all pods restarted before continuing. Version 1.17.3 runs the operator with `ao.args.valkeyBackend` set to `false`.
 - `helm uninstall valkey` removes the Valkey release; run it only after every runtime pod uses `ApigeeRedis` again. Try rollbacks in a disposable cluster first.
+- Adapted from the official docs: the source pulls the 1.17.3 charts with `mkdir -p PREVIOUS_CHARTS_DIR` and goes on to `helm upgrade ... -f PREVIOUS_OVERRIDES_FILE` without copying any file into the new directory. The overrides refer to TLS files in `apigee-virtualhost/` and to service account files in the chart directories with chart-relative paths (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/install-create-overrides, retrieved 2026-11-30), so this page uses `mkdir` without `-p` and copies these files first, as upgrade.md does for the 1.17.5 charts.
 - Cassandra backups are not interchangeable across mixed hybrid versions until all clusters run the same version (see the preparation page).
 
 ## Related

@@ -72,7 +72,7 @@ kubectl -n APIGEE_NAMESPACE get apigeeissues
 - Snippet taken from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/automated-issue-surfacing
 - Deprecated: `apigeectl` is deprecated as of April 17, 2024, with a shutdown date of April 17, 2025 (https://docs.cloud.google.com/apigee/docs/deprecations, retrieved 2026-11-30). The `PriorityClass` requirement applies only to `apigeectl`.
 - Valkey upgrade guidance is in the "valkey-patch-sequence" sections of the hybrid upgrade guides for 1.15, 1.16 and 1.17.
-- StorageClass configuration: https://docs.cloud.google.com/apigee/docs/hybrid/latest/cassandra-config. UseEffectiveCount: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy#useeffectivecount. `ao.args.valkeyBackend` is documented per version in the configuration property reference (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref#ao-args-valkeybackend).
+- StorageClass configuration: https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-config. UseEffectiveCount: https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/spike-arrest-policy#useeffectivecount. `ao.args.valkeyBackend` is documented per version in the configuration property reference (https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/config-prop-ref#ao-args-valkeybackend).
 - Source: https://docs.cloud.google.com/apigee/docs/hybrid/kubernetes-resources (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

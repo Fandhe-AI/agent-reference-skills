@@ -41,7 +41,9 @@ gcloud container clusters get-credentials "${CLUSTER_NAME}" \
   --project "${PROJECT_ID}"
 ```
 
-### GKE and Google Distributed Cloud on VMware: persistent SSD StorageClass for Cassandra
+### GKE: persistent SSD StorageClass for Cassandra
+
+These commands and the `apigee-sc` StorageClass are for GKE: `kubernetes.io/gce-pd` and `pd-ssd` are Compute Engine persistent disk settings. For Google Distributed Cloud on VMware, see the next section.
 
 Get the current default StorageClass, then describe `standard-rwo` (its type is `pd-balanced`):
 
@@ -89,6 +91,63 @@ Verify that the new default StorageClass is called `apigee-sc`:
 
 ```bash
 kubectl get sc
+```
+
+### Google Distributed Cloud on VMware: SSD StorageClass for Cassandra
+
+Do not apply the GKE `apigee-sc` StorageClass on Google Distributed Cloud on VMware. In a user cluster, "The `standard-rwo` StorageClass is designated as the default StorageClass, and it lists the vSphere CSI driver as the provisioner" (see Notes). Apigee requires an SSD-backed StorageClass for Cassandra (cassandra-config.md in the `apigee-hybrid-cassandra` category). Find the default StorageClass of the user cluster, following the Google Distributed Cloud for VMware page on the default StorageClass (https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class):
+
+Snippet taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class
+
+```bash
+kubectl --kubeconfig USER_CLUSTER_KUBECONFIG get storageclasses
+```
+
+If the default StorageClass is backed by SSD storage, Cassandra can use it. Otherwise, create an SSD-backed StorageClass for your vSphere storage, and either set `cassandra.storage.storageclass` to that class in the overrides file (cassandra-production.md in the `apigee-hybrid-cassandra` category, "If not using default storage for your cluster"), or make it the default StorageClass with the steps of the same page. If you do not specify a StorageClass, the default StorageClass is used for requests for storage, so if other workloads share the cluster, consider setting `cassandra.storage.storageclass` instead of changing the default.
+
+To change the default, remove the `storageclass.kubernetes.io/is-default-class: "true"` annotation from the current default StorageClass (`DEFAULT_STORAGE_CLASS`) in the text editor:
+
+Snippet taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class
+
+```bash
+kubectl --kubeconfig [USER_CLUSTER_KUBECONFIG] edit storageclass \
+    DEFAULT_STORAGE_CLASS
+```
+
+Verify that the annotation was removed:
+
+Snippet taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class
+
+```bash
+kubectl --kubeconfig [USER_CLUSTER_KUBECONFIG] get storageclass \
+    DEFAULT_STORAGE_CLASS --output yaml
+```
+
+Create a manifest for the new StorageClass with the `storageclass.kubernetes.io/is-default-class: "true"` annotation; the provisioner name and parameters come from the documentation of your storage driver. The source's example (with `...` for the omitted fields):
+
+Snippet taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class
+
+```text
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  annotations:
+    storageclass.kubernetes.io/is-default-class: "true"
+  ...
+  name: my-storage-class
+  ...
+parameters:
+  ...
+provisioner: [MY_PROVISIONER]
+...
+```
+
+Create the StorageClass (`[MANIFEST_FILE]` is the path to the manifest):
+
+Snippet taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class
+
+```bash
+kubectl --kubeconfig [CLUSTER_KUBECONFIG] apply -f [MANIFEST_FILE]
 ```
 
 ### GKE: enable Workload Identity Federation for GKE (regional cluster)
@@ -194,7 +253,7 @@ The same table appears for all four platforms.
 - You can create a dedicated cluster for Apigee hybrid or install it in a cluster running other workloads; the remainder of the instructions assume a dedicated cluster. If you share the cluster you need to upgrade and maintain it at the versions and features required in common.
 - Apigee hybrid also offers a separate option to use Workload Identity Federation for GKE to authenticate service accounts; select the WIF for GKE templates when you configure your `overrides.yaml`. Enabling it on the cluster applies to all GKE installations.
 - The `apigee-sc` StorageClass uses the in-tree provisioner `kubernetes.io/gce-pd`, as the source writes it. The GKE persistent disk CSI driver page (https://docs.cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/gce-pd-csi-driver; `gcp-gke`) says the in-tree `gcePersistentDisk` volume type is "migrated to the CSI driver in 1.22 and later" and its StorageClass examples use `provisioner: pd.csi.storage.gke.io`.
-- Source inconsistency: the source's Google Distributed Cloud on VMware section creates the same `apigee-sc` StorageClass with `provisioner: kubernetes.io/gce-pd` and `type: pd-ssd`, which are Compute Engine persistent disk settings; the source names no other provisioner for VMware.
+- Corrected from the official docs: the source's Google Distributed Cloud on VMware section creates the same `apigee-sc` StorageClass with `provisioner: kubernetes.io/gce-pd` and `type: pd-ssd` and makes it the default; these are Compute Engine persistent disk settings, while on Google Distributed Cloud for VMware "The `standard-rwo` StorageClass is designated as the default StorageClass, and it lists the vSphere CSI driver as the provisioner" (https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/concepts/storage, retrieved 2026-11-30). This page limits the `apigee-sc` example to GKE and gives VMware its own section, whose commands are taken from https://docs.cloud.google.com/kubernetes-engine/distributed-cloud/vmware/docs/how-to/default-storage-class (retrieved 2026-11-30; the `get storageclasses` example output there shows `standard-rwo (default)` with the provisioner `csi.vsphere.vmware.com`). The source names no VMware provisioner, and that page leaves it to the storage driver's documentation (`[MY_PROVISIONER]`). The SSD requirement is from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-config and the `cassandra.storage.storageclass` alternative from https://docs.cloud.google.com/apigee/docs/hybrid/v1.17/cassandra-production (both retrieved 2026-11-30).
 - Source inconsistency: the GKE node pool table gives e2-standard-8 as "8 vCPU, 32 GB memory", while the Google Distributed Cloud on VMware table gives e2-standard-8 as "8 vCPU, 16 GB memory".
 - Omitted: the zonal-cluster (`--zone`) variants of the gcloud commands, the Windows `set` variables, the sample `kubectl get sc` and `describe sc` output, the GKE console screenshot note, and Console click-paths. Use the regional commands above, or replace `--region` with `--zone` as the source's zonal tabs do.
 - Cluster creation, node pools and Google Distributed Cloud are covered in depth by `gcp-gke`; this page only lists the Apigee-specific requirements. Try the commands in a disposable project first, because clusters and node pools bill while they run.
