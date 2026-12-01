@@ -14,7 +14,7 @@ On the secondary host as root, drop all incoming and outgoing traffic to the pri
 # iptables -A INPUT -s PRIMARY_CLUSTER_IP -j DROP; iptables -A OUTPUT -d PRIMARY_CLUSTER_IP -j DROP
 ```
 
-Once the primary host is fenced and restarted, delete the added rules on the secondary host to re-initiate traffic to the primary. Reconnect to either host by SSH and change to root:
+Once the primary host is fenced and restarted, delete the added rules on the secondary host to re-initiate traffic to the primary: reconnect to the secondary host by SSH (the rules exist only there) and change to root:
 
 ```console
 # iptables -D INPUT -s PRIMARY_CLUSTER_IP -j DROP; iptables -D OUTPUT -d PRIMARY_CLUSTER_IP -j DROP
@@ -49,6 +49,7 @@ RHEL:
 - Merged SLES / RHEL page. The SLES guide shows `crm status` output for 15 SP5 or earlier, 15 SP6 or SP7 and 16 or later (and a variant for SBD-based fencing); the RHEL guide shows `pcs status`. Example outputs are omitted.
 - This test fences the primary host (the VM is rebooted) and moves the primary role: run it only after a backup, on a test system or before the production release, as the source states.
 - On SLES after the cluster is configured, also verify the HA/DR hook during a failover test (see the hooks page).
+- Corrected from the official docs: the source says to "Reconnect to either host" before deleting the `iptables` rules, but the rules are added on the secondary host and must be deleted there; the step names the secondary host.
 
 ## Related
 

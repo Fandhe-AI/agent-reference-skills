@@ -65,6 +65,13 @@ modprobe softdog
 echo "softdog" | sudo tee /etc/modules-load.d/softdog.conf
 ```
 
+Adapted (not in the official docs): on RHEL, firewalld is active and the cluster page allows only the `high-availability` service, which does not include iSCSI; on each RHEL node that exposes an iSCSI target, allow TCP port 3260 before the discovery step.
+
+```bash
+firewall-cmd --permanent --add-port=3260/tcp
+firewall-cmd --reload
+```
+
 5. On the primary and secondary nodes, discover and sign in to the iSCSI targets exposed by all three nodes (so the SBD devices appear as local block devices), then enable automatic connection at boot:
 
 ```bash
@@ -142,6 +149,7 @@ echo -e '[Service]\nExecStartPre=/bin/sleep 120\nTimeoutStartSec=140' | tee -a /
 - The SBD device list placeholders `SBD_DEVICE_1_ID;SBD_DEVICE_2_ID;SBD_DEVICE_3_ID` are the three device IDs found in step 6.
 - The `targetcli`, `iscsiadm`, `sbd ... create` and systemd override commands run as root against a production SAP system; `sbd create` writes SBD headers. Test in a non-production cluster first.
 - The source also shows the `targetcli ls` and `/etc/sysconfig/sbd` example outputs; omitted.
+- Added (not in the official docs): the RHEL `firewall-cmd --permanent --add-port=3260/tcp` and `--reload` step; the source enables firewalld with only the `high-availability` service, and iSCSI discovery and login from the other nodes use TCP port 3260.
 
 ## Related
 
