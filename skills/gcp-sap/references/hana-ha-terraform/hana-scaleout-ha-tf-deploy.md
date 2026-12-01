@@ -158,7 +158,7 @@ While Terraform has control, status messages go to Cloud Shell; after the script
 | `sap_hana_backup_size` | Integer | Optional. `/hanabackup` size in GB; if omitted or `0`, two times the total memory. |
 | `include_backup_disk` | Boolean | Optional. Default `true`: a separate `/hanabackup` disk. Use only one backup option: disk-based or Backint. |
 | `sap_hana_volume_encryption` / `sap_hana_backup_encryption` | String | Optional. `on` enables encryption. Default `on` for SAP HANA 2.0 SPS 07 or later, `off` for SPS 06 or earlier. |
-| `disk_type` | String | Optional. `/hana/data`, `/hana/log`, `/usr/sap` disk type: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. Advanced arguments (size, IOPS) are in `/.terraform/modules/sap_hana_ha/variables.tf` after `terraform init`; test in a non-production environment first. NSE needs larger disks. |
+| `disk_type` | String | Optional. `/hana/data`, `/hana/log`, `/usr/sap` disk type: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. Advanced arguments (size, IOPS) are in `.terraform/modules/sap_hana_ha/variables.tf` (in the Terraform working directory) after `terraform init`; test in a non-production environment first. NSE needs larger disks. |
 | `use_single_shared_data_log_disk` | Boolean | Optional. Default `false`; `true` mounts `/hana/data`, `/hana/log`, `/hana/shared` and `/usr/sap` on one disk. |
 | `enable_data_striping` | Boolean | Optional. `true` deploys `/hana/data` on two disks. Default `false`. Module version `1.3.674800406` or later. |
 | `enable_fast_restart` | Boolean | Optional. SAP HANA Fast Restart. Default `true`; strongly recommended. Module version `202309280828` or later. |
@@ -170,6 +170,7 @@ While Terraform has control, status messages go to Cloud Shell; after the script
 - The example uses Secret Manager secrets (`hana_sid_adm_pwd`, `hana_sys_pwd`) rather than plain-text passwords, as the source recommends. See https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide#password_management. NFS for `/hana/shared` and `/hanabackup`: https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide#file_sharing_for_hana_scale_out.
 - `terraform apply` creates many VMs, disks and a load balancer; run it first in a disposable project. Omitted: the Console steps (Cloud Shell, code editor, quotas).
 - Boundary: instance groups, load balancer, NFS file shares (Filestore) and Secret Manager secrets belong to gcp-compute, gcp-load-balancing, gcp-storage and gcp-security; Terraform on Google Cloud in general is covered by gcp-iac.
+- Corrected from the official docs: the source points to `/.terraform/modules/sap_hana_ha/variables.tf` (an absolute path); `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
 
 ## Related
 

@@ -140,7 +140,7 @@ df -h
 | `include_backup_disk` | Boolean | Optional. Default `true` deploys a separate `/hanabackup` disk (type from `backup_disk_type`, size from `sap_hana_backup_size`); `false` deploys none. Use either disk-based or Backint-based backup, not both |
 | `backup_disk_type` | String | Optional. `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-standard`, `pd-extreme`. Version `1.6.859618681` or later |
 | `sap_hana_sapsys_gid` | Integer | Optional. Overrides the `sapsys` group ID; default `79` |
-| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log`, `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. A separate Hyperdisk Balanced or Balanced Persistent Disk holds `/hana/shared`. Advanced arguments for size and IOPS are in `/.terraform/modules/manual_sap_hana_scaleup_ha/variables.tf` after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks through these arguments |
+| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log`, `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. A separate Hyperdisk Balanced or Balanced Persistent Disk holds `/hana/shared`. Advanced arguments for size and IOPS are in `.terraform/modules/sap_hana_primary/variables.tf` (in the Terraform working directory) after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks through these arguments |
 | `use_single_shared_data_log_disk` | Boolean | Optional. Default `false` gives separate disks for `/hana/data`, `/hana/log`, `/hana/shared`, `/usr/sap`; `true` mounts them on one disk |
 | `network_tags` | String | Optional. Comma-separated tags for firewall or routing. With `public_ip = false` and no tag, provide another route to the internet |
 | `public_ip` | Boolean | Optional. Default `true`. Do not set `false` unless a NAT gateway with a network tag defined for the VM, or another route to the internet, exists; otherwise the installation fails |
@@ -158,6 +158,7 @@ df -h
 - With a user-managed `service_account`, see Identity and access management for SAP programs on Google Cloud: https://docs.cloud.google.com/sap/docs/security-for-sap/iam-for-sap-programs. IAM roles are covered by `gcp-foundation`; Terraform on Google Cloud by `gcp-iac`; Compute Engine machine types by `gcp-compute`; Cloud Logging by `gcp-observability`.
 - `terraform apply` and `terraform destroy` create or delete production infrastructure and disks; try the configuration in a non-production project first.
 - The source also shows how to open the logs and SSH from the console; those click-paths are omitted.
+- Corrected from the official docs: the source points to `/.terraform/modules/manual_sap_hana_scaleup_ha/variables.tf` (an absolute path) and names the directory `manual_sap_hana_scaleup_ha`, while the module block in the example is `sap_hana_primary`; `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
 
 ## Related
 
