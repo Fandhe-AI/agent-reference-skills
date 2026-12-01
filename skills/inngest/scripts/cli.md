@@ -117,8 +117,13 @@ CLI は Inngest v2 REST API からコマンドを自動生成する。主なコ�
 
 > **警告**: API キーは秘密情報。リポジトリへコミットせず、CI のシークレットで管理する。
 
+Adapted (not in the official docs): 原文は `read` と `export` が 1 つのブロック。2 行をまとめて貼り付けると `export` の行がキーとして読まれるため、`read` を単独のブロックに分割した（キーを入力してから `export` を実行する）。
+
 ```sh
 read -rs INNGEST_API_KEY
+```
+
+```sh
 export INNGEST_API_KEY
 ```
 

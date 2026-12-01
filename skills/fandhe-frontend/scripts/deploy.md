@@ -104,8 +104,13 @@ vercel deploy --prebuilt
 
 ## Deployment Protection 下での Basic 認証の確認（vercel-ssg）
 
+Adapted (not in the official docs): 原文は `read` と後続のコマンドが 1 つのブロック。まとめて貼り付けると次の行が `read` の入力として読まれるため、`read` を単独のブロックに分割した（入力後に次のブロックを実行する）。
+
 ```bash
 read -s -p 'VERCEL_AUTOMATION_BYPASS_SECRET: ' BYPASS_SECRET
+```
+
+```bash
 echo
 
 # 1. 未認証が 401 になることを確認する（WWW-Authenticate ヘッダーでミドルウェア自身の 401 と判別）

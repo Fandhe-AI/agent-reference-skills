@@ -89,8 +89,13 @@ Routing Middleware（Basic 認証、vercel-ssg の opt-in）:
 - Deployment Protection を無効化する前の順序（vercel-ssg の場合）: (1) `FANDHE_VERCEL_SSG_BASIC_AUTH=1` でビルドし `BASIC_AUTH_USER` / `BASIC_AUTH_PASSWORD` を設定した新デプロイを `vercel deploy --prebuilt` で作成、(2) 無効化前に Basic 認証が実際に効くことを確認（未認証 401・正しい資格情報で 200）、(3) ミドルウェア未導入の旧デプロイを洗い出し、公開すべきでなければ `vercel remove <deployment-url>` で削除（デプロイ URL は不変で再デプロイでは置き換わらない）、(4) Project Settings → Deployment Protection → Vercel Authentication を無効にして保存。ミドルウェア未導入のまま無効化すると**認証なしで誰でも閲覧できる**
 - Protection が有効なままの Basic 認証確認は、素の `curl` では Vercel 側の応答しか得られないため、Protection Bypass for Automation（`x-vercel-protection-bypass` ヘッダー、デプロイに `VERCEL_AUTOMATION_BYPASS_SECRET` が自動設定）を使い、返る応答が `WWW-Authenticate` 付き 401 であることでミドルウェア到達を確認する。シークレットは `read -s` 等で変数に読み込み、リポジトリ・README・CI ログに書かない。まず preview（`--prod` なし）で確認する。期待どおりにならなければ Protection を無効化せず `middlewarePath` ルートの位置・`.vc-config.json`・環境変数を見直して再デプロイし確認をやり直す
 
+  Adapted (not in the official docs): 原文は `read` と後続のコマンドが 1 つのブロック。まとめて貼り付けると次の行が `read` の入力として読まれるため、`read` を単独のブロックに分割した（入力後に次のブロックを実行する）。
+
   ```bash
   read -s -p 'VERCEL_AUTOMATION_BYPASS_SECRET: ' BYPASS_SECRET
+  ```
+
+  ```bash
   echo
 
   # 未認証が 401 になる（WWW-Authenticate でミドルウェア自身の応答と区別）
@@ -120,6 +125,7 @@ Routing Middleware（Basic 認証、vercel-ssg の opt-in）:
 - 環境変数の変更は**変更後に作成したデプロイにだけ**反映される。デプロイ URL（`*.vercel.app`）は不変で、認証情報をローテーションしても旧デプロイは旧い認証情報を受け付け続ける。対処は `vercel remove <deployment-url>` またはダッシュボードでの削除。環境変数設定前に作ったミドルウェア入りデプロイは常に 503 の恒久的全拒否になるため、設定してから再デプロイする
 - Basic 認証は Vercel の HTTPS 強制により経路上は保護されるが軽量な制限。機微データの保護には Deployment Protection 等を使う。認証情報はリポジトリ・`vercel.json`・README に書かない
 - 出典: 公式 docs `guides/deployment`。再評価条件（Vercel Rust ランタイム・Container Images の GA 化等）と判断根拠・実測データは `docs/design/vercel-deployment-strategy.md`（§7 が再評価条件）に記載。pin SHA `cf5edb9b8f1bf2a63d51dcf50a8d2806e2d8f9f9` の `Fandhe-AI/fandhe-frontend` リポジトリ内パス（本スキルには未収録）。外部一次情報は Vercel docs の Build Output API / Deployment Protection / Protection Bypass for Automation / Container Images / `vercel env` / `vercel remove`
+- Adapted from the official docs: 原文の `read -s -p 'VERCEL_AUTOMATION_BYPASS_SECRET: ' BYPASS_SECRET` と後続の `echo` / `curl` は 1 つのブロック。貼り付け時に次の行が `read` の入力にならないよう `read` を単独のブロックに分けた
 
 ## Related
 
