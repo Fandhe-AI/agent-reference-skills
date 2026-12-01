@@ -44,7 +44,7 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - **fence agent `gcpstonith`**（`sap-operations-support`）: 「The fence agent `gcpstonith` is active in your configuration. This agent is deprecated and Customer Care has communicated that you must switch to `fence_gce` instead.」
 - **N2D の AMD EPYC Rome**（`sap-overview`）: 「[February 27, 2026] The CPU platform AMD EPYC Rome is no longer available for use with N2D machine types.」
 - **NetApp CVS**（`sap-overview/filers-for-sap.md`（後続 PR で投入））: 「NetApp Cloud Volumes Services (CVS) for Google Cloud has reached its end of support.」
-- **RHEL 7.4〜7.7 for SAP**（`netweaver-planning/netweaver-os-support.md`（後続 PR で投入））: 表の行は「`| RHEL 7.7 for SAP | Deprecated | Deprecated | Deprecated | Discontinued |`」（7.6 / 7.5 / 7.4 も同じ行）
+- **RHEL 7.4〜7.7 for SAP**（`netweaver-planning/netweaver-os-support.md`）: 表の行は「`| RHEL 7.7 for SAP | Deprecated | Deprecated | Deprecated | Discontinued |`」（7.6 / 7.5 / 7.4 も同じ行）
 - **BigQuery Connector for SAP のバージョン**（`sap-overview` の versions）: 2.0 未満は Deprecated、2.0 / 2.1 は Supported で end of support の列に September 25, 2023。表は原文のまま。コネクタ本体は `gcp-sap-apps`
 - **Deployment Manager**（収録しない。参考として原文を引用）: 「> **Note:** Cloud Deployment Manager reached end of support on December 31, 2025.」（sap-hana-ha-config-sles）、「... reached end of support on March 31, 2026.」（sap-hana-ha-scaleout-config-sles）、「... reaches end of support on March 31, 2026.」（他の SAP ページ）。三つの言い方は SAP のページ間で食い違い、`gcp-iac` は 2026-04-01 と記録している。本スキルは調停しない（`sap-overview/tf-for-sap.md`（後続 PR で投入） の Notes）
 
@@ -75,7 +75,16 @@ skills/gcp-sap/
     hana-operations/               # HANA の運用・バックアップ・Fast Restart・SAPHanaSR-angi
       README.md
       <page>.md
+    netweaver-planning/            # NetWeaver の planning・OS・HA 計画・DR・Web Dispatcher
+      README.md
+      <page>.md
     netweaver-deployment/          # NetWeaver のデプロイ（Terraform / 手動）
+      README.md
+      <page>.md
+    netweaver-ha-pacemaker/        # NetWeaver HA の Terraform 構成（SLES / RHEL 統合）
+      README.md
+      <page>.md
+    netweaver-operations/          # NetWeaver の運用・Connector for LaMa
       README.md
       <page>.md
     agent-for-sap-install/         # Agent for SAP の planning・インストール・設定パラメーター・VM fleet
@@ -91,6 +100,9 @@ skills/gcp-sap/
       README.md
       <page>.md
     bare-metal-solution/           # Bare Metal Solution 上の HANA / NetWeaver
+      README.md
+      <page>.md
+    other-databases-deployment/    # Oracle・ASE・Db2 のデプロイ
       README.md
       <page>.md
 ```
@@ -120,14 +132,18 @@ skills/gcp-sap/
 | HANA scale-out HA を手動で構成したい（majority maker・SLES / RHEL リソース・failover テスト） | hana-ha-scaleout-pacemaker | [references/hana-ha-scaleout-pacemaker/README.md](references/hana-ha-scaleout-pacemaker/README.md) |
 | HANA host auto-failover（standby ノード・gceStorageClient）を構成したい | hana-scaleout-standby | [references/hana-scaleout-standby/README.md](references/hana-scaleout-standby/README.md) |
 | HANA の停止・起動・スナップショット・Hyperdisk 設定変更・バックアップ / リカバリ・Fast Restart 変更・SAPHanaSR-angi への更新 | hana-operations | [references/hana-operations/README.md](references/hana-operations/README.md) |
+| NetWeaver の planning・対応 OS・HA の計画（ENSA1 / ENSA2）・DR・SAP Web Dispatcher | netweaver-planning | [references/netweaver-planning/README.md](references/netweaver-planning/README.md) |
 | NetWeaver VM のデプロイ（Terraform / 手動、Linux / Windows） | netweaver-deployment | [references/netweaver-deployment/README.md](references/netweaver-deployment/README.md) |
+| NetWeaver HA（ASCS / ERS・Pacemaker・SAPInstance リソース・failover テスト）を構成したい | netweaver-ha-pacemaker | [references/netweaver-ha-pacemaker/README.md](references/netweaver-ha-pacemaker/README.md) |
+| NetWeaver の運用・Connector for LaMa の planning / インストール | netweaver-operations | [references/netweaver-operations/README.md](references/netweaver-operations/README.md) |
 | Agent for SAP の機能・料金・IAM・インストール・設定パラメーター・VM fleet への展開 | agent-for-sap-install | [references/agent-for-sap-install/README.md](references/agent-for-sap-install/README.md) |
 | Backint の設定・`PARAMETERS.json`・disk snapshot のバックアップ / `hanadiskrestore` | agent-for-sap-backup | [references/agent-for-sap-backup/README.md](references/agent-for-sap-backup/README.md) |
 | Process Monitoring・HANA 監視メトリクス・Workload Manager 評価メトリクス（Agent for SAP 側の設定） | agent-for-sap-monitoring | [references/agent-for-sap-monitoring/README.md](references/agent-for-sap-monitoring/README.md) |
 | Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
 | Bare Metal Solution 上の HANA のバックアップ・メンテナンスイベント・NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
+| Oracle・SAP ASE・IBM Db2 のデプロイ | other-databases-deployment | [references/other-databases-deployment/README.md](references/other-databases-deployment/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `netweaver-planning` / `netweaver-ha-pacemaker` / `netweaver-operations` / `other-databases-planning` / `other-databases-deployment` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `other-databases-planning` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
