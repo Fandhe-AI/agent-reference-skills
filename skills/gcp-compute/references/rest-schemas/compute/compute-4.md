@@ -692,7 +692,7 @@ Message types referenced by the methods listed under `references/rest/compute/`.
 | Field | Type | Description |
 |---|---|---|
 | `kind` | string | Output only. \[Output Only\] Type of the resource. Alwayscompute#guestAttributes for guest attributes entry. |
-| `queryPath` | string | The path to be queried. This can be the default namespace ('') or a nested namespace ('\/') or a specified key ('\/\'). |
+| `queryPath` | string | The path to be queried. This can be the default namespace ('') or a nested namespace ('\\/') or a specified key ('\\/\\'). |
 | `queryValue` | GuestAttributesValue | Output only. \[Output Only\] The value of the requested queried path. |
 | `selfLink` | string | Output only. \[Output Only\] Server-defined URL for this resource. |
 | `variableKey` | string | The key to search for. |

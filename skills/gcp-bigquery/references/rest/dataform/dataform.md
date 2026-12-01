@@ -287,7 +287,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 
 - Versions: v1, v1beta1
 - `PATCH https://dataform.googleapis.com/v1/{+name}`
-- Updates a single Repository. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
+- Updates a single Repository. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`Repository`](../../rest-schemas/dataform/dataform-1.md#repository) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table); Response: [`Repository`](../../rest-schemas/dataform/dataform-1.md#repository) (same fields in v1, v1beta1; types it references differ by version, so follow the definition of the version you call in its field table)
 
@@ -343,7 +343,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 
 - Versions: v1, v1beta1
 - `PATCH https://dataform.googleapis.com/v1/{+name}`
-- Updates a single ReleaseConfig. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
+- Updates a single ReleaseConfig. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `ReleaseConfig`; Response: `ReleaseConfig`
 
@@ -399,7 +399,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 
 - Versions: v1, v1beta1
 - `PATCH https://dataform.googleapis.com/v1/{+name}`
-- Updates a single WorkflowConfig. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
+- Updates a single WorkflowConfig. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: [`WorkflowConfig` (v1)](../../rest-schemas/dataform/dataform-1.md#workflowconfig), [`WorkflowConfig` (v1beta1)](../../rest-schemas/dataform/dataform-1.md#workflowconfig-v1beta1); Response: [`WorkflowConfig` (v1)](../../rest-schemas/dataform/dataform-1.md#workflowconfig), [`WorkflowConfig` (v1beta1)](../../rest-schemas/dataform/dataform-1.md#workflowconfig-v1beta1)
 
@@ -783,7 +783,7 @@ Base URL: `https://dataform.googleapis.com`. Methods are listed by `id`; the `Ve
 
 - Versions: v1, v1beta1
 - `PATCH https://dataform.googleapis.com/v1/{+name}`
-- Update default config for a given project and location. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
+- Update default config for a given project and location. \*\*Note:\*\* \*This method does not fully implement AIP/134 (https://google.aip.dev/134). The wildcard entry (\\\*) is treated as a bad request, and when the `field_mask` is omitted, the request is treated as a full update on all modifiable fields.\*
 - Scopes: `https://www.googleapis.com/auth/bigquery`, `https://www.googleapis.com/auth/cloud-platform`
 - Request: `Config`; Response: `Config`
 

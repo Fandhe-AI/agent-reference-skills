@@ -1840,7 +1840,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `category` | string | The category of the metric's target resource. Example: "Events" |
 | `description` | string | Human readable description of the corresponding metric filter. |
-| `metricFilter` | string | The filter string used for metrics query. Example: "metric.type = \"discoveryengine.googleapis.com/events/day_count\" AND " "metric.conditions.time_range = \"NINETY_DAYS\"" |
+| `metricFilter` | string | The filter string used for metrics query. Example: "metric.type = \\"discoveryengine.googleapis.com/events/day_count\\" AND " "metric.conditions.time_range = \\"NINETY_DAYS\\"" |
 | `resourceType` | string | The resource being monitored for the metric. |
 | `variableId` | string | The variable id to be referenced in `condition`. |
 
@@ -1864,7 +1864,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `description` | string | Description of this sample binding. Used by the UI to render user friendly descriptions for each requirement condition. Should be less than 128 characters long. |
-| `sampleFilter` | string | The filter string used for samples query. Example: "sample.type = \"retail.googleapis.com/user_event\" AND " "sample.labels.event_type = \"PURCHASE\" " |
+| `sampleFilter` | string | The filter string used for samples query. Example: "sample.type = \\"retail.googleapis.com/user_event\\" AND " "sample.labels.event_type = \\"PURCHASE\\" " |
 | `variableId` | string | The variable id to be referenced in `condition`. |
 
 ### `GoogleCloudDiscoveryengineV1alphaResumeExperimentMetadata` fields

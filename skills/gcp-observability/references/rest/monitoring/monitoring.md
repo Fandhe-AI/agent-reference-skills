@@ -871,7 +871,7 @@ Base URL: `https://monitoring.googleapis.com`. Methods are listed by `id`; the `
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Resource name (https://cloud.google.com/monitoring/api/v3#project_name) of the parent Metrics Scope. The format is: projects/\[PROJECT_ID_OR_NUMBER\] |
-| `serviceId` | query | string | no | Optional. The Service id to use for this Service. If omitted, an id will be generated instead. Must match the pattern \[a-z0-9\-\]+ |
+| `serviceId` | query | string | no | Optional. The Service id to use for this Service. If omitted, an id will be generated instead. Must match the pattern \[a-z0-9\\-\]+ |
 
 ### `monitoring.services.delete`
 

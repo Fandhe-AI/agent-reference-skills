@@ -1038,7 +1038,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | `displayName` | string | app group name displayed in the UI |
 | `email` | string | Optional. Email of the AppGroup. |
 | `lastModifiedAt` | string (int64) | Output only. Modified time as milliseconds since epoch. |
-| `name` | string | Immutable. Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9.\_\-$ %. |
+| `name` | string | Immutable. Name of the AppGroup. Characters you can use in the name are restricted to: A-Z0-9.\_\\-$ %. |
 | `organization` | string | Immutable. the org the app group is created |
 | `status` | string | Valid values are `active` or `inactive`. Note that the status of the AppGroup should be updated via UpdateAppGroupRequest by setting the action as `active` or `inactive`. |
 

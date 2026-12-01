@@ -209,7 +209,7 @@ Message types referenced by the methods listed under `references/rest/tpu/`.
 
 | Field | Type | Description |
 |---|---|---|
-| `queryPath` | string | The path to be queried. This can be the default namespace ('/') or a nested namespace ('/\/') or a specified key ('/\/\') |
+| `queryPath` | string | The path to be queried. This can be the default namespace ('/') or a nested namespace ('/\\/') or a specified key ('/\\/\\') |
 | `queryValue` | GuestAttributesValue | The value of the requested queried path. |
 
 ### `GuestAttributesEntry`
