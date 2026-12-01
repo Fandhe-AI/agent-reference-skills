@@ -10,7 +10,7 @@ On all compute instances of the scale-out system (SLES for SAP): tune the kernel
 
 ### Tune the kernel and network settings
 
-1. Connect to the master node by SSH (SSH button on the VM instances page).
+1. Connect to the master node by SSH (SSH button on the VM instances page). The commands on this page change system files and settings: those shown with `sudo` run as written, and those without it (`vi` on `/etc/default/grub` and `/etc/sysctl.conf`, `grub2-mkconfig`, `sysctl -p`, `saptune`, `systemctl`, the NFS mount steps) run as root, so switch with `sudo -i` before them.
 2. Make sure `SELINUX` is disabled, and apply the change:
 
 ```bash

@@ -29,18 +29,22 @@ SAPHANA_SID="SID"
 
 3. Create and format the logical volume for `/hana/data`:
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo pvcreate ${DISK_DATA}
-sudo vgcreate vg_hana_data ${DISK_DATA}
+sudo pvcreate "${DISK_DATA}"
+sudo vgcreate vg_hana_data "${DISK_DATA}"
 sudo lvcreate -l 100%FREE -n data vg_hana_data
 sudo mkfs.xfs /dev/vg_hana_data/data
 ```
 
 4. Create and format the logical volume for `/hana/log`:
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo pvcreate ${DISK_LOG}
-sudo vgcreate vg_hana_log ${DISK_LOG}
+sudo pvcreate "${DISK_LOG}"
+sudo vgcreate vg_hana_log "${DISK_LOG}"
 sudo lvcreate -l 100%FREE -n log vg_hana_log
 sudo mkfs.xfs /dev/vg_hana_log/log
 ```
@@ -57,14 +61,18 @@ sudo chmod -R 755 /hana/data /hana/log
 
 6. Format and mount the `/usr/sap` directory (run these in order; the source lists them as seven sub-steps). Initialize the raw disk as an LVM physical volume (PV):
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo pvcreate ${DISK_USRSAP}
+sudo pvcreate "${DISK_USRSAP}"
 ```
 
 Combine the PV into a dedicated volume group (VG) for `/usr/sap`:
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo vgcreate vg_hana_usrsap ${DISK_USRSAP}
+sudo vgcreate vg_hana_usrsap "${DISK_USRSAP}"
 ```
 
 Allocate 100% of the space to a logical volume (LV) named `usrsap`:
@@ -115,8 +123,10 @@ sudo vgchange -a n vg_hana_log
 
 8. Because the logical volumes were unmounted, the paths `/hana/data/SID` and `/hana/log/SID` vanished from the root partition view. Recreate them as empty baseline folders to avoid problems during the SAP HANA installation:
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo mkdir -p /hana/data/${SAPHANA_SID} /hana/log/${SAPHANA_SID}
+sudo mkdir -p "/hana/data/${SAPHANA_SID}" "/hana/log/${SAPHANA_SID}"
 ```
 
 Repeat the previous steps (format and mount `/hana/data`, `/hana/log` and `/usr/sap`) on all worker nodes of the scale-out system.
@@ -155,8 +165,10 @@ sudo systemctl daemon-reload && sudo mount -a
 
 Recreate the empty mount points for the SAP HANA installation, as on the other nodes:
 
+Adapted (not in the official docs): the shell variables are quoted (`"${...}"`) to prevent word splitting and pathname expansion.
+
 ```bash
-sudo mkdir -p /hana/data/${SAPHANA_SID} /hana/log/${SAPHANA_SID}
+sudo mkdir -p "/hana/data/${SAPHANA_SID}" "/hana/log/${SAPHANA_SID}"
 ```
 
 ## Notes
@@ -166,6 +178,7 @@ sudo mkdir -p /hana/data/${SAPHANA_SID} /hana/log/${SAPHANA_SID}
 - The `chown -R 900:79` values are the default `SID_LCadm` user ID (900) and `sapsys` group ID (79) of the Terraform module.
 - The source's variable block for the standby node writes the placeholder as `USR_SAP_DISK_NAME_ON_STANDBY_NODE` and its text says "the disk that noted in the previous step".
 - Compute Engine disks belong to the gcp-compute skill.
+- Adapted from the official docs: `${DISK_DATA}`, `${DISK_LOG}`, `${DISK_USRSAP}` and `${SAPHANA_SID}` are quoted in the commands.
 
 ## Related
 

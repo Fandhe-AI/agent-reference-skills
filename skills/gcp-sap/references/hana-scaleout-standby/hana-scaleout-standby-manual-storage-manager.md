@@ -10,7 +10,7 @@ The Google Cloud storage manager for SAP HANA (`gceStorageClient`) is a high-ava
 
 ### Install the storage manager (all nodes)
 
-1. Connect to a deployed compute instance by SSH and update the mandatory Python dependency module:
+1. Connect to a deployed compute instance by SSH and update the mandatory Python dependency module. Commands on this page shown without `sudo` (`mkdir` and `chown` under `/usr/sap`, editing `global.ini` under `/hana/shared`, `sudoers`) run as root; switch with `sudo -i` before them:
 
 ```bash
 sudo zypper in -f -y python3-pyasn1-modules
