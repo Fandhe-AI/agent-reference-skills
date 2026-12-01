@@ -1,0 +1,82 @@
+---
+name: aws-s3
+description: >
+  AWS (Amazon Web Services) の Amazon S3 Control API (s3-control)。ListJobs・PutPublicAccessBlock・PutStorageLensConfiguration・TagResource・UpdateJobStatus 等 operation 表・データ型、IAM アクション (s3:*)、boto3 メソッド名・AWS CLI コマンド名 (s3control)。
+user-invocable: false
+---
+
+# aws-s3
+
+AWS (Amazon Web Services) の Amazon S3 系スキル。**現時点で収録しているのは S3 Control API (`s3-control` モデル) の一部のみ**。
+
+- 収録済み: S3 Control の API operation 30 件（`operations-2.md`。List 系の後半 `ListAccessPointsForObjectLambda` 〜 `ListTagsForResource`、`Put*`・`SubmitMultiRegionAccessPointRoutes`・`TagResource`・`UntagResource`・`Update*`）、データ型・エラー型（`shapes-1.md`・`shapes-2.md`、Smithy モデル由来）、各 operation の IAM アクション・boto3 メソッド名・AWS CLI コマンド名
+- 未収録（今後追加）: S3 Control の残りの operation（`operations-1.md`）、S3 API 本体（`s3` モデル）、`s3:` プレフィックスの IAM アクション・リソース型・condition key、S3 のガイド
+- `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
+
+参照本文は英語（Smithy モデルおよび Service Authorization Reference からの生成物）。
+
+## ディレクトリ構成
+
+```text
+skills/aws-s3/
+  SKILL.md
+  LICENSE.md                      # ライセンス・帰属表示（CC BY-SA 4.0 / MIT-0 / Apache-2.0）
+  references/
+    api/                          # 機械生成: api-models-aws の Smithy モデル
+      README.md
+      s3-control/
+        README.md                 # 収録済み operation 一覧（部分索引）とデータ型
+        operations-2.md           # operation の入力・出力・エラー・IAM アクション・boto3 / CLI 名（part 2/2）
+        shapes-1.md               # データ型・エラー型（part 1/2）
+        shapes-2.md               # データ型・エラー型（part 2/2）
+```
+
+## 探索手順
+
+タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
+
+1. 下記マッピング表でタスクに対応するカテゴリを探す
+2. そのカテゴリの README.md を参照して目的のページを特定する
+3. 該当ページの `.md` を Read して詳細を確認する
+
+補足:
+
+- operation の入力・出力・エラー → `references/api/s3-control/README.md` から `operations-2.md` のアンカーへ。型の定義は `shapes-1.md` / `shapes-2.md`
+- `s3-control/README.md` は部分索引で、`operations-2.md` に含まれる operation のみを載せる。載っていない S3 Control operation（`CreateBucket`・`Get*`・`Delete*` 等）は未収録
+- ページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol（`restXml`）と HTTP バインディング（`smithy.api#http`）から組み立てたもので、値と本文を含まない
+- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` はドキュメントが operation と IAM アクションの対応を記載していないことを示す。1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む）が対応する場合がある
+- `s3:` プレフィックスのアクション単位の説明・リソース型・condition key は未収録（今後追加）
+
+## タスク → カテゴリ マッピング
+
+| タスク | カテゴリ | 参照 README |
+|--------|---------|------------|
+| S3 Control API の収録 operation から目的のものを探したい | api | [references/api/README.md](references/api/README.md) |
+| ListJobs / UpdateJobStatus / UpdateJobPriority / PutJobTagging（S3 Batch Operations）の入力・出力・エラーを知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+| PutPublicAccessBlock / PutBucketPolicy / PutBucketReplication / PutBucketLifecycleConfiguration の入力・出力・エラーを知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+| Storage Lens・Multi-Region Access Point・Object Lambda Access Point・Access Grants の operation を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+| operation の boto3 メソッド名（client `s3control`）・AWS CLI コマンド名を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+| operation に対応する IAM アクション（`s3:*`）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+| S3 Control のデータ型（構造体・列挙型・エラー型）を知りたい | api (s3-control) | [references/api/s3-control/README.md](references/api/s3-control/README.md) |
+
+`samples/` と `scripts/` は本スキルに無い。
+
+## 出典・ライセンス・改変
+
+出典（各ページの `source:` と `## Notes` の `- Source:` 行に、取得日または pin を記載）:
+
+- API operation・データ型: `aws/api-models-aws` の Smithy モデル、commit `5f67801665323ce243c208079783ed895324e99a`（Apache-2.0）。S3 Control は `models/s3-control/service/2018-08-20/s3-control-2018-08-20.json`
+- operation と IAM アクションの対応（`IAM actions` 行）: Service Authorization Reference（`https://docs.aws.amazon.com/service-authorization/latest/reference/`、`list_s3.html`）の Markdown twin `full.md`、取得 2026-12-01（CC BY-SA 4.0）
+- boto3 メソッド名: `boto/botocore` 1.44.15（Apache-2.0）の `s3control/2018-08-20/service-2.json` から、botocore の `xform_name` で導出
+- AWS CLI コマンド名: AWS CLI v2 command reference 2.42.7（取得 2026-12-01）の `s3control` ページに載るコマンドのみ
+
+ライセンスの全文と帰属表示は [LICENSE.md](LICENSE.md) を参照する。要点:
+
+- AWS ドキュメントの本文由来の内容（`references/api/` ページの「IAM actions」行）は CC BY-SA 4.0。本スキル中の改変後の本文も CC BY-SA 4.0 で提供する
+- AWS ドキュメントのコード（ポリシー例）は MIT-0（現在の収録ページにポリシー例は無い）
+- Smithy モデル由来の `references/api/` と botocore 由来の boto3 メソッド名は Apache-2.0（NOTICE とライセンス本文は `LICENSE.md` に収録）
+- Service Authorization Reference の JSON ファイルはライセンスが明記されていないため、内容を収録していない
+
+改変内容: 抜粋、トピック単位のページへの再構成、短縮、Markdown 表への変換（Smithy JSON AST の変換、`smithy.api#documentation` の HTML の Markdown 化を含む）。安全性・正しさのために変えたコードは直前に `Adapted (not in the official docs): ...` の行を置く。
+
+本スキルは Amazon Web Services, Inc. またはその関連会社による承認・推奨を受けていない（AWS does not endorse this skill）。
