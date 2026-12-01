@@ -54,6 +54,9 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 skills/gcp-sap/
   SKILL.md
   references/
+    hana-planning/                 # HANA の planning（OS・ディスク・Fast Restart・HA 計画・DR）
+      README.md
+      <page>.md
     hana-deployment-terraform/     # Terraform による HANA（scale-up / scale-out）のデプロイ
       README.md
       <page>.md
@@ -64,6 +67,15 @@ skills/gcp-sap/
       README.md
       <page>.md
     hana-ha-scaleout-pacemaker/    # HANA scale-out HA の手動構成（SLES / RHEL 統合）
+      README.md
+      <page>.md
+    hana-scaleout-standby/         # HANA host auto-failover（standby ノード）
+      README.md
+      <page>.md
+    hana-operations/               # HANA の運用・バックアップ・Fast Restart・SAPHanaSR-angi
+      README.md
+      <page>.md
+    netweaver-deployment/          # NetWeaver のデプロイ（Terraform / 手動）
       README.md
       <page>.md
     agent-for-sap-install/         # Agent for SAP の planning・インストール・設定パラメーター・VM fleet
@@ -101,17 +113,21 @@ skills/gcp-sap/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| HANA の対応 OS・ディスク（Hyperdisk / Persistent Disk）・NetApp Volumes・HA / DR の計画・Fast Restart の計画 | hana-planning | [references/hana-planning/README.md](references/hana-planning/README.md) |
 | Terraform で HANA scale-up / scale-out をデプロイしたい | hana-deployment-terraform | [references/hana-deployment-terraform/README.md](references/hana-deployment-terraform/README.md) |
 | Terraform で HANA HA（scale-up / scale-out）を自動デプロイしたい | hana-ha-terraform | [references/hana-ha-terraform/README.md](references/hana-ha-terraform/README.md) |
 | HANA scale-up HA を手動で構成したい（system replication・HA/DR hooks・ILB・SBD・fence_gce・SAPHana リソース・Active/Active） | hana-ha-scaleup-pacemaker | [references/hana-ha-scaleup-pacemaker/README.md](references/hana-ha-scaleup-pacemaker/README.md) |
 | HANA scale-out HA を手動で構成したい（majority maker・SLES / RHEL リソース・failover テスト） | hana-ha-scaleout-pacemaker | [references/hana-ha-scaleout-pacemaker/README.md](references/hana-ha-scaleout-pacemaker/README.md) |
+| HANA host auto-failover（standby ノード・gceStorageClient）を構成したい | hana-scaleout-standby | [references/hana-scaleout-standby/README.md](references/hana-scaleout-standby/README.md) |
+| HANA の停止・起動・スナップショット・Hyperdisk 設定変更・バックアップ / リカバリ・Fast Restart 変更・SAPHanaSR-angi への更新 | hana-operations | [references/hana-operations/README.md](references/hana-operations/README.md) |
+| NetWeaver VM のデプロイ（Terraform / 手動、Linux / Windows） | netweaver-deployment | [references/netweaver-deployment/README.md](references/netweaver-deployment/README.md) |
 | Agent for SAP の機能・料金・IAM・インストール・設定パラメーター・VM fleet への展開 | agent-for-sap-install | [references/agent-for-sap-install/README.md](references/agent-for-sap-install/README.md) |
 | Backint の設定・`PARAMETERS.json`・disk snapshot のバックアップ / `hanadiskrestore` | agent-for-sap-backup | [references/agent-for-sap-backup/README.md](references/agent-for-sap-backup/README.md) |
 | Process Monitoring・HANA 監視メトリクス・Workload Manager 評価メトリクス（Agent for SAP 側の設定） | agent-for-sap-monitoring | [references/agent-for-sap-monitoring/README.md](references/agent-for-sap-monitoring/README.md) |
 | Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
 | Bare Metal Solution 上の HANA のバックアップ・メンテナンスイベント・NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `hana-planning` / `hana-scaleout-standby` / `hana-operations` / `netweaver-planning` / `netweaver-deployment` / `netweaver-ha-pacemaker` / `netweaver-operations` / `other-databases-planning` / `other-databases-deployment` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `netweaver-planning` / `netweaver-ha-pacemaker` / `netweaver-operations` / `other-databases-planning` / `other-databases-deployment` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
