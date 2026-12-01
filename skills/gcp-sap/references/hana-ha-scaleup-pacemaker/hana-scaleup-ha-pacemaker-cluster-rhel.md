@@ -31,7 +31,7 @@ The OS firewall service is active by default in RHEL images provided by Google C
 
 The `high-availability` service covers only the cluster's own traffic. SAP HANA SQL clients, system replication between the two hosts, and the health check port (see the VIP and health check page) need their own firewalld rules on both hosts; take the ports for your instance number and tenant databases from SAP's [TCP/IP Ports of All SAP Products](https://help.sap.com/viewer/575a9f0e56f34c6e8138439eefc32b16/2.0/en-US/616a3c0b1cc748238de9c0341b15c63c.html) and allow them only from the other cluster host and the client networks that need them.
 
-Adapted (not in the official docs): an example firewalld rich rule that allows one SAP HANA port range from one source range; repeat it per source range and port range.
+Adapted (not in the official docs): an example firewalld rich rule that allows one SAP HANA port range from one source range; repeat it per source range and port range. The system replication ports must already be allowed before system replication is enabled (see the system replication page); add here only the ranges that are still missing, such as client networks.
 
 ```console
 # firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="SOURCE_CIDR" port port="HANA_PORT_RANGE" protocol="tcp" accept'
@@ -159,3 +159,4 @@ corosync-cmapctl
 - [hana-scaleup-ha-pacemaker-cluster.md](./hana-scaleup-ha-pacemaker-cluster.md)
 - [hana-scaleup-ha-sbd.md](./hana-scaleup-ha-sbd.md)
 - [hana-scaleup-ha-fencing.md](./hana-scaleup-ha-fencing.md)
+- [hana-scaleup-ha-system-replication.md](./hana-scaleup-ha-system-replication.md)

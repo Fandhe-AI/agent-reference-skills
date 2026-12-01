@@ -8,6 +8,15 @@ Enable system replication on the primary, copy the SAP HANA secure store on the 
 
 ## Signature / Usage
 
+On RHEL the OS firewall service (firewalld) is active by default in the images provided by Google Cloud, so system replication between the two hosts is blocked until its ports are allowed. Before you enable system replication, allow the SAP HANA ports for your instance number on both hosts from the other host's address (SAP's [TCP/IP Ports of All SAP Products](https://help.sap.com/viewer/575a9f0e56f34c6e8138439eefc32b16/2.0/en-US/616a3c0b1cc748238de9c0341b15c63c.html)); the Pacemaker cluster page refers back to this step.
+
+Adapted (not in the official docs): an example firewalld rich rule that allows one SAP HANA port range from one source range, run as root on both RHEL hosts; repeat it per source range and port range.
+
+```console
+# firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="SOURCE_CIDR" port port="HANA_PORT_RANGE" protocol="tcp" accept'
+# firewall-cmd --reload
+```
+
 On the primary host as `SID_LCadm`:
 
 ```console
@@ -147,6 +156,7 @@ $ python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Added (not in the official docs): the RHEL firewalld rich rule before `hdbnsutil -sr_enable`. The RHEL guide says the OS firewall is active by default in Google Cloud's RHEL images and only allows the `high-availability` service later, on the cluster page; without the SAP HANA ports, replication cannot reach `ACTIVE`. The VPC firewall rules of the deployment do not open the host firewall.
 - Merged page: the SLES guide copies the files as root with `scp -o StrictHostKeyChecking=no`; the RHEL guide copies them with the SSH user account and `sudo`. The `hdbnsutil` options are the same on both.
 - Adapted from the official docs: the SLES `scp -o StrictHostKeyChecking=no` skips SSH host-key confirmation for the primary host; the option is removed so the host key is verified.
 - These commands stop SAP HANA, replace the secure store files and register replication on a SAP system; run them against a non-production pair first.
@@ -158,3 +168,4 @@ $ python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 - [hana-scaleup-ha-hana-setup.md](./hana-scaleup-ha-hana-setup.md)
 - [hana-scaleup-ha-hadr-hooks.md](./hana-scaleup-ha-hadr-hooks.md)
 - [hana-scaleup-ha-active-active.md](./hana-scaleup-ha-active-active.md)
+- [hana-scaleup-ha-pacemaker-cluster-rhel.md](./hana-scaleup-ha-pacemaker-cluster-rhel.md)
