@@ -24,7 +24,7 @@ After you increase or decrease the size of the Compute Engine instance that host
    sudo umount /hana/tmpfs2/SID
    sudo umount /hana/tmpfs3/SID
    ```
-4. For each new NUMA node create a directory and assign ownership of the new directories to the SAP HANA administrator user and group. `NEW_NUMA_NODE_INDEX_RANGE` is the index range that denotes the new NUMA nodes, written as a shell brace expression including the braces (resizing an `m2-ultramem-208` with four NUMA nodes `0..3` to an `m2-ultramem-416` with 8 NUMA nodes gives `{4..7}`, so the command becomes `mkdir -pv /hana/tmpfs{4..7}/SID`; `4..7` without braces creates the single directory `/hana/tmpfs4..7/SID`); `SID_LC` is the SID in lowercase, for example `abc`:
+4. As root (for example after `sudo -i`), for each new NUMA node create a directory and assign ownership of the new directories to the SAP HANA administrator user and group. `NEW_NUMA_NODE_INDEX_RANGE` is the index range that denotes the new NUMA nodes, written as a shell brace expression including the braces (resizing an `m2-ultramem-208` with four NUMA nodes `0..3` to an `m2-ultramem-416` with 8 NUMA nodes gives `{4..7}`, so the command becomes `mkdir -pv /hana/tmpfs{4..7}/SID`; `4..7` without braces creates the single directory `/hana/tmpfs4..7/SID`); `SID_LC` is the SID in lowercase, for example `abc`:
 
    Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; ownership and mode of the mounted `tmpfs` file systems are set with mount options below.
 
@@ -93,7 +93,7 @@ After you increase or decrease the size of the Compute Engine instance that host
    ```bash
    sudo lscpu | grep NUMA
    ```
-3. Clear the occupied memory by unmounting and removing the directories that correspond to the NUMA nodes that are no longer present (`SID` is for example `ABC`; `NUMA_NODE_INDEX` is the index of the NUMA node that is no longer present):
+3. As root, clear the occupied memory by unmounting and removing the directories that correspond to the NUMA nodes that are no longer present (`SID` is for example `ABC`; `NUMA_NODE_INDEX` is the index of the NUMA node that is no longer present):
 
    ```bash
    umount /hana/tmpfsNUMA_NODE_INDEX/SID

@@ -61,7 +61,7 @@ From SAP HANA 2.0 SPS1 SAP provides the Active/Active (Read Enabled) setup for s
 | --- | --- |
 | Fencing | `compute.instances.list`, `compute.instances.get`, `compute.instances.reset`, `compute.instances.stop`, `compute.instances.start`, `logging.logEntries.create`, `compute.zones.list` |
 | VIP by alias IP | `compute.instances.list`, `compute.instances.get`, `compute.zones.list`, `logging.logEntries.create`, `compute.instances.updateNetworkInterface`, `compute.zoneOperations.get`, `logging.logEntries.create` |
-| VIP by static routes | `compute.instances.list`, `compute.instances.get`, `compute.zones.list`, `logging.logEntries.create`, `compute.routes.get`, `compute.routes.create`, `compute.routes.delete`, `compute.routes.update`, `compute.routes.list`, `compute.networks.updatePolicy`, `compute.networks.get`, `compute.globalOperations.get`, `logging.logEntries.create` |
+| VIP by static routes | `compute.instances.list`, `compute.instances.get`, `compute.zones.list`, `logging.logEntries.create`, `compute.routes.get`, `compute.routes.create`, `compute.routes.delete`, `compute.routes.list`, `compute.networks.updatePolicy`, `compute.networks.get`, `compute.globalOperations.get`, `logging.logEntries.create` |
 | VIP by internal load balancer | No specific permissions required: the load balancer operates on health check statuses and does not require the cluster to interact with or change Google Cloud resources. |
 
 ## Notes
@@ -73,6 +73,7 @@ From SAP HANA 2.0 SPS1 SAP provides the Active/Active (Read Enabled) setup for s
 - Updating the forwarding rule changes the access scope of a load balancer used by a production cluster; the source states this does not disrupt SAP HANA or the cluster, but test it in a non-production cluster first.
 - Cloud Load Balancing forwarding rules, static routes and compute IAM roles belong to `gcp-load-balancing`, `gcp-networking` and `gcp-compute`; IAM custom roles and conditions belong to `gcp-foundation`.
 - The source also shows a diagram of an Active/Active (read enabled) scale-up system; it is omitted.
+- Corrected from the official docs: the source's static-route permission list includes `compute.routes.update`, which is not an IAM permission (the Compute Engine IAM roles list `compute.routes.create`, `compute.routes.delete`, `compute.routes.get` and `compute.routes.list`; see the `gcp-compute` IAM reference); routes are changed by deleting and re-creating them, so the permission is left out.
 
 ## Related
 

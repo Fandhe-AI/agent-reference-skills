@@ -18,7 +18,7 @@ Display the NUMA topology (the source's example is an `m2-ultramem-208` VM with 
 lscpu | grep NUMA
 ```
 
-Create a directory for each NUMA node and set ownership and permissions (example for four NUMA nodes, `SID` in uppercase):
+As root (for example after `sudo -i`; use `SID_LCadm` only to stop or start SAP HANA), create a directory for each NUMA node and set ownership and permissions (example for four NUMA nodes, `SID` in uppercase):
 
 Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; ownership and mode of the mounted `tmpfs` file systems are set with mount options below.
 
@@ -27,7 +27,7 @@ mkdir -pv /hana/tmpfs{0..3}/SID
 chown -R SID_LCadm:sapsys /hana/tmpfs*/SID
 ```
 
-Mount the directories as `tmpfs` with a NUMA node preference (`mpol=prefer`):
+As root, mount the directories as `tmpfs` with a NUMA node preference (`mpol=prefer`):
 
 Adapted (not in the official docs): `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` is added to the `tmpfs` mount options, because the root of a new `tmpfs` is otherwise owned by root with mode `1777` (writable by every local user) and the `chown` before the mount does not apply to it; `SIDADM_UID` and `SAPSYS_GID` are the numeric IDs from `id -u SID_LCadm` and `id -g SID_LCadm`.
 

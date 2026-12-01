@@ -90,7 +90,7 @@ Test the script in a non-production environment before you use it in production;
    NUMA node2 CPU(s):   52-77,156-181
    NUMA node3 CPU(s):   78-103,182-207
    ```
-3. Create a directory for each NUMA node and assign ownership to the SAP HANA administrator user and group:
+3. As root (for example after `sudo -i`; switch back to `SID_LCadm` only to stop or start SAP HANA), create a directory for each NUMA node and assign ownership to the SAP HANA administrator user and group:
 
    Adapted (not in the official docs): the source writes `NEW_NUMA_NODE_INDEX_RANGE` here, but the placeholder explained below is `NUMA_NODE_INDEX_RANGE`.
 
