@@ -135,6 +135,13 @@ Adapted (not in the official docs): the source loops over `$(find ...)` and pass
 find /hana/data_temp/SID/mnt00001/hdb* -type d -exec hdbpersdiag -c 'check all' -e {} \;
 ```
 
+Adapted (not in the official docs): the source detaches the disk while `/hana/data_temp` is still mounted and the volume group is active; unmount the file system and deactivate the volume group first so the instance keeps no stale mount or device.
+
+```bash
+umount /hana/data_temp
+vgchange -a n vg_hana_data_temp
+```
+
 Detach the disk from the compute instance, then delete it.
 
 Adapted (not in the official docs): the source block omits the command name; the step text links `gcloud compute instances detach-disk`, so it is added.
@@ -191,12 +198,13 @@ gcloud compute disks delete DISK_NAME \
 - Block outputs from the source (`ls -ltr *.rkb`, `vgdisplay`, `lsblk`) are omitted. The sample key in the `-csek-key-file` table row is not reproduced.
 - `SYSTEM_DB_PASSWORD` and `TENANT_DB_PASSWORD` are placeholders, as in the source; the `hdbnsutil -recoverRootKeys` and `hdbsql -p` commands take them on the command line.
 - `hdbsql`, `hdbnsutil`, `HDBSettings.sh`, `vgrename`, `vgchange`, `lvchange` and `hdbpersdiag` are SAP-side or OS tools copied as the source writes them. Run the system copy and the recovery in a non-production system first; they stop SAP HANA, rename data directories and recreate volumes.
-- Source inconsistency: the system copy procedure runs `hdbpersdiag -c 'check all' -e HANA_DATA_DIRECTORY`, while the snapshot validation procedure runs `hdbpersdiag -c -e 'check all' $directory` (the `-c` argument and its value are placed differently). Both are copied as the source writes them; confirm the option order with SAP's `hdbpersdiag` documentation before relying on either. This page uses the `-c 'check all' -e DIRECTORY` form in both places; confirm the argument order with the `hdbpersdiag` usage of your SAP HANA revision before you rely on the check.
+- Source inconsistency: the system copy procedure runs `hdbpersdiag -c 'check all' -e HANA_DATA_DIRECTORY`, while the snapshot validation procedure runs `hdbpersdiag -c -e 'check all' $directory` (the `-c` argument and its value are placed differently). This page uses the `-c 'check all' -e DIRECTORY` form in both places; confirm the argument order with the `hdbpersdiag` usage of your SAP HANA revision before you rely on the check.
 - The `-csek-key-file` row refers to a snapshot encrypted with `-source-disk-key-file` at backup time, but `-source-disk-key-file` does not appear in the `hanadiskbackup` argument table of the backup page; the source mentions it only in this row.
 - If the temporary volume group is kept, you can reuse it for future consistency checks; otherwise delete it (source step).
 - `gcloud compute disks create / attach-disk / detach-disk / delete` belong to the gcp-compute skill.
 - Adapted from the official docs: the source's consistency check is `for directory in $(find /hana/data_temp/SID/mnt00001/hdb* -type d); do hdbpersdiag -c -e 'check all' $directory; done`; it is rewritten with `find -exec` so each directory is passed as a single argument.
 - Added to the official procedure: the source runs `SELECT * FROM SYS.M_ENCRYPTION_OVERVIEW` and the `ALTER SYSTEM ... ENCRYPTION ON` statements right after `HDB stop`; SQL needs a running system, so step 7 starts SAP HANA first and stops it again before `hdbpersdiag`.
+- Added to the official procedure: the source detaches the validation disk right after `hdbpersdiag` while `/hana/data_temp` is mounted and `vg_hana_data_temp` is active; this page runs `umount /hana/data_temp` and `vgchange -a n vg_hana_data_temp` before `gcloud compute instances detach-disk`.
 
 ## Related
 
