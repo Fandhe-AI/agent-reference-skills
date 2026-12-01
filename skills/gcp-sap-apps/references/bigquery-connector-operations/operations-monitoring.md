@@ -22,10 +22,12 @@ You can monitor: infrastructure (network, hardware, operating system), the SAP d
 
 Set up a subscription to the dead-letter topic that you defined in the mass transfer configuration, then monitor that subscription with resource type `pubsub_subscription`. Replace `DEAD_LETTER_TOPIC_SUBSCRIPTION_ID` with your subscription ID.
 
-Count of messages forwarded to the dead-letter topic (the most crucial metric):
+Count of messages forwarded to the dead-letter topic (the most crucial metric). Replace `BIGQUERY_SUBSCRIPTION_ID` with the BigQuery subscription that forwards failed messages to the dead-letter topic:
+
+Adapted (not in the official docs): `subscription_dead_letter_message_count` counts messages that a subscription forwards to its dead-letter topic, so it is queried on the source BigQuery subscription (`BIGQUERY_SUBSCRIPTION_ID`) instead of the source's `DEAD_LETTER_TOPIC_SUBSCRIPTION_ID`; the other queries stay on the dead-letter topic's subscription.
 
 ```text
-sum(rate(pubsub_googleapis_com:subscription_dead_letter_message_count{subscription_id="DEAD_LETTER_TOPIC_SUBSCRIPTION_ID"}[5m]))
+sum(rate(pubsub_googleapis_com:subscription_dead_letter_message_count{subscription_id="BIGQUERY_SUBSCRIPTION_ID"}[5m]))
 ```
 
 Number of unacknowledged messages (a persistently high or increasing number needs attention):
@@ -79,6 +81,7 @@ pubsub_googleapis_com:subscription_backlog_bytes{subscription_id="DEAD_LETTER_TO
 - The PromQL queries are indented code blocks in the source and are copied as given; the source gives no further labels or thresholds.
 - Links in the source: Ops Agent overview https://docs.cloud.google.com/monitoring/agent/ops-agent; Cloud Monitoring https://docs.cloud.google.com/monitoring/docs; MQL https://docs.cloud.google.com/monitoring/mql; PromQL https://docs.cloud.google.com/monitoring/promql; SAP Solution Manager https://help.sap.com/viewer/c3c5ec585ee248228ddb6c3f08073ea9/LATEST/en-US/b80ac35796fa0e2be10000000a441470.html.
 - Boundary: Cloud Monitoring, Ops Agent and alerting are covered by the gcp-observability skill; Pub/Sub dead-letter topics by gcp-messaging-workflows; Cloud Run functions and Dataflow by gcp-run and gcp-data-pipelines.
+- Corrected from the official docs: the source queries `subscription_dead_letter_message_count` on the dead-letter topic's subscription; the metric is reported for the subscription that forwards messages to the dead-letter topic (see the Pub/Sub dead-letter topic monitoring in the gcp-messaging-workflows skill), so the query above uses the BigQuery subscription.
 
 ## Related
 

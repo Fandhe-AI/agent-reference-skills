@@ -36,11 +36,16 @@ Adapted (not in the official docs): the source writes the keyword as `NOT INFORC
 ALTER TABLE CDC_TABLE ADD PRIMARY KEY(PRIMARY_KEYS) NOT ENFORCED
 ```
 
-   Deduplicate (`COLUMN_NAMES` is a comma-separated list from the SAP source system, or `*` for all columns):
+   Deduplicate (`COLUMN_NAMES` is a comma-separated list of column names from the SAP source system):
+
+Adapted (not in the official docs): the source filters `is_deleted = false` in `WHERE`, which runs before `QUALIFY`, so a key whose latest record is a deletion gets an older record back; here the latest record per key is selected first and deleted keys are dropped afterwards, as in the record-count query of the replication validation page.
 
 ```sql
 INSERT INTO CDC_TABLE (COLUMN_NAMES )
-SELECT COLUMN_NAMES FROM STAGING_TABLE WHERE is_deleted = false QUALIFY ROW_NUMBER() OVER( PARTITION BY PRIMARY_KEYS ORDER BY recordstamp DESC ) = 1
+SELECT COLUMN_NAMES FROM (
+  SELECT *, ROW_NUMBER() OVER( PARTITION BY PRIMARY_KEYS ORDER BY recordstamp DESC ) AS row_num
+  FROM STAGING_TABLE )
+WHERE row_num = 1 AND is_deleted = false
 ```
 
    Alternatively use the **Copy** option in BigQuery Studio to copy the staging table structure.
@@ -79,6 +84,7 @@ SELECT COLUMN_NAMES FROM STAGING_TABLE WHERE is_deleted = false QUALIFY ROW_NUMB
 - Troubleshooting: https://docs.cloud.google.com/sap/docs/bq-connector/latest/troubleshooting. Support: collect diagnostic information and contact Cloud Customer Care (https://docs.cloud.google.com/sap/docs/getting-support).
 - Boundary: BigQuery tables, primary keys and Studio are covered by the gcp-bigquery skill; Pub/Sub schemas, topics, subscriptions and dead-letter topics by gcp-messaging-workflows; IAM roles (`roles/pubsub.editor`, `roles/bigquery.dataEditor`, `roles/bigquery.jobUser`) by the skills that own those services (gcp-messaging-workflows, gcp-bigquery); granting roles in general by gcp-foundation.
 - The source also shows BigQuery console click-paths; omitted.
+- Corrected from the official docs: the deduplication query applies `is_deleted = false` in `WHERE` before `QUALIFY ROW_NUMBER() ... = 1`, which can bring back a deleted key's older record; the query above selects the latest record first. The source also allows `*` for `COLUMN_NAMES`, but the same value is used as the `INSERT` column list, where `*` is not valid; list the columns explicitly.
 
 ## Related
 
