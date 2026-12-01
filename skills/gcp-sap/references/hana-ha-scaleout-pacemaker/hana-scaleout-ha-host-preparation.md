@@ -80,12 +80,11 @@ Google Cloud strongly recommends SAP HANA Fast Restart for each SAP HANA instanc
 lscpu | grep NUMA
 ```
 
-Caution: `chmod 777 -R` below is the source's command and makes the Fast Restart directories writable by every local user; no Google Cloud or SAP page read for this skill gives a narrower mode, so review it against your security policy before you run it.
+Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; the directories stay owned by `SID_LCadm:sapsys` from the `chown` above. No Google Cloud or SAP page read for this skill gives a narrower mode, so set any further permissions from your SAP HANA documentation.
 
 ```bash
 mkdir -pv /hana/tmpfs{0..3}/SID
 chown -R SID_LCadm:sapsys /hana/tmpfs*/SID
-chmod 777 -R /hana/tmpfs*/SID
 ```
 
 ```bash
@@ -222,7 +221,7 @@ while read -r -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --qui
 - SSH keys are distributed through instance metadata; OS login must be disabled until the deployment is complete. The automated Autostart script prints "No such file or directory" for the majority maker (no SAP HANA installed): ignore it.
 - Fast Restart is enabled automatically if SAP HANA is deployed with Google Cloud's Terraform module `sap_hana` or `sap_hana_ha`, version `202309280828` or later, or the module `manual_sap_hana_scaleup_ha`. For the initial deployment or a resize that increases the number of NUMA nodes, SAP HANA must be running while the script runs; when resizing to fewer NUMA nodes, SAP HANA must be stopped and you then update the SAP HANA configuration manually. If you change machine types and the NUMA node count changes, adjust the `tmpfs` file system and the `[persistence]` section. Complete instructions: https://help.sap.com/viewer/6b94445c94ae495c83a19646e7c3fd56/LATEST/en-US/ce158d28135147f099b761f8b1ee43fc.html.
 - Adapted from the official docs: the key collection loop writes each key with `printf 'root:%s\n'` instead of piping `echo 'root:'` and the key through `tr -ds '\n' " "`, which joins the keys of all hosts into one line.
-- `chmod 777 -R /hana/tmpfs*/SID` opens the directories to all users as written in the source. The source's `/etc/fstab` block repeats `tmpfsSID1` for NUMA nodes 2 and 3 where `tmpfsSID2` / `tmpfsSID3` would be expected (suspected source error, kept verbatim).
+- Adapted from the official docs: the source also runs `chmod 777 -R /hana/tmpfs*/SID` after the `chown`, which makes the Fast Restart directories world-writable; it is left out of the steps here. The source's `/etc/fstab` block repeats `tmpfsSID1` for NUMA nodes 2 and 3 where `tmpfsSID2` / `tmpfsSID3` would be expected (suspected source error, kept verbatim).
 - The source also shows an example run output of `sap_lib_hdbfr.sh`; not repeated here.
 - OS differences:
 
