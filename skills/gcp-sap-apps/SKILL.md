@@ -9,8 +9,6 @@ user-invocable: false
 
 Google Cloud (GCP) の SAP アプリケーション連携・データ統合スキル。ABAP SDK for Google Cloud（2 エディション: on-premises or any cloud edition v1.15 / SAP BTP edition v1.1）の概要・インストール・認証（アクセストークン・JWT・Workload Identity Federation・API キー・OAuth 2.0）・開発・quickstart、BigQuery Toolkit for SAP、BigQuery AI and ML SDK for ABAP、Agent Platform SDK for ABAP（旧 Vertex AI SDK for ABAP。Gemini / Claude / Gemma・function calling・embeddings・Feature Store・Vector Search）、Business Eventing Toolkit for SAP、reference architectures、BigQuery Connector for SAP（planning・認証・replication 設定・運用・トラブルシューティング、版 2.15）、SAP データ統合（SAP Datasphere の CDS / SLT レプリケーション・SAP Data Services・Cloud Data Fusion plugins の入口）、Google SecOps for SAP（ログ収集・検出・SAP 応答連携）と SAP ログの UDM mapping を扱う。
 
-分割投入中: 以下の収録範囲は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
-
 参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP の solution guide には固有の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK のクラスリファレンス（`googcl_*`）も収録しない（下記「対象外」）。SAP 基盤側（SAP HANA・NetWeaver・Pacemaker HA・Agent for SAP・認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP）は姉妹スキル `gcp-sap`。
 
 ## 重要な注意
@@ -21,7 +19,7 @@ Google Cloud (GCP) の SAP アプリケーション連携・データ統合ス�
 - **稼働中の SLT レプリケーションを変える手順**: テーブル構造の変更（SLT トリガーの再作成・`LTRC` のリセット・Pub/Sub / BigQuery オブジェクトの削除）は、本番の前に非本番システムで試す（`bigquery-connector-operations/operations-field-definitions-and-table-structure.md`）
 - **取り消せない移行**: `bigquery-connector-operations/migration-streaming-to-cdc-replication.md` は streaming データレプリケーションから Pub/Sub 経由の CDC への不可逆な移行。実行前に必ず読む
 - **認証情報**: JWT の P12 キー・API キー・Secret Manager・クライアントキー（`/GOOG/CLIENT_KEY`）の手順は、秘密情報を SAP / Secret Manager 以外へ置かない。設定例のサービスアカウント・キー名はプレースホルダー
-- **Preview**: SecOps for SAP の自動応答（SAP RFC Gateway・SOAR の mitigation actions）は Preview（`secops-for-sap/configure-sap-response-integration.md`（後続 PR で投入））。Pre-GA の条件（"as is"・サポート限定）が適用される
+- **Preview**: SecOps for SAP の自動応答（SAP RFC Gateway・SOAR の mitigation actions）は Preview（`secops-for-sap/configure-sap-response-integration.md`）。Pre-GA の条件（"as is"・サポート限定）が適用される
 - **ABAP の手順は SAP 側の権限・トランスポートが前提**: トランスポート（`K900608.GM1` 等）のインポート順・STRUST 証明書・権限は、各ページの手順どおりに本番前の環境で確認する
 
 ## 非推奨・終了
@@ -31,7 +29,7 @@ Google Cloud (GCP) の SAP アプリケーション連携・データ統合ス�
 - BigQuery Connector for SAP の版のライフサイクル（出典: https://docs.cloud.google.com/sap/docs/sap-on-gc-versions）。対象は Connector の版で、ABAP SDK や SAP LT Replication Server の終了ではない
   - `| **BigQuery Connector for SAP** | **Earlier than 2.0** | **Major** | **Deprecated** | **May 31, 2019** | **January 30, 2023** |`
   - `| BigQuery Connector for SAP | 2.1 | Minor | Supported | June 06, 2022 | September 25, 2023 |`（2.0 は January 31, 2022 / September 25, 2023）
-  - 本スキルの Connector ページは planning guide の版 2.15（latest）に基づく（`bigquery-connector-planning/planning-transactions-language-licensing.md`（後続 PR で投入））。版の表そのものは `gcp-sap` の `sap-overview` カテゴリ
+  - 本スキルの Connector ページは planning guide の版 2.15（latest）に基づく（`bigquery-connector-planning/planning-transactions-language-licensing.md`）。版の表そのものは `gcp-sap` の `sap-overview` カテゴリ
 - Agent Platform SDK for ABAP は旧称 Vertex AI SDK for ABAP からの改名で、終了ではない
 - SecOps for SAP の自動応答は Preview（機能の状態で、終了告知ではない）
 - SAP BTP の service broker（scp）は原文に "**DEPRECATED:** This solution is deprecated." とあり収録していない（https://docs.cloud.google.com/sap/docs/scp/scp-cf-gcp-service-broker-guide）
@@ -78,6 +76,9 @@ skills/gcp-sap-apps/
     abap-sdk-vertex-ai-search/            # embeddings・Feature Store・Vector Search（index 作成・更新・クエリ）
       README.md
       <page>.md
+    bigquery-connector-planning/          # Connector 概要・インストール・要件・ネットワーク・性能・型対応・ライセンス
+      README.md
+      <page>.md
     bigquery-connector-authentication/    # Connector のアクセストークン・JWT・プロジェクト別サービスアカウント・SAP 側共通設定
       README.md
       <page>.md
@@ -85,6 +86,18 @@ skills/gcp-sap-apps/
       README.md
       <page>.md
     bigquery-connector-operations/        # 性能チューニング・chunk size・transport・監視・ユーティリティ・CDC 移行
+      README.md
+      <page>.md
+    bigquery-connector-troubleshooting/   # ログ・設定 / 認可エラー・HTTP / SSL / データエラー・Pub/Sub / Cloud Storage エラー
+      README.md
+      <page>.md
+    sap-data-integration/                 # SAP Datasphere（CDS / SLT）・SAP Data Services・Cloud Data Fusion plugins の入口
+      README.md
+      <page>.md
+    secops-for-sap/                       # Google SecOps for SAP: 計画・環境準備・collector・応答連携・検出・トラブルシューティング
+      README.md
+      <page>.md
+    secops-udm-mapping/                   # SAP ログソース（HANA Audit・Change Document・Security Audit・Web Dispatcher・Gateway・ICM）の UDM mapping
       README.md
       <page>.md
 ```
@@ -118,11 +131,14 @@ skills/gcp-sap-apps/
 | Agent Platform SDK for ABAP（旧 Vertex AI SDK）の概要・インストール・API キーでの prototyping・デモ・ADK agent 呼び出し | abap-sdk-vertex-ai-setup | [references/abap-sdk-vertex-ai-setup/README.md](references/abap-sdk-vertex-ai-setup/README.md) |
 | ABAP から Gemini / Claude / Gemma を呼ぶ・マルチモーダル・function calling（SAP function module / BTP OData） | abap-sdk-vertex-ai-models | [references/abap-sdk-vertex-ai-models/README.md](references/abap-sdk-vertex-ai-models/README.md) |
 | ABAP から embeddings 生成・Feature Store・Vector Search の index 作成 / 更新 / クエリ | abap-sdk-vertex-ai-search | [references/abap-sdk-vertex-ai-search/README.md](references/abap-sdk-vertex-ai-search/README.md) |
+| BigQuery Connector for SAP の概要・3 つの replication 経路・要件・RFC destination・性能計画・型対応・ライセンス | bigquery-connector-planning | [references/bigquery-connector-planning/README.md](references/bigquery-connector-planning/README.md) |
 | SAP LT Replication Server から Google Cloud への認証（アクセストークン・JWT・プロジェクト別サービスアカウント・TLS / RFC 共通設定） | bigquery-connector-authentication | [references/bigquery-connector-authentication/README.md](references/bigquery-connector-authentication/README.md) |
 | `LTRC` の replication 設定・`/GOOG/SLT_SETTINGS` mass transfer・Pub/Sub / Cloud Storage 経路の設定・検証 | bigquery-connector-config | [references/bigquery-connector-config/README.md](references/bigquery-connector-config/README.md) |
 | Connector の性能チューニング・transport・監視・Load Simulation・テーブル構造の変更・streaming から CDC への移行 | bigquery-connector-operations | [references/bigquery-connector-operations/README.md](references/bigquery-connector-operations/README.md) |
-
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `bigquery-connector-planning` / `bigquery-connector-troubleshooting` / `sap-data-integration` / `secops-for-sap` / `secops-udm-mapping`。収録済みのページは各カテゴリの README.md の索引で確認する
+| Connector のエラー（400 / 401 / 403 / 413 / 503・SSL・Pub/Sub スキーマ・レコード欠落 / 過多）の原因と対処 | bigquery-connector-troubleshooting | [references/bigquery-connector-troubleshooting/README.md](references/bigquery-connector-troubleshooting/README.md) |
+| SAP Datasphere の replication flow（CDS / SLT）で S/4HANA から BigQuery・SAP Data Services での初期 / 差分ロード・Cloud Data Fusion plugins | sap-data-integration | [references/sap-data-integration/README.md](references/sap-data-integration/README.md) |
+| Google SecOps に SAP ログを取り込む（RISE LogServ・Bindplane・collector）・YARA-L ルール・SAP 応答連携 | secops-for-sap | [references/secops-for-sap/README.md](references/secops-for-sap/README.md) |
+| SAP HANA Audit・Change Document・Security Audit・Web Dispatcher・Gateway・ICM ログの UDM フィールド対応を引く | secops-udm-mapping | [references/secops-udm-mapping/README.md](references/secops-udm-mapping/README.md) |
 
 ## 他スキルとの使い分け
 
