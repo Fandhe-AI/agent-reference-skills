@@ -84,7 +84,7 @@ Observed performance was better when SAP LT Replication Server ran on its own VM
 | Attribute | S/4HANA | ECC |
 |---|---|---|
 | SAP LT Replication Server architecture | Embedded | Embedded |
-| Source system servers | Two application servers on N2-based Compute Engine custom machine types (60 vCPUs, 324 GB, Intel Cascade Lake); one SAP HANA server on `m1-ultramem-80` (80 vCPUs, 1,900 GB, Intel Broadwell) | Two application servers on `n2-highmem-48` (60 vCPUs, 348 GB, Intel Cascade Lake) |
+| Source system servers | Two application servers on N2-based Compute Engine custom machine types (60 vCPUs, 324 GB, Intel Cascade Lake); one SAP HANA server on `m1-ultramem-80` (80 vCPUs, 1,900 GB, Intel Broadwell) | Two application servers; the source names `n2-highmem-48` and lists 60 vCPUs, 348 GB and Intel Cascade Lake, which do not match each other (see Notes) |
 | Software versions | S/4HANA 1909; SAP LT Replication Server S/4CORE 104 SP00 | SAP NetWeaver 7.0 EHP2; SAP LT Replication Server DMIS 2011_1_700 SP17 |
 | Table | ACDOCA, general ledger journal entry line item data; 343 million records; 477 columns | MSEG, materials inventory management documents; 203 million records; 188 columns |
 | Work processes per application server | 60 Dialog, 220 Background | 60 Dialog, 100 Background |
@@ -97,6 +97,7 @@ Observed performance was better when SAP LT Replication Server ran on its own VM
 - `/GOOG/R_CLEANUP_CPS_ARTIFACTS` is strictly for development environments only. The source warns that deleting the Google Cloud pipeline can affect dependent processes, and that if a Pub/Sub topic has multiple subscriptions, running it could orphan those not associated with the specific mass transfer ID, potentially leading to data loss.
 - Cache Validations is available only with CDC replication through Pub/Sub. For replication mode, the CDC migration steps say not to select **Cache Val**.
 - Schema caching: the advanced settings table lists `SCH_CACHE_ENABLE` with default `False` and valid values `True` or `False` for streaming data replication to BigQuery. This page's step uses the value `X` as the source writes it.
+- Source inconsistency: the ECC test environment lists each application server as an `n2-highmem-48` VM with 60 vCPUs and 348 GB of memory, but the `n2-highmem-48` machine type has 48 vCPUs and 384 GB (Compute Engine N2 machine series; also the `n2-highmem-48` row of the SAP HANA planning guide in the gcp-sap skill). The source does not say which values were used for the measurement, so neither the type nor the numbers are given as the tested configuration here.
 - Source inconsistency: the schema-caching procedure says to set `SCH_CACHE_ENABLE` to `X`, while the advanced settings table gives `True` or `False` as valid values (default `False`) (https://docs.cloud.google.com/sap/docs/bq-connector/latest/operations, retrieved 2026-11-30). Both are kept as written; no source settles it.
 - Source inconsistency: the CDC-through-Pub/Sub baseline table gives 300 million records for ECC `MSEG`, while the baseline test system configuration (and the streaming baseline) gives 203 million records for the same table. Both numbers are kept as written.
 - Boundary: BigQuery quotas and tables are covered by the gcp-bigquery skill; Pub/Sub topics and schemas by gcp-messaging-workflows; Compute Engine machine types by gcp-compute.
