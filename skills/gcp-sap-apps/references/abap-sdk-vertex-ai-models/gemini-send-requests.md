@@ -64,6 +64,8 @@ lo_model->set_generation_config( iv_response_mime_type = 'RESPONSE_MIME_TYPE'
 
 #### On-premises or any cloud edition
 
+Adapted (not in the official docs): a space is added before the closing parenthesis after `'THINKING_LEVEL'`, which ABAP requires.
+
 ```abap
 lo_model->set_generation_config( iv_response_mime_type = 'RESPONSE_MIME_TYPE'
                                 iv_temperature        = 'TEMPERATURE'
@@ -75,7 +77,7 @@ lo_model->set_generation_config( iv_response_mime_type = 'RESPONSE_MIME_TYPE'
                                 iv_frequency_penalty  = 'FREQUENCY_PENALTY'
                                 iv_include_thoughts   = abap_true
                                 iv_thinking_budget    = 'THINKING_BUDGET'
-                                iv_thinking_level     = 'THINKING_LEVEL').
+                                iv_thinking_level     = 'THINKING_LEVEL' ).
 ```
 
 ### Control randomness of model's output (on-premises or any cloud edition v1.15)
@@ -158,6 +160,7 @@ lo_model->set_generation_config( iv_thinking_level = 'THINKING_LEVEL' ).
 - Install, authentication and model generation parameters (category `abap-sdk-vertex-ai-setup`): on-premises or any cloud edition https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap; SAP BTP edition https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap
 - The ABAP class reference index is not linked from this twin and is not collected.
 - Corrected from the official docs: the source writes `set_generation_config( iv_seed = SEED_VALUE)` without the space ABAP requires before the closing parenthesis; the space is added.
+- Corrected from the official docs: the on-premises `set_generation_config` sample ends with `iv_thinking_level = 'THINKING_LEVEL').` without the space before the closing parenthesis; the space is added.
 
 ## Related
 

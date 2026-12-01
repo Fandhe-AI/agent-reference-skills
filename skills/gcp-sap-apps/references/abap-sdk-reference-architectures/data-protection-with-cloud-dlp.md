@@ -18,11 +18,7 @@ Reference architecture for de-identifying sensitive enterprise data such as PII 
 | 4 | DLP API | Provides transformation methods for de-identification of PII |
 | 5 | Target datastore | An SAP ERP system, in the cloud or on-premises, where the data is stored after de-identification |
 
-Use case: complying with data privacy regulations. The source names GDPR and DPDP as policies that mandate that PII is not stored under certain conditions.
-
-### Before you begin
-
-A Google Cloud account and project with billing enabled; the SAP BTP edition of ABAP SDK for Google Cloud installed and configured, with authentication to the Google Cloud APIs set up; and the DLP API (`dlp.googleapis.com`) enabled in the project.
+Use case: complying with data privacy regulations. The source names GDPR and DPDP as policies that mandate that PII is not stored under certain conditions. Before you begin: a Google Cloud account and project with billing enabled; the SAP BTP edition of ABAP SDK for Google Cloud installed and configured, with authentication to the Google Cloud APIs set up; and the DLP API (`dlp.googleapis.com`) enabled in the project.
 
 ### Rule configuration
 
@@ -110,7 +106,7 @@ ENDTRY.
 
 Crypto-based tokenization encrypts the original value with a cryptographic key. Create a crypto key and a wrapped key first; the guide uses format-preserving encryption, which creates a token with the same length and characters as the input. Replace `CLIENT_KEY`, `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`.
 
-Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, all configuration rows of the input type are read with `LOOP AT ... WHERE` (the source's table expression reads only the first row, so a second infoType such as `PHONE_NUMBER` for `REMARKS` is not inspected), and a missing configuration clears the output and sets `ev_message`.
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, all configuration rows of the input type are read with `LOOP AT ... WHERE` (the source's table expression reads only the first row, so a second infoType such as `PHONE_NUMBER` for `REMARKS` is not inspected), and a missing configuration clears the output and sets `ev_message`; the four statements that the source puts on one line of about 500 characters, over the 255-character ABAP line limit, are on separate lines.
 
 ```abap
 DATA:    ls_input               TYPE /goog/cl_dlp_v2=>ty_055,
@@ -135,7 +131,10 @@ TRY.
     CLEAR ls_transformations.
     "Populate the input parameters to DLP API for cryptographic encryption
 INSERT VALUE #( name = ls_dlp_config-infotype ) INTO TABLE ls_input-inspect_config-info_types.
-INSERT VALUE #( name = ls_dlp_config-infotype ) INTO TABLE ls_transformations-info_types.             ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-crypto_key-kms_wrapped = ls_kms_wrapped_key.             ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-surrogate_info_type-name = ls_dlp_config-surrogate_infotype.          ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-common_alphabet = ls_dlp_config-common_alphabhet.
+INSERT VALUE #( name = ls_dlp_config-infotype ) INTO TABLE ls_transformations-info_types.
+ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-crypto_key-kms_wrapped = ls_kms_wrapped_key.
+ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-surrogate_info_type-name = ls_dlp_config-surrogate_infotype.
+ls_transformations-primitive_transformation-crypto_replace_ffx_fpe_config-common_alphabet = ls_dlp_config-common_alphabhet.
 INSERT ls_transformations INTO TABLE ls_input-deidentify_config-info_type_transformations-transformations.
    ENDLOOP.
    IF ls_input-inspect_config-info_types IS INITIAL.
@@ -241,7 +240,7 @@ After de-identification, the client service saves the data to the target storage
 
 - Source: https://docs.cloud.google.com/sap/docs/architectures/abap-sdk/data-protection-with-cloud-dlp (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0). Edition: SAP BTP edition of ABAP SDK for Google Cloud (class reference: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/googcl_dlp_v2; not collected). Design alternative from the source: the on-premises or any cloud edition gives similar results and lets you keep the de-identified data in your on-premises SAP system.
 - The ABAP samples are indented code blocks in the source (not fenced); they are fenced here with the 4-space indent removed. The redaction and masking samples (same structure as replacement, with `redact_config` and `character_mask_config`) are omitted; the source's GitHub sample `GoogleCloudPlatform/abapsdk-btp-samples` under `src/zgoog_sdk_btp_dlp_recipe` deploys the full solution. Source inconsistency: the rules sample assigns `lt_dlp_config`, while the proxy samples read `mt_dlp_config` (one comment mentions `lt_dlp_config`). Kept verbatim; the source gives no declaration for either. The table column is spelled `common_alphabhet` in the configuration table and in the samples, while the DLP field is `common_alphabet`; the source's spelling is kept.
-- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. Corrected from the official docs: in the replacement and encryption samples the source runs `ev_message = lv_err_text` when `is_success( lv_ret_code )` is true and sets the output value in the `ELSE` branch, both return `iv_input_value` unchanged when no configuration row matches, and both read only the first configuration row of the input type (`mt_dlp_config[ keyword = iv_input_type ]`); the samples above loop over all rows of the input type, return the de-identified value only on success, and the call sample returns before the save when a call sets a message and otherwise stores the result, including an empty one.
+- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. Corrected from the official docs: in the replacement and encryption samples the source runs `ev_message = lv_err_text` when `is_success( lv_ret_code )` is true and sets the output value in the `ELSE` branch, both return `iv_input_value` unchanged when no configuration row matches, and both read only the first configuration row of the input type (`mt_dlp_config[ keyword = iv_input_type ]`); the samples above loop over all rows of the input type, return the de-identified value only on success, and the call sample returns before the save when a call sets a message and otherwise stores the result, including an empty one. The encryption sample's four statements on one source line (over the 255-character ABAP line limit) are split into one line each.
 - The crypto-based sample prepends the text `Bank Account` to the value and removes `Bank Account` and `ACCOUNT(10):` from the result; the source gives no further explanation. The crypto key and wrapped key are shown as the placeholders `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`; see "create a crypto key and a wrapped key" in the Sensitive Data Protection documentation. Boundaries: Sensitive Data Protection (DLP API, infoTypes, transformations) is covered by the gcp-sdp-fraud-defense skill; Cloud KMS wrapped keys by gcp-security. The source also shows a diagram, which is omitted.
 
 ## Related

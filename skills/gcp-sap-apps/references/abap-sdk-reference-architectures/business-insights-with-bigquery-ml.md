@@ -36,6 +36,8 @@ Products used: ABAP SDK for Google Cloud (ABAP applications that connect SAP sys
 
 The following code sample loads data from an SAP source system into a BigQuery table. Replace `CLIENT_KEY` (the client key configured for authentication), `BIGQUERY_DATASET` and `BIGQUERY_TABLE`.
 
+Adapted (not in the official docs): `LOOP AT lt_data INTO FIELD-SYMBOL(<ls_data>)` is not valid ABAP; the loop uses `ASSIGNING FIELD-SYMBOL(<ls_data>)`.
+
 ```abap
 TRY.
     DATA(lo_client) = NEW /goog/cl_bigquery_v2( iv_key_name = 'CLIENT_KEY' ).
@@ -51,7 +53,7 @@ TRY.
 
     DATA: ls_input        TYPE /goog/cl_bigquery_v2=>ty_133.
 
-    LOOP AT lt_data INTO FIELD-SYMBOL(<ls_data>).
+    LOOP AT lt_data ASSIGNING FIELD-SYMBOL(<ls_data>).
       APPEND INITIAL LINE TO ls_input-rows ASSIGNING FIELD-SYMBOL(<ls_row>).
       CREATE DATA <ls_row>-json TYPE t_timeseries.
       FIELD-SYMBOLS: <lfs_json> TYPE t_timeseries.
@@ -131,6 +133,7 @@ To serve the predictions to an SAP application, use the `QUERY_JOBS` method of t
 - Edition: the page targets the on-premises or any cloud edition. Design alternative: similar results are possible with the SAP BTP edition of ABAP SDK for Google Cloud (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/all-guides) by adapting the resources.
 - Source inconsistency: the `CREATE MODEL` statement uses the placeholders `{timestamp_column_name}`, `{timeseries_data_column_name}` and `{BigQuery_table}`, which its "Replace the following" list does not mention (it lists `MODEL_NAME`, `TIME_SERIES_TIMESTAMP_COL`, `TIME_SERIES_DATA_COL`).
 - The class reference for `/GOOG/CL_BIGQUERY_V2` (`INSERT_ALL_TABLEDATA`, `QUERY_JOBS`) is not collected; see https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/googcl_bigquery_v2.
+- Corrected from the official docs: the load sample writes `LOOP AT lt_data INTO FIELD-SYMBOL(<ls_data>)`; a field symbol is declared inline with `ASSIGNING`, so the loop uses `ASSIGNING FIELD-SYMBOL(<ls_data>)`.
 - The source also shows the Console steps for `CREATE MODEL` and `ML.FORECAST`, and the diagrams, which are omitted. The BigQuery ML syntax and BigQuery itself are covered by the gcp-bigquery skill; BigQuery Connector for SAP, Cloud Data Fusion and SAP Datasphere ingestion are in the other gcp-sap-apps categories.
 - "What's next" in the source suggests Cloud Run to generate insights automatically for new or changed data in BigQuery (written to a temporary BigQuery table, then retrieved by SAP; Cloud Run is covered by the gcp-run skill) and Cortex Data Foundation (https://github.com/GoogleCloudPlatform/cortex-data-foundation) for prebuilt SAP data models and pipelines.
 

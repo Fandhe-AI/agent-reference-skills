@@ -57,8 +57,10 @@ lo_model->set_auto_invoke_sap_function( abap_true ).
 
 ### Generate content and get the selected function
 
+Adapted (not in the official docs): a space is added after `iv_prompt_text =`; the source has none.
+
 ```abap
-DATA(lv_response) = lo_model->generate_content( iv_prompt_text ='PROMPT'
+DATA(lv_response) = lo_model->generate_content( iv_prompt_text = 'PROMPT'
                            )->get_text( ).
 ```
 
@@ -73,7 +75,7 @@ lo_response->get_function_call( IMPORTING ev_function_name       = DATA(lv_funct
 
 ### Code sample (OData function calling)
 
-Adapted (not in the official docs): the model instance is called through `lo_model` throughout; the official sample declares `lo_model` but calls `lo_model_key`.
+Adapted (not in the official docs): the model instance is called through `lo_model` throughout; the official sample declares `lo_model` but calls `lo_model_key`. A space is added after `iv_prompt_text =`, as above.
 
 ```abap
 DATA lt_parameters TYPE /goog/cl_generative_model=>tt_parameter_properties.
@@ -98,7 +100,7 @@ TRY.
                                          it_parameters            = lt_parameters
                                          is_connection_parameters = ls_connection_parameters
                                    )->set_auto_invoke_sap_function( abap_true
-                                   )->generate_content( iv_prompt_text ='PROMPT'
+                                   )->generate_content( iv_prompt_text = 'PROMPT'
                           )->get_text( ).
         IF lv_response IS NOT INITIAL.
           out->write( lv_response ).
@@ -140,6 +142,7 @@ ENDTRY.
 - The Console / ADT click-paths are reduced to the settings above. The communication system selected in the communication arrangement is the one the twin says you created "in the previous step"; the twin does not show its creation steps.
 - Source inconsistency: the twin's "Automatically invoke an OData service" section refers to defining "your function module" by the schema in "Create an SAP function module"; for OData use the schema on `function-calling-btp-odata-service.md`.
 - Corrected from the official docs: the sample declares `lo_model` but calls `lo_model_key`, and the `get_function_call` snippet uses `lo_model_key`; both use `lo_model` above.
+- Corrected from the official docs: both `generate_content` calls write `iv_prompt_text ='PROMPT'` without a space after `=`; the space is added.
 - Suspected source error left verbatim: the twin says to upload the EDMX file in the **Package** field.
 - The communication scenario allows Basic, X.509 and OAuth 2.0 authentication methods for the outbound OData call; choose and protect credentials in the communication system and arrangement, not in ABAP code.
 - Boundary: SAP BTP, ABAP environment communication management is an SAP topic.

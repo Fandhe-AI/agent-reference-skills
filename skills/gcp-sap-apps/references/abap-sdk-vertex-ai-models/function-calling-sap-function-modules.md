@@ -130,8 +130,10 @@ lo_model->set_auto_invoke_sap_function( abap_true ).
 
 `GENERATE_CONTENT` passes the prompt text; `GET_TEXT` returns the response enriched with the function module's output.
 
+Adapted (not in the official docs): a space is added after `iv_prompt_text =`; the source has none.
+
 ```abap
-DATA(lv_response) = lo_model->generate_content( iv_prompt_text ='PROMPT'
+DATA(lv_response) = lo_model->generate_content( iv_prompt_text = 'PROMPT'
                            )->get_text( ).
 ```
 
@@ -160,6 +162,8 @@ lo_response->get_function_call( IMPORTING ev_function_name       = DATA(lv_funct
 
 ### Code sample (Gemini)
 
+Adapted (not in the official docs): a space is added after `iv_prompt_text =`, as above.
+
 ```abap
 DATA lt_parameters TYPE /goog/cl_generative_model=>tt_parameter_properties.
 TRY.
@@ -173,7 +177,7 @@ DATA(lv_response) = lo_model->add_function_declaration(
                                   iv_description = 'FUNCTION_MODULE_DESCRIPTION'
                                   it_parameters  = lt_parameters
                             )->set_auto_invoke_sap_function( abap_true
-                            )->generate_content( iv_prompt_text ='PROMPT'
+                            )->generate_content( iv_prompt_text = 'PROMPT'
                             )->get_text( ).
 IF lv_response IS NOT INITIAL.
     cl_demo_output=>display( lv_response ).
@@ -210,6 +214,7 @@ ENDTRY.
 - Auto-invocation runs your SAP function module with model-suggested parameter values and feeds the result back to the model. The twin recommends validating, tracking and logging the selected function name and parameters (`GET_FUNCTION_CALL`) per enterprise security guidelines; validate the suggested parameters inside the function module before running `SELECT` queries or external calls.
 - Corrected from the official docs: the `GET_FUNCTION_CALL` snippets use `lo_model_key` while the instantiate examples use `lo_model`; the snippets above use `lo_model`. The first snippet does not declare `lv_function_name` / `lt_function_parameters` in the source either (left as is; see the Adapted line).
 - Corrected from the official docs: the Gemma instantiate sample declares `lo_model` and `lo_exception` twice in one block; it is split into two blocks. The Gemma on Agent Platform endpoint placeholder is `AGENT_PLATFORM_ENDPOINT_ID` here and `VERTEX_ENDPOINT_ID` on gemma-setup-and-instantiate.md; both stand for the same value (the ID of the Gemma endpoint deployed on Agent Platform).
+- Corrected from the official docs: the `generate_content` calls write `iv_prompt_text ='PROMPT'` without a space after `=`; the space is added.
 - The two `GET_FUNCTION_CALL` snippets and the Gemma instantiate block appear in the twin as indented or untagged code; they are shown here as `abap` fences with the 4-space indent removed.
 - Boundary: Function Calling itself and model availability on Agent Platform are covered by the gcp-agent-platform skill; the Claude API itself is the topic of the anthropic-* skills (for example anthropic-api-core).
 
