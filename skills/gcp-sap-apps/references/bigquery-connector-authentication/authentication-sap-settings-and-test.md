@@ -70,10 +70,12 @@ curl --request POST \
   --compressed
 ```
 
-The response, similar to the following, holds the second token; copy `ACCESS_TOKEN_STRING_2` into the next command:
+The response, similar to the following, holds the second token; copy the `accessToken` value (`ACCESS_TOKEN_STRING_2`) into the next command:
+
+Adapted (not in the official docs): the source shows this response with the metadata server's fields (`access_token`, `expires_in`, `token_type`); `generateAccessToken` returns `accessToken` and `expireTime`.
 
 ```json
-{"access_token":"ACCESS_TOKEN_STRING_2","expires_in":3599,"token_type":"Bearer"}
+{"accessToken":"ACCESS_TOKEN_STRING_2","expireTime":"EXPIRE_TIME"}
 ```
 
 3. Retrieve information about the BigQuery dataset, replacing `PROJECT_ID`, `DATASET_NAME` and `ACCESS_TOKEN_STRING_2` (skip this step for replication to Cloud Storage):
@@ -131,7 +133,8 @@ If authentication is configured correctly, information about the dataset is retu
 - For CDC replication through Pub/Sub, create an RFC destination for the regional Pub/Sub endpoint (https://docs.cloud.google.com/pubsub/docs/reference/service_apis_overview#list_regional_endpoints) where the SAP system and BigQuery dataset are located to avoid inter-region data transfer costs.
 - Private Service Connect for BigQuery and IAM is configured only in the RFC destinations; see the planning notes for the limitation on hosts outside Google Cloud.
 - Source inconsistency: the planning source (https://docs.cloud.google.com/sap/docs/bq-connector/latest/planning) says Private Service Connect is not supported for a connector on a host outside Google Cloud, but the JWT authentication sources, which are for such hosts, give Private Service Connect steps for BigQuery and IAM. No source settles it; confirm with Cloud Customer Care before relying on it from outside Google Cloud.
-- The metadata server request in the test uses plain HTTP because the metadata server is only reachable through an HTTP port; the `Authorization: Bearer` tokens are short-lived (`expires_in` 3599; the IAM request asks for `300s`).
+- The metadata server request in the test uses plain HTTP because the metadata server is only reachable through an HTTP port; the `Authorization: Bearer` tokens are short-lived: the metadata server token reports `expires_in` 3599 seconds, and the IAM token is requested with `"lifetime":"300s"` and returns its expiry as `expireTime`.
+- Corrected from the official docs: the source shows the `generateAccessToken` response as `{"access_token":...,"expires_in":3599,"token_type":"Bearer"}`; the IAM Service Account Credentials API returns `accessToken` and `expireTime` (`GenerateAccessTokenResponse`, covered by the gcp-foundation skill).
 - SAP Notes, copied as written in the source: [SAP Note 510007 - Additional considerations for setting up TLS/SSL on Application Server ABAP](https://launchpad.support.sap.com/#/notes/510007); [SAP Note 1037677 - HTTP compression compresses certain documents only](https://launchpad.support.sap.com/#/notes/1037677) (analyze the profile parameters that affect compression in a test environment before enabling it in production).
 - Changing `/GOOG/CLIENT_KEY`, `SM59` destinations and host VM settings affects a running replication; try changes in a non-production system first.
 - Boundary: Private Service Connect and Cloud Interconnect belong to the gcp-networking skill; Secret handling and service account keys to gcp-security / gcp-foundation.
