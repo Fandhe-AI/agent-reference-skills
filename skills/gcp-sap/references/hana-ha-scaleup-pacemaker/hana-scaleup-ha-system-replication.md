@@ -77,12 +77,12 @@ On the secondary host as `SID_LCadm`, stop SAP HANA:
 
 On the primary host, using the same user account that you used to set up SSH between the host VMs, copy the key files to the secondary host (the commands also define an environment variable for your user account ID):
 
-Adapted (not in the official docs): the source writes `/home/"${myid}"/rsecssfs`, but `~/rsecssfs` is in the user's home directory, which is `/root` when SSH is set up for root as in the SAP HANA setup page; `"${HOME}"/rsecssfs` is used instead, also as the `scp` source (the source copies `rsecssfs` from the current directory), and the local copy is removed only after `scp` succeeds.
+Adapted (not in the official docs): the source writes `/home/"${myid}"/rsecssfs`, but `~/rsecssfs` is in the user's home directory, which is `/root` when SSH is set up for root as in the SAP HANA setup page; `"${HOME}"/rsecssfs` is used instead, also as the `scp` source (the source copies `rsecssfs` from the current directory), and the local copy is removed only after `scp` succeeds; `${myid}` is quoted.
 
 ```console
 $ sudo cp /usr/sap/SID/SYS/global/security/rsecssfs ~/rsecssfs -r
 $ myid=$(whoami)
-$ sudo chown ${myid} -R "${HOME}"/rsecssfs
+$ sudo chown "${myid}" -R "${HOME}"/rsecssfs
 $ scp -r "${HOME}"/rsecssfs "$(whoami)"@secondary-host-name:rsecssfs && rm -r "${HOME}"/rsecssfs
 ```
 
@@ -130,8 +130,10 @@ $ rm -r "${HOME}"/rsecssfs
 
 On the primary host as `SID_LCadm`:
 
+Adapted (not in the official docs): `$DIR_INSTANCE` is quoted (`"${DIR_INSTANCE}"`).
+
 ```console
-$ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
+$ python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 ```
 
 ## Options / Props
@@ -149,6 +151,7 @@ $ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
 - Adapted from the official docs: the SLES `scp -o StrictHostKeyChecking=no` skips SSH host-key confirmation for the primary host; the option is removed so the host key is verified.
 - These commands stop SAP HANA, replace the secure store files and register replication on a SAP system; run them against a non-production pair first.
 - Adapted from the official docs: the RHEL secure store copy uses `/home/"${myid}"/rsecssfs`, which does not exist for root (home `/root`), the account the SAP HANA setup page uses for SSH; the commands use `"${HOME}"/rsecssfs`, and the secondary checks the copied files with `ls -l` before removing its own.
+- Adapted from the official docs: shell variables in the commands (`$DIR_INSTANCE` and others) are quoted.
 
 ## Related
 

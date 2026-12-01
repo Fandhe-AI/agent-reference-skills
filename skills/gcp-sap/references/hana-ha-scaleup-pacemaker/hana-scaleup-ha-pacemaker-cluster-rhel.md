@@ -29,6 +29,15 @@ The OS firewall service is active by default in RHEL images provided by Google C
 # firewall-cmd --reload
 ```
 
+The `high-availability` service covers only the cluster's own traffic. SAP HANA SQL clients, system replication between the two hosts, and the health check port (see the VIP and health check page) need their own firewalld rules on both hosts; take the ports for your instance number and tenant databases from SAP's [TCP/IP Ports of All SAP Products](https://help.sap.com/viewer/575a9f0e56f34c6e8138439eefc32b16/2.0/en-US/616a3c0b1cc748238de9c0341b15c63c.html) and allow them only from the other cluster host and the client networks that need them.
+
+Adapted (not in the official docs): an example firewalld rich rule that allows one SAP HANA port range from one source range; repeat it per source range and port range.
+
+```console
+# firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="SOURCE_CIDR" port port="HANA_PORT_RANGE" protocol="tcp" accept'
+# firewall-cmd --reload
+```
+
 ```console
 # systemctl start pcsd.service
 # systemctl enable pcsd.service
@@ -143,6 +152,7 @@ corosync-cmapctl
 - The source gives no `hacluster` password value; you set it at the `passwd hacluster` prompt.
 - Package installation, `passwd`, `pcs cluster setup` and `pcs cluster start --all` run as root and change a production cluster; test in a non-production cluster first.
 - Adapted from the official docs: the source's `corosync.conf` `totem` block includes `secauth: off`; the line is left out of the block here so that cluster message authentication is not turned off.
+- Added (not in the official docs): the source opens firewalld only for the `high-availability` service, which does not include SAP HANA SQL or system replication ports; the page points to SAP's port list (linked from the Google Cloud SAP deployment guides) and shows a firewalld rich rule limited to a source range. The port numbers depend on the instance number and tenants and are not listed here.
 
 ## Related
 

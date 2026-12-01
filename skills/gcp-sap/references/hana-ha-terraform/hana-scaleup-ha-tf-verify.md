@@ -32,7 +32,7 @@ Connect to each VM by SSH and change to root:
 sudo su -
 ```
 
-Run `df -h` and confirm the output includes the `/hana` directories such as `/hana/data` (the source shows RHEL and SLES example output). Check the cluster status with `pcs status` (RHEL) or `crm status` (SLES); both VMs are started and `example-ha-vm1` is the active primary in the examples.
+Run `df -h` and confirm the output includes the `/hana` directories such as `/hana/data` (the source shows RHEL and SLES example output). Check the cluster status with `pcs status` (RHEL) or `crm status` (SLES); both VMs are started. In the SLES example `example-ha-vm1` is the active primary; the RHEL example shows the cluster after a takeover, with `example-ha-vm2` as master (VIP and health check on `example-ha-vm2`) and earlier failed actions on `example-ha-vm1`, so do not read it as the expected initial state.
 
 RHEL example output (`fence_gce`):
 

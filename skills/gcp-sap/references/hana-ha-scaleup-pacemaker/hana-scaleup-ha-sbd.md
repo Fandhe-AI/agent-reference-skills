@@ -94,9 +94,15 @@ sudo iscsiadm -m node -T iqn.2006-04.ISCSI_TARGET_INSTANCE_NAME-sbdtarget.local:
 
 6. On the primary node, retrieve the device ID for each SBD node (replace `SBD_NODE_NAME` with the SBD identifier you assigned; an example ID is `/dev/disk/by-id/scsi-36001405a043b0d94eff4a5da93e2bd09`):
 
+Adapted (not in the official docs): `$sbd_device_volume` and the `basename` result are quoted, and the device ID is looked up only when `lsscsi` returns exactly one device for `SBD_NODE_NAME`.
+
 ```bash
 sbd_device_volume=$(lsscsi | grep " SBD_NODE_NAME" | awk '{print $NF}')
- ls -l /dev/disk/by-id/scsi-3* | grep `basename $sbd_device_volume` | awk '{print $9}'
+if [ "$(printf '%s\n' "${sbd_device_volume}" | grep -c .)" -eq 1 ]; then
+  ls -l /dev/disk/by-id/scsi-3* | grep "$(basename "${sbd_device_volume}")" | awk '{print $9}'
+else
+  echo "Expected exactly one SBD device for SBD_NODE_NAME" >&2
+fi
 ```
 
 7. On the primary and secondary nodes, configure the SBD daemon. Same commands on SLES and RHEL:
@@ -150,6 +156,7 @@ echo -e '[Service]\nExecStartPre=/bin/sleep 120\nTimeoutStartSec=140' | tee -a /
 - The `targetcli`, `iscsiadm`, `sbd ... create` and systemd override commands run as root against a production SAP system; `sbd create` writes SBD headers. Test in a non-production cluster first.
 - The source also shows the `targetcli ls` and `/etc/sysconfig/sbd` example outputs; omitted.
 - Added (not in the official docs): the RHEL `firewall-cmd --permanent --add-port=3260/tcp` and `--reload` step; the source enables firewalld with only the `high-availability` service, and iSCSI discovery and login from the other nodes use TCP port 3260.
+- Adapted from the official docs: the SBD device lookup quotes `$sbd_device_volume` and the `basename` command substitution, and stops with a message when `lsscsi` returns no device or several devices for the SBD node name.
 
 ## Related
 
