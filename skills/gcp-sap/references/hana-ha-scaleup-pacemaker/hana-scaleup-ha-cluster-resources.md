@@ -10,6 +10,8 @@ Create the SAP HANA cluster resources: `SAPHanaTopology` (status and configurati
 
 ### SLES: SAPHanaTopology
 
+On SLES, first complete "SLES: VIP and health-check service" on the VIP and health check page (hana-scaleup-ha-vip-healthcheck.md): it creates the group `g-primary` that the `SAPHana` / `SAPHanaController` colocation below references. Then return to that page for "SLES: confirm replication and activate the cluster".
+
 On the primary compute instance as root, write the definition into a temporary file, replace the variable text (`SID`, `inst_num`), and load it:
 
 ```console

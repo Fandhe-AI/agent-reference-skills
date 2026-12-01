@@ -88,6 +88,12 @@ Adapted (not in the official docs): allow both health check ports in firewalld o
 
 Reload systemd, start and check both services (both must be `active (running)`), check backend health in Cloud Shell for the primary and secondary backend services (the VM you are working on shows `healthState: HEALTHY`), stop both services so Pacemaker manages them, and repeat on each host:
 
+Adapted (not in the official docs): on the host where Pacemaker runs the existing `haproxy.service` listener (the current primary), stop it first; the cluster is in maintenance mode, so Pacemaker does not restart it, and the running process otherwise keeps the health check port that `haproxy@primary` binds. On the other host the command has no effect.
+
+```console
+# systemctl stop haproxy.service
+```
+
 ```console
 # systemctl daemon-reload
 ```
@@ -179,6 +185,7 @@ Exit cluster maintenance mode and check the status (an additional resource group
 - The RHEL 7 and RHEL 8 `haproxy@.service` snippets show only the changed lines and `...` for the rest of the section, as the source does. Red Hat: Working with instantiated units, https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/managing-systemd_configuring-basic-system-settings#con_working-with-instantiated-units_assembly_working-with-systemd-unit-files.
 - `pcs resource delete ... --force` is the source's form; deleting the health check resource and the constraints change a production SAP cluster, so test in a non-production cluster first. `gcloud compute backend-services get-health` is covered by `gcp-compute`.
 - The source also shows an example `haproxy@primary.service` status, `get-health` and `pcs status` output; omitted.
+- Added (not in the official docs): `systemctl stop haproxy.service` before the template services are started. The VIP and health check page has Pacemaker run `haproxy.service` on the primary; maintenance mode leaves it running, and removing the listener from `haproxy.cfg` and `systemctl daemon-reload` do not release its port, so `haproxy@primary` could not bind the same port. The old health check resource is deleted afterwards as described below.
 - Added (not in the official docs): `firewall-cmd --permanent --add-port=.../tcp` and `firewall-cmd --reload` for the health check port(s); the source enables firewalld with only the `high-availability` service, while the HAProxy listener answers the Compute Engine health check on its own TCP port.
 
 ## Related

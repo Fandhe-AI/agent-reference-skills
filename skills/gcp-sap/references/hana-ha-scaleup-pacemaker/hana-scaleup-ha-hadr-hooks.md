@@ -8,6 +8,8 @@ SUSE and Red Hat recommend enabling the SAP HANA HA/DR provider hooks, which let
 
 ## Signature / Usage
 
+SLES: install the `SAPHanaSR-angi` or `SAPHanaSR` package on both nodes first (the `zypper` commands at the top of hana-scaleup-ha-pacemaker-cluster.md, without initializing the cluster); the hook paths and `SAPHanaSR-hookHelper` below come from that package, and SAP HANA loads the hooks only when it starts.
+
 1. As `SID_LCadm`, stop SAP HANA, then open `global.ini` for editing as root or `SID_LCadm`:
 
 ```console
@@ -88,7 +90,7 @@ ha_dr_saphanasr = info
 ha_dr_chksrv = info
 ```
 
-3. As root, create a custom sudoers file so that `SID_LCadm` can access the cluster node attributes when `srConnectionChanged()` is called. SLES file `/etc/sudoers.d/SAPHanaSR`; RHEL file `/etc/sudoers.d/20-saphana`. Replace `SITE_A` / `SITE_B` with the site names of the primary and secondary SAP HANA server and `SID_LC` with the SID in lowercase. To view the site names run `crm_mon -A1 | grep site` as root on either server.
+3. As root, create a custom sudoers file so that `SID_LCadm` can access the cluster node attributes when `srConnectionChanged()` is called. SLES file `/etc/sudoers.d/SAPHanaSR`; RHEL file `/etc/sudoers.d/20-saphana`. Replace `SITE_A` / `SITE_B` with the site names of the primary and secondary SAP HANA server and `SID_LC` with the SID in lowercase. To view the site names run `crm_mon -A1 | grep site` as root on either server. That command shows them only once the cluster and `SAPHanaTopology` are running, which is later in this procedure; the site names are the `--name` values passed to `hdbnsutil -sr_enable` and `hdbnsutil -sr_register` on the system replication page (`PRIMARY_HOST_NAME` and `SECONDARY_HOST_NAME` there).
 
 ### SLES
 

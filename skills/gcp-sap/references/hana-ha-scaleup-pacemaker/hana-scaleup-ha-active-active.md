@@ -51,10 +51,10 @@ $ gcloud compute backend-services add-backend secondary-backend-service-name \
   --region cluster-region
 ```
 
-Adapted (not in the official docs): the firewall rule of the load balancer page allows only the primary health check port; this rule, the load balancer page's command with the secondary port, lets the health check probes reach `secondary-healthcheck-port-num`, which the secondary backend service needs because it drops traffic to unhealthy backends.
+Adapted (not in the official docs): the firewall rule of the load balancer page allows only the primary health check port; this rule, the load balancer page's command with the secondary port, lets the health check probes reach `secondary-healthcheck-port-num`, which the secondary backend service needs because it drops traffic to unhealthy backends. `SECONDARY_RULE_NAME` must differ from the primary rule's name.
 
 ```console
-$ gcloud compute firewall-rules create RULE_NAME \
+$ gcloud compute firewall-rules create SECONDARY_RULE_NAME \
   --network NETWORK_NAME \
   --action ALLOW \
   --direction INGRESS \

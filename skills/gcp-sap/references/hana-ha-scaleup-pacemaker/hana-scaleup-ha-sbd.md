@@ -65,7 +65,7 @@ modprobe softdog
 echo "softdog" | sudo tee /etc/modules-load.d/softdog.conf
 ```
 
-Adapted (not in the official docs): on RHEL, firewalld is active and the cluster page allows only the `high-availability` service, which does not include iSCSI; on each RHEL node that exposes an iSCSI target, allow TCP port 3260 before the discovery step.
+Adapted (not in the official docs): on RHEL, firewalld is active and the cluster page allows only the `high-availability` service, which does not include iSCSI; on each RHEL node that exposes an iSCSI target, including the third iSCSI target instance, allow TCP port 3260 before the discovery step.
 
 ```bash
 firewall-cmd --permanent --add-port=3260/tcp

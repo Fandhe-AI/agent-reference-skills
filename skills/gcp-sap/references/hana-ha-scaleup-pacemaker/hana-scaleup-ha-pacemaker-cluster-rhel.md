@@ -133,7 +133,7 @@ RHEL 7:
 # pcs cluster sync
 ```
 
-Configure the cluster to start automatically and confirm that the new Corosync settings are active:
+Configure the cluster to start automatically and confirm that the new Corosync settings are active. With SBD-based fencing the SBD page delays the Corosync start by 120 seconds, so add `--request-timeout 165` to `pcs cluster start --all`, as the fencing page does:
 
 ```bash
 pcs cluster enable --all
