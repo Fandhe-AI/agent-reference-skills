@@ -19,7 +19,7 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - 他のデータベース（Oracle・SAP ASE・SAP MaxDB・IBM Db2）の planning・デプロイ・MaxDB の HA
 - 運用・サポート（アラート、ホストエラー、VM 構成変更、診断情報、既知の問題、HA のトラブルシューティング）、リファレンスアーキテクチャ
 
-参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP のソリューションガイドには専用の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK・BigQuery Connector for SAP・SAP データ統合・SecOps for SAP は姉妹スキルの `gcp-sap-apps`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） が担当する。
+参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP のソリューションガイドには専用の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK・BigQuery Connector for SAP・SAP データ統合・SecOps for SAP は姉妹スキルの `gcp-sap-apps` が担当する。
 
 ## 重要な注意
 
@@ -91,7 +91,7 @@ skills/gcp-sap/
 
 ## 他スキルとの使い分け
 
-- `gcp-sap-apps`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 姉妹スキル。ABAP SDK for Google Cloud・BigQuery Connector for SAP・Vertex AI SDK for ABAP（Agent Platform SDK for ABAP）・SAP Datasphere / Data Services・Google SecOps for SAP。本スキルは SAP を動かす基盤（HANA・NetWeaver・HA・Agent for SAP）
+- `gcp-sap-apps` — 姉妹スキル。ABAP SDK for Google Cloud・BigQuery Connector for SAP・Vertex AI SDK for ABAP（Agent Platform SDK for ABAP）・SAP Datasphere / Data Services・Google SecOps for SAP。本スキルは SAP を動かす基盤（HANA・NetWeaver・HA・Agent for SAP）
 - `gcp-compute` — 認定マシンタイプの一般説明・M シリーズ・Bare Metal Solution 製品本体のドキュメント。SAP の認定表と SAP on Bare Metal Solution は本スキル（`sap-overview`・`bare-metal-solution`）
 - `gcp-storage` — Backup and DR・Filestore・NetApp Volumes。HANA の Backint（Agent for SAP の機能）は本スキル（`agent-for-sap-backup`）
 - `gcp-devops` — Workload Manager の SAP 評価・Guided Deployment。Agent for SAP 側の設定（評価メトリクス収集）は本スキル（`agent-for-sap-monitoring`）

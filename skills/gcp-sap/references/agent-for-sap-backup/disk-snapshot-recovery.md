@@ -84,10 +84,12 @@ Recover to a specific point in time. First verify that you created a `/hana/log`
 HDBSettings.sh recoverSys.py --command "RECOVER DATABASE UNTIL TIMESTAMP 'YYYY-MM-DD HH:MM:SS' CLEAR LOG USING SNAPSHOT"
 ```
 
-Connect with the same `hdbsql` command as above, then for each tenant database:
+Connect with the same `hdbsql` command as above, then for each tenant database recover to the same UTC point in time:
+
+Adapted (not in the official docs): the source's tenant example uses the fixed future timestamp `'2099-12-31 12:00:00'`, which recovers the tenant to the latest state instead of the chosen point in time; it is replaced with the placeholder used for the system database.
 
 ```text
-RECOVER DATABASE FOR TENANT_SID UNTIL TIMESTAMP '2099-12-31 12:00:00' CLEAR LOG USING SNAPSHOT
+RECOVER DATABASE FOR TENANT_SID UNTIL TIMESTAMP 'YYYY-MM-DD HH:MM:SS' CLEAR LOG USING SNAPSHOT
 ```
 
 ### Scale-up HA system
@@ -161,7 +163,7 @@ pcs property set maintenance-mode=false
 1. Stop SAP HANA on both primary and standby instances (`HDB stop`), then switch to the primary instance.
 2. Run `hanadiskrestore` (above) on the primary instance.
 3. On the primary instance disable system replication (`hdbnsutil -sr_disable`).
-4. On the DR instance recover the database (snapshot time or point in time, above).
+4. On the primary instance, where step 2 restored the disks, recover the database (snapshot time or point in time, above). The source writes "On the DR instance" for this step; see Notes.
 5. On the primary instance run `hdbnsutil -sr_enable --name=PRIMARY_SITE_NAME`, register the standby instance with the same `hdbnsutil -sr_register` options as in the HA procedure, and verify that the standby is fully synchronized.
 
 ### Scale-out system without host auto-failover
@@ -223,11 +225,12 @@ mount -av
 - The source repeats the same recovery blocks inside the scale-up, HA, DR and scale-out procedures; they are shown once above. Corrected from the official docs: the `hdbnsutil -sr_register` block has no line continuation backslashes in the source; they are added above.
 - These steps stop SAP HANA, put the cluster in maintenance mode, unregister and disable system replication, detach and recreate `/hana/data` disks and run commands as root. They change a production SAP system: test them in a non-production cluster first. Do not skip the order given by the source.
 - For HA and DR the source says to recover the disk on the primary node / instance; the standby is re-registered afterwards.
-- Source inconsistency: in the DR procedure the source runs `hanadiskrestore` on the primary instance (its step 3) but recovers the SAP HANA database on the DR instance (its step 5), whereas the HA procedure recovers the database on the primary node. The steps above follow the source as written; no primary source settles which instance is intended.
+- Source inconsistency: in the DR procedure the source runs `hanadiskrestore` on the primary instance (its step 3) but recovers the SAP HANA database on the DR instance (its step 5), whereas the HA procedure recovers the database on the primary node. The steps above follow the source as written; no primary source settles which instance is intended. The steps above recover the database on the primary instance, because the restored disks are attached there and step 5 re-enables replication from the primary; verify the procedure with the official page before running it on a production system.
 - `SYSTEM_DB_PASSWORD` in the `hdbsql ... -p` command is a placeholder, as in the source; the command takes the password on the command line, so it can appear in the shell history and process list. Use an `hdbuserstore` key (`hdbsql -U KEY`) where your policy requires it; the source does not show this form for recovery.
 - Recovery needs `SIDadm`; the agent commands use `sudo`. Cluster commands `crm` (SLES) and `pcs` (RHEL) are SAP-side tools copied as the source writes them; Pacemaker configuration is covered by other gcp-sap categories.
 - SAP HANA `RECOVER DATABASE` statement: https://help.sap.com/docs/SAP_HANA_PLATFORM/4fe29514fd584807ac9f2a04f6754767/c4205f73bb571014ba46d209981bc1f5.html?version=2.0.00#example%3A
 - Compute Engine disks and KMS keys belong to the gcp-compute and gcp-security skills.
+- Adapted from the official docs: the point-in-time tenant example in the source is `RECOVER DATABASE FOR TENANT_SID UNTIL TIMESTAMP '2099-12-31 12:00:00' CLEAR LOG USING SNAPSHOT`; a future timestamp means recovery to the most recent state, so the example uses the same `'YYYY-MM-DD HH:MM:SS'` placeholder as the system database.
 
 ## Related
 

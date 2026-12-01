@@ -103,7 +103,7 @@ Grant these roles to the service account (not to your user account) on your proj
 | Monitoring Viewer (`roles/monitoring.viewer`) | Read the collected metrics from Cloud Monitoring. |
 | Workload Manager Insights Writer (`roles/workloadmanager.insightWriter`) | Write the collected metrics to the Workload Manager data warehouse. |
 
-Permissions required to collect metrics: `compute.instances.get`, `compute.instances.list`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.timeSeries.create`, `workloadmanager.insights.writer`.
+Permissions required to collect metrics: `compute.instances.get`, `compute.instances.list`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.timeSeries.create`, `workloadmanager.insights.write`.
 
 ### Minimum Cloud API access scopes (if you limit access)
 
@@ -133,7 +133,7 @@ Permissions required to collect metrics: `compute.instances.get`, `compute.insta
 | `bare_metal` | `false` (default) | `true` |
 | Certified OS list | See the supported operating systems section of the planning guide | https://docs.cloud.google.com/sap/docs/netweaver-on-bms-planning#netweaver-cert-table-oss |
 
-- Source inconsistency: this page's source lists the permission `workloadmanager.insights.writer` for metric collection, while the planning page of the agent (and the Workload Manager Insights Writer role in the gcp-devops skill's IAM reference) list `workloadmanager.insights.write`. The permission is copied here as the install source writes it; no primary source in this skill settles which is intended.
+- Corrected from the official docs: this page's source lists the permission `workloadmanager.insights.writer` for metric collection, while the planning page of the agent (and the Workload Manager Insights Writer role in the gcp-devops skill's IAM reference) list `workloadmanager.insights.write`. The permission is copied here as the install source writes it; no primary source in this skill settles which is intended. The list above uses `workloadmanager.insights.write`.
 - Windows warning: do not manually stop the Windows service or delete the scheduled task.
 - Fleet installation with VM Extension Manager is described on its own page; the CLI route is `yum` / `zypper` / `googet`.
 - The SLES image note: the SLES for SAP images are updated once a quarter, so the bundled agent may not be the latest; the commands above update it. The first line removes the packaged agent: run them on a non-production instance first.

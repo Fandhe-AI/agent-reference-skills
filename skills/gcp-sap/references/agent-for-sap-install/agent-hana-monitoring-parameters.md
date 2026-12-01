@@ -57,7 +57,7 @@ The default configuration file shows the SAP HANA monitoring section switched of
 | `hana_instances.is_local` | Boolean | For HA systems: `true` tells the agent the instance is on the same Compute Engine instance as the agent, so it checks at runtime whether it is primary or secondary (needed for `queries.run_on`). Default `false` (run all enabled queries on that instance). From version 3.7. |
 | `hana_instances.instance_num` | String | Instance number, required for discovery. From version 3.7. |
 | `hana_instances.queries_to_run.run_all` | Boolean | Optional. Run all enabled default and custom queries on the instance. Default `false`. |
-| `hana_instances.queries_to_run.query_name` | String | Optional. Queries to run on the instance, used for tenant-specific monitoring of multi-tenant databases. |
+| `hana_instances.queries_to_run.query_name` | Array of strings | Optional. Queries to run on the instance, used for tenant-specific monitoring of multi-tenant databases. |
 | `hana_instances.enable_ssl` | Boolean | Optional. SSL enabled in the SAP HANA instance. Default `false`. |
 | `hana_instances.host_name_in_certificate` | String | Required with `enable_ssl: true`: hostname in the SSL certificate. |
 | `hana_instances.tls_root_ca_file` | String | Required with `enable_ssl: true`: path of the security certificate. |
@@ -84,6 +84,7 @@ The default configuration file shows the SAP HANA monitoring section switched of
 - SAP HANA monitoring metrics are collected every 5 minutes by default and sent to Cloud Monitoring; see the SAP HANA monitoring configuration guide (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-sap-hana-monitoring).
 - Plain text passwords in the configuration file should be avoided; use Secret Manager (gcp-security skill) or `hdbuserstore`.
 - Cloud Monitoring kinds and types belong to the gcp-observability skill.
+- Corrected from the official docs: the source's parameter table gives `queries_to_run.query_name` the type String, while its configuration example sets it to an array (`["QUERY_NAME_1", "QUERY_NAME_2", ...]`); the table says array of strings.
 
 ## Related
 

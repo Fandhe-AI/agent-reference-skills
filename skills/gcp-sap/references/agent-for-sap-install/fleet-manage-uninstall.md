@@ -14,11 +14,13 @@ Caution: `update` replaces the whole policy. Every optional flag you omit (`--co
 
 When you update a policy with gcloud, the request acts as a complete replacement: optional fields you omit revert to their default values instead of keeping the existing values. Zonal policy (square brackets mark optional flags):
 
+Adapted (not in the official docs): the source wraps `CONFIG_FILE_PATH` in backticks inside double quotes, which the shell runs as a command substitution; the backticks are removed.
+
 ```text
 gcloud compute zone-vm-extension-policies update POLICY_NAME \
   --zone=ZONE \
   --extensions=google-cloud-sap-extension \
-  --config-from-file=google-cloud-sap-extension="`CONFIG_FILE_PATH`" \
+  --config-from-file=google-cloud-sap-extension="CONFIG_FILE_PATH" \
   [--inclusion-labels=KEY_1=VALUE_1 \]
   [--inclusion-labels=KEY_2=VALUE_2,KEY_3=VALUE_3 \]
   [--priority=PRIORITY_NUMBER \]
@@ -102,6 +104,7 @@ gcloud compute global-vm-extension-policies delete POLICY_NAME \
 - Source inconsistency: the zonal update example wraps the config path in literal backticks inside the double quotes (as in `"` + backtick + `CONFIG_FILE_PATH` + backtick + `"`), which the global example does not; the synopsis is copied as written and shown in a `text` fence because it uses `[...]` optional markers.
 - These commands change or remove the agent on many production VMs. Because `update` is a complete replacement, restate the full configuration; test with a narrow selector first. Deleting a policy is destructive for the agent installation (not for SAP data).
 - The Console also supports editing and deleting policies; Console steps are omitted. VM Extension Manager and `gcloud compute` commands belong to the gcp-compute skill.
+- Corrected from the official docs: in the zonal policy example the source wraps `CONFIG_FILE_PATH` in backticks inside the double quotes of `--config-from-file`; the shell would run the path as a command (command substitution), so the backticks are removed, matching the global policy example.
 
 ## Related
 

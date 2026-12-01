@@ -140,7 +140,7 @@ The general parameters (`provide_sap_host_agent_metrics`, `bare_metal`, `log_lev
 | `hana_monitoring_configuration.hana_instances.is_local` | Boolean | For HA systems, `true` tells the agent the instance is on the same Compute Engine instance as the agent, so it can check at runtime whether it is the primary or secondary. Default `false`, which runs all enabled queries on the instance. Supported from version 3.7. |
 | `hana_monitoring_configuration.hana_instances.instance_num` | String | Instance number of your SAP HANA instance, required for discovery. Supported from version 3.7. |
 | `hana_monitoring_configuration.hana_instances.queries_to_run.run_all` | Boolean | Optional. `true` runs all enabled default and custom queries on the instance. Default `false`. |
-| `hana_monitoring_configuration.hana_instances.queries_to_run.query_name` | String | Optional. The queries to run on the instance, for tenant-specific monitoring. |
+| `hana_monitoring_configuration.hana_instances.queries_to_run.query_name` | Array of strings | Optional. The queries to run on the instance, for tenant-specific monitoring. |
 | `hana_monitoring_configuration.hana_instances.enable_ssl` | Boolean | Optional. Whether SSL is enabled in your SAP HANA instance. Default `false`. |
 | `hana_monitoring_configuration.hana_instances.host_name_in_certificate` | String | With `enable_ssl: true`, the hostname set in the SSL certificate. |
 | `hana_monitoring_configuration.hana_instances.tls_root_ca_file` | String | With `enable_ssl: true`, the path of your security certificate. |
@@ -161,6 +161,7 @@ The general parameters (`provide_sap_host_agent_metrics`, `bare_metal`, `log_lev
 - Corrected from the official docs: the source's procedures write the section as `hana_monitoring_configuring.hana_instances` / `hana_monitoring_configuring.queries`, while its examples and parameter table use `hana_monitoring_configuration` (the JSON key). This page uses `hana_monitoring_configuration` throughout.
 - Corrected from the official docs: the node-specific fragment in the source has no comma after `"instance_num": "11"`; the comma is added here. Source inconsistency: the parameter table's example in the source shows `"name": "HANA_TENANT_1,` without a closing quote (not reproduced on this page).
 - The default queries have no per-query sample interval; see monitoring-sap-hana.md for custom query guidelines and error handling.
+- Corrected from the official docs: the source's parameter table gives `queries_to_run.query_name` the type String, while its configuration example sets it to an array (`["QUERY_NAME_1", "QUERY_NAME_2", ...]`); the table says array of strings.
 
 ## Related
 
