@@ -60,7 +60,14 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   ページだけにコードを載せる（公式ページはほぼ散文で、担当範囲内に借りられる関連コードも無いため。
   2026-11-30 のユーザー判断）。免除するのはコード例の有無だけで、このスキルでも無関係なページからの
   コードの借用は P1、コードの捏造（存在しない API・シグネチャ・オプション・コマンドの記載）は
-  「出典の偽装・捏造」として P0 で指摘する
+  「出典の偽装・捏造」として P0 で指摘する。`aws-*` の機械生成ページ（`references/api/` と
+  `references/iam-actions/`。`api-models-aws` と SAR の Markdown から生成）にも 2 つの例外がある
+  （2026-12-01 のユーザー判断）。(1) 公式の例（モデルの `smithy.api#examples`）が無い operation では、
+  モデルの protocol と `http` trait から組んだ要求行を fence にしてよい。直前に
+  `Generated example (not in the official docs): ...` 行を置く。中身はメソッド・URI・`X-Amz-Target`、
+  awsQuery / ec2Query の `Action=<operation>&Version=<API version>` だけとし、利用者の値や本文は入れない。
+  (2) `iam-actions` ページは、そのサービス自身のドキュメントにポリシー例が無い場合に限り fence を省いてよい。
+  この 2 つの範囲を超える生成（値・本文・ポリシー JSON を作る等）は P0 で指摘する
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
 - **キーワード衝突の棲み分け（P1）**: 同名 API を持つスキル間（ark-ui / chakra-ui /
