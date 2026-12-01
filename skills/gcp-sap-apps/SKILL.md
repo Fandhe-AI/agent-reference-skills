@@ -11,7 +11,7 @@ Google Cloud (GCP) の SAP アプリケーション連携・データ統合ス�
 
 分割投入中: 以下の収録範囲は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
-参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP の solution guide には固有の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK のクラスリファレンス（`googcl_*`）も収録しない（下記「対象外」）。SAP 基盤側（SAP HANA・NetWeaver・Pacemaker HA・Agent for SAP・認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP）は姉妹スキル `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）。
+参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP の solution guide には固有の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK のクラスリファレンス（`googcl_*`）も収録しない（下記「対象外」）。SAP 基盤側（SAP HANA・NetWeaver・Pacemaker HA・Agent for SAP・認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP）は姉妹スキル `gcp-sap`。
 
 ## 重要な注意
 
@@ -42,6 +42,9 @@ Google Cloud (GCP) の SAP アプリケーション連携・データ統合ス�
 skills/gcp-sap-apps/
   SKILL.md
   references/
+    abap-sdk-overview/                    # ABAP SDK 概要・2 エディション・サポート診断情報・quickstart 索引
+      README.md
+      <page>.md
     abap-sdk-install-config/              # 前提・インストール（on-prem / BTP）・エンドポイント / RFC destination / service map・テーブル・トラブルシューティング
       README.md
       <page>.md
@@ -54,10 +57,19 @@ skills/gcp-sap-apps/
     abap-sdk-eventing-toolkit/            # Business Eventing Toolkit for SAP（CloudEvents・publish・イベントリスナー）
       README.md
       <page>.md
+    abap-sdk-quickstarts/                 # Address Validation・Pub/Sub・Document AI・Translation・Cloud Run functions
+      README.md
+      <page>.md
+    abap-sdk-reference-architectures/     # BigQuery ML・RAG（ingestion / serving）・DLP・Business rule engine・Chat apps・Vector Search
+      README.md
+      <page>.md
     abap-sdk-bigquery-toolkit/            # BigQuery Toolkit for SAP（データ転送・設定・replication・運用・エラー処理）
       README.md
       <page>.md
     abap-sdk-bigquery-ai-ml/              # BigQuery AI and ML SDK for ABAP（saved queries・Gemini・embeddings・vector search）
+      README.md
+      <page>.md
+    abap-sdk-vertex-ai-models/            # Gemini / Claude / Gemma・function calling（SAP function module・BTP OData）
       README.md
       <page>.md
 ```
@@ -79,18 +91,22 @@ skills/gcp-sap-apps/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| ABAP SDK の用途・2 エディションの違い・サポートに渡す診断情報・quickstart 一覧を知りたい | abap-sdk-overview | [references/abap-sdk-overview/README.md](references/abap-sdk-overview/README.md) |
 | ABAP SDK の前提・トランスポートのインポート・BTP のインストール・RFC destination・`/GOOG/SERVIC_MAP`・`/GOOG/CLIENT_KEY`・エラー調査 | abap-sdk-install-config | [references/abap-sdk-install-config/README.md](references/abap-sdk-install-config/README.md) |
 | 認証方式を選ぶ・JWT（P12 / STRUST）・Workload Identity Federation・API キー（SSF / Secret Manager）・BTP の XSUAA | abap-sdk-authentication | [references/abap-sdk-authentication/README.md](references/abap-sdk-authentication/README.md) |
 | ABAP SDK のクライアント stub・パラメーター・例外（`/GOOG/CX_SDK`）・ログ・code wizard・Cloud Storage を content repository にする | abap-sdk-developer | [references/abap-sdk-developer/README.md](references/abap-sdk-developer/README.md) |
 | SAP のイベントを CloudEvents で Pub/Sub・Cloud Run functions・FCM へ publish・BOR / RAP / IDoc のイベントリスナー | abap-sdk-eventing-toolkit | [references/abap-sdk-eventing-toolkit/README.md](references/abap-sdk-eventing-toolkit/README.md) |
+| ABAP から Address Validation・Pub/Sub・Document AI・Translation・Cloud Run functions を最小構成で呼ぶ | abap-sdk-quickstarts | [references/abap-sdk-quickstarts/README.md](references/abap-sdk-quickstarts/README.md) |
+| SAP + Google Cloud の構成例（BigQuery ML 予測・RAG の ingestion / serving・DLP・Gemini ルールエンジン・Google Chat アプリ・Vector Search） | abap-sdk-reference-architectures | [references/abap-sdk-reference-architectures/README.md](references/abap-sdk-reference-architectures/README.md) |
 | BigQuery Toolkit for SAP でデータ転送・`REPLICATE_DATA`・chunk size・エラー処理・`/GOOG/BQTR` エラー | abap-sdk-bigquery-toolkit | [references/abap-sdk-bigquery-toolkit/README.md](references/abap-sdk-bigquery-toolkit/README.md) |
 | ABAP から BigQuery の saved query・Gemini 問い合わせ・embeddings 生成・vector search | abap-sdk-bigquery-ai-ml | [references/abap-sdk-bigquery-ai-ml/README.md](references/abap-sdk-bigquery-ai-ml/README.md) |
+| ABAP から Gemini / Claude / Gemma を呼ぶ・マルチモーダル・function calling（SAP function module / BTP OData） | abap-sdk-vertex-ai-models | [references/abap-sdk-vertex-ai-models/README.md](references/abap-sdk-vertex-ai-models/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `abap-sdk-overview` / `abap-sdk-quickstarts` / `abap-sdk-reference-architectures` / `abap-sdk-vertex-ai-setup` / `abap-sdk-vertex-ai-models` / `abap-sdk-vertex-ai-search` / `bigquery-connector-planning` / `bigquery-connector-authentication` / `bigquery-connector-config` / `bigquery-connector-operations` / `bigquery-connector-troubleshooting` / `sap-data-integration` / `secops-for-sap` / `secops-udm-mapping`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `abap-sdk-vertex-ai-setup` / `abap-sdk-vertex-ai-search` / `bigquery-connector-planning` / `bigquery-connector-authentication` / `bigquery-connector-config` / `bigquery-connector-operations` / `bigquery-connector-troubleshooting` / `sap-data-integration` / `secops-for-sap` / `secops-udm-mapping`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
-- `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 姉妹スキル。SAP HANA・NetWeaver・Pacemaker HA（SLES / RHEL）・Google Cloud's Agent for SAP（Backint・ディスクスナップショット・監視）・SAP 認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP・SAP のバージョンライフサイクル表（`sap-overview`）。本スキルは SAP のアプリケーション連携・データ統合・AI・セキュリティ
+- `gcp-sap` — 姉妹スキル。SAP HANA・NetWeaver・Pacemaker HA（SLES / RHEL）・Google Cloud's Agent for SAP（Backint・ディスクスナップショット・監視）・SAP 認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP・SAP のバージョンライフサイクル表（`sap-overview`）。本スキルは SAP のアプリケーション連携・データ統合・AI・セキュリティ
 - `gcp-bigquery` — BigQuery 本体（データセット・テーブル・クエリ・BigQuery ML・Data Transfer）。BigQuery Connector for SAP・BigQuery Toolkit・BigQuery AI and ML SDK for ABAP（ABAP 側の呼び出し）は本スキル
 - `gcp-agent-platform` — Agent Platform（旧 Vertex AI）本体・Gemini の推論・RAG Engine・Vector Search・Agent Runtime。Agent Platform SDK for ABAP は本スキル（`abap-sdk-vertex-ai-*`）
 - `gcp-agent-platform-ml` — Agent Platform の ML 運用側（Feature Store・Model Registry・training・pipelines）。ABAP から Feature Store を呼ぶ手順は本スキル
