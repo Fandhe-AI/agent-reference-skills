@@ -79,7 +79,7 @@ skills/gcp-agent-search/
 3. REST（メソッド・パス・パラメータ）→ `references/rest/discoveryengine/README.md`、メッセージ型 → `references/rest-schemas/discoveryengine/README.md`。メソッドのパスは `projects.locations.collections.dataStores...` / `engines...` / `dataStores...`（collection 無し）と複数の系統があるため、メソッド ID で grep する
 4. IAM ロール・権限 → `references/iam/README.md` の索引から引く。ロール ID（例: `roles/discoveryengine.admin`・`roles/discoveryengine.editor`・`roles/discoveryengine.user`・`roles/discoveryengine.viewer`）や権限（例: `discoveryengine.servingConfigs.search`）で `references/iam/` 配下を grep する。ファイルは 4 分割のため全体を grep する
 5. 検索の挙動の調整（filter・boost・ranking・serving controls・relevance filter）は `search-query-results` と `ranking-serving-controls`、生成回答（`streamAnswer`・summary・grounding）は `answers-summaries`
-6. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（予定を含む他スキルは下記「他スキルとの使い分け」）
+6. エージェントの登録・共有・呼び出しは `gemini-enterprise-agents-admin`。Agent Runtime 上に ADK agent を作る側は `gcp-agent-platform`（他スキルは下記「他スキルとの使い分け」）
 
 `samples/` と `scripts/` は本スキルに無い。コードは各ガイドのコードブロックを引く。
 
