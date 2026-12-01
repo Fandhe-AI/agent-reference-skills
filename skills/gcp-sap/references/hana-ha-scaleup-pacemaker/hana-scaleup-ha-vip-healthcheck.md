@@ -111,6 +111,13 @@ listen healthcheck
   bind *:healthcheck-port-num
 ```
 
+Adapted (not in the official docs): the RHEL cluster page keeps firewalld active and allows only the `high-availability` service, so the load balancer's health check probes to HAProxy are blocked on the host; allow the health check port in firewalld on each host as well (`healthcheck-port-num` is the port of the Compute Engine health check).
+
+```console
+# firewall-cmd --permanent --add-port=healthcheck-port-num/tcp
+# firewall-cmd --reload
+```
+
 Start the service on each host to confirm the configuration (in the console the backend instance groups then show `1/1` in the **Healthy** column), then stop it again (they show `0/1`); the cluster restarts the listener on the master node once the health check resource exists:
 
 ```console
@@ -175,6 +182,7 @@ RHEL 7:
 - On SLES the colocation and order constraints are part of the `SAPHana` / `SAPHanaController` definition; on RHEL they are separate `pcs constraint` commands created after the listener and health check resource.
 - Adding resources, moving them and taking the cluster out of maintenance mode change a production SAP system; test them in a non-production cluster first. The RHEL HAProxy and the SLES `socat` listener are the health-check endpoints of the internal load balancer (see `gcp-load-balancing`).
 - The source also shows example `pcs status`, `pcs constraint`, `crm status` outputs and console screenshots; omitted.
+- Added (not in the official docs): `firewall-cmd --permanent --add-port=.../tcp` and `firewall-cmd --reload` for the health check port(s); the source enables firewalld with only the `high-availability` service, while the HAProxy listener answers the Compute Engine health check on its own TCP port.
 
 ## Related
 

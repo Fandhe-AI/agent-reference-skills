@@ -78,6 +78,14 @@ listen healthcheck
   bind *:healthcheck-port-num
 ```
 
+Adapted (not in the official docs): allow both health check ports in firewalld on each host, because the RHEL cluster page allows only the `high-availability` service (`healthcheck-port-num` is the primary port from the health check page, `secondary-healthcheck-port-num` the secondary port).
+
+```console
+# firewall-cmd --permanent --add-port=healthcheck-port-num/tcp
+# firewall-cmd --permanent --add-port=secondary-healthcheck-port-num/tcp
+# firewall-cmd --reload
+```
+
 Reload systemd, start and check both services (both must be `active (running)`), check backend health in Cloud Shell for the primary and secondary backend services (the VM you are working on shows `healthState: HEALTHY`), stop both services so Pacemaker manages them, and repeat on each host:
 
 ```console
@@ -171,6 +179,7 @@ Exit cluster maintenance mode and check the status (an additional resource group
 - The RHEL 7 and RHEL 8 `haproxy@.service` snippets show only the changed lines and `...` for the rest of the section, as the source does. Red Hat: Working with instantiated units, https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/managing-systemd_configuring-basic-system-settings#con_working-with-instantiated-units_assembly_working-with-systemd-unit-files.
 - `pcs resource delete ... --force` is the source's form; deleting the health check resource and the constraints change a production SAP cluster, so test in a non-production cluster first. `gcloud compute backend-services get-health` is covered by `gcp-compute`.
 - The source also shows an example `haproxy@primary.service` status, `get-health` and `pcs status` output; omitted.
+- Added (not in the official docs): `firewall-cmd --permanent --add-port=.../tcp` and `firewall-cmd --reload` for the health check port(s); the source enables firewalld with only the `high-availability` service, while the HAProxy listener answers the Compute Engine health check on its own TCP port.
 
 ## Related
 

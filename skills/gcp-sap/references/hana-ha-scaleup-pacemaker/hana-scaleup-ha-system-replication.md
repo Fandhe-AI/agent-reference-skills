@@ -77,14 +77,13 @@ On the secondary host as `SID_LCadm`, stop SAP HANA:
 
 On the primary host, using the same user account that you used to set up SSH between the host VMs, copy the key files to the secondary host (the commands also define an environment variable for your user account ID):
 
-Adapted (not in the official docs): the source writes `/home/"${myid}"/rsecssfs`, but `~/rsecssfs` is in the user's home directory, which is `/root` when SSH is set up for root as in the SAP HANA setup page; `"${HOME}"/rsecssfs` is used instead.
+Adapted (not in the official docs): the source writes `/home/"${myid}"/rsecssfs`, but `~/rsecssfs` is in the user's home directory, which is `/root` when SSH is set up for root as in the SAP HANA setup page; `"${HOME}"/rsecssfs` is used instead, also as the `scp` source (the source copies `rsecssfs` from the current directory), and the local copy is removed only after `scp` succeeds.
 
 ```console
 $ sudo cp /usr/sap/SID/SYS/global/security/rsecssfs ~/rsecssfs -r
 $ myid=$(whoami)
 $ sudo chown ${myid} -R "${HOME}"/rsecssfs
-$ scp -r rsecssfs $(whoami)@secondary-host-name:rsecssfs
-$ rm -r "${HOME}"/rsecssfs
+$ scp -r "${HOME}"/rsecssfs "$(whoami)"@secondary-host-name:rsecssfs && rm -r "${HOME}"/rsecssfs
 ```
 
 On the secondary host, as the same user, replace the existing key files with the files from the primary and limit access. Continue past `ls -l` only if it lists both copied files:
