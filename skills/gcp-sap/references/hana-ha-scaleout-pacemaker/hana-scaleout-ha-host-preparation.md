@@ -80,33 +80,39 @@ Google Cloud strongly recommends SAP HANA Fast Restart for each SAP HANA instanc
 lscpu | grep NUMA
 ```
 
-Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; the directories stay owned by `SID_LCadm:sapsys` from the `chown` above. No Google Cloud or SAP page read for this skill gives a narrower mode, so set any further permissions from your SAP HANA documentation.
+Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; ownership and mode of the mounted `tmpfs` file systems are set with mount options below.
 
 ```bash
 mkdir -pv /hana/tmpfs{0..3}/SID
 chown -R SID_LCadm:sapsys /hana/tmpfs*/SID
 ```
 
+Adapted (not in the official docs): `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` is added to the `tmpfs` mount options, because the root of a new `tmpfs` is otherwise owned by root with mode `1777` (writable by every local user) and the `chown` before the mount does not apply to it; `SIDADM_UID` and `SAPSYS_GID` are the numeric IDs from `id -u SID_LCadm` and `id -g SID_LCadm`.
+
 ```bash
-mount tmpfsSID0 -t tmpfs -o mpol=prefer:0 /hana/tmpfs0/SID
-mount tmpfsSID1 -t tmpfs -o mpol=prefer:1 /hana/tmpfs1/SID
-mount tmpfsSID2 -t tmpfs -o mpol=prefer:2 /hana/tmpfs2/SID
-mount tmpfsSID3 -t tmpfs -o mpol=prefer:3 /hana/tmpfs3/SID
+mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs0/SID
+mount tmpfsSID1 -t tmpfs -o mpol=prefer:1,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs1/SID
+mount tmpfsSID2 -t tmpfs -o mpol=prefer:2,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs2/SID
+mount tmpfsSID3 -t tmpfs -o mpol=prefer:3,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs3/SID
 ```
 
 Add the mount points to `/etc/fstab` so they survive a reboot:
 
+Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+
 ```text
-tmpfsSID0 /hana/tmpfs0/SID tmpfs rw,nofail,relatime,mpol=prefer:0
-tmpfsSID1 /hana/tmpfs1/SID tmpfs rw,nofail,relatime,mpol=prefer:1
-tmpfsSID1 /hana/tmpfs2/SID tmpfs rw,nofail,relatime,mpol=prefer:2
-tmpfsSID1 /hana/tmpfs3/SID tmpfs rw,nofail,relatime,mpol=prefer:3
+tmpfsSID0 /hana/tmpfs0/SID tmpfs rw,nofail,relatime,mpol=prefer:0,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
+tmpfsSID1 /hana/tmpfs1/SID tmpfs rw,nofail,relatime,mpol=prefer:1,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
+tmpfsSID1 /hana/tmpfs2/SID tmpfs rw,nofail,relatime,mpol=prefer:2,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
+tmpfsSID1 /hana/tmpfs3/SID tmpfs rw,nofail,relatime,mpol=prefer:3,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770
 ```
 
 Optionally limit `tmpfs` memory with the `size` option (or overall with `persistent_memory_global_allocation_limit` in the `[memorymanager]` section of `global.ini`). Then reference the `tmpfs` locations (semicolon-separated; eight volumes 0..7 for an `m2-ultramem-416`) in the `[persistence]` section of `global.ini`, restart SAP HANA, and choose the tables for persistent memory:
 
+Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+
 ```bash
-mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G /hana/tmpfs0/SID
+mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs0/SID
 ```
 
 ```text
@@ -232,6 +238,7 @@ while read -r -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --qui
 
 - Boundary: gcloud `compute` commands are published by `gcp-compute`; Secret Manager by `gcp-security`; IAP tunnel by `gcp-security`.
 - Adapted from the official docs: the `nodes.txt` loops read `ZONE` and `HOST` with `read -r`, quote them, and no longer rely on word splitting of one variable.
+- Adapted from the official docs: the `tmpfs` mount commands and `/etc/fstab` entries add `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` (tmpfs mount options: https://man7.org/linux/man-pages/man5/tmpfs.5.html), so the Fast Restart file systems are restricted to `SID_LCadm` and the `sapsys` group after the first mount and after a reboot.
 
 ## Related
 
