@@ -17,6 +17,7 @@ Learn the Pub/Sub service and terminology (https://docs.cloud.google.com/pubsub/
 - Update the BigQuery Connector for SAP to **version 2.9 or later** (update steps are in the transport and updates page of this category).
 - Enable the Pub/Sub API, BigQuery API and IAM Service Account Credentials API (https://docs.cloud.google.com/apis/docs/getting-started#enabling_apis).
 - Set up authentication: in addition to the existing BigQuery roles, grant the Pub/Sub Editor role to the service account used for authorization, so it has Pub/Sub Editor, BigQuery Data Editor and BigQuery Job User (https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#grant-single-role).
+- Assign roles to the Pub/Sub service agent (`service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`): BigQuery Data Editor, Pub/Sub Publisher and Pub/Sub Subscriber, so that the new BigQuery subscription can write to BigQuery and forward undeliverable messages to the dead-letter topic (steps in the access-token authentication page of the bigquery-connector-authentication category; https://docs.cloud.google.com/pubsub/docs/create-bigquery-subscription#assign_bigquery_service_account).
 - Create a dead-letter topic: it receives messages a BigQuery subscription fails to write to the target table, after all retries.
 
 ### Migration steps
@@ -85,6 +86,7 @@ WHERE row_num = 1 AND is_deleted = false
 - Boundary: BigQuery tables, primary keys and Studio are covered by the gcp-bigquery skill; Pub/Sub schemas, topics, subscriptions and dead-letter topics by gcp-messaging-workflows; IAM roles (`roles/pubsub.editor`, `roles/bigquery.dataEditor`, `roles/bigquery.jobUser`) by the skills that own those services (gcp-messaging-workflows, gcp-bigquery); granting roles in general by gcp-foundation.
 - The source also shows BigQuery console click-paths; omitted.
 - Corrected from the official docs: the deduplication query applies `is_deleted = false` in `WHERE` before `QUALIFY ROW_NUMBER() ... = 1`, which can bring back a deleted key's older record; the query above selects the latest record first. The source also allows `*` for `COLUMN_NAMES`, but the same value is used as the `INSERT` column list, where `*` is not valid; list the columns explicitly.
+- Added (not in the migration source): the Pub/Sub service agent roles are a prerequisite of CDC replication through Pub/Sub in the connector's authentication guides (for example https://docs.cloud.google.com/sap/docs/bq-connector/latest/authentication-access-token); the migration page lists only the service account roles.
 
 ## Related
 

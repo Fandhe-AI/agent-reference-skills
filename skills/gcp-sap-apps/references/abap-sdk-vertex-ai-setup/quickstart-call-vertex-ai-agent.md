@@ -29,7 +29,7 @@ AgentEngine created. Resource name: projects/project_id/locations/us-central1/re
 
 In transaction `SE38` create an executable program in your custom namespace (for example `ZDEMO_CALL_AGENT`, title `Call Agent Platform AI Agent`, type **Executable Program**), save it as a **Local Object**, and add this code in the ABAP Editor:
 
-Adapted (not in the official docs): the program checks that the streamed response has at least three lines before it reads `lt_result_event_tab[ 3 ]`, and that the response has a part before it reads `content-parts[ 1 ]`; the source reads both without a check, which raises `CX_SY_ITAB_LINE_NOT_FOUND` (not caught by the `/goog/cx_sdk` handler) on a shorter response.
+Adapted (not in the official docs): the source deserializes only `lt_result_event_tab[ 3 ]` as the final response and reads `content-parts[ 1 ]` without a check; `stream_query` returns a variable number of events (for example one per tool call), so the program deserializes every event, keeps the last one that carries text, and stops with a message when no event has text.
 
 ```abap
   REPORT zdemo_call_agent.
@@ -86,18 +86,25 @@ Adapted (not in the official docs): the program checks that the streamed respons
       IF lo_client->is_success( lv_ret_code ).
         SPLIT lv_agent_response_txt AT cl_abap_char_utilities=>newline INTO TABLE DATA(lt_result_event_tab).
 
-        IF lines( lt_result_event_tab ) < 3.
-          MESSAGE 'Unexpected agent response' TYPE 'E'.
-        ENDIF.
+        DATA ls_event TYPE ty_response.
+        LOOP AT lt_result_event_tab INTO DATA(lv_event) WHERE table_line IS NOT INITIAL.
+          CLEAR ls_event.
+          " Deserialize each event; keep the last event that carries text
+          /goog/cl_json_util=>deserialize_json( EXPORTING iv_json        = lv_event
+                                                          iv_pretty_name = /ui2/cl_json=>pretty_mode-extended
+                                                IMPORTING es_data        = ls_event ).
+          LOOP AT ls_event-content-parts INTO DATA(ls_part) WHERE text IS NOT INITIAL.
+            ls_agent_response = ls_event.
+            EXIT.
+          ENDLOOP.
+        ENDLOOP.
 
-        " Deserialize to read the final response event from agent
-        /goog/cl_json_util=>deserialize_json( EXPORTING iv_json        = lt_result_event_tab[ 3 ]
-                                                        iv_pretty_name = /ui2/cl_json=>pretty_mode-extended
-                                              IMPORTING es_data        = ls_agent_response ).
-
-        IF ls_agent_response-content-parts IS NOT INITIAL.
-          cl_demo_output=>display( ls_agent_response-content-parts[ 1 ]-text ).
+        IF ls_agent_response-content-parts IS INITIAL.
+          MESSAGE 'No text response from agent' TYPE 'E'.
         ENDIF.
+        LOOP AT ls_agent_response-content-parts INTO ls_part WHERE text IS NOT INITIAL.
+          cl_demo_output=>display( ls_part-text ).
+        ENDLOOP.
 
       ELSE.
         MESSAGE lv_err_text TYPE 'E'.
@@ -133,7 +140,7 @@ Example response: OK. The weather in New York is sunny with a temperature of 25 
 - Edition: on-premises or any cloud edition v1.15. The twin's edition switcher also lists the SAP BTP edition v1.1 page at https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/quickstart-call-vertex-ai-agent (not collected).
 - Names: the page text says "Agent Runtime" and "Agent Platform", while the section heading and the ADK links say "Vertex AI Agent Engine" / "Agent Engine"; both are copied as the twin writes them. The program title in the source is `Call Agent Platform AI Agent`.
 - The ABAP block was dedented by the 6-space indent of its fence in the twin; the 2-space indent inside the block is the twin's own. The fenced ABAP is copied whole; the example output line is the twin's own text (the sample answer reports `25 degrees Celsius (41 degrees Fahrenheit)` as written).
-- The program reads `lt_result_event_tab[ 3 ]`, the third line of the streamed response, as the final agent event; the source does not explain the choice. Adapted from the official docs: a line-count check before `[ 3 ]` and a check that `content-parts` is not empty before `[ 1 ]` are added, so a short or empty response ends with a message instead of an uncaught `CX_SY_ITAB_LINE_NOT_FOUND`.
+- Adapted from the official docs: the source reads `lt_result_event_tab[ 3 ]`, the third line of the streamed response, as the final agent event without explaining the choice; the number of events depends on the agent (tool calls add events), so the program above takes the last event that carries text instead, and ends with a message instead of an uncaught `CX_SY_ITAB_LINE_NOT_FOUND` when there is none.
 - Running this program calls a deployed agent with the permissions of the client key's service account and incurs Agent Platform charges; try it with a test agent. Creating and deploying the agent (ADK, Agent Runtime) is covered by the gcp-agent-platform skill and the ADK documentation https://google.github.io/adk-docs; Cloud Storage buckets: https://docs.cloud.google.com/storage/docs/creating-buckets; billing check: https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled.
 - Other quickstarts: https://github.com/GoogleCloudPlatform/google-cloud-abap/tree/main/abap-sdk/ZGOOG_SDK_QUICKSTART; code samples: https://docs.cloud.google.com/sap/docs/abap-sdk/samples/all-samples#on-premises-or-any-cloud-edition; developer guide: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer.
 - Authentication setup is in the abap-sdk-authentication category (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/authentication); the SDK installation is in abap-sdk-install-config; other ABAP quickstarts are in abap-sdk-quickstarts.

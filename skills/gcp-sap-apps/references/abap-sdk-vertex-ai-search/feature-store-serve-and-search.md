@@ -145,6 +145,7 @@ DATA(lt_neighbours) = lo_client->search_using_entity(
 - Source inconsistency (suspected, left verbatim): the embeddings sample uses the type `/goog/cl_aiplatform_v1=>ty_t_/goog/num_float`, which has a namespace prefix in the middle of the type name, and the placeholder `EMBEDDING_DATA`. The class reference was not collected, so the exact table type name is not confirmed; check `/GOOG/CL_AIPLATFORM_V1` in your system before using the sample.
 - Search for nearest neighbors on a vector index (rather than a feature view) is on the vector search query page of this category.
 - Class reference not collected: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/reference/overview (BTP: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/overview).
+- Lifecycle: Optimized online serving is deprecated. The Feature Store documentation says: "Beginning on May 17, 2026, no new features will be added and only critical patches will be provided. On February 17, 2027, the capability will be fully sunset and APIs will no longer be available" (https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/online-serving-types, retrieved 2026-11-28; covered by the gcp-agent-platform-ml skill). Serve feature values from Bigtable online serving instead, and use Vector Search for embeddings search.
 
 ## Related
 

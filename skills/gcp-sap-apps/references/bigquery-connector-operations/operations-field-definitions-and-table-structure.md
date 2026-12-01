@@ -10,7 +10,7 @@ How to export, edit and upload the default field definitions as CSV outside SAP 
 
 ### Edit field definitions in a CSV file
 
-Rules: do not modify the **SAP Table Name** and **SAP Field Name** columns; in **Send Uncompressed Flag** mark a field with only `X` to enable record compression, otherwise leave it blank (not applicable for file-based replication to Cloud Storage). The troubleshooting page words the same flag the other way round (selecting **Send Uncompressed Flag** "disables record compression"); see Notes.
+Rules: do not modify the **SAP Table Name** and **SAP Field Name** columns; in **Send Uncompressed Flag** mark a field with only `X` to send it uncompressed (record compression off for that field: an empty field is sent with its initial value instead of being omitted), otherwise leave it blank (not applicable for file-based replication to Cloud Storage). The source of this page words the flag the other way round; see Notes.
 
 1. Run `/GOOG/SLT_SETTINGS`. On **SLT Settings Maintenance** set **Google Cloud Partner** to your replication option, **Settings Table** to **Fields**, **Mass Transfer Key** to the mass transfer, and **Table Name** blank (all tables) or a table name; leave other fields blank. Click **Execute**.
 2. Hide all columns except SAP Table Name, SAP Field Name, Avro Type (CDC through Pub/Sub), External Data Element, External Field Name, Field Description (not for Cloud Storage) and Send Uncompressed Flag (not for Cloud Storage).
@@ -66,7 +66,7 @@ Each structure change creates a new Pub/Sub schema revision, and it might take a
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/bq-connector/latest/operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source inconsistency: this page's source says to mark the **Send Uncompressed Flag** column with `X` "to enable record compression", while the troubleshooting page says "disable record compression by selecting the Send Uncompressed Flag" (https://docs.cloud.google.com/sap/docs/bq-connector/latest/troubleshooting, retrieved 2026-11-30). Both are kept as written; no source settles it.
+- Source inconsistency: this page's source says to mark the **Send Uncompressed Flag** column with `X` "to enable record compression", while the troubleshooting page says "disable record compression by selecting the Send Uncompressed Flag" (https://docs.cloud.google.com/sap/docs/bq-connector/latest/troubleshooting, retrieved 2026-11-30). Corrected from the official docs: the body follows the troubleshooting page and the mass transfer configuration page of the bigquery-connector-config category, where selecting the flag sends empty fields with their initial values (no compression).
 - Stopping and starting replication reloads the records into BigQuery (source note, for both the non-compatible type change and the new-schema procedure).
 - These steps change a running SLT replication and delete Pub/Sub and BigQuery objects; try them in a non-production system first. SAP Note contents are not described here because they need an S-user login.
 - Related blog post cited by the source: https://medium.com/google-cloud/bigquery-connector-for-sap-handle-table-structure-changes-like-a-pro-b17dd151ce69.
