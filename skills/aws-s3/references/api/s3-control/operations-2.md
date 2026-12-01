@@ -124,7 +124,7 @@ Response (`ListMultiRegionAccessPointsResult`):
 - HTTP: `GET /v20180820/bucket` (success 200)
 - CLI: `aws s3control list-regional-buckets`
 - boto3: `list_regional_buckets` (client `s3control`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3-outposts:ListRegionalBuckets`
 - Paginated: inputToken `NextToken`, outputToken `NextToken`, pageSize `MaxResults`
 
 Request (`ListRegionalBucketsRequest`):
@@ -195,7 +195,7 @@ Response (`ListStorageLensGroupsResult`):
 - HTTP: `GET /v20180820/tags/{ResourceArn+}` (success 200)
 - CLI: `aws s3control list-tags-for-resource`
 - boto3: `list_tags_for_resource` (client `s3control`)
-- IAM actions: `s3:ListTagsForResource`
+- IAM actions: `s3:ListTagsForResource`, `s3express:ListTagsForResource`
 
 Request (`ListTagsForResourceRequest`):
 
@@ -258,14 +258,14 @@ Response: none
 - HTTP: `PUT /v20180820/accesspoint/{Name}/policy` (success 200)
 - CLI: `aws s3control put-access-point-policy`
 - boto3: `put_access_point_policy` (client `s3control`)
-- IAM actions: `s3:PutAccessPointPolicy`
+- IAM actions: `s3:PutAccessPointPolicy`, `s3express:PutAccessPointPolicy`, `s3-outposts:PutAccessPointPolicy`
 
 Request (`PutAccessPointPolicyRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID for owner of the bucket associated with the specified access point. |
-| `Name` | string | uri | yes | length 3..255 | The name of the access point that you want to associate with the specified policy.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the access point accessed in the format `arn:aws:s3-outposts:::outpost//accesspoint/`. For example, to access the access point `reports-ap` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/accesspoint/reports-ap`. The value must be URL encoded. |
+| `Name` | string | uri | yes | length 3..255 | The name of the access point that you want to associate with the specified policy.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the access point accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/accesspoint/<my-accesspoint-name>`. For example, to access the access point `reports-ap` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/accesspoint/reports-ap`. The value must be URL encoded. |
 | `Policy` | string | body | yes |  | The policy that you want to apply to the specified access point. For more information about access point policies, see [Managing data access with Amazon S3 access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html) or [Managing access to shared datasets in directory buckets with access points](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets.html) in the Amazon S3 User Guide. |
 
 Response: none
@@ -294,7 +294,7 @@ Response: none
 - HTTP: `PUT /v20180820/accesspoint/{Name}/scope` (success 200)
 - CLI: `aws s3control put-access-point-scope`
 - boto3: `put_access_point_scope` (client `s3control`)
-- IAM actions: not listed in the Service Authorization Reference
+- IAM actions: `s3express:PutAccessPointScope`
 
 Request (`PutAccessPointScopeRequest`):
 
@@ -337,7 +337,7 @@ Request (`PutBucketPolicyRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the Outposts bucket. |
-| `Bucket` | string | uri | yes | length 3..255 | Specifies the bucket.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:::outpost//bucket/`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
+| `Bucket` | string | uri | yes | length 3..255 | Specifies the bucket.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
 | `ConfirmRemoveSelfBucketAccess` | boolean | header `x-amz-confirm-remove-self-bucket-access` | no | default `false` | Set this parameter to true to confirm that you want to remove your permissions to change this bucket policy in the future.<br>Note:<br>This is not supported by Amazon S3 on Outposts buckets. |
 | `Policy` | string | body | yes |  | The bucket policy as a JSON document. |
 
@@ -349,14 +349,15 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/replication` (success 200)
 - CLI: `aws s3control put-bucket-replication`
 - boto3: `put_bucket_replication` (client `s3control`)
-- IAM actions: `s3-outposts:PutReplicationConfiguration`
+- IAM actions: `iam:PassRole`, `s3-outposts:PutReplicationConfiguration`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `iam:CreateRole`
 
 Request (`PutBucketReplicationRequest`):
 
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the Outposts bucket. |
-| `Bucket` | string | uri | yes | length 3..255 | Specifies the S3 on Outposts bucket to set the configuration for.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:::outpost//bucket/`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
+| `Bucket` | string | uri | yes | length 3..255 | Specifies the S3 on Outposts bucket to set the configuration for.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
 | `ReplicationConfiguration` | [ReplicationConfiguration](shapes-1.md#replicationconfiguration) | payload | yes |  |  |
 
 Response: none
@@ -374,7 +375,7 @@ Request (`PutBucketTaggingRequest`):
 | Name | Type | In | Required | Constraints | Description |
 |---|---|---|---|---|---|
 | `AccountId` | string | header `x-amz-account-id` | yes | length 0..64; pattern `^\d{12}$` | The Amazon Web Services account ID of the Outposts bucket. |
-| `Bucket` | string | uri | yes | length 3..255 | The Amazon Resource Name (ARN) of the bucket.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:::outpost//bucket/`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
+| `Bucket` | string | uri | yes | length 3..255 | The Amazon Resource Name (ARN) of the bucket.<br>For using this parameter with Amazon S3 on Outposts with the REST API, you must specify the name and the x-amz-outpost-id as well.<br>For using this parameter with S3 on Outposts with the Amazon Web Services SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded. |
 | `Tagging` | [Tagging](shapes-2.md#tagging) | payload | yes |  |  |
 
 Response: none
@@ -524,7 +525,7 @@ Response (`SubmitMultiRegionAccessPointRoutesResult`):
 - HTTP: `POST /v20180820/tags/{ResourceArn+}` (success 204)
 - CLI: `aws s3control tag-resource`
 - boto3: `tag_resource` (client `s3control`)
-- IAM actions: `s3:TagResource`
+- IAM actions: `s3:TagResource`, `s3express:TagResource`
 
 Request (`TagResourceRequest`):
 
@@ -544,7 +545,7 @@ Response (`TagResourceResult`):
 - HTTP: `DELETE /v20180820/tags/{ResourceArn+}` (success 204)
 - CLI: `aws s3control untag-resource`
 - boto3: `untag_resource` (client `s3control`)
-- IAM actions: `s3:UntagResource`
+- IAM actions: `s3:UntagResource`, `s3express:UntagResource`
 
 Request (`UntagResourceRequest`):
 
@@ -565,6 +566,7 @@ Response (`UntagResourceResult`):
 - CLI: `aws s3control update-access-grants-location`
 - boto3: `update_access_grants_location` (client `s3control`)
 - IAM actions: `s3:UpdateAccessGrantsLocation`
+- Also named in the description (not mapped to this operation by the Service Authorization Reference): `iam:PassRole`
 
 Request (`UpdateAccessGrantsLocationRequest`):
 
@@ -581,7 +583,7 @@ Response (`UpdateAccessGrantsLocationResult`):
 | `CreatedAt` | timestamp | body |  | The date and time when you registered the location. |
 | `AccessGrantsLocationId` | string | body | length 1..64; pattern `^[a-zA-Z0-9\-]+$` | The ID of the registered location to which you are granting access. S3 Access Grants assigned this ID when you registered the location. S3 Access Grants assigns the ID `default` to the default location `s3://` and assigns an auto-generated ID to other locations that you register. |
 | `AccessGrantsLocationArn` | string | body | length 1..2048; pattern `^arn:[a-z\-]+:s3:[a-z0-9\-]+:\d{12}:access\-grants\/location/[a-zA-Z0-9\-]+$` | The Amazon Resource Name (ARN) of the registered location that you are updating. |
-| `LocationScope` | string | body | length 1..2000; pattern `^.+$` | The S3 URI path of the location that you are updating. You cannot update the scope of the registered location. The location scope can be the default S3 location `s3://`, the S3 path to a bucket `s3://`, or the S3 path to a bucket and prefix `s3:///`. |
+| `LocationScope` | string | body | length 1..2000; pattern `^.+$` | The S3 URI path of the location that you are updating. You cannot update the scope of the registered location. The location scope can be the default S3 location `s3://`, the S3 path to a bucket `s3://<bucket>`, or the S3 path to a bucket and prefix `s3://<bucket>/<prefix>`. |
 | `IAMRoleArn` | string | body | length 1..2048; pattern `^arn:[^:]+:iam::\d{12}:role/` | The Amazon Resource Name (ARN) of the IAM role of the registered location. S3 Access Grants assumes this role to manage access to the registered location. |
 
 ### `UpdateJobPriority`
@@ -657,8 +659,9 @@ Response: none
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3outposts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or, for the operations named in the next line, that its two statements disagree).
-- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry), so that entry is not used. `PutBucketLifecycleConfiguration`: the entry lists `s3:PutLifecycleConfiguration`, `s3express:PutLifecycleConfiguration`, and the actions table links `s3:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html; `s3express:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html; shown instead: `s3-outposts:PutLifecycleConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html | `PutBucketPolicy`: the entry lists `s3:PutBucketPolicy`, and the actions table links `s3:PutBucketPolicy` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html; shown instead: `s3-outposts:PutBucketPolicy`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html | `PutBucketReplication`: the entry lists `s3:PutReplicationConfiguration`, `iam:PassRole`, and the actions table links `s3:PutReplicationConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html; shown instead: `s3-outposts:PutReplicationConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html | `PutBucketTagging`: the entry lists `s3:PutBucketTagging`, and the actions table links `s3:PutBucketTagging` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html; shown instead: `s3-outposts:PutBucketTagging`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html | `PutBucketVersioning`: the entry lists `s3:PutBucketVersioning`, and the actions table links `s3:PutBucketVersioning` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `PutPublicAccessBlock`: the entry lists `s3:PutBucketPublicAccessBlock`, and the actions table links `s3:PutBucketPublicAccessBlock` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html; shown instead: `s3:PutAccountPublicAccessBlock`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3outposts.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3express.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or that every action it maps is documented for another API; see the line below). "Also named in the description" lists permissions that the operation's own description names but the reference does not map to it.
+- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry); only those actions are left out. `PutBucketLifecycleConfiguration`: the entry lists `s3:PutLifecycleConfiguration`, `s3express:PutLifecycleConfiguration`; the actions table links `s3:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html; `s3express:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html, so those actions are not shown; added: `s3-outposts:PutLifecycleConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html | `PutBucketPolicy`: the entry lists `s3:PutBucketPolicy`; the actions table links `s3:PutBucketPolicy` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html, so that action is not shown; added: `s3-outposts:PutBucketPolicy`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html | `PutBucketReplication`: the entry lists `s3:PutReplicationConfiguration`, `iam:PassRole`; the actions table links `s3:PutReplicationConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html, so that action is not shown; kept: `iam:PassRole`; added: `s3-outposts:PutReplicationConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html | `PutBucketTagging`: the entry lists `s3:PutBucketTagging`; the actions table links `s3:PutBucketTagging` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html, so that action is not shown; added: `s3-outposts:PutBucketTagging`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html | `PutBucketVersioning`: the entry lists `s3:PutBucketVersioning`; the actions table links `s3:PutBucketVersioning` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html, so that action is not shown; shown as "not listed" because no other action is documented for this operation | `PutPublicAccessBlock`: the entry lists `s3:PutBucketPublicAccessBlock`; the actions table links `s3:PutBucketPublicAccessBlock` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html, so that action is not shown; added: `s3:PutAccountPublicAccessBlock`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html.
+- Added from the actions table of the Service Authorization Reference: the "API operations defined by" entry does not list these actions, but their own entries in the actions table link to the operation's API Reference page. `ListRegionalBuckets`: `s3-outposts:ListRegionalBuckets` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListRegionalBuckets.html) | `ListTagsForResource`: `s3express:ListTagsForResource` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_ListTagsForResource.html) | `PutAccessPointPolicy`: `s3express:PutAccessPointPolicy` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html); `s3-outposts:PutAccessPointPolicy` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointPolicy.html) | `PutAccessPointScope`: `s3express:PutAccessPointScope` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutAccessPointScope.html) | `TagResource`: `s3express:TagResource` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_TagResource.html) | `UntagResource`: `s3express:UntagResource` (linked to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_UntagResource.html).
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/s3control/2018-08-20/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3control/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.

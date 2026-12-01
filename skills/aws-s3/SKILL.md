@@ -44,7 +44,7 @@ skills/aws-s3/
 - operation の入力・出力・エラー → `references/api/s3-control/README.md` から `operations-2.md` のアンカーへ。型の定義は `shapes-1.md` / `shapes-2.md`
 - `s3-control/README.md` は部分索引で、`operations-2.md` に含まれる operation のみを載せる。載っていない S3 Control operation（`CreateBucket`・`Get*`・`Delete*` 等）は未収録
 - ページ内の `Generated example (not in the official docs)` の要求行は、モデルの protocol（`restXml`）と HTTP バインディング（`smithy.api#http`）から組み立てたもので、値と本文を含まない
-- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（「API operations defined by」節の項目が、アクション表のリンクから別 API の同名 operation のものと分かった場合を含む。理由は各ページの Notes）。Outposts 上のバケットを対象にする operation（`PutBucketReplication`・`PutBucketTagging` 等）は `s3-outposts:` のアクションに対応する。1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む）が対応する場合がある
+- `IAM actions` 行は Service Authorization Reference の対応表由来。`not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（「API operations defined by」節の項目が、アクション表のリンクから別 API の同名 operation のものと分かった場合を含む。理由は各ページの Notes）。Outposts 上のバケットを対象にする operation（`PutBucketReplication`・`PutBucketTagging` 等）は `s3-outposts:` のアクションに対応する。アクション表がその operation 自身の API Reference ページへリンクしているアクション（`s3express:TagResource` 等）も併記し、Notes に「Added from the actions table」として根拠のリンクを書く。`Also named in the description` 行は、operation の説明文が名指ししているが Service Authorization Reference が対応づけていない権限（`iam:PassRole` 等）を示す1 つの operation に複数のアクション（`s3express:` や `iam:PassRole` を含む）が対応する場合がある
 - `s3:` プレフィックスのアクション単位の説明・リソース型・condition key は未収録（今後追加）
 
 ## タスク → カテゴリ マッピング
