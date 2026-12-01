@@ -34,8 +34,10 @@ lo_model->set_file_data( iv_mime_type = 'MIME_TYPE'
 
 To pass all the files present in a Cloud Storage bucket, use `SET_FILES_FROM_GCS`. If you have a separate client key for invoking the Cloud Storage API through the ABAP SDK for Google Cloud, pass the client key name in importing parameter `IV_KEY_NAME`.
 
+Adapted (not in the official docs): ABAP needs a space between a method call's parentheses and its arguments; the source writes `'STORAGE_BUCKET_NAME')`, which does not compile, so the space is added.
+
 ```abap
-lo_model->set_files_from_gcs( iv_storage_bucket_name = 'STORAGE_BUCKET_NAME').
+lo_model->set_files_from_gcs( iv_storage_bucket_name = 'STORAGE_BUCKET_NAME' ).
 ```
 
 To clear the objects set through Cloud Storage URIs:
@@ -79,6 +81,8 @@ DATA(lv_total_billable_characters) = lo_model->count_tokens(
 
 `ADD_CONTENT_HISTORY` passes the history of a conversation; Gemini uses it as context for responding to input prompts.
 
+Adapted (not in the official docs): ABAP needs a space between a method call's parentheses and its arguments; the source writes `generate_content('CURRENT_INPUT_PROMPT'`, which does not compile, so the space is added.
+
 ```abap
 DATA:
   ls_content_history TYPE /goog/cl_generative_model=>ty_content_history,
@@ -97,7 +101,7 @@ CLEAR ls_content_history.
 TRY.
     DATA(lo_model) = NEW /goog/cl_generative_model( iv_model_key = 'gemini-flash' ).
     DATA(lv_response) = lo_model->add_content_history( lt_content_history
-                               )->generate_content('CURRENT_INPUT_PROMPT'
+                               )->generate_content( 'CURRENT_INPUT_PROMPT'
                                )->get_text( ).
     IF lv_response IS NOT INITIAL.
       cl_demo_output=>display( lv_response ).
@@ -154,6 +158,7 @@ Set these fields in `LS_CONTENT_HISTORY` to pass raw files, Cloud Storage file U
 - Default MIME type: the twin says "By default, the MIME type is set to `application/pdf`" for `SET_FILE_DATA` / `SET_INLINE_DATA`. The Claude page has a different default (`image/jpeg`).
 - The source describes the Cloud Storage input only through the SDK; the Cloud Storage service itself is covered by the gcp-storage skill. Agent Platform itself (multimodal limits, supported models, schema fields) is covered by the gcp-agent-platform skill.
 - Class reference index is not linked from this twin and is not collected.
+- Corrected from the official docs: the source writes `generate_content('CURRENT_INPUT_PROMPT'` and `iv_storage_bucket_name = 'STORAGE_BUCKET_NAME')` without the spaces ABAP requires inside method-call parentheses; the spaces are added.
 
 ## Related
 

@@ -76,7 +76,7 @@ ENDTRY.
 
 Add inline image data (Base64-encoded) with `ADD_PART_INLINE_DATA`:
 
-Adapted (not in the official docs): `generate_content` is called with `iv_prompt_text`, the parameter name used by every other `GENERATE_CONTENT` call in the source; the official sample writes `iv_prompt`.
+Adapted (not in the official docs): `generate_content` is called with `iv_prompt_text`, the parameter name used by every other `GENERATE_CONTENT` call in the source; the official sample writes `iv_prompt`. ABAP also needs a space between a method call's parentheses and its arguments (the source writes `iv_prompt_text = 'PROMPT')`).
 
 ```abap
 DATA lv_image_base64 TYPE string.
@@ -86,7 +86,7 @@ TRY.
     DATA(lo_response) = lo_model->add_part_inline_data(
                               iv_mime_type = 'image/png'  " or image/jpeg
                               iv_data      = lv_image_base64
-                            )->generate_content( iv_prompt_text = 'PROMPT').
+                            )->generate_content( iv_prompt_text = 'PROMPT' ).
     IF lo_response IS BOUND.
       cl_demo_output=>display( lo_response->get_text( ) ).
     ENDIF.
@@ -132,6 +132,7 @@ ENDTRY.
 - The inline image block contains the twin's own placeholder comment line `" ... code to load base64 image data into lv_image_base64 ...`; it is not elided by this page.
 - Edition: the SAP BTP edition v1.1 Gemma page (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/invoke-gemma-models) is not collected.
 - Boundary: Agent Platform quotas and Gemma deployment are covered by the gcp-agent-platform skill; Cloud Run by the gcp-run skill.
+- Corrected from the official docs: the source writes `generate_content( iv_prompt_text = 'PROMPT')` without the space ABAP requires before the closing parenthesis; the space is added.
 
 ## Related
 

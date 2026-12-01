@@ -82,8 +82,10 @@ lo_model->set_generation_config( iv_response_mime_type = 'RESPONSE_MIME_TYPE'
 
 Set the `seed` parameter to encourage the same response for identical requests. This is a best-effort result and is not guaranteed; changing other parameters, such as temperature, still causes the output to vary.
 
+Adapted (not in the official docs): ABAP needs a space between a method call's parentheses and its arguments; the source writes `iv_seed = SEED_VALUE)`, which does not compile, so the space is added.
+
 ```abap
-lo_model->set_generation_config( iv_seed = SEED_VALUE).
+lo_model->set_generation_config( iv_seed = SEED_VALUE ).
 ```
 
 ### Set thinking configuration for the model (on-premises or any cloud edition v1.15)
@@ -155,6 +157,7 @@ lo_model->set_generation_config( iv_thinking_level = 'THINKING_LEVEL' ).
 - The twin gives no model IDs or regions on this page; the only model key written is `gemini-flash` in the content-history sample (see the multimodal page).
 - Install, authentication and model generation parameters (category `abap-sdk-vertex-ai-setup`): on-premises or any cloud edition https://docs.cloud.google.com/sap/docs/abap-sdk/vertex-ai-sdk/latest/install-configure-vertex-ai-sdk-abap; SAP BTP edition https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/vertex-ai-sdk/install-configure-vertex-ai-sdk-abap
 - The ABAP class reference index is not linked from this twin and is not collected.
+- Corrected from the official docs: the source writes `set_generation_config( iv_seed = SEED_VALUE)` without the space ABAP requires before the closing parenthesis; the space is added.
 
 ## Related
 
