@@ -89,6 +89,7 @@ If you deploy the host VM by using the Terraform configuration files that Google
 - Disk size, machine type memory, and network usage are calculated in gigabytes (GB), where 1 GB is 2^30^ bytes (a gibibyte, GiB), as the source states.
 - Persistent Disk and Hyperdisk size and performance limits, machine type support and Cloud Storage details are covered by the gcp-compute and gcp-storage skills.
 - The source also shows a Google Cloud console path for viewing attached disks; it is omitted here.
+- Source inconsistency: the source says "VM instances with local SSDs attached cannot be stopped and then restarted". The Compute Engine documentation (https://docs.cloud.google.com/compute/docs/disks/local-ssd, retrieved 2026-12-01) states: "When you stop or suspend an instance, Compute Engine discards the data of any Local SSD disks attached to the instance by default. When you resume the instance, all Local SSD disks attached to the instance are blank", and describes an option to preserve Local SSD data when you stop or suspend the instance (Preview). Such VMs can be stopped and restarted, but Local SSD data is lost by default; the recommendation not to use Local SSD in an SAP NetWeaver system stands. Local SSD belongs to the gcp-compute skill.
 
 ## Related
 

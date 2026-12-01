@@ -52,7 +52,7 @@ gcloud compute firewall-rules create tcp-rule --allow=tcp:80 \
 | Topic | Condition stated in the guide |
 | --- | --- |
 | Default firewall behavior | All traffic to VMs is blocked unless allowed by a rule (except the `default` network with its default rules) |
-| New custom network | No firewall rules, hence no network access |
+| New custom network | No firewall rules, hence no network access (the implied rules still deny ingress and allow egress; see Notes) |
 | NAT gateway | One per network; a single-VM NAT gateway is not highly available |
 | Bastion host | Allow SSH into the SAP NetWeaver system only from that host; limit its source CIDR range |
 | Cloud Storage | Use TLS (HTTPS) for data in transit; data at rest is encrypted automatically |
@@ -65,6 +65,7 @@ gcloud compute firewall-rules create tcp-rule --allow=tcp:80 \
 - The firewall example sets specific source ranges; the gcloud help also has examples that allow all TCP traffic, which would not follow the minimum privilege model the guide recommends. Run it in a disposable project first and replace the source ranges with your own.
 - VPC, firewall, routes, Cloud NAT and Cloud VPN are covered by the gcp-networking skill; IAM roles and service accounts by gcp-foundation; Cloud Storage by gcp-storage.
 - The source links additional security resources (Securely Connecting to VM Instances, Security Center, Compliance in the Google Cloud, the Google Cloud security whitepaper, Google Infrastructure security design); they are not collected.
+- Source inconsistency: the source says "a newly created network has no firewall rules and hence no network access". The Cloud NGFW documentation (https://docs.cloud.google.com/firewall/docs/firewalls, retrieved 2026-12-01) states that when no VPC firewall rule applies, an implied action is used: "the implied deny ingress rule" blocks incoming traffic, while "the implied allow egress rules ... allow egress to (and established inbound responses from) any IP address". A VM in a new custom network can therefore reach destinations outside the network if it has a route and an external IP address or Cloud NAT; to restrict outbound traffic, create egress deny firewall rules. VPC firewall rules belong to the gcp-networking skill.
 
 ## Related
 

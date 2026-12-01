@@ -80,16 +80,7 @@ Adapted (not in the official docs): the source creates every directory before an
  sudo mount -o discard,defaults /dev/disk/by-id/google-example-instance-db2-log-dir /db2/DBSID/log_dir
 ```
 
-For this example, grant write access to the device for all users. The source shows this only as an example: `chmod a+w` makes the directories writable by every user, so on a real system restrict write access to the Db2 instance owner and its group instead:
-
-```bash
- sudo chmod a+w /db2
- sudo chmod a+w /db2/DBSID
- sudo chmod a+w /db2/DBSID/db2dump
- sudo chmod a+w /db2/DBSID/sapdata
- sudo chmod a+w /db2/DBSID/saptmp
- sudo chmod a+w /db2/DBSID/log_dir
-```
+The source next grants write access on the mounted directories to all users ("For this example, grant write access to the device for all users", `sudo chmod a+w` on `/db2`, `/db2/DBSID` and its four subdirectories). That block is left out here, because it lets every local user create, delete or replace files in the database directories; give write access only to the Db2 instance owner and its group, as the SAP installation for Db2 requires.
 
 Optionally add the disks to `/etc/fstab` so they mount again on restart; include the `nofail` option so the instance can continue to boot even if the disk is not present.
 
@@ -225,7 +216,7 @@ Install the agent on every Compute Engine instance and Bare Metal Solution serve
 - Source inconsistency: the source's example commands format the disks with `ext3` (and the `/etc/fstab` lines use `ext3`), while its text and the table in Options / Props say that for Db2 V11.1 `xfs` or `ext4` is recommended and V10.5 supports neither. The `ext3` commands are kept verbatim; for V11.1 choose `xfs` or `ext4` for `mkfs` and the `/etc/fstab` file system type.
 - Corrected from the official docs: the non-LVM `/etc/fstab` block writes the literal `[NOFAIL]`; it is changed to `nofail`, as the source's text says and its LVM block uses.
 - Source inconsistency: the certified image list says "Red Hat Enterprise Linux 7.4", while the planning guide says "RHEL 7.4 or later" and the SAP notes here cover RHEL 8, 9 and 10.
-- `sudo chmod a+w` grants write access to all users on the database directories (the source states "For this example, grant write access to the device for all users"); restrict the permissions on production systems. The source's `mkfs`, `mount`, `chmod`, `vgcreate`, `lvcreate` and `/etc/fstab` commands run as root on the VM and `mkfs` erases the disk; run them against the intended blank disks and test first in a non-production system.
+- Adapted from the official docs: the source's `sudo chmod a+w` block ("For this example, grant write access to the device for all users") on `/db2`, `/db2/DBSID`, `db2dump`, `sapdata`, `saptmp` and `log_dir` is left out of the steps, because it makes the database directories writable by every local user. The source's `mkfs`, `mount`, `chmod`, `vgcreate`, `lvcreate` and `/etc/fstab` commands run as root on the VM and `mkfs` erases the disk; run them against the intended blank disks and test first in a non-production system.
 - SAP notes: [611361 - Hostnames of SAP ABAP platform servers](https://me.sap.com/notes/611361); [2446441 - Linux on Google Cloud Platform (IaaS): Adaption of your SAP License](https://me.sap.com/notes/2446441); [1707361 - Inst. Systems Based on NW 7.1 and Higher: UNIX Db2 for LUW](https://launchpad.support.sap.com/#/notes/1707361); [405827 - Linux: Recommended file systems](https://launchpad.support.sap.com/#/notes/405827); [1984787 - SUSE LINUX Enterprise Server 12: Installation Notes](https://launchpad.support.sap.com/#/notes/1984787); [3562909 - Red Hat Enterprise Linux 10.x: Installation and Configuration](https://me.sap.com/notes/3562909); [3108316 - Red Hat Enterprise Linux 9.x: Installation and Configuration](https://me.sap.com/notes/3108316); [2772999 - Red Hat Enterprise Linux 8.x: Installation and Configuration](https://me.sap.com/notes/2772999); [2002167 - Red Hat Enterprise Linux 7.x: Installation and Upgrade](https://me.sap.com/notes/2002167); [1518419: Page file and virtual memory required by the SAP system](https://launchpad.support.sap.com/#/notes/1518419); [816773 - DB6: Installing the Application-Specific Db2 License from SAP](https://me.sap.com/notes/816773); [SAP Note 2456406 - SAP on Google Cloud Platform: Support Prerequisites](https://launchpad.support.sap.com/#/notes/2456406).
 - Agent for SAP: version 3.16 (latest) at retrieval is the successor of Google Cloud's monitoring agent for SAP NetWeaver version 2, monitoring agent for SAP HANA version 2 and the Cloud Storage Backint agent for SAP HANA, and includes the optional *Backint based backup and recovery for SAP HANA* feature. It is packaged with RHEL (all "for SAP" images) and SLES 15 SP4 for SAP and later. SAP Host Agent with `saposcol` is required on any host that runs an SAP system and is installed automatically with new SAP system instances on SAP kernel 7.20 or higher.
 - Zone information: "SAP Netweaver on Google Cloud planning guide" (`plan_regions_and_zones`); the zone list in the console is randomized within each region. If you cannot connect through `ssh`, create a firewall rule that opens port `22` on the network in use; see "Known issues" for SSH from the browser.

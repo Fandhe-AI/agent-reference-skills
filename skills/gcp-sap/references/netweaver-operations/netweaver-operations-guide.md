@@ -103,6 +103,7 @@ The source links Best Practices for Microsoft SQL Server and Load Testing Micros
 - The source also shows Google Cloud console steps for stopping and restarting VMs (VM instances page, STOP / START); they are omitted here.
 - Compute Engine VM lifetime, snapshots, images and moving instances are covered by the gcp-compute skill; Cloud Logging and Cloud Audit Logs by gcp-observability; IAM roles and service accounts by gcp-foundation.
 - Related official pages not collected as separate pages: SAP NetWeaver on Linux Deployment Guide (https://docs.cloud.google.com/sap/docs/netweaver-deployment-guide-linux), SAP NetWeaver on Windows Deployment Guide (https://docs.cloud.google.com/sap/docs/netweaver-deployment-guide-windows).
+- Source inconsistency: the source calls creating an image "a destructive operation with regard to the source VM". The Compute Engine documentation (https://docs.cloud.google.com/compute/docs/images/create-custom, retrieved 2026-12-01) states: "You can create an image from a disk even while it is attached to a running VM. However, your image is more reliable if you put the VM in a state that is easier for the image to capture", and recommends stopping the VM, or minimizing disk writes when it cannot be stopped; `gcloud compute images create` needs `--force` to use a disk of a running VM. Creating the image does not delete or change the source VM or disk; what affects a production system is the stop or write quiescing used to get a consistent image. Custom images belong to the gcp-compute skill.
 
 ## Related
 
