@@ -11,7 +11,7 @@ AWS (Amazon Web Services) の AWS Lambda スキル。**現時点で収録して�
 
 - 収録済み:
   - `lambda-web` の API operation 表（20 operation）とデータ型（Smithy モデル由来）。モデル自身のサービス説明は「AWS Lambda Web Functions is a capability of AWS Lambda that you can use to run web applications and API backends as ...」で始まる（`references/api/README.md` の記載。全文は収録していない）。sdkId は `Lambda Web`、protocol は `restJson1`、API バージョンは `2025-03-07`
-  - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 18 件、condition key 16 件、operation と IAM アクションの対応
+  - `lambda:` プレフィックスの IAM アクション 156 件（アクション・説明・アクセスレベル・リソース型・condition key）、リソース型 17 件、condition key 16 件、operation と IAM アクションの対応
 - 未収録（今後追加）: メインの Lambda API（`lambda` モデル）、関数の設定、ランタイム、イベントソース、Lambda@Edge
 - `aws-services-index`（AWS サービス名 → 担当スキルの逆引き）を別スキルとして追加予定
 
@@ -51,7 +51,7 @@ skills/aws-lambda/
 - IAM ポリシーに書くアクション名（`lambda:CreateWebFunction` 等）・リソース ARN・condition key → `references/iam-actions/lambda.md`
 - `operations-1.md` の `Generated example (not in the official docs)` の要求行は、モデルの protocol と HTTP バインディング（method・URI）から組み立てたもので、値を含まない
 - `references/iam-actions/lambda.md` にはポリシー例（fenced code）が無い。`Snippet taken from <URL>` の行も無く、本ページにポリシー例は収録していない（`shapes-1.md` の `Snippet taken from` はモデルの shape 定義の引用で、ポリシー例ではない）
-- `not listed` はドキュメントが値を記載していないことを示す
+- `not listed` は、Service Authorization Reference がこの operation に対応する IAM アクションを確かめられる形で記載していないことを示す（「API operations defined by」節の項目が、アクション表のリンクから別 API の同名 operation のものと分かった場合を含む。理由は各ページの Notes）
 
 ## タスク → カテゴリ マッピング
 

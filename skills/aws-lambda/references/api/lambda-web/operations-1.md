@@ -142,7 +142,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `DELETE /2025-03-07/resource-policy/{resourceArn}` (success 204)
 - CLI: `aws lambda-web delete-resource-policy`
 - boto3: `delete_resource_policy` (client `lambda-web`)
-- IAM actions: `lambda:DeleteResourcePolicy`, `lambda:RemovePermission`
+- IAM actions: not listed in the Service Authorization Reference
 - Idempotent
 
 Request (`DeleteResourcePolicyRequest`):
@@ -221,7 +221,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `GET /2025-03-07/resource-policy/{resourceArn}`
 - CLI: `aws lambda-web get-resource-policy`
 - boto3: `get_resource_policy` (client `lambda-web`)
-- IAM actions: `lambda:GetPolicy`, `lambda:GetResourcePolicy`
+- IAM actions: not listed in the Service Authorization Reference
 - Read-only
 
 Request (`GetResourcePolicyRequest`):
@@ -371,7 +371,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `GET /2025-03-07/tags/{resource}`
 - CLI: `aws lambda-web list-tags`
 - boto3: `list_tags` (client `lambda-web`)
-- IAM actions: `lambda:ListTags`
+- IAM actions: not listed in the Service Authorization Reference
 - Read-only
 
 Request (`ListTagsRequest`):
@@ -477,7 +477,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Internal
 - HTTP: `PUT /2025-03-07/resource-policy/{resourceArn}`
 - CLI: `aws lambda-web put-resource-policy`
 - boto3: `put_resource_policy` (client `lambda-web`)
-- IAM actions: `lambda:AddPermission`, `lambda:PutResourcePolicy`, `lambda:RemovePermission`
+- IAM actions: not listed in the Service Authorization Reference
 - Idempotent
 
 Request (`PutResourcePolicyRequest`):
@@ -503,7 +503,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `POST /2025-03-07/tags/{resource}` (success 204)
 - CLI: `aws lambda-web tag-resource`
 - boto3: `tag_resource` (client `lambda-web`)
-- IAM actions: `lambda:TagResource`
+- IAM actions: not listed in the Service Authorization Reference
 - Idempotent
 
 Request (`TagResourceRequest`):
@@ -523,7 +523,7 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 - HTTP: `DELETE /2025-03-07/tags/{resource}` (success 204)
 - CLI: `aws lambda-web untag-resource`
 - boto3: `untag_resource` (client `lambda-web`)
-- IAM actions: `lambda:UntagResource`
+- IAM actions: not listed in the Service Authorization Reference
 - Idempotent
 
 Request (`UntagResourceRequest`):
@@ -588,7 +588,8 @@ Errors: [`AccessDeniedException`](shapes-1.md#accessdeniedexception), [`Conflict
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/lambda-web/service/2025-03-07/lambda-web-2025-03-07.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_lambda.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or, for the operations named in the next line, that its two statements disagree).
+- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry), so that entry is not used. `DeleteResourcePolicy`: the entry lists `lambda:DeleteResourcePolicy`, `lambda:RemovePermission`, and the actions table links `lambda:DeleteResourcePolicy` to https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteResourcePolicy.html; `lambda:RemovePermission` to https://docs.aws.amazon.com/lambda/latest/dg/API_RemovePermission.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `GetResourcePolicy`: the entry lists `lambda:GetPolicy`, `lambda:GetResourcePolicy`, and the actions table links `lambda:GetPolicy` to https://docs.aws.amazon.com/lambda/latest/dg/API_GetPolicy.html; `lambda:GetResourcePolicy` to https://docs.aws.amazon.com/lambda/latest/dg/API_GetResourcePolicy.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `ListTags`: the entry lists `lambda:ListTags`, and the actions table links `lambda:ListTags` to https://docs.aws.amazon.com/lambda/latest/dg/API_ListTags.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `PutResourcePolicy`: the entry lists `lambda:AddPermission`, `lambda:PutResourcePolicy`, `lambda:RemovePermission`, and the actions table links `lambda:AddPermission` to https://docs.aws.amazon.com/lambda/latest/dg/API_AddPermission.html; `lambda:PutResourcePolicy` to https://docs.aws.amazon.com/lambda/latest/dg/API_PutResourcePolicy.html; `lambda:RemovePermission` to https://docs.aws.amazon.com/lambda/latest/dg/API_RemovePermission.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `TagResource`: the entry lists `lambda:TagResource`, and the actions table links `lambda:TagResource` to https://docs.aws.amazon.com/lambda/latest/dg/API_TagResources.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `UntagResource`: the entry lists `lambda:UntagResource`, and the actions table links `lambda:UntagResource` to https://docs.aws.amazon.com/lambda/latest/dg/API_UntagResource.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/lambda-web/2025-03-07/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/lambda-web/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
