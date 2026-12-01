@@ -9,4 +9,4 @@
 | disk-snapshot-planning | Disk snapshot feature planning: limits, backup and recovery flows, IaC systems, metrics | [disk-snapshot-planning.md](./disk-snapshot-planning.md) |
 | disk-snapshot-backup | Permissions, validation and `hanadiskbackup` for disk snapshot backups | [disk-snapshot-backup.md](./disk-snapshot-backup.md) |
 | disk-snapshot-recovery | `hanadiskrestore` recovery for scale-up, HA, DR and scale-out | [disk-snapshot-recovery.md](./disk-snapshot-recovery.md) |
-| disk-snapshot-restore-arguments | `hanadiskrestore` arguments, system copy / refresh, snapshot consistency check | [disk-snapshot-restore-arguments.md](./disk-snapshot-restore-arguments.md) |
+| hanadiskrestore-arguments | `hanadiskrestore` arguments, system copy / refresh, snapshot consistency check | [hanadiskrestore-arguments.md](./hanadiskrestore-arguments.md) |

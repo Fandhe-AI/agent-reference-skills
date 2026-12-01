@@ -131,12 +131,14 @@ hdbnsutil -sr_disable
 hdbnsutil -sr_enable --name=PRIMARY_SITE_NAME
 ```
 
+Adapted (not in the official docs): line continuation backslashes added; the source writes the arguments on separate lines without them, which would run `hdbnsutil -sr_register` without its arguments.
+
 ```text
-hdbnsutil -sr_register
-   --name=SECONDARY_SITE_NAME
-   --remoteHost=PRIMARY_HOST_NAME
-   --remoteInstance=INSTANCE_NUMBER
-   --replicationMode=sync
+hdbnsutil -sr_register \
+   --name=SECONDARY_SITE_NAME \
+   --remoteHost=PRIMARY_HOST_NAME \
+   --remoteInstance=INSTANCE_NUMBER \
+   --replicationMode=sync \
    --operationMode=logreplay
 ```
 
@@ -218,7 +220,7 @@ mount -av
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- The source repeats the same recovery blocks inside the scale-up, HA, DR and scale-out procedures; they are shown once above. The `hdbnsutil -sr_register` block has no line continuation backslashes in the source.
+- The source repeats the same recovery blocks inside the scale-up, HA, DR and scale-out procedures; they are shown once above. Corrected from the official docs: the `hdbnsutil -sr_register` block has no line continuation backslashes in the source; they are added above.
 - These steps stop SAP HANA, put the cluster in maintenance mode, unregister and disable system replication, detach and recreate `/hana/data` disks and run commands as root. They change a production SAP system: test them in a non-production cluster first. Do not skip the order given by the source.
 - For HA and DR the source says to recover the disk on the primary node / instance; the standby is re-registered afterwards.
 - Source inconsistency: in the DR procedure the source runs `hanadiskrestore` on the primary instance (its step 3) but recovers the SAP HANA database on the DR instance (its step 5), whereas the HA procedure recovers the database on the primary node. The steps above follow the source as written; no primary source settles which instance is intended.
@@ -229,6 +231,6 @@ mount -av
 
 ## Related
 
-- [disk-snapshot-restore-arguments.md](./disk-snapshot-restore-arguments.md)
+- [hanadiskrestore-arguments.md](./hanadiskrestore-arguments.md)
 - [disk-snapshot-backup.md](./disk-snapshot-backup.md)
 - [disk-snapshot-planning.md](./disk-snapshot-planning.md)

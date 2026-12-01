@@ -103,4 +103,4 @@ Emitted to Cloud Monitoring on each `hanadiskbackup` run (controlled by `-send-m
 
 - [disk-snapshot-backup.md](./disk-snapshot-backup.md)
 - [disk-snapshot-recovery.md](./disk-snapshot-recovery.md)
-- [disk-snapshot-restore-arguments.md](./disk-snapshot-restore-arguments.md)
+- [hanadiskrestore-arguments.md](./hanadiskrestore-arguments.md)

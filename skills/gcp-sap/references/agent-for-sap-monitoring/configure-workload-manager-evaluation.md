@@ -14,25 +14,21 @@ Google Cloud recommends the latest agent version because periodic releases can a
 
 #### RHEL
 
-```bash
-sudo yum --nogpgcheck update google-cloud-sap-agent
-```
-
-To update to a specific version (for example `3.1-606637668`; see "List all available versions of the agent" in operations-agent-lifecycle.md):
+Adapted (not in the official docs): the source adds `--nogpgcheck`, which turns off package signature verification for a package installed as root; it is removed so the package manager verifies the signature.
 
 ```bash
-sudo yum install google-cloud-sap-agent-VERSION_NUMBER.x86_64
+sudo yum update google-cloud-sap-agent
 ```
 
 #### SLES
 
-```bash
-sudo zypper --no-gpg-checks update google-cloud-sap-agent
-```
+Adapted (not in the official docs): the source adds `--no-gpg-checks`, which turns off package signature verification for a package installed as root; it is removed so the package manager verifies the signature.
 
 ```bash
-sudo zypper install google-cloud-sap-agent-VERSION_NUMBER.x86_64
+sudo zypper update google-cloud-sap-agent
 ```
+
+To update to a specific version instead, use the `google-cloud-sap-agent-VERSION_NUMBER` install commands in the agent-for-sap-operations category (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations).
 
 ### Enable the collection
 
@@ -239,7 +235,7 @@ The general parameters (`provide_sap_host_agent_metrics`, `bare_metal`, `log_lev
 - Source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-workload-manager-evaluation (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the Bare Metal Solution examples in the source have `"region": "us-central1"` followed directly by `"image": "rhel-8"` without a comma.
 - The source's plain-text-password examples and the Bare Metal Solution Secret Manager / plain-text examples are omitted; the source says to prefer a Secret Manager secret or an `hdbuserstore` key over a plain-text password. Authentication order: `hdbuserstore_key` over `hana_db_password` over `hana_db_password_secret_name`; set only one.
-- `yum --nogpgcheck` and `zypper --no-gpg-checks` disable package signature checks; they are what the source recommends for the update command.
+- Adapted from the official docs: the source's update commands are `sudo yum --nogpgcheck update google-cloud-sap-agent` and `sudo zypper --no-gpg-checks update google-cloud-sap-agent`; the flags turn off package signature verification and are removed here. If the update fails on a signature or key error, fix the repository signing key setup instead of turning the check off.
 - The collection and the Workload Manager API are Linux only. Workload Manager itself is covered by the gcp-devops skill; `roles/workloadmanager.insightWriter` belongs to the Workload Manager service (gcp-devops), `roles/secretmanager.secretAccessor` to gcp-security, `roles/compute.viewer` to gcp-compute.
 - The parameter table documents two separate frequencies: `workload_validation_metrics_frequency` (evaluation metrics, default 300) and `workload_validation_db_metrics_frequency` (SAP HANA database metrics, default 3600).
 

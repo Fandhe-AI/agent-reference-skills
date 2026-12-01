@@ -4,7 +4,7 @@ source: https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk
 
 # Create disk snapshot based backups of SAP HANA
 
-Prerequisites, permissions and the `hanadiskbackup` command of Google Cloud's Agent for SAP (3.16 (latest) documentation). The SAP HANA system must run on a Compute Engine instance with a certified OS, not use host auto-failover, have `/hana/data` independently on SSD-based Persistent Disk or Hyperdisk volume(s) (more than one disk only when they are Hyperdisk volumes), map `/hana/data` to a logical volume, and not be deployed with an IaC tool such as Terraform.
+Prerequisites, permissions and the `hanadiskbackup` command of Google Cloud's Agent for SAP (3.16 (latest) documentation). The SAP HANA system must run on a Compute Engine instance with a certified OS, not use host auto-failover, have `/hana/data` independently on SSD-based Persistent Disk or Hyperdisk volume(s) (more than one disk only when they are Hyperdisk volumes), map `/hana/data` to a logical volume. The procedure page also lists "The underlying infrastructure is not deployed using Infrastructure as Code (IaC) tools such as Terraform"; the planning page says the agent can create backups of IaC-deployed systems but cannot recover them, so with IaC you can still back up and recover by changing the IaC disk definition instead of running `hanadiskrestore` (disk-snapshot-planning.md).
 
 Availability: for scale-up systems that use striped disks to host `/hana/data`, and scale-out systems that don't use host auto-failover, the disk snapshot feature is a Preview offering; contact Customer Care (https://docs.cloud.google.com/sap/docs/getting-support).
 
@@ -219,9 +219,10 @@ The recommended permissions remove and add disks from the consistency group, del
 - The source repeats the argument table for each topology; the table above merges the three. `-source-disk` and `-source-disk-zone` appear only in the prose for the one-disk case.
 - Status check `-f="disk_snapshot"` is supported from version 3.7.
 - The backup freezes or snapshots a production SAP HANA data volume and creates billable snapshots; run it first in a non-production system. Compute Engine disks, snapshots and IAM roles belong to the gcp-compute skill; Secret Manager to gcp-security.
+- Source inconsistency: the procedure page (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/perform-disk-snapshot-backup-recovery) lists "not deployed using Infrastructure as Code (IaC) tools" as a prerequisite, while the planning page (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/disk-snapshot-backup-recovery) says "The agent can create backups but cannot perform recovery" for IaC deployments.
 
 ## Related
 
 - [disk-snapshot-planning.md](./disk-snapshot-planning.md)
 - [disk-snapshot-recovery.md](./disk-snapshot-recovery.md)
-- [disk-snapshot-restore-arguments.md](./disk-snapshot-restore-arguments.md)
+- [hanadiskrestore-arguments.md](./hanadiskrestore-arguments.md)
