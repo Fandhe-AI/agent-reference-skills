@@ -2,4 +2,4 @@
 
 | Name | Description | Path |
 |---|---|---|
-| `dynamodb` | Amazon DynamoDB の IAM actions (85) | [dynamodb.md](dynamodb.md) |
+| `dynamodb` | IAM actions of Amazon DynamoDB (85 actions, 8 resource types, 16 condition keys) | [dynamodb.md](dynamodb.md) |
