@@ -141,6 +141,13 @@ On both host VMs install `socat` (needed later for the cluster resources on SLES
 $ sudo yum install -y socat
 ```
 
+Adapted (not in the official docs): if firewalld is running on the RHEL hosts (`sudo firewall-cmd --state` prints `running`), allow the health check port in firewalld before the test; the VPC firewall rule above does not open the host firewall (the same port is allowed later for HAProxy).
+
+```console
+$ sudo firewall-cmd --permanent --add-port=HLTH_CHK_PORT_NUM/tcp
+$ sudo firewall-cmd --reload
+```
+
 ```console
 $ sudo timeout 60s socat - TCP-LISTEN:HLTH_CHK_PORT_NUM,fork
 ```
@@ -161,6 +168,7 @@ If port 22 is open on the host VMs, edit the health check in the console to use 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
 - Merged SLES / RHEL page. In the RHEL guide the load balancer section comes before the HA packages and Pacemaker setup, and the RHEL guide does not say that `socat` is needed again later (RHEL uses HAProxy as the listener); the SLES guide uses `socat` as the cluster listener.
 - For cross-region access to the HA system see Internal TCP/UDP Load Balancing, https://docs.cloud.google.com/load-balancing/docs/internal#client-access. The load balancer concepts themselves are covered by `gcp-load-balancing`; the `gcloud compute` commands by `gcp-compute`; firewall rules by `gcp-networking`.
+- Added (not in the official docs): on RHEL, `firewall-cmd --permanent --add-port=HLTH_CHK_PORT_NUM/tcp` and `firewall-cmd --reload` before the `socat` test. The RHEL cluster setup keeps firewalld active, and the health check probes reach the host on the health check port; the same port is allowed again on the VIP and health check page (harmless if already allowed).
 - The source also shows the example output of `describe`, `list` and `get-health`; omitted.
 - The `get-health` outputs in the source show port 80 and instance names of an example deployment.
 

@@ -60,9 +60,19 @@ On the primary instance as root, generate a key and update the secondary instanc
 # sudo ssh-keygen
 ```
 
+Adapted (not in the official docs): `add-metadata --metadata ssh-keys=...` replaces any existing instance-level SSH keys; read the existing `ssh-keys` value first and re-add it with the new key, as the Compute Engine guide describes.
+
+```console
+# gcloud compute instances describe secondary-host-name --zone secondary-zone
+```
+
+Copy the `ssh-keys` value from the `metadata` section of the output (if present) into a new file `KEY_FILE`, add the line `root:` followed by the contents of `~/.ssh/id_rsa.pub` at the end, then set the metadata from the file:
+
+Adapted (not in the official docs): sets `ssh-keys` from a file that keeps the existing keys.
+
 ```console
 # gcloud compute instances add-metadata secondary-host-name \
- --metadata "ssh-keys=$(whoami):$(cat ~/.ssh/id_rsa.pub)" --zone secondary-zone
+ --metadata-from-file ssh-keys=KEY_FILE --zone secondary-zone
 ```
 
 ```console
@@ -75,9 +85,19 @@ On the secondary instance as root, repeat all three steps: generate a key, updat
 # sudo ssh-keygen
 ```
 
+Adapted (not in the official docs): `add-metadata --metadata ssh-keys=...` replaces any existing instance-level SSH keys; read the existing `ssh-keys` value first and re-add it with the new key, as the Compute Engine guide describes.
+
+```console
+# gcloud compute instances describe primary-host-name --zone primary-zone
+```
+
+Copy the `ssh-keys` value from the `metadata` section of the output (if present) into a new file `KEY_FILE`, add the line `root:` followed by the contents of `~/.ssh/id_rsa.pub` at the end, then set the metadata from the file:
+
+Adapted (not in the official docs): sets `ssh-keys` from a file that keeps the existing keys.
+
 ```console
 # gcloud compute instances add-metadata primary-host-name \
- --metadata "ssh-keys=$(whoami):$(cat ~/.ssh/id_rsa.pub)" --zone primary-zone
+ --metadata-from-file ssh-keys=KEY_FILE --zone primary-zone
 ```
 
 ```console
@@ -135,6 +155,7 @@ Confirm that logging mode is `normal` (expected output `VALUE` / `"normal"`):
 - `SYSTEM_PASSWORD` is the source's placeholder for the SAP HANA `SYSTEM` user password; never store a real password in a page or script. The `hdbsql ... -p SYSTEM_PASSWORD` commands put the plain-text password on the command line, so it is recorded in shell history and visible in the process list while the command runs (the fast restart page carries the same warning); change the `SYSTEM` password afterwards if that is not acceptable.
 - Disabling autostart and stopping SAP HANA affect a running SAP system; run them in a maintenance window or a non-production cluster first.
 - `gcloud compute instances add-metadata` itself is covered by `gcp-compute`.
+- Adapted from the official docs: the source sets `--metadata "ssh-keys=$(whoami):$(cat ~/.ssh/id_rsa.pub)"`, which replaces the instance's existing `ssh-keys` value. The Compute Engine guide (https://docs.cloud.google.com/compute/docs/connect/add-ssh-keys, retrieved 2026-12-01) says "If there are existing SSH keys in instance metadata, you must re-add them to instance metadata every time you add a new SSH key using the gcloud CLI. If you don't re-add your existing keys, adding a new key erases the existing keys", and uses `gcloud compute instances describe` and `add-metadata --metadata-from-file ssh-keys=KEY_FILE`; the steps follow it. The user name is `root` because the steps run as root (`$(whoami)` in the source); the same guide says a Linux VM's `USERNAME` "can't be `root`, unless you configure your VM to allow root login".
 - Console and transaction screenshots, and the example command outputs (agent status, `systemReplicationStatus`), are omitted.
 
 ## Related
