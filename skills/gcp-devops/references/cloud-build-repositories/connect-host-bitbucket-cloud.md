@@ -10,14 +10,32 @@ Create a Cloud Build repositories (2nd gen) host connection to Bitbucket Cloud u
 
 ### Store the tokens and webhook secret
 
-Adapted (not in the official docs): the source passes tokens as `echo -n ADMIN_TOKEN | gcloud secrets create ...`, which puts them on the command line and in shell history; this version reads them without echo (bash / zsh).
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the admin access token into `ADMIN_TOKEN` without echo (bash / zsh), which the next block uses.
 
 ```bash
 read -rs ADMIN_TOKEN
+```
+
+Adapted (not in the official docs): the source passes tokens as `echo -n ADMIN_TOKEN | gcloud secrets create ...`, which puts them on the command line and in shell history; this version pipes `ADMIN_TOKEN`, read with `read -rs` in the block above, through `printf` (bash / zsh) and then unsets it.
+
+```bash
 printf '%s' "${ADMIN_TOKEN}" | gcloud secrets create ADMIN_SECRET_NAME --data-file=-
 unset ADMIN_TOKEN
+```
 
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the read access token into `READ_TOKEN` without echo (bash / zsh), which the next block uses.
+
+```bash
 read -rs READ_TOKEN
+```
+
+Adapted (not in the official docs): as for the admin token, this version pipes `READ_TOKEN`, read with `read -rs` in the block above, through `printf` (bash / zsh) instead of putting the token on the command line, and then unsets it.
+
+```bash
 printf '%s' "${READ_TOKEN}" | gcloud secrets create READ_SECRET_NAME --data-file=-
 unset READ_TOKEN
 ```
@@ -93,7 +111,7 @@ Tokens can be repository, project, or workspace access tokens. In the Terraform 
 - Source inconsistency: the source says to run the grant commands when the secrets are not all in one project, but its `PN` lookup uses the same `PROJECT_ID` as the connection; check which project holds the service agent and which holds each secret before running them.
 - Token rotation: when a Bitbucket Cloud token expires the host connection is disconnected and you can't disable the connection or link a repository until you rotate it (errors: `Connection is disconnected due to an invalid or expired access token`, **Invalid access token**). Rotate each token in Bitbucket Cloud (new credentials, same permissions; the old token is invalidated), then on the connection details page choose **Update access tokens**, enter the new tokens, optionally select **Update connection to always use latest version**, and click **Update**; Cloud Build saves them as the latest secret versions.
 - The source also shows Console and Terraform forms (the Terraform sample inlines token values as `secret_data`); omitted here. Per the repositories overview, Terraform automation is listed as unsupported for Bitbucket Cloud in 2nd gen; see the note there.
-- Adapted from the official docs: the source passes tokens as `echo -n ADMIN_TOKEN | gcloud secrets create ...` (on the command line and in shell history); the block above reads them with `read -rs` instead. The source's `echo -n ${ex.(random-uuid)} | ...` webhook-secret command is a template artifact and is replaced by the Linux UUID command from the GitLab host page.
+- Adapted from the official docs: the source passes tokens as `echo -n ADMIN_TOKEN | gcloud secrets create ...` (on the command line and in shell history); the blocks above read them with `read -rs` instead, each in a block of its own so that a multi-line paste does not feed the next line to `read`. The source's `echo -n ${ex.(random-uuid)} | ...` webhook-secret command is a template artifact and is replaced by the Linux UUID command from the GitLab host page.
 - Source: https://docs.cloud.google.com/build/docs/automating-builds/bitbucket/connect-host-bitbucket-cloud (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related

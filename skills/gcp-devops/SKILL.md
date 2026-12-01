@@ -145,7 +145,7 @@ skills/gcp-devops/
       <page>.md
 ```
 
-`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）。
+`references/gcloud/` が担当する gcloud グループ（13）: `artifacts` / `builds` / `deploy` / `source-manager` / `source` / `developer-connect` / `apphub` / `design-center` / `app-lifecycle-manager` / `app-optimize` / `workload-manager` / `software-delivery-trust` / `device-run`。GA コマンドのページは gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（`device-run` の GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）。
 
 - alpha のみのグループは `workload-manager` と `software-delivery-trust`、beta のみのグループは `app-optimize`。`device-run` は alpha と beta のみ（devices・sessions・software-versions は alpha / beta、operations・locations は alpha のみ）。`design-center` は GA と alpha、`app-lifecycle-manager` は GA・alpha・beta のコマンドを持つ（gcloud 593.0.0 の生成ページで確認）
 - `source` グループは Cloud Source Repositories（新規顧客は利用不可）。Secure Source Manager は `source-manager` グループ
@@ -169,7 +169,7 @@ skills/gcp-devops/
 
 タスクからカテゴリを引き、カテゴリの README.md で目的のページを特定する。
 
-1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/builds/README.md`）→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS のみなので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみなので、ページに載るコマンドはすべて NAME と SYNOPSIS まで
+1. gcloud コマンド → 下記マッピング表で `gcloud` を選び、`references/gcloud/README.md` からグループの README（例: `references/gcloud/builds/README.md`）→ グループページ・コマンドページを引く。GA は help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（`device-run` の GA の無いコマンドは EXAMPLES も載せる。各ページ冒頭に明記）なので、フラグの詳細が要るときは `gcloud alpha|beta <command> --help` を使う。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみなので、ページに載るコマンドはすべて NAME と SYNOPSIS まで
 2. REST（メソッド・パス・パラメータ）→ `references/rest/<api>/README.md`、メッセージ型 → `references/rest-schemas/<api>/README.md`。`<api>` は上記 9 API。App Lifecycle Manager は `saasservicemgmt`、Device Run は `devicerun`
 3. IAM ロール・権限 → `references/iam/README.md` の索引から `<service>.md` を引く。ロール ID（例: `roles/cloudbuild.builds.editor`・`roles/artifactregistry.writer`・`roles/clouddeploy.operator`・`roles/securesourcemanager.admin`）で `references/iam/` 配下を grep して該当ファイルを特定する。Artifact Registry と App Hub は `-1` `-2` に分かれる。`appoptimize` と `devicerun` の IAM ファイルは無い（IAM roles-permissions reference に該当サービスが無い）
 4. 概念・手順 → 下記マッピング表でガイドのカテゴリを選び、その README.md から個別ページを特定して Read する（ガイド直下に README.md は無く、各カテゴリ（サブディレクトリ）に README.md がある）
@@ -274,7 +274,7 @@ skills/gcp-devops/
 - 取得日: 2026-11-19（ガイド。`docs.cloud.google.com/<path>.md.txt` の Markdown twin。URL に版が無いため取得日で pin）、2026-11-14（機械生成分）、gcloud 593.0.0。Container Registry と Cloud Source Repositories の告知を加えた `iam/containerregistry.md`・`iam/source.md` の Notes は 2026-11-19 の取得に基づく
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
 - `references/gcloud/` `references/iam/` `references/rest/` `references/rest-schemas/` は機械生成（gcloud 593.0.0 の help / IAM roles-permissions reference / `google-api-python-client` 同梱の Discovery document）。他の 22 カテゴリは公式ガイド由来の手書き
-- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみ
+- gcloud は GA コマンドが gcloud help の verbatim、alpha / beta は NAME と SYNOPSIS のみ（`device-run` の GA の無いコマンドは EXAMPLES も載せる）。`workload-manager` と `software-delivery-trust` は alpha のみ、`app-optimize` は beta のみ
 - 一部の公式の例は安全性・正しさのために修正した。該当箇所はコードブロック直前に `Adapted (not in the official docs)` の行を置き、`## Notes` に理由を残す。gcloud help の例の誤りを直したものは、生成ページの Notes に `Corrected from the official docs:` と記す
 - 非推奨・終了（references で確認したもの）:
   - Container Registry は 2025-03-18（March 18, 2025）に停止。Artifact Registry 上の `gcr.io` の URL は影響を受けない（`artifact-registry-docker-gcr-transition/transition-from-gcr.md`・`gcr-repositories.md`・`iam/containerregistry.md`）

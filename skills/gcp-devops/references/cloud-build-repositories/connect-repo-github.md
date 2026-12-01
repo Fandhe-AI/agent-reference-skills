@@ -34,10 +34,17 @@ gcloud builds connections describe CONNECTION_NAME --region=REGION
 
 Install the Cloud Build GitHub App (https://github.com/apps/google-cloud-build) on your account or organization first. Store the token in Secret Manager.
 
-Adapted (not in the official docs): the source's `echo -n 'TOKEN' | gcloud secrets create ...` puts the token in the command line and shell history; this version reads it without echo and pipes it through a shell builtin (bash / zsh).
+Run this line on its own and type the value at the prompt; run the next block after the prompt returns (a multi-line paste would feed the next line to `read`):
+
+Adapted (not in the official docs): this line is not in the source; it reads the personal access token into `GITHUB_TOKEN` without echo (bash / zsh), which the next block uses.
 
 ```bash
 read -rs GITHUB_TOKEN
+```
+
+Adapted (not in the official docs): the source's `echo -n 'TOKEN' | gcloud secrets create ...` puts the token in the command line and shell history; this version pipes `GITHUB_TOKEN`, read with `read -rs` in the block above, through the shell builtin `printf` (bash / zsh) and then unsets it.
+
+```bash
 printf '%s' "${GITHUB_TOKEN}" | gcloud secrets create SECRET_NAME --data-file=-
 unset GITHUB_TOKEN
 ```
@@ -100,7 +107,7 @@ gcloud builds repositories create REPO_NAME \
 - The personal access token and the Secret Manager secret are credentials: never put the token in a build config, substitution, URL or committed file.
 - To optionally manage the encryption keys of the stored tokens, choose a Cloud KMS key in the connection setup (customer-managed encryption keys for Secret Manager).
 - The source also shows Console and Terraform forms (the Terraform sample inlines the token as `secret_data`); they are omitted here.
-- Adapted from the official docs: the source's `echo -n 'TOKEN' | gcloud secrets create ...` (token on the command line and in shell history) is replaced by `read -rs` plus `printf`; `${PROJECT_ID}` is quoted in the `gcloud projects describe` call.
+- Adapted from the official docs: the source's `echo -n 'TOKEN' | gcloud secrets create ...` (token on the command line and in shell history) is replaced by `read -rs` (in a block of its own, so that a multi-line paste does not feed the next line to `read`) plus `printf`; `${PROJECT_ID}` is quoted in the `gcloud projects describe` call.
 - Source: https://docs.cloud.google.com/build/docs/automating-builds/github/connect-repo-github (retrieved 2026-11-19; CC BY 4.0, code samples Apache 2.0)
 
 ## Related
