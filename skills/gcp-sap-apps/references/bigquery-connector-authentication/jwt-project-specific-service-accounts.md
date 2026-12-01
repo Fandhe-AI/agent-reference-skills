@@ -12,6 +12,8 @@ Steps: enable the Google Cloud APIs; create a service account in each project wh
 
 Unlike the general JWT setup, there is no separate authorization service account and no `JWT_SERVC_ACCT` step: the project-specific service account holds the roles in the table below: for the CDC and streaming paths both the token creation role (Service Account Token Creator) and the data access roles; for file-based replication to Cloud Storage only the Storage Object Creator and Storage Object Viewer roles, because the source lists no token creator role for that path. The SSF application, `STRUST` node and key import steps are the same as in [jwt-authentication.md](./jwt-authentication.md), repeated for each project. The "Enable the Google Cloud APIs" and "Create a BigQuery dataset" sections are the same as in [access-token-authentication.md](./access-token-authentication.md).
 
+For CDC replication through Pub/Sub, also assign the Pub/Sub service agent of each project (`service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`) the BigQuery Data Editor, Pub/Sub Publisher and Pub/Sub Subscriber roles, so that the BigQuery subscription can write to BigQuery and forward undeliverable messages to the dead-letter topic (steps and role links in [access-token-authentication.md](./access-token-authentication.md); https://docs.cloud.google.com/pubsub/docs/create-bigquery-subscription#assign_bigquery_service_account).
+
 ### Create the P12 key
 
 On the **Keys** tab of the service account choose **Add Key** > **Create new key**, accept **P12**, click **Create**. A private key is saved to your computer. Make a note of the password for the private key file, `notasecret`, and give the key and password to your SAP administrator for the `STRUST` import.
@@ -66,6 +68,7 @@ sapgenpse import_p12 -p PSE_PATH_AND_FILE_NAME P12_PATH_AND_FILE_NAME.p12
 - SAP Notes for the conversion, copied as written in the source: [SAP Note 2148457 - How to convert the keypair of a PKCS#12 / PFX container into a PSE file](https://launchpad.support.sap.com/#/notes/2148457) and [SAP Note 2976401 - "import_p12: Error creating PSE" error during converting keypair of PKCS#12 / PFX container into PSE file](https://launchpad.support.sap.com/#/notes/2976401).
 - The source also shows the Google Cloud console steps and an SAP screenshot; these forms are omitted.
 - Boundary: service accounts, keys and IAM roles in general are covered by the gcp-foundation skill.
+- Added (not in this page's source): the Pub/Sub service agent roles for CDC replication through Pub/Sub, which the access token and general JWT authentication guides of the connector list (https://docs.cloud.google.com/sap/docs/bq-connector/latest/authentication-access-token); this page's source does not repeat them.
 
 ## Related
 

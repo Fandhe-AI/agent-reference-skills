@@ -21,13 +21,15 @@ SELECT COUNT(*)
   WHERE operation_flag = 'L'
 ```
 
-Records inserted in replication mode carry one of `I` (inserted in the source), `D` (deleted from the source) or `U` (updated in the source). The source gives this query:
+Records inserted in replication mode carry one of `I` (inserted in the source), `D` (deleted from the source) or `U` (updated in the source). Count them with:
 
-```text
+Adapted (not in the official docs): the source writes `WHERE operation_flag = 'I' | 'D' | 'U'`, which is not valid GoogleSQL; the condition is `operation_flag IN ('I', 'D', 'U')`.
+
+```sql
 SELECT COUNT(*)
   FROM
       `PROJECT.DATASET.TABLE`
-  WHERE operation_flag = 'I' | 'D' | 'U'
+  WHERE operation_flag IN ('I', 'D', 'U')
 ```
 
 Current count of unique records when CDC is not activated (uses the optional `recordstamp` column and `is_deleted`; the count can differ while the source is updated or replication is active):
@@ -92,7 +94,7 @@ All reports show source counts (SAP LT Replication Server statistics and source 
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/bq-connector/latest/operations (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Source typo kept verbatim: the replication-mode query uses `WHERE operation_flag = 'I' | 'D' | 'U'`, which is not valid GoogleSQL as written, so it is in a `text` fence. The `KEY_FIELD_1, ..., KEY_FIELD_N` elision is in the source's own block.
+- Corrected from the official docs: the replication-mode query uses `WHERE operation_flag = 'I' | 'D' | 'U'`, which is not valid GoogleSQL; the query above uses `operation_flag IN ('I', 'D', 'U')`, as the BigQuery Toolkit operations page of this skill does. The `KEY_FIELD_1, ..., KEY_FIELD_N` elision is in the source's own block.
 - Unequal counts: for Current Counts an unequal value always indicates a problem; for Initial Load or Replication Counts a positive value indicates a likely problem, while a relatively low negative value is not (the target can be slightly higher after momentary connectivity disruptions cause resends). Rerun the report to rule out a transitory issue. For very large tables, or tables with SAP LT Replication Server filters, the tool might not count all records needed for an equal count.
 - Replication Validation is not supported for CDC replication through Pub/Sub or file-based replication to Cloud Storage; Stream Records is not supported for streaming or file-based replication.
 - Boundary: BigQuery SQL and the Storage Write API are covered by the gcp-bigquery skill; Pub/Sub subscription filters by gcp-messaging-workflows.
