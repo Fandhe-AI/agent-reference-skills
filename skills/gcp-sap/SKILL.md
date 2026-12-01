@@ -54,6 +54,12 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 skills/gcp-sap/
   SKILL.md
   references/
+    hana-deployment-terraform/     # Terraform による HANA（scale-up / scale-out）のデプロイ
+      README.md
+      <page>.md
+    hana-ha-scaleout-pacemaker/    # HANA scale-out HA の手動構成（SLES / RHEL 統合）
+      README.md
+      <page>.md
     agent-for-sap-install/         # Agent for SAP の planning・インストール・設定パラメーター・VM fleet
       README.md
       <page>.md
@@ -61,6 +67,12 @@ skills/gcp-sap/
       README.md
       <page>.md
     agent-for-sap-monitoring/      # Process Monitoring・Workload Manager 評価メトリクス・HANA 監視
+      README.md
+      <page>.md
+    agent-for-sap-operations/      # configure コマンド・ヘルスメトリクス・診断情報・トラブルシューティング
+      README.md
+      <page>.md
+    bare-metal-solution/           # Bare Metal Solution 上の HANA / NetWeaver
       README.md
       <page>.md
 ```
@@ -83,11 +95,15 @@ skills/gcp-sap/
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| Terraform で HANA scale-up / scale-out をデプロイしたい | hana-deployment-terraform | [references/hana-deployment-terraform/README.md](references/hana-deployment-terraform/README.md) |
+| HANA scale-out HA を手動で構成したい（majority maker・SLES / RHEL リソース・failover テスト） | hana-ha-scaleout-pacemaker | [references/hana-ha-scaleout-pacemaker/README.md](references/hana-ha-scaleout-pacemaker/README.md) |
 | Agent for SAP の機能・料金・IAM・インストール・設定パラメーター・VM fleet への展開 | agent-for-sap-install | [references/agent-for-sap-install/README.md](references/agent-for-sap-install/README.md) |
 | Backint の設定・`PARAMETERS.json`・disk snapshot のバックアップ / `hanadiskrestore` | agent-for-sap-backup | [references/agent-for-sap-backup/README.md](references/agent-for-sap-backup/README.md) |
 | Process Monitoring・HANA 監視メトリクス・Workload Manager 評価メトリクス（Agent for SAP 側の設定） | agent-for-sap-monitoring | [references/agent-for-sap-monitoring/README.md](references/agent-for-sap-monitoring/README.md) |
+| Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
+| Bare Metal Solution 上の HANA のバックアップ・メンテナンスイベント・NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `hana-planning` / `hana-deployment-terraform` / `hana-ha-terraform` / `hana-ha-scaleup-pacemaker` / `hana-ha-scaleout-pacemaker` / `hana-scaleout-standby` / `hana-operations` / `netweaver-planning` / `netweaver-deployment` / `netweaver-ha-pacemaker` / `netweaver-operations` / `agent-for-sap-operations` / `bare-metal-solution` / `other-databases-planning` / `other-databases-deployment` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `hana-planning` / `hana-ha-terraform` / `hana-ha-scaleup-pacemaker` / `hana-scaleout-standby` / `hana-operations` / `netweaver-planning` / `netweaver-deployment` / `netweaver-ha-pacemaker` / `netweaver-operations` / `other-databases-planning` / `other-databases-deployment` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
