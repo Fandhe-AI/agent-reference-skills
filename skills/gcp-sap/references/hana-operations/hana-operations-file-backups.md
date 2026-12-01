@@ -63,7 +63,7 @@ EOF
 2. Sign in to your SAP HANA system and verify that the backups are available at the expected locations in the file system.
 3. Push or synchronize the backup files from `/hanabackup` to Cloud Storage. The sample script pushes data from `/hanabackup/data` and `/hanabackup/log` to the bucket in the form `NODE_NAME/DATA` or `LOG/YYYY/MM/DD/HH/BACKUP_FILE_NAME`, so you can identify files by the time they were copied. Run it at your OS bash prompt:
 
-Adapted (not in the official docs): the log loop selects files by the `log_backup` file name prefix instead of `COMPLETE_DATA_BACKUP` so that log backups are actually uploaded, and the `2>/dev/null` stderr redirect is removed so failures stay visible.
+Adapted (not in the official docs): the log loop selects files by the `log_backup` file name prefix instead of `COMPLETE_DATA_BACKUP` so that log backups are actually uploaded, the object key keeps each file's path relative to the backup directory (so same-named files in different subdirectories do not collide), `if_generation_match=0` makes the upload fail instead of overwriting an existing object, and the `2>/dev/null` stderr redirect is removed so failures stay visible.
 
 ```bash
 python - <<EOF
@@ -80,18 +80,18 @@ for subdir, dirs, files in os.walk('/hanabackup/data/H2D/'):
   for file in files:
       backupfilename = os.path.join(subdir, file)
       if 'COMPLETE_DATA_BACKUP' in backupfilename:
-            only_filename = backupfilename.split('/')[-1]
-            backup_file = hostname + '/data/' + current_hour + '/' + only_filename
+            rel_path = os.path.relpath(backupfilename, '/hanabackup/data/H2D/')
+            backup_file = hostname + '/data/' + current_hour + '/' + rel_path
             blob = bucket.blob(backup_file)
-            blob.upload_from_filename(filename=backupfilename)
+            blob.upload_from_filename(filename=backupfilename, if_generation_match=0)
 for subdir, dirs, files in os.walk('/hanabackup/log/H2D/'):
   for file in files:
       backupfilename = os.path.join(subdir, file)
       if file.startswith('log_backup'):
-          only_filename = backupfilename.split('/')[-1]
-          backup_file = hostname + '/log/' + current_hour + '/' + only_filename
+          rel_path = os.path.relpath(backupfilename, '/hanabackup/log/H2D/')
+          backup_file = hostname + '/log/' + current_hour + '/' + rel_path
           blob = bucket.blob(backup_file)
-          blob.upload_from_filename(filename=backupfilename)
+          blob.upload_from_filename(filename=backupfilename, if_generation_match=0)
 EOF
 ```
 
@@ -101,7 +101,7 @@ EOF
 
 1. If the backup files are not in `/hanabackup` but are in Cloud Storage, download them from your OS bash prompt. Replace `HOSTNAME` with the host name that uploaded the backup and `YYYY/MM/DD/HH` with the copy time of the backup set (the same path elements the push script wrote):
 
-Adapted (not in the official docs): the download is restricted to one explicit host and copy-time prefix, the data or log destination is taken from the `data` / `log` path element of the object key, and the script stops instead of overwriting an existing local file.
+Adapted (not in the official docs): the download is restricted to one explicit host and copy-time prefix, the data or log destination is taken from the `data` / `log` path element of the object key, the relative path below that prefix is restored (subdirectories are created; `..` elements are skipped), and the script stops instead of overwriting an existing local file.
 
 ```bash
 python - <<EOF
@@ -114,12 +114,13 @@ backup_hour = "YYYY/MM/DD/HH"
 for kind in ('data', 'log'):
   prefix = host + '/' + kind + '/' + backup_hour + '/'
   for fileblob in bucket.list_blobs(prefix=prefix):
-      fname = fileblob.name[len(prefix):]
-      if not fname or '/' in fname:
+      rel_path = fileblob.name[len(prefix):]
+      if not rel_path or rel_path.endswith('/') or '..' in rel_path.split('/'):
           continue
-      target = '/hanabackup/' + kind + '/H2D/' + fname
+      target = os.path.join('/hanabackup', kind, 'H2D', rel_path)
       if os.path.exists(target):
           raise SystemExit('refusing to overwrite existing file: ' + target)
+      os.makedirs(os.path.dirname(target), exist_ok=True)
       blob = bucket.blob(fileblob.name)
       blob.chunk_size=1<<30
       blob.download_to_filename(target)
@@ -140,6 +141,7 @@ EOF
 - The example upload and restore scripts write to a Cloud Storage bucket and to the SAP HANA backup directories of a production system: test them in a non-production system first. The instance's service account needs write (upload) and read (download) access to the bucket.
 - The source also shows screenshots of the SAP HANA Studio wizards; they are omitted. The Python code in the source is indented and not language-tagged; it is shown as `bash` because it runs through a shell heredoc.
 - Cloud Storage and Cloud Storage FUSE belong to `gcp-storage`; the Python client library belongs to `gcp-client-libraries`.
+- Adapted from the official docs: the source's push script stores every file under `<host>/<data|log>/<YYYY/MM/DD/HH>/<file name>`, dropping the subdirectory below `/hanabackup/<data|log>/H2D/`, so same-named backup files of different subdirectories (for example per tenant database) overwrite each other in the bucket. The scripts keep the relative path in the key and on restore, and the upload uses the Cloud Storage precondition `if_generation_match=0` (succeeds only if the object does not exist yet).
 
 ## Related
 
