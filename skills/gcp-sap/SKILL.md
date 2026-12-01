@@ -9,8 +9,6 @@ user-invocable: false
 
 Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収録範囲は次のとおり。
 
-分割投入中: 以下の収録範囲は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
-
 - 概要・認定・チェックリスト（SAP on Google Cloud の概要、SAP 認定マシンタイプ、RISE with SAP、Business One、ファイル共有、IAM、レジリエンス、Terraform for SAP）
 - SAP HANA（planning・Terraform デプロイ・HA（Pacemaker、SLES / RHEL）・scale-out（host auto-failover）・運用・Fast Restart）
 - SAP NetWeaver（planning・デプロイ・HA（Pacemaker）・LaMa Connector・運用）
@@ -27,7 +25,7 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - **HA ページは SLES と RHEL の統合ページ**。OS 固有の手順は `### SLES` / `### RHEL` の小節に分かれ、Notes の表で差分を示す。自分の OS の小節のコマンドだけを使う。ページ名が `-rhel` の付くもの（`hana-scaleup-ha-pacemaker-cluster-rhel` 等）は RHEL 専用
 - **`console` フェンスのコマンドはプロンプト付き**。`#` は root、`$` は一般ユーザー、`>` は `<sid>adm`（SAP HANA / NetWeaver の管理ユーザー）。実行するときはプロンプトの記号を除く
 - **SAP Notes は S-user のログインが必要**。ページでは SAP Note 番号と題名を引用しており、内容は要約していない。本文は SAP のサイトで確認する
-- **認定マシンタイプの表は公式の対話型表のデータから生成した**。`sap-overview/sap-certifications.md`（後続 PR で投入） の Notes に、データ元の JSON と取得日（2026-12-01）がある。認定の最終判断は公式の表で確認する
+- **認定マシンタイプの表は公式の対話型表のデータから生成した**。`sap-overview/sap-certifications.md` の Notes に、データ元の JSON と取得日（2026-12-01）がある。認定の最終判断は公式の表で確認する
 - **Deployment Manager のガイドは収録していない**。Terraform 版のガイドのみ。NetWeaver HA の共有ストレージ（NFS / Filestore）の手順は Deployment Manager 版にしか無く、Notes に公式 URL を置いている
 - **Agent for SAP は 3.x が現行**（ページの記載は 3.16 が latest）。旧版（v1 / v2）と旧エージェントは下記のとおり終了・非推奨
 
@@ -43,10 +41,10 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 - **alias IP の VIP**（`hana-planning` / `netweaver-planning`）: 「Alias IP VIP implementations are deprecated for multi-zone HA deployments because, if a zone fails, the reallocation of the alias IP to a node in a different zone can be delayed or time out.」
 - **fence agent `gcpstonith`**（`sap-operations-support`）: 「The fence agent `gcpstonith` is active in your configuration. This agent is deprecated and Customer Care has communicated that you must switch to `fence_gce` instead.」
 - **N2D の AMD EPYC Rome**（`sap-overview`）: 「[February 27, 2026] The CPU platform AMD EPYC Rome is no longer available for use with N2D machine types.」
-- **NetApp CVS**（`sap-overview/filers-for-sap.md`（後続 PR で投入））: 「NetApp Cloud Volumes Services (CVS) for Google Cloud has reached its end of support.」
+- **NetApp CVS**（`sap-overview/filers-for-sap.md`）: 「NetApp Cloud Volumes Services (CVS) for Google Cloud has reached its end of support.」
 - **RHEL 7.4〜7.7 for SAP**（`netweaver-planning/netweaver-os-support.md`）: 表の行は「`| RHEL 7.7 for SAP | Deprecated | Deprecated | Deprecated | Discontinued |`」（7.6 / 7.5 / 7.4 も同じ行）
 - **BigQuery Connector for SAP のバージョン**（`sap-overview` の versions）: 2.0 未満は Deprecated、2.0 / 2.1 は Supported で end of support の列に September 25, 2023。表は原文のまま。コネクタ本体は `gcp-sap-apps`
-- **Deployment Manager**（収録しない。参考として原文を引用）: 「> **Note:** Cloud Deployment Manager reached end of support on December 31, 2025.」（sap-hana-ha-config-sles）、「... reached end of support on March 31, 2026.」（sap-hana-ha-scaleout-config-sles）、「... reaches end of support on March 31, 2026.」（他の SAP ページ）。三つの言い方は SAP のページ間で食い違い、`gcp-iac` は 2026-04-01 と記録している。本スキルは調停しない（`sap-overview/tf-for-sap.md`（後続 PR で投入） の Notes）
+- **Deployment Manager**（収録しない。参考として原文を引用）: 「> **Note:** Cloud Deployment Manager reached end of support on December 31, 2025.」（sap-hana-ha-config-sles）、「... reached end of support on March 31, 2026.」（sap-hana-ha-scaleout-config-sles）、「... reaches end of support on March 31, 2026.」（他の SAP ページ）。三つの言い方は SAP のページ間で食い違い、`gcp-iac` は 2026-04-01 と記録している。本スキルは調停しない（`sap-overview/tf-for-sap.md` の Notes）
 
 ## ディレクトリ構成
 
@@ -54,6 +52,12 @@ Google Cloud (GCP) 上で SAP を動かす基盤側（Basis）のスキル。収
 skills/gcp-sap/
   SKILL.md
   references/
+    sap-overview/                  # 概要・認定マシンタイプ・チェックリスト・RISE with SAP・Business One・ファイル共有・IAM・Terraform for SAP
+      README.md
+      <page>.md
+    sap-reference-architectures/   # S/4HANA・Business Suite の ERP リファレンスアーキテクチャ
+      README.md
+      <page>.md
     hana-planning/                 # HANA の planning（OS・ディスク・Fast Restart・HA 計画・DR）
       README.md
       <page>.md
@@ -125,15 +129,17 @@ skills/gcp-sap/
 1. 下記マッピング表でタスクに対応するカテゴリを探す
 2. そのカテゴリの `references/<category>/README.md` で目的のページを特定する
 3. 該当ページの `.md` を Read する。HA は OS を決めてから `### SLES` / `### RHEL` の小節を読む
-4. ABAP SDK・BigQuery Connector・データ統合・SecOps は本スキルに無い。`gcp-sap-apps` を引く
-5. Workload Manager の SAP 評価・Machine type の一般説明・Backup and DR 本体は他スキル（下記）
-
-未投入カテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）の探索手順は投入時に追加する。それまで上の手順が未投入カテゴリを指すときは、該当する公式ガイド（https://docs.cloud.google.com/ 配下）を引く。
+4. 製品・版の選択（認定マシンタイプ、OS、HANA の版）は `sap-overview` と `hana-planning` / `netweaver-planning` の os-support ページ。認定の表は `sap-overview/sap-certifications.md` が入口
+5. ABAP SDK・BigQuery Connector・データ統合・SecOps は本スキルに無い。`gcp-sap-apps` を引く
+6. Workload Manager の SAP 評価・Machine type の一般説明・Backup and DR 本体は他スキル（下記）
 
 ## タスク → カテゴリ マッピング
 
 | タスク | カテゴリ | 参照 README |
 | --- | --- | --- |
+| SAP on Google Cloud の概要・BYOL・RISE with SAP・Business One・チェックリスト・ファイル共有・Terraform for SAP | sap-overview | [references/sap-overview/README.md](references/sap-overview/README.md) |
+| SAP 認定マシンタイプ・CPU プラットフォーム・ディスクタイプ・HANA の認定条件を確認したい | sap-overview | [references/sap-overview/README.md](references/sap-overview/README.md) |
+| S/4HANA・Business Suite の構成・HA / DR・セキュリティ・バックアップの設計 | sap-reference-architectures | [references/sap-reference-architectures/README.md](references/sap-reference-architectures/README.md) |
 | HANA の対応 OS・ディスク（Hyperdisk / Persistent Disk）・NetApp Volumes・HA / DR の計画・Fast Restart の計画 | hana-planning | [references/hana-planning/README.md](references/hana-planning/README.md) |
 | Terraform で HANA scale-up / scale-out をデプロイしたい | hana-deployment-terraform | [references/hana-deployment-terraform/README.md](references/hana-deployment-terraform/README.md) |
 | Terraform で HANA HA（scale-up / scale-out）を自動デプロイしたい | hana-ha-terraform | [references/hana-ha-terraform/README.md](references/hana-ha-terraform/README.md) |
@@ -155,8 +161,6 @@ skills/gcp-sap/
 | SAP MaxDB の RHEL HA クラスターを構成したい | other-databases-ha | [references/other-databases-ha/README.md](references/other-databases-ha/README.md) |
 | SAP HA のアラートポリシー・ホストエラー・VM 構成変更・診断情報・既知の問題・HA のトラブルシューティング（`fence_gce` 移行、ILB のローカルルート等） | sap-operations-support | [references/sap-operations-support/README.md](references/sap-operations-support/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures`。収録済みのページは各カテゴリの README.md の索引で確認する
-
 ## 他スキルとの使い分け
 
 - `gcp-sap-apps` — 姉妹スキル。ABAP SDK for Google Cloud・BigQuery Connector for SAP・Vertex AI SDK for ABAP（Agent Platform SDK for ABAP）・SAP Datasphere / Data Services・Google SecOps for SAP。本スキルは SAP を動かす基盤（HANA・NetWeaver・HA・Agent for SAP）
@@ -169,7 +173,7 @@ skills/gcp-sap/
 - `gcp-data-pipelines` — Cloud Data Fusion
 - `gcp-bigquery` — BigQuery 本体。BigQuery Connector for SAP は `gcp-sap-apps`
 - `gcp-agent-platform` / `gcp-agent-platform-ml` — Agent Platform 本体と ML 運用。ABAP からの利用は `gcp-sap-apps`
-- `gcp-security` / `gcp-foundation` — Cloud KMS・Secret Manager・IAM の基盤・認証。SAP 向けの IAM ロール・サービスアカウントの前提は本スキル（`sap-overview/iam-for-sap.md`（後続 PR で投入）・`agent-for-sap-install`）
+- `gcp-security` / `gcp-foundation` — Cloud KMS・Secret Manager・IAM の基盤・認証。SAP 向けの IAM ロール・サービスアカウントの前提は本スキル（`sap-overview/iam-for-sap.md`・`agent-for-sap-install`）
 - `gcp-observability` — Cloud Monitoring・Cloud Logging 一般。SAP 向けの定義済みアラートポリシーは本スキル（`sap-operations-support/alerting-policies.md`）
 - `gcp-networking` / `gcp-load-balancing` — VPC・Cloud NAT・ILB の一般。SAP HA の VIP / ILB の構成手順は本スキル（`hana-ha-*`・`netweaver-ha-pacemaker`）
 - `gcp-services-index` — 製品名から担当スキルを引く索引
@@ -197,5 +201,5 @@ skills/gcp-sap/
 - gcloud の help の版: 593.0.0（本スキルに機械生成ページは無く、help 由来の例は各ページの出典に従う）
 - 版: Agent for SAP 3.x（ページ上の latest は 3.16）。HANA・NetWeaver の対応版は各ページ（`hana-os-support`・`netweaver-os-support`）が正
 - ライセンス: docs 本文は CC BY 4.0、コードサンプルは Apache 2.0（https://developers.google.com/site-policies）
-- 公式の統合: SLES / RHEL の対、`checklist-sap`、RISE with SAP（`sap-overview/overview-of-sap-on-google-cloud.md`（後続 PR で投入） の `### RISE with SAP`）は本スキルで 1 ページにまとめた
+- 公式の統合: SLES / RHEL の対、`checklist-sap`、RISE with SAP（`sap-overview/overview-of-sap-on-google-cloud.md` の `### RISE with SAP`）は本スキルで 1 ページにまとめた
 - 新しいフラグ・機能は公式 reference で確認する
