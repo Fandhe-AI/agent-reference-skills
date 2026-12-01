@@ -1,0 +1,134 @@
+---
+source: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide
+---
+
+# SAP HANA operations: file system based backups and Cloud Storage scripts
+
+How to create file system based backups for SAP HANA systems deployed with the Terraform deployment guide: the backup `global.ini` settings, notes for scale-out deployments, the Python client for Cloud Storage, and an example backup creation and restoration with SAP HANA Studio.
+
+## Signature / Usage
+
+### How file system based backups work
+
+Systems deployed with the deployment guide have Persistent Disk or Hyperdisk volumes used as an NFS-mounted backup destination. Backups are first stored on these local disks and you then copy them to Cloud Storage for long-term storage, either manually or scheduled in a `crontab`. With the Backint feature of Google Cloud's Agent for SAP you back up to and recover from a Cloud Storage bucket directly, so no persistent disk storage for backups is needed. To start or schedule data backups use SAP HANA Studio, SQL commands or the DBA Cockpit. Log backups are written automatically unless disabled.
+
+### Configuring SAP HANA `global.ini`
+
+With the deployment guide, `global.ini` is customized with database backups in `/hanabackup/data/` and automatic log archival files in `/hanabackup/log/`:
+
+```text
+[persistence]
+basepath_datavolumes = /hana/data
+basepath_logvolumes = /hana/log
+basepath_databackup = /hanabackup/data
+basepath_logbackup = /hanabackup/log
+
+[system_information]
+usage = production
+```
+
+To customize `global.ini` for the Backint feature, see "Configure SAP HANA for the Backint feature" (`https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery#configure_sap_hana_for_the_backint_feature`).
+
+### Notes for scale-out deployments
+
+In scale-out, the HA solution with live migration and automatic restart works as in a single-host setup, except that `/hana/shared` is NFS-mounted to all worker hosts and mastered in the HANA master: there is a brief period of inaccessibility of the NFS volume during a master host's live migration or auto restart, after which operation resumes automatically. `/hanabackup` must be available on all hosts during backup and recovery: after a failure verify that it is mounted on all hosts and remount any that are not. When copying the backup set to another volume or Cloud Storage, run the copy on the master host for better I/O performance and lower network usage. To simplify backup and recovery you can use Cloud Storage FUSE to mount the bucket on each host. Scale-out performance depends on data distribution (SAP Note 2081591 - FAQ: SAP HANA Table Distribution, `https://launchpad.support.sap.com/#/notes/0002081591`).
+
+### Gcloud Python
+
+Gcloud Python is an idiomatic Python client for Google Cloud services; this guide uses it for backup and restore to and from Cloud Storage. If you followed the deployment guide the libraries are already on the Compute Engine instances. If not, as root on SLES run:
+
+```bash
+zypper in python-pip python-devel gcc
+pip install packaging
+pip install appdirs
+pip install --upgrade google-cloud-storage
+```
+
+List the objects (available backups) in your bucket (replace `<bucket_name>` with your bucket name):
+
+```bash
+python 2>/dev/null - <<EOF
+from google.cloud import storage
+storage_client = storage.Client()
+bucket = storage_client.get_bucket("<bucket_name>")
+blobs = bucket.list_blobs()
+for fileblob in blobs:
+     print(fileblob.name)
+EOF
+```
+
+### Example backup creation (SAP HANA Studio)
+
+1. In the SAP HANA Backup Editor, select **Open Backup Wizard**, select **File** as the destination type, specify the backup destination `/hanabackup/data/SID` (replace `SID` with the system ID) and the backup prefix, click **Next**, then **Finish** to start the backup. Wait for the status window to show `Finished`.
+2. Sign in to your SAP HANA system and verify that the backups are available at the expected locations in the file system.
+3. Push or synchronize the backup files from `/hanabackup` to Cloud Storage. The sample script pushes data from `/hanabackup/data` and `/hanabackup/log` to the bucket in the form `NODE_NAME/DATA` or `LOG/YYYY/MM/DD/HH/BACKUP_FILE_NAME`, so you can identify files by the time they were copied. Run it at your OS bash prompt:
+
+```bash
+python 2>/dev/null - <<EOF
+import os
+import socket
+from datetime import datetime
+from google.cloud import storage
+storage_client = storage.Client()
+today = datetime.today()
+current_hour = today.strftime('%Y/%m/%d/%H')
+hostname = socket.gethostname()
+bucket = storage_client.get_bucket("hanabackup")
+for subdir, dirs, files in os.walk('/hanabackup/data/H2D/'):
+  for file in files:
+      backupfilename = os.path.join(subdir, file)
+      if 'COMPLETE_DATA_BACKUP' in backupfilename:
+            only_filename = backupfilename.split('/')[-1]
+            backup_file = hostname + '/data/' + current_hour + '/' + only_filename
+            blob = bucket.blob(backup_file)
+            blob.upload_from_filename(filename=backupfilename)
+for subdir, dirs, files in os.walk('/hanabackup/log/H2D/'):
+  for file in files:
+      backupfilename = os.path.join(subdir, file)
+      if 'COMPLETE_DATA_BACKUP' in backupfilename:
+          only_filename = backupfilename.split('/')[-1]
+          backup_file = hostname + '/log/' + current_hour + '/' + only_filename
+          blob = bucket.blob(backup_file)
+          blob.upload_from_filename(filename=backupfilename)
+EOF
+```
+
+4. Use either the Gcloud Python libraries or the Google Cloud console to list the backup data.
+
+### Example restoration of backup
+
+1. If the backup files are not in `/hanabackup` but are in Cloud Storage, download them from your OS bash prompt:
+
+```bash
+python - <<EOF
+from google.cloud import storage
+storage_client = storage.Client()
+bucket = storage_client.get_bucket("hanabackup")
+blobs = bucket.list_blobs()
+for fileblob in blobs:
+  blob = bucket.blob(fileblob.name)
+  fname = str(fileblob.name).split('/')[-1]
+  blob.chunk_size=1<<30
+  if 'log' in fname:
+      blob.download_to_filename('/hanabackup/log/H2D/' + fname)
+  else:
+      blob.download_to_filename('/hanabackup/data/H2D/' + fname)
+EOF
+```
+
+2. In SAP HANA Studio click **Backup and Recovery** > **Recover System**, click **Next**, specify the location of your backups in the local file system and click **Add**, click **Next**, select **Recover without the backup catalog**, click **Next**, select **File** as the destination type and specify the location of the backup files and the correct prefix (`COMPLETE_DATA_BACKUP` if you followed the example backup creation), click **Next** twice, then **Finish** to start the recovery.
+3. When recovery completes, resume normal operations and remove backup files from the `/hanabackup/data/SID/*` directories.
+
+## Notes
+
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Backing up directly to Cloud Storage buckets by using Cloud Storage FUSE is not supported. If you want to use Cloud Storage FUSE, you can mount your Cloud Storage volumes to `/hanabackup_gcs` and create a script to schedule the movement of your backups from `/hanabackup` to `/hanabackup_gcs`; this would replace the push operations of the example.
+- The sample scripts hard-code the SID `H2D` and the bucket name `hanabackup` and match files containing `COMPLETE_DATA_BACKUP` in both the data and the log loops; adapt the paths, bucket name and prefix to your system.
+- The example upload and restore scripts write to a Cloud Storage bucket and to the SAP HANA backup directories of a production system: test them in a non-production system first. The instance's service account needs write (upload) and read (download) access to the bucket.
+- The source also shows screenshots of the SAP HANA Studio wizards; they are omitted. The Python code in the source is indented and not language-tagged; it is shown as `bash` because it runs through a shell heredoc.
+- Cloud Storage and Cloud Storage FUSE belong to `gcp-storage`; the Python client library belongs to `gcp-client-libraries`.
+
+## Related
+
+- [hana-operations-backup-recovery.md](./hana-operations-backup-recovery.md)
+- [hana-operations-disk-settings.md](./hana-operations-disk-settings.md)
