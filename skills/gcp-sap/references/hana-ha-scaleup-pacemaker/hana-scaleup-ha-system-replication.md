@@ -1,0 +1,151 @@
+---
+source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles
+---
+
+# Enable SAP HANA system replication
+
+Enable system replication on the primary, copy the SAP HANA secure store on the file system (SSFS) data and key files from the primary to the secondary host, register the secondary with `hdbnsutil -sr_register` (`replicationMode=syncmem`, `operationMode=logreplay`), and validate. The file copy method is just one possible method.
+
+## Signature / Usage
+
+On the primary host as `SID_LCadm`:
+
+```console
+> hdbnsutil -sr_enable --name=PRIMARY_HOST_NAME
+```
+
+### SLES
+
+On the secondary host, as `SID_LCadm` stop SAP HANA, then as root archive the existing SSFS files and copy them from the primary:
+
+```console
+> HDB stop
+```
+
+```console
+# cd /usr/sap/SID/SYS/global/security/rsecssfs/
+# mv data/SSFS_SID.DAT data/SSFS_SID.DAT-ARC
+# mv key/SSFS_SID.KEY key/SSFS_SID.KEY-ARC
+```
+
+Adapted (not in the official docs): the SLES source passes `-o StrictHostKeyChecking=no`, which accepts any host key while copying the secure store data and key; the option is removed, so check the primary host's key fingerprint through a trusted channel before you accept it on the first connection.
+
+```console
+# scp \
+PRIMARY_HOST_NAME:/usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT \
+/usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT
+```
+
+Adapted (not in the official docs): `-o StrictHostKeyChecking=no` removed, as above.
+
+```console
+# scp \
+PRIMARY_HOST_NAME:/usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY \
+/usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY
+```
+
+Update ownership and permissions:
+
+```console
+# chown SID_LCadm:sapsys /usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT
+# chown SID_LCadm:sapsys /usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY
+```
+
+```console
+# chmod 644 /usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT
+# chmod 640 /usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY
+```
+
+As `SID_LCadm` register the secondary, then start SAP HANA:
+
+```console
+> hdbnsutil -sr_register --remoteHost=PRIMARY_HOST_NAME --remoteInstance=INST_NUM \
+--replicationMode=syncmem --operationMode=logreplay --name=SECONDARY_HOST_NAME
+```
+
+```console
+> HDB start
+```
+
+### RHEL
+
+On the secondary host as `SID_LCadm`, stop SAP HANA:
+
+```console
+> HDB stop
+```
+
+On the primary host, using the same user account that you used to set up SSH between the host VMs, copy the key files to the secondary host (the commands also define an environment variable for your user account ID):
+
+```console
+$ sudo cp /usr/sap/SID/SYS/global/security/rsecssfs ~/rsecssfs -r
+$ myid=$(whoami)
+$ sudo chown ${myid} -R /home/"${myid}"/rsecssfs
+$ scp -r rsecssfs $(whoami)@secondary-host-name:rsecssfs
+$ rm -r /home/"${myid}"/rsecssfs
+```
+
+On the secondary host, as the same user, replace the existing key files with the files from the primary and limit access:
+
+```console
+$ SAPSID=SID
+$ sudo rm /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
+$ sudo rm /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
+$ myid=$(whoami)
+$ sudo cp /home/"${myid}"/rsecssfs/data/SSFS_"${SAPSID}".DAT \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
+$ sudo cp /home/"${myid}"/rsecssfs/key/SSFS_"${SAPSID}".KEY \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
+$ sudo chown "${SAPSID,,}"adm:sapsys \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
+$ sudo chown "${SAPSID,,}"adm:sapsys \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
+$ sudo chmod 644 \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
+$ sudo chmod 640 \
+  /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
+```
+
+Clean up the files in your home directory, register the secondary as `SID_LCadm`, and start SAP HANA:
+
+```console
+$ rm -r /home/"${myid}"/rsecssfs
+```
+
+```console
+> hdbnsutil -sr_register --remoteHost=primary-host-name --remoteInstance=inst_num \
+--replicationMode=syncmem --operationMode=logreplay --name=secondary-host-name
+```
+
+```console
+> HDB start
+```
+
+### Validate system replication
+
+On the primary host as `SID_LCadm`:
+
+```console
+$ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
+```
+
+## Options / Props
+
+| Indicator | Expected value |
+| --- | --- |
+| `Secondary Active Status` (for `xsengine`, `nameserver`, `indexserver`) | `YES` |
+| `Replication Status` (same services) | `ACTIVE` |
+| `overall system replication status` | `ACTIVE` |
+
+## Notes
+
+- Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-scaleup-ha-manual-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
+- Merged page: the SLES guide copies the files as root with `scp -o StrictHostKeyChecking=no`; the RHEL guide copies them with the SSH user account and `sudo`. The `hdbnsutil` options are the same on both.
+- Adapted from the official docs: the SLES `scp -o StrictHostKeyChecking=no` skips SSH host-key confirmation for the primary host; the option is removed so the host key is verified.
+- These commands stop SAP HANA, replace the secure store files and register replication on a SAP system; run them against a non-production pair first.
+
+## Related
+
+- [hana-scaleup-ha-hana-setup.md](./hana-scaleup-ha-hana-setup.md)
+- [hana-scaleup-ha-hadr-hooks.md](./hana-scaleup-ha-hadr-hooks.md)
+- [hana-scaleup-ha-active-active.md](./hana-scaleup-ha-active-active.md)
