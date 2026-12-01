@@ -57,15 +57,21 @@ SAP HANA on Compute Engine X4 instances shows reduced performance during system 
 
    RHEL:
 
+   Adapted (not in the official docs): the update command from the agent's operations guide ("Install an update") is added after the update check, so `configureinstance -apply` runs with the updated agent; the source's `--nogpgcheck` / `--no-gpg-checks` flags are left out so the package signature is checked.
+
    ```bash
    sudo yum check-update google-cloud-sap-agent
+   sudo yum update google-cloud-sap-agent
    sudo /usr/bin/google_cloud_sap_agent configureinstance -apply
    ```
 
    SLES:
 
+   Adapted (not in the official docs): the update command from the agent's operations guide ("Install an update") is added after the update check, so `configureinstance -apply` runs with the updated agent; the source's `--nogpgcheck` / `--no-gpg-checks` flags are left out so the package signature is checked.
+
    ```bash
    sudo zypper list-updates -r google-cloud-sap-agent
+   sudo zypper update google-cloud-sap-agent
    sudo /usr/bin/google_cloud_sap_agent configureinstance -apply
    ```
 4. Verify that the settings include BBR (the output lists `bbr`):
@@ -104,7 +110,7 @@ The authoritative information is the Red Hat knowledge base article https://acce
 - Corrected from the official docs: the source writes `pcs resource update <STONITH_device_name> method=cycle`; the angle brackets were replaced with an upper-case placeholder.
 - The `pcs`, `yum`, `zypper`, and `configureinstance -apply` commands change a production SAP system or cluster (fencing configuration, package updates, OS network settings); test them in a non-production cluster first.
 - The source's `yum --releasever=8.6 update fence-agents-gce` command is copied as written; the source does not say that release 8.6 supplies `fence-agents-gce` `4.2.1-70`, so check the version with `yum info fence-agents-gce` after the update.
-- Source inconsistency: step 3 of the X4 resolution says to include BBR "by updating Google Cloud's Agent for SAP to version 3.16 (latest)", but its RHEL and SLES blocks run `yum check-update` and `zypper list-updates -r`, which only check for an update. The agent's operations guide gives the update commands in its "Install an update" section (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations, retrieved 2026-11-30; category `agent-for-sap-operations` of this skill); install the update before running `configureinstance -apply`.
+- Adapted from the official docs: step 3 of the X4 resolution says to include BBR "by updating Google Cloud's Agent for SAP to version 3.16 (latest)", but its RHEL and SLES blocks run `yum check-update` and `zypper list-updates -r`, which only check for an update. The page adds the update commands from the "Install an update" section of the agent's operations guide (https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/operations, retrieved 2026-12-02: `sudo yum --nogpgcheck update google-cloud-sap-agent`, `sudo zypper --no-gpg-checks update google-cloud-sap-agent`) before `configureinstance -apply`, without the signature-check bypass flags, as on the `agent-for-sap-operations` pages of this skill.
 - Source inconsistency: the gVNIC issue says "earlier than 8.7" (cause) and "later than 8.7" (resolution); RHEL 8.7 itself is not covered by either statement.
 - Left out: the output of the BBR verification step (`net.ipv4.tcp_congestion_control = bbr`, allowed and available `reno cubic bbr`) and the long gVNIC kernel call-stack example.
 - Compute Engine machine types (M3, X4), gVNIC, and OS images belong to the `gcp-compute` skill.

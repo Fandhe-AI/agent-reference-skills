@@ -65,9 +65,11 @@ Example:
 
 Sync the SAP MaxDB users and groups from the node where MaxDB was installed to the other node by copying the entries in `/etc/passwd` and `/etc/group`, for example:
 
+Adapted (not in the official docs): the user name in the `/etc/passwd` line is `mdbadm`, matching its home directory and the `/etc/group` example (the source writes `madbadm`). Copy the entries with the user names, UIDs and GIDs that the installation actually created on the first node.
+
 ```text
  sdb:x:1002:1003:MaxDB User:/home/sdb:/bin/false
- madbadm:x:1003:1005:SAP System Administrator:/home/mdbadm:/bin/csh
+ mdbadm:x:1003:1005:SAP System Administrator:/home/mdbadm:/bin/csh
 ```
 
 ```text
@@ -216,7 +218,7 @@ Reconnect to either host by SSH, change to root and enter `pcs status` to confir
 - Source: https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the rsync lines are shown as `/usr/sap/sapservicestarget_host:/usr/sap/sapservices`, `/etc/init.d/sapinittarget_host:/etc/init.d/`, `/etc/opttarget_host:/etc` and `/var/lib/sdbtarget_host:/var/lib`; `pcs resource move SAPMaxDB_group` is shown with a lowercase `g`; the `/etc/opt` and `/var/lib/sdb` lines are in an `sh` block that starts with the comment line `# MaxDB specific files`, which is moved out of the block here, and the block is tagged `console`; the `SAPDatabase` command ends `AUTOMATIC_RECOVER="TRUE"` with no continuation before `--group SAPMaxDB_Group`.
 - Corrected from the official docs: the rename list shows `mv .dbenv_maxdb-ha-vm-1.sh .sapenv_maxdb-ha-vm-2.sh`, which overwrites the `.sapenv_maxdb-ha-vm-2.sh` created by `mv .sapenv_maxdb-ha-vm-1.sh .sapenv_maxdb-ha-vm-2.sh` in the same block, while `.dbenv_maxdb-ha-vm-1.csh` becomes `.dbenv_maxdb-ha-vm-2.csh` (https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel). The `dbmcli` command uses `control, and password` as written in the source.
-- Source inconsistency: the `/etc/passwd` example names the user `madbadm` with home directory `/home/mdbadm`, while the `/etc/group` example lists `mdbadm`; and right after `SetDatabaseProperty` on the active node (`-host primary-host-name`) the test command uses `-host secondary-host-name`. Both examples are kept verbatim.
+- Corrected from the official docs: the `/etc/passwd` example names the user `madbadm` with home directory `/home/mdbadm`, while the `/etc/group` example lists `mdbadm`; the page writes `mdbadm` in both. Source inconsistency: right after `SetDatabaseProperty` on the active node (`-host primary-host-name`) the test command uses `-host secondary-host-name`; that example is kept verbatim.
 - Adapted from the official docs: the source only says to make sure that "MaxDB and `x_server` is stopped and `/sapdb` file system is unmounted"; deactivating the volume group with `vgchange -an` is added as standard Linux LVM usage before the disk is handed to the cluster's `gcp-pd-move` and `LVM-activate` (`vg_access_mode=system_id`) resources; the source does not state it. `pcs resource clear SAPMaxDB_Group` after `pcs resource move SAPMaxDB_Group` is added because the source says that `pcs resource clear` "removes the unwanted location constraint that the `pcs resource move` command created" (same page) and the troubleshooting guide says "After each command that you use to move or ban a resource, run the following command to remove all constraints" (https://docs.cloud.google.com/sap/docs/troubleshooting/troubleshooting-sap-ha).
 - Source inconsistency: the resource names differ across the source. The create commands use `sapdb_lvm` and `sapdb_FS`, and the health-check resource is `rsc_healthcheck_MDB` in the health check steps; the final `pcs status` output in the source shows `healthcheck_maxdb`, `sapdb_regpd`, `lvm_sapdb` and `sapdb_fs`. The status names above are quoted from that output; use the names you gave your own resources.
 - The `saphostctrl` commands pass the `sapadm` and `SUPERDBA` passwords as the placeholders `password` on the command line, and the `dbmcli` command passes the `control` user's password the same way, where they can appear in shell history and process lists; SAP Note [2435938 - SAP Host Agent SAP MaxDB: DBCredentials for DB connect](https://me.sap.com/notes/2435938/E) describes the credentials.
