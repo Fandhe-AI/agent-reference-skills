@@ -63,10 +63,12 @@ EOF
 2. Sign in to your SAP HANA system and verify that the backups are available at the expected locations in the file system.
 3. Push or synchronize the backup files from `/hanabackup` to Cloud Storage. The sample script pushes data from `/hanabackup/data` and `/hanabackup/log` to the bucket in the form `NODE_NAME/DATA` or `LOG/YYYY/MM/DD/HH/BACKUP_FILE_NAME`, so you can identify files by the time they were copied. Run it at your OS bash prompt:
 
-Adapted (not in the official docs): the log loop selects files by the `log_backup` file name prefix instead of `COMPLETE_DATA_BACKUP` so that log backups are actually uploaded, the object key keeps each file's path relative to the backup directory (so same-named files in different subdirectories do not collide), an object that already exists with the same size is skipped (so a rerun in the same hour continues) while one with a different size stops the script, `if_generation_match=0` makes the upload fail instead of overwriting an object created meanwhile, and the `2>/dev/null` stderr redirect is removed so failures stay visible.
+Adapted (not in the official docs): the log loop selects files by the `log_backup` file name prefix instead of `COMPLETE_DATA_BACKUP` so that log backups are actually uploaded, the object key keeps each file's path relative to the backup directory (so same-named files in different subdirectories do not collide), an object that already exists with the same MD5 hash as the local file is skipped (so a rerun in the same hour continues) while one with a different or missing MD5 hash stops the script, `if_generation_match=0` makes the upload fail instead of overwriting an object created meanwhile, and the `2>/dev/null` stderr redirect is removed so failures stay visible.
 
 ```bash
 python - <<EOF
+import base64
+import hashlib
 import os
 import socket
 from datetime import datetime
@@ -79,9 +81,13 @@ bucket = storage_client.get_bucket("hanabackup")
 def upload(backup_file, backupfilename):
   existing = bucket.get_blob(backup_file)
   if existing is not None:
-    if existing.size == os.path.getsize(backupfilename):
+    digest = hashlib.md5()
+    with open(backupfilename, 'rb') as f:
+      for chunk in iter(lambda: f.read(1 << 20), b''):
+        digest.update(chunk)
+    if existing.md5_hash and existing.md5_hash == base64.b64encode(digest.digest()).decode():
       return
-    raise SystemExit('object exists with a different size: ' + backup_file)
+    raise SystemExit('object exists with different content: ' + backup_file)
   bucket.blob(backup_file).upload_from_filename(filename=backupfilename, if_generation_match=0)
 for subdir, dirs, files in os.walk('/hanabackup/data/H2D/'):
   for file in files:
@@ -149,7 +155,7 @@ EOF
 - The example upload and restore scripts write to a Cloud Storage bucket and to the SAP HANA backup directories of a production system: test them in a non-production system first. The instance's service account needs write (upload) and read (download) access to the bucket.
 - The source also shows screenshots of the SAP HANA Studio wizards; they are omitted. The Python code in the source is indented and not language-tagged; it is shown as `bash` because it runs through a shell heredoc.
 - Cloud Storage and Cloud Storage FUSE belong to `gcp-storage`; the Python client library belongs to `gcp-client-libraries`.
-- Adapted from the official docs: the source's push script stores every file under `<host>/<data|log>/<YYYY/MM/DD/HH>/<file name>`, dropping the subdirectory below `/hanabackup/<data|log>/H2D/`, so same-named backup files of different subdirectories (for example per tenant database) overwrite each other in the bucket. The scripts keep the relative path in the key and on restore, and the upload uses the Cloud Storage precondition `if_generation_match=0` (succeeds only if the object does not exist yet). An existing object of the same size is treated as already transferred and skipped; compare checksums as well if you need a stronger check.
+- Adapted from the official docs: the source's push script stores every file under `<host>/<data|log>/<YYYY/MM/DD/HH>/<file name>`, dropping the subdirectory below `/hanabackup/<data|log>/H2D/`, so same-named backup files of different subdirectories (for example per tenant database) overwrite each other in the bucket. The scripts keep the relative path in the key and on restore, and the upload uses the Cloud Storage precondition `if_generation_match=0` (succeeds only if the object does not exist yet). An existing object is treated as already transferred and skipped only when its MD5 hash (`Blob.md5_hash`, base64-encoded) equals the MD5 of the local file; any other existing object (different content, or no MD5 hash such as a composite object) stops the script instead of mixing old and new backup files.
 
 ## Related
 
