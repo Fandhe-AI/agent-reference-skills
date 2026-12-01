@@ -77,10 +77,10 @@ On the Google-provided RHEL-for-SAP image some packages are installed but modifi
 
 Update the packages with `yum update -y`. Automated for all hosts in `nodes.txt` (set the `hacluster` password separately):
 
-Adapted (not in the official docs): the source reads the password with `read -r HA_PASSWD` and runs `yes $HA_PASSWD | sudo passwd hacluster` inside the remote command string, which exposes the password in process arguments and lets the remote shell interpret its characters; the `passwd` part is removed, so set the password on each host with `passwd hacluster` as in the manual step above.
+Adapted (not in the official docs): the source reads the password with `read -r HA_PASSWD` and runs `yes $HA_PASSWD | sudo passwd hacluster` inside the remote command string, which exposes the password in process arguments and lets the remote shell interpret its characters; the `passwd` part is removed, so set the password on each host with `passwd hacluster` as in the manual step above. The source also reads each `nodes.txt` line into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
 
 ```bash
-while read -u10 HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet --zone $HOST -- "sudo yum -y remove resource-agents-sap-hana; sudo yum -y install pcs pacemaker fence-agents-gce resource-agents-sap-hana-scaleout resource-agents-gcp; sudo yum update -y; sudo firewall-cmd --permanent --add-service=high-availability; sudo firewall-cmd --reload; sudo systemctl start pcsd.service; sudo systemctl enable pcsd.service"; done 10< nodes.txt
+while read -r -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet --zone "${ZONE}" "${HOST}" -- "sudo yum -y remove resource-agents-sap-hana; sudo yum -y install pcs pacemaker fence-agents-gce resource-agents-sap-hana-scaleout resource-agents-gcp; sudo yum update -y; sudo firewall-cmd --permanent --add-service=high-availability; sudo firewall-cmd --reload; sudo systemctl start pcsd.service; sudo systemctl enable pcsd.service"; done 10< nodes.txt
 ```
 
 RHEL: the `/etc/hosts` of all hosts (built from `hosts.txt` on the host preparation page) lists the host names and internal IPs of all cluster instances, for example:
@@ -164,9 +164,11 @@ ha-cluster-join -y -c PRIMARY_HOST_NAME
 
 Automated for all hosts in `nodes.txt` (ignore `ERROR: cluster.join: Abort: Cluster is currently active`, raised when joining the primary node to itself):
 
+Adapted (not in the official docs): the source reads each `nodes.txt` line (`ZONE HOST`) into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
+
 ```bash
-while read -u10 HOST ;  do echo "Joining $HOST to Pacemaker cluster";
-gcloud compute ssh --tunnel-through-iap --quiet --zone $HOST -- sudo ha-cluster-join -y -c PRIMARY_HOST_NAME;
+while read -r -u10 ZONE HOST ;  do echo "Joining ${HOST} to Pacemaker cluster";
+gcloud compute ssh --tunnel-through-iap --quiet --zone "${ZONE}" "${HOST}" -- sudo ha-cluster-join -y -c PRIMARY_HOST_NAME;
 done 10< nodes.txt
 ```
 
@@ -208,6 +210,7 @@ Caution: `secauth` `off` is the value the source recommends; it turns off authen
 | Cluster name | `hacluster` (property `cluster-name`) | `scale_out_hsr` (RHEL 8.0 and later), `hanascaleoutsr` (RHEL 7.6 and later) |
 
 - Boundary: gcloud `compute` ssh by `gcp-compute`; IAP TCP forwarding (`--tunnel-through-iap`) by `gcp-security`.
+- Adapted from the official docs: the `nodes.txt` loops read `ZONE` and `HOST` with `read -r`, quote them, and no longer rely on word splitting of one variable.
 
 ## Related
 

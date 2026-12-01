@@ -53,9 +53,11 @@ export SOURCE_IP_RANGE="WORKSTATION_IP"
 
 Create a Windows server in the subnetwork created earlier:
 
+Adapted (not in the official docs): the variables are quoted (`"${ZONE}"`, `"${SUBNET}"`, `"${NETWORK_NAME}"`, `"${SOURCE_IP_RANGE}"`); the source expands them unquoted.
+
 ```bash
-gcloud compute instances create saphanastudio --zone=$ZONE \
---machine-type=n1-standard-2  --subnet=$SUBNET --tags=hanastudio \
+gcloud compute instances create saphanastudio --zone="${ZONE}" \
+--machine-type=n1-standard-2  --subnet="${SUBNET}" --tags=hanastudio \
 --image-family=windows-2016  --image-project=windows-cloud \
 --boot-disk-size=100 --boot-disk-type=pd-standard \
 --boot-disk-device-name=saphanastudio
@@ -63,9 +65,11 @@ gcloud compute instances create saphanastudio --zone=$ZONE \
 
 Create a firewall rule that allows RDP from your workstation to the instance:
 
+Adapted (not in the official docs): the variables are quoted, as above.
+
 ```bash
-gcloud compute firewall-rules create ${NETWORK_NAME}-allow-rdp \
---network=$NETWORK_NAME --allow=tcp:3389 --source-ranges=$SOURCE_IP_RANGE \
+gcloud compute firewall-rules create "${NETWORK_NAME}-allow-rdp" \
+--network="${NETWORK_NAME}" --allow=tcp:3389 --source-ranges="${SOURCE_IP_RANGE}" \
 --target-tags=hanastudio
 ```
 

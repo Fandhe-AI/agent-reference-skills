@@ -28,14 +28,16 @@ gcloud compute instances add-metadata --metadata-from-file ssh-keys=public-ssh-k
 
 Automated steps (run from the Google Cloud console, for all instances in `nodes.txt`):
 
-Adapted (not in the official docs): the source pipes `echo 'root:'` and the key through `tr -ds '\n' " "`, which also removes the newline after each key, so all keys end up on one line; `printf 'root:%s\n'` writes one `root:ssh-rsa ... root@HOST` line per host, the format shown above.
+Adapted (not in the official docs): the source pipes `echo 'root:'` and the key through `tr -ds '\n' " "`, which also removes the newline after each key, so all keys end up on one line; `printf 'root:%s\n'` writes one `root:ssh-rsa ... root@HOST` line per host, the format shown above. The loop also reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted.
 
 ```bash
-while read -u10 ZONE HOST ;  do echo "Collecting public-key from $HOST"; printf 'root:%s\n' "$(gcloud compute ssh --quiet --zone $ZONE $HOST --tunnel-through-iap -- sudo cat /root/.ssh/id_rsa.pub)" >> public-ssh-keys.txt; done 10< nodes.txt
+while read -r -u10 ZONE HOST ;  do echo "Collecting public-key from ${HOST}"; printf 'root:%s\n' "$(gcloud compute ssh --quiet --zone "${ZONE}" "${HOST}" --tunnel-through-iap -- sudo cat /root/.ssh/id_rsa.pub)" >> public-ssh-keys.txt; done 10< nodes.txt
 ```
 
+Adapted (not in the official docs): the loop reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted.
+
 ```bash
-while read -u10 ZONE HOST ;  do echo "Adding public keys to $HOST"; gcloud compute instances add-metadata --metadata-from-file ssh-keys=public-ssh-keys.txt --zone $ZONE $HOST; done 10< nodes.txt 
+while read -r -u10 ZONE HOST ;  do echo "Adding public keys to ${HOST}"; gcloud compute instances add-metadata --metadata-from-file ssh-keys=public-ssh-keys.txt --zone "${ZONE}" "${HOST}"; done 10< nodes.txt
 ```
 
 ### Disable SAP HANA autostart
@@ -60,9 +62,11 @@ Autostart=0
 
 Automated steps for all instances in `nodes.txt`:
 
+Adapted (not in the official docs): the loop reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted.
+
 ```bash
-while read -u10 ZONE HOST ;
- do gcloud compute ssh --verbosity=none --zone $ZONE $HOST -- "echo Setting Autostart=0 on \$HOSTNAME;
+while read -r -u10 ZONE HOST ;
+ do gcloud compute ssh --verbosity=none --zone "${ZONE}" "${HOST}" -- "echo Setting Autostart=0 on \$HOSTNAME;
  sudo sed -i 's/Autostart=1/Autostart=0/g' /usr/sap/SID/SYS/profile/SID_HDBINST_NUM_\$HOSTNAME";
  done 10< nodes.txt
  
@@ -179,28 +183,36 @@ Automated for all instances in `nodes.txt`:
 
 #### SLES for SAP 15 SP5 or earlier
 
+Adapted (not in the official docs): the source reads each `nodes.txt` line (`ZONE HOST`) into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
+
 ```bash
-while read -u10 HOST ;  do gcloud compute ssh --zone $HOST -- "sudo zypper remove -y SAPHanaSR SAPHanaSR-doc; sudo zypper in -y SAPHanaSR-ScaleOut SAPHanaSR-ScaleOut-doc socat; sudo zypper patch -y"; done 10< nodes.txt
+while read -r -u10 ZONE HOST ;  do gcloud compute ssh --zone "${ZONE}" "${HOST}" -- "sudo zypper remove -y SAPHanaSR SAPHanaSR-doc; sudo zypper in -y SAPHanaSR-ScaleOut SAPHanaSR-ScaleOut-doc socat; sudo zypper patch -y"; done 10< nodes.txt
 ```
 
 #### SLES for SAP 15 SP6 or SP7, and 16 or later
 
 The source gives the same script under both headings:
 
+Adapted (not in the official docs): the source reads each `nodes.txt` line (`ZONE HOST`) into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
+
 ```bash
-while read -u10 HOST ;  do gcloud compute ssh --zone $HOST -- "sudo zypper remove -y SAPHanaSR SAPHanaSR-doc; sudo zypper in -y SAPHanaSR-angi socat; sudo zypper patch -y"; done 10< nodes.txt
+while read -r -u10 ZONE HOST ;  do gcloud compute ssh --zone "${ZONE}" "${HOST}" -- "sudo zypper remove -y SAPHanaSR SAPHanaSR-doc; sudo zypper in -y SAPHanaSR-angi socat; sudo zypper patch -y"; done 10< nodes.txt
 ```
 
 ### RHEL: build the /etc/hosts list
 
 Generate `hosts.txt` with the IP addresses and host names, then append it to `/etc/hosts` on all hosts of the cluster, including the majority maker. Package installation for RHEL is on the Pacemaker cluster page.
 
-```bash
-while read -u10 ZONE HOST ; do gcloud compute instances list --filter="name=( 'NAME' $HOST )" --format="csv[separator=' ',no-heading](networkInterfaces[0].networkIP,name)" >> hosts.txt; done 10< nodes.txt
-```
+Adapted (not in the official docs): the loop reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted. The loop skips a line whose zone or host name is not a valid Compute Engine name before the values are put into the remote command.
 
 ```bash
-while read -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet $HOST --zone $ZONE -- "sudo tee -a /etc/hosts" < hosts.txt; done 10< nodes.txt
+while read -r -u10 ZONE HOST ; do [[ "${ZONE}" =~ ^[a-z0-9-]+$ && "${HOST}" =~ ^[a-z]([-a-z0-9]*[a-z0-9])?$ ]] || continue; gcloud compute instances list --filter="name=( 'NAME' ${HOST} )" --format="csv[separator=' ',no-heading](networkInterfaces[0].networkIP,name)" >> hosts.txt; done 10< nodes.txt
+```
+
+Adapted (not in the official docs): the loop reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted.
+
+```bash
+while read -r -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet "${HOST}" --zone "${ZONE}" -- "sudo tee -a /etc/hosts" < hosts.txt; done 10< nodes.txt
 ```
 
 ## Notes
@@ -220,6 +232,7 @@ while read -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet 
 | Host name resolution | not configured in this step | `/etc/hosts` built from `hosts.txt` |
 
 - Boundary: gcloud `compute` commands are published by `gcp-compute`; Secret Manager by `gcp-security`; IAP tunnel by `gcp-security`.
+- Adapted from the official docs: the `nodes.txt` loops read `ZONE` and `HOST` with `read -r`, quote them, and no longer rely on word splitting of one variable.
 
 ## Related
 

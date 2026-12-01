@@ -19,8 +19,10 @@ ExecStartPre=/bin/sleep 60
 
 Automated for all hosts in `nodes.txt`:
 
+Adapted (not in the official docs): the source reads each `nodes.txt` line (`ZONE HOST`) into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
+
 ```bash
-while read -u10 HOST;  do gcloud compute ssh --tunnel-through-iap --quiet --zone $HOST   --  "sudo mkdir -p /etc/systemd/system/corosync.service.d/; sudo echo -e '[Service]\nExecStartPre=/bin/sleep 60' | sudo tee -a /etc/systemd/system/corosync.service.d/override.conf; sudo systemctl daemon-reload"; done 10< nodes.txt
+while read -r -u10 ZONE HOST;  do gcloud compute ssh --tunnel-through-iap --quiet --zone "${ZONE}" "${HOST}"   --  "sudo mkdir -p /etc/systemd/system/corosync.service.d/; sudo echo -e '[Service]\nExecStartPre=/bin/sleep 60' | sudo tee -a /etc/systemd/system/corosync.service.d/override.conf; sudo systemctl daemon-reload"; done 10< nodes.txt
 ```
 
 ### SLES: fencing device resources
@@ -76,8 +78,10 @@ pcs constraint location STONITH-host-name avoids host-name
 
 Automated for all hosts in `nodes.txt`:
 
+Adapted (not in the official docs): the loop reads `ZONE` and `HOST` with `read -r` and quotes them as `"${ZONE}"` / `"${HOST}"`; the source expands them unquoted. The loop skips a line whose zone or host name is not a valid Compute Engine name before the values are put into the remote command.
+
 ```bash
-while read -u10 ZONE HOST; do gcloud compute ssh $HOST --tunnel-through-iap --quiet --zone $ZONE -- "sudo pcs stonith create STONITH-$HOST fence_gce project=project-id port=$HOST zone=$ZONE pcmk_host_list=$HOST pcmk_reboot_timeout=300 pcmk_monitor_retries=4 op monitor interval=300s timeout=120s op start interval=0 timeout=60s && sudo pcs constraint location STONITH-$HOST avoids $HOST"; done 10< nodes.txt
+while read -r -u10 ZONE HOST; do [[ "${ZONE}" =~ ^[a-z0-9-]+$ && "${HOST}" =~ ^[a-z]([-a-z0-9]*[a-z0-9])?$ ]] || continue; gcloud compute ssh "${HOST}" --tunnel-through-iap --quiet --zone "${ZONE}" -- "sudo pcs stonith create STONITH-${HOST} fence_gce project=project-id port=${HOST} zone=${ZONE} pcmk_host_list=${HOST} pcmk_reboot_timeout=300 pcmk_monitor_retries=4 op monitor interval=300s timeout=120s op start interval=0 timeout=60s && sudo pcs constraint location STONITH-${HOST} avoids ${HOST}"; done 10< nodes.txt
 ```
 
 ### RHEL: cluster defaults
@@ -135,6 +139,7 @@ As root from any host (set once, applies to the cluster), set the resource defau
 | Resource defaults | `crm configure rsc_defaults migration-threshold="50"` and `resource-stickiness="1000"` (Pacemaker cluster page) | `migration-threshold=5000`, `resource-stickiness=1000` |
 
 - Boundary: IAM permissions and service accounts for `fence_gce` by `gcp-foundation`; gcloud `compute` ssh by `gcp-compute`.
+- Adapted from the official docs: the `nodes.txt` loops read `ZONE` and `HOST` with `read -r`, quote them, and no longer rely on word splitting of one variable.
 
 ## Related
 

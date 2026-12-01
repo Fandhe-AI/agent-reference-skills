@@ -168,7 +168,7 @@ terraform apply
 
 ### `majority_maker` arguments
 
-The majority maker is the `google_compute_instance` resource `majority_maker` that is already in the downloaded `.tf` file (the Notes show it is not reproduced here); you edit its values, and later pages assume it exists. In that resource the arguments below map to: `majority_maker_instance_name` to `name`, `majority_maker_instance_type` to `machine_type`, `majority_maker_zone` to `zone`, `majority_maker_linux_image` to `boot_disk.initialize_params.image`. Don't edit its `metadata_startup_script` line.
+The majority maker is the `google_compute_instance` resource `majority_maker` that is already in the downloaded `.tf` file (the Notes show it is not reproduced here); you edit its values, and later pages assume it exists. In that resource the arguments below map to: `majority_maker_instance_name` to `name`, `majority_maker_instance_type` to `machine_type`, `majority_maker_zone` to `zone`, `majority_maker_linux_image` to `boot_disk.initialize_params.image`. The source says not to edit its `metadata_startup_script` line, which downloads the startup script from the mutable `latest` path on `storage.googleapis.com` and pipes it into `bash` when the VM boots. Before `terraform apply`, download that script, review it, and point the line to the reviewed copy in a Cloud Storage bucket you control, so the VM does not run unreviewed code.
 
 | Argument | Type | Description |
 |---|---|---|
@@ -179,12 +179,12 @@ The majority maker is the `google_compute_instance` resource `majority_maker` th
 | `majority_maker_linux_image` | String | Complete image path `"LINUX_IMAGE_PROJECT/LINUX_IMAGE"`, for example `"suse-sap-cloud/sles-15-sp7-sap"` (SLES) or `"rhel-sap-cloud/rhel-9-0-sap-v20230708"` (RHEL). |
 | `subnetwork` | String | Subnetwork created earlier; Shared VPC `SHARED_VPC_PROJECT_ID/SUBNETWORK`. |
 | `service_account` | String | Optional. As for the SAP HANA arguments. |
-| `metadata_startup_script` | String | Don't edit. By default the majority maker downloads the latest startup script to prepare the instance for Pacemaker managed clustering. |
+| `metadata_startup_script` | String | The source says not to edit it. By default the majority maker downloads the latest startup script to prepare the instance for Pacemaker managed clustering; review the script and use a reviewed copy (see above). |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
-- The source's example also defines a `google_compute_instance` resource `majority_maker` whose `metadata_startup_script` pipes a script from `storage.googleapis.com` into `bash` (the SLES guide uses `.../terraform/latest/terraform/sap_hana_ha/manual_instance_startup.sh`; the RHEL guide `.../deploymentmanager/latest/dm-templates/sap_majoritymaker/startup.sh`). That resource is omitted here (curl-to-bash); its arguments are in the table above. See the official pages for it. The source says not to edit that line.
+- The source's example also defines a `google_compute_instance` resource `majority_maker` whose `metadata_startup_script` pipes a script from `storage.googleapis.com` into `bash` (the SLES guide uses `.../terraform/latest/terraform/sap_hana_ha/manual_instance_startup.sh`; the RHEL guide `.../deploymentmanager/latest/dm-templates/sap_majoritymaker/startup.sh`). That resource is omitted here (curl-to-bash); its arguments are in the table above. See the official pages for it. Adapted from the official docs: the source says not to edit that line; this page says to review the downloaded script and point the line to a reviewed copy you control instead of running the mutable `latest` script unreviewed.
 - Source inconsistency: the arguments table says Terraform reserves the VIP (`sap_vip`) and names the instance groups and load balancer (`primary_instance_group_name`, `loadbalancer_name`), yet the source later creates the VIP, instance groups and load balancer by hand (see the load balancer page). The source does not say when the manual steps apply; the twin does not clarify.
 - Source inconsistency: the argument table uses `primary_instance_name`, `primary_zone`, `secondary_instance_name` and `secondary_zone`, but the example modules use `instance_name` and `zone`; the example also uses `sap_hana_shared_nfs` and `sap_hana_backup_nfs`, which the table does not list.
 - Source inconsistency: the Terraform steps say "The SAP HANA systems use asynchronous system replication", while the system description says synchronous replication.
