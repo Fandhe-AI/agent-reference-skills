@@ -77,24 +77,28 @@ On the secondary host as `SID_LCadm`, stop SAP HANA:
 
 On the primary host, using the same user account that you used to set up SSH between the host VMs, copy the key files to the secondary host (the commands also define an environment variable for your user account ID):
 
+Adapted (not in the official docs): the source writes `/home/"${myid}"/rsecssfs`, but `~/rsecssfs` is in the user's home directory, which is `/root` when SSH is set up for root as in the SAP HANA setup page; `"${HOME}"/rsecssfs` is used instead.
+
 ```console
 $ sudo cp /usr/sap/SID/SYS/global/security/rsecssfs ~/rsecssfs -r
 $ myid=$(whoami)
-$ sudo chown ${myid} -R /home/"${myid}"/rsecssfs
+$ sudo chown ${myid} -R "${HOME}"/rsecssfs
 $ scp -r rsecssfs $(whoami)@secondary-host-name:rsecssfs
-$ rm -r /home/"${myid}"/rsecssfs
+$ rm -r "${HOME}"/rsecssfs
 ```
 
-On the secondary host, as the same user, replace the existing key files with the files from the primary and limit access:
+On the secondary host, as the same user, replace the existing key files with the files from the primary and limit access. Continue past `ls -l` only if it lists both copied files:
+
+Adapted (not in the official docs): `"${HOME}"/rsecssfs` replaces `/home/"${myid}"/rsecssfs`, as above, and `ls -l` checks the copied files before the existing ones are removed.
 
 ```console
 $ SAPSID=SID
+$ ls -l "${HOME}"/rsecssfs/data/SSFS_"${SAPSID}".DAT "${HOME}"/rsecssfs/key/SSFS_"${SAPSID}".KEY
 $ sudo rm /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
 $ sudo rm /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
-$ myid=$(whoami)
-$ sudo cp /home/"${myid}"/rsecssfs/data/SSFS_"${SAPSID}".DAT \
+$ sudo cp "${HOME}"/rsecssfs/data/SSFS_"${SAPSID}".DAT \
   /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
-$ sudo cp /home/"${myid}"/rsecssfs/key/SSFS_"${SAPSID}".KEY \
+$ sudo cp "${HOME}"/rsecssfs/key/SSFS_"${SAPSID}".KEY \
   /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/key/SSFS_"${SAPSID}".KEY
 $ sudo chown "${SAPSID,,}"adm:sapsys \
   /usr/sap/"${SAPSID}"/SYS/global/security/rsecssfs/data/SSFS_"${SAPSID}".DAT
@@ -108,8 +112,10 @@ $ sudo chmod 640 \
 
 Clean up the files in your home directory, register the secondary as `SID_LCadm`, and start SAP HANA:
 
+Adapted (not in the official docs): `"${HOME}"/rsecssfs`, as above.
+
 ```console
-$ rm -r /home/"${myid}"/rsecssfs
+$ rm -r "${HOME}"/rsecssfs
 ```
 
 ```console
@@ -143,6 +149,7 @@ $ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
 - Merged page: the SLES guide copies the files as root with `scp -o StrictHostKeyChecking=no`; the RHEL guide copies them with the SSH user account and `sudo`. The `hdbnsutil` options are the same on both.
 - Adapted from the official docs: the SLES `scp -o StrictHostKeyChecking=no` skips SSH host-key confirmation for the primary host; the option is removed so the host key is verified.
 - These commands stop SAP HANA, replace the secure store files and register replication on a SAP system; run them against a non-production pair first.
+- Adapted from the official docs: the RHEL secure store copy uses `/home/"${myid}"/rsecssfs`, which does not exist for root (home `/root`), the account the SAP HANA setup page uses for SSH; the commands use `"${HOME}"/rsecssfs`, and the secondary checks the copied files with `ls -l` before removing its own.
 
 ## Related
 

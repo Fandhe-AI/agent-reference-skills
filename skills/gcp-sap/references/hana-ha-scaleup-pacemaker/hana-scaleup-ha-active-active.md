@@ -51,6 +51,18 @@ $ gcloud compute backend-services add-backend secondary-backend-service-name \
   --region cluster-region
 ```
 
+Adapted (not in the official docs): the firewall rule of the load balancer page allows only the primary health check port; this rule, the load balancer page's command with the secondary port, lets the health check probes reach `secondary-healthcheck-port-num`, which the secondary backend service needs because it drops traffic to unhealthy backends.
+
+```console
+$ gcloud compute firewall-rules create RULE_NAME \
+  --network NETWORK_NAME \
+  --action ALLOW \
+  --direction INGRESS \
+  --source-ranges 35.191.0.0/16,130.211.0.0/22 \
+  --target-tags NETWORK_TAGS \
+  --rules tcp:secondary-healthcheck-port-num
+```
+
 Create the forwarding rule with the secondary VIP address (add `--allow-global-access` to reach the HANA secondary from outside the region):
 
 ```console
@@ -149,6 +161,7 @@ Exit maintenance mode and check the status; a `g-secondary` resource group appea
 - For cross-region access to the HA system see Internal TCP/UDP Load Balancing, https://docs.cloud.google.com/load-balancing/docs/internal#client-access. The load balancer concepts are covered by `gcp-load-balancing`; the `gcloud compute` commands by `gcp-compute`.
 - Maintenance mode, `hdbnsutil -sr_register` and `HDB stop` run against a production SAP system; test in a non-production cluster first.
 - The source also shows example `crm status` / `pcs status` output with the `g-secondary` group; omitted.
+- Added (not in the official docs): the source creates the secondary health check on a new port but no firewall rule for it; the rule above reuses the load balancer page's `gcloud compute firewall-rules create` command (health check ranges `35.191.0.0/16` and `130.211.0.0/22`) with `secondary-healthcheck-port-num`.
 
 ## Related
 
