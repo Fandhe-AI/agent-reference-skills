@@ -11,7 +11,7 @@ Google Cloud (GCP) の SAP アプリケーション連携・データ統合ス�
 
 分割投入中: 以下の収録範囲は完成形の内容。分割投入中のため、未投入のカテゴリ（一覧は「タスク → カテゴリ マッピング」の表の直後）は後続 PR で追加する。現時点で収録済みのカテゴリは下記のツリーとマッピング表のもの。未投入の機能は、投入までは公式ドキュメント（https://docs.cloud.google.com/ ）を引く。
 
-参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP の solution guide には固有の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK のクラスリファレンス（`googcl_*`）も収録しない（下記「対象外」）。SAP 基盤側（SAP HANA・NetWeaver・Pacemaker HA・Agent for SAP・認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP）は姉妹スキル `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く）。
+参照本文は英語（公式ドキュメントの原語）。**本スキルは手書きのガイドのみで、機械生成ページ（gcloud・REST・IAM）は持たない。** SAP の solution guide には固有の IAM サービスページ・gcloud グループ・Discovery document が無い。ABAP SDK のクラスリファレンス（`googcl_*`）も収録しない（下記「対象外」）。SAP 基盤側（SAP HANA・NetWeaver・Pacemaker HA・Agent for SAP・認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP）は姉妹スキル `gcp-sap`。
 
 ## 重要な注意
 
@@ -106,7 +106,7 @@ skills/gcp-sap-apps/
 
 ## 他スキルとの使い分け
 
-- `gcp-sap`（分割投入中で未配布。それまでは公式ドキュメント https://docs.cloud.google.com/ を引く） — 姉妹スキル。SAP HANA・NetWeaver・Pacemaker HA（SLES / RHEL）・Google Cloud's Agent for SAP（Backint・ディスクスナップショット・監視）・SAP 認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP・SAP のバージョンライフサイクル表（`sap-overview`）。本スキルは SAP のアプリケーション連携・データ統合・AI・セキュリティ
+- `gcp-sap` — 姉妹スキル。SAP HANA・NetWeaver・Pacemaker HA（SLES / RHEL）・Google Cloud's Agent for SAP（Backint・ディスクスナップショット・監視）・SAP 認定マシンタイプ・Bare Metal Solution for SAP・RISE with SAP・SAP のバージョンライフサイクル表（`sap-overview`）。本スキルは SAP のアプリケーション連携・データ統合・AI・セキュリティ
 - `gcp-bigquery` — BigQuery 本体（データセット・テーブル・クエリ・BigQuery ML・Data Transfer）。BigQuery Connector for SAP・BigQuery Toolkit・BigQuery AI and ML SDK for ABAP（ABAP 側の呼び出し）は本スキル
 - `gcp-agent-platform` — Agent Platform（旧 Vertex AI）本体・Gemini の推論・RAG Engine・Vector Search・Agent Runtime。Agent Platform SDK for ABAP は本スキル（`abap-sdk-vertex-ai-*`）
 - `gcp-agent-platform-ml` — Agent Platform の ML 運用側（Feature Store・Model Registry・training・pipelines）。ABAP から Feature Store を呼ぶ手順は本スキル

@@ -55,12 +55,12 @@ Automatic function chaining lets you invoke multiple user-defined function modul
 
 #### Gemini
 
-Adapted (not in the official docs): the source reads `candidates[ 1 ]` without checking that the response has a candidate, which raises `cx_sy_itab_line_not_found` when the prompt is blocked, and calls `close( )` even when the constructor failed; the sample checks both.
+Adapted (not in the official docs): the source reads `candidates[ 1 ]` without checking that the response has a candidate, which raises `cx_sy_itab_line_not_found` when the prompt is blocked, and calls `close( )` even when the constructor failed; the sample checks both. The source's `gv_system_instruction` literal also spans two lines, which does not compile; it is closed on each line and joined with `&&`.
 
 ```abap
 gv_prompt = 'Get the air quality in my current location'.
-gv_system_instruction = 'You are a helpful weather assistant bot. You can
-turn find my location and get the weather information like temperature' &&
+gv_system_instruction = 'You are a helpful weather assistant bot. You can ' &&
+'turn find my location and get the weather information like temperature' &&
 'You can also alert me about EarthQuakes and Storm.' &&
 'You can also provide me information on Air Quality based on a location' &&
 'Do not perform any other tasks.'.
@@ -161,7 +161,7 @@ DATA(ls_response) = lo_response->get_all_function_calls( ).
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-function-calling (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Gemini 3.1 and Gemini 3.0 model names are copied exactly as the twin writes them; the thought signature reference is https://ai.google.dev/gemini-api/docs/thought-signatures. The model key `gemini-flash-2` in the chaining sample is the twin's example key and is not a model ID.
 - Omitted blocks: the Claude chaining sample (same code with `/goog/cl_model_claude( iv_model_key = 'claude' )`), and the Claude and Gemma end-to-end samples on the twin's "Code sample" section (the Gemma one uses `iv_api_key = mv_api_key`, an API key variable that the twin does not define; keep API keys out of ABAP source and in the client key configuration).
-- Suspected source errors left verbatim: the chaining sample uses `gt_parameters` before filling it and gives `Z_GET_CURRENT_AIR_QUALITY` the same description as `Z_GET_WEATHER_INFORMATION`; `lv_function_response` and `lv_model_response` are not declared; the string literal in `gv_system_instruction` spans two lines.
+- Suspected source errors left verbatim: the chaining sample uses `gt_parameters` before filling it and gives `Z_GET_CURRENT_AIR_QUALITY` the same description as `Z_GET_WEATHER_INFORMATION`; `lv_function_response` and `lv_model_response` are not declared. Corrected from the official docs: the string literal in `gv_system_instruction` spans two lines in the source; it is split into two literals joined with `&&` (a space is kept after `You can`), keeping the text as written.
 - The Gemma "disable chaining" and `GET_ALL_FUNCTION_CALLS` blocks are shown without the twin's leading blank line and indentation (blocks start on their first code line).
 - SAP function modules run with model-suggested parameters; chained calls run several of them in one request. Test chaining in a non-production SAP system first.
 - Boundary: Gemini model versions and the thought signature behavior are Agent Platform topics (gcp-agent-platform skill); the SDK only passes the value through.

@@ -112,6 +112,8 @@ Use the generative model invoker of the Agent Platform SDK for ABAP. Replace `MO
 
 Warning: the first statement in the `TRY` block below repeats the concatenation of step 2. If you run step 2 and this sample in sequence, `'Additional Context'` and the stock text are appended to `lv_prompt` twice. Run only one of the two concatenations (for example, delete the first line inside `TRY` here, or skip step 2).
 
+Adapted (not in the official docs): the source declares `DATA(lo_cx_sdk)` again in this `CATCH`, which is a duplicate declaration when the steps run in one program after step 1; the existing variable is reused.
+
 ```abap
 TRY.
   lv_prompt = lv_prompt && 'Additional Context' && lv_available_inventory.
@@ -122,7 +124,7 @@ TRY.
       cl_demo_output=>display( lv_model_response ).
 
   ENDIF.
-CATCH /goog/cx_sdk INTO DATA(lo_cx_sdk).
+CATCH /goog/cx_sdk INTO lo_cx_sdk.
   cl_demo_output=>display( lo_cx_sdk->get_text( ) ).
 
 ENDTRY.
@@ -147,6 +149,7 @@ ENDTRY.
 - Source inconsistency: `iv_search_key` (this page) vs `iv_search_name` (the Vector Search guide, vector-search-query page of abap-sdk-vertex-ai-search, twins `use-vector-search` for both editions). Both are kept as the sources write them.
 - The sample `lv_available_inventory` text is spelled `Avaiblable Stock = ` in the source and the placeholder `<SAP_PLANT_ID>` is written in ABAP source; both are kept verbatim.
 - Boundaries: Vector Search, Feature Store and Gemini models are covered by the gcp-agent-platform skill; BigQuery by gcp-bigquery; Cloud Storage by gcp-storage.
+- Adapted from the official docs: the step 3 sample catches into the `lo_cx_sdk` declared in step 1 (`CATCH /goog/cx_sdk INTO lo_cx_sdk`) instead of declaring `DATA(lo_cx_sdk)` a second time.
 - The source also shows a diagram, which is omitted.
 - Corrected from the official docs: in the stock lookup the source only displays a message when `BAPI_MATERIAL_AVAILABILITY` fails and has no `ELSE` for a missing `MARM` entry, so an empty stock text would still be added to the prompt; the sample above ends with `EXIT` on both paths.
 
