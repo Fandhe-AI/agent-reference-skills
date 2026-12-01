@@ -55,6 +55,8 @@ Automatic function chaining lets you invoke multiple user-defined function modul
 
 #### Gemini
 
+Adapted (not in the official docs): the source reads `candidates[ 1 ]` without checking that the response has a candidate, which raises `cx_sy_itab_line_not_found` when the prompt is blocked, and calls `close( )` even when the constructor failed; the sample checks both.
+
 ```abap
 gv_prompt = 'Get the air quality in my current location'.
 gv_system_instruction = 'You are a helpful weather assistant bot. You can
@@ -100,20 +102,26 @@ TRY.
     DATA(lo_response) = lo_model_key->set_auto_invoke_sap_function( abap_true
                                   )->generate_content( iv_prompt_text = gv_prompt ).
     DATA(ls_response) = lo_response->get_response( ).
-    /ui2/cl_json=>serialize(
-      EXPORTING
-        data   = ls_response-candidates[ 1 ]-content-parts           " Data to serialize
-      RECEIVING
-        r_json = DATA(lv_json_string)                 " JSON string
-    ).
-    IF lv_json_string IS NOT INITIAL.
-      CLEAR gv_output.
-      gv_output = lv_json_string.
+    IF ls_response-candidates IS INITIAL.
+      cl_demo_output=>display( 'The response has no candidates.' ).
+    ELSE.
+      /ui2/cl_json=>serialize(
+        EXPORTING
+          data   = ls_response-candidates[ 1 ]-content-parts           " Data to serialize
+        RECEIVING
+          r_json = DATA(lv_json_string)                 " JSON string
+      ).
+      IF lv_json_string IS NOT INITIAL.
+        CLEAR gv_output.
+        gv_output = lv_json_string.
+      ENDIF.
     ENDIF.
   CATCH /goog/cx_sdk INTO DATA(lo_cx_sdk).
   cl_demo_output=>display( lo_cx_sdk->get_text( ) ).
 ENDTRY.
-lo_model_key->close( ).
+IF lo_model_key IS BOUND.
+  lo_model_key->close( ).
+ENDIF.
 CLEAR lo_model_key.
 CLEAR lo_response.
 CLEAR ls_response.
@@ -149,6 +157,7 @@ DATA(ls_response) = lo_response->get_all_function_calls( ).
 
 ## Notes
 
+- Adapted from the official docs: the automatic function chaining sample checks that `ls_response-candidates` is not empty before reading `candidates[ 1 ]`, and calls `close( )` only when `lo_model_key` is bound.
 - Source: https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/vertex-ai-sdk/use-function-calling (on-premises or any cloud edition v1.15; retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Gemini 3.1 and Gemini 3.0 model names are copied exactly as the twin writes them; the thought signature reference is https://ai.google.dev/gemini-api/docs/thought-signatures. The model key `gemini-flash-2` in the chaining sample is the twin's example key and is not a model ID.
 - Omitted blocks: the Claude chaining sample (same code with `/goog/cl_model_claude( iv_model_key = 'claude' )`), and the Claude and Gemma end-to-end samples on the twin's "Code sample" section (the Gemma one uses `iv_api_key = mv_api_key`, an API key variable that the twin does not define; keep API keys out of ABAP source and in the client key configuration).

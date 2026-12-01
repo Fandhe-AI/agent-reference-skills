@@ -37,6 +37,8 @@ A Chat app can authenticate as the app itself (a service account, for automated 
 
 Messages are JSON-based; Chat apps can send text messages (plain text) and card messages (format, content and behavior of cards displayed in a space). Replace `CLIENT_KEY` (the client key configured for authentication), `TEXT_MESSAGE` and `SPACE_ID` (the ID of the Chat space, found in the URL when the space is open in a web browser).
 
+Adapted (not in the official docs): the source continues to `create_messages` after the constructor raised `/goog/cx_sdk`, which calls a method on an unbound reference; the program returns in that `CATCH` block.
+
 ```abap
 REPORT zsend_text_message.
 
@@ -52,6 +54,7 @@ TRY.
     DATA(lo_chat) = NEW /goog/cl_chat_v1( iv_key_name = lv_client_key ).
   CATCH /goog/cx_sdk INTO DATA(lo_excp).
     " Handle exception here
+    RETURN.
 ENDTRY.
 
 TRY.
@@ -103,6 +106,7 @@ Cards present titles, images, buttons and more; the source's example is a purcha
 
 ## Notes
 
+- Adapted from the official docs: the text message sample returns when creating `/goog/cl_chat_v1` raises `/goog/cx_sdk`, instead of calling `create_messages` on the unbound `lo_chat`.
 - Source: https://docs.cloud.google.com/sap/docs/architectures/abap-sdk/google-chat-apps-for-sap (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition: the page targets the on-premises or any cloud edition of ABAP SDK for Google Cloud. Design alternative from the source: the SAP BTP edition gives similar results by adapting the resources.
 - The text message sample is an indented code block in the source (not fenced); it is fenced here with the 4-space indent removed. The source's card message sample (about 95 lines building a `ZGOOG_IF_CHAT_CARDS_V2` card with `decorated_text` widgets) is omitted; the interactive page shows the card code with action buttons. The source also shows the Console steps for the Chat app and authentication, a space ID screenshot and diagrams, which are omitted.

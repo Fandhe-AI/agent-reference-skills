@@ -22,9 +22,7 @@ Use case: complying with data privacy regulations. The source names GDPR and DPD
 
 ### Before you begin
 
-- A Google Cloud account and project with billing enabled.
-- The SAP BTP edition of ABAP SDK for Google Cloud is installed and configured, and authentication to the Google Cloud APIs is set up.
-- The DLP API (`dlp.googleapis.com`) is enabled in the project.
+A Google Cloud account and project with billing enabled; the SAP BTP edition of ABAP SDK for Google Cloud installed and configured, with authentication to the Google Cloud APIs set up; and the DLP API (`dlp.googleapis.com`) enabled in the project.
 
 ### Rule configuration
 
@@ -60,7 +58,7 @@ A dedicated ABAP class or REST service that de-identifies PII with the rules abo
 
 Replacement: replaces a detected sensitive value with a specified surrogate value.
 
-Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, and a missing configuration clears the output and sets `ev_message`.
+Adapted (not in the official docs): the source sets `ev_output_value` in the `ELSE` branch of `is_success( lv_ret_code )` and returns the unmasked input when no configuration row is found; here the de-identified value is returned only on success, an SDK exception message is kept instead of being overwritten by the empty `lv_err_text`, and a missing configuration clears the output and sets `ev_message`. The source joins the `INSERT` statement and the next assignment on one line without a space; they are split onto two lines.
 
 ```abap
 DATA:    ls_input           TYPE /goog/cl_dlp_v2=>ty_055,
@@ -75,7 +73,8 @@ TRY.
    "As a developer, you need to read the configuration
     DATA(ls_dlp_config) = mt_dlp_config[ keyword = iv_input_type ].
         "Populate the input parameters to DLP API for replacement
-INSERT VALUE #( name = ls_dlp_config-infotype ) INTO TABLE ls_input-inspect_config-info_types.ls_transformations-primitive_transformation-replace_config-new_value-string_value  = 'REPLACEMENT_VALUE'.
+INSERT VALUE #( name = ls_dlp_config-infotype ) INTO TABLE ls_input-inspect_config-info_types.
+ls_transformations-primitive_transformation-replace_config-new_value-string_value  = 'REPLACEMENT_VALUE'.
 INSERT ls_transformations INTO TABLE ls_input-deidentify_config-info_type_transformations-transformations.
         ls_input-item-value = iv_input_value.
         "Call DLP API client stub
@@ -177,7 +176,7 @@ ENDTRY.
 
 Transmit the input from the source (an API call, a frontend UI application, a local file, a third party application or any other source) to the client service, which calls the proxy module:
 
-Adapted (not in the official docs): the source assigns `lv_output` to the business fields without checking the result; here `lv_output` and `ev_message` are cleared before each call and a field is updated only when the call returned a value without a message.
+Adapted (not in the official docs): the source assigns `lv_output` to the business fields without checking the result; here `lv_output` and `ev_message` are cleared before each call, processing returns before anything is saved when a call sets `ev_message`, and otherwise the field takes the result, including an empty value from a full redaction.
 
 ```abap
  DATA : lv_input  TYPE string,
@@ -190,7 +189,8 @@ lv_input = lv_email_address.
 CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'EMAIL'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_email_address-email_address = lv_output. ENDIF.
+IF ev_message IS NOT INITIAL. RETURN. ENDIF.
+ls_bupa_email_address-email_address = lv_output.
 
 "Masking: Replaces a number of characters of a sensitive value with a specified surrogate character, such as a hash (#) or asterisk (*).
 " - Phone Number
@@ -198,7 +198,8 @@ lv_input = lv_phone_number.
 CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value = lv_input iv_input_type = 'PHONE NUMBER'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_phone_number-phone_number = lv_output. ENDIF.
+IF ev_message IS NOT INITIAL. RETURN. ENDIF.
+ls_bupa_phone_number-phone_number = lv_output.
 
 "Replacement: Replaces a detected sensitive value with a specified surrogate value.
 " - Email ID
@@ -206,7 +207,8 @@ lv_input = lv_address_comm_remarks.
 CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'REMARKS'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_email_address-address_comm_remarks = lv_output. ENDIF.
+IF ev_message IS NOT INITIAL. RETURN. ENDIF.
+ls_bupa_email_address-address_comm_remarks = lv_output.
 
 "Crypto-based tokenization: Encrypts the original sensitive data value by using a cryptographic key. Sensitive Data Protection supports several types of tokenization,
 "including transformations that can be reversed, or "re-identified."
@@ -215,7 +217,8 @@ lv_input = lv_bank_account.
 CLEAR: lv_output, ev_message.
 zgoog_cl_dlp_proxy=>call_dlp( EXPORTING iv_input_value  = lv_input iv_input_type = 'BANK ACCOUNT'
                               IMPORTING ev_output_value = lv_output ev_message = ev_message ).
-IF ev_message IS INITIAL AND lv_output IS NOT INITIAL. ls_bupa_bank_details-bank_account = lv_output. ENDIF.
+IF ev_message IS NOT INITIAL. RETURN. ENDIF.
+ls_bupa_bank_details-bank_account = lv_output.
 ```
 
 After de-identification, the client service saves the data to the target storage, which can be a Cloud Storage service or your on-premises SAP system.
@@ -236,9 +239,8 @@ After de-identification, the client service saves the data to the target storage
 - Source: https://docs.cloud.google.com/sap/docs/architectures/abap-sdk/data-protection-with-cloud-dlp (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition: SAP BTP edition of ABAP SDK for Google Cloud (class reference: https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/reference/googcl_dlp_v2; not collected). Design alternative from the source: the on-premises or any cloud edition gives similar results and lets you keep the de-identified data in your on-premises SAP system.
 - The ABAP samples are indented code blocks in the source (not fenced); they are fenced here with the 4-space indent removed. The redaction and masking samples (same structure as replacement, with `redact_config` and `character_mask_config`) are omitted; the source's GitHub sample `GoogleCloudPlatform/abapsdk-btp-samples` under `src/zgoog_sdk_btp_dlp_recipe` deploys the full solution.
-- Source inconsistency: the rules sample assigns `lt_dlp_config`, while the proxy samples read `mt_dlp_config` (one comment mentions `lt_dlp_config`). Kept verbatim; the source gives no declaration for either.
-- Source inconsistency: the table column is spelled `common_alphabhet` in the configuration table and in the samples, while the DLP field is `common_alphabet`; the source's spelling is kept.
-- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. Corrected from the official docs: in the replacement and encryption samples the source runs `ev_message = lv_err_text` when `is_success( lv_ret_code )` is true and sets the output value in the `ELSE` branch, and both return `iv_input_value` unchanged when no configuration row matches; the samples above return the de-identified value only on success, and the call sample updates a field only when a value came back without a message.
+- Source inconsistency: the rules sample assigns `lt_dlp_config`, while the proxy samples read `mt_dlp_config` (one comment mentions `lt_dlp_config`). Kept verbatim; the source gives no declaration for either. The table column is spelled `common_alphabhet` in the configuration table and in the samples, while the DLP field is `common_alphabet`; the source's spelling is kept.
+- Source inconsistency: in the proxy-module call sample, the comments label the `EMAIL` call "Redaction ... Remarks" and the `REMARKS` call "Replacement ... Email ID", which do not match the configuration rules; the comments are kept as written. Corrected from the official docs: in the replacement and encryption samples the source runs `ev_message = lv_err_text` when `is_success( lv_ret_code )` is true and sets the output value in the `ELSE` branch, and both return `iv_input_value` unchanged when no configuration row matches; the samples above return the de-identified value only on success, and the call sample returns before the save when a call sets a message and otherwise stores the result, including an empty one.
 - The crypto-based sample prepends the text `Bank Account` to the value and removes `Bank Account` and `ACCOUNT(10):` from the result; the source gives no further explanation. The crypto key and wrapped key are shown as the placeholders `CRYPTO_KEY_NAME` and `WRAPPED_KEY_NAME`; see "create a crypto key and a wrapped key" in the Sensitive Data Protection documentation.
 - Boundaries: Sensitive Data Protection (DLP API, infoTypes, transformations) is covered by the gcp-sdp-fraud-defense skill; Cloud KMS wrapped keys by gcp-security. The source also shows a diagram, which is omitted.
 

@@ -17,11 +17,13 @@ Items to provide to Cloud Customer Care when you open a case for a problem with 
 
 The `es_raw` parameter holds the JSON response. The source's code snippet for displaying the API response in case of an error:
 
+Adapted (not in the official docs): the source ends the `DATA` declaration with a comma and calls `translate_translations` without parentheses or `CALL METHOD`, which does not compile; the declaration ends with a period and the call uses parentheses.
+
 ```abap
-DATA lv_response  TYPE string,
+DATA lv_response  TYPE string.
   TRY.
       lo_translate = NEW #( iv_key_name = 'DEMO_TRANSLATE' ).
-      lo_translate->translate_translations
+      lo_translate->translate_translations(
         EXPORTING
           is_input    = ls_input
         IMPORTING
@@ -29,7 +31,7 @@ DATA lv_response  TYPE string,
           es_output   = ls_output
           ev_ret_code = lv_ret_code
           ev_err_text = lv_err_text
-          es_err_resp = ls_err_resp.
+          es_err_resp = ls_err_resp ).
       IF lo_translate->is_error( lv_ret_code ) = abap_true.
         " Display API response in case of an error
         cl_demo_output=>display_json( lv_response ).
@@ -56,7 +58,7 @@ DATA lv_response  TYPE string,
 
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/getting-support-diag-info (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/getting-support-diag-info (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (section Handle errors returned by Google Cloud APIs); the block is copied unchanged, including the trailing comma after `TYPE string` as the source writes it.
+- Snippet taken from https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (section Handle errors returned by Google Cloud APIs); the source writes `DATA lv_response  TYPE string,` and `lo_translate->translate_translations EXPORTING ... es_err_resp = ls_err_resp.`; corrected here to a period and a parenthesized call so the snippet compiles. The other variables (`lo_translate`, `ls_input`, `ls_output`, `lv_ret_code`, `lv_err_text`, `ls_err_resp`, `lo_exception`) are not declared in the source.
 - Troubleshooting guides: SAP BTP edition https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/troubleshooting ; on-premises or any cloud edition https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/troubleshooting
 - Community: Cloud Forums https://discuss.google.dev/tags/c/google-cloud/14/abap-sdk . Contacting Customer Care: https://docs.cloud.google.com/sap/docs/getting-support
 - Support case handling for SAP on Google Cloud infrastructure is covered by the gcp-sap skill.
