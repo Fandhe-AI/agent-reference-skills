@@ -70,6 +70,7 @@ Resolution, IAM roles:
 1. Verify that the service account in your Client Key configuration has these roles for the target bucket:
    - **Storage Object Creator** (`roles/storage.objectCreator`): required to upload the JSON files.
    - **Storage Viewer** (`roles/storage.viewer`): required to verify the existence of the bucket and folder structure.
+   - A role that grants `storage.buckets.get` for the bucket check, such as Storage Legacy Bucket Reader (`roles/storage.legacyBucketReader`) on the target bucket, which grants `storage.buckets.get` (Storage Bucket Viewer, `roles/storage.bucketViewer`, also grants it but is in Beta); neither role above grants it.
 2. If a role is missing, grant it ("Grant or revoke multiple IAM roles using the Google Cloud console": https://docs.cloud.google.com/iam/docs/manage-access-service-accounts#multiple-roles-console).
 3. Restart the replication.
 
@@ -87,6 +88,7 @@ Resolution, Cloud Storage path:
 - The `/n/GOOG/R_SLT_SETTINGS` entry is the source's indented command line, shown as a fenced text block.
 - Deleting a Pub/Sub schema and editing mass transfer field mappings affect a running replication; try them in a non-production environment first.
 - Boundary: Pub/Sub schemas are covered by the gcp-messaging-workflows skill; IAM roles on Cloud Storage (`roles/storage.objectCreator`, `roles/storage.viewer`) and Cloud Storage buckets by gcp-storage; service accounts by gcp-foundation.
+- Corrected from the official docs: the source resolves a `storage.buckets.get` 403 with Storage Object Creator and Storage Viewer, but neither role includes `storage.buckets.get` (see the `storage` IAM page of the gcp-storage skill); the list adds a role that grants it.
 
 ## Related
 

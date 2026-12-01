@@ -76,6 +76,8 @@ To make sure the DMIS versions on the source and target systems are compatible f
 | CDC replication to BigQuery through Pub/Sub | BigQuery Data Editor; BigQuery Job User; Pub/Sub Editor |
 | File-based replication to Cloud Storage | Storage Object Creator; Storage Object Viewer |
 
+For file-based replication, the bucket existence check also needs `storage.buckets.get`, which neither Storage Object Creator nor Storage Object Viewer grants; add a role that grants it, such as Storage Legacy Bucket Reader (`roles/storage.legacyBucketReader`) on the target bucket, which grants `storage.buckets.get` (Storage Bucket Viewer, `roles/storage.bucketViewer`, also grants it but is in Beta).
+
 For CDC replication through Pub/Sub the Pub/Sub service agent also needs BigQuery Data Editor, Pub/Sub Publisher and Pub/Sub Subscriber. Role references: https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.dataEditor, https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.jobUser, https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub#pubsub.editor, https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub#pubsub.publisher, https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub#pubsub.subscriber, https://docs.cloud.google.com/storage/docs/access-control/iam-roles#standard-roles.
 
 ## Notes
@@ -89,6 +91,7 @@ For CDC replication through Pub/Sub the Pub/Sub service agent also needs BigQuer
 - Further reading from the source: https://docs.cloud.google.com/iam/docs/service-accounts, https://docs.cloud.google.com/docs/authentication/production, https://docs.cloud.google.com/iam/docs/best-practices-service-accounts, https://docs.cloud.google.com/bigquery/docs/authentication, https://docs.cloud.google.com/bigquery/docs/data-governance, https://docs.cloud.google.com/compute/docs/access/service-accounts, https://docs.cloud.google.com/compute/docs/access/create-enable-service-accounts-for-instances.
 - Solution accelerators for SAP data modeling in BigQuery: Google Cloud Cortex Framework (https://cloud.google.com/solutions/cortex).
 - Boundary: IAM roles and service accounts in general are covered by the gcp-foundation skill; BigQuery by gcp-bigquery; Pub/Sub by gcp-messaging-workflows; Cloud Storage by gcp-storage; VPC Service Controls by gcp-security; the SAP on Google Cloud version lifecycle (including BigQuery Connector for SAP 2.0 / 2.1) is in the sap-overview category of the gcp-sap skill (https://docs.cloud.google.com/sap/docs/sap-on-gc-versions).
+- Corrected from the official docs: the file-based replication roles in the source (Storage Object Creator, Storage Object Viewer) do not include `storage.buckets.get`, which the connector's bucket check needs (troubleshooting page and the `storage` IAM page of the gcp-storage skill); the page adds a role that grants it.
 
 ## Related
 

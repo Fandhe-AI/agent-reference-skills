@@ -8,10 +8,12 @@ The `SAP_WEBDISP` parser logs HTTP and HTTPS traffic passing through the SAP Web
 
 ## Signature / Usage
 
-Snippet taken from https://docs.cloud.google.com/sap/docs/secops/udm-mapping-overview (a UDM search; replace the log type with `SAP_WEBDISP` for this source):
+Snippet taken from https://docs.cloud.google.com/sap/docs/secops/udm-mapping-overview (a UDM search, adapted to this source):
+
+Adapted (not in the official docs): the overview's example filters on `principal.user.userid`, which none of the Web Dispatcher log formats below maps; no field is mapped by all five formats, so the search selects the `SAP_WEBDISP` log type only; add a condition on a field that your log format maps, such as `principal.hostname` (formats 1 to 3) or `metadata.description` (formats 4 and 5).
 
 ```text
-log_type = "SAP_SECURITY_AUDIT" and principal.user.userid = "ADMIN_USER"
+log_type = "SAP_WEBDISP"
 ```
 
 ## Options / Props
@@ -79,9 +81,10 @@ log_type = "SAP_SECURITY_AUDIT" and principal.user.userid = "ADMIN_USER"
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/secops/sap-webdisp-udm-mapping (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- The source page has no code block. The borrowed search is the overview page's example and is shown verbatim, with the log type of that example (`SAP_SECURITY_AUDIT`), not this source's `SAP_WEBDISP`.
+- The source page has no code block; the search above is adapted from the overview page's example.
 - Source wording: the log format 4 row says "SAP ICM process" although the page is about the Web Dispatcher; kept as written.
 - Ingestion of Web Dispatcher logs is in the `secops-for-sap` category (https://docs.cloud.google.com/sap/docs/secops/plan-log-ingestion).
+- Adapted from the official docs: the UDM search example borrowed from the mapping overview uses `SAP_SECURITY_AUDIT` and `principal.user.userid`; it is reduced to `log_type = "SAP_WEBDISP"` because no single UDM field is mapped by all five Web Dispatcher formats.
 
 ## Related
 

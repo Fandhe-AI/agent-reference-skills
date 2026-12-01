@@ -26,8 +26,11 @@ docker pull IMAGE_PATH
 
 Stop the running collector gracefully:
 
+Adapted (not in the official docs): `docker rm sap-telemetry-collector` is added after `docker stop`; a stopped container keeps its name, so the following `docker run --name sap-telemetry-collector` would fail with a name conflict.
+
 ```bash
 docker stop sap-telemetry-collector
+docker rm sap-telemetry-collector
 ```
 
 Restart it with the exact same `docker run` command, environment variables and volume mounts as the initial setup. The block below is the external-host form (the source's update step shows only this form). If the collector runs on a Google Cloud host with an attached service account, restart it with the Google Cloud command from "Run the collector container" below (no `-v` mount and no `GOOGLE_APPLICATION_CREDENTIALS`):
@@ -59,7 +62,7 @@ Then provide a service account key or configure Workload Identity Federation. Fo
 sudo mv /path/to/downloaded-key.json /etc/sap-collector/creds.json
 ```
 
-For Workload Identity Federation, configure it to authenticate using an external identity provider instead (no key file).
+For Workload Identity Federation, configure it to authenticate using an external identity provider instead (no key file). The container still reads its credentials from `GOOGLE_APPLICATION_CREDENTIALS=/tmp/keys/creds.json`: save the Workload Identity Federation credential configuration file as `/etc/sap-collector/creds.json`, and make the external credential it references (for example a token file) available inside the container at the path that the configuration names, such as with an additional read-only `-v` mount; host-level credential settings are not inherited by the container.
 
 ### Run the collector container
 
@@ -123,6 +126,8 @@ Lease lock: to ensure only one collector instance pulls logs at a time, the coll
 - The two source pages carry the same text for these steps.
 - Source inconsistency: this deployment guide says "a standard Linux distribution, such as Debian 11 or 12", while the planning guide's requirements table (see `overview-and-planning.md`) lists "Debian 11 or later, Ubuntu 22.04 or later" as the supported OS for the log collector and agents. Both are kept as written; check the planning guide's table if you plan to use Ubuntu or a newer Debian.
 - Boundary: Cloud Storage is covered by `gcp-storage`; service accounts and Workload Identity Federation by `gcp-foundation`.
+- Adapted from the official docs: the update steps stop the container and run it again with the same `--name`; `docker rm` is added between them because `docker stop` does not remove the container.
+- Added (not in the official docs): with Workload Identity Federation the `docker run` command still points `GOOGLE_APPLICATION_CREDENTIALS` to `/tmp/keys/creds.json`, so the page says to store the credential configuration file there and to make its external credential source reachable from the container. Creating a credential configuration is covered by the gcp-foundation skill.
 
 ## Related
 
