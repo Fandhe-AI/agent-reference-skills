@@ -144,7 +144,7 @@ hdbnsutil -sr_register \
    --operationMode=logreplay
 ```
 
-8. Verify that the standby database is fully synchronized, then as root leave maintenance mode.
+8. On the standby node, as `SIDadm`, start SAP HANA (`HDB start`); registration does not start it. Then verify that the standby database is fully synchronized, and as root leave maintenance mode.
 
 #### SLES
 
@@ -164,7 +164,7 @@ pcs property set maintenance-mode=false
 2. Run `hanadiskrestore` (above) on the primary instance.
 3. On the primary instance disable system replication (`hdbnsutil -sr_disable`).
 4. On the primary instance, where step 2 restored the disks, recover the database (snapshot time or point in time, above). The source writes "On the DR instance" for this step; see Notes.
-5. On the primary instance run `hdbnsutil -sr_enable --name=PRIMARY_SITE_NAME`, register the standby instance with the same `hdbnsutil -sr_register` options as in the HA procedure, and verify that the standby is fully synchronized.
+5. On the primary instance run `hdbnsutil -sr_enable --name=PRIMARY_SITE_NAME`, register the standby instance with the same `hdbnsutil -sr_register` options as in the HA procedure, start SAP HANA on the standby instance (`HDB start` as `SIDadm`), and verify that the standby is fully synchronized.
 
 ### Scale-out system without host auto-failover
 
@@ -231,6 +231,7 @@ mount -av
 - SAP HANA `RECOVER DATABASE` statement: https://help.sap.com/docs/SAP_HANA_PLATFORM/4fe29514fd584807ac9f2a04f6754767/c4205f73bb571014ba46d209981bc1f5.html?version=2.0.00#example%3A
 - Compute Engine disks and KMS keys belong to the gcp-compute and gcp-security skills.
 - Adapted from the official docs: the point-in-time tenant example in the source is `RECOVER DATABASE FOR TENANT_SID UNTIL TIMESTAMP '2099-12-31 12:00:00' CLEAR LOG USING SNAPSHOT`; a future timestamp means recovery to the most recent state, so the example uses the same `'YYYY-MM-DD HH:MM:SS'` placeholder as the system database.
+- Added to the official procedure: the source stops SAP HANA on both nodes, re-registers the standby and then verifies synchronization without a step that starts SAP HANA on the standby; the HA and DR procedures above start it with `HDB start` after registration, because `hdbnsutil -sr_register` does not start the database.
 
 ## Related
 
