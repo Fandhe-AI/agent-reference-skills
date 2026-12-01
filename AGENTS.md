@@ -66,7 +66,11 @@ Fandhe-AI/actions の reusable workflow を `@latest` で呼び出す wrapper）
   モデルの protocol と `http` trait から組んだ要求行を fence にしてよい。直前に
   `Generated example (not in the official docs): ...` 行を置く。中身はメソッド・URI・`X-Amz-Target`、
   awsQuery / ec2Query の `Action=<operation>&Version=<API version>` だけとし、利用者の値や本文は入れない。
-  (2) `iam-actions` ページは、そのサービス自身のドキュメントにポリシー例が無い場合に限り fence を省いてよい。
+  (2) `iam-actions` ページは、そのサービス自身のドキュメントにポリシー例が無い場合に限り fence を省いてよい
+  （出典の Service Authorization Reference はアクション・リソース型・condition key の表だけでコードを含まず、
+  ポリシー例が見つかるサービスは標本で約半数（30 prefix 中 14）。残りは無関係なページからの借用か捏造でしか
+  fence を満たせず、どちらも禁止のため。免除するのは fence の有無だけで、例があるサービスは必ず
+  `Snippet taken from <URL>` で載せ、無関係な借用は P1 のまま）。
   この 2 つの範囲を超える生成（値・本文・ポリシー JSON を作る等）は P0 で指摘する
 - **言語規約（P1）**: description・エージェント定義は日本語、リファレンス本文は
   出典公式ドキュメントの言語（通常は英語。fandhe-frontend / fandhe-backend は日本語）
