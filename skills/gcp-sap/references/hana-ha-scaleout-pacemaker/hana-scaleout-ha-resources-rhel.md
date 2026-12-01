@@ -130,7 +130,7 @@ Adapted (not in the official docs): `majoritymaker` replaced with `majority-make
 
 ### Install a listener (HAProxy)
 
-On the master instance of the primary and secondary systems as root install HAProxy as the TCP listener and edit its configuration: in the **defaults** section set `mode` to `tcp`, and after it add a `listen healthcheck` section whose `bind` port is the port used for the health check (the example uses `60000`); `healthcheck-port-num` is the same port as `HEALTHCHECK_PORT_NUM` / `HLTH_CHK_PORT_NUM` on the load balancer page.
+On the master instance of the primary and secondary systems as root install HAProxy as the TCP listener and edit its configuration: in the **defaults** section set `mode` to `tcp`, and after it add a `listen healthcheck` section whose `bind` port is the port used for the health check (the example uses `60000`); `healthcheck-port-num` is the same port as `HEALTHCHECK_PORT_NUM` / `HLTH_CHK_PORT_NUM` on the load balancer page. With firewalld active, the health check probes reach HAProxy only if the port is allowed in firewalld on these hosts (the `firewall-cmd --permanent --add-port=HLTH_CHK_PORT_NUM/tcp` step on the load balancer page).
 
 ```console
 # yum install haproxy
@@ -224,6 +224,7 @@ pcs resource cleanup
 - Adapted from the official docs: the source's location constraints use `majority-maker-name` for the RHEL 8.0 and later SAPHana clone but the literal `majoritymaker` elsewhere; all four now use the placeholder. The source's RHEL 7.6 order constraint ends `rsc_SAPHana_SID_HDBinstNr-master` while the master/slave resource is `msl_rsc_SAPHana_SID_HDBinstNr`; the constraint uses the created name. Suspected source inconsistency kept verbatim: the SAPHanaTopology / SAPHanaController resources use `HDBinstNr` while the example outputs show `HDB00` / `00`. The source's constraint output example shows the constraints `Disabled on: majority-maker (score:-INFINITY)`.
 - For the `IPaddr2` resource use the loopback interface (`lo`) instead of a static interface name like `ethX` or `ensX`, so the cluster is future compatible and supports the `systemd` dynamic NIC naming convention.
 - The source also shows example outputs of `pcs resource config` / `show`, `pcs constraint`, `crm_mon -A1` (RHEL 8.0 and later and RHEL 7.6 and later) and the console screenshots for the load balancer health; not repeated here.
+- Adapted from the official docs: the pointer to the firewalld rule for the health check port in the HAProxy step. It builds on the RHEL guide's Pacemaker step "In the RHEL-for-SAP images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic", which runs only `firewall-cmd --permanent --add-service=high-availability`; the health check port is allowed on the load balancer page.
 - Boundary: the load balancer health status in the console is `gcp-load-balancing`; HAProxy and Pacemaker documentation belong to their vendors.
 
 ## Related

@@ -161,7 +161,7 @@ Exit maintenance mode and check the status; a `g-secondary` resource group appea
 - For cross-region access to the HA system see Internal TCP/UDP Load Balancing, https://docs.cloud.google.com/load-balancing/docs/internal#client-access. The load balancer concepts are covered by `gcp-load-balancing`; the `gcloud compute` commands by `gcp-compute`.
 - Maintenance mode, `hdbnsutil -sr_register` and `HDB stop` run against a production SAP system; test in a non-production cluster first.
 - The source also shows example `crm status` / `pcs status` output with the `g-secondary` group; omitted.
-- Added (not in the official docs): the source creates the secondary health check on a new port but no firewall rule for it; the rule above reuses the load balancer page's `gcloud compute firewall-rules create` command (health check ranges `35.191.0.0/16` and `130.211.0.0/22`) with `secondary-healthcheck-port-num`.
+- Adapted from the official docs: the source step "Create a Compute Engine health check" (`gcloud compute health-checks create tcp secondary-health-check-name --port=secondary-healthcheck-port-num ...`) says "The port should be different from the one configured for the health check used for the HANA primary system access" but creates no firewall rule for it; the rule above reuses the load balancer page's `gcloud compute firewall-rules create` command (health check ranges `35.191.0.0/16` and `130.211.0.0/22`) with `secondary-healthcheck-port-num`.
 
 ## Related
 

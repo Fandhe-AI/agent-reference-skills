@@ -150,8 +150,10 @@ clone cln_SAPHanaFileSystem_SID_HDBINST_NUM rsc_SAPHanaFileSystem_SID_HDBINST_NU
 
 On the primary host as `SID_LCadm` check that replication is active, then as root take the cluster out of maintenance mode (if prompted to remove "maintenance", enter `y`), wait 15 seconds and check the cluster status:
 
+Adapted (not in the official docs): `$DIR_INSTANCE` is quoted (`"${DIR_INSTANCE}"`).
+
 ```console
-# python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
+# python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 ```
 
 ```console
@@ -184,6 +186,7 @@ An active, properly configured cluster (example with seven nodes: six SAP HANA h
 - For the `IPaddr2` resource use the loopback interface (`lo`) instead of a static interface name like `ethX` or `ensX`, so the cluster is future compatible and supports the `systemd` dynamic NIC naming convention.
 - The source shows `crm status` output for 15 SP5 or earlier (21 resources) and for 15 SP6 / 16 or later (30 resources); only the summary above is kept. The SAPHana block for 15 SP5 or earlier uses `Master` / `Slave` roles; 15 SP6 or later uses `Promoted` / `Unpromoted`.
 - Boundary: the VIP and load balancer are Google Cloud resources covered by `gcp-compute` / `gcp-load-balancing`; SUSE tooling documentation is the vendor's.
+- Adapted from the official docs: shell variables in the commands (`$DIR_INSTANCE` and others) are quoted.
 
 ## Related
 

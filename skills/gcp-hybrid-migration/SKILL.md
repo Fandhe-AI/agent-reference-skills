@@ -153,7 +153,7 @@ skills/gcp-hybrid-migration/
 次は収録していない。必要なときは公式ドキュメントを確認する（https://docs.cloud.google.com/ 配下）。
 
 - Google Distributed Cloud air-gapped — 対象外（`gcp-gke` の software only の方針と揃える）
-- SAP on Google Cloud（ABAP SDK を含む）— 後日の `gcp-sap` の候補で、本スキルには入れない
+- SAP on Google Cloud — SAP HANA・NetWeaver・HA・Agent for SAP は `gcp-sap`、ABAP SDK・BigQuery Connector for SAP は `gcp-sap-apps` が担当する（Migration Center の SAP のサイジングは本スキル）
 - AWS の製品対の移行のうち Amazon S3・AWS Lambda・Amazon RDS / Aurora — 収録は EC2 と EKS のみ
 - `endpointsportal`（Cloud Endpoints Portal、2023-03-21 に終了）・`rapidmigrationassessment`（Rapid Migration Assessment API、2025-06-30 に終了）・`mps` 等、docs が無い、または終了済みの API
 - Database Migration Service — `gcp-databases-relational`

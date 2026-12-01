@@ -40,6 +40,15 @@ The first command is for a single-database-container system; the next two are fo
 
 ### Enable SAP HANA system replication
 
+On RHEL the OS firewall service (firewalld) is active by default in the RHEL-for-SAP images provided by Google Cloud, so system replication between the sites is blocked until its ports are allowed. Before you enable system replication, allow the SAP HANA ports for your instance number on all SAP HANA hosts of both sites from the other hosts' addresses (SAP's [TCP/IP Ports of All SAP Products](https://help.sap.com/viewer/575a9f0e56f34c6e8138439eefc32b16/2.0/en-US/616a3c0b1cc748238de9c0341b15c63c.html)); the Pacemaker cluster page refers back to this step.
+
+Adapted (not in the official docs): an example firewalld rich rule that allows one SAP HANA port range from one source range, run as root on every RHEL SAP HANA host; repeat it per source range and port range.
+
+```console
+# firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="SOURCE_CIDR" port port="HANA_PORT_RANGE" protocol="tcp" accept'
+# firewall-cmd --reload
+```
+
 On the primary host as `SID_LCadm`, run `> hdbnsutil -sr_enable --name=PRIMARY_HOST_NAME`. On the secondary host: as `SID_LCadm` stop SAP HANA with `> sapcontrol -nr INST_NUM -function StopSystem`; as root archive the existing SSFS data and key files, copy them from the primary host, then set ownership and permissions; as `SID_LCadm` register the secondary and start SAP HANA with `> sapcontrol -nr INST_NUM -function StartSystem`.
 
 ```console
@@ -81,8 +90,10 @@ PRIMARY_HOST_NAME:/usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY \
 
 Validate on the primary host as `SID_LCadm`: for the `xsengine`, `nameserver` and `indexserver` services the `Secondary Active Status` is `YES` and the `Replication Status` is `ACTIVE`; the `overall system replication status` shows `ACTIVE`.
 
+Adapted (not in the official docs): `$DIR_INSTANCE` is quoted (`"${DIR_INSTANCE}"`).
+
 ```console
-$ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
+$ python "${DIR_INSTANCE}"/exe/python_support/systemReplicationStatus.py
 ```
 
 ### Enable the SAP HANA HA/DR provider hooks
@@ -161,7 +172,7 @@ ha_dr_saphanasr = info
 ha_dr_chksrv = info
 ```
 
-As root create a custom sudoers file with `> visudo -f /etc/sudoers.d/SAPHanaSR` (RHEL: `> visudo -f /etc/sudoers.d/20-saphana`) so `SID_LCadm` can access the cluster node attributes when the `srConnectionChanged()` hook method is called. Replace `SID_LC` with the SID in lowercase letters; for SLES 15 SP6 / 16 or later also replace `SITE_A` / `SITE_B` with the site names of the primary and secondary SAP HANA servers (view them with `crm_mon -A1 | grep site` as root on either server; this needs a running cluster, which the source creates only later, on the Pacemaker cluster page).
+As root create a custom sudoers file with `> visudo -f /etc/sudoers.d/SAPHanaSR` (RHEL: `> visudo -f /etc/sudoers.d/20-saphana`) so `SID_LCadm` can access the cluster node attributes when the `srConnectionChanged()` hook method is called. Replace `SID_LC` with the SID in lowercase letters; for SLES 15 SP6 / 16 or later also replace `SITE_A` / `SITE_B` with the site names of the primary and secondary SAP HANA servers (view them with `crm_mon -A1 | grep site` as root on either server; this needs a running cluster, which the source creates only later, on the Pacemaker cluster page). The site names are the `--name` values passed to `hdbnsutil -sr_enable` and `hdbnsutil -sr_register` above (`PRIMARY_HOST_NAME` and `SECONDARY_HOST_NAME`).
 
 #### SLES for SAP 15 SP5 or earlier
 
@@ -220,13 +231,11 @@ RHEL only: on the primary host as `SID_LCadm`, test the status the hook script r
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
-- These commands run as root or `SID_LCadm` against a production SAP system (`sr_enable`, `sapcontrol StopSystem`, `sudoers` changes); test them in a non-production cluster first.
-- Credentials: `-p SYSTEM_PASSWORD` puts the database password on the command line (shell history); the source shows only this form for `hdbsql`. Adapted from the official docs: the source copies the SSFS files with `scp -o StrictHostKeyChecking=no`; the option is removed so the host key is verified.
+- These commands run as root or `SID_LCadm` against a production SAP system (`sr_enable`, `sapcontrol StopSystem`, `sudoers` changes); test them in a non-production cluster first. Credentials: `-p SYSTEM_PASSWORD` puts the database password on the command line (shell history); the source shows only this form for `hdbsql`.
 - `action_on_lost` meanings and the `susChkSrv` man page: https://github.com/SUSE/SAPHanaSR/blob/main/man/susChkSrv.py.7. Source default differs by OS: `stop` (SLES 15 SP5 or earlier, RHEL) and `kill` (SLES 15 SP6 / 16 or later). RHEL: to implement the `chksrv.py` hook you need RHEL 8 for SAP SP6 or later.
-- Hooks on a pre-existing SAP HANA system with near-zero downtime: see the SAP HANA operations guide, https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide. After the cluster is configured, verify the SLES hook during a failover test: https://www.suse.com/support/kb/doc/?id=000019865 and https://www.suse.com/support/kb/doc/?id=000020845.
-- The procedure is the one SUSE / Red Hat recommend; instead of a drop-in file you can add the access directly to `/etc/sudoers`.
-- Adapted from the official docs: the hook steps in the source stop and start SAP HANA with `sapcontrol -nr 00` (instance number `00`) while the replication steps use `INST_NUM`; this page uses `INST_NUM` for both.
-- The source also shows the output of the backup commands (for example `0 rows affected (overall time 18.416058 sec; ...)`), and the SLES 16 or later variants of the hook and sudoers blocks, which are identical to 15 SP6 / SP7.
+- Hooks on a pre-existing SAP HANA system with near-zero downtime: see the SAP HANA operations guide, https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide. After the cluster is configured, verify the SLES hook during a failover test: https://www.suse.com/support/kb/doc/?id=000019865 and https://www.suse.com/support/kb/doc/?id=000020845. The procedure is the one SUSE / Red Hat recommend; instead of a drop-in file you can add the access directly to `/etc/sudoers`. The source also shows the output of the backup commands (for example `0 rows affected (overall time 18.416058 sec; ...)`), and the SLES 16 or later variants of the hook and sudoers blocks, which are identical to 15 SP6 / SP7.
+- Adapted from the official docs: the hook steps in the source stop and start SAP HANA with `sapcontrol -nr 00` (instance number `00`) while the replication steps use `INST_NUM`; this page uses `INST_NUM` for both. Shell variables in the commands (`$DIR_INSTANCE` and others) are quoted. The source copies the SSFS files with `scp -o StrictHostKeyChecking=no`; the option is removed so the host key is verified.
+- Adapted from the official docs: the RHEL firewalld rich rule before `hdbnsutil -sr_enable`. The RHEL guide says "In the RHEL-for-SAP images provided by Google Cloud, the OS firewall service is active by default" and allows only the `high-availability` service later, on the Pacemaker cluster page; without the SAP HANA ports, replication cannot reach `ACTIVE`. The VPC firewall rules of the deployment do not open the host firewall. The same step is on the scale-up system replication page (`hana-scaleup-ha-system-replication.md` in the `hana-ha-scaleup-pacemaker` category).
 - OS differences:
 
 | Item | SLES | RHEL |

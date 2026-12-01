@@ -8,12 +8,14 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 
 | Product | Owner skill | IAM service id |
 |---|---|---|
+| ABAP SDK for Google Cloud (on-premises or any cloud, SAP BTP) | `gcp-sap-apps` | — |
 | Access Approval | `gcp-security-compliance` | `accessapproval` |
 | Access Context Manager | `gcp-security` | `accesscontextmanager` |
 | Access Transparency | `gcp-security-compliance` | `axt` |
 | Actions | 対象外 | `actions` |
 | Advisory Notifications | `gcp-foundation` | `advisorynotifications` |
 | Agent Platform (Gemini Enterprise Agent Platform) (formerly Vertex AI) | `gcp-agent-platform` | `aiplatform` |
+| Agent Platform SDK for ABAP (formerly Vertex AI SDK for ABAP) | `gcp-sap-apps` | — |
 | Agent Search (formerly Vertex AI Search) | `gcp-agent-search` | `discoveryengine` |
 | AI Commerce Search API | `gcp-ai-apis` | `retail` |
 | AI Edge Portal | 対象外 | `aiedgeportal` |
@@ -46,11 +48,13 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Backup and Disaster Recovery | `gcp-storage` | `backupdr` |
 | Backup for GKE | `gcp-gke` | `gkebackup` |
 | Bare Metal Solution | `gcp-compute` | `baremetalsolution` |
+| Bare Metal Solution for SAP | `gcp-sap` | — |
 | Batch | `gcp-compute` | `batch` |
 | BigLake | `gcp-bigquery` | `biglake` |
 | BigLake (now Google Cloud Lakehouse) | `gcp-bigquery` | `biglake` |
 | BigQuery | `gcp-bigquery` | `bigquery` |
 | BigQuery Connection API | `gcp-bigquery` | `bigqueryconnection` |
+| BigQuery Connector for SAP | `gcp-sap-apps` | — |
 | BigQuery Continuous Query | `gcp-bigquery` | `bigquerycontinuousquery` |
 | BigQuery Data Policy | `gcp-bigquery` | `bigquerydatapolicy` |
 | BigQuery Data Transfer Service | `gcp-bigquery` | `bigquerydatatransfer` |
@@ -231,10 +235,12 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Google Cloud Support | `gcp-foundation` | `cloudsupport` |
 | Google Cloud VMware Engine | `gcp-vmware-engine` | `vmwareengine` |
 | Google Cloud Well-Architected Framework (formerly Architecture Framework) | `gcp-architecture` | — |
+| Google Cloud's Agent for SAP (Backint, disk snapshot, monitoring) | `gcp-sap` | — |
 | Google Distributed Cloud | `gcp-gke` | `gkeonprem` |
 | Google Earth | 対象外 | `earth` |
 | Google Earth Engine | 対象外 | `earthengine` |
 | Google Kubernetes Engine | `gcp-gke` | `container` |
+| Google SecOps for SAP | `gcp-sap-apps` | — |
 | Google Security Operations | 対象外 | `chronicle` |
 | Google Security Operations Service Management | 対象外 | `chroniclesm` |
 | Google Workspace add-ons | 対象外 | `gsuiteaddons` |
@@ -314,8 +320,10 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Resource Manager | `gcp-foundation` | `resourcemanager` |
 | Resource Settings | `gcp-foundation` | `resourcesettings` |
 | RISC Configuration Service | `gcp-security-compliance` | `riscconfigurationservice` |
+| RISE with SAP on Google Cloud | `gcp-sap` | — |
 | Route Optimization | 対象外 | `routeoptimization` |
 | SaaS Service Management | `gcp-devops` | `saasservicemgmt` |
+| SAP on Google Cloud (SAP HANA, SAP NetWeaver, HA, certified machine types) | `gcp-sap` | — |
 | SecLM | `gcp-agent-platform` | `seclm` |
 | Secret Manager | `gcp-security` | `secretmanager` |
 | Secure Source Manager | `gcp-devops` | `securesourcemanager` |
@@ -358,6 +366,7 @@ source: https://docs.cloud.google.com/iam/docs/roles-permissions
 | Vector Search | `gcp-agent-platform` | `vectorsearch` |
 | Vertex AI (now Agent Platform (Gemini Enterprise Agent Platform)) | `gcp-agent-platform` | `aiplatform` |
 | Vertex AI Agent Engine (formerly LangChain on Vertex AI) | `gcp-agent-platform` | `aiplatform` |
+| Vertex AI SDK for ABAP (now Agent Platform SDK for ABAP) | `gcp-sap-apps` | — |
 | Vertex AI Search (now Agent Search) | `gcp-agent-search` | `discoveryengine` |
 | Video Stitcher API | `gcp-media-apis` | `videostitcher` |
 | Vision AI | `gcp-ai-apis` | `visionai` |
@@ -375,7 +384,7 @@ grep -i "<product>" references/lookup/product-to-skill.md
 ## Notes
 
 - 329 IAM service ids as of 2026-11-14.
-- `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) that have no IAM service.
+- `—` in the IAM service id column marks design-guide entries (Architecture Center, Well-Architected Framework, enterprise foundations blueprint) and SAP solution guides that have no IAM service.
 - Source: https://docs.cloud.google.com/iam/docs/roles-permissions (retrieved 2026-11-14)
 
 ## Related

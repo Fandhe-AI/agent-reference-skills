@@ -12,20 +12,24 @@ How the ABAP SDK for Google Cloud passes error information to the calling progra
 
 When a Google Cloud API method is called from the SDK, `ev_ret_code` holds the return code or error code of the response, `ev_err_text` the error message (if any) and `es_raw` the raw error response if the call failed. Use `IS_SUCCESS`; in general `ev_ret_code = 2XX` means success, any other value means failure.
 
+Adapted (not in the official docs): the source writes `ELSE` without the closing period, which does not compile; `ELSE.` is used here.
+
 ```abap
 IF lo_client->is_success( ev_ret_code ).
    "Success: Implement custom code
-   ELSE
+   ELSE.
    "Handle the HTTP error status code
 ENDIF.
 ```
 
 Some Google Maps Platform APIs return an HTTP success status `2XX` with an error message and error status when called with invalid inputs. For such APIs, in addition to `ev_ret_code`, call `IS_STATUS_OK` after the API call:
 
+Adapted (not in the official docs): the source writes `ELSE` without the closing period, which does not compile; `ELSE.` is used here.
+
 ```abap
 IF lo_client->is_status_ok( ).
   "Success: Implement custom code
-  ELSE
+  ELSE.
   "Handle the HTTP error status code
 ENDIF.
 ```
@@ -34,11 +38,13 @@ ENDIF.
 
 Map the exporting parameter `es_raw` to a variable of type `String`: it holds a JSON response with detailed error messages and specific violations. View it in the ABAP debugger, or in a report program use `cl_demo_output=>display( lv_response )`; if the report runs in foreground mode use `cl_demo_output=>display_json( lv_response )`.
 
+Adapted (not in the official docs): the source ends the `DATA` declaration with a comma and calls `translate_translations` without parentheses or `CALL METHOD`, which does not compile; the declaration ends with a period and the call uses parentheses.
+
 ```abap
-DATA lv_response  TYPE string,
+DATA lv_response  TYPE string.
   TRY.
       lo_translate = NEW #( iv_key_name = 'DEMO_TRANSLATE' ).
-      lo_translate->translate_translations
+      lo_translate->translate_translations(
         EXPORTING
           is_input    = ls_input
         IMPORTING
@@ -46,7 +52,7 @@ DATA lv_response  TYPE string,
           es_output   = ls_output
           ev_ret_code = lv_ret_code
           ev_err_text = lv_err_text
-          es_err_resp = ls_err_resp.
+          es_err_resp = ls_err_resp ).
       IF lo_translate->is_error( lv_ret_code ) = abap_true.
         " Display API response in case of an error
         cl_demo_output=>display_json( lv_response ).
@@ -107,7 +113,7 @@ ENDTRY.
 - Source (on-premises or any cloud edition v1.15): https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source (SAP BTP edition v1.1): https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/developer (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Edition differences: the custom log object example and the `ZGOOG` / `ZABAP_SDK` log objects are in the on-premises source only; the SAP BTP source instead names `/GOOG/LOG_OBJECT` / `/GOOG/LOG_SUBOBJECT`, says the default log configuration is created in "Configure logging" (https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/install-config#configure_logging) and points to https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/troubleshooting#view_logs. The error-handling code, tables and `461` guidance are identical in both sources.
-- Suspected source error, kept verbatim: the "Capture and display" example ends the `DATA lv_response  TYPE string,` line with a comma before `TRY.`, and calls `lo_translate->translate_translations` without `CALL METHOD` or parentheses; treat it as an illustration. The same block calls `is_error`, while the other examples use `is_success`.
+- Corrected from the official docs: the source writes `ELSE` without a period in the `IS_SUCCESS` and `IS_STATUS_OK` examples, ends the "Capture and display" example's `DATA lv_response  TYPE string,` line with a comma before `TRY.`, and calls `lo_translate->translate_translations EXPORTING ... es_err_resp = ls_err_resp.` without `CALL METHOD` or parentheses; none of these compile, so this page uses `ELSE.`, `DATA lv_response  TYPE string.` and a parenthesized call (the same correction as `abap-sdk-getting-support-diag-info` in this skill). The "Capture and display" block calls `is_error`, while the other examples use `is_success`; this is kept verbatim. The other variables (`lo_translate`, `ls_input`, `ls_output`, `lv_ret_code`, `lv_err_text`, `ls_err_resp`, `lo_exception`) are not declared in the source.
 - Source inconsistency: the source writes `ev_error_text` in its error list and `ev_err_text` in its code; this page's body uses `ev_err_text`.
 - Logging configuration for the on-premises or any cloud edition is in `abap-sdk-install-config` of this skill (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/install-config#application_logging); typical SDK error messages and their resolution are in the troubleshooting guides (https://docs.cloud.google.com/sap/docs/abap-sdk/on-premises-or-any-cloud/latest/troubleshooting, https://docs.cloud.google.com/sap/docs/abap-sdk/btp/latest/troubleshooting).
 - Google API error model: https://docs.cloud.google.com/apis/design/errors. API-specific error documentation: Pub/Sub https://docs.cloud.google.com/pubsub/docs/reference/error-codes, Document AI https://docs.cloud.google.com/document-ai/docs/error-messages, Cloud Storage https://docs.cloud.google.com/storage/docs/troubleshooting#error_codes.

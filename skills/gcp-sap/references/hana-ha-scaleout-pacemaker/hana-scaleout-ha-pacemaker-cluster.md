@@ -66,6 +66,8 @@ On the Google-provided RHEL-for-SAP image some packages are installed but modifi
 # firewall-cmd --reload
 ```
 
+The `high-availability` service covers only the cluster's own traffic. SAP HANA SQL clients, system replication between the sites and the health check port (see the load balancer page) need their own firewalld rules; the system replication ports must already be allowed before system replication is enabled (see the system replication and hooks page), and the health check port is allowed on the load balancer page. Take any further ports for your instance number and tenant databases, such as those for client networks, from SAP's [TCP/IP Ports of All SAP Products](https://help.sap.com/viewer/575a9f0e56f34c6e8138439eefc32b16/2.0/en-US/616a3c0b1cc748238de9c0341b15c63c.html) and allow them only from the networks that need them, with the same kind of firewalld rich rule as on the system replication and hooks page.
+
 ```console
 # systemctl start pcsd.service
 # systemctl enable pcsd.service
@@ -206,6 +208,7 @@ Set up the `fence_gce` fencing devices, the Corosync restart delay after a fence
 | Cluster tool | `crm` (`crm cluster init` / `join`, SLES 12: `ha-cluster-init` / `ha-cluster-join`) | `pcs` (`pcs host auth`, `pcs cluster setup`) |
 | Cluster name | `hacluster` (property `cluster-name`) | `scale_out_hsr` (RHEL 8.0 and later), `hanascaleoutsr` (RHEL 7.6 and later) |
 
+- Adapted from the official docs: the paragraph after `firewall-cmd --reload` on what the `high-availability` service does not cover. It builds on the source step "In the RHEL-for-SAP images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic", which allows only that service; the system replication ports are allowed on the system replication and hooks page and the health check port on the load balancer page, and SAP's port list is linked from the Google Cloud SAP deployment guides.
 - Boundary: gcloud `compute` ssh by `gcp-compute`; IAP TCP forwarding (`--tunnel-through-iap`) by `gcp-security`.
 - Adapted from the official docs: the `nodes.txt` loops read `ZONE` and `HOST` with `read -r`, quote them, and no longer rely on word splitting of one variable.
 - Adapted from the official docs: the source's `totem` table also lists `secauth` with the value `off`, which disables authentication and encryption of all `totem` messages; that row is not reproduced as a setting here. Keep cluster message authentication as your OS vendor's documentation describes.

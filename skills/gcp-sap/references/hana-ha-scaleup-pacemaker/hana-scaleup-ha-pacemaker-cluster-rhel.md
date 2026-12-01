@@ -152,7 +152,7 @@ corosync-cmapctl
 - The source gives no `hacluster` password value; you set it at the `passwd hacluster` prompt.
 - Package installation, `passwd`, `pcs cluster setup` and `pcs cluster start --all` run as root and change a production cluster; test in a non-production cluster first.
 - Adapted from the official docs: the source's `corosync.conf` `totem` block includes `secauth: off`; the line is left out of the block here so that cluster message authentication is not turned off.
-- Added (not in the official docs): the source opens firewalld only for the `high-availability` service, which does not include SAP HANA SQL or system replication ports; the page points to SAP's port list (linked from the Google Cloud SAP deployment guides) and shows a firewalld rich rule limited to a source range. The port numbers depend on the instance number and tenants and are not listed here.
+- Adapted from the official docs: the RHEL guide's step "In the RHEL images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic" runs only `firewall-cmd --permanent --add-service=high-availability`, which does not include SAP HANA SQL or system replication ports; the page points to SAP's port list (linked from the Google Cloud SAP deployment guides) and shows a firewalld rich rule limited to a source range. The port numbers depend on the instance number and tenants and are not listed here.
 
 ## Related
 

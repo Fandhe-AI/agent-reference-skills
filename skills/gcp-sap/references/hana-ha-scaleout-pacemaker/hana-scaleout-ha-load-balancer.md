@@ -143,6 +143,13 @@ The backend instance groups don't register as healthy until the Pacemaker config
 $ sudo yum install -y socat
 ```
 
+Adapted (not in the official docs): if firewalld is running on the RHEL hosts (`sudo firewall-cmd --state` prints `running`), allow the health check port in firewalld before the test; the VPC firewall rule above does not open the host firewall (the permanent rule also covers the HAProxy listener that answers the health check later).
+
+```console
+$ sudo firewall-cmd --permanent --add-port=HLTH_CHK_PORT_NUM/tcp
+$ sudo firewall-cmd --reload
+```
+
 ```console
 $ sudo timeout 60s socat - TCP-LISTEN:HLTH_CHK_PORT_NUM,fork
 ```
@@ -163,6 +170,7 @@ Alternatively, if port 22 is open for SSH on the host VMs, temporarily change th
 - These commands change a production VPC and load balancer configuration; try them in a non-production project first. The firewall rule opens the health check port only to the Google health check ranges, as the source writes it.
 - The source also shows the console steps for the port 22 test and the example outputs of `addresses describe`, `instance-groups unmanaged list`, `health-checks describe` and `get-health`; not repeated here.
 - The SLES guide installs `socat` as root (`# zypper install -y socat`) and notes it is needed later for the cluster resources; the RHEL guide uses `yum` and installs HAProxy as the listener later (see the RHEL resources page).
+- Adapted from the official docs: on RHEL, `firewall-cmd --permanent --add-port=HLTH_CHK_PORT_NUM/tcp` and `firewall-cmd --reload` before the `socat` test. The step builds on the RHEL guide's Pacemaker step "In the RHEL-for-SAP images provided by Google Cloud, the OS firewall service is active by default. Configure the firewall service to allow high-availability traffic", which runs only `firewall-cmd --permanent --add-service=high-availability`, so the health check probes to the host's health check port would otherwise be blocked. The same step is on the scale-up load balancer page (`hana-scaleup-ha-load-balancer.md` in the `hana-ha-scaleup-pacemaker` category).
 - Boundary: gcloud `compute` commands, instance groups, backend services and forwarding rules are covered by `gcp-compute`; Cloud Load Balancing concepts by `gcp-load-balancing`; VPC firewall rules by `gcp-networking`.
 
 ## Related

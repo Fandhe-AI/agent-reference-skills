@@ -105,7 +105,7 @@ module "sap_hana" {
 | `sap_hana_shared_nfs_resource` | Map/Object | Optional. Deploys a Filestore instance that shares `/hana/shared`; give the file share name set in your `google_filestore_instance` resource (see the example above). `sap_hana` module version `202302060649` or later. |
 | `sap_hana_backup_nfs_resource` | Map/Object | Optional. Deploys a Filestore instance that shares `/hanabackup`; give the file share name set in your `google_filestore_instance` resource. `sap_hana` module version `202302060649` or later. |
 | `sap_hana_backup_size` | Integer | Optional. Size of `/hanabackup` in GB; if omitted or `0`, two times the total memory. Ignored when `sap_hana_backup_nfs` or `sap_hana_backup_nfs_resource` is set. |
-| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log` and `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. Disk size and IOPS can be overridden with advanced arguments listed in `/.terraform/modules/sap_hana/variables.tf` after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks via the advanced arguments. |
+| `disk_type` | String | Optional. Default disk type for `/hana/data`, `/hana/log` and `/usr/sap`: `hyperdisk-extreme`, `hyperdisk-balanced`, `pd-ssd`, `pd-balanced`, `pd-extreme`. Disk size and IOPS can be overridden with advanced arguments listed in `.terraform/modules/sap_hana/variables.tf` (in the Terraform working directory) after `terraform init`; test them in a non-production environment first. SAP HANA Native Storage Extension (NSE) needs larger disks via the advanced arguments. |
 | `worker_static_ips` | List(String) | Optional. Static IP addresses for the worker VMs, for example `[ "1.0.0.1", "2.3.3.4" ]`, assigned in order of instance creation; workers beyond the list get generated addresses. `sap_hana` module version `202306120959` or later. |
 
 ### Arguments with the same text as the scale-up page
@@ -121,6 +121,7 @@ The scale-out guide lists these `sap_hana` module arguments with the same text a
 - The source's text for `backup_disk_type` begins "For scale-up deployments"; it is listed in the scale-out guide unchanged.
 - Terraform creates real VMs, disks and Filestore instances that incur cost; try the configuration in a disposable project first.
 - Filestore and Compute Engine machine types belong to the gcp-storage and gcp-compute skills.
+- Corrected from the official docs: the source points to `/.terraform/modules/sap_hana/variables.tf` (an absolute path); `terraform init` places modules in `.terraform/modules/<module name>` under the working directory.
 
 ## Related
 
