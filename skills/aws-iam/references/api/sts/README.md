@@ -14,3 +14,4 @@
 | `GetScopedCredentials` | Returns a set of temporary security credentials that are scoped down from the caller's existing temporary security ... | [operations-1.md](operations-1.md#getscopedcredentials) |
 | `GetSessionToken` | Returns a set of temporary credentials for an Amazon Web Services account or IAM user. | [operations-1.md](operations-1.md#getsessiontoken) |
 | `GetWebIdentityToken` | Returns a signed JSON Web Token (JWT) that represents the calling Amazon Web Services identity or, if you set ... | [operations-1.md](operations-1.md#getwebidentitytoken) |
+| Data types | Structures, unions, enums and errors referenced by the operations of `sts`. | [shapes-1.md](shapes-1.md) |
