@@ -102,7 +102,16 @@ skills/gcp-sap/
     bare-metal-solution/           # Bare Metal Solution 上の HANA / NetWeaver
       README.md
       <page>.md
+    other-databases-planning/      # Oracle・ASE / MaxDB・Db2 の planning
+      README.md
+      <page>.md
     other-databases-deployment/    # Oracle・ASE・Db2 のデプロイ
+      README.md
+      <page>.md
+    other-databases-ha/            # MaxDB の RHEL HA クラスター
+      README.md
+      <page>.md
+    sap-operations-support/        # アラート・ホストエラー・VM 変更・診断情報・既知の問題・HA のトラブルシューティング
       README.md
       <page>.md
 ```
@@ -141,9 +150,12 @@ skills/gcp-sap/
 | Process Monitoring・HANA 監視メトリクス・Workload Manager 評価メトリクス（Agent for SAP 側の設定） | agent-for-sap-monitoring | [references/agent-for-sap-monitoring/README.md](references/agent-for-sap-monitoring/README.md) |
 | Agent for SAP の configure コマンド・ヘルスメトリクス・更新・アンインストール・診断情報・トラブルシューティング | agent-for-sap-operations | [references/agent-for-sap-operations/README.md](references/agent-for-sap-operations/README.md) |
 | Bare Metal Solution 上の HANA のバックアップ・メンテナンスイベント・NetWeaver の planning / デプロイ / HA | bare-metal-solution | [references/bare-metal-solution/README.md](references/bare-metal-solution/README.md) |
+| Oracle・SAP ASE・SAP MaxDB・IBM Db2 の planning | other-databases-planning | [references/other-databases-planning/README.md](references/other-databases-planning/README.md) |
 | Oracle・SAP ASE・IBM Db2 のデプロイ | other-databases-deployment | [references/other-databases-deployment/README.md](references/other-databases-deployment/README.md) |
+| SAP MaxDB の RHEL HA クラスターを構成したい | other-databases-ha | [references/other-databases-ha/README.md](references/other-databases-ha/README.md) |
+| SAP HA のアラートポリシー・ホストエラー・VM 構成変更・診断情報・既知の問題・HA のトラブルシューティング（`fence_gce` 移行、ILB のローカルルート等） | sap-operations-support | [references/sap-operations-support/README.md](references/sap-operations-support/README.md) |
 
-後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures` / `other-databases-planning` / `other-databases-ha` / `sap-operations-support`。収録済みのページは各カテゴリの README.md の索引で確認する
+後続 PR で投入するカテゴリ（分割投入中。投入後にツリーと上の表へ追加する）: `sap-overview` / `sap-reference-architectures`。収録済みのページは各カテゴリの README.md の索引で確認する
 
 ## 他スキルとの使い分け
 
@@ -158,7 +170,7 @@ skills/gcp-sap/
 - `gcp-bigquery` — BigQuery 本体。BigQuery Connector for SAP は `gcp-sap-apps`
 - `gcp-agent-platform` / `gcp-agent-platform-ml` — Agent Platform 本体と ML 運用。ABAP からの利用は `gcp-sap-apps`
 - `gcp-security` / `gcp-foundation` — Cloud KMS・Secret Manager・IAM の基盤・認証。SAP 向けの IAM ロール・サービスアカウントの前提は本スキル（`sap-overview/iam-for-sap.md`（後続 PR で投入）・`agent-for-sap-install`）
-- `gcp-observability` — Cloud Monitoring・Cloud Logging 一般。SAP 向けの定義済みアラートポリシーは本スキル（`sap-operations-support/alerting-policies.md`（後続 PR で投入））
+- `gcp-observability` — Cloud Monitoring・Cloud Logging 一般。SAP 向けの定義済みアラートポリシーは本スキル（`sap-operations-support/alerting-policies.md`）
 - `gcp-networking` / `gcp-load-balancing` — VPC・Cloud NAT・ILB の一般。SAP HA の VIP / ILB の構成手順は本スキル（`hana-ha-*`・`netweaver-ha-pacemaker`）
 - `gcp-services-index` — 製品名から担当スキルを引く索引
 - `gws` / `google-gemini-api` — Google Chat・Gemini Developer API は別スキル（SAP との連携は `gcp-sap-apps`）
