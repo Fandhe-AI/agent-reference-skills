@@ -37,14 +37,16 @@ To modify the **machine type**, compare each feature of the source and target co
 
 Create new disks from the existing ones and keep the existing disks until the migration is confirmed. High-level procedure for changing the type or size of attached disks:
 
+Adapted (not in the official docs): the source lists "resize the file system" as step 7, before "Restart the compute instance" (step 8), while the instance is stopped; the two steps are swapped so that the file system is resized on the running instance.
+
 1. Stop the SAP system.
 2. Stop the compute instance.
 3. Create snapshots of the Persistent Disk or Hyperdisk volumes that you modify (https://docs.cloud.google.com/compute/docs/disks/create-snapshots).
 4. Create new disks of the needed size and type from the snapshots (https://docs.cloud.google.com/compute/docs/disks/restore-snapshot). For SAP HANA, the new disks must meet the SAP HANA performance requirements (https://docs.cloud.google.com/sap/docs/sap-hana-planning-guide#persistent_disk_storage).
 5. Detach the original disks (they can be reattached for rollback).
 6. Attach the new disks.
-7. If the new disks are larger, resize the file system.
-8. Restart the compute instance.
+7. Restart the compute instance.
+8. If the new disks are larger, connect to the instance and resize the partition and file system (https://docs.cloud.google.com/compute/docs/disks/resize-persistent-disk).
 9. Restart the SAP system.
 10. Verify that the system runs as expected.
 11. Clean up resources you no longer need, such as disks and disk snapshots.
@@ -69,7 +71,7 @@ Create new disks from the existing ones and keep the existing disks until the mi
 - The source also lists the Compute Engine pages for changing disks: https://docs.cloud.google.com/compute/docs/disks/migrate-to-hyperdisk, https://docs.cloud.google.com/compute/docs/disks/modify-hyperdisks, https://docs.cloud.google.com/compute/docs/disks/modify-persistent-disk, https://docs.cloud.google.com/compute/docs/disks/resize-persistent-disk.
 - Compute Engine machine types, disks, snapshots, and images belong to the `gcp-compute` skill.
 - Stopping instances and detaching disks changes a production SAP system; test the procedure in a non-production environment first.
-- Source inconsistency: the disk procedure lists "resize the file system" (step 7) before "Restart the compute instance" (step 8), while the instance is stopped from step 2. The Compute Engine page the source links resizes the file system from an SSH session on the instance ("Click **SSH**. The browser opens a terminal connection to the instance.", https://docs.cloud.google.com/compute/docs/disks/resize-persistent-disk, section "Resize the file system and partitions", retrieved 2026-12-01), which needs the instance running. The steps are kept in the source's order.
+- Corrected from the official docs: the disk procedure lists "resize the file system" (step 7) before "Restart the compute instance" (step 8), while the instance is stopped from step 2. The Compute Engine page the source links resizes the file system from an SSH session on the instance ("Click **SSH**. The browser opens a terminal connection to the instance.", https://docs.cloud.google.com/compute/docs/disks/resize-persistent-disk, section "Resize the file system and partitions", retrieved 2026-12-01), which needs the instance running. The page restarts the instance first and resizes the file system after it.
 - The source's `gcloud compute instances describe INSTANCE_NAME` names no zone. The gcloud 593.0.0 help for `--zone` says: "If not specified, you might be prompted to select a zone (interactive mode only)." (https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/describe); add `--zone=ZONE` with the instance's zone when you run it in a script.
 
 ## Related

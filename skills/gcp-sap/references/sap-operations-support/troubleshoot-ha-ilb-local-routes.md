@@ -74,11 +74,14 @@ To apply the changes, either restart the VM or delete the local route as follows
 
 1. Delete the local route that sends traffic back:
 
+   Adapted (not in the official docs): the source deletes every `proto 66` route in one command (`sudo ip route del table local $(ip route show table local | grep "proto 66" | awk '{print $2}') dev eth0`), which passes several addresses to one `ip route del` when the node has more than one VIP; the routes are listed first and each VIP route is deleted by its address.
+
    ```bash
-   sudo ip route del table local $(ip route show table local | grep "proto 66" | awk '{print $2}') dev eth0
+   ip route show table local | grep "proto 66"
+   sudo ip route del table local IP_ADDRESS_OF_ILB dev eth0
    ```
 
-   The command pipes Linux commands together to delete the VIP from the local routing table. It identifies the IP address with `ip route show table local | grep "proto 66" | awk '{print $2}'` and pipes it into the actual delete command, `ip route del table local`.
+   Run the delete command once for each VIP that the first command lists (`IP_ADDRESS_OF_ILB` is the second field of the line).
 2. As root (for example after `sudo -i`; the source shows these two commands without `sudo`), restart the google guest agent. For guest agent version `20250901.00` or later:
 
    ```bash
@@ -118,6 +121,7 @@ Then attempt the `telnet` test again; the connection succeeds (`Connected to IP_
 - Corrected from the official docs: the source writes `systemctl google-guest-agent restart` for guest agent versions earlier than `20250901.00`; the guest agent page gives "systemctl restart google-guest-agent" for previous guest agent versions and "ggactl_plugin coreplugin restart" for version `20250901.00` or later (https://docs.cloud.google.com/compute/docs/images/manage-guest-agent, retrieved 2026-12-01).
 - Left out: the full `ip route show table local` output (a seven-line block) and the successful `telnet` output block; both are summarized in the text above. The remaining `ip route` and `telnet` outputs are shown as `text`; the `cache <local>` line keeps its angle brackets because it is output.
 - Load balancer backends and the internal passthrough Network Load Balancer belong to the `gcp-load-balancing` skill; the guest environment belongs to `gcp-compute`.
+- Adapted from the official docs: the source's `ip route del table local $(... | awk '{print $2}') dev eth0` expands every `proto 66` route into one unquoted command, which fails when a node has several VIPs (for example ASCS and ERS); the page lists the routes and deletes each VIP route by its address.
 
 ## Related
 

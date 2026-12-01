@@ -150,8 +150,10 @@ Once all four resources are started on the second node, execute `SetDatabaseProp
 
 On node b, manually start MaxDB and `x_server` to check they start properly:
 
+Adapted (not in the official docs): the source writes the user argument as `-u control, and password`, which the shell splits into separate arguments; it is written as `-u control,password`, the form of the source's `db_state` command.
+
 ```console
-# dbmcli -d SID -u control, and password db_online
+# dbmcli -d SID -u control,password db_online
 # x_server start
 ```
 
@@ -222,6 +224,7 @@ Reconnect to either host by SSH, change to root and enter `pcs status` to confir
 - The Db2 high-availability deployment guide is not collected (its steps use Deployment Manager only and Deployment Manager is covered by the `gcp-iac` skill): https://docs.cloud.google.com/sap/docs/sap-ibm-db2-ha-deployment-guide
 - Compute Engine regional disks and `gcloud compute` belong to `gcp-compute`.
 - The source's example `pcs status` outputs for fencing and the failover are summarized in text; the output blocks are omitted.
+- Corrected from the official docs: the `db_online` command's user argument `-u control, and password` is written as `-u control,password`, the form of the source's `db_state` command on the infrastructure page (https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel).
 
 ## Related
 

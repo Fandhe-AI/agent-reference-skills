@@ -22,7 +22,7 @@ The load balancer uses a listener on the health-check port of each host to deter
 # vi /etc/haproxy/haproxy.cfg
 ```
 
-In the **defaults** section change the `mode` to `tcplog`, and after the **defaults** section add a new section (the bind port is the same port that you used when you created the health check):
+In the **defaults** section set `mode tcp` and `option tcplog`, as in the source's resulting example below (the source's text says to change the `mode` to `tcplog`, but `tcplog` is an `option`, not a `mode` value; see Notes), and after the **defaults** section add a new section (the bind port is the same port that you used when you created the health check):
 
 ```text
 #---
@@ -143,7 +143,7 @@ Check the settings with `pcs resource defaults`, `pcs resource op defaults` and 
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the health check resource command is shown as `... timeout=20s —-group SAPMaxDB_Group` with an em dash before `-group`.
-- Source inconsistency: the text says to change the `mode` of the HAProxy **defaults** section to `tcplog`, while the source's resulting example shows `mode tcp` with `option tcplog`.
+- Corrected from the official docs: the source's text says to change the `mode` of the HAProxy **defaults** section to `tcplog`, while its resulting example shows `mode tcp` with `option tcplog`; `tcplog` is not a valid `mode` value, so the step follows the example (`mode tcp`, `option tcplog`).
 - Adapted from the official docs: `firewall-cmd --permanent --add-port=healthcheck-port-num/tcp` and `firewall-cmd --reload` are added. The source opens only `# firewall-cmd --permanent --add-service=high-availability` (https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel), while the HAProxy listener answers the Compute Engine health check on its own TCP port (harmless if the port was already allowed for the `socat` test on the load balancer page).
 - These commands run as root on a cluster that protects a production SAP system (`pcs resource move`, `pcs property set stonith-enabled`, `systemctl stop haproxy`); test them in a non-production cluster first.
 - Cloud Load Balancing is covered by the `gcp-load-balancing` skill.

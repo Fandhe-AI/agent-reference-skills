@@ -52,7 +52,7 @@ Connect to both instances by SSH and create the mount points (the source shows a
 # sudo mkdir -p /sapdb
 ```
 
-Create the file systems on the two additional disks with `mkfs` (the `/sapdb` file system is created once, because the regional disk is attached to only one VM), edit `/etc/fstab` on both nodes to always mount `/usr/sap/SID` at reboot, and manually mount `/sapdb` on the node where you install MaxDB.
+Create the file systems on the two additional disks with `mkfs` (the `/sapdb` file system is created once, because the regional disk is attached to only one VM), edit `/etc/fstab` on both nodes to always mount `/usr/sap/SID` at reboot, and manually mount `/sapdb` on the node where you install MaxDB. Create the `/sapdb` file system on an LVM logical volume after the LVM configuration below, as shown at the end of the next section.
 
 ### Modify the LVM configuration
 
@@ -79,6 +79,19 @@ When there are no VGs that are not managed by the cluster, add the parameter wit
 auto_activation_volume_list = [  ]
 ```
 
+On the VM with the regional disk attached, after the `system_id_source` change, create the volume group and logical volume that the cluster resources use (`vgname=sapdb`, `device=/dev/mapper/sapdb-sapdblv` and `fstype=ext4` on the cluster resources page), create the file system on the logical volume and mount it on `/sapdb` manually (not in `/etc/fstab`; the cluster mounts it later). Replace `REGIONAL_DISK_DEVICE` with the device of the regional disk, for example its `/dev/disk/by-id/google-...` link; `pvcreate` and `mkfs.ext4` erase it. `vgs -o+systemid` shows the system ID of the creating node:
+
+Adapted (not in the official docs): the source creates the `/sapdb` file system only "using `mkfs`" and has no LVM step, although its cluster resources expect the volume group `sapdb` and the logical volume `/dev/mapper/sapdb-sapdblv`; the standard LVM commands are added.
+
+```bash
+sudo pvcreate REGIONAL_DISK_DEVICE
+sudo vgcreate sapdb REGIONAL_DISK_DEVICE
+sudo vgs -o+systemid sapdb
+sudo lvcreate -l 100%FREE -n sapdblv sapdb
+sudo mkfs.ext4 /dev/mapper/sapdb-sapdblv
+sudo mount /dev/mapper/sapdb-sapdblv /sapdb
+```
+
 ### Install SAP MaxDB and SAP Host Agent
 
 Install on the VM with the regional disk attached (once only). Download SWPM, the SAP product installation media and the MaxDB installation media, install the SAP product and MaxDB according to the SAP installation guides, then check the MaxDB status as the `sidadm` user:
@@ -99,8 +112,10 @@ Check `x_server` and the SAP Host Agent:
 
 Once the installation is verified, stop the MaxDB instance and `x_server`:
 
+Adapted (not in the official docs): the source writes the user argument as `-u control, and password`, which the shell splits into separate arguments; it is written as `-u control,password`, the form of the source's `db_state` command.
+
 ```console
-# dbmcli -d SID -u control, and password db_offline
+# dbmcli -d SID -u control,password db_offline
 # x_server stop
 ```
 
@@ -135,8 +150,8 @@ Post-installation: update SAP MaxDB with the latest patches, install additional 
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-maxdb-ha-config-rhel (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the firewall command is shown as `$ gcloud compute firewall-rules create firewall-name` followed by a line `--direction=INGRESS --priority=1000 \` with no continuation after `firewall-name`.
-- Source inconsistency: the file system step says only to create the file systems "using `mkfs`" and to mount `/sapdb`, and the guide has no `pvcreate`, `vgcreate` or `lvcreate` step; the LVM settings below it, the cluster's `LVM-activate` resource (`vgname=sapdb`) and the `Filesystem` resource (`device=/dev/mapper/sapdb-sapdblv`) on the cluster resources page assume that `/sapdb` is on a logical volume in its own volume group.
-- Source inconsistency: the source writes the `dbmcli` user argument as `-u control,password` in the `db_state` command and as `-u control, and password` in the `db_offline` command (the cluster resources page has the same variant); both are kept verbatim. The first form is the usual `user,password` argument; the source does not explain the second.
+- Adapted from the official docs: the source's file system step says only to create the file systems "using `mkfs`" and to mount `/sapdb`, and the guide has no `pvcreate`, `vgcreate` or `lvcreate` step, while the cluster's `LVM-activate` resource (`vgname=sapdb vg_access_mode=system_id`) and `Filesystem` resource (`device=/dev/mapper/sapdb-sapdblv`, `fstype=ext4`) on the cluster resources page need that volume group and logical volume. The page adds `pvcreate`, `vgcreate sapdb`, `lvcreate -n sapdblv` and `mkfs.ext4` after the `system_id_source = "uname"` change; lvmsystemid(7) (https://man7.org/linux/man-pages/man7/lvmsystemid.7.html) states: "When a new VG is created, the system ID of the local host is recorded in the VG metadata. The creating host then owns the new VG, and LVM on other hosts will ignore it." Command syntax: https://man7.org/linux/man-pages/man8/vgcreate.8.html, https://man7.org/linux/man-pages/man8/lvcreate.8.html.
+- Corrected from the official docs: the source writes the `dbmcli` user argument as `-u control,password` in the `db_state` command and as `-u control, and password` in the `db_offline` command (and in the `db_online` command on the cluster resources page). The second form is split by the shell into separate arguments, so both commands use the `-u control,password` form of the `db_state` command.
 - `$` and `#` at the start of a line are prompts in the source, not part of the command. The source uses `#` also before the `sudo mkdir` commands and before the `dbmcli ... db_state` check that it says to run as the `sidadm` user, so the prompt does not always mean root.
 - To avoid unintentionally exposing VMs to the internet, the source recommends a NAT gateway, firewall rules that block all external access you do not require, a network tag per VM for routing and firewall rules, and creating the VMs without an external IP. Compute Engine instances typically need internet access to download Google Cloud's Agent for SAP; use Cloud NAT with at least 160 minimum ports per compute instance.
 - The sample command `dbmcli -d SID -u control,password db_state` and the `db_offline` command pass the `control` user's password on the command line, which can appear in shell history and process lists; the source's example output with a sample password is omitted.
