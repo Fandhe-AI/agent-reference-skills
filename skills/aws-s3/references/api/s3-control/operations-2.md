@@ -312,7 +312,7 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/lifecycleconfiguration` (success 200)
 - CLI: `aws s3control put-bucket-lifecycle-configuration`
 - boto3: `put_bucket_lifecycle_configuration` (client `s3control`)
-- IAM actions: `s3:PutLifecycleConfiguration`, `s3express:PutLifecycleConfiguration`
+- IAM actions: `s3-outposts:PutLifecycleConfiguration`
 
 Request (`PutBucketLifecycleConfigurationRequest`):
 
@@ -330,7 +330,7 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/policy` (success 200)
 - CLI: `aws s3control put-bucket-policy`
 - boto3: `put_bucket_policy` (client `s3control`)
-- IAM actions: `s3:PutBucketPolicy`
+- IAM actions: `s3-outposts:PutBucketPolicy`
 
 Request (`PutBucketPolicyRequest`):
 
@@ -349,7 +349,7 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/replication` (success 200)
 - CLI: `aws s3control put-bucket-replication`
 - boto3: `put_bucket_replication` (client `s3control`)
-- IAM actions: `s3:PutReplicationConfiguration`, `iam:PassRole`
+- IAM actions: `s3-outposts:PutReplicationConfiguration`
 
 Request (`PutBucketReplicationRequest`):
 
@@ -367,7 +367,7 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/tagging` (success 200)
 - CLI: `aws s3control put-bucket-tagging`
 - boto3: `put_bucket_tagging` (client `s3control`)
-- IAM actions: `s3:PutBucketTagging`
+- IAM actions: `s3-outposts:PutBucketTagging`
 
 Request (`PutBucketTaggingRequest`):
 
@@ -385,7 +385,7 @@ Response: none
 - HTTP: `PUT /v20180820/bucket/{Bucket}/versioning` (success 200)
 - CLI: `aws s3control put-bucket-versioning`
 - boto3: `put_bucket_versioning` (client `s3control`)
-- IAM actions: `s3:PutBucketVersioning`
+- IAM actions: not listed in the Service Authorization Reference
 
 Request (`PutBucketVersioningRequest`):
 
@@ -448,7 +448,7 @@ Response (`PutMultiRegionAccessPointPolicyResult`):
 - HTTP: `PUT /v20180820/configuration/publicAccessBlock` (success 200)
 - CLI: `aws s3control put-public-access-block`
 - boto3: `put_public_access_block` (client `s3control`)
-- IAM actions: `s3:PutBucketPublicAccessBlock`
+- IAM actions: `s3:PutAccountPublicAccessBlock`
 
 Request (`PutPublicAccessBlockRequest`):
 
@@ -657,7 +657,8 @@ Response: none
 ## Notes
 
 - Source: https://github.com/aws/api-models-aws/blob/5f67801665323ce243c208079783ed895324e99a/models/s3-control/service/2018-08-20/s3-control-2018-08-20.json (api-models-aws commit `5f67801665323ce243c208079783ed895324e99a`, 2026-11-30). Generated from the Smithy JSON AST; descriptions are the model's `smithy.api#documentation` converted from HTML (paragraphs and list items joined with `<br>`).
-- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation.
+- Source: https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html, https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3outposts.html (Service Authorization Reference, retrieved 2026-12-01 as the Markdown twin https://docs.aws.amazon.com/service-authorization/latest/reference/full.md; CC BY-SA 4.0). IAM actions are the "IAM action" entries of the operation in the section "API operations defined by ..."; "not listed" means the documentation does not map the operation (or, for the operations named in the next line, that its two statements disagree).
+- Checked against the actions table of the Service Authorization Reference: the "API operations defined by" entry of these operations lists actions whose own entries in the actions table link to an operation of another API (the reference lists same-named operations of several APIs under one entry), so that entry is not used. `PutBucketLifecycleConfiguration`: the entry lists `s3:PutLifecycleConfiguration`, `s3express:PutLifecycleConfiguration`, and the actions table links `s3:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html; `s3express:PutLifecycleConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketLifecycleConfiguration.html; shown instead: `s3-outposts:PutLifecycleConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketLifecycleConfiguration.html | `PutBucketPolicy`: the entry lists `s3:PutBucketPolicy`, and the actions table links `s3:PutBucketPolicy` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketPolicy.html; shown instead: `s3-outposts:PutBucketPolicy`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketPolicy.html | `PutBucketReplication`: the entry lists `s3:PutReplicationConfiguration`, `iam:PassRole`, and the actions table links `s3:PutReplicationConfiguration` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketReplication.html; shown instead: `s3-outposts:PutReplicationConfiguration`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketReplication.html | `PutBucketTagging`: the entry lists `s3:PutBucketTagging`, and the actions table links `s3:PutBucketTagging` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketTagging.html; shown instead: `s3-outposts:PutBucketTagging`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutBucketTagging.html | `PutBucketVersioning`: the entry lists `s3:PutBucketVersioning`, and the actions table links `s3:PutBucketVersioning` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketVersioning.html; shown as "not listed" because no action in the actions table links to this operation's own API Reference page | `PutPublicAccessBlock`: the entry lists `s3:PutBucketPublicAccessBlock`, and the actions table links `s3:PutBucketPublicAccessBlock` to https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutPublicAccessBlock.html; shown instead: `s3:PutAccountPublicAccessBlock`, which the actions table links to https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_PutPublicAccessBlock.html.
 - Source: https://github.com/boto/botocore/blob/ba3471b9469e977642d72aea8df476b4dd26b2d1/botocore/data/s3control/2018-08-20/service-2.json (botocore 1.44.15: tag object `5fcd9d76a0711fdd02f93b0a402971921fdc2d9d`, commit `ba3471b9469e977642d72aea8df476b4dd26b2d1`; Apache-2.0). boto3 method names are botocore's `xform_name(operation, "_")` for operations present in that file.
 - Not published: none for this service. The Service Authorization Reference JSON is used only for a local cross-check (it states no license); it maps no operation that the documentation leaves unmapped.
 - Source: https://docs.aws.amazon.com/cli/latest/reference/s3control/index.html (AWS CLI v2 command reference 2.42.7, retrieved 2026-12-01). CLI commands are shown only when the reference lists them.
