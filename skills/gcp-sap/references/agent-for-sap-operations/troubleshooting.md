@@ -116,8 +116,11 @@ google-cloud-sap-agent.service - Google Cloud Agent for SAP
 
 Resolution:
 
+Adapted (not in the official docs): `sudo systemctl daemon-reload` is added after the unit file edit so that systemd loads the changed unit before the restart.
+
 ```bash
 sudo sed -i 's~ /usr/sap~ -/usr/sap~g' /usr/lib/systemd/system/google-cloud-sap-agent.service
+sudo systemctl daemon-reload
 sudo systemctl restart google-cloud-sap-agent
 ```
 
@@ -152,6 +155,7 @@ chmod +x /usr/sap
 - SAP Notes the source lists for troubleshooting and support from SAP (an SAP S-user login is needed): [1642148 - FAQ: SAP HANA Database Backup & Recovery](https://launchpad.support.sap.com/#/notes/1642148), [2031547 - Overview of SAP-certified 3rd party backup tools and associated support process](https://launchpad.support.sap.com/#/notes/2031547), [2705632 - Support Process for Google Cloud Storage](https://launchpad.support.sap.com/#/notes/2705632).
 - The limited-scope list opens a lot: `logging.admin` and `devstorage.full_control` are broad scopes, and `source.read_write` grants source repository access; the source's recommended alternative is the single `cloud-platform` scope with access limited by IAM roles on the service account.
 - The RHEL repository file sets `gpgcheck=1` and `repo_gpgcheck=0` (repository metadata signatures are not checked). The sed, `chmod +x`, repository, and downgrade commands change a production SAP host as root; try them on a non-production system first.
+- Adapted from the official docs: the SLES 15 SP4 resolution edits the unit file and restarts the service without `systemctl daemon-reload`; the reload is added between them.
 - Cloud NAT is covered by the gcp-networking skill; access scopes and service accounts by gcp-compute and gcp-foundation.
 - The Console steps of the source (VM instance details, IAM & Admin) are summarized in one sentence each.
 

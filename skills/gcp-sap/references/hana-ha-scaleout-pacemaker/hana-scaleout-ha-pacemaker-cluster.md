@@ -152,7 +152,7 @@ The first sync command is for RHEL 8 and later, the second for RHEL 7.
 
 ### SLES: join all hosts to the cluster
 
-Join all other hosts, including the majority maker, to the cluster on the primary host (as root; SLES 15 first, SLES 12 second):
+Run the join command as root on each host other than the primary host, including the majority maker; `-c PRIMARY_HOST_NAME` joins the local host to the cluster that the primary host initialized (SLES 15 first, SLES 12 second). Running it on the primary host itself only fails with the error noted below:
 
 ```bash
 crm cluster join -y -c PRIMARY_HOST_NAME
@@ -162,7 +162,7 @@ crm cluster join -y -c PRIMARY_HOST_NAME
 ha-cluster-join -y -c PRIMARY_HOST_NAME
 ```
 
-Automated for all hosts in `nodes.txt` (ignore `ERROR: cluster.join: Abort: Cluster is currently active`, raised when joining the primary node to itself):
+Automated from one host over SSH for all hosts in `nodes.txt`, so each join runs on the host being joined (ignore `ERROR: cluster.join: Abort: Cluster is currently active`, raised when joining the primary node to itself):
 
 Adapted (not in the official docs): the source reads each `nodes.txt` line (`ZONE HOST`) into one variable `HOST` and relies on word splitting of the unquoted `--zone $HOST`; the loop reads `ZONE` and `HOST` separately with `read -r` and quotes them.
 
