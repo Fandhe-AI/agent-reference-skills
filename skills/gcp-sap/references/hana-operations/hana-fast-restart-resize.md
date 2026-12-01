@@ -24,7 +24,7 @@ After you increase or decrease the size of the Compute Engine instance that host
    sudo umount /hana/tmpfs2/SID
    sudo umount /hana/tmpfs3/SID
    ```
-4. For each new NUMA node create a directory and assign ownership of the new directories to the SAP HANA administrator user and group. `NEW_NUMA_NODE_INDEX_RANGE` is the index range that denotes the new NUMA nodes (resizing an `m2-ultramem-208` with four NUMA nodes `0..3` to an `m2-ultramem-416` with 8 NUMA nodes gives `4..7`); `SID_LC` is the SID in lowercase, for example `abc`:
+4. For each new NUMA node create a directory and assign ownership of the new directories to the SAP HANA administrator user and group. `NEW_NUMA_NODE_INDEX_RANGE` is the index range that denotes the new NUMA nodes, written as a shell brace expression including the braces (resizing an `m2-ultramem-208` with four NUMA nodes `0..3` to an `m2-ultramem-416` with 8 NUMA nodes gives `{4..7}`, so the command becomes `mkdir -pv /hana/tmpfs{4..7}/SID`; `4..7` without braces creates the single directory `/hana/tmpfs4..7/SID`); `SID_LC` is the SID in lowercase, for example `abc`:
 
    Adapted (not in the official docs): the source's last command, `chmod 777 -R /hana/tmpfs*/SID`, would make the Fast Restart directories writable by every local user and is left out; ownership and mode of the mounted `tmpfs` file systems are set with mount options below.
 
@@ -133,6 +133,7 @@ See SAP note 3439821 - How to know if SAP HANA database Fast Restart Option (FRO
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/manage-hana-fast-restart-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
+- Adapted from the official docs: the source gives the range as `4..7`; in `mkdir -pv /hana/tmpfsNEW_NUMA_NODE_INDEX_RANGE/SID` it must be a bash brace expression (`{4..7}`) to create one directory per new NUMA node.
 - Source inconsistency: the `mkdir` / `chown` block uses `NEW_NUMA_NODE_INDEX_RANGE` while the enable-procedure's placeholder is `NUMA_NODE_INDEX_RANGE`; this block is copied verbatim.
 - Corrected from the official docs: the decrease example writes `unmount` where the step's own command is `umount`; the fence uses `umount`.
 - Adapted from the official docs: the increase procedure unmounts `tmpfs0` to `tmpfs3` (step 3) but the source remounts only the new nodes (`tmpfs4` to `tmpfs7`); the remount of `tmpfs0` to `tmpfs3` in step 5 is added. `sudo mount -a` after the `/etc/fstab` step would also work but is not in the source, so it is not used.

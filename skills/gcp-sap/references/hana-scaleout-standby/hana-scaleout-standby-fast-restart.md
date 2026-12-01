@@ -10,7 +10,7 @@ SAP HANA Fast Restart reduces restart time when SAP HANA terminates while the op
 
 ### Manual steps
 
-Manual SLES guide: connect to the compute instance by SSH and, as the `SID_LCadm` user, stop the SAP HANA database before the steps below; after the last step (persistent memory for tables) start the SAP HANA database again as `SID_LCadm`. The Terraform guide's manual steps do not include this stop and start.
+Manual SLES guide: connect to the compute instance by SSH and, as the `SID_LCadm` user, stop the SAP HANA database before the steps below; start the SAP HANA database again as `SID_LCadm` after the `global.ini` step and before the persistent memory SQL (see the Notes: the source starts SAP HANA only after the SQL step). The Terraform guide's manual steps do not include this stop but tell you to restart SAP HANA after modifying `global.ini`.
 
 Display the NUMA topology (the source's example is an `m2-ultramem-208` VM with four NUMA nodes numbered 0-3):
 
@@ -59,7 +59,7 @@ mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G,uid=SIDADM_UID,gid=SAPSYS_GI
 
 If you change machine types and the number of NUMA nodes changes, modify the `tmpfs` file system and the `[persistence]` section of the SAP HANA INI file to match.
 
-Reference the `tmpfs` locations in the `[persistence]` section of `global.ini`, separated by semicolons (example for four NUMA nodes; an `m2-ultramem-416` would need eight memory volumes, 0..7), then restart SAP HANA:
+Reference the `tmpfs` locations in the `[persistence]` section of `global.ini`, separated by semicolons (example for four NUMA nodes; an `m2-ultramem-416` would need eight memory volumes, 0..7), then start (restart) SAP HANA as `SID_LCadm`, because the following SQL statement needs a running database:
 
 ```ini
 [persistence]
@@ -136,6 +136,7 @@ A successful initial run logs that it creates the `/hana/tmpfs*` directories and
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - The Terraform guide notes that deployments with the `sap_hana` or `sap_hana_ha` modules version `202309280828` or later, or the `manual_sap_hana_scaleup_ha` module, enable fast restart automatically; it does not name the `sap_hana_scaleout` module, and the `sap_hana_scaleout` arguments on the arguments page have no fast-restart option.
 - Source inconsistency: the Terraform guide runs the automation script with SAP HANA running (initial deployment, more NUMA nodes), while the manual SLES guide stops SAP HANA as `SID_LCadm` before the script and starts it afterwards; the body above keeps both and does not reconcile them.
+- Corrected from the official docs: the manual SLES guide stops SAP HANA as `SID_LCadm` first, then lists `ALTER TABLE TABLE_OR_PARTITION_NAME persistent memory ON immediate CASCADE` as step 7 and "As the `SID_LCadm` user, start the SAP HANA database" only as step 8, so the SQL would run against a stopped database. The Terraform guide says "Restart SAP HANA after modifying the `global.ini` file" before the same statement. This page starts SAP HANA before the SQL statement in both cases (source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-with-standby-nodes-manual-config-sles, retrieved 2026-12-01).
 - Source inconsistency: the Terraform guide's `/etc/fstab` example repeats `tmpfsSID1` for the `/hana/tmpfs2/SID` and `/hana/tmpfs3/SID` lines; the block above is the manual SLES guide's version (`tmpfsSID2`, `tmpfsSID3`), which matches the mount commands.
 - Adapted from the official docs: the source also runs `chmod 777 -R /hana/tmpfs*/SID` after the `chown`, which makes the Fast Restart directories world-writable; it is left out of the steps here. `-p 'PASSWORD'` puts the SYSTEM password on the command line and in the shell history; prefer `-s SECRET_NAME`.
 - The script, `mount`, `/etc/fstab` edits and `global.ini` changes run as root against SAP HANA hosts; test in a non-production system first. The source's `ALTER TABLE` statement enables persistent memory for a table and applies with `CASCADE`.

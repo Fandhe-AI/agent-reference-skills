@@ -63,8 +63,10 @@ EOF
 2. Sign in to your SAP HANA system and verify that the backups are available at the expected locations in the file system.
 3. Push or synchronize the backup files from `/hanabackup` to Cloud Storage. The sample script pushes data from `/hanabackup/data` and `/hanabackup/log` to the bucket in the form `NODE_NAME/DATA` or `LOG/YYYY/MM/DD/HH/BACKUP_FILE_NAME`, so you can identify files by the time they were copied. Run it at your OS bash prompt:
 
+Adapted (not in the official docs): the log loop selects files by the `log_backup` file name prefix instead of `COMPLETE_DATA_BACKUP` so that log backups are actually uploaded, and the `2>/dev/null` stderr redirect is removed so failures stay visible.
+
 ```bash
-python 2>/dev/null - <<EOF
+python - <<EOF
 import os
 import socket
 from datetime import datetime
@@ -85,7 +87,7 @@ for subdir, dirs, files in os.walk('/hanabackup/data/H2D/'):
 for subdir, dirs, files in os.walk('/hanabackup/log/H2D/'):
   for file in files:
       backupfilename = os.path.join(subdir, file)
-      if 'COMPLETE_DATA_BACKUP' in backupfilename:
+      if file.startswith('log_backup'):
           only_filename = backupfilename.split('/')[-1]
           backup_file = hostname + '/log/' + current_hour + '/' + only_filename
           blob = bucket.blob(backup_file)
@@ -97,22 +99,30 @@ EOF
 
 ### Example restoration of backup
 
-1. If the backup files are not in `/hanabackup` but are in Cloud Storage, download them from your OS bash prompt:
+1. If the backup files are not in `/hanabackup` but are in Cloud Storage, download them from your OS bash prompt. Replace `HOSTNAME` with the host name that uploaded the backup and `YYYY/MM/DD/HH` with the copy time of the backup set (the same path elements the push script wrote):
+
+Adapted (not in the official docs): the download is restricted to one explicit host and copy-time prefix, the data or log destination is taken from the `data` / `log` path element of the object key, and the script stops instead of overwriting an existing local file.
 
 ```bash
 python - <<EOF
+import os
 from google.cloud import storage
 storage_client = storage.Client()
 bucket = storage_client.get_bucket("hanabackup")
-blobs = bucket.list_blobs()
-for fileblob in blobs:
-  blob = bucket.blob(fileblob.name)
-  fname = str(fileblob.name).split('/')[-1]
-  blob.chunk_size=1<<30
-  if 'log' in fname:
-      blob.download_to_filename('/hanabackup/log/H2D/' + fname)
-  else:
-      blob.download_to_filename('/hanabackup/data/H2D/' + fname)
+host = "HOSTNAME"
+backup_hour = "YYYY/MM/DD/HH"
+for kind in ('data', 'log'):
+  prefix = host + '/' + kind + '/' + backup_hour + '/'
+  for fileblob in bucket.list_blobs(prefix=prefix):
+      fname = fileblob.name[len(prefix):]
+      if not fname or '/' in fname:
+          continue
+      target = '/hanabackup/' + kind + '/H2D/' + fname
+      if os.path.exists(target):
+          raise SystemExit('refusing to overwrite existing file: ' + target)
+      blob = bucket.blob(fileblob.name)
+      blob.chunk_size=1<<30
+      blob.download_to_filename(target)
 EOF
 ```
 
@@ -123,7 +133,10 @@ EOF
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Backing up directly to Cloud Storage buckets by using Cloud Storage FUSE is not supported. If you want to use Cloud Storage FUSE, you can mount your Cloud Storage volumes to `/hanabackup_gcs` and create a script to schedule the movement of your backups from `/hanabackup` to `/hanabackup_gcs`; this would replace the push operations of the example.
-- The sample scripts hard-code the SID `H2D` and the bucket name `hanabackup` and match files containing `COMPLETE_DATA_BACKUP` in both the data and the log loops; adapt the paths, bucket name and prefix to your system.
+- The sample scripts hard-code the SID `H2D` and the bucket name `hanabackup`; adapt the paths, bucket name and prefix to your system. The source matches files containing `COMPLETE_DATA_BACKUP` in both the data and the log loops.
+- Corrected from the official docs: the source's log upload loop matches `COMPLETE_DATA_BACKUP`, which log backup files do not contain, so no log backup would be uploaded. The page selects files whose name starts with `log_backup` (the usual SAP HANA file-based log backup naming, not stated in the source); verify the file names in `/hanabackup/log/` on your system.
+- Adapted from the official docs: the source push script discards stderr (`2>/dev/null`), which hides authentication or upload failures; the redirect is removed so errors and the exit status are visible (when scheduled in a `crontab`, cron mails the output or redirect it to a log file). The source's list script and its `2>/dev/null` are unchanged.
+- Corrected from the official docs: the source restore script lists the whole bucket, keeps only the last path element of every key and picks the `log` directory when the file name contains `log`, so same-named files from other hosts or copy times overwrite each other and a data file could be misrouted. The page limits the download to one host and copy-time prefix, decides data or log from the key's `data` / `log` element (the one the push script writes), and refuses to overwrite an existing file.
 - The example upload and restore scripts write to a Cloud Storage bucket and to the SAP HANA backup directories of a production system: test them in a non-production system first. The instance's service account needs write (upload) and read (download) access to the bucket.
 - The source also shows screenshots of the SAP HANA Studio wizards; they are omitted. The Python code in the source is indented and not language-tagged; it is shown as `bash` because it runs through a shell heredoc.
 - Cloud Storage and Cloud Storage FUSE belong to `gcp-storage`; the Python client library belongs to `gcp-client-libraries`.

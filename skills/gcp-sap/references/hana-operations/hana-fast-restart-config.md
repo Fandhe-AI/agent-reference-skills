@@ -101,7 +101,7 @@ Test the script in a non-production environment before you use it in production;
    chown -R SID_LCadm:sapsys /hana/tmpfs*/SID
    ```
 
-   `SID` is the SAP system ID (for example `AB1`); `NUMA_NODE_INDEX_RANGE` is the index range of the NUMA nodes on your instance (for an `m2-ultramem-208` with four NUMA nodes, `0..3`); `SID_LC` is the SID in lowercase (for example `ab1`).
+   `SID` is the SAP system ID (for example `AB1`); `NUMA_NODE_INDEX_RANGE` is the index range of the NUMA nodes on your instance, written as a shell brace expression including the braces (for an `m2-ultramem-208` with four NUMA nodes, `{0..3}`, so the command becomes `mkdir -pv /hana/tmpfs{0..3}/SID`; typing `0..3` without braces creates the single directory `/hana/tmpfs0..3/SID`); `SID_LC` is the SID in lowercase (for example `ab1`).
 4. Mount the NUMA node directories to `tmpfs`:
 
    Adapted (not in the official docs): `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` is added to the `tmpfs` mount options, because the root of a new `tmpfs` is otherwise owned by root with mode `1777` (writable by every local user) and the `chown` before the mount does not apply to it; `SIDADM_UID` and `SAPSYS_GID` are the numeric IDs from `id -u SID_LCadm` and `id -g SID_LCadm`.
@@ -139,7 +139,8 @@ Test the script in a non-production environment before you use it in production;
    basepath_logvolumes = /hana/log
    basepath_persistent_memory_volumes = /hana/tmpfs0/SID;/hana/tmpfs1/SID;/hana/tmpfs2/SID;/hana/tmpfs3/SID
    ```
-8. To turn on persistent memory for tables or partitions, run (replace `TABLE_OR_PARTITION_NAME`):
+8. As `SIDadm`, start the SAP HANA database. The `ALTER TABLE` statement in the next step is an SQL statement and needs the running database.
+9. With SAP HANA running, turn on persistent memory for tables or partitions: run (replace `TABLE_OR_PARTITION_NAME`):
 
    ```sql
    ALTER TABLE TABLE_OR_PARTITION_NAME persistent memory ON immediate CASCADE
@@ -153,7 +154,6 @@ Test the script in a non-production environment before you use it in production;
    ```
 
    For information from SAP about controlling columns, tables and monitoring views, see "Persistent Memory" (`https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/1f61b13e096d4ef98e62c676debf117e.html`).
-9. As `SIDadm`, start the SAP HANA database.
 
 ## Options / Props
 
@@ -169,6 +169,8 @@ Test the script in a non-production environment before you use it in production;
 
 - Source: https://docs.cloud.google.com/sap/docs/manage-hana-fast-restart-config (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Corrected from the official docs: the `mkdir` / `chown` block in the source uses `NEW_NUMA_NODE_INDEX_RANGE` while its placeholder list names `NUMA_NODE_INDEX_RANGE`; the `/etc/fstab` example writes `tmpfsSID1` for the `tmpfs2` and `tmpfs3` entries while the mount commands use `tmpfsSID2` and `tmpfsSID3`. The fences use the consistent forms.
+- Corrected from the official docs: the source lists "8. To turn on persistent memory for any SAP HANA tables or partitions ... run `ALTER TABLE ...`" and then "9. As the `SIDadm` user, start the SAP HANA database", although SAP HANA was stopped in step 1 and an SQL statement cannot run on a stopped database. The steps here start SAP HANA first (step 8) and run the SQL afterwards (step 9). The same ordering is used in `hana-scaleout-standby-fast-restart.md`.
+- Adapted from the official docs: the source describes `NUMA_NODE_INDEX_RANGE` only as "the index range of the NUMA nodes" with the example `0..3`. In `mkdir -pv /hana/tmpfsNUMA_NODE_INDEX_RANGE/SID` the range must be a bash brace expression (`{0..3}`) to create one directory per NUMA node; the Fast Restart page for scale-out (`hana-scaleout-standby-fast-restart.md`) uses the same form (`mkdir -pv /hana/tmpfs{0..3}/SID`).
 - Adapted from the official docs: the source also runs `chmod 777 -R /hana/tmpfs*/SID` after the `chown`, which makes the Fast Restart directories world-writable; it is left out of the steps here.
 - `sudo ./sap_lib_hdbfr.sh -h 'SID' -p PASSWORD` records the password in the command-line history; use the Secret Manager form instead (the source recommends it). The script is downloaded with `wget` and run as root; test it in a non-production environment first, as the source states.
 - The mount, `/etc/fstab` and `global.ini` changes and stopping SAP HANA run against a production SAP system: test them in a non-production system first.

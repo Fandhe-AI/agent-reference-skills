@@ -41,6 +41,7 @@ BACKUP DATA BACKUP_TYPE FOR TENANT_SID USING BACKINT ('BACKUP_NAME');
 
 1. Create a full database backup.
 2. In the SAP HANA `global.ini` file, set the parameter `catalog_backup_using_backint` to `yes`.
+3. To send the log backups themselves to Cloud Storage through Backint, also set `log_backup_using_backint` to `true` in the `[backup]` section of `global.ini` (see the `agent-for-sap-backup` category, `backint-configure.md`).
 
 The log mode of the SAP HANA system must be `normal` (the default). If the log mode is `overwrite`, the database disables the creation of log backups.
 
@@ -112,6 +113,7 @@ Access to backups in Cloud Storage or Compute Engine is controlled by IAM, with 
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - `RECOVER DATA`, `RECOVER DATABASE ... CLEAR LOG` and taking a tenant offline change a production SAP HANA database: practice them on a non-production system first. Granting **Storage Object Creator** gives write access to your backup bucket; the source names only this role (roles for `storage` belong to `gcp-storage`).
+- Corrected from the official docs: the source says that for log backups "set the parameter `catalog_backup_using_backint` to `yes`". `catalog_backup_using_backint` controls whether the backup catalog is written through Backint, while `log_backup_using_backint` controls the log backups; the Agent for SAP page (`https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/configure-backint-backup-recovery`, retrieved 2026-12-01) lists them as separate `global.ini` parameters (log: "If you're using a separate configuration file for the SAP HANA backup log volume, then specify the value `true`"; catalog: "... for the SAP HANA backup catalog ..."). Step 3 is added for that reason; step 2 is kept as the source states it.
 - The SQL fences in the source have no language tag; they are shown as `text`.
 - Backint configuration (PARAMETERS.json, `bucket`, `recover_bucket`) is covered by the Agent for SAP backup pages in the `agent-for-sap-backup` category (`https://docs.cloud.google.com/sap/docs/agent-for-sap/latest/backint-backup-recovery`).
 - Cloud Storage storage classes, pricing and IAM belong to `gcp-storage`; Backup and DR belongs to `gcp-storage`.

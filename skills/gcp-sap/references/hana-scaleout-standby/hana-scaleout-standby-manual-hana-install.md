@@ -132,7 +132,7 @@ Verify that the **NameServer Config Role** shows `master 2` and `master 3` on se
 cdpy; python landscapeHostConfiguration.py
 ```
 
-In the source's sample output `…w1` has Config Role `master 2`, `…w4` (the standby, Config Partition `0`) has `master 3`, and `overall host status: ok`.
+In the source's sample output the host ending in `w1` has Config Role `master 2`, the host ending in `w4` (the standby, Config Partition `0`) has `master 3`, and `overall host status: ok`.
 
 Then stop and start the SAP HANA database to reflect the changes.
 

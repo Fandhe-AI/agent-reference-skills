@@ -16,6 +16,7 @@ Grant these IAM roles to the service account (not to your user account) on your 
 
 - Collect metrics from the Compute Engine instances that host your SAP workload: Compute Viewer (`roles/compute.viewer`).
 - Read the collected metrics from Cloud Monitoring: Monitoring Viewer (`roles/monitoring.viewer`).
+- Write the collected metrics to Cloud Monitoring: Monitoring Metric Writer (`roles/monitoring.metricWriter`, grants `monitoring.timeSeries.create`).
 - Write the collected metrics to the Workload Manager data warehouse: Workload Manager Insights Writer (`roles/workloadmanager.insightWriter`).
 
 Permissions required to collect the metrics from the host instance and write them to Cloud Monitoring and the Workload Manager data warehouse: `compute.instances.get`, `compute.instances.list`, `monitoring.metricDescriptors.get`, `monitoring.metricDescriptors.list`, `monitoring.timeSeries.create`, `workloadmanager.insights.write`.
@@ -99,6 +100,7 @@ If the agent isn't running, restart it (https://docs.cloud.google.com/sap/docs/a
 ## Notes
 
 - Corrected from the official docs: the source lists the permission `workloadmanager.insights.writer`; the published Google Cloud IAM page for Workload Manager lists `workloadmanager.insights.write` (and `roles/workloadmanager.insightWriter`). The list above uses `workloadmanager.insights.write`.
+- Corrected from the official docs: the source lists only Compute Viewer, Monitoring Viewer and Workload Manager Insights Writer, but then requires the permission `monitoring.timeSeries.create` "to write them to Cloud Monitoring"; none of those three roles grants it. The Monitoring Metric Writer role (`roles/monitoring.metricWriter`) is added, as the Agent for SAP planning and monitoring pages of this skill list it (`agent-planning-access.md`, `configure-agent-health-metrics.md`: "Write the collected metrics to Cloud Monitoring: `roles/monitoring.metricWriter`; permission `monitoring.timeSeries.create`"). Monitoring roles belong to `gcp-observability`.
 - The source's "(Recommended) To install version 3.16 (latest) of the agent" and "To install a specific version of the agent" tabs show the same commands with `VERSION_NUMBER`; they are shown once. The source gives no unversioned "latest" install command.
 - Agent versions: "[September 02, 2025] Support for version 2 of Google Cloud's Agent for SAP ended on July 31, 2025." and "[September 13, 2024] Version 1 of Google Cloud's Agent for SAP has reached the end of support." (https://docs.cloud.google.com/sap/docs/release-notes, retrieved 2026-11-30).
 - `Get-Service`, the `googet` repository URL (`/yuck/repos/`) and the `yum` / `zypper` repository URLs are kept exactly as the source writes them.

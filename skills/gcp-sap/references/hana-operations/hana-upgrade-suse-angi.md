@@ -191,11 +191,13 @@ Before you begin: use the latest patch of SLES 15 SP4 or later. Only the latest 
    ```
 6. From either instance, add the HANA file system cluster resource:
 
+   Adapted (not in the official docs): the source's parameter `InstansceNumber=00` is misspelled; the resource agent's parameter is `InstanceNumber`.
+
    ```bash
    cs_wait_for_idle -s 3 >/dev/null
    echo "
    #
-   primitive rsc_SAPHanaFil_ABC_HDB00 ocf:suse:SAPHanaFilesystem op start interval=0 timeout=10 op stop interval=0 timeout=20 on-fail=fence op monitor interval=120 timeout=120 params SID=ABC InstansceNumber=00
+   primitive rsc_SAPHanaFil_ABC_HDB00 ocf:suse:SAPHanaFilesystem op start interval=0 timeout=10 op stop interval=0 timeout=20 on-fail=fence op monitor interval=120 timeout=120 params SID=ABC InstanceNumber=00
    #
    clone cln_SAPHanaFil_ABC_HDB00 rsc_SAPHanaFil_ABC_HDB00 meta clone-node-max=1 interleave=true
    #
@@ -238,9 +240,8 @@ SAPHanaSR-showAttr
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/upgrade-suse-scale-up-to-angi (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
-- The `SAPHanaSR-angi` resource agent is a SUSE product: for assistance with it, contact SUSE. If you purchased a PAYG license from Compute Engine for a SLES for SAP image, Cloud Customer Care can help you reach out to SUSE ("How is support offered for Pay-As-You-Go (PAYG) SLES licenses on Compute Engine?", `https://docs.cloud.google.com/compute/docs/images/premium/sles-faq#how_is_support_offered_for_pay-as-you-go_payg_sles_licenses_on`); for Google Cloud support see `https://docs.cloud.google.com/sap/docs/getting-support`.
-- Applies to SLES for SAP 15 SP4 or later scale-up HA clusters only (the source describes a scale-up cluster; scale-out is not covered).
-- Source inconsistency: the `SAPHanaFilesystem` primitive in the source writes `InstansceNumber=00` (the other primitives write `InstanceNumber`); it is copied verbatim. The source's example uses `12915` in the `/run/SAPHanaSR-upgrade-to-angi-demo.12915.*` file names and a timestamped backup directory; these come from a sample run and differ on your system.
+- The `SAPHanaSR-angi` resource agent is a SUSE product: for assistance with it, contact SUSE. If you purchased a PAYG license from Compute Engine for a SLES for SAP image, Cloud Customer Care can help you reach out to SUSE ("How is support offered for Pay-As-You-Go (PAYG) SLES licenses on Compute Engine?", `https://docs.cloud.google.com/compute/docs/images/premium/sles-faq#how_is_support_offered_for_pay-as-you-go_payg_sles_licenses_on`); for Google Cloud support see `https://docs.cloud.google.com/sap/docs/getting-support`. Applies to SLES for SAP 15 SP4 or later scale-up HA clusters only (the source describes a scale-up cluster; scale-out is not covered).
+- Corrected from the official docs: the `SAPHanaFilesystem` primitive in the source writes `InstansceNumber=00`; the other primitives of the page and the `ocf_suse_SAPHanaFilesystem(7)` man page (https://github.com/SUSE/SAPHanaSR/blob/main/man/ocf_suse_SAPHanaFilesystem.7) use `InstanceNumber`, so the fence uses `InstanceNumber=00`. The source's example uses `12915` in the `/run/SAPHanaSR-upgrade-to-angi-demo.12915.*` file names and a timestamped backup directory; these come from a sample run and differ on your system.
 - This procedure removes and re-creates cluster resources, puts resources in maintenance mode, deletes packages and edits the sudoers file (`/etc/sudoers.d/SAPHanaSR` or `/etc/sudoers.d/20-saphana`) as root on a production SAP HANA cluster. Test it in a non-production cluster first and keep the backups the demo script creates. Do not change the order of the steps. Source inconsistency: the source edits `/etc/sudoers.d/20-saphana`, while the Google Cloud SLES HA guide creates `/etc/sudoers.d/SAPHanaSR` for the SLES hook entries (RHEL uses `/etc/sudoers.d/20-saphana`). No primary source settles which file your cluster uses, so the fences use a `SUDOERS_FILE` variable (Adapted); check `ls /etc/sudoers.d` first. The source also shows example outputs after most steps (package info, `ls`, `crm status`, final `crm_mon` and `SAPHanaSR-showAttr` listings); they are omitted. The source's `crm status` checks after Add steps 4-6 are omitted too: the checks after step 5 (`SAPHanaCon` unmanaged) and step 6 (`SAPHanaFil` started) are not reproduced; run `crm status` after each of steps 4-6 to confirm.
 
 ## Related

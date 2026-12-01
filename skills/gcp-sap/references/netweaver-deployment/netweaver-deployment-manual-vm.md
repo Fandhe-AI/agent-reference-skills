@@ -41,14 +41,16 @@ First generate a password: on the VM instances page click the VM name, then **Se
 
 RDP (firewall rule for port `3389` required): get the VM's external IP address (Console VM instances page, or `gcloud compute instances list`), provide it to your RDP client, and enter your sign-in information leaving the **Domain** field blank.
 
-PowerShell (firewall rule for port `5986` required): on your local workstation, optionally keep your credentials in a variable, then start a remote session with SSL and credential checks skipped. Warning: `-SkipCACheck -SkipCNCheck` means the host's certificate and name are not verified; use it only for a VM you control.
+PowerShell (firewall rule for port `5986` required): on your local workstation, optionally keep your credentials in a variable, then start a remote session over SSL. The VM's certificate must be trusted by your workstation and its name must match the host name you use in `-ComputerName` (use a DNS name or the name in the certificate, not a mismatching IP address); the session verifies the certificate and its name.
 
 ```powershell
 $credentials = Get-Credential
 ```
 
+Adapted (not in the official docs): the source's command also passes `-SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck)`, which disables verification of the server certificate and its name and allows a man-in-the-middle; both options are removed. Replace `[IP_ADDRESS]` with the host name that matches the VM's certificate.
+
 ```powershell
-Enter-PSSession -ComputerName [IP_ADDRESS] -UseSSL -SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck) -Credential $credentials
+Enter-PSSession -ComputerName [IP_ADDRESS] -UseSSL -Credential $credentials
 ```
 
 ## Options / Props
@@ -74,7 +76,7 @@ Enter-PSSession -ComputerName [IP_ADDRESS] -UseSSL -SessionOption (New-PSSession
 
 ## Notes
 
-- `-SkipCACheck -SkipCNCheck` makes the PowerShell session skip the certificate authority and common-name checks of the server certificate, so the connection does not verify the identity of the host at `[IP_ADDRESS]`. Use it only for a VM you control, and prefer a private network path.
+- Adapted from the official docs: the source starts the session with `-SessionOption (New-PSSessionOption -SkipCACheck -SkipCNCheck)`, which skips the certificate authority and common-name checks of the server certificate, so the identity of the host is not verified. The command here omits both options; the client must trust the VM's certificate (for example by importing its CA into the trusted root store, or by using a certificate from a CA the client already trusts) and the certificate name must match the host name used with `-ComputerName`. If you cannot meet this, keep the connection on a private network path and treat the unverified session as a known risk.
 - The `Cloud Source Repositories` row of the scope table is the source's; Cloud Source Repositories is closed to new customers since June 17, 2024 (see the `gcp-devops` skill), so the scope has no effect for new projects.
 - The image names `rhel-7-sap-apps` and `sles-12-sp3-sap` are the source's old examples. Current examples are `rhel-9-2-sap-ha` and `sles-15-sp5-sap` on the Terraform deployment page (`netweaver-deployment-linux-tf.md`).
 - Allowing "full access to all APIs" and relying on IAM only is the source's recommendation; the default service account's permissions are broader than most enterprises want.

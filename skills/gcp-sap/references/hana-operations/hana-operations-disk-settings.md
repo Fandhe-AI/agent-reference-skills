@@ -14,6 +14,15 @@ The rate-limited error looks like `Cannot update provisioned throughput due to b
 
 Run one of `HDB stop` or `sapcontrol -nr INSTANCE_NUMBER -function StopSystem HDB`, replacing `INSTANCE_NUMBER` with the instance number of your SAP HANA system ("Starting and Stopping SAP HANA Systems", `https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/19d7e465008045afb996c61a804e76f0.html?q=stop+hana&locale=en-US`).
 
+After SAP HANA has stopped, unmount the filesystems on the disk you are replacing and deactivate its volume group, so that the snapshot or image is taken from an idle disk and the disk is not detached while in use. Replace `MOUNT_POINT` with the mount point shown by `lsblk` (for example `/hana/data`) and `VG_NAME` with its volume group (for example `vg_hana_data`):
+
+Adapted (not in the official docs): the source goes straight from stopping SAP HANA to detaching the disk; the unmount and volume group deactivation are added so that mounted LVM filesystems are not detached.
+
+```bash
+umount MOUNT_POINT
+vgchange -an VG_NAME
+```
+
 ### 2. Create a snapshot or image of the existing disk
 
 Snapshot-based backup:
@@ -87,7 +96,13 @@ gcloud compute instances attach-disk INSTANCE_NAME \
 
 ### 6. Validate the mount points
 
+Adapted (not in the official docs): the source only runs `lsblk` after attaching the new disk; the volume group is rescanned and activated and the filesystems are mounted (entries from `/etc/fstab`) before the check.
+
 ```bash
+pvscan
+vgscan
+vgchange -ay VG_NAME
+mount -a
 lsblk
 ```
 
@@ -104,6 +119,12 @@ sdf                       8:80   0 13.8T  0 disk
 └─vg_hana_data-data     254:1    0 13.8T  0 lvm  /hana/data
 sdg                       8:96   0  512G  0 disk
 └─vg_hana_log-log       254:2    0  512G  0 lvm  /hana/log
+```
+
+Adapted (not in the official docs): the source has no size check on the mounted filesystems; `df -h` is added so you confirm the expected size before starting SAP HANA.
+
+```bash
+df -h MOUNT_POINT
 ```
 
 ### 7. Start SAP HANA
@@ -140,12 +161,14 @@ gcloud compute disks describe DISK_NAME \
 | `INSTANCE_NAME` | Name of the instance to operate on. |
 | `OLD_DISK_NAME` | The disk to detach by its resource name. |
 | `DISK_NAME` | Name of the disk to describe. |
+| `MOUNT_POINT` / `VG_NAME` | Mount point and LVM volume group of the disk being replaced, as shown by `lsblk` (not in the source; added with the unmount and activation steps). |
 
 ## Notes
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide (retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0)
 - Source inconsistency: the "From a snapshot" command uses `--source-snapshot=SOURCE_SNAPSHOT_NAME` but its placeholder list names `SOURCE_SNAPSHOT`; and the "From an image" placeholder list names `SOURE_IMAGE_NAME` while the command uses `SOURCE_IMAGE_NAME`. The commands are copied verbatim.
 - This procedure stops SAP HANA, detaches and attaches disks and needs downtime; it runs against a production SAP system. Try it in a non-production environment first. The source keeps the old disk until you validate; it does not tell you to delete it.
+- Adapted from the official docs: the source stops SAP HANA, creates the snapshot, detaches and attaches the disk, only runs `lsblk` and starts SAP HANA again, even though its `lsblk` output shows the disks as LVM volumes mounted at `/hana/data`, `/hana/log`, `/hana/shared` and `/usr/sap`. Standard Linux LVM usage is added: `umount` and `vgchange -an` before the snapshot and detach, and `pvscan` / `vgscan`, `vgchange -ay`, `mount -a` and `df -h` after the attach, before SAP HANA is started. The source does not state these commands; they assume the filesystems have `/etc/fstab` entries (for `mount -a`) and that the replaced disk holds the volume group `VG_NAME`. If a disk is not LVM-based, skip the `vgchange` commands. If `umount` reports the filesystem is busy, stop and find what uses it before continuing; do not detach a mounted disk.
 - Use this procedure only in emergencies when you cannot wait 4 hours between Hyperdisk modifications.
 - Compute Engine disks, snapshots, images and Hyperdisk provisioning belong to the `gcp-compute` skill.
 - The source also links the gcloud reference pages for `gcloud compute disks create`, `instances detach-disk`, `instances attach-disk` and `disks describe`.
