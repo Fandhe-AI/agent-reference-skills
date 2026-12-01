@@ -51,10 +51,10 @@ tmpfsSID3 /hana/tmpfs3/SID tmpfs rw,nofail,relatime,mpol=prefer:3,uid=SIDADM_UID
 
 Optionally limit the memory used by a NUMA node volume with the `size` option (for example `250G`); you can also limit overall `tmpfs` memory for all NUMA nodes of an instance and server node with `persistent_memory_global_allocation_limit` in the `[memorymanager]` section of `global.ini`:
 
-Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+Adapted (not in the official docs): the volume is already mounted above, so the size is applied with `remount` instead of mounting a second `tmpfs` over it; add `size=250G` to its `/etc/fstab` entry as well to keep the limit after a reboot.
 
 ```bash
-mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=250G,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs0/SID
+mount -o remount,size=250G /hana/tmpfs0/SID
 ```
 
 If you change machine types and the number of NUMA nodes changes, modify the `tmpfs` file system and the `[persistence]` section of the SAP HANA INI file to match.
@@ -143,6 +143,7 @@ A successful initial run logs that it creates the `/hana/tmpfs*` directories and
 - SAP's authoritative instructions are the "SAP HANA Fast Restart Option" documentation; SAP content is not described here.
 - Secret Manager belongs to the gcp-security skill.
 - Adapted from the official docs: the `tmpfs` mount commands and `/etc/fstab` entries add `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` (tmpfs mount options: https://man7.org/linux/man-pages/man5/tmpfs.5.html), so the Fast Restart file systems are restricted to `SID_LCadm` and the `sapsys` group after the first mount and after a reboot.
+- Adapted from the official docs: the optional size limit in the source runs `mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=...` on a mount point that already has a `tmpfs` mounted, which mounts a second `tmpfs` over the first instead of resizing it; the page uses `mount -o remount,size=...` (tmpfs(5): `size` can be changed on remount) and the `/etc/fstab` entry for the persistent limit.
 
 ## Related
 

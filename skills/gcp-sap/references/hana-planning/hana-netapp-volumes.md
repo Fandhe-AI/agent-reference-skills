@@ -37,14 +37,14 @@ File server options for SAP HANA on Google Cloud (Filestore and Google Cloud Net
    Replace `NFS_VERSION` with the NFS version: Google Cloud recommends NFSv4.1 (`4.1`); NFSv3 (`3`) is also possible. For database persistence set `rsize=262144` and `wsize=262144` to optimize random I/O latency and prevent head-of-line blocking. For directories such as `/hana/shared` and `/sapmnt`, the standard mount defaults are sufficient.
 3. On the compute instance, stop the SAP HANA database and related services that use the Hyperdisk or Persistent Disk volumes that host `/hana/data` and `/hana/log`.
 4. Copy the contents of those disk volumes to the NetApp Volumes volumes.
-5. Detach the Hyperdisk or Persistent Disk volumes from the instance ("Detach a non-boot disk from an instance").
+5. As root, unmount the old `/hana/data` and `/hana/log` file systems and the temporary mount points of step 2 (`umount`; if the old volumes are LVM volumes, also deactivate their volume groups with `vgchange -an VG_NAME`), remove the old disks' entries from `/etc/fstab`, then detach the Hyperdisk or Persistent Disk volumes from the instance ("Detach a non-boot disk from an instance").
 6. Remount the volumes to the permanent mount points by updating `/etc/fstab`:
 
    ```bash
    server:path   /mountpoint   nfs   vers=NFS_VERSION,hard,tcp,timeo=600,rsize=262144,wsize=262144,nconnect=16,noatime,nodiratime,sec=sys,_netdev   0 0
    ```
 
-   Replace `NFS_VERSION` with the NFS version (`4.1` recommended, or `3`).
+   Replace `NFS_VERSION` with the NFS version (`4.1` recommended, or `3`). Then, as root, mount the entries with `mount -a` and confirm with `df -h /hana/data /hana/log` that the NetApp Volumes volumes are mounted at the permanent mount points before you restart SAP HANA.
 7. To optimize performance, update the `fileio` category in the SAP HANA `global.ini` with the parameters in the table below.
 8. Save your changes.
 9. Restart the SAP HANA database.
@@ -86,6 +86,7 @@ File server options for SAP HANA on Google Cloud (Filestore and Google Cloud Net
 - Hyperdisk and Persistent Disk usage here are covered in `hana-disk-storage.md`; NetApp Volumes itself (service levels, regions, volume creation) belongs to the `gcp-storage` skill; Filestore also belongs to `gcp-storage`.
 - The source also links the NetApp Volumes "Supported regions" page for regional availability.
 - The next step the source links is the SAP HANA operations guide (`https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide`).
+- Adapted from the official docs: the source goes from copying the data to detaching the disks, and from editing `/etc/fstab` to restarting SAP HANA. The unmount (and `vgchange -an` for LVM volumes), the removal of the old fstab entries, `mount -a` and the `df -h` check are added so that no mounted file system is detached and SAP HANA starts on the NFS volumes.
 
 ## Related
 

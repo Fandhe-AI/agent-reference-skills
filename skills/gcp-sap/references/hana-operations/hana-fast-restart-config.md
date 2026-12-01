@@ -124,10 +124,10 @@ Test the script in a non-production environment before you use it in production;
    ```
 6. (Optional) Limit `tmpfs` memory use: limit one NUMA node volume (replace `SIZE`, for example `250G`):
 
-   Adapted (not in the official docs): the same `uid`, `gid` and `mode` options are added, as above.
+   Adapted (not in the official docs): the volume is already mounted in step 4, so the size is applied with `remount` instead of mounting a second `tmpfs` over it; add `size=SIZE` to its `/etc/fstab` entry as well to keep the limit after a reboot.
 
    ```bash
-   sudo mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=SIZE,uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770 /hana/tmpfs0/SID
+   sudo mount -o remount,size=SIZE /hana/tmpfs0/SID
    ```
 
    or limit the overall `tmpfs` memory for all NUMA nodes for a given SAP HANA instance and compute instance by setting `persistent_memory_global_allocation_limit` in the `[memorymanager]` section of `global.ini`.
@@ -176,6 +176,7 @@ Test the script in a non-production environment before you use it in production;
 - The mount, `/etc/fstab` and `global.ini` changes and stopping SAP HANA run against a production SAP system: test them in a non-production system first.
 - Secret Manager roles belong to `gcp-security`.
 - Adapted from the official docs: the `tmpfs` mount commands and `/etc/fstab` entries add `uid=SIDADM_UID,gid=SAPSYS_GID,mode=0770` (tmpfs mount options: https://man7.org/linux/man-pages/man5/tmpfs.5.html), so the Fast Restart file systems are restricted to `SID_LCadm` and the `sapsys` group after the first mount and after a reboot.
+- Adapted from the official docs: the optional size limit in the source runs `mount tmpfsSID0 -t tmpfs -o mpol=prefer:0,size=...` on a mount point that already has a `tmpfs` mounted, which mounts a second `tmpfs` over the first instead of resizing it; the page uses `mount -o remount,size=...` (tmpfs(5): `size` can be changed on remount) and the `/etc/fstab` entry for the persistent limit.
 
 ## Related
 

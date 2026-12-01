@@ -14,13 +14,13 @@ The rate-limited error looks like `Cannot update provisioned throughput due to b
 
 Run one of `HDB stop` or `sapcontrol -nr INSTANCE_NUMBER -function StopSystem HDB`, replacing `INSTANCE_NUMBER` with the instance number of your SAP HANA system ("Starting and Stopping SAP HANA Systems", `https://help.sap.com/docs/SAP_HANA_PLATFORM/6b94445c94ae495c83a19646e7c3fd56/19d7e465008045afb996c61a804e76f0.html?q=stop+hana&locale=en-US`).
 
-After SAP HANA has stopped, unmount the filesystems on the disk you are replacing and deactivate its volume group, so that the snapshot or image is taken from an idle disk and the disk is not detached while in use. Replace `MOUNT_POINT` with the mount point shown by `lsblk` (for example `/hana/data`) and `VG_NAME` with its volume group (for example `vg_hana_data`):
+After SAP HANA has stopped, as root unmount the filesystems on the disk you are replacing and deactivate its volume group, so that the snapshot or image is taken from an idle disk and the disk is not detached while in use. Replace `MOUNT_POINT` with the mount point shown by `lsblk` (for example `/hana/data`) and `VG_NAME` with its volume group (for example `vg_hana_data`):
 
 Adapted (not in the official docs): the source goes straight from stopping SAP HANA to detaching the disk; the unmount and volume group deactivation are added so that mounted LVM filesystems are not detached.
 
 ```bash
-umount MOUNT_POINT
-vgchange -an VG_NAME
+sudo umount MOUNT_POINT
+sudo vgchange -an VG_NAME
 ```
 
 ### 2. Create a snapshot or image of the existing disk
@@ -99,11 +99,20 @@ gcloud compute instances attach-disk INSTANCE_NAME \
 Adapted (not in the official docs): the source only runs `lsblk` after attaching the new disk; the volume group is rescanned and activated and the filesystems are mounted (entries from `/etc/fstab`) before the check.
 
 ```bash
-pvscan
-vgscan
-vgchange -ay VG_NAME
-mount -a
+sudo pvscan
+sudo vgscan
+sudo vgchange -ay VG_NAME
+sudo mount -a
 lsblk
+```
+
+If the new disk is larger than the old one, the physical volume, logical volume and file system keep the old size; extend them as root (`DEVICE` is the new disk's device, `LV_NAME` the logical volume; `-r` also resizes the file system):
+
+Adapted (not in the official docs): the source does not cover extending LVM and the file system after a size increase.
+
+```bash
+sudo pvresize /dev/DEVICE
+sudo lvextend -r -l +100%FREE /dev/VG_NAME/LV_NAME
 ```
 
 The output is similar to the following:
@@ -172,6 +181,7 @@ gcloud compute disks describe DISK_NAME \
 - Use this procedure only in emergencies when you cannot wait 4 hours between Hyperdisk modifications.
 - Compute Engine disks, snapshots, images and Hyperdisk provisioning belong to the `gcp-compute` skill.
 - The source also links the gcloud reference pages for `gcloud compute disks create`, `instances detach-disk`, `instances attach-disk` and `disks describe`.
+- Adapted from the official docs: the LVM and mount commands run as root (`sudo`), not as the SAP HANA administrator used to stop SAP HANA. When the new disk is larger, `pvresize` and `lvextend -r` extend the physical volume, the logical volume and the file system (lvextend(8): `-r` / `--resizefs` resizes the file system with fsadm); the source does not cover this.
 
 ## Related
 

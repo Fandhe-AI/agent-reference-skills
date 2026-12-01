@@ -12,11 +12,13 @@ When choosing an OS for SAP HANA on Google Cloud, confirm that the OS version is
 
 For SAP HANA on Compute Engine, the required OS clocksource is `TSC`, the default for SLES and RHEL images (SAP note 2753418 - Potential Performance Degradation Due to Timer Fallback, `https://me.sap.com/notes/2753418`). To confirm that `TSC` is active, run:
 
+Adapted (not in the official docs): the file is in the `clocksource0` directory; the source's path omits it.
+
 ```sh
-cat /sys/devices/system/clocksource/current_clocksource
+cat /sys/devices/system/clocksource/clocksource0/current_clocksource
 ```
 
-If the output is not `TSC`, connect by SSH and change the clocksource to `TSC`:
+The file prints the clocksource name in lowercase (`tsc`). If the output is not `tsc`, connect by SSH and change the clocksource to `TSC`:
 
 ```sh
 echo "tsc" | sudo tee /sys/devices/system/clocksource/*/current_clocksource
@@ -109,6 +111,7 @@ Except where noted, each OS is supported on all certified Compute Engine machine
 - The quick-reference table cells link "On demand", "BYOS", "GC-HA" and "None" to the table-notes terms; the source lists the RHEL 9.x and 8.x rows one per version with identical values, merged here.
 - The clocksource commands edit `/etc/default/grub` and regenerate the GRUB configuration as root-level changes on a production SAP system: take the backup the source makes and test in a non-production VM first.
 - Importing OS images into Compute Engine is covered by the `gcp-compute` skill.
+- Corrected from the official docs: the source checks `cat /sys/devices/system/clocksource/current_clocksource` and compares the output with `TSC`; in Linux sysfs the file is `/sys/devices/system/clocksource/clocksource0/current_clocksource` (the source's own change command writes to `/sys/devices/system/clocksource/*/current_clocksource`) and the name is printed in lowercase, `tsc`.
 
 ## Related
 
