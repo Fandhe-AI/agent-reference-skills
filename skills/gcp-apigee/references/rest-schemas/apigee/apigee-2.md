@@ -1629,7 +1629,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 | Field | Type | Description |
 |---|---|---|
 | `description` | string | Optional. A human-readable description of this reference. |
-| `name` | string | Required. The resource id of this reference. Values must match the regular expression \[\w\s\-.\]+. |
+| `name` | string | Required. The resource id of this reference. Values must match the regular expression \[\w\s\\-.\]+. |
 | `refers` | string | Required. The id of the resource to which this reference refers. Must be the id of a resource that exists in the parent environment and is of the given resource_type. |
 | `resourceType` | string | The type of resource referred to by this reference. Valid values are 'KeyStore' or 'TrustStore'. |
 
@@ -1690,7 +1690,7 @@ Generated from the field types (not in the official docs): a JSON value that mat
 |---|---|---|
 | `ActionResult` | string | Type of the action result. Can be one of the five: DebugInfo, RequestMessage, ResponseMessage, ErrorMessage, VariableAccess |
 | `accessList` | `array<GoogleCloudApigeeV1Access>` | A list of variable access actions agaist the api proxy. Supported values: Get, Set, Remove. |
-| `content` | string | Error message content. for example, "content" : "{\"fault\":{\"faultstring\":\"API timed out\",\"detail\":{\"errorcode\":\"flow.APITimedOut\"}}}" |
+| `content` | string | Error message content. for example, "content" : "{\\"fault\\":{\\"faultstring\\":\\"API timed out\\",\\"detail\\":{\\"errorcode\\":\\"flow.APITimedOut\\"}}}" |
 | `headers` | `array<GoogleCloudApigeeV1Property>` | A list of HTTP headers. for example, '"headers" : \[ { "name" : "Content-Length", "value" : "83" }, { "name" : "Content-Type", "value" : "application/json" } \]' |
 | `properties` | GoogleCloudApigeeV1Properties | Name value pairs used for DebugInfo ActionResult. |
 | `reasonPhrase` | string | HTTP response phrase |

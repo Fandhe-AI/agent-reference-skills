@@ -93,7 +93,7 @@ Base URL: `https://integrations.googleapis.com`. Methods are listed by `id`; the
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The client, which owns this collection of Templates. |
-| `filter` | query | string | no | Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\"ACTIVE\" |
+| `filter` | query | string | no | Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\\"ACTIVE\\" |
 | `orderBy` | query | string | no | Optional. The results would be returned in the order you specified here. |
 | `pageSize` | query | integer (int32) | no | Optional. The size of the response entries. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. |
 | `pageToken` | query | string | no | Optional. The token returned in the previous response. |
@@ -124,7 +124,7 @@ Base URL: `https://integrations.googleapis.com`. Methods are listed by `id`; the
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The client, which owns this collection of Templates. |
 | `enableNaturalLanguageQueryUnderstanding` | query | boolean | no | Optional. Whether to enable natural language query understanding. |
-| `filter` | query | string | no | Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\"ACTIVE\" |
+| `filter` | query | string | no | Optional. Standard filter field to filter templates. client_id filter won't be supported and will restrict to templates belonging to the current client only. Return all templates of the current client if the filter is empty. Also supports operators like AND, OR, NOT For example, "status=\\"ACTIVE\\" |
 | `orderBy` | query | string | no | Optional. The results would be returned in the order you specified here. |
 | `pageSize` | query | integer (int32) | no | Optional. The size of the response entries. If unspecified, defaults to 100. The maximum value is 1000; values above 1000 will be coerced to 1000. |
 | `pageToken` | query | string | no | Optional. The token returned in the previous response. |

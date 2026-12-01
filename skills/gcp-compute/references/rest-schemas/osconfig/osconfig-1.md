@@ -170,7 +170,7 @@ Message types referenced by the methods listed under `references/rest/osconfig/`
 |---|---|---|
 | `allowedSuccessCodes` | array<integer> | Defaults to \[0\]. A list of possible return values that the execution can return to indicate a success. |
 | `gcsObject` | GcsObject | A Cloud Storage object containing the executable. |
-| `interpreter` | string enum | The script interpreter to use to run the script. If no interpreter is specified the script will be executed directly, which will likely only succeed for scripts with \[shebang lines\] (https://en.wikipedia.org/wiki/Shebang\_\(Unix\)). Values: `INTERPRETER_UNSPECIFIED`, `NONE`, `SHELL`, `POWERSHELL`. |
+| `interpreter` | string enum | The script interpreter to use to run the script. If no interpreter is specified the script will be executed directly, which will likely only succeed for scripts with \[shebang lines\] (https://en.wikipedia.org/wiki/Shebang\_\\(Unix\\)). Values: `INTERPRETER_UNSPECIFIED`, `NONE`, `SHELL`, `POWERSHELL`. |
 | `localPath` | string | An absolute path to the executable on the VM. |
 
 ### `ExecutePatchJobRequest`
@@ -1595,7 +1595,7 @@ Message types referenced by the methods listed under `references/rest/osconfig/`
 | Field | Type | Description |
 |---|---|---|
 | `allowedExitCodes` | array<integer> | Return codes that indicate that the software installed or updated successfully. Behaviour defaults to \[0\] |
-| `interpreter` | string enum | The script interpreter to use to run the script. If no interpreter is specified the script is executed directly, which likely only succeed for scripts with shebang lines (https://en.wikipedia.org/wiki/Shebang\_\(Unix\)). Values: `INTERPRETER_UNSPECIFIED`, `SHELL`, `POWERSHELL`. |
+| `interpreter` | string enum | The script interpreter to use to run the script. If no interpreter is specified the script is executed directly, which likely only succeed for scripts with shebang lines (https://en.wikipedia.org/wiki/Shebang\_\\(Unix\\)). Values: `INTERPRETER_UNSPECIFIED`, `SHELL`, `POWERSHELL`. |
 | `script` | string | Required. The shell script to be executed. |
 
 ### `Status`

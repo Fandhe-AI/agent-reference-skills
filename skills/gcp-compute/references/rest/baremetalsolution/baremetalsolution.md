@@ -462,7 +462,7 @@ Base URL: `https://baremetalsolution.googleapis.com`. Methods are listed by `id`
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. The parent containing the SSH keys. |
-| `sshKeyId` | query | string | yes | Required. The ID to use for the key, which will become the final component of the key's resource name. This value must match the regex: \[a-zA-Z0-9@.\-\_\]{1,64} |
+| `sshKeyId` | query | string | yes | Required. The ID to use for the key, which will become the final component of the key's resource name. This value must match the regex: \[a-zA-Z0-9@.\\-\_\]{1,64} |
 
 ### `baremetalsolution.projects.locations.sshKeys.delete`
 

@@ -1596,7 +1596,7 @@ Authorization: Bearer ACCESS_TOKEN
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Name of the environment in which to create the resource file in the following format: `organizations/{org}/environments/{env}`. |
-| `name` | query | string | yes | Required. Name of the resource file. Must match the regular expression: \[a-zA-Z0-9:/\\!@#$%^&{}\\\[\\\]()+\-=,.~'\` \]{1,255} |
+| `name` | query | string | yes | Required. Name of the resource file. Must match the regular expression: \[a-zA-Z0-9:/\\\\!@#$%^&{}\\\[\\\]()+\\-=,.~'\` \]{1,255} |
 | `type` | query | string | yes | Required. Resource file type. {{ resource_file_type }} |
 
 ### `apigee.organizations.environments.resourcefiles.delete` parameters
@@ -1605,7 +1605,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. |
 | `type` | path | string | yes | Required. Resource file type. {{ resource_file_type }} |
-| `name` | path | string | yes | Required. ID of the resource file to delete. Must match the regular expression: \[a-zA-Z0-9:/\\!@#$%^&{}\\\[\\\]()+\-=,.~'\` \]{1,255} |
+| `name` | path | string | yes | Required. ID of the resource file to delete. Must match the regular expression: \[a-zA-Z0-9:/\\\\!@#$%^&{}\\\[\\\]()+\\-=,.~'\` \]{1,255} |
 
 ### `apigee.organizations.environments.resourcefiles.get` parameters
 
@@ -1613,7 +1613,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. |
 | `type` | path | string | yes | Required. Resource file type. {{ resource_file_type }} |
-| `name` | path | string | yes | Required. ID of the resource file. Must match the regular expression: \[a-zA-Z0-9:/\\!@#$%^&{}\\\[\\\]()+\-=,.~'\` \]{1,255} |
+| `name` | path | string | yes | Required. ID of the resource file. Must match the regular expression: \[a-zA-Z0-9:/\\\\!@#$%^&{}\\\[\\\]()+\\-=,.~'\` \]{1,255} |
 
 ### `apigee.organizations.environments.resourcefiles.list` parameters
 
@@ -1635,7 +1635,7 @@ Authorization: Bearer ACCESS_TOKEN
 |---|---|---|---|---|
 | `parent` | path | string | yes | Required. Name of the environment in the following format: `organizations/{org}/environments/{env}`. |
 | `type` | path | string | yes | Required. Resource file type. {{ resource_file_type }} |
-| `name` | path | string | yes | Required. ID of the resource file to update. Must match the regular expression: \[a-zA-Z0-9:/\\!@#$%^&{}\\\[\\\]()+\-=,.~'\` \]{1,255} |
+| `name` | path | string | yes | Required. ID of the resource file to update. Must match the regular expression: \[a-zA-Z0-9:/\\\\!@#$%^&{}\\\[\\\]()+\\-=,.~'\` \]{1,255} |
 
 ### `apigee.organizations.environments.securityActions.create` parameters
 

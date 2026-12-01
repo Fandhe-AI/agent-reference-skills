@@ -879,7 +879,7 @@ Message types referenced by the methods listed under `references/rest/gkehub/`.
 | `args` | object | A UI can combine these args with a template (based on message_base.type) to produce an internationalized message. |
 | `description` | string | A human readable description of what the error means. It is suitable for non-internationalize display purposes. |
 | `messageBase` | ServiceMeshAnalysisMessageBase | Details common to all types of Istio and ServiceMesh analysis messages. |
-| `resourcePaths` | array<string> | A list of strings specifying the resource identifiers that were the cause of message generation. A "path" here may be: \* MEMBERSHIP_ID if the cause is a specific member cluster \* MEMBERSHIP_ID/(NAMESPACE\/)?RESOURCETYPE/NAME if the cause is a resource in a cluster |
+| `resourcePaths` | array<string> | A list of strings specifying the resource identifiers that were the cause of message generation. A "path" here may be: \* MEMBERSHIP_ID if the cause is a specific member cluster \* MEMBERSHIP_ID/(NAMESPACE\\/)?RESOURCETYPE/NAME if the cause is a resource in a cluster |
 
 ### `ServiceMeshAnalysisMessageBase`
 
