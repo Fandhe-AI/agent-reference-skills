@@ -75,12 +75,12 @@ On the Google-provided RHEL-for-SAP image some packages are installed but modifi
 # systemctl status pcsd.service
 ```
 
-Update the packages with `yum update -y`. Automated for all hosts in `nodes.txt` (the prompt asks for the `hacluster` password):
+Update the packages with `yum update -y`. Automated for all hosts in `nodes.txt` (set the `hacluster` password separately):
 
-Adapted (not in the official docs): `read -r` is changed to `read -rs` so the password is not echoed on the terminal.
+Adapted (not in the official docs): the source reads the password with `read -r HA_PASSWD` and runs `yes $HA_PASSWD | sudo passwd hacluster` inside the remote command string, which exposes the password in process arguments and lets the remote shell interpret its characters; the `passwd` part is removed, so set the password on each host with `passwd hacluster` as in the manual step above.
 
 ```bash
-echo "Set password for hacluster user:"; read -rs HA_PASSWD; while read -u10 HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet --zone $HOST -- "sudo yum -y remove resource-agents-sap-hana; sudo yum -y install pcs pacemaker fence-agents-gce resource-agents-sap-hana-scaleout resource-agents-gcp; sudo yum update -y; sudo firewall-cmd --permanent --add-service=high-availability; sudo firewall-cmd --reload; sudo systemctl start pcsd.service; sudo systemctl enable pcsd.service; yes $HA_PASSWD | sudo passwd hacluster"; done 10< nodes.txt
+while read -u10 HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet --zone $HOST -- "sudo yum -y remove resource-agents-sap-hana; sudo yum -y install pcs pacemaker fence-agents-gce resource-agents-sap-hana-scaleout resource-agents-gcp; sudo yum update -y; sudo firewall-cmd --permanent --add-service=high-availability; sudo firewall-cmd --reload; sudo systemctl start pcsd.service; sudo systemctl enable pcsd.service"; done 10< nodes.txt
 ```
 
 RHEL: the `/etc/hosts` of all hosts (built from `hosts.txt` on the host preparation page) lists the host names and internal IPs of all cluster instances, for example:
@@ -99,16 +99,12 @@ RHEL: the `/etc/hosts` of all hosts (built from `hosts.txt` on the host preparat
 
 ### RHEL: create the cluster
 
-As root on the primary master host, authorize `hacluster` for every host that is part of the cluster (enter the user name and password set above), put the cluster in maintenance mode and generate and synchronize the corosync configuration:
+As root on the primary master host, authorize `hacluster` for every host that is part of the cluster (enter the user name and password set above), generate and synchronize the corosync configuration:
 
 #### RHEL 8.0 and later
 
 ```bash
 pcs host auth primary-master-name primary-worker-name(s) secondary-master-name secondary-worker-name(s) majority-maker-name
-```
-
-```bash
-pcs property set maintenance-mode=true
 ```
 
 ```bash
@@ -140,6 +136,12 @@ Open `/etc/corosync/corosync.conf`, remove the `consensus` parameter, and set th
 ```console
 # pcs cluster enable --all
 # pcs cluster start --all
+```
+
+Adapted (not in the official docs): the source sets maintenance mode right after `pcs host auth` / `pcs cluster auth`, before `pcs cluster setup` creates the cluster; it is set here once the cluster is running and before any resource is added.
+
+```bash
+pcs property set maintenance-mode=true
 ```
 
 ```console
@@ -180,9 +182,11 @@ Set up the `fence_gce` fencing devices, the Corosync restart delay after a fence
 
 ### Recommended `totem` parameters in `corosync.conf`
 
+Caution: `secauth` `off` is the value the source recommends; it turns off authentication and encryption of cluster messages, so any host that reaches the cluster network can send `totem` messages. No Google Cloud, SUSE or Red Hat page read for this skill gives a different value; keep the cluster network limited to the cluster nodes, and review the setting with your OS vendor's documentation.
+
 | Parameter | Recommended value | Impact of changing the value |
 |---|---|---|
-| `secauth` | `off` | Disables authentication and encryption of all `totem` messages. |
+| `secauth` | `off` (see the Caution above the table) | Disables authentication and encryption of all `totem` messages. |
 | `join` | 60 (ms) | Increases how long the node waits for `join` messages in the membership protocol. |
 | `max_messages` | 20 | Increases the maximum number of messages that might be sent by the node after receiving the token. |
 | `token` | 20000 (ms) | Increases how long the node waits for a `totem` token before declaring token loss, assuming a node failure and acting. More tolerant of momentary infrastructure events such as a live migration, but the cluster takes longer to detect and recover from a node failure. It also determines the default of `consensus`. |
@@ -194,7 +198,7 @@ Set up the `fence_gce` fencing devices, the Corosync restart delay after a fence
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
 - These commands run as root and change a production cluster: maintenance mode, `stonith` properties, `corosync` and `pcs` / `crm configure` changes. Test in a non-production cluster first.
-- Credentials: the `hacluster` password is typed at the `passwd` prompt; in the automated RHEL script it is read once with `read -r HA_PASSWD` in the source (shown here as `read -rs`, Adapted from the official docs so the password is not echoed) and piped with `yes $HA_PASSWD | sudo passwd hacluster`, so it is visible to the process list of the VM during the run. `secauth off` turns off authentication and encryption of `totem` messages, as the source recommends.
+- Credentials: the `hacluster` password is typed at the `passwd` prompt; Adapted from the official docs: the source's automated RHEL script reads it with `read -r HA_PASSWD` and pipes it with `yes $HA_PASSWD | sudo passwd hacluster` inside the SSH command string; that part is removed and the password is set with `passwd hacluster` on each host. `secauth off` turns off authentication and encryption of `totem` messages, as the source recommends.
 - The source also shows the example outputs of `systemctl status pcsd.service` and `crm_mon -s`; not repeated here.
 - OS differences:
 

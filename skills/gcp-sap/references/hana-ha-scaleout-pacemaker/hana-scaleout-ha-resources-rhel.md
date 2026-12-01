@@ -114,8 +114,10 @@ Adapted (not in the official docs): the source writes `majoritymaker` in the SAP
 
 #### RHEL 7.6
 
+Adapted (not in the official docs): the source orders against `rsc_SAPHana_SID_HDBinstNr-master`, a name no command on this page creates; the master/slave resource created above is `msl_rsc_SAPHana_SID_HDBinstNr`.
+
 ```console
-# pcs constraint order rsc_SAPHanaTopology_SID_HDBinstNr-clone then rsc_SAPHana_SID_HDBinstNr-master
+# pcs constraint order rsc_SAPHanaTopology_SID_HDBinstNr-clone then msl_rsc_SAPHana_SID_HDBinstNr
 ```
 
 Adapted (not in the official docs): `majoritymaker` replaced with `majority-maker-name`, as above.
@@ -219,7 +221,7 @@ pcs resource cleanup
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0. SLES equivalents: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles. Parameter details: https://access.redhat.com/articles/3479821 (a Red Hat subscription is required).
 - Corrected from the official docs: the RHEL 8.0 and later `SAPHanaController` command ends `op stop interval=0 timeout=3600e`; the `e` was removed.
 - These commands run as root against a production SAP system (`pcs resource create`, `pcs constraint`, `systemctl stop haproxy.service`, taking the cluster out of maintenance mode); test them in a non-production cluster first. Stopping HAProxy on both hosts makes the instance groups unhealthy until the health check resource is configured.
-- Adapted from the official docs: the source's location constraints use `majority-maker-name` for the RHEL 8.0 and later SAPHana clone but the literal `majoritymaker` elsewhere; all four now use the placeholder. Suspected source inconsistencies kept verbatim: the RHEL 7.6 order constraint ends `-master` while the master/slave resource is `msl_rsc_SAPHana_SID_HDBinstNr`; the SAPHanaTopology / SAPHanaController resources use `HDBinstNr` while the example outputs show `HDB00` / `00`. The source's constraint output example shows the constraints `Disabled on: majority-maker (score:-INFINITY)`.
+- Adapted from the official docs: the source's location constraints use `majority-maker-name` for the RHEL 8.0 and later SAPHana clone but the literal `majoritymaker` elsewhere; all four now use the placeholder. The source's RHEL 7.6 order constraint ends `rsc_SAPHana_SID_HDBinstNr-master` while the master/slave resource is `msl_rsc_SAPHana_SID_HDBinstNr`; the constraint uses the created name. Suspected source inconsistency kept verbatim: the SAPHanaTopology / SAPHanaController resources use `HDBinstNr` while the example outputs show `HDB00` / `00`. The source's constraint output example shows the constraints `Disabled on: majority-maker (score:-INFINITY)`.
 - For the `IPaddr2` resource use the loopback interface (`lo`) instead of a static interface name like `ethX` or `ensX`, so the cluster is future compatible and supports the `systemd` dynamic NIC naming convention.
 - The source also shows example outputs of `pcs resource config` / `show`, `pcs constraint`, `crm_mon -A1` (RHEL 8.0 and later and RHEL 7.6 and later) and the console screenshots for the load balancer health; not repeated here.
 - Boundary: the load balancer health status in the console is `gcp-load-balancing`; HAProxy and Pacemaker documentation belong to their vendors.

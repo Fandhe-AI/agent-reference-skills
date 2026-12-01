@@ -48,14 +48,18 @@ On the primary host as `SID_LCadm`, run `> hdbnsutil -sr_enable --name=PRIMARY_H
 # mv key/SSFS_SID.KEY key/SSFS_SID.KEY-ARC
 ```
 
+Adapted (not in the official docs): the source passes `-o StrictHostKeyChecking=no`, which accepts any host key while copying the secure store data and key; the option is removed, so check the primary host's key fingerprint through a trusted channel before you accept it on the first connection.
+
 ```console
-# scp -o StrictHostKeyChecking=no \
+# scp \
 PRIMARY_HOST_NAME:/usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT \
 /usr/sap/SID/SYS/global/security/rsecssfs/data/SSFS_SID.DAT
 ```
 
+Adapted (not in the official docs): `-o StrictHostKeyChecking=no` removed, as above.
+
 ```console
-# scp -o StrictHostKeyChecking=no \
+# scp \
 PRIMARY_HOST_NAME:/usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY \
 /usr/sap/SID/SYS/global/security/rsecssfs/key/SSFS_SID.KEY
 ```
@@ -83,7 +87,7 @@ $ python $DIR_INSTANCE/exe/python_support/systemReplicationStatus.py
 
 ### Enable the SAP HANA HA/DR provider hooks
 
-The hooks let SAP HANA send notifications for certain events and improve failure detection. Requirements: SAP HANA 2.0 SPS 03 or later for the `SAPHanaSR` hook and SAP HANA 2.0 SPS 05 or later for the `SAPHanaSR-angi` hook (SLES); SAP HANA 2.0 SPS 03 or later (RHEL). On both the primary and secondary site, as `SID_LCadm` stop SAP HANA with `> sapcontrol -nr 00 -function StopSystem`, then (as root or `SID_LCadm`) edit `global.ini` with `> vi /hana/shared/SID/global/hdb/custom/config/global.ini`:
+The hooks let SAP HANA send notifications for certain events and improve failure detection. Requirements: SAP HANA 2.0 SPS 03 or later for the `SAPHanaSR` hook and SAP HANA 2.0 SPS 05 or later for the `SAPHanaSR-angi` hook (SLES); SAP HANA 2.0 SPS 03 or later (RHEL). On both the primary and secondary site, as `SID_LCadm` stop SAP HANA with `> sapcontrol -nr INST_NUM -function StopSystem`, then (as root or `SID_LCadm`) edit `global.ini` with `> vi /hana/shared/SID/global/hdb/custom/config/global.ini`:
 
 #### SLES for SAP 15 SP5 or earlier
 
@@ -193,7 +197,7 @@ Defaults!SOK, SFAIL !requiretty
 
 #### All versions
 
-Make sure `/etc/sudoers` includes the drop-in directory: for SLES for SAP 15 SP3 or later `@includedir /etc/sudoers.d`; for versions up to SLES for SAP 15 SP2 and for RHEL `#includedir /etc/sudoers.d` (the `#` is part of the syntax, not a comment). Then as `SID_LCadm` start SAP HANA with `> sapcontrol -nr 00 -function StartSystem`.
+Make sure `/etc/sudoers` includes the drop-in directory: for SLES for SAP 15 SP3 or later `@includedir /etc/sudoers.d`; for versions up to SLES for SAP 15 SP2 and for RHEL `#includedir /etc/sudoers.d` (the `#` is part of the syntax, not a comment). Then as `SID_LCadm` start SAP HANA with `> sapcontrol -nr INST_NUM -function StartSystem`.
 
 RHEL only: on the primary host as `SID_LCadm`, test the status the hook script reports:
 
@@ -217,11 +221,11 @@ RHEL only: on the primary host as `SID_LCadm`, test the status the hook script r
 
 - Source: https://docs.cloud.google.com/sap/docs/sap-hana-scaleout-ha-manual-config-sles and https://docs.cloud.google.com/sap/docs/sap-hana-ha-scaleout-config-rhel, retrieved 2026-11-30; CC BY 4.0, code samples Apache 2.0.
 - These commands run as root or `SID_LCadm` against a production SAP system (`sr_enable`, `sapcontrol StopSystem`, `sudoers` changes); test them in a non-production cluster first.
-- Credentials: `-p SYSTEM_PASSWORD` puts the database password on the command line (shell history); the source shows only this form for `hdbsql`. `scp -o StrictHostKeyChecking=no` turns off host key checking for the SSFS copy, as written in the source.
+- Credentials: `-p SYSTEM_PASSWORD` puts the database password on the command line (shell history); the source shows only this form for `hdbsql`. Adapted from the official docs: the source copies the SSFS files with `scp -o StrictHostKeyChecking=no`; the option is removed so the host key is verified.
 - `action_on_lost` meanings and the `susChkSrv` man page: https://github.com/SUSE/SAPHanaSR/blob/main/man/susChkSrv.py.7. Source default differs by OS: `stop` (SLES 15 SP5 or earlier, RHEL) and `kill` (SLES 15 SP6 / 16 or later). RHEL: to implement the `chksrv.py` hook you need RHEL 8 for SAP SP6 or later.
 - Hooks on a pre-existing SAP HANA system with near-zero downtime: see the SAP HANA operations guide, https://docs.cloud.google.com/sap/docs/sap-hana-operations-guide. After the cluster is configured, verify the SLES hook during a failover test: https://www.suse.com/support/kb/doc/?id=000019865 and https://www.suse.com/support/kb/doc/?id=000020845.
 - The procedure is the one SUSE / Red Hat recommend; instead of a drop-in file you can add the access directly to `/etc/sudoers`.
-- The hook steps in the source use `sapcontrol -nr 00` (instance number `00`) while the replication steps use `INST_NUM`; both are copied as written.
+- Adapted from the official docs: the hook steps in the source stop and start SAP HANA with `sapcontrol -nr 00` (instance number `00`) while the replication steps use `INST_NUM`; this page uses `INST_NUM` for both.
 - The source also shows the output of the backup commands (for example `0 rows affected (overall time 18.416058 sec; ...)`), and the SLES 16 or later variants of the hook and sudoers blocks, which are identical to 15 SP6 / SP7.
 - OS differences:
 

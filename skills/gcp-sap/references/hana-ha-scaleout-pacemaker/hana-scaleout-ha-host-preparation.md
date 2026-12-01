@@ -28,8 +28,10 @@ gcloud compute instances add-metadata --metadata-from-file ssh-keys=public-ssh-k
 
 Automated steps (run from the Google Cloud console, for all instances in `nodes.txt`):
 
+Adapted (not in the official docs): the source pipes `echo 'root:'` and the key through `tr -ds '\n' " "`, which also removes the newline after each key, so all keys end up on one line; `printf 'root:%s\n'` writes one `root:ssh-rsa ... root@HOST` line per host, the format shown above.
+
 ```bash
-while read -u10 ZONE HOST ;  do echo "Collecting public-key from $HOST"; { echo 'root:'; gcloud compute ssh --quiet --zone $ZONE $HOST --tunnel-through-iap -- sudo cat /root/.ssh/id_rsa.pub; } | tr -ds '\n' " " >> public-ssh-keys.txt; done 10< nodes.txt
+while read -u10 ZONE HOST ;  do echo "Collecting public-key from $HOST"; printf 'root:%s\n' "$(gcloud compute ssh --quiet --zone $ZONE $HOST --tunnel-through-iap -- sudo cat /root/.ssh/id_rsa.pub)" >> public-ssh-keys.txt; done 10< nodes.txt
 ```
 
 ```bash
@@ -73,6 +75,8 @@ Google Cloud strongly recommends SAP HANA Fast Restart for each SAP HANA instanc
 ```bash
 lscpu | grep NUMA
 ```
+
+Caution: `chmod 777 -R` below is the source's command and makes the Fast Restart directories writable by every local user; no Google Cloud or SAP page read for this skill gives a narrower mode, so review it against your security policy before you run it.
 
 ```bash
 mkdir -pv /hana/tmpfs{0..3}/SID
@@ -205,6 +209,7 @@ while read -u10 ZONE HOST ;  do gcloud compute ssh --tunnel-through-iap --quiet 
 - These commands run as root or `SID_LCadm` against a production SAP system (`HDB stop`, `zypper`, `mount`, `/etc/fstab` and `global.ini` changes); test them in a non-production cluster first. Run the Fast Restart script in a non-production environment and verify the results before production: "You assume the responsibility for correctly enabling SAP HANA Fast Restart."
 - SSH keys are distributed through instance metadata; OS login must be disabled until the deployment is complete. The automated Autostart script prints "No such file or directory" for the majority maker (no SAP HANA installed): ignore it.
 - Fast Restart is enabled automatically if SAP HANA is deployed with Google Cloud's Terraform module `sap_hana` or `sap_hana_ha`, version `202309280828` or later, or the module `manual_sap_hana_scaleup_ha`. For the initial deployment or a resize that increases the number of NUMA nodes, SAP HANA must be running while the script runs; when resizing to fewer NUMA nodes, SAP HANA must be stopped and you then update the SAP HANA configuration manually. If you change machine types and the NUMA node count changes, adjust the `tmpfs` file system and the `[persistence]` section. Complete instructions: https://help.sap.com/viewer/6b94445c94ae495c83a19646e7c3fd56/LATEST/en-US/ce158d28135147f099b761f8b1ee43fc.html.
+- Adapted from the official docs: the key collection loop writes each key with `printf 'root:%s\n'` instead of piping `echo 'root:'` and the key through `tr -ds '\n' " "`, which joins the keys of all hosts into one line.
 - `chmod 777 -R /hana/tmpfs*/SID` opens the directories to all users as written in the source. The source's `/etc/fstab` block repeats `tmpfsSID1` for NUMA nodes 2 and 3 where `tmpfsSID2` / `tmpfsSID3` would be expected (suspected source error, kept verbatim).
 - The source also shows an example run output of `sap_lib_hdbfr.sh`; not repeated here.
 - OS differences:
